@@ -1,0 +1,410 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\usepackage{tikz,multirow}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{183B50}
+\definecolor{lagoon}{HTML}{087568}
+\usepackage[hidelinks,bookmarksopen=false,linktoc=all]{hyperref}
+\setlength{\parskip}{1.5pt plus .5pt minus .5pt}
+\raggedbottom
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Microeconomics 2}}
+\fancyhead[R]{\small\hyperlink{bookcontents}{Contents}\quad /\quad Study notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{ink!76!black}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{ink!76!black}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{9mm}
+{\sffamily\bfseries\color{lagoon}BUSI50001\hfill 2026--27\par}
+\vspace{3mm}{\color{ink}\hrule height 1.1pt}
+\vspace*{19mm}
+{\fontsize{36}{40}\selectfont\bfseries\color{ink}Microeconomics 2\par}
+\vspace{3mm}{\Large Lectures, worked problems and past papers\par}
+\vspace{19mm}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ink!30] (0,0) -- (15.6,0);
+\draw[ink!30] (0,0) -- (0,4.2);
+\fill[lagoon!9] (0,3.9) -- (7.8,2) -- (0,0.1) -- cycle;
+\draw[ink, line width=1.3pt] (0,3.9) -- (15.6,.1);
+\draw[lagoon,line width=1.3pt] (0,.1) -- (15.6,3.9);
+\draw[ink!45,dashed] (0,2) -- (7.8,2) -- (7.8,0);
+\fill[ink] (7.8,2) circle(2.6pt);
+\end{tikzpicture}
+\vspace{15mm}
+{\large\bfseries\color{ink}Simultaneous games and oligopoly\par}
+\vspace{3mm}
+{\large Markets and prices\quad $\cdot$\quad Strategic interaction\quad $\cdot$\quad Information and incentives\par}
+\vfill
+{\color{lagoon}\hrule height 1pt}\vspace{3mm}
+{\small CITATION-FREE STUDY NOTES: content not independently fact-checked\par}
+\end{titlepage}
+\pagenumbering{roman}
+\hypertarget{bookcontents}{}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\section{Problem Set 3: Simultaneous games and oligopoly (29 October--12 November)}
+
+\label{problem set:3}
+
+\phantomsection\label{course:ps3}\par
+\Needspace{6\baselineskip}
+\subsection{PS3 Q1 --- Steroid incentives and a one-sided test}
+\noindent\textbf{Complete question.}\par
+
+1. Two stars, the 100-meter gold medallist and the 200-meter gold medallist, have agreed to a 150-meter duel. The athletes are equally strong. Before the race, each athlete decides whether or not to improve their performance by taking steroids. Each athlete’s payoff is 20 from winning the race, 10 from tying, and 0 from losing. Furthermore, each athlete’s utility of taking steroids is -6, in addition to the utility they get from winning the race.
+
+\textbf{(a)} Provide a careful description of this game in terms of players, actions, payoffs, and information.
+
+\textbf{(b)} Draw the payoff matrix for this game. Are there any dominated strategies?
+
+\textbf{(c)} What outcome do you expect to occur?
+
+\textbf{(d)} Suppose you are one of the competitors. Your opponent signs a contract committing them to a doping test after the race, implying they will be disqualified if they take steroids and you will therefore win. How should your decision change?
+
+\Needspace{6\baselineskip}
+\subsubsection{Supplied solution to PS3 Q1}
+\textbf{(a) Who chooses what, and when?} Call the medallists $A$ and $B$. Each chooses from $\{S,N\}$, where $S$ means taking steroids and $N$ means not taking them. Neither observes the other's action before choosing. The natural model is a simultaneous game: the payoff rules and equal initial abilities are known, but the rival's choice is not. Equal choices produce a tie; if exactly one athlete chooses $S$, that athlete wins. Deduct six from the race payoff of each athlete who chooses $S$.
+
+\textbf{(b) Payoffs and dominance.} Read $A$ across the columns and $B$ down the rows. Each cell gives $(u_A,u_B)$, in that order.
+\begin{center}
+\begin{tabular}{c|cc}
+ & $A:S$ & $A:N$ \\ \hline
+$B:S$ & $(4,4)$ & $(0,14)$ \\
+$B:N$ & $(14,0)$ & $(10,10)$
+\end{tabular}
+\end{center}
+\textbf{Tutorial 5 calculation.} Holding the opponent's action fixed, switching from $N$ to $S$ turns a tie into a win or a loss into a tie. Either change gains ten before the cost:
+\[
+ (20-6)-10=4,\qquad (10-6)-0=4.
+\]
+The gain is strictly positive in every column for $B$ and every row for $A$. Thus $S$ strictly dominates $N$ for each athlete.
+
+\textbf{(c) Outcome.} A Nash equilibrium requires each choice to be a best response to the other. Neither athlete will choose a strictly dominated action. The unique equilibrium is $(S,S)$, giving $(4,4)$.
+
+\textbf{Independent check.} This is a prisoner's dilemma: both prefer $(10,10)$, but neither would stick to $N$ against $N$. There is no mixed escape from the dilemma. Against \emph{any} probability distribution over the opponent's actions the expected gain from $S$ is still four.
+
+\Needspace{6\baselineskip}
+\textbf{(d) Supplied solution and Tutorial 5.} Only the opponent commits to testing. Expect that athlete to stay clean. Staying clean too would give you 10; taking steroids would give you 14. \textbf{Your equilibrium action does not change.} The opponent's changes, so you now win rather than tie. The supplied argument also appeals to the original dominance result to say that beliefs do not matter.
+
+\textbf{Independent qualification: the contract changes payoffs.} Let $A$ be you. Suppose the test is certain, disqualification gives $B$ the losing payoff before the cost of steroids, and you are not tested. If $B$ takes steroids, you win even if you stay clean. The new matrix, in the same order as before, is
+\begin{center}
+\begin{tabular}{c|cc}
+ & $A:S$ & $A:N$ \\ \hline
+$B:S$ & $(14,-6)$ & $(20,-6)$ \\
+$B:N$ & $(14,0)$ & $(10,10)$
+\end{tabular}
+\end{center}
+Now $B$ strictly prefers $N$, since $0>-6$ and $10>-6$. Against that action $A$ strictly prefers $S$. This proves the equilibrium prediction $(S,N)$ without claiming that $S$ still dominates for $A$. If you put probability $t$ on the tested opponent taking steroids, then
+\[
+ U_A(N)=10(1-t)+20t=10+10t,\qquad U_A(S)=14.
+\]
+You would prefer $N$ for $t>2/5$ and be indifferent at $t=2/5$. Rational play here implies $t=0$. Testing the other athlete removes their incentive, not yours.
+
+\Needspace{6\baselineskip}
+\subsection{PS3 Q2 --- Spring water, Cournot markups and exclusion}
+\noindent\textbf{Complete question.}\par
+
+2. The example Cournot used to introduce his model (in 1838) was of competing producers of spring water. Suppose there are two entrepreneurs who each have access to an identical spring. They each bottle the water from the spring at a marginal cost of £0.50 and then, the next morning, travel to the local market to sell it. There are no other water producers in the area. Each entrepreneur understands that they have one, identical, competitor, but they do not observe the quantity of water their competitor produces. The local town has a demand curve for water given by $D(p)=2p^{-4}$.
+
+\textbf{(a)} What markup and price do you expect to observe in this market in equilibrium?
+
+\textbf{(b)} How does consumer surplus in this market compare to (i) a monopoly, and (ii), perfect competition?
+
+\textbf{(c)} You are one of the two producers. You consider bribing the local health and safety inspector to shut down the competing spring well. What is the largest bribe you would be willing to pay?
+
+\Needspace{6\baselineskip}
+\subsubsection{Supplied solution to PS3 Q2}
+\textbf{(a) Quantity competition.} The producers commit to quantities before observing each other's output. Let $c=1/2$ be marginal cost and let $\delta=-pD'(p)/D(p)$ denote the \emph{absolute} elasticity of market demand. Here $D'(p)=-8p^{-5}$, so $\delta=4$. The supplied solution and Tutorial 5 use the symmetric two-firm Cournot rule for the price-to-cost ratio $\mu_C$:
+\[
+ \mu_C=\frac{2\delta}{2\delta-1}=\frac{2\times4}{2\times4-1}=\frac87,
+ \qquad p_C=c\mu_C=\frac12\frac87=\frac47\simeq 0.571429.
+\]
+A producer supplies only half of sales. Holding the rival's output fixed, a given price change alters the producer's residual demand by the same number of units as market demand, but by twice the percentage. Its residual elasticity at equilibrium is therefore eight. The greater elasticity limits its markup.
+
+\Needspace{6\baselineskip}
+\textbf{Independent derivation and optimality check.} Let $q_i$ be firm $i$'s output, $q_j$ the rival's output, $Q=q_i+q_j$ and $P(Q)=(2/Q)^{1/4}$ for $Q>0$. With zero profit from producing nothing and no fixed costs, firm $i$ solves
+\[
+ \max_{q_i\geq0}\ \pi_i(q_i,q_j)=\left[P(q_i+q_j)-\frac12\right]q_i.
+\]
+Write $s_i=q_i/Q$ for its market share. Selling another unit also reduces the price received for all $q_i$ existing units. Since $P'=-P/(4Q)$, the first-order condition at positive output is
+\[
+ P+q_iP'=\frac12
+ \quad\Longleftrightarrow\quad P\left(1-\frac{s_i}{4}\right)=\frac12.
+\]
+Both firms face the same price and cost, so if both produce they have equal shares. The second derivative is
+\[
+ 2P'+q_iP''=\frac{P}{Q}\left(-\frac12+\frac{5s_i}{16}\right)<0
+ \qquad (0\leq s_i\leq1).
+\]
+This makes the stationary point a global maximum. Joint zero output cannot persist: a small sale earns positive profit. A sole producer would charge the monopoly price, above marginal cost, so a second firm could profit by supplying a small amount. Hence both do produce and $s_i=1/2$. Substituting gives
+\[
+ Q_C=2\left(\frac74\right)^4=\frac{2401}{128},\qquad q_i=\frac{2401}{256}.
+\]
+The markup \emph{over cost} is $(p_C-c)/c=1/7\simeq14.29\%$; the Lerner index, the margin as a fraction of \emph{price}, is $(p_C-c)/p_C=1/8$. Neither is the ratio $8/7$ requested here.
+
+\Needspace{6\baselineskip}
+\textbf{(b) Supplied comparison.} Keep demand and cost fixed. Under monopoly $\mu_M=\delta/(\delta-1)=4/3$, so $p_M=2/3$. Under perfect competition $p_P=c=1/2$. Thus $p_M>p_C>p_P$. Demand slopes down: a fall in price increases consumer surplus, so $CS_M<CS_C<CS_P$.
+
+\textbf{Tutorial 5 ratios.} With market sales $y=D(p)$, consumer surplus is $py/(\delta-1)=2p^{-3}/3$. Price ratios alone therefore suffice:
+\[
+ \frac{CS_C}{CS_M}=\left(\frac{p_C}{p_M}\right)^{-3}
+ =\left(\frac{12}{14}\right)^{-3}=\frac{343}{216}\simeq1.59,
+ \qquad
+ \frac{CS_C}{CS_P}=\left(\frac87\right)^{-3}=\frac{343}{512}\simeq0.67.
+\]
+Cournot surplus is about $59\%$ \emph{higher than} monopoly surplus but only $67\%$ \emph{of} competitive surplus.
+
+\textbf{Independent levels check.} With no finite choke price, use the convergent area above price:
+\[
+ CS(p)=\int_p^\infty 2u^{-4}\,du
+ =\left[-\frac{2}{3u^3}\right]_p^\infty=\frac{2}{3p^3}=\frac{pD(p)}{3}.
+\]
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+ & Monopoly & Cournot duopoly & Perfect competition\\\midrule
+Price & $2/3$ & $4/7$ & $1/2$\\
+Total quantity & $81/8$ & $2401/128$ & $32$\\
+Consumer surplus & $9/4$ & $343/96$ & $16/3$\\
+Approximate surplus & £2.25 & £3.573 & £5.333\\\bottomrule
+\end{tabular}
+\end{center}
+
+\Needspace{6\baselineskip}
+\textbf{(c) Supplied solution: the private value of exclusion.} The most the producer would sacrifice is the extra profit from operating alone. Monopoly sales $y_M$ are \emph{all} demand, whereas the producer's Cournot sales $y_C$ are \emph{half} of demand. The solution and Tutorial 5 report approximately £1.68 and £0.66, hence £1.02. They express this gain as $1.55$ times current profit, a $55\%$ premium over simply taking the rival's sales.
+
+\textbf{Independent arithmetic check.} Retain the fractions until the end:
+\[
+\begin{aligned}
+ \pi_M&=\left(\frac23-\frac12\right)y_M
+ =\frac16\,2\left(\frac23\right)^{-4}=\frac{27}{16}=1.6875,\\
+ \pi_C&=\left(\frac47-\frac12\right)y_C
+ =\frac1{14}\,2\left(\frac47\right)^{-4}\frac12=\frac{343}{512}=0.669921875,\\
+ B_{\max}&=\pi_M-\pi_C=\frac{521}{512}=1.017578125,\qquad
+ \frac{B_{\max}}{\pi_C}=\frac{521}{343}\simeq1.519.
+\end{aligned}
+\]
+The value to the nearest penny is still \textbf{£1.02}. The quoted ratio uses truncated profits ($1.02/0.66\simeq1.55$). With exact inputs the premium is $178/343\simeq51.9\%$. Why is there a premium at all? Holding the price fixed at $4/7$ would double this firm's sales and profit, adding just $\pi_C$. Optimising the monopoly price adds another $\pi_M-2\pi_C$ because one owner now takes account of the price effect on \emph{all} output. This is a one-period private gain, not a welfare gain. A lasting closure would require the discounted difference in the two profit streams.
+
+\Needspace{6\baselineskip}
+\subsection{PS3 Q3 --- Bertrand prices, entry and the obligation to supply}
+\noindent\textbf{Complete question.}\par
+
+3. Two stores — M\&S and Waitrose — operate next door to one another and sell identical goods. Each store sets a price and then sells as many units as customers demand at a marginal cost of £1. Customers regard M\&S and Waitrose as perfect substitutes, and always buy from the store that sets a lower price. Their total demand is given by $D(p)=p^{-2}$. Neither store directly observes its competitors price, but instead forms an expectation about it.
+
+\textbf{(a)} Draw a graph showing M\&S’s best response to Waitrose and vice versa.
+
+\textbf{(b)} What is the (unique) Nash equilibrium of this game? What profits do M\&S and Waitrose make?
+
+\textbf{(c)} Two new, identical, firms — Tesco and Sainsbury’s, let’s say — consider entering. Entry is costless for these firms. How much would M\&S and Waitrose jointly be willing to pay them not to enter?
+
+\textbf{(d)} Now suppose M\&S and Waitrose do not have constant marginal cost, but instead have a cost function $c(y)=y^2$. How do your answers to (b) - (c) change?
+
+\Needspace{6\baselineskip}
+\subsubsection{Supplied solution to PS3 Q3}
+\textbf{(a) Best responses.} Let $A$ denote M\&S and $B$ Waitrose. Both choose prices without seeing the other's choice. As in the solution, assume that stores tied for the lowest price split demand equally. Higher-priced stores make no sales. The tie rule matters because the question specifies where customers shop only when prices differ.
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\begin{minipage}[c]{.47\linewidth}
+\centering\includegraphics[width=.95\linewidth]{figures/0a7027024a7ac12398aacdf8340571a0d8a393889c7743b6ced71d09fcc3ff95.png}\\[2pt]
+\small Supplied sketch: slight undercuts
+\end{minipage}\hfill
+\begin{minipage}[c]{.50\linewidth}
+\centering
+\resizebox{.95\linewidth}{!}{%
+\begin{tikzpicture}[x=1.8cm,y=1.8cm,>=stealth]
+\fill[blue!17] (0,0)--(0,3.1)--(1,3.1)--(1,1)--cycle;
+\fill[red!17] (0,0)--(3.1,0)--(3.1,1)--(1,1)--cycle;
+\draw[->] (0,0)--(3.42,0) node[right] {$p_B$};
+\draw[->] (0,0)--(0,3.42) node[above] {$p_A$};
+\draw[dashed,gray] (0,0)--(1,1);
+\draw[blue!80!black,thick,->] (1,1)--(1,3.1);
+\draw[red!80!black,thick,->] (1,1)--(3.1,1);
+\draw[blue!80!black,thick,->] (2,2)--(3.1,2);
+\draw[red!80!black,thick,->] (2,2)--(2,3.1);
+\draw[black,fill=white] (2,2) circle (2.4pt);
+\fill[black] (1,1) circle (2.4pt);
+\foreach \v in {1,2,3}{\draw (\v,0.03)--(\v,-0.03) node[below] {$\v$};\draw (0.03,\v)--(-0.03,\v) node[left] {$\v$};}
+\node[blue!80!black] at (.5,2.35) {$B_A$};
+\node[red!80!black] at (2.35,.5) {$B_B$};
+\end{tikzpicture}%
+}\\[2pt]
+\small Independent graph: exact maximisers
+\end{minipage}
+\par\smallskip\raggedright\small
+Blue: $A$'s responses to $p_B$ (horizontal axis). Red: $B$'s responses to $p_A$ (vertical axis). The shaded regions exclude the zero-price axes and the dashed diagonal. On the right, $(1,1)$ belongs to both sets; the open point $(2,2)$ belongs to neither.
+\end{minipage}\par
+
+\textbf{Supplied reasoning and Tutorial 6.} A store serving the entire market faces demand elasticity $\delta=2$ and unit cost $c=1$. Its monopoly price is $p^{m}=c\delta/(\delta-1)=2$. Read the blue responses for $A$ against a rival price $r=p_B$; exchange the labels for $B$.
+\begin{itemize}
+\item If $r>2$, ignore the rival and charge £2. This wins the market at the best full-market price.
+\item Above £1 and up to £2, the sloping line represents the incentive to charge \emph{just below} the rival's price rather than split demand.
+\item At $r=1$, matching or charging more earns zero, the most possible. This accounts for the vertical blue ray.
+\item At $0<r<1$, any sale would lose money. Charge strictly more than $r$ and sell nothing. This gives the blue area.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\textbf{Independent precision check: can one choose the smallest undercut?} For real prices $p,r>0$, the own-price payoff and the profit from capturing the market are
+\[
+ \pi(p,r)=\begin{cases}
+ f(p),&p<r,\\
+ f(p)/2,&p=r,\\
+ 0,&p>r,
+ \end{cases}
+ \qquad f(p)=\frac{p-1}{p^2},\quad f'(p)=\frac{2-p}{p^3}.
+\]
+If $1<r\leq2$, matching earns only half of $f(r)>0$. A sufficiently small undercut earns more; any particular undercut can be improved by raising $p$ a little while keeping $p<r$. Hence the supremum $f(r)$ is not attained. The exact best-response correspondence (the set of all prices attaining the maximum) in the right panel is
+\[
+ B_i(r)=\begin{cases}
+ (r,\infty),&0<r<1,\\
+ {[1,\infty)},&r=1,\\
+ \varnothing,&1<r\leq2,\\
+ \{2\},&r>2.
+ \end{cases}
+\]
+Thus $r-\varepsilon$ for a small $\varepsilon>0$ explains the \emph{incentive}, not a literal best response. A discrete price grid would be a different game.
+
+\Needspace{6\baselineskip}
+\textbf{(b) Supplied equilibrium.} The only intersection is $p_A=p_B=1$. Each store sells $D(1)/2=1/2$ and earns $(1-1)/2=0$.
+
+\textbf{Independent proof.} Below cost a seller can avoid a loss by pricing above its rival. If the lowest price exceeds cost, a nonseller can undercut profitably; at a tie above cost a small undercut gains almost twice the profit. If only one charges cost, it can raise its price slightly and still win. At $(1,1)$ raising price loses all sales and cutting price earns a loss. This rules out all other pure profiles without relying on the sloping lines.
+
+\textbf{Why mixing does not add a two-store equilibrium (independent).} A price below cost can only lose money or sell nothing. If either store put positive probability below cost, at least one would sometimes sell at a loss there and could replace those prices by £1. If one store sometimes charges above £1, the other can guarantee positive expected profit by quoting a price just above £1 that sometimes wins. It must then use only prices above £1, so both must earn positive expected profit.
+\begin{itemize}
+\item This bounds both price distributions above: even winning the entire market yields $f(p)\to0$ as $p\to\infty$. The two upper endpoints must coincide, say at $h$, since prices above the rival's upper endpoint never sell.
+\item If the rival puts no probability exactly at $h$, the probability of selling tends to zero as one's price approaches $h$. Prices sufficiently close to $h$ would then earn less than the positive equilibrium payoff. A best-response mixture could put no probability in that neighbourhood, contradicting the definition of $h$. So both must put probability at $h$.
+\item At $h$ each can only tie or lose. A small undercut turns the tie into a win with almost unchanged margin, which is strictly better. This contradiction leaves only $(1,1)$.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\textbf{(c) Supplied entry comparison.} With four identical firms, all quoting marginal cost remains an equilibrium. Profits were already zero and remain zero, so the incumbents would jointly pay \textbf{nothing} to prevent entry.
+
+\textbf{Independent qualification.} The transaction price is pinned down more tightly than every posted price. With four firms, any pure profile with at least two quoting £1 and the others quoting at least £1 also works. Nobody can win at a positive margin. A single lowest-price firm at £1 could profit by raising its price, so one is not enough.
+
+\Needspace{6\baselineskip}
+\subsubsection{Part (d): supplied solution when production is a choice}
+\textbf{Which model?} This extension is marked as more demanding than the expected examination standard. With $c(y)=y^2$, marginal cost $c'(y)=2y$ rises with output. The main solution and Tutorial 6 allow an undercutter to choose how much to supply, up to market demand, and a firm to cut back its output. They seek an equal-price, market-clearing outcome. In contrast, the appendix holds the firm to the question's obligation to meet demand. These assumptions give different answers.
+
+\textbf{Supplied marginal argument.} Suppose each firm charges $p$ and sells $y$.
+\begin{itemize}
+\item If $p>2y$, selling slightly more at almost the same price raises profit. A sufficiently small price cut makes those extra sales available. Ruling this out requires $p\leq2y$.
+\item If $p<2y$, cutting production saves more than the revenue lost. Ruling this out requires $p\geq2y$.
+\end{itemize}
+Together these give $p=2y$. A price setter effectively takes the common price as given when deciding how much to produce. With two firms,
+\[
+ p=2\left(\frac{p^{-2}}{2}\right)=p^{-2}
+ \quad\Longrightarrow\quad p=1,\quad y=\frac12,\quad
+ \pi=py-y^2=\frac12-\frac14=\frac14.
+\]
+Price equals marginal cost but exceeds average cost $y$. This is why marginal-cost pricing need not give zero profit.
+
+\textbf{Supplied entry calculation and Tutorial 6.} After both entrants arrive, each store serves a quarter of demand:
+\[
+ p=2\left(\frac{p^{-2}}4\right)\quad\Longrightarrow\quad p^3=\frac12,\qquad p\simeq0.8.
+\]
+At this rounded price the calculation is
+\[
+ \pi\simeq 0.8\left(\frac{0.8^{-2}}4\right)-\left(\frac{0.8^{-2}}4\right)^2\simeq0.16.
+\]
+Incumbents' combined profit falls from £0.50 to about £0.32. Using the rounded profits, each would therefore pay up to $0.25-0.16=0.09$, or \textbf{£0.18 jointly}. Total industry profit rises from £0.50 to about £0.64 on the same rounding convention.
+
+\Needspace{6\baselineskip}
+\textbf{Independent check of deviations and rounding.} Assume a higher price loses all sales, as in the comparison above. At any undercut $r<p$ and any feasible output $0\leq z\leq r^{-2}$,
+\[
+ rz-z^2=\frac{r^2}{4}-\left(z-\frac r2\right)^2\leq\frac{r^2}{4}<\frac{p^2}{4}.
+\]
+The last expression is exactly the profit at $y=p/2$; reducing output at $p$ cannot improve it either. This verifies the proposed outcome under these trading rules, without assuming how unmet orders would be reallocated in a different rationing model. For $n$ firms write $p_n=(2/n)^{1/3}$ and $y_n=p_n/2$. Then $\pi_n=p_n^2/4$ at this outcome.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}\toprule
+ & Two firms & Four firms\\\midrule
+Price & $1$ & $2^{-1/3}\simeq0.793701$\\
+Output per store & $1/2$ & $2^{-4/3}\simeq0.396850$\\
+Profit per store & $1/4$ & $2^{-8/3}\simeq0.157490$\\
+Incumbents' joint profit & $1/2$ & $2^{-5/3}\simeq0.314980$\\
+Industry profit & $1/2$ & $2^{-2/3}\simeq0.629961$\\\bottomrule
+\end{tabular}
+\end{center}
+The unrounded joint gain from preventing both entries is
+\[
+ 2\left(\frac14-2^{-8/3}\right)=\frac12-2^{-5/3}\simeq 0.185020.
+\]
+That is about £0.09251 each or £0.19 jointly if only the final total is rounded to the nearest penny. A willingness to pay is not a guarantee that the entrants would accept: together they would earn about £0.315 by entering.
+
+\textbf{Tutorial 6 contrast.} In the spring-water Cournot example, increasing the number $n$ of firms reduces the markup $n\delta/(n\delta-1)$, eroding industry profit. Here price already equals marginal cost. Smaller firms operate at lower average cost because of decreasing returns.
+\textbf{Independent check.} Splitting a given output $Q$ evenly costs $n(Q/n)^2=Q^2/n$. With this demand the actual industry profit $n p_n^2/4=2^{2/3}n^{1/3}/4$ increases even as each firm's profit falls.
+
+\Needspace{6\baselineskip}
+\subsubsection{Part (d): supplied appendix when the lowest price must serve all demand}
+\textbf{Why a tie?} Return to the original obligation to supply. If one store alone wins at price $p$, it sells $p^{-2}$ and earns $g(p)=p^{-1}-p^{-4}$. A loss can be avoided by quoting above the rival. A strictly profitable winner could be slightly undercut by the nonseller, which would then make positive profit. If the sole winner breaks even, $p=1$; it can raise its price a little without losing its lead and earn positive profit. Thus unequal prices cannot be a two-firm equilibrium.
+
+\textbf{Matching versus taking the whole market.} Here the appendix's subscripts $M$ and $U$ mean \emph{match} and \emph{undercut}. Match a common price $p$ and each sells half the market. Undercut to $r<p$ and the firm has to supply $r^{-2}$, approaching twice the matching output as $r$ rises to $p$:
+\[
+\begin{aligned}
+ y_M&=\tfrac12 p^{-2},& \pi_M&=py_M-y_M^2=\tfrac12p^{-1}-\tfrac14p^{-4},\\
+ y_U&=\lim_{r\uparrow p}r^{-2}=p^{-2},&
+ \pi_U&=\lim_{r\uparrow p}g(r)=p^{-1}-p^{-4}.
+\end{aligned}
+\]
+Raising price earns zero. The supplied appendix concludes that every common price in $[(1/2)^{1/3},(3/2)^{1/3}]$ is a Nash equilibrium. A small price cut forces a \emph{large} output change, so it may be unprofitable even if selling one extra unit would pay.
+
+\Needspace{6\baselineskip}
+\textbf{Independent correction and proof.} The appendix prints $0\leq\pi_M\leq\pi_U$ and describes a tiny undercut as best above the monopoly price. Neither statement gives the required test. Matching must beat or tie \emph{both} alternatives, so the necessary inequalities are $\pi_M\geq0$ and $\pi_M\geq\pi_U$. Multiplying by $4p^4>0$ gives
+\[
+\begin{aligned}
+ \pi_M\geq0 &\iff 2p^3-1\geq0 &&\iff p^3\geq\tfrac12,\\
+ \pi_M\geq\pi_U &\iff 2p^3-1\geq4p^3-4 &&\iff p^3\leq\tfrac32.
+\end{aligned}
+\]
+To prove sufficiency we must rule out \emph{every} lower price. Here $g'(r)=(4-r^3)/r^5$, so full-market profit rises until the monopoly price $4^{1/3}$ and falls thereafter. Above that price a rival can choose the monopoly price itself. Throughout the candidate interval $p^3\leq3/2<4$, however, $g(r)<g(p)$ for all $0<r<p$. The limiting comparison therefore suffices \emph{below} the monopoly price. Both endpoints are included: at the lower one matching earns zero; at the upper one the limiting undercut profit ties but no strict undercut improves on matching. The printed interval is correct.
+
+\Needspace{6\baselineskip}
+\textbf{Independent extension: entry under the obligation to supply.} If $n\geq2$ identical stores all quote $p$ and split demand equally, a store's matching profit is
+\[
+ \pi_n(p)=\frac{1}{np}-\frac{1}{n^2p^4}.
+\]
+Since a price rise loses all sales and a cut wins all demand, the two tests become
+\[
+\begin{aligned}
+ \pi_n(p)\geq0 &\iff np^3\geq1,\\
+ \pi_n(p)\geq g(p)&\iff np^3-1\geq n^2p^3-n^2\\
+ &\iff n(n-1)p^3\leq(n-1)(n+1).
+\end{aligned}
+\]
+Thus $n^{-1/3}\leq p\leq((n+1)/n)^{1/3}$. The upper bound again lies below $4^{1/3}$, so the same derivative check proves sufficiency. Moreover, if only $k<n$ stores shared the lowest price, non-negative profit would require $p^3\geq1/k$. A nonseller could join at that price and earn strictly positive profit since $p^3>1/(k+1)$. Hence these are all pure equilibria under equal splitting.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}\toprule
+ & Two firms & Four firms\\\midrule
+Common price & $[2^{-1/3},(3/2)^{1/3}]$ & $[4^{-1/3},(5/4)^{1/3}]$\\
+Approximate interval & $[0.793701,1.144714]$ & $[0.629961,1.077217]$\\
+Per-firm profit & $\pi_2(p)$ & $\pi_4(p)$\\\bottomrule
+\end{tabular}
+\end{center}
+If the selected prices are $p_2$ and $p_4$, the incumbents' joint gain from preventing both entries is $2[\pi_2(p_2)-\pi_4(p_4)]$. Only a positive gain justifies a positive payment. Selecting the lower endpoints gives zero profit in both markets and hence zero gain. Selecting $p_n=(2/n)^{1/3}$, which lies in each interval, recovers the earlier gain of about £0.185. \textbf{There is no single willingness to pay in the compulsory-supply game without an equilibrium selection rule.} The difference is whether the store can stop selling when its next unit would cost too much.
+\end{document}

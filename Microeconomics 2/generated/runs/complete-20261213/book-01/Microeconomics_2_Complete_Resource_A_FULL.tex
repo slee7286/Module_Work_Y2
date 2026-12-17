@@ -1,0 +1,255 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\usepackage{tikz,multirow}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{183B50}
+\definecolor{lagoon}{HTML}{087568}
+\usepackage[hidelinks,bookmarksopen=false,linktoc=all]{hyperref}
+\setlength{\parskip}{1.5pt plus .5pt minus .5pt}
+\raggedbottom
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Microeconomics 2}}
+\fancyhead[R]{\small\hyperlink{bookcontents}{Contents}\quad /\quad Study notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{ink!76!black}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{ink!76!black}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{9mm}
+{\sffamily\bfseries\color{lagoon}BUSI50001\hfill 2026--27\par}
+\vspace{3mm}{\color{ink}\hrule height 1.1pt}
+\vspace*{19mm}
+{\fontsize{36}{40}\selectfont\bfseries\color{ink}Microeconomics 2\par}
+\vspace{3mm}{\Large Lectures, worked problems and past papers\par}
+\vspace{19mm}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ink!30] (0,0) -- (15.6,0);
+\draw[ink!30] (0,0) -- (0,4.2);
+\fill[lagoon!9] (0,3.9) -- (7.8,2) -- (0,0.1) -- cycle;
+\draw[ink, line width=1.3pt] (0,3.9) -- (15.6,.1);
+\draw[lagoon,line width=1.3pt] (0,.1) -- (15.6,3.9);
+\draw[ink!45,dashed] (0,2) -- (7.8,2) -- (7.8,0);
+\fill[ink] (7.8,2) circle(2.6pt);
+\end{tikzpicture}
+\vspace{15mm}
+{\large\bfseries\color{ink}Sequential games, credibility and reputation\par}
+\vspace{3mm}
+{\large Markets and prices\quad $\cdot$\quad Strategic interaction\quad $\cdot$\quad Information and incentives\par}
+\vfill
+{\color{lagoon}\hrule height 1pt}\vspace{3mm}
+{\small FULL VERSION: source citations and review information included\par}
+\end{titlepage}
+\pagenumbering{roman}
+\hypertarget{bookcontents}{}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\section{Topic A: Sequential games, credibility and reputation (Lectures 4--5, 26 October and 2 November)}
+
+\label{topic:A}
+
+\phantomsection\label{course:entry}\par
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/Lecture 4.pdf}}{pp. 48--81}\sourcecite{\detokenize{source/lectures/2026-11-02_05/lecture_transcript_1.txt}}{lines 472--1284}\sourcecite{\detokenize{source/lectures/2026-11-02_05/lecture_transcript_2.txt}}{lines 516--1260}
+\Needspace{8\baselineskip}\subsection{Sequential games, complete plans and credibility}\label{W4-lecture-micro2-w04-sequential}
+\begin{itemize}
+\item A \textbf{sequential game} allows an action after observing another player's action. Threats, promises and punishments become possible, but a Nash equilibrium can prescribe an irrational action following a history that never occurs on its equilibrium path.
+\item A \textbf{strategy} is a complete contingent plan, specifying what a player would do at every decision point it could reach, including off-path points. An \textbf{outcome} is only the realised path/payoffs. Nash checks unilateral strategy changes from the initial situation; credibility also asks what is optimal after a particular history.
+\end{itemize}
+\Needspace{0.66\textheight}
+\textbf{Question/scenario --- supplied slides pp. 51--52.}
+Suppose John Lewis has a furniture store in Hammersmith. Ikea is considering entering the market, which involves a cost $F$. Apart from this entry cost, the two firms are identical. Observing Ikea's plans, John Lewis' CEO promises:
+\begin{quote}
+``If you enter, we're going to cut our prices until we're both making zero profits. Since you'll never recoup the cost of entering, you're better off not entering at all.''
+\end{quote}
+Players are Ikea (I) and John Lewis (J). Ikea chooses Enter or Stay Out; after observing entry, John Lewis chooses Accommodate or Price War. Payoffs, in order $(I,J)$, are $(0,\pi_M)$ if Ikea stays out, $(\pi_A-F,\pi_A)$ under entry/accommodation, and $(-F,0)$ under entry/war. Assume $\pi_A>F$.
+\par\textbf{Answer --- supplied lecturer reasoning (slides pp. 53--63), with the entry-cost assumption $F>0$ made explicit.}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small}]
+\node (I) at (0,0) {Ikea};\node (J) at (4,1) {John Lewis};
+\node (O) at (4,-1.3) {$(0,\pi_M)$};
+\node (W) at (8,2) {$(-F,0)$};\node (A) at (8,0) {$(\pi_A-F,\pi_A)$};
+\draw[->] (I)--node[above,sloped]{Enter}(J);
+\draw[->] (I)--node[below,sloped]{Stay Out}(O);
+\draw[->] (J)--node[above,sloped]{Price War}(W);
+\draw[->] (J)--node[below,sloped]{Accommodate}(A);
+\end{tikzpicture}
+\par\small Native extensive form; payoff order $(\text{Ikea},\text{John Lewis})$ throughout.
+\end{center}
+\begin{itemize}
+\item \textbf{Nash with an empty threat}: (Stay Out, War after entry). If Ikea deviates, it gets $-F<0$ instead of zero. If John Lewis changes its contingent action to accommodation, Ikea still stays out, so John Lewis still gets $\pi_M$. Neither has a strictly profitable unilateral deviation. Nash permits the unused threat.
+\item \textbf{Credibility}: conditional on actual entry, John Lewis prefers $\pi_A>0$ from accommodation to zero from war. The promise to fight is not credible without a commitment device. The entry fee is sunk when John Lewis acts; its existence does not make the war profitable to John Lewis.
+\item \textbf{Credible Nash}: (Enter, Accommodate). Ikea earns $\pi_A-F>0$; John Lewis chooses its more profitable continuation.
+\end{itemize}
+\sourceinfo{Slides pp. 48--60. The tree is reconstructed natively, not an original image. Changing the order of payoff entries between examples can create serious errors; the next example deliberately uses incumbent-first order to match its supplied tree.}
+
+\Needspace{6\baselineskip}\subsubsection{Subgames, subgame perfection and backward induction}\label{W4-lecture-micro2-w04-spe}
+\begin{itemize}
+\item A \textbf{node} is a point where a player acts. A \textbf{subgame} starts at a decision node that is a singleton information set and contains all its successors without cutting an information set. In a perfect-information tree each decision node starts a subgame. Terminal nodes need no further strategic choice.
+\item The entry tree has two nontrivial subgames: the whole game, and John Lewis' decision following entry. A \textbf{subgame-perfect equilibrium (SPE)} is a strategy profile whose restriction is a Nash equilibrium in \emph{every} subgame, including off-path subgames and the whole game.
+\item \textbf{Backward induction}: start at the last decision nodes, solve the continuation games, substitute their equilibrium payoffs into the preceding choices, and continue to the root. If a continuation has multiple equilibria or an actor is indifferent, retain all relevant choices; a single arbitrary branch need not enumerate all SPE.
+\item John Lewis accommodates in its last subgame. Ikea anticipates this and enters because $\pi_A-F>0$. The unique SPE here is (Enter, Accommodate); (Stay Out, War) fails the continuation test. If $\pi_A<F$, entry would not be profitable despite accommodation. If $\pi_A=F$, Ikea is indifferent, so uniqueness fails. These alternatives change the stated assumption.
+\item \textbf{Recap}: Nash allows a threat that is never tested. Subgame perfection tests the strategy wherever the game could actually arrive, so a threat must remain optimal when the threatened contingency occurs.
+\end{itemize}
+\sourceinfo{Slides pp. 59--65. The slides' informal subgame definition is expanded to the information-set restriction; backward induction applies directly to the finite perfect-information entry example. With imperfect information a simple node-by-node method does not by itself solve every game.}
+
+\Needspace{8\baselineskip}\subsection{Entry and reputation: the chain-store paradox}\label{W4-lecture-micro2-w04-chain}
+\textbf{Supplementary reputation material --- non-assessed.} The supplied Note 4 explicitly says its advanced reputation analysis will not be part of the assessment. It is preserved here to explain the written lecture's final section.
+\begin{itemize}
+\item Reputation is an incentive to sacrifice current payoff to influence others' future beliefs or actions. A chain might want a reputation for fighting entry; a financial adviser might want a reputation for serving clients. Nuclear deterrence is used as a contrasting example of wanting to appear willing to take costly actions. These are analogies, not proofs of equilibrium credibility.
+\end{itemize}
+\textbf{Question/scenario --- supplied slide p. 70.}
+Let's imagine that there are twenty Pret a Manger scattered throughout London. Each currently earns a monopoly profit equal to 5. Twenty independent, artisanal coffee shops, consider opening next door to each Pret. The independents will enter one after another. When each enters, Pret has a choice. Pret can play Accommodate or Price War. If Pret plays Accommodate, both Pret and the entrant receive a payoff of 1. If Pret plays Price War, both receive a payoff of $-1$.
+\par\textbf{Answer --- supplied lecturer backward induction (slides pp. 71--76).}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small}]
+\node (C) at (0,0) {Cafe};\node (P) at (3.5,1) {Pret};
+\node (O) at (3.5,-1) {$(5,0)$};
+\node (A) at (7,2) {$(1,1)$};\node (W) at (7,0) {$(-1,-1)$};
+\draw[->] (C)--node[above,sloped]{Enter}(P);
+\draw[->] (C)--node[below,sloped]{Out}(O);
+\draw[->] (P)--node[above,sloped]{Accommodate}(A);
+\draw[->] (P)--node[below,sloped]{War}(W);
+\end{tikzpicture}
+\par\small Native chain-store stage tree. Payoff order is now $(\text{Pret},\text{cafe})$, as on the supplied slides.
+\end{center}
+\begin{itemize}
+\item In the final round, Pret prefers accommodation ($1>-1$); the cafe prefers entry ($1>0$). The last-round outcome is entry/accommodation at every history.
+\item In the next-to-last round, the last-round continuation is fixed at the same equilibrium regardless of today's action. Fighting cannot improve that continuation, so Pret again accommodates and the cafe enters.
+\item Inductively, for any known finite number of rounds, all cafes enter and Pret accommodates at every history. For twenty branches, Pret receives $20\times1=20$, rather than the no-entry benchmark $20\times5=100$.
+\item Why not fight a few entrants to scare the rest? With common knowledge of these payoffs and rationality and a known final date, observing fighting does not reveal an unknown payoff type. The backward-induction continuation remains unchanged. The intuition that reputation can be valuable is not enough to overturn the complete-information finite-game logic.
+\item \textbf{Recap}: the final round contains no future reputation reward; once it is solved, the same logic unravels backward. To obtain a genuine reputation effect one must change the information or other assumptions, not simply assert that the incumbent has a reputation.
+\end{itemize}
+\sourceinfo{Slides pp. 66--76. Introductory slides suggest reputational concerns can make a threat credible; the chain-store paradox explains why finite complete information alone is insufficient. The following uncertainty model supplies the missing mechanism.}
+
+
+\Needspace{6\baselineskip}\subsubsection{Lecture 5 continuations of the same entry questions}
+\label{me2-w05-q-entry}\label{me2-w05-q-chain-store}
+
+The Lecture 5 questions ask whether the same Out/War entry plan is Nash and subgame perfect, then ask what happens in locations 20, 19 and all earlier locations. They refer to the complete scenarios and adjacent answers above rather than creating new questions. The incumbent's historical entry expenditure is already sunk; accommodation need not mean perfect collusion or half of monopoly profit.
+
+\sourceinfo{The repeated Lecture 5 definitions, entry matrix/tree, complete-information chain-store payoffs and backward-induction answers are semantically merged with Lecture 4 above. Lecture 4 supplied the written scenarios before Lecture 5 taught them orally. Payoff order remains explicit in each retained tree.}
+
+\Needspace{8\baselineskip}\subsection{Uncertainty and industrial commitment: oral intuition}
+\begin{itemize}
+\item \textbf{Normal/weak incumbent:} fighting yields $-1$, accommodation yields $1$. \textbf{Strong/committed incumbent:} fighting is preferred to accommodation; T2 illustrates a fighting payoff of $2$. The entrant still loses from being fought.
+\item Entrants have a \textbf{prior} probability of facing a strong type (illustratively 20\%, with 80\% normal), not knowledge of this particular incumbent's type. Observing a response changes their \textbf{posterior} belief.
+  \begin{itemize}
+  \item If the strong type always fights, accommodation reveals a normal type. Subsequent entrants then know there is no committed fighter to fear.
+  \item Observing fighting can raise the probability of a strong type. A normal type may rationally fight early to imitate that type and protect many remaining monopoly outlets.
+  \item As the horizon approaches, fewer outlets remain to benefit from deterrence. A normal type may cease fighting; a genuinely strong type still fights. Early challenges, a period of deterrence, and renewed late challenges are possible patterns, not an invariant prediction without parameters and an equilibrium specification.
+  \end{itemize}
+\item \textbf{Industrial intuition: commitment.} Excess steel capacity that must be kept hot, paid workers, or inventories of perishable goods requiring refrigeration can make using capacity in a price war relatively attractive. Keeping unused capacity also has costs. Investment can change later incremental payoffs and therefore credibility.
+  \begin{itemize}
+  \item The mere existence of sunk expenditure does not prove that fighting is profitable. Credibility requires comparing the actual continuation payoffs, including prices, variable costs and the alternative use of capacity.
+  \end{itemize}
+\end{itemize}
+
+\textbf{Updating scope.} A fight reveals no information if both types fight with probability one; accommodation reveals the normal type only if committed types never accommodate and the event has positive probability.
+
+\Needspace{8\baselineskip}\subsection{Supplementary Note 4: formal reputation analysis --- non-assessed}
+\textbf{Supplementary, not orally taught in the supplied Week 4 recordings.} The advanced formal model is explicitly non-assessed; Week 5 discusses the intuition, not the full Bayesian equilibrium.
+
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/Note 4.pdf}}{pp. 1--4}
+\Needspace{8\baselineskip}\subsection{Note 4: uncertainty makes reputation valuable (non-assessed)}\label{W4-lecture-micro2-w04-reputation}
+\begin{itemize}
+\item \textbf{Two-branch model}. Nature draws Pret's type once: Strong with prior probability $\theta$, Weak with probability $1-\theta$, where $0\leq\theta\leq1$. Pret knows its type; cafes do not. Cafe 1 chooses Enter/Out, Pret responds if necessary, then cafe 2 observes the first-round choices before choosing Enter/Out and facing Pret's response. Pret maximises its undiscounted sum of branch payoffs.
+\item Cafe payoff: Out $=0$, Enter/Accommodate $=1$, Enter/Fight $=-1$. Pret earns 5 without entry, 1 with accommodation, and either 2 (Strong) or $-1$ (Weak) with fighting. Payoff order $(\text{Pret},\text{cafe})$ makes Strong fight $(2,-1)$ and Weak fight $(-1,-1)$.
+\item With known type: Strong fights and deters both cafes; known Weak accommodates and both enter. With uncertain type, a Weak incumbent can imitate Strong to deter later entry. Only the long-lived Pret values that future reputation.
+\item \textbf{Equilibrium concept qualification}: hidden type requires strategies \emph{and beliefs}. Sequential rationality at information sets and Bayes-consistent updating on the path are needed; a perfect Bayesian assessment describes the proposed construction more precisely than subgame perfection alone. No unique complete equilibrium for every prior is asserted below.
+\end{itemize}
+\sourceinfo{Note 4 p. 1 and slides pp. 77--79. Note 4 calls its construction one possible subgame perfect equilibrium. The belief-based qualification is supplementary, preserves the provided strategies and does not pretend that ordinary SPE alone determines posterior beliefs.}
+
+\Needspace{6\baselineskip}\subsubsection{The conjectured seven-part strategy and its restrictions}
+\begin{enumerate}
+\item Cafe 1 always enters.
+\item Strong Pret always fights after cafe 1 enters.
+\item Weak Pret fights after cafe 1 enters with probability $x$ and accommodates with probability $1-x$.
+\item After observing first-round Fight, cafe 2 enters with probability $y$.
+\item After observing first-round Accommodate, cafe 2 always enters.
+\item Strong Pret fights if cafe 2 enters.
+\item Weak Pret accommodates if cafe 2 enters.
+\end{enumerate}
+\textbf{Worked derivation --- supplied Note 4, with explicit boundary and belief qualifications.}
+\begin{itemize}
+\item \textbf{Last-stage optimality}: Strong chooses Fight since $2>1$; Weak chooses Accommodate since $1>-1$. After first-round accommodation, Strong is ruled out on path (Strong never accommodates), so cafe 2 enters against Weak.
+\item \textbf{Weak Pret's first-stage indifference}. Given a first-round entrant, fighting gives
+\[
+ v_F=-1+y(1)+(1-y)5=4(1-y),
+ \qquad v_A=1+1=2.
+\]
+An interior mixing probability requires $v_F=v_A$, yielding $y=1/2$. The current loss from fighting rather than accommodating is 2, compensated by the chance of a future monopoly payoff rather than duopoly payoff.
+\item \textbf{Cafe 2's indifference after Fight}. Let $\phi=\Pr(S\mid F)$ be the posterior Strong probability. Since final-round Strong fights and Weak accommodates,
+\[
+ u_E=(-1)\phi+1(1-\phi)=1-2\phi,\qquad u_O=0.
+\]
+To rationalise $0<y<1$, require $\phi=1/2$. Out is not an action called Accommodate: that name belongs to Pret's choice.
+\item \textbf{Bayes' rule}, when $\Pr(F)>0$:
+\begin{align*}
+ \Pr(F)&=\theta+(1-\theta)x,\\
+ \phi=\Pr(S\mid F)&=\frac{\Pr(F\mid S)\Pr(S)}{\Pr(F)}
+ =\frac{\theta}{\theta+(1-\theta)x},\\
+ \phi=\tfrac12&\Longrightarrow x=\frac{\theta}{1-\theta}.
+\end{align*}
+This is a feasible probability only for $0\leq\theta\leq1/2$, but that is not yet enough for the seven-part construction.
+\item \textbf{Check cafe 1's entry condition}, which cannot be skipped:
+\begin{align*}
+ \pi_E&=-\theta+(1-\theta)\{-x+(1-x)\}\\
+ &=1-2\theta-2(1-\theta)x
+ =1-4\theta\geq0.
+\end{align*}
+Thus the proposed always-enter first cafe requires $\theta\leq1/4$. For $0<\theta<1/4$ it strictly wants to enter, and $0<x<1/3$. At $\theta=1/4$, cafe 1 is indifferent and can enter as conjectured, with $x=1/3$ and $y=1/2$.
+\item \textbf{Strong Pret's first-stage incentive}: fighting gives $2+2y+5(1-y)=7-3y$; deviating to accommodation reveals Weak under the specified beliefs and yields $1+2=3$. At $y=1/2$, fighting yields $5.5>3$, so Strong's prescribed action is optimal. On the path, cafe 2 enters with probability one after accommodation and one-half after fighting.
+\item \textbf{Complete the unused history}: if cafe 1 stays out, it conveys no private signal about Pret (the cafe has no type information), so retain prior $\theta$. For $0<\theta\leq1/4$, cafe 2 then enters since $1-2\theta>0$; Pret responds optimally by type. This supplies the otherwise unstated continuation plan without changing the on-path algebra.
+\item \textbf{Endpoint $\theta=0$}: $x=0$ and Fight has zero probability, so Bayes' fraction is $0/0$, not $1/2$. The on-path known-Weak outcome is entry/accommodation in both rounds. Do not use the interior posterior calculation at a zero-probability event without a separate off-path belief specification.
+\item \textbf{Numerical example --- independent illustration}. At $\theta=0.20$, $x=0.25$, $\Pr(F)=0.40$ and $\Pr(S\mid F)=0.50$. Cafe 1's entry payoff is $0.20$; Weak's Fight and Accommodate values both equal 2. Reputation makes occasional costly fighting rational for Weak, even though its last-round action is accommodation.
+\item \textbf{Recap}: observing a fight increases the probability that Pret is Strong. Cafe 2 must be just indifferent if it randomises; Weak must also be indifferent if it randomises. Those two indifference conditions determine $x$ and $y$, and the first cafe's participation condition supplies the stricter prior bound.
+\end{itemize}
+\sourceinfo{Note 4 pp. 2--4. The note's sentence about cafe 2 randomising between Enter and Accommodate is a naming error: its alternatives are Enter and Stay Out. The seven strategies are preserved in order. The explicit first-cafe-out continuation, Strong incentive calculation and endpoint qualification are supplementary completeness checks, not supplied written answers.}
+
+\Needspace{0.52\textheight}
+\Needspace{6\baselineskip}\subsubsection{What the reputation curve does and does not establish}\label{W4-lecture-micro2-w04-reputation-curve}
+\begin{center}
+\begin{tikzpicture}[x=10cm,y=3.6cm]
+\draw[->] (0,0)--(.58,0) node[right]{$\theta$};\draw[->] (0,0)--(0,1.14) node[above]{$x$};
+\draw[blue,thick,domain=0:.25,samples=60] plot (\x,{\x/(1-\x)});
+\draw[blue,dashed,domain=.25:.5,samples=60] plot (\x,{\x/(1-\x)});
+\draw[dotted] (.25,0)--(.25,.33333)--(0,.33333);
+\draw[dotted] (.5,0)--(.5,1)--(0,1);
+\node[below] at (.25,0) {$1/4$};\node[below] at (.5,0) {$1/2$};
+\node[left] at (0,.33333) {$1/3$};\node[left] at (0,1) {$1$};
+\end{tikzpicture}
+\par\small Solid: the always-enter-first-cafe construction's valid positive-prior range. Dashed: algebraic continuation of $x=\theta/(1-\theta)$, not the same equilibrium.
+\end{center}
+\begin{itemize}
+\item $x'(\theta)=1/(1-\theta)^2>0$ and $x''(\theta)=2/(1-\theta)^3>0$: fighting by Weak rises and is convex in the Strong prior within the derived range. Imitating Strong is more convincing when genuinely Strong types are more common.
+\item The source curve reaches $x=1$ at $\theta=1/2$. \textbf{Restriction}: for $\theta>1/4$, inserting this $x$ would give cafe 1 a negative entry payoff. It is therefore not an equilibrium with cafe 1 always entering. One cannot extend all seven strategies to $\theta=1/2$ merely because $x$ remains a probability.
+\item For $\theta>1/2$, the formula even exceeds one. The slide's intuition that sufficiently likely Strong types deter entry or make imitation attractive must not be read as a complete solution specifying unconditional fighting at every prior. If entry is deterred, fighting is an off-path action; the appropriate strategy/belief construction must be re-solved.
+\item More potential future entrants can raise the value of reputation; the two-cafe calculation above is not a proof of an explicit $N$-entrant probability formula. Keep the distinction between the qualitative slide insight and the solved two-cafe model.
+\end{itemize}
+\sourceinfo{Slides pp. 79--80 and Note 4 pp. 3--4. The source labels its entire curve an equilibrium probability and says that once half the population is Strong, Weak pretends every time. The clean qualification makes the first-cafe participation restriction visible. No unsupported equilibrium for the omitted prior regions is fabricated.}
+\end{document}

@@ -1,0 +1,617 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\usepackage{tikz,multirow}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{183B50}
+\definecolor{lagoon}{HTML}{087568}
+\usepackage[hidelinks,bookmarksopen=false,linktoc=all]{hyperref}
+\setlength{\parskip}{1.5pt plus .5pt minus .5pt}
+\raggedbottom
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Microeconomics 2}}
+\fancyhead[R]{\small\hyperlink{bookcontents}{Contents}\quad /\quad Study notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{ink!76!black}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{ink!76!black}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{9mm}
+{\sffamily\bfseries\color{lagoon}BUSI50001\hfill 2026--27\par}
+\vspace{3mm}{\color{ink}\hrule height 1.1pt}
+\vspace*{19mm}
+{\fontsize{36}{40}\selectfont\bfseries\color{ink}Microeconomics 2\par}
+\vspace{3mm}{\Large Lectures, worked problems and past papers\par}
+\vspace{19mm}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ink!30] (0,0) -- (15.6,0);
+\draw[ink!30] (0,0) -- (0,4.2);
+\fill[lagoon!9] (0,3.9) -- (7.8,2) -- (0,0.1) -- cycle;
+\draw[ink, line width=1.3pt] (0,3.9) -- (15.6,.1);
+\draw[lagoon,line width=1.3pt] (0,.1) -- (15.6,3.9);
+\draw[ink!45,dashed] (0,2) -- (7.8,2) -- (7.8,0);
+\fill[ink] (7.8,2) circle(2.6pt);
+\end{tikzpicture}
+\vspace{15mm}
+{\large\bfseries\color{ink}Moral hazard and incentive contracts\par}
+\vspace{3mm}
+{\large Markets and prices\quad $\cdot$\quad Strategic interaction\quad $\cdot$\quad Information and incentives\par}
+\vfill
+{\color{lagoon}\hrule height 1pt}\vspace{3mm}
+{\small CITATION-FREE STUDY NOTES: content not independently fact-checked\par}
+\end{titlepage}
+\pagenumbering{roman}
+\hypertarget{bookcontents}{}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\section{Lecture 9: Moral hazard and incentive contracts (30 November)}
+
+\label{lecture:9}
+
+\phantomsection\label{course:l9}\par
+\subsection{Hidden action after a contract is signed}
+
+A shareholder hires a manager. Sales depend partly on the manager's attention and partly on luck. The shareholder can promise a bonus for reaching a sales target, but cannot enforce a promise to pay for ``working hard''. How should the shareholder reward effort without making the manager bear too much risk?
+
+
+\begin{itemize}
+\item \textbf{Adverse selection: hidden information.} Nature chooses Smith's type before contracting. Smith knows it; Jones does not. A car seller knows quality better than a buyer, a worker knows productivity better than a prospective employer, or an insurance customer knows risk better than the insurer. An average premium may attract mainly high risks, forcing premiums up and further driving out low risks.
+\item \textbf{Signalling and screening: observable choices reveal a pre-existing type.}
+  \begin{itemize}
+  \item In signalling, the informed Smith acts before Jones makes a contract offer: education can influence the wage.
+  \item In screening, the less informed Jones designs the contract or menu first. Smith's observable response to the terms, such as the choice of insurance cover, helps distinguish types. The timing distinction concerns who sets the terms before the revealing action; the action need not alter the type.
+  \end{itemize}
+\item \textbf{Moral hazard: hidden action.} The parties can start equally informed. After they agree, Smith privately chooses an action that affects both payoffs. Full reimbursement can reduce the incentive to look after a car or take precautions against theft or a house fire. An accident alone cannot distinguish bad luck from reduced care.
+\end{itemize}
+
+
+\textbf{Identification example: seat belts.} Suppose belt wearers had more accidents. One explanation is selection: people who already know they are poor drivers are more likely to wear belts. Another is a change of behaviour: feeling protected induces some drivers to take greater risks. The former is hidden information; the latter is a hidden-action mechanism. An observed association would not by itself identify either explanation.
+
+
+\Needspace{6\baselineskip}
+\subsubsection{What can the principal enforce?}
+
+The \textbf{principal} $P$ delegates a task and can commit to payments conditional on a verifiable outcome. The \textbf{agent} $A$ has an informational advantage about a type, an action or circumstances affecting the task. Here the advantage concerns effort. Two distinct difficulties prevent an enforceable effort clause:
+\begin{itemize}
+\item $P$ may not observe whether $A$ spent five, ten or fifteen hours on the task.
+\item Even sitting beside $A$, $P$ may observe inattention but have no evidence that a court could use to distinguish shirking from concentration. Observation by a party is weaker than verification by a third party.
+\end{itemize}
+A contract therefore specifies payments $\{w_i\}_{i=1}^N$ for verifiable states $\{x_i\}_{i=1}^N$, not a payment conditional on the effort itself. Sales might be low, medium or high; selling a million units could trigger a bonus. For such a bonus to induce effort, effort must change the chance of earning it.
+
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.66\linewidth]{figures/f0d3ac355cc90d3e7e0c607f9587c7e199e1efc299abb7c393e3413bbc2fcfe5.png}\par
+{\small Timing of the principal--agent game. The rejection payoff $\hat u$ is the outside utility denoted $\bar u$ below.\par}
+\end{minipage}\par
+
+\begin{enumerate}
+\item $P$ offers a payment schedule. $A$ can reject, leaving $P$ with zero and $A$ with reservation utility $\bar u$, for example from self-employment or working elsewhere.
+\item Following acceptance, $A$ chooses effort in her own interest. Nature realises an outcome, the contract pays the associated wage and the parties receive their payoffs.
+\item Solve backwards: find what effort the contract induces, check whether the agent accepts on that basis, then choose the contract taking both decisions into account.
+\end{enumerate}
+
+
+\Needspace{6\baselineskip}
+\subsection{The principal's programme and the insurance benchmark}
+
+Let $e\in\mathcal E$ be feasible effort, $p_i(e)=\Pr(x=x_i\mid e)$ with $p_i(e)\ge0$ and $\sum_{i=1}^N p_i(e)=1$. Let $u$ be the agent's increasing utility of income, $v$ the disutility of effort and $B$ the principal's utility of net revenue. With output price normalised to one and wages the only monetary cost, the principal keeps $x_i-w_i$. For a fixed schedule $\mathbf w=(w_1,\ldots,w_N)$ the agent solves
+\[
+ \max_{\tilde e\in\mathcal E} V(\tilde e;\mathbf w),\qquad
+ V(\tilde e;\mathbf w)=\sum_{i=1}^N p_i(\tilde e)u(w_i)-v(\tilde e).
+\]
+\textbf{Notation correction.} The agent's effort is a \emph{maximiser}, not the maximised utility. The effort condition needs the $\arg\max$ operator; use membership if there are ties.
+
+
+With $\mathcal W$ the admissible wage domain, the general problem is
+\[
+\begin{aligned}
+ \max_{\mathbf w\in\mathcal W^N,\ e\in\mathcal E}\quad
+ &\sum_{i=1}^N p_i(e)B(x_i-w_i) \\
+ \text{subject to}\quad &\sum_{i=1}^N p_i(e)u(w_i)-v(e)\ge\bar u &&\text{(IR)},\\
+ &e\in\operatorname*{arg\,max}_{\tilde e\in\mathcal E}
+ \left\{\sum_{i=1}^N p_i(\tilde e)u(w_i)-v(\tilde e)\right\} &&\text{(IC)}.
+\end{aligned}
+\]
+\begin{itemize}
+\item \textbf{Participation or individual rationality (IR):} accepting and then acting optimally must do at least as well as rejecting.
+\item \textbf{Incentive compatibility (IC):} at the \emph{same} wage schedule, $V(e;\mathbf w)\ge V(\tilde e;\mathbf w)$ for every feasible deviation $\tilde e$. Writing $e$ among the principal's variables describes an intended outcome, not an instruction that the principal can impose. Weak implementation takes the intended action when the agent is indifferent.
+\item \textbf{Two effects of pay:} a higher payment directly reduces the principal's residual in that state. It also changes the return to effort and potentially the whole distribution of output. A contract must be evaluated at the induced distribution, not just at fixed probabilities.
+\end{itemize}
+
+
+\Needspace{6\baselineskip}
+\subsubsection{Verifiable effort and full insurance}
+
+Take $B(y)=y$ and $u'>0$, $u''<0$. A shareholder can diversify across many firms and may behave approximately as if risk neutral. The manager's salary may be her main source of income; random pay is costly to her. If effort is contractible, the principal can enforce a chosen $e$ directly. Only IR remains. The least costly way to deliver it is the constant wage
+\[
+ w^{\mathrm{FB}}(e)=u^{-1}\bigl(\bar u+v(e)\bigr).
+\]
+\textbf{Proof.} For any feasible wages, concavity and IR imply
+\[
+ u\!\left(\sum_{i=1}^N p_i(e)w_i\right)
+ \ge \sum_{i=1}^N p_i(e)u(w_i)\ge \bar u+v(e).
+\]
+So expected pay is at least $w^{\mathrm{FB}}(e)$. A flat wage attains this lower bound; strict concavity rules out any cheaper or equally cheap non-constant lottery across positive-probability states. The risk-neutral party bears the output risk because it costs less to insure the agent than to pay her a risk premium. This is the first-best benchmark before the hidden-action constraint is added.
+
+
+\Needspace{6\baselineskip}
+\subsection{Two effort levels: inducing work rather than shirking}
+
+\textbf{Question.} Suppose that effort can either be $e_L$ or $e_H$ where $e_L<e_H$. To simplify notation, let $p_i(e_L)=p_i^L$ and $p_i(e_H)=p_i^H$. What is the optimal contract when the principal is risk-neutral and the agent is risk-averse?
+
+\textbf{Lecturer's answer.} Write $v_j=v(e_j)$ for $j=L,H$ and $\Delta v=v_H-v_L>0$. First minimise the cost of implementing each effort; then compare the resulting profits and the option of not contracting. Two effort levels need not mean only two output states.
+\begin{itemize}
+\item \textbf{Low effort.} Pay $w_i=u^{-1}(\bar u+v_L)$ for every $i$. The utility of wages is independent of effort since either probability distribution sums to one. Lower effort costs less, so the agent voluntarily chooses $e_L$. The verifiable contract already satisfies IC.
+\item \textbf{High effort.} A constant wage cannot work: shirking saves $\Delta v$ without changing pay. Vary pay to reward states relatively more likely with $e_H$. This creates wage risk if both effort levels can generate the same states. Under strict risk aversion it raises the required expected wage above the fully insured benchmark.
+\end{itemize}
+This is the \textbf{incentives versus risk-sharing trade-off}. High effort can be worth implementing at full information and not worth implementing once the agent must be compensated for risk.
+
+
+\Needspace{6\baselineskip}
+\subsubsection{The high-effort contract and its Kuhn--Tucker conditions}
+
+With $e_H$ the target, write the two constraint surpluses as $I$ and $C$:
+\begin{align*}
+ \max_{\{w_i\}_{i=1}^N\in\mathcal W^N}\quad
+ &\sum_{i=1}^N p_i^H(x_i-w_i)\\
+ \text{subject to}\quad I(\mathbf w)&=\sum_{i=1}^N p_i^H u(w_i)-v_H-\bar u\ge0,\\
+ C(\mathbf w)&=\sum_{i=1}^N(p_i^H-p_i^L)u(w_i)-\Delta v\ge0.
+\end{align*}
+The latter subtracts the payoff from shirking, $\sum_i p_i^L u(w_i)-v_L$, from the payoff from working. If $p_i^H=p_i^L$ in every state, no output-contingent schedule can induce costly high effort. Otherwise, subject to feasibility, form
+\begin{align*}
+ \mathcal L={}&\sum_{i=1}^N p_i^H(x_i-w_i)
+ +\lambda\left[\sum_{i=1}^N p_i^H u(w_i)-v_H-\bar u\right]\\
+ &+\mu\left[\sum_{i=1}^N(p_i^H-p_i^L)u(w_i)-\Delta v\right].
+\end{align*}
+For an interior wage solution the Kuhn--Tucker conditions are
+\begin{align*}
+ -p_i^H+\lambda^*p_i^H u'(w_i^*)+\mu^*(p_i^H-p_i^L)u'(w_i^*)&=0\qquad (i=1,\ldots,N),\\
+ I(\mathbf w^*)\ge0,\quad C(\mathbf w^*)&\ge0,\\
+ \lambda^*\ge0,\quad\mu^*&\ge0,\\
+ \lambda^* I(\mathbf w^*)=0,\quad \mu^* C(\mathbf w^*)&=0.
+\end{align*}
+The last line is complementary slackness: a strictly slack constraint has a zero multiplier. A binding constraint need not have a strictly positive multiplier in every model.
+
+
+\Needspace{6\baselineskip}
+\textbf{Why both constraints bind here (supplementary proof).} Assume a feasible high-effort target, common positive support $p_i^H,p_i^L>0$, strictly concave increasing $u$ and interior transfers without a binding wage floor. Put $y_i=u(w_i)$ and $g=u^{-1}$. Since $g$ is increasing and strictly convex, the problem is minimisation of $\sum_i p_i^H g(y_i)$ subject to two linear inequalities in $\mathbf y$.
+\begin{itemize}
+\item If IR were slack, subtract a small common amount from each $y_i$. IC is unchanged because $\sum_i(p_i^H-p_i^L)=0$. All wages fall, contradicting optimality.
+\item If IC were slack, put $\bar y=\sum_i p_i^H y_i$ and replace $y_i$ by $(1-\eta)y_i+\eta\bar y$ for small $\eta>0$. This preserves the high-effort mean, so IR still holds. The utility difference $\sum_i(p_i^H-p_i^L)y_i$ is multiplied by $1-\eta$ and still covers $\Delta v$ for small enough $\eta$. Because constant pay cannot induce high effort, the $y_i$ differ. Strict convexity of $g$ makes this compression strictly cheaper.
+\end{itemize}
+Thus the principal pays exactly enough utility for acceptance and gives just enough dispersion for effort. This argument works in \emph{utility units}; subtracting the same money amount in every state need not preserve incentives under risk aversion. Risk neutrality or limited liability changes the conclusion. With common support and risk aversion, the non-constant high-effort wage costs strictly more in expectation than full insurance at the same effort, so the cost falls on the principal when IR binds.
+
+
+\Needspace{6\baselineskip}
+\subsubsection{Reward information about effort, not necessarily output rank}
+
+Divide the stationarity condition by $p_i^H u'(w_i^*)$:
+\[
+ \frac{1}{u'(w_i^*)}=\lambda^*+\mu^*\left(1-\frac{p_i^L}{p_i^H}\right)
+ =\lambda^*+\mu^*\left(1-\frac{1}{R_i}\right),\qquad R_i=\frac{p_i^H}{p_i^L}.
+\]
+Summing with weights $p_i^H$ gives $\lambda^*=\sum_i p_i^H/u'(w_i^*)>0$. If $\mu^*=0$, marginal utilities would be equal, wages constant and IC violated. Thus $\mu^*>0$. The right side rises with $R_i$ and the left rises with $w_i^*$ because $u''<0$. Hence \textbf{wages increase with the likelihood ratio}.
+
+
+\begin{itemize}
+\item A state almost impossible under low effort but quite possible under high effort has a large $R_i$ and merits a reward. The reverse gives a ratio near zero. Ratios can range from zero to infinity in limiting cases, not just from zero to one. If a state has zero probability under both efforts it conveys nothing and can be omitted.
+\item \textbf{Likelihood is not posterior probability.} For illustration, with a prior probability $\pi\in(0,1)$ on high effort, posterior odds would be $R_i\pi/(1-\pi)$. The wage result needs the two conditional distributions, not a prior over an agent's chosen action.
+\end{itemize}
+
+
+\Needspace{6\baselineskip}
+\textbf{Question.} If the outcomes are such that $x_1<\cdots<x_N$, must it be the case that $w_1<\cdots<w_N$? In other words, does the optimal contract for implementing $e_H$ pay a higher wage for higher outcomes?
+
+\textbf{Lecturer's answer.} Not in general. Under the interior assumptions just used, strict wage ordering holds if and only if
+\[
+ \frac{p_1^H}{p_1^L}<\cdots<\frac{p_N^H}{p_N^L}.
+\]
+This is the strict monotone likelihood ratio property. Some distributions satisfy it, but a very high output can reflect luck more than effort. The wage schedule can rise, fall and rise again if the ratios do. Equal ratios imply equal optimal pay in this case.
+
+
+\Needspace{7\baselineskip}
+\subsection{Worked contract with two outcomes}
+
+\textbf{Exercise.} Assume $p_2^H=2/3$, $p_2^L=1/3$, $v_L=0$, $v_H=10$, $x_2=100$, $x_1=10$, $\bar u=0$, $U(w)=w$ (key). Find the contracts inducing high and low effort under full information and compare the principal's expected payoffs. Consider now asymmetric information: find the contracts inducing low and high effort and determine which the principal prefers. If instead $U(w)=\sqrt w$, the agent is risk averse. What do you find?
+
+
+\textbf{Supplied worked answer: linear utility.} Both parties are risk neutral. Start with the whole output distribution; the effort costs are not output values.
+\[
+\begin{array}{c|ccc|l}
+ &\Pr(x=10)&\Pr(x=100)&v&\mathbb E[x\mid e]\\ \hline
+ e_H&1/3&2/3&10&(10+2\cdot100)/3=70\\
+ e_L&2/3&1/3&0 &(2\cdot10+100)/3=40
+\end{array}
+\]
+\begin{enumerate}
+\item With enforceable high effort a constant wage satisfying $w-v_H=0$ is $w_H^*=10$.
+\item With enforceable low effort, $w-v_L=0$ gives $w_L^*=0$.
+\item Profit is $70-10=60$ under high effort against $40-0=40$ under low effort, so implement high effort.
+\item If effort is hidden, a constant wage of zero still implements low effort.
+\item For hidden high effort take IR and IC at equality to find one least-cost contract:
+\begin{align*}
+ \text{IR:}\quad p_2^H w_2+p_1^H w_1-v_H&=0,\\
+ \text{IC:}\quad p_2^H w_2+p_1^H w_1-v_H&=p_2^L w_2+p_1^L w_1-v_L.
+\end{align*}
+Using $p_1^j=1-p_2^j$ for $j=L,H$, IC becomes
+\[
+ (p_2^H-p_2^L)(w_2-w_1)=v_H-v_L
+ \quad\Longrightarrow\quad w_2-w_1=\frac{10}{1/3}=30.
+\]
+Substitute $w_2=w_1+30$ into IR:
+\[
+ \tfrac23(w_1+30)+\tfrac13 w_1=10
+ \quad\Longrightarrow\quad w_1=-10,\quad w_2=20.
+\]
+Expected pay is $\tfrac23(20)+\tfrac13(-10)=10$. Shirking gives $\tfrac13(20)+\tfrac23(-10)=0$, the same net utility as working. High effort is a best response and profit is still $60$.
+\end{enumerate}
+
+
+\textbf{Qualification and check.} Output must be observable for these transfers; it is \emph{effort}, not output, that is hidden. The negative wage means the agent pays the principal in the bad state. With no wealth restriction and linear utility, only expected pay matters. A spread $s\ge30$ with $w_1=10-2s/3$, $w_2=10+s/3$ keeps IR binding and implements high effort, strictly if $s>30$. Thus the displayed contract is not unique. An alternative is to sell the project for $60$: the agent keeps $x-60$, i.e. $-50$ or $40$, and chooses the surplus-maximising effort. This gives the same expected net payoff but stronger incentives. A prohibition on negative transfers would change the problem.
+
+
+\Needspace{6\baselineskip}
+\textbf{Independent solution to the square-root extension.} Keep the stated costs in utility units, take $w_i\ge0$ and set $y_i=\sqrt{w_i}$. Changing $U$ changes both risk attitudes and the money needed to cover the given effort cost.
+\begin{itemize}
+\item \textbf{Verifiable effort.} Full insurance requires $\sqrt{w_H}=10$ or $w_H=100$, versus $w_L=0$. High effort already gives profit $70-100=-30$ against $40$ for low effort.
+\item \textbf{Hidden high effort.} IR and IC require, respectively,
+\[
+ \frac{2y_2+y_1}{3}\ge10,\qquad
+ \frac{y_2-y_1}{3}\ge10.
+\]
+Binding both would give $y_1=-10$, impossible for a square root. In fact IC gives $y_2\ge y_1+30$ with $y_1\ge0$, so IR is automatically slack. Minimise $(2y_2^2+y_1^2)/3$ by taking $y_1=0$, $y_2=30$. The wages are $(0,900)$, expected pay is $600$ and utility net of effort is $20-10=10$. Profit is $70-600=-530$.
+\item \textbf{Choice.} The zero wage still induces low effort for profit $40$, so the principal chooses it in both regimes. The high-effort comparison is conditional on trying to implement $e_H$. It illustrates why simply declaring both constraints binding can fail at a boundary; squaring a negative candidate for $\sqrt{w_1}$ would not solve the original equations.
+\end{itemize}
+
+
+\Needspace{6\baselineskip}
+\subsection{Continuous effort, noisy output and linear incentives}
+
+A seller can work harder to sell ice cream, but sunny weather also raises sales. How strongly should pay respond to a noisy measure of work? A tractable model used in finance and contract theory makes both effort and output continuous:
+\[
+ a\in[0,\infty),\qquad x=a+\epsilon,\qquad \epsilon\sim N(0,\sigma^2),\qquad w=\alpha+\beta x.
+\]
+Effort is chosen before the shock. Conditional on $a$, mean output is $a$ and its variance is $\sigma^2$. A small variance means that output is a precise signal. A large variance makes it difficult to distinguish effort from luck. Restricting the risk-neutral principal to linear contracts is an assumption, not a consequence of the general likelihood ratio result.
+
+
+\begin{itemize}
+\item $\alpha$ is fixed pay; $\beta$ is the \emph{power} of incentives. A fixed salary ($\beta=0$) insures the agent completely but gives no return to extra output. A small positive $\beta$ gives weak incentives. At $\beta=1$ the agent keeps every extra unit produced, including the full effect of luck.
+\item Expected profit is
+\[
+ \mathbb E[x-w\mid a]=\mathbb E[a+\epsilon-\alpha-\beta(a+\epsilon)\mid a]=(1-\beta)a-\alpha.
+\]
+The wage has mean $\alpha+\beta a$ and variance $\beta^2\sigma^2$, since only $\beta\epsilon$ is random.
+\item The agent incurs monetary effort cost $a^2/2$ and has \textbf{constant absolute risk aversion} (CARA):
+\[
+ u(w,a)=-\exp\!\left[-r\left(w-\tfrac12a^2\right)\right],\qquad r>0.
+\]
+Writing $Y=w-a^2/2$ and $U(Y)=-\exp(-rY)$ gives $U'=r\exp(-rY)>0$, $U''=-r^2\exp(-rY)<0$ and $-U''/U'=r$. A given monetary gamble thus faces the same absolute risk aversion at different wealth levels. Concavity alone would not imply this.
+\end{itemize}
+
+
+\Needspace{6\baselineskip}
+\subsubsection{Converting the lottery into a certainty equivalent}
+
+The certainty equivalent $CE$ is the \emph{sure net income} giving the same utility as the risky contract: $U(CE)=\mathbb E[U(Y)\mid a]$. Graphically, for a 50:50 lottery average the two utilities, then read the associated sure income off the concave utility curve. The gap between mean income and that sure income is the risk premium. The certainty equivalent is measured in money, not utility.
+
+
+\textbf{Supplementary derivation.} Put $m_Y=\alpha+\beta a-a^2/2$. Then $Y=m_Y+\beta\epsilon$. For a zero-mean normal shock, $\mathbb E[\exp(t\epsilon)]=\exp(t^2\sigma^2/2)$: completing the square gives
+\[
+ tz-\frac{z^2}{2\sigma^2}=-\frac{(z-t\sigma^2)^2}{2\sigma^2}+\frac{t^2\sigma^2}{2},
+\]
+so the remaining shifted normal density integrates to one. Taking $t=-r\beta$,
+\begin{align*}
+ \mathbb E[U(Y)\mid a]&=-\exp(-rm_Y)\,\mathbb E[\exp(-r\beta\epsilon)]\\
+ &=-\exp\!\left[-r\left(m_Y-\tfrac{r}{2}\beta^2\sigma^2\right)\right],\\
+ CE(a;\alpha,\beta)&=\alpha+\beta a-\tfrac12 a^2-\tfrac r2\beta^2\sigma^2.
+\end{align*}
+Thus subtract the effort cost and a risk premium of half the wage variance times absolute risk aversion. The premium rises quadratically with the incentive slope. This exact expression uses both the exponential utility and the normal risk. Since $U$ is increasing, maximising $CE$ and maximising expected utility give the same effort. Define $\bar w$ by $-\exp(-r\bar w)=\bar u$ for $\bar u<0$; IR is simply $CE\ge\bar w$.
+
+
+\Needspace{6\baselineskip}
+\subsubsection{First best: enforce the effort and insure the agent}
+
+For each enforceable $a$, solve
+\[
+ \max_{\alpha,\beta\in\mathbb R}\{(1-\beta)a-\alpha\}
+ \quad\text{subject to}\quad
+ \alpha+\beta a-\tfrac12a^2-\tfrac r2\beta^2\sigma^2\ge\bar w.
+\]
+Reducing $\alpha$ until IR binds gives
+\[
+ \alpha=\bar w-\beta a+\tfrac12a^2+\tfrac r2\beta^2\sigma^2,
+ \qquad \Pi=a-\tfrac12a^2-\bar w-\tfrac r2\beta^2\sigma^2.
+\]
+Without a need to induce effort, performance pay only adds a risk premium. Choose $\beta^{\mathrm{FB}}=0$, hence $\alpha=\bar w+a^2/2$. Now maximise $a-a^2/2-\bar w$ over $a\ge0$. The derivative $1-a$ vanishes at $a^{\mathrm{FB}}=1$ and the second derivative is $-1$. Expected marginal product equals marginal effort cost. The fixed wage is $\bar w+1/2$ and profit is $1/2-\bar w$. It is \emph{effort} that equals one in the first best, not the pay slope.
+
+
+\Needspace{6\baselineskip}
+\subsubsection{Second best: the slope must induce effort}
+
+When effort is non-verifiable the principal solves
+\[
+\begin{aligned}
+ \max_{\alpha,\beta\in\mathbb R,\ a\ge0}\quad &(1-\beta)a-\alpha\\
+ \text{subject to}\quad &\alpha+\beta a-\tfrac r2\beta^2\sigma^2-\tfrac12a^2\ge\bar w,\\
+ &a\in\operatorname*{arg\,max}_{\tilde a\ge0}
+ \left\{\alpha+\beta\tilde a-\tfrac r2\beta^2\sigma^2-\tfrac12\tilde a^2\right\}.
+\end{aligned}
+\]
+The agent's first-order condition is $\beta-\tilde a=0$ with second derivative $-1$. Thus $a=\max\{0,\beta\}$. Negative slopes cannot improve on a flat wage: they induce zero effort and may add risk. For $\beta\ge0$ use $a=\beta$ in both the objective and IR:
+\[
+ \max_{\alpha\in\mathbb R,\ \beta\ge0}\{\beta(1-\beta)-\alpha\}
+ \quad\text{subject to}\quad
+ \alpha+\beta^2-\tfrac r2\beta^2\sigma^2-\tfrac12\beta^2\ge\bar w.
+\]
+Because $\alpha$ does not affect effort, the principal again sets it to make IR bind. Substitution gives
+\begin{align*}
+ \alpha(\beta)&=\bar w+\tfrac12(r\sigma^2-1)\beta^2,\\
+ \Pi(\beta)&=\beta-\tfrac12(1+r\sigma^2)\beta^2-\bar w,\\
+ \Pi'(\beta)&=1-(1+r\sigma^2)\beta,\qquad \Pi''(\beta)=-(1+r\sigma^2)<0,\\
+ a^*=\beta^*&=\frac{1}{1+r\sigma^2},\qquad
+ \alpha^*=\bar w+\frac{r\sigma^2-1}{2(1+r\sigma^2)^2}.
+\end{align*}
+The slope determines effort and risk; the fixed component divides the resulting surplus. Conditional on contracting, profit is $1/[2(1+r\sigma^2)]-\bar w$, to be compared with zero if the principal can decline to hire.
+
+
+\Needspace{6\baselineskip}
+\subsubsection{Two inefficiencies and the strength of incentives}
+
+\begin{itemize}
+\item If $r>0$ and $\sigma^2>0$, $0<\beta^*<1$. \textbf{Risk sharing is inefficient}: a risk-averse agent bears wage risk. \textbf{Effort is inefficient}: $a^*<1$. At any induced $a=\beta$, the profit loss relative to first best is
+\[
+ \bigl(\tfrac12-\bar w\bigr)-\Pi(\beta)=
+ \underbrace{\tfrac12(1-\beta)^2}_{\text{lost productive surplus}}
+ +\underbrace{\tfrac r2\beta^2\sigma^2}_{\text{risk premium}}.
+\]
+\item The comparative statics are
+\[
+ \frac{\partial\beta^*}{\partial r}=-\frac{\sigma^2}{(1+r\sigma^2)^2},\qquad
+ \frac{\partial\beta^*}{\partial\sigma^2}=-\frac{r}{(1+r\sigma^2)^2}.
+\]
+A more risk-averse agent needs more compensation for a given lottery. A noisier measure creates a larger lottery for a given slope. Either makes strong performance incentives more expensive, even if the other factor is modest.
+\item At $\sigma^2=0$ output reveals effort exactly. In the risk-neutral limit $r\to0$ the premium also vanishes. Either way $\beta^*\to1$ and efficient effort can be induced. Interpret $r=0$ via the certainty equivalent or a normalised utility limit, not literal substitution into $-\exp(-rY)$, which would be constant.
+\end{itemize}
+
+
+\Needspace{6\baselineskip}
+\subsection{The value of additional information}
+
+\textbf{Question.} Should the principal include all available information about effort in the optimal contract? Consider the number and quality of legal cases a lawyer writes, the number of trips to the office café, the pages of legal briefings written and the pages printed.
+
+\textbf{Lecturer's answer: Holmström's Informativeness Principle.} In the single-action model, use a contractible variable when it supplies information about effort \emph{conditional on what is already observed}. A variable need not be a valuable output in its own right. Seeing an extra variable is harmless if it can be ignored; requiring pay to vary with an irrelevant one can be costly.
+\begin{itemize}
+\item \textbf{Potentially informative.} The number and quality of cases are direct measures of performance. Café visits might indicate time away from work, but the lawyer might work on cases there. Their incremental information, and even the direction of the relationship, require evidence. Customer satisfaction and digital records face the same test.
+\item \textbf{Redundant.} If every written page is printed once, printouts duplicate the page count. Perfect correlation with an existing measure adds nothing. A printer breakdown can introduce noise without adding information about effort.
+\item \textbf{Pure noise or a control for luck?} Weather unrelated to the work or its measurement would only increase risk if added to pay. By contrast, weather can help interpret ice-cream sales. If $x=a+z+\epsilon$ and $z$ is the observable weather effect, conditioning pay on $x-z$ filters out luck even though the seller cannot control $z$.
+\end{itemize}
+
+
+\textbf{Supplementary link to the likelihood ratio.} For two actions and positive joint probabilities, a signal $y$ alongside $x$ gives
+\[
+ \frac{\Pr(x,y\mid e_H)}{\Pr(x,y\mid e_L)}=
+ \frac{\Pr(x\mid e_H)}{\Pr(x\mid e_L)}
+ \frac{\Pr(y\mid x,e_H)}{\Pr(y\mid x,e_L)}.
+\]
+If the last factor is always one, adding $y$ does not change the evidence about effort. Otherwise two identical outputs may warrant different rewards. This explains why raw correlation with output is not the criterion.
+
+
+\Needspace{6\baselineskip}
+\subsection{Multitasking: when a bonus diverts effort}
+
+A university values both research and teaching. Suppose publication in a leading journal such as \emph{Econometrica} or \emph{Nature} is relatively easy to verify. A bonus of \$10,000 per such paper is easy to specify. Teaching quality is harder to capture: learning need not coincide with satisfaction scores or exam success. Reward publications alone and a lecturer may cut class preparation. The problem is the allocation of attention, not just its total amount.
+
+
+\begin{itemize}
+\item \textbf{Quantity versus quality.} Rewarding NHS waiting-list reductions can shorten the measured queue while drawing resources from other aspects of patient care. A taxi driver paid for rides in someone else's car may neglect maintenance. Similar choices arise between customers or regions. Even if some performance up to a target is worth rewarding, further rewards can displace more valuable work.
+\item \textbf{Job design.} Where tasks can be reassigned, grouping readily measured activities together can allow strong incentives for those jobs, with weaker incentives for jobs made up of difficult-to-measure activities. Mixing one of each into every job can spread the constraint to every worker. This argument holds other advantages of combining tasks fixed.
+\end{itemize}
+
+
+\Needspace{6\baselineskip}
+\subsubsection{The agent's allocation across two tasks}
+
+Let $x_i=a_i+\epsilon_i$ with $\epsilon_i\sim N(0,\sigma_i^2)$ for $i=1,2$. A larger $\sigma_i^2$ means a less precise performance measure. Take the shocks to be independent, as required for the simple additive risk calculation under independent normal risks. The risk-neutral principal offers
+\[
+ w=\alpha+\beta_1x_1+\beta_2x_2,\qquad
+ c(a_1,a_2)=\tfrac12 a_1^2+\tfrac12 a_2^2+\delta a_1a_2,\quad 0\le\delta<1.
+\]
+The restriction is on the interaction coefficient $\delta$, not on a random shock $\epsilon_i$. With $\delta>0$, the marginal costs are $a_1+\delta a_2$ and $a_2+\delta a_1$. Eleven hours already spent on one task can make a twelfth hour on the other task especially costly. The tasks compete for effort because the cross-partial of \emph{cost} is positive. At $\delta=0$ their costs are independent.
+
+
+For a CARA agent the certainty equivalent to maximise is
+\[
+ \alpha+\beta_1a_1-\tfrac r2\beta_1^2\sigma_1^2
+ +\beta_2a_2-\tfrac r2\beta_2^2\sigma_2^2
+ -\tfrac12 a_1^2-\tfrac12 a_2^2-\delta a_1a_2.
+\]
+With correlated, jointly normal shocks one would also subtract $r\beta_1\beta_2\operatorname{Cov}(\epsilon_1,\epsilon_2)$. For the independent case, the interior first-order conditions and their solution are
+\begin{align*}
+ \beta_1-a_1^*-\delta a_2^*&=0,&\beta_2-a_2^*-\delta a_1^*&=0,\\
+ (1-\delta^2)a_1^*&=\beta_1-\delta\beta_2,& (1-\delta^2)a_2^*&=\beta_2-\delta\beta_1,\\
+ a_1^*&=\frac{\beta_1-\delta\beta_2}{1-\delta^2},&
+ a_2^*&=\frac{\beta_2-\delta\beta_1}{1-\delta^2}.
+\end{align*}
+For example substitute $a_2^*=\beta_2-\delta a_1^*$ in the first equation. The cost Hessian has leading minor $1$ and determinant $1-\delta^2>0$, so the objective is strictly concave. To motivate task 1, raise $\beta_1$ directly or, for $\delta>0$, lower $\beta_2$ and reduce the opportunity cost of working on task 1. The same reasoning applies with the tasks exchanged.
+
+
+\Needspace{6\baselineskip}
+\subsubsection{Optimal slopes and a sign correction}
+
+\textbf{Stated formula and consistency check.} Put $s_i=r\sigma_i^2$ and
+\[
+ D=1+s_1+s_2+(1-\delta^2)s_1s_2.
+\]
+The displayed two-task formulas give
+\[
+ \beta_1^{\mathrm{printed}}=\frac{1-(1-\delta)s_2}{D},\qquad
+ \beta_2^{\mathrm{printed}}=\frac{1-(1-\delta)s_1}{D}.
+\]
+The minus signs conflict with the stated independent-task case. At $\delta=0$, $D=(1+s_1)(1+s_2)$; the first numerator would be $1-s_2$ rather than the $1+s_2$ needed for cancellation. For example, at $s_1=s_2=1$ this would give two zero slopes instead of two halves.
+
+
+\textbf{Independent derivation of the correction.} Give each output unit value one, so expected gross revenue is $a_1+a_2$. Use unrestricted fixed transfers, the independent shocks above and the interior effort response. Write column vectors $a=(a_1,a_2)^\top$, $\beta=(\beta_1,\beta_2)^\top$, $\mathbf 1=(1,1)^\top$ and
+\[
+ K=\begin{pmatrix}1&\delta\\ \delta&1\end{pmatrix},\qquad
+ S=\begin{pmatrix}s_1&0\\0&s_2\end{pmatrix}.
+\]
+IC gives $Ka=\beta$; effort costs $a^\top Ka/2$. At binding IR,
+\[
+ \alpha=\bar w-\beta^\top a+\tfrac12a^\top Ka+\tfrac12\beta^\top S\beta.
+\]
+Subtract expected pay from revenue and substitute $a=K^{-1}\beta$:
+\[
+ \max_{\beta\in\mathbb R^2}\left\{
+ \mathbf 1^\top K^{-1}\beta-\tfrac12\beta^\top K^{-1}\beta
+ -\tfrac12\beta^\top S\beta-\bar w\right\}.
+\]
+The Hessian $-(K^{-1}+S)$ is negative definite. The first-order condition $K^{-1}(\mathbf 1-\beta)=S\beta$ gives $(I+KS)\beta=\mathbf 1$, or
+\begin{align*}
+ (1+s_1)\beta_1+\delta s_2\beta_2&=1,\\
+ \delta s_1\beta_1+(1+s_2)\beta_2&=1.
+\end{align*}
+The determinant is $(1+s_1)(1+s_2)-\delta^2s_1s_2=D$. Solving gives the \textbf{corrected interior slopes}
+\[
+ \boxed{\displaystyle
+ \beta_1^*=\frac{1+(1-\delta)r\sigma_2^2}{D},\qquad
+ \beta_2^*=\frac{1+(1-\delta)r\sigma_1^2}{D}.}
+\]
+The plus signs restore the cancellation: with $\delta=0$, each slope is $1/(1+r\sigma_i^2)$. With an effort spillover, the precision of the other measure matters too. The extra information is useful; it is the agent's substitution between tasks that makes a poorly designed bonus costly.
+
+
+\Needspace{6\baselineskip}
+\subsubsection{Why an easily measured task may receive weak incentives}
+
+\begin{itemize}
+\item \textbf{Noise.} Keeping $r$ fixed, the corrected formulas imply
+\begin{align*}
+ \frac{\partial\beta_1^*}{\partial s_1}
+ &=-\frac{[1+(1-\delta)s_2][1+(1-\delta^2)s_2]}{D^2}<0,\\
+ \frac{\partial\beta_1^*}{\partial s_2}
+ &=-\frac{\delta[1+(1-\delta)s_1]}{D^2}\le0.
+\end{align*}
+Reverse the indices for task 2. Noisier task 2 calls for a smaller $\beta_2$ to save risk premium. When $\delta>0$, reduce $\beta_1$ too, or effort will shift away from task 2. The cross-effect vanishes at $\delta=0$.
+\item \textbf{Substitutability.} In the positive interior region stronger substitution weakens incentive pay. For example, with $s_1=s_2=s$, both slopes simplify to $1/[1+(1+\delta)s]$. More generally,
+\[
+ \frac{\partial\beta_1^*}{\partial\delta}=-\frac{s_2}{D^2}
+ \bigl[1+s_2-\delta s_1+(1-\delta)s_1+(1-\delta)^2s_1s_2\bigr].
+\]
+The bracket is positive when $a_1^*>0$, since $a_1^*=(1+s_2-\delta s_1)/[(1+\delta)D]$. Again exchange the indices for the other slope. Strict decline requires risk on the other task.
+\end{itemize}
+
+
+\Needspace{6\baselineskip}
+\textbf{Limiting exercise.} If effort substitutability is high and task 2 is extremely difficult to measure, what happens to incentives even on a perfectly measurable task 1?
+
+\textbf{Lecturer's result; independent limit check.} In the linear interior formulas both slopes tend to zero as $\delta\to1$ from below and $\sigma_2^2\to\infty$, holding $r>0$ and $s_1$ fixed. Since $D\ge s_2$,
+\[
+ 0<\beta_1^*\le\frac{1}{s_2}+1-\delta,\qquad
+ 0<\beta_2^*\le\frac{1+s_1}{s_2}.
+\]
+This holds even at $s_1=0$. Both limits matter: at fixed $\delta<1$, the first slope tends instead to $(1-\delta)/[1+(1-\delta^2)s_1]$. Strong incentives for observable quantity can leave little attention for hard-to-measure quality.
+
+
+\textbf{Boundary qualification (supplementary).} The formulas treat effort choices as interior or as signed changes from a baseline. If the two effort \emph{levels} must be non-negative, the first-order solution requires $\beta_1\ge\delta\beta_2$ and $\beta_2\ge\delta\beta_1$. These can fail before the limit. For example, $s_1=0$, $s_2=4$ and $\delta=1/2$ give the formal slopes $(3/5,1/5)$ and $a_2=-2/15$. An agent who cannot choose negative effort instead sets $a_2=0$ here and $a_1=\beta_1$. The principal must then re-optimise over corners as well. The zero-bonus limit is a property of the displayed linear solution, not a general prescription for an economy with non-negative tasks or an exact solution at the singular value $\delta=1$.
+
+
+\Needspace{6\baselineskip}
+\subsection{When payments displace social motives}
+
+Multitasking reallocates a given agent's effort. An incentive can also change \emph{who participates} or what the action means to the participants. The following examples illustrate possible mechanisms, not a general rule that financial incentives reduce performance.
+\begin{itemize}
+\item \textbf{Blood donation: selection and crowding out.} In the British example associated with Richard Titmuss in the 1960s, payment was intended to relieve a shortage. The reported response combined more donations with a deterioration in quality. One proposed mechanism is a change in donor composition: a payment attracts some people motivated by money but discourages others who valued helping, the personal satisfaction of giving (``warm glow'') or public recognition of a voluntary act. A composition hypothesis does not establish a deterministic link between income and health.
+\item \textbf{Late collection from school: a fine becomes a price.} Late parents impose costs on staff who must stay. A penalty intended to reduce lateness was followed by \emph{more} late collection. Previously a parent felt obliged to avoid inconveniencing the teacher. A posted tariff could be read as permission to buy extra care. For illustration, a parent able to earn \pounds{}200 in an extra hour might gladly pay \pounds{}40 for it once the sense of obligation weakens. Those amounts illustrate the opportunity-cost calculation, not an estimated effect.
+\item \textbf{Swiss districts: compensation and opposition.} Proposed compensation to residents of districts where nuclear power plants were to be located was associated with increased opposition. This is consistent with compensation changing how a civic decision is perceived, rather than simply adding to its private benefit.
+\end{itemize}
+
+
+\Needspace{6\baselineskip}
+\subsection{Limited liability even when nobody dislikes risk}
+
+If both parties are risk neutral, why not sell the project to the agent? The buyer would keep the marginal product of effort and choose efficiently. But the buyer may lack the wealth to pay the purchase price, or be legally protected against payments following failure. \textbf{Limited liability} restricts what the principal can extract. It can make hidden effort costly even when there is no risk premium.
+
+
+\Needspace{6\baselineskip}
+\subsubsection{Sale without liability constraints}
+
+There are two outcomes $x_1=0$ and $x_2=1$, with $\Pr(x=x_2\mid e)=e$ and $\Pr(x=x_1\mid e)=1-e$. Effort $e\in[0,1]$ costs $e^2/2$. Both parties are risk neutral; the agent's outside utility is $\bar u$ and the principal's is zero. Expected joint surplus is
+\[
+ S(e)=e\cdot1+(1-e)\cdot0-\tfrac12e^2=e-\tfrac12e^2.
+\]
+Since $S'(e)=1-e$ and $S''(e)=-1$, $e^{\mathrm{FB}}=1$ and $S(1)=1/2$. Sell the project for a fixed fee $F$. The agent keeps output and maximises $S(e)-F$, so chooses $1$ even without monitoring. Set $F=1/2-\bar u$ to leave exactly $\bar u$. Equivalently the state wages are $-F$ on failure and $1-F$ on success. Although failure is off path at $e=1$, an enforceable payment in that state matters for the incentive to choose $1$.
+
+
+\Needspace{6\baselineskip}
+\subsubsection{A wage floor and a success bonus}
+
+Now require non-negative wealth in \emph{both} states, with no initial wealth available for payment. Let $w$ be the fixed wage and $b$ the bonus. State wages are $w$ and $w+b$, requiring $w\ge0$ and $w+b\ge0$. Expected payoffs are
+\begin{align*}
+ \Pi_P&=e(1-w-b)+(1-e)(-w)=e(1-b)-w,\\
+ V_A&=e(w+b)+(1-e)w-\tfrac12e^2=w+eb-\tfrac12e^2.
+\end{align*}
+Maximising $V_A$ over $0\le e\le1$ gives $e^*(b)=\min\{1,\max\{0,b\}\}$ because the derivative is $b-e$. It suffices to consider $0\le b\le1$: a negative bonus induces zero effort and cannot give positive profit, while more than one buys no further effort and loses money at $w\ge0$. Then $e=b$, so after IC the programme becomes
+\[
+ \begin{aligned}
+ \max_{0\le b\le1,\ w\in\mathbb R}\quad & b-b^2-w\\
+ \text{subject to}\quad & w+\tfrac12 b^2\ge\bar u,\qquad w\ge0,\qquad w+b\ge0.
+ \end{aligned}
+\]
+The bonus both induces effort and transfers wealth. The base wage only transfers wealth.
+
+
+\Needspace{6\baselineskip}
+\textbf{Why zero fixed pay is optimal.} At a given $b$ the cheapest feasible base is $w(b)=\max\{0,\bar u-b^2/2\}$. Simply cutting a positive wage could violate participation. Instead, wherever $w(b)>0$ substitute it into profit:
+\[
+ \Pi_P(b)=b-b^2-\bigl(\bar u-b^2/2\bigr)=b-b^2/2-\bar u.
+\]
+This rises with $b$ for $b<1$. Raise the bonus and reduce the base, keeping IR binding, until $w=0$; this is feasible for $\bar u\le1/2$. The higher bonus also increases effort. The remaining maximisation is
+\[
+ \max_{0\le b\le1}\{b-b^2\}\qquad\text{subject to}\qquad b^2/2\ge\bar u.
+\]
+The unconstrained maximiser is $b=1/2$ since $1-2b=0$ and the second derivative is $-2$. This gives the agent $b^2/2=1/8$. If participation requires more, profit decreases to the right of $1/2$, so set the smallest feasible bonus there:
+\[
+ w^*=0,\qquad e^*=b^*=\begin{cases}
+ 1/2,&\bar u\le1/8,\\[2pt]
+ \sqrt{2\bar u},&1/8<\bar u\le1/2.
+ \end{cases}
+\]
+
+
+\begin{itemize}
+\item \textbf{Low outside option.} Profit is $1/4$ and agent utility is $1/8$. If $\bar u<1/8$, IR is slack: the agent keeps a rent of $1/8-\bar u$ because the principal cannot charge an entry fee. At $1/8$ IR just binds.
+\item \textbf{Higher outside option.} For $1/8<\bar u<1/2$, IR binds and profit is $\sqrt{2\bar u}-2\bar u$. More must be left to the agent, and providing this through a bonus brings effort closer to one. For example $\bar u=9/32$ gives $b=e=3/4$ and profit $3/16$.
+\item \textbf{Boundary correction.} Strict underprovision holds for $\bar u<1/2$, not at equality. At $\bar u=1/2$ the bonus is one, effort efficient and profit zero: there is no net gain from trade. Above $1/2$, even maximum joint surplus cannot cover the outside option. No contract beats non-participation, just as a market may be unviable even for a monopolist when costs exceed possible revenue.
+\end{itemize}
+
+
+The obstacle here is not the cost of insuring a risk-averse worker. The principal would like to make the agent the residual claimant and collect a fixed price, but cannot collect it. Retaining some of the success return is then profitable for the principal and weakens the agent's marginal reward. For every strictly positive potential gain from trade, the resulting effort falls short of the first best.
+
+
+\textbf{Reading.} Chapter 17; Mas-Colell et al., Chapter 14 (technical).
+\end{document}

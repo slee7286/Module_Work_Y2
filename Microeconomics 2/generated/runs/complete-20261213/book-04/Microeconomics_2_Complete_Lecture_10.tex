@@ -1,0 +1,146 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\usepackage{tikz,multirow}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{183B50}
+\definecolor{lagoon}{HTML}{087568}
+\usepackage[hidelinks,bookmarksopen=false,linktoc=all]{hyperref}
+\setlength{\parskip}{1.5pt plus .5pt minus .5pt}
+\raggedbottom
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Microeconomics 2}}
+\fancyhead[R]{\small\textcolor{lagoon}{\hyperlink{bookcontents}{Contents}}\quad /\quad Study notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{ink!76!black}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{ink!76!black}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{9mm}
+{\sffamily\bfseries\color{lagoon}BUSI50001\hfill 2026--27\par}
+\vspace{3mm}{\color{ink}\hrule height 1.1pt}
+\vspace*{19mm}
+{\fontsize{36}{40}\selectfont\bfseries\color{ink}Microeconomics 2\par}
+\vspace{3mm}{\Large Lectures, worked problems and past papers\par}
+\vspace{19mm}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ink!30] (0,0) -- (15.6,0);
+\draw[ink!30] (0,0) -- (0,4.2);
+\fill[lagoon!9] (0,3.9) -- (7.8,2) -- (0,0.1) -- cycle;
+\draw[ink, line width=1.3pt] (0,3.9) -- (15.6,.1);
+\draw[lagoon,line width=1.3pt] (0,.1) -- (15.6,3.9);
+\draw[ink!45,dashed] (0,2) -- (7.8,2) -- (7.8,0);
+\fill[ink] (7.8,2) circle(2.6pt);
+\end{tikzpicture}
+\def\thisbooktitle{Revision: choosing the right model}
+\def\completebook{Microeconomics 2 Complete}
+\ifx\thisbooktitle\completebook
+\par\vspace{12mm}
+{\sffamily\color{ink}
+\textbf{\hyperlink{bookcontents}{Contents}}\hfill\textbf{\hyperref[course:revision]{Revision guide}}\par
+\vspace{4mm}{\color{ink!28}\hrule}\vspace{4mm}
+\textbf{Problem sets}\hfill{\bfseries\color{lagoon}
+\hyperref[course:ps1]{1}\qquad\hyperref[course:ps2]{2}\qquad\hyperref[course:ps3]{3}\qquad\hyperref[course:ps4]{4}\qquad\hyperref[course:ps5]{5}\qquad\hyperref[course:ps6]{6}}\par
+\vspace{4mm}{\color{ink!28}\hrule}\vspace{4mm}
+\textbf{Past papers}\hfill{\bfseries\color{lagoon}\hyperref[course:exam25]{January 2025}\qquad\hyperref[course:exam26]{January 2026}}\par}
+\vspace{8mm}\noindent{\small\color{ink}The problem sets include the supplied solutions. The past papers have independent worked answers, with the lecturer’s guidance labelled separately.}\par
+\else
+\par\vspace{12mm}{\large\bfseries\color{ink}\thisbooktitle\par}
+\fi
+\vfill
+{\color{lagoon}\hrule height 1pt}\vspace{3mm}
+{\small CITATION-FREE STUDY NOTES: content not independently fact-checked\par}
+\end{titlepage}
+\pagenumbering{roman}
+\hypertarget{bookcontents}{}
+\tableofcontents
+\let\originalsection\section
+\renewcommand{\section}{\clearpage\originalsection}
+\clearpage
+\pagenumbering{arabic}
+\section{Lecture 10: Revision: choosing the right model (7 December)}
+
+\label{lecture:10}
+
+\phantomsection\label{course:revision}\par
+\subsection{Reading time: identify the decision before calculating}
+Both January papers give equal weight to two sections. A workable split of the two hours is about an hour for the fifteen multiple-choice questions and an hour for two of the three longer problems. Read \emph{all parts} of each long problem before deciding. An easy opening calculation can lead to an unfamiliar extension. Spend five to ten minutes sketching the three approaches, then commit to two and leave time to explain the economic result.
+
+
+\textbf{Independent marking calculation.} On these papers a correct choice earns 1, a wrong choice costs $1/4$ and a blank earns zero. For a risk-neutral student with probability $p$ of being correct, the gain from answering is
+\[
+ p-\tfrac14(1-p)=\tfrac{5p-1}{4}.
+\]
+Five equally plausible options give zero expected gain. If one can genuinely be ruled out, an equiprobable choice among the remaining four has positive expected value. This calculation concerns these marking rules, not an assumption that a future paper must use them.
+
+
+\Needspace{8\baselineskip}\subsection{Price, quantity or a menu of contracts?}
+\begin{itemize}
+\item \textbf{Uniform price.} Start with $\max_{q\geq0}\{P(q)q-C(q)\}$. At an interior optimum, $P+qP'=MC$. If $\delta=-(dq/dp)(p/q)>1$, this implies
+\[
+ \underbrace{\frac{p-MC}{p}}_{\text{share of price}}=\frac{1}{\delta},\qquad
+ \underbrace{\frac{p-MC}{MC}}_{\text{markup over cost}}=\frac{1}{\delta-1},\qquad
+ \frac{p}{MC}=\frac{\delta}{\delta-1}.
+\]
+A 20\% markup on cost means a factor of 1.2 and an elasticity of 6, not 5. The rule needs a \emph{causal} elasticity. A regression of log price on log quantity does not in general supply it.
+\item \textbf{Two-part tariff.} With identical buyers and costless exclusion, charge marginal cost per use and collect the resulting surplus as the fixed fee, assuming participation at indifference. For $q=100-2p$ and $MC=10$, use is 80; the choke price is 50. The maximum fixed fee is $\frac12(50-10)80=1{,}600$, not the expenditure $10\times80$. With different types, check which type would drop out or imitate another.
+\item \textbf{Direct price discrimination.} When customer characteristics are observable and resale can be prevented, set each segment's marginal revenue equal to common marginal cost \emph{plus} the shadow value of scarce capacity. First solve without the limit. If capacity binds, the marginal seat must be equally valuable in every active segment; exclude any segment whose first seat is worth less. A negative calculated sale is a signal to re-solve at the boundary.
+\end{itemize}
+
+
+\clearpage
+\subsection{Which behaviour is held fixed?}
+\begin{itemize}
+\item \textbf{Simultaneous actions.} A firm changes \emph{its own} decision, holding its rival's fixed. Apply symmetry only after differentiating. In the advertising contest, for $A_j>0$,
+\[
+ \pi_i=100\frac{A_i}{A_i+A_j}-A_i,
+ \quad\frac{\partial\pi_i}{\partial A_i}=\frac{100 A_j}{(A_i+A_j)^2}-1,
+ \quad\left.\frac{\partial\pi_i}{\partial A_i}\right|_{A_i=A_j=A}=\frac{25}{A}-1.
+\]
+Thus each spends 25. Imposing equality beforehand would make revenue look fixed at 50: it would describe a \emph{joint} change, not a profitable unilateral deviation. The same warning applies to Cournot quantities.
+\item \textbf{Sequential actions.} Solve the last mover's decision for every relevant history. Then let the first mover anticipate that response. A threat can deter entry in a Nash equilibrium while failing the subgame test. A sunk investment matters only if it changes a later payoff comparison or the set of feasible actions.
+\item \textbf{Repeated interaction.} Write $C$ for cooperation per period, $D$ for the best one-period deviation and $P$ for the credible punishment flow thereafter. For $D>C>P$ and common factor $0\leq\beta<1$,
+\[
+ \frac{C}{1-\beta}\geq D+\frac{\beta P}{1-\beta}
+ \quad\Longleftrightarrow\quad \beta\geq\frac{D-C}{D-P}.
+\]
+At $(C,D,P)=(10,20,5)$ the threshold is $2/3$. A higher punishment \emph{payoff} means a weaker deterrent. Check that future players will carry out the punishment.
+\end{itemize}
+
+
+\Needspace{10\baselineskip}\subsection{Who knows what, and when?}
+\begin{itemize}
+\item \textbf{Hidden type.} An average price must be supported by the types who \emph{actually trade}. If high-quality owners refuse it, recompute the average quality of the remaining cars. Do not retain the initial population weights. If the uninformed party offers a menu, check participation and self-selection for each type: this is screening.
+\item \textbf{Signalling.} The informed party moves first. Specify what each type does, beliefs after each message and an optimal response to those beliefs. Bayes' rule disciplines beliefs at messages used with positive probability. Check both mimicking and unused messages: a pair of on-path wages is not by itself a perfect Bayesian equilibrium.
+\item \textbf{Hidden effort.} For a target effort $H$, denote outcome probabilities under each effort by $p_i^H,p_i^L$, wage by $w_i$, utility from pay by $u$, effort costs by $c_H,c_L$ and the outside option by $\bar u$. Minimise $\sum_i p_i^H w_i$ subject to
+\[
+ \sum_i p_i^H u(w_i)\geq\bar u+c_H,\qquad
+ \sum_i(p_i^H-p_i^L)u(w_i)\geq c_H-c_L.
+\]
+The first constraint buys participation; the second makes the desired action optimal. Use utility units $v_i=u(w_i)$ to solve them, respect any wage floor, then convert \emph{back to money} for expected profits. Compare with implementing low effort and not hiring. A monitoring device is worth the increase in maximised profit, not its increase in gross output alone.
+\end{itemize}
+\end{document}

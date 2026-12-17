@@ -1,0 +1,851 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\usepackage{tikz,multirow}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{183B50}
+\definecolor{lagoon}{HTML}{087568}
+\usepackage[hidelinks,bookmarksopen=false,linktoc=all]{hyperref}
+\setlength{\parskip}{1.5pt plus .5pt minus .5pt}
+\raggedbottom
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Microeconomics 2}}
+\fancyhead[R]{\small\hyperlink{bookcontents}{Contents}\quad /\quad Study notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{ink!76!black}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{ink!76!black}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{9mm}
+{\sffamily\bfseries\color{lagoon}BUSI50001\hfill 2026--27\par}
+\vspace{3mm}{\color{ink}\hrule height 1.1pt}
+\vspace*{19mm}
+{\fontsize{36}{40}\selectfont\bfseries\color{ink}Microeconomics 2\par}
+\vspace{3mm}{\Large Lectures, worked problems and past papers\par}
+\vspace{19mm}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ink!30] (0,0) -- (15.6,0);
+\draw[ink!30] (0,0) -- (0,4.2);
+\fill[lagoon!9] (0,3.9) -- (7.8,2) -- (0,0.1) -- cycle;
+\draw[ink, line width=1.3pt] (0,3.9) -- (15.6,.1);
+\draw[lagoon,line width=1.3pt] (0,.1) -- (15.6,3.9);
+\draw[ink!45,dashed] (0,2) -- (7.8,2) -- (7.8,0);
+\fill[ink] (7.8,2) circle(2.6pt);
+\end{tikzpicture}
+\vspace{15mm}
+{\large\bfseries\color{ink}Causal demand and supply estimation\par}
+\vspace{3mm}
+{\large Markets and prices\quad $\cdot$\quad Strategic interaction\quad $\cdot$\quad Information and incentives\par}
+\vfill
+{\color{lagoon}\hrule height 1pt}\vspace{3mm}
+{\small CITATION-FREE STUDY NOTES: content not independently fact-checked\par}
+\end{titlepage}
+\pagenumbering{roman}
+\hypertarget{bookcontents}{}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\section{Lecture 3: Causal demand and supply estimation (19 October)}
+
+\label{lecture:3}
+
+\phantomsection\label{course:estimate}\par
+\Needspace{8\baselineskip}\subsection{Demand estimation: the restaurant problem}\label{W3-lecture-micro2-w03-demand-model}
+\begin{itemize}
+\item Demand and supply elasticities determine price/quantity responses to shocks, surplus and optimal monopoly pricing. Demand estimation asks how quantity would change if price changed \emph{holding demand conditions fixed}, not merely how observed prices and quantities co-move.
+\item \textbf{Consultancy question}. A restaurant sets prices 30\% above variable costs, which change monthly. It supplies 20 months of prices and meals sold. Is its markup too high or too low? Variable cost information must identify \emph{marginal} cost, not just total variable cost or average variable cost; these need not coincide.
+\item Let $D:(0,\infty)\to(0,\infty)$ satisfy $D(p)=dp^{-\delta}$, with $d>0$, $p>0$ and absolute own-price elasticity $\delta>0$. This can be a local approximation rather than a global demand specification. At equilibrium, positive meals sold $y=D(p)$, so
+\begin{align*}
+\log y&=\log d-\delta\log p,\\
+Y_i&=\alpha-\delta P_i+\epsilon_i,\quad
+Y_i=\log y_i,\quad P_i=\log p_i,\quad \log d_i=\alpha+\epsilon_i,
+\quad i=1,\ldots,20.
+\end{align*}
+$\epsilon_i$ captures demand shifts, not automatically harmless measurement noise. Zero quantities cannot enter this log specification without a different modelling choice. A slope in a correctly specified log--log \emph{demand} equation equals minus the elasticity.
+\item \textbf{Naive workflow}: scatter $Y_i$ against $P_i$, fit OLS and obtain slope $-3$, hence $\widehat\delta=3$. The interior monopoly pricing condition gives
+\[
+\mu=\frac{p}{c'(y)}=\frac{\delta}{\delta-1},\qquad \delta>1,\ c'(y)>0;
+\qquad \widehat\mu=\frac3{3-1}=1.5.
+\]
+This recommends 50\% above MC rather than 30\%. It is not a 50\% price increase: at unchanged MC, the price ratio is $1.5/1.3$. The manager follows it, customers leave, profits fall and the consultant is fired.
+\item \textbf{Diagnosis}: a valid pricing formula does not rescue a non-causal elasticity. Observational OLS may mix a demand response to price with price adjustments to high demand. An underestimated positive $\delta>1$ produces an excessive recommended markup because $d[\delta/(\delta-1)]/d\delta=-1/(\delta-1)^2<0$. An estimate at or below one does not yield a valid positive-MC interior markup.
+\end{itemize}
+
+
+
+
+\Needspace{8\baselineskip}\subsection{Correlation, selection and causal effects}\label{W3-lecture-micro2-w03-causality}
+\begin{itemize}
+\item \textbf{Correlation}: on average, observations with a larger $x$ have a different $y$. \textbf{Causal effect}: an intervention changing $x$, with relevant other determinants held fixed, changes $y$. Correlation alone does not select among rival causal explanations.
+\item \textbf{Classify the mechanism}:
+  \begin{itemize}
+  \item Economics classes and later earnings: \emph{selection/confounding}. Ability or motivation can affect both subject choice and earnings; economics can also signal ability without raising it. The observed association does not establish that one extra class raises earnings.
+  \item Sick people and doctors: \emph{reverse direction/selection}; illness induces visits. Police and crime: \emph{policy response}; police are assigned to high-crime areas. Neither correlation demonstrates a harmful treatment effect.
+  \item Ice-cream sales and crime: \emph{common cause}; warm weather can raise both. The correlation is not evidence that ice cream causes crime.
+  \item Extra schooling and earnings: \emph{ability selection} can coexist with a genuine education effect. A compulsory-schooling policy requires causal evidence relevant to affected pupils, not a comparison of self-selected school leavers.
+  \item Executive diversity and profits: \emph{reverse causation/common growth process}; successful multinationals may both hire internationally and earn more. This does not establish either a positive effect or no effect of diversity.
+  \item High restaurant prices and high meals sold: \emph{simultaneity}. A busy month (weather, local event or income shock) can shift demand out and induce higher prices. An upward observational slope need not mean upward-sloping demand.
+  \end{itemize}
+\item \textbf{Data-generating process}. Controlled experiments assign a treatment; market observations record outcomes of many decisions and shocks. Neither a large sample nor a precise regression establishes that its coefficient measures the intervention of interest. Economics uses experiments, observational controls and quasi-experimental variation; experimental and observational evidence can complement one another.
+\end{itemize}
+
+
+
+
+\Needspace{8\baselineskip}\subsection{Which curve does equilibrium variation trace?}\label{W3-lecture-micro2-w03-identification}
+\begin{center}\par\noindent\begin{minipage}{0.96\linewidth}\centering
+\includegraphics[width=0.46\linewidth]{figures/515ea92c5e3d129351408d1242835b42e3b87c0e7098bc9f0cd1b915e9ffe70a.png}\hfill
+\includegraphics[width=0.46\linewidth]{figures/b16f0eb911e1037b7a0883863deec06c74e34bae0abd129dd1791cbd4c77295a.png}\par
+\small Left: cost/supply shifts along fixed demand. Right: demand shifts along fixed supply. The negative blue demand curve and positive red supply curve must not be interchanged.
+
+\end{minipage}\par\end{center}
+\begin{itemize}
+\item \textbf{Behavioural pricing equation}. Write cost $c(y)=Cy^\theta$ for $y>0$, $C>0$, $\theta>0$. Then $c'(y)=\theta Cy^{\theta-1}$ and the manager's rule implies
+\[
+p=1.30\,\theta Cy^{\theta-1},\qquad
+P=\log(1.30\theta C)+(\theta-1)Y.
+\]
+For an upward-sloping inverse supply/pricing relation take $\theta>1$; its direct elasticity is $\sigma=1/(\theta-1)$. $\theta=1$ gives a horizontal pricing relation and needs separate handling. A fixed markup rule is not automatically competitive supply.
+\item \textbf{Ideal case}: hold demand fixed and vary only $C$. Each new pricing/supply curve meets the same demand curve, so equilibrium observations trace demand. Independent cost variation identifies the causal response; the slope of $Y$ on $P$ is $-\delta$.
+\item \textbf{Worst case}: hold costs/pricing relation fixed and vary $d$. Equilibria trace the \emph{supply/pricing} curve, not demand. If $\sigma>0$, $Y$ on $P$ has slope $+\sigma$, so mistakenly reporting minus this slope as demand elasticity gives $-\sigma$.
+\item \textbf{Reality}: both curves can shift. The observed equilibrium cloud combines their movements. Identification requires a defensible source of variation that moves price without shifting the demand relation being estimated. The sign/direction of the resulting OLS distortion requires assumptions; it is not universal across all possible shock correlations.
+\item \textbf{Recap}: to learn the slope of one fixed curve, move the other curve. A market observation is an intersection, not an observation of an entire demand or supply schedule.
+\end{itemize}
+
+
+
+
+\Needspace{8\baselineskip}\subsection{Note 2: deriving the simultaneity bias}\label{W3-lecture-micro2-w03-bias-proof}
+
+\begin{itemize}
+\item \textbf{Model and domains}. Let $D(p)=dp^{-\delta}$, $S(p)=sp^\sigma$, with $p,d,s>0$, $\delta,\sigma>0$ and $y=D(p)=S(p)>0$. Put $Y=\log y$, $P=\log p$, $\log d=\alpha+\epsilon$, $\log(s^{-1/\sigma})=\gamma+\eta$. Thus
+\[
+Y=\alpha-\delta P+\epsilon,\qquad
+p=s^{-1/\sigma}y^{1/\sigma},\qquad
+P=\gamma+\frac Y\sigma+\eta.
+\]
+$\eta>0$ raises inverse supply (an adverse cost shock), rather than raising direct supply. Assume finite second moments, constant parameters and $\operatorname{Var}(P)>0$. Constants absorb shock means if needed.
+\item \textbf{Covariance and OLS}. For finite-variance $X,W$, define $\operatorname{Cov}(X,W)=E[(X-EX)(W-EW)]$ and $\operatorname{Var}(X)=\operatorname{Cov}(X,X)$. Constants have zero covariance. For a regression with intercept,
+\[
+\widehat\beta=\frac{\sum_{i=1}^n(P_i-\bar P)(Y_i-\bar Y)}{\sum_{i=1}^n(P_i-\bar P)^2},\qquad
+\widehat\delta_{OLS}=-\widehat\beta,\qquad
+\delta_{OLS}^{pop}=-\frac{\operatorname{Cov}(P,Y)}{\operatorname{Var}(P)}.
+\]
+The sample denominator must be non-zero. Under suitable sampling laws the sample ratio converges to the population ratio; a population covariance restriction alone is not a finite-sample unbiasedness proof.
+\item Take covariance of demand with $P$:
+\begin{align*}
+\operatorname{Cov}(P,Y)&=\operatorname{Cov}(P,\alpha-\delta P+\epsilon)
+=-\delta\operatorname{Var}(P)+\operatorname{Cov}(P,\epsilon),\\
+\boxed{\delta_{OLS}^{pop}=\delta-\frac{\operatorname{Cov}(P,\epsilon)}{\operatorname{Var}(P)}}.&
+\end{align*}
+Non-zero correlation between price and demand shocks makes the observational projection differ from the structural elasticity.
+\item Substitute demand into inverse supply and solve for equilibrium:
+\begin{align*}
+P&=\gamma+\frac{\alpha-\delta P+\epsilon}{\sigma}+\eta,\\
+(\sigma+\delta)P&=\sigma\gamma+\alpha+\epsilon+\sigma\eta,\\
+P&=\frac{\sigma}{\sigma+\delta}\left(\gamma+\frac\alpha\sigma+\frac\epsilon\sigma+\eta\right)
+=\frac{\sigma\gamma+\alpha+\epsilon+\sigma\eta}{\sigma+\delta}.
+\end{align*}
+Let $A=\operatorname{Var}(\epsilon)$, $B=\operatorname{Var}(\eta)$ and $K=\operatorname{Cov}(\epsilon,\eta)$. Before imposing independent-side variation,
+\[
+\operatorname{Cov}(P,\epsilon)=\frac{A+\sigma K}{\sigma+\delta},\qquad
+\operatorname{Var}(P)=\frac{A+2\sigma K+\sigma^2B}{(\sigma+\delta)^2}.
+\]
+\item \textbf{Uncorrelated demand and supply shocks}: impose $K=0$, as when weather shifts restaurant demand but not ingredient prices. Then
+\begin{align*}
+\operatorname{Cov}(P,\epsilon)&=\frac{A}{\sigma+\delta},\qquad
+\operatorname{Var}(P)=\left(\frac{\sigma}{\sigma+\delta}\right)^2
+\left(\frac A{\sigma^2}+B\right),\\
+\boxed{\delta_{OLS}^{pop}=\delta-(\sigma+\delta)\frac{A}{A+\sigma^2B}}
+&=\frac{\delta\sigma^2B-\sigma A}{A+\sigma^2B}.
+\end{align*}
+For $A+\sigma^2B>0$, the distortion is non-positive and strictly negative if $A>0$. It is a weighted average of $\delta$ and $-\sigma$, so it can have the wrong sign. If $K\ne0$, neither this formula nor its sign conclusion is automatic.
+\item \textbf{Special cases}:
+  \begin{itemize}
+  \item $A=0$, $B>0$: no demand shifts, so $\delta_{OLS}^{pop}=\delta$.
+  \item $B=0$, $A>0$: no supply shifts, so $\delta_{OLS}^{pop}=-\sigma$; observations trace supply.
+  \item $A=B=0$: no price variation; OLS is unidentified ($0/0$), not correct by default.
+  \item $\sigma\to\infty$, with fixed $A$ and $B>0$: inverse supply tends to $P=\gamma+\eta$, $\operatorname{Var}(P)\to B$ and $\delta_{OLS}^{pop}\to\delta$. Without non-degenerate exogenous price variation this limit is not an identification argument. In particular $B=0$ does not give the same result.
+  \end{itemize}
+\item \textbf{Comparative statics, carefully}. At fixed $\delta,\sigma,B>0$, more demand-shock variance increases the downward distortion; at fixed $\delta,\sigma,A>0$, more cost-shock variance reduces it. But the magnitude $b(\sigma)=(\sigma+\delta)A/(A+\sigma^2B)$ is not globally decreasing in $\sigma$:
+\[
+b'(\sigma)=\frac{A\{A-B\sigma^2-2B\sigma\delta\}}{(A+\sigma^2B)^2}.
+\]
+Its sign can change. Hence ``bias always becomes more severe as supply elasticity approaches zero'' is not a general monotonicity theorem with these shock variances held fixed.
+\item \textbf{Recap}: a positive demand shock raises equilibrium price as well as quantity. OLS therefore attributes some high-demand sales to high prices and understates the absolute demand response. The formula quantifies this under uncorrelated shocks; it does not prove finite-sample unbiasedness of any ratio estimator.
+\end{itemize}
+
+
+\Needspace{8\baselineskip}\subsection{Identification strategy 1: experimentation}\label{W3-lecture-micro2-w03-experiments}
+\begin{itemize}
+\item \textbf{Design}: randomly vary prices, record quantities and compare otherwise comparable treated/control observations. In log form $P=\gamma+\eta$, with price-assignment shock $\eta$ independent of demand shocks, removes the manager's response to demand. Relevance requires actual price variation and compliance with assignment.
+\item Randomisation balances unobserved determinants \emph{in expectation}, not by guaranteeing identical groups in each realised sample. A causal price interpretation also needs no simultaneous treatment changes, no problematic interference/spillovers, appropriate timing and an outcome measured consistently. Capacity rationing or unavailable meals can make sales differ from unconstrained demand.
+\item \textbf{Design trade-offs}: sample size, the size of price changes, cost and lost profit, precision, and whether experimental people/periods/prices generalise. A small local response need not predict a large permanent price change. Experiments can compare website features, recommendation systems or poverty-alleviation programmes, not just prices.
+\item \textbf{Business illustrations}: loyalty-card histories can connect repeated purchases with price experiments across similar outlets; airline promotions can elicit route/date demand; platforms can A/B-test screen placement or advertising. A treated Camden outlet versus an untreated nearby outlet is useful only if differential shocks, customer sorting and spillovers are addressed. Similarity of nearby stores alone is not random assignment, and a discount need not have been introduced for experimental reasons.
+\item \textbf{Recap}: the experiment creates price variation independent of the causes of high demand. More data improve precision, but validity still comes from the design.
+\end{itemize}
+
+
+
+
+
+\Needspace{8\baselineskip}\subsection{Identification strategy 2: controls and sample splitting}\label{W3-lecture-micro2-w03-controls}
+\begin{center}\par\noindent\begin{minipage}{0.82\linewidth}\centering
+\includegraphics[width=0.62\linewidth]{figures/8c4d3b2b92b8496a322af3b9ed94e3a75da62912e1f2ce7d0788e11e65fccb71.png}\par
+\small Rain and sun can shift demand intercepts. Within-weather comparisons avoid mixing these shifts with price responses.
+
+\end{minipage}\par\end{center}
+\begin{itemize}
+\item If all demand shocks take two observable values $\epsilon_L,\epsilon_H$, condition on the weather group. Within the high-demand group,
+\[
+Y=\alpha+\epsilon_H-\delta P,
+\]
+with a fixed intercept. Within-group cost-induced price variation traces demand; the low-demand group works similarly. There must be non-zero price variation within each estimated group. Merely labelling the weather does not remove other unobserved shocks.
+\item More generally, with controls $X_i\in\mathbb R^k$, a causal linear specification requires a defensible restriction such as $E[u_i\mid P_i,X_i]=0$ in $Y_i=a-\delta P_i+X_i'\beta+u_i$, sufficient within-control price variation and appropriate functional form. Adding controls is not guaranteed to reduce bias: omitted determinants, measurement error, inappropriate controls and endogenous selection can remain.
+\item \textbf{The classroom question}. Is splitting into rainy/sunny samples equivalent to one regression with a dummy? Let $W_i\in\{0,1\}$ indicate sun.
+  \begin{itemize}
+  \item An \emph{intercept dummy only}, $Y_i=a+\lambda W_i-\delta P_i+X_i'\beta+u_i$, forces the price slope and all control slopes to be common across groups.
+  \item Adding only $W_iP_i$ allows distinct price slopes but still constrains $\beta$ to be common.
+  \item A \emph{fully interacted} model,
+  \[
+  Y_i=(1-W_i)(a_0-\delta_0P_i+X_i'\beta_0)
+      +W_i(a_1-\delta_1P_i+X_i'\beta_1)+u_i,
+  \]
+  is algebraically equivalent to separate OLS regressions on the same observations, with identical weights and full-rank group design matrices. Each group's sum of squared residuals can be minimised separately. The coefficient equality holds in the realised sample, not merely in expectation.
+  \item Standard errors depend on the variance estimator, residual-variance restrictions, clustering and degrees-of-freedom convention. Pooling a fully interacted regression does not mechanically create more information about each separate slope. Pooling with valid common-slope restrictions can improve precision; an automatic significance gain is not guaranteed.
+  \end{itemize}
+\item \textbf{Recap}: controls compare like demand conditions. Whether pooled and split estimates agree depends on precisely which intercepts and slopes are restricted, not on calling both methods ``controlling for weather''.
+\end{itemize}
+
+
+
+
+
+\Needspace{8\baselineskip}\subsection{Identification strategy 3: instrumental variables}\label{W3-lecture-micro2-w03-iv}
+\begin{itemize}
+\item \textbf{Instrument}: a third variable $Z$ isolates price movements unrelated to demand shocks. In the constant-coefficient model $Y=\alpha-\delta P+\epsilon$, require finite covariances and:
+  \begin{itemize}
+  \item \textbf{Relevance}: $\operatorname{Cov}(P,Z)\ne0$. The instrument moves price; weak relevance makes a finite-sample IV estimate unstable.
+  \item \textbf{Exclusion and exogeneity}: the instrument affects demand quantity only through price in the maintained equation, and is uncorrelated with its demand disturbance: $\operatorname{Cov}(\epsilon,Z)=0$. An omitted direct effect violates the interpretation. Exclusion is an economic identifying assumption, not established by a significant first stage.
+  \end{itemize}
+\item Take covariance with $Z$ and use both restrictions:
+\begin{align*}
+\operatorname{Cov}(Y,Z)&=-\delta\operatorname{Cov}(P,Z)+\operatorname{Cov}(\epsilon,Z),\\
+\boxed{\delta=-\frac{\operatorname{Cov}(Y,Z)}{\operatorname{Cov}(P,Z)}},\qquad
+\widehat\delta_{IV}&=-\frac{\widehat{\operatorname{Cov}}(Y,Z)}{\widehat{\operatorname{Cov}}(P,Z)}.
+\end{align*}
+The sample denominator must not vanish. These assumptions identify a population constant coefficient; consistent sample covariances give consistency, \emph{not general finite-sample unbiasedness} of the ratio. Heterogeneous effects need further assumptions and may identify a particular weighted/local response instead of a universal elasticity.
+\item \textbf{Restaurant instrument}: ingredient costs (e.g. wheat raising pasta costs) can shift prices without shifting London diners' tastes. A shock in a wheat-producing region can also shift local incomes, and a global crisis can affect both costs and demand. Quality/menu changes, competitors' prices and common macro shocks are other exclusion threats. Relevance can be investigated in data; exclusion is not directly testable from the same just-identified regression.
+\item \textbf{Worked percentage example}. Ingredient costs rise 2\%, inducing a 1\% meal-price rise and a 6\% sales fall. Using only the variation attributable to the valid cost shock,
+\[
+\delta\simeq-\frac{\Delta y/y}{\Delta p/p}=6,
+\qquad \mu\simeq\frac6{6-1}=1.20.
+\]
+The 2\% ingredient-price change is the instrument, \emph{not} the denominator of the demand elasticity: its pass-through into meal prices is 1\%. This gives the opposite advice to naive OLS: 20\% rather than 30\% above MC, subject to costs, capacity and a valid structural specification.
+\item \textbf{Finite changes are not exact derivatives}. Under exact isoelastic demand, these percentage changes imply
+\[
+\delta_{\log}=-\frac{\log(0.94)}{\log(1.01)},
+\]
+not exactly 6. The lecture's 6 is the small-change percentage approximation. A local estimate also need not remain valid after a large repricing.
+\item \textbf{Recap}: IV compares the price and quantity responses to the same outside shock. Dividing cancels the shock's strength and recovers a demand slope only if the shock has no other demand channel.
+\end{itemize}
+
+
+
+
+
+\Needspace{6\baselineskip}\subsubsection{Supplementary worked IV example: Super Bowl film advertising}\label{W3-lecture-micro2-w03-film-iv}
+\begin{itemize}
+\item \textbf{Question}: how much would one extra advertisement exposure raise cinema ticket sales? For cities $i=1,\ldots,n$, let $A_i$ be ad exposure in the stated units, $T_i$ tickets sold and
+\[
+T_i=\alpha+\beta A_i+\epsilon_i.
+\]
+$\beta$ has units tickets per exposure; $\alpha$ is the intercept, not automatically average ticket sales. Executives may target cities expected to like the film, so $\operatorname{Cov}(A_i,\epsilon_i)>0$ makes naive OLS overstate the effect in this example.
+\item Define $Z_i=1$ if city $i$'s team competes in the Super Bowl and $Z_i=0$ otherwise. A participating team raises local viewing and thus exposure to a film advertised during the game: relevance requires $\operatorname{Cov}(A,Z)\ne0$. Exogeneity/exclusion require participation not to affect the film's ticket sales through city demand, mood, spending or another channel.
+\item \textbf{Derivation of the Wald ratio}. For $r=\Pr(Z=1)\in(0,1)$ and an integrable variable $V$,
+\begin{align*}
+\operatorname{Cov}(V,Z)&=E[VZ]-EV\,EZ\\
+&=rE[V\mid Z=1]-r\{rE[V\mid Z=1]+(1-r)E[V\mid Z=0]\}\\
+&=r(1-r)\{E[V\mid Z=1]-E[V\mid Z=0]\}.
+\end{align*}
+Apply this to $V=T,A$ and cancel $r(1-r)$:
+\[
+\beta=\frac{\operatorname{Cov}(T,Z)}{\operatorname{Cov}(A,Z)}
+=\frac{E[T\mid Z=1]-E[T\mid Z=0]}{E[A\mid Z=1]-E[A\mid Z=0]},
+\]
+when the denominator is non-zero and the identifying restrictions hold. The corresponding sample ratio uses group means.
+\item \textbf{Supplied numerical illustration}: competing cities see 1,000 more ad exposures and sell 500 more tickets, giving $\widehat\beta_{IV}=500/1000=0.5$ ticket per additional exposure in those units. This is an expected marginal response, not half a physical ticket sold to each viewer. OLS could be higher or lower; the direction depends on confounding.
+\item \textbf{Important exclusion problem}: a win may make residents happier and more likely to go out, including to cinemas. Team participation is not automatically random across cities. The note explicitly says this simplified instrument is not very convincing. Its account of the underlying Stephens-Davidowitz et al. (2017) study compares relative performance of different films \emph{within a city} to address common city effects. That remedy still needs its own assumptions; the toy Barbie example is not a literal reconstruction of that study's dataset.
+\item A \textbf{natural experiment} uses a real-world event to approximate exogenous assignment. The name does not itself validate exclusion. \textbf{Recap}: the Wald estimator divides an outcome difference by an exposure difference; the causal interpretation depends on what else separates the two groups.
+\end{itemize}
+
+
+\Needspace{8\baselineskip}\subsection{Uber: a platform wedge and surge pricing}\label{W3-lecture-micro2-w03-uber-platform}
+\begin{center}\par\noindent\begin{minipage}{0.96\linewidth}\centering
+\includegraphics[width=0.46\linewidth]{figures/acebbab2ef74912d983a6e2915938aa5c26d6eef72bf2a0997f5dd482ebcad32.png}\hfill
+\includegraphics[width=0.46\linewidth]{figures/556c595473399728610415a7070b069daaba087a693798084cf92a0b3951f08f.png}\par
+\small Rider demand $P_D(y)$ and driver supply $P_S(y)$: the platform earns a wedge; a demand surge changes the feasible matching price and volume.
+
+\end{minipage}\par\end{center}
+\begin{itemize}
+\item Uber matches nearby riders and drivers, reduces waiting, sequences trips and sets transaction prices. Treating it as a monopoly technology is a simplifying model: taxis, Lyft and other modes provide substitutes. The slides describe a firm founded in 2009, about 30 million daily rides and roughly US\$150 billion capitalisation; these are lecture-background figures, not current market data.
+\item Let rider price be $p>0$, driver payment $q>0$, price ratio $\mu=p/q\geq1$ and completed rides $y\geq0$. Market balance requires $D(p)=S(q)=y$, with $p=\mu q$ and $q=\mu^{-1}p$. Platform gross contribution is
+\[
+(p-q)y=(1-\mu^{-1})py.
+\]
+The shaded rectangle is the platform wedge times volume; net profit also subtracts operating costs. It is not the drivers' producer surplus. Balancing the two sides is distinct from choosing the profit-maximising wedge.
+\item When a club closes, a concert ends, rain starts or public transport strikes, demand can shift out. Fixed rider and driver prices leave excess demand, queues and longer waits. Raising rider prices reduces requested rides; if driver remuneration also rises, it encourages supply. Both channels can relieve scarcity, subject to driver response times and matching constraints.
+\item \textbf{Welfare}: surge pricing need not make \emph{everyone} better off. Riders paying more or priced out can lose; drivers, the platform and riders benefiting from shorter waits may gain. Total gains and distribution depend on the counterfactual rationing mechanism, waiting costs, supply response and market power.
+\end{itemize}
+
+
+
+
+\Needspace{8\baselineskip}\subsection{Uber: identifying demand at rounding thresholds}\label{W3-lecture-micro2-w03-uber-rd}
+\begin{itemize}
+\item \textbf{Target}: estimate demand to calculate consumer surplus. Quantity at one price is insufficient; surplus requires demand over the prices above it. Surge multipliers from $1\times$ to $5\times$ base fare expose consumers to a wider range of prices.
+\item \textbf{Ideal experiment}: randomly assign different multipliers, then measure the fraction of people opening the app who request a ride. This traces demand for the app-opening population under the experimental conditions; it need not capture all potential riders or completed rides automatically. Different demand shapes imply different surplus areas even at the same equilibrium.
+\item \textbf{Actual problem}: ordinary surge is non-random, because demand conditions help cause it. High-price/high-demand observations confound movements along demand with shifts of demand. A naive regression on every observation is not a causal design, however precise.
+\item \textbf{Rounding design}. Let the continuous surge-generator score be $g$. A score just below $1.25$ (e.g. $1.249999$) yields a displayed multiplier 1.2, while one just above (e.g. $1.250001$) yields 1.3. Demand conditions can change smoothly with $g$, but the displayed price jumps. The relevant price rise is $(1.3-1.2)/1.2=8.33\%$, \emph{not} 10\% of the old fare; 0.1 is the absolute multiplier change.
+\end{itemize}
+\begin{center}\par\noindent\begin{minipage}{0.94\linewidth}\centering
+\includegraphics[width=0.56\linewidth]{figures/5eee12f6a017eddb370833b3b44e65144d8a8d6721b82b4702f3d6211704317f.png}\par
+\small Purchase/request rate against the continuous surge generator near 1.25. A discrete fall at the fare threshold is the identifying contrast; the red points away from the cutoff are not random price assignments.
+
+\end{minipage}\par\end{center}
+\begin{itemize}
+\item \textbf{Regression discontinuity (RD)} compares observations just to either side of a known treatment threshold. The score need not be globally random. Identification needs continuity of potential demand at the cutoff, no precise sorting/manipulation across it, a genuine price jump, and no other discontinuous treatment such as waiting-time information, quality or app presentation that independently changes requests.
+\item Define $r_- =\lim_{g\uparrow c}E[R\mid g]$, $r_+=\lim_{g\downarrow c}E[R\mid g]$, where $R$ is a ride-request indicator and $c=1.25$. For positive rates and otherwise comparable base fares, a local finite log elasticity is
+\[
+\delta_{RD,\log}=-\frac{\log r_+-\log r_-}{\log(1.3)-\log(1.2)}.
+\]
+If requests fall 10\%, the percentage approximation is $\delta\simeq10/8.33=1.2$; the finite log ratio is $-\log(0.9)/\log(1.3/1.2)$, which differs from 1.2. This illustrative fall is not the study's reported 0.4--0.6 estimate.
+\end{itemize}
+\begin{center}\par\noindent\begin{minipage}{0.94\linewidth}\centering
+\includegraphics[width=0.60\linewidth]{figures/3c4bcd299c2cbcd4a70a5fba7616c5cb167a9117684cd28586988e4f2e76dc72.png}\par
+\small Request rates for surge-generator scores below 2.4. Red bars are observations within 0.01 units to the left of each price discontinuity; yellow bars are within 0.01 to its right. All other observations are grey.
+
+\end{minipage}\par\end{center}
+\begin{itemize}
+\item Estimate jumps using neighbourhoods around thresholds, varying bandwidths and checking robustness. Narrow bandwidths improve local comparability but reduce effective sample size; wide bandwidths can reintroduce non-comparable observations or functional-form bias. Using fewer valid observations can be more informative causally than a very precise biased regression on millions.
+\item RD identifies a \emph{local} price response near each cutoff. A smooth generator score does not make people identical in every respect; comparability is an identifying continuity assumption. Combining different cutoffs into an entire demand curve needs stability/transportability across the relevant populations and fare ranges.
+\item \textbf{Recap}: the algorithm responds endogenously to demand, but rounding creates a sudden price difference where underlying demand should vary continuously. The causal information comes from the jump, not the overall downward pattern.
+\end{itemize}
+
+
+
+
+\Needspace{6\baselineskip}\subsubsection{Consumer surplus, extrapolation and the short run}\label{W3-lecture-micro2-w03-uber-surplus}
+\begin{center}\par\noindent\begin{minipage}{0.94\linewidth}\centering
+\includegraphics[width=0.62\linewidth]{figures/fcc921395038c6225f1205706c12a2f1fed383dd73cb62e35bdcdfb554c6dab4.png}\par
+\small Reconstructed inverse demand for transactions at the base fare. The horizontal red line is the purchase price; the upper blue segment is labelled an assumed maximum willingness to pay.
+
+\end{minipage}\par\end{center}
+\begin{itemize}
+\item With quasi-linear utility, stable demand and integrable willingness to pay, consumer surplus at $p_0$ is
+\[
+CS(p_0)=\int_0^{D(p_0)}[P_D(z)-p_0]_{\vphantom{A}}\,dz
+=\int_{p_0}^{\bar p}D(v)\,dv,
+\]
+where $\bar p$ is a choke price or $\infty$ if the improper integral converges. For a curve only partly observed, upper-tail extrapolation/interpolation affects the calculation. The maximum-WTP assumption in the plot must not be mistaken for directly observed demand everywhere.
+\item \textbf{Reported study results}: absolute elasticities around 0.4--0.6 and estimated US\$6.76 billion consumer surplus in 2015. These describe the study's market/time/sample and aggregation assumptions, not a current valuation. Surplus above the price paid is not Uber revenue, driver surplus or a complete welfare comparison with a world without Uber.
+\item \textbf{Short-run limitation}: a user who already opened Uber may be relatively unwilling to switch immediately. Persistently higher prices can lead to another app, another mode, a different travel time or less travel; long-run demand is plausibly more elastic. Local short-run elasticity below one is compatible with the estimates and does not justify inserting it into a global positive-MC monopoly markup formula.
+\item \textbf{Useful mathematical warning}: globally extending $D(p)=dp^{-\delta}$ to unbounded prices with $\delta\leq1$ gives divergent $\int_{p_0}^{\infty}D(p)\,dp$. Low local elasticities therefore cannot by themselves establish finite total surplus; tail behaviour or a finite WTP bound matters.
+\end{itemize}
+
+
+
+
+\Needspace{8\baselineskip}\subsection{Tutorial 2: identification applications --- 15 October 2026 (provisional)}
+\Needspace{6\baselineskip}\subsubsection{Two lines moving together: chart questions and revealed comparisons}
+
+\Needspace{5\baselineskip}\paragraph{Chart question T2-GUESS1: Guess ``?''}\mbox{}\par
+\label{W2-tutorial-q:T2-GUESS1}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{Original chart question: automotive air-bag recalls and an unknown series.}\par\smallskip
+
+
+\begingroup\setlength{\unitlength}{1bp}
+\resizebox{\linewidth}{!}{\begin{picture}(310.000,178.000)
+\put(0,0){\includegraphics{figures/d9c09d7266974da32dda51297b6e685cb2e27583dbcde6622612fd8a3c1fbe9d.pdf}}
+\put(32.873,36.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 1990}}}
+\put(62.139,36.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 1994}}}
+\put(91.404,36.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 1998}}}
+\put(120.670,36.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 2002}}}
+\put(149.936,36.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 2006}}}
+\put(179.202,36.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 2010}}}
+\put(208.468,36.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 2014}}}
+\put(237.734,36.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 2018}}}
+\put(266.999,36.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 2022}}}
+\put(18.238,85.478){\makebox(0,0)[lb]{\rotatebox{90}{{\fontspec{Nimbus Sans}\fontsize{8.598}{9.888}\selectfont ?}}}}
+\put(280.986,46.149){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 0}}}
+\put(280.986,64.397){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 25}}}
+\put(280.986,82.646){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 50}}}
+\put(280.986,100.895){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 75}}}
+\put(280.986,119.143){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 100}}}
+\put(292.933,78.080){\makebox(0,0)[lb]{\rotatebox{-90}{{\fontspec{Nimbus Sans}\fontsize{5.643}{6.489}\selectfont Recalls}}}}
+\put(152.720,159.097){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{13.972}{16.068}\selectfont ?}}}
+\put(42.767,138.245){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.598}{9.888}\selectfont Automotive recalls for issues with the Air Bags}}}
+\put(135.850,148.800){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.643}{6.489}\selectfont correlates with}}}
+\put(50.280,6.869){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont Automotive recalls for issues with the Air Bags}}}
+\end{picture}}\endgroup
+
+\end{minipage}\par
+\Needspace{5\baselineskip}\paragraph{Supplied chart reveal, not a causal answer.}\mbox{}\par\label{W2-tutorial-ans:T2-GUESS1}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{The hidden series is popularity of the first name Killian.}\par\smallskip
+
+
+\begingroup\setlength{\unitlength}{1bp}
+\resizebox{\linewidth}{!}{\begin{picture}(310.000,178.000)
+\put(0,0){\includegraphics{figures/edb9cfb524b9bc951a45f42d4c4b6cbcaaafcf2851143e2e3d60f1132fca903b.pdf}}
+\put(32.873,36.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 1990}}}
+\put(62.139,36.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 1994}}}
+\put(91.404,36.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 1998}}}
+\put(120.670,36.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 2002}}}
+\put(149.936,36.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 2006}}}
+\put(179.202,36.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 2010}}}
+\put(208.468,36.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 2014}}}
+\put(237.734,36.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 2018}}}
+\put(266.999,36.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 2022}}}
+\put(29.139,43.787){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 0}}}
+\put(22.304,69.947){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 500}}}
+\put(20.490,96.107){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 1.0K}}}
+\put(20.490,122.267){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 1.5K}}}
+\put(10.028,71.212){\makebox(0,0)[lb]{\rotatebox{90}{{\fontspec{Nimbus Sans}\fontsize{5.643}{6.489}\selectfont Babies born}}}}
+\put(280.986,46.149){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 0}}}
+\put(280.986,64.397){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 25}}}
+\put(280.986,82.646){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 50}}}
+\put(280.986,100.895){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 75}}}
+\put(280.986,119.143){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 100}}}
+\put(292.933,78.080){\makebox(0,0)[lb]{\rotatebox{-90}{{\fontspec{Nimbus Sans}\fontsize{5.643}{6.489}\selectfont Recalls}}}}
+\put(72.861,158.713){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.598}{9.888}\selectfont Popularity of the first name Killian}}}
+\put(42.767,138.245){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.598}{9.888}\selectfont Automotive recalls for issues with the Air Bags}}}
+\put(135.850,148.800){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.643}{6.489}\selectfont correlates with}}}
+\put(50.280,14.930){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont Babies of all sexes born in the US named Killian}}}
+\put(50.280,6.869){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont Automotive recalls for issues with the Air Bags}}}
+\end{picture}}\endgroup
+
+\end{minipage}\par
+\begin{itemize}
+\item The chart compares automotive recalls for issues with air bags with babies of all sexes born in the US named Killian. Similar movements do not establish that either causes the other; the two axes also use different units.
+\end{itemize}
+
+\Needspace{5\baselineskip}\paragraph{Chart question T2-GUESS2: Guess ``?''}\mbox{}\par
+\label{W2-tutorial-q:T2-GUESS2}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{Original chart question: Coca-Cola's stock price and an unknown series.}\par\smallskip
+
+
+\begingroup\setlength{\unitlength}{1bp}
+\resizebox{\linewidth}{!}{\begin{picture}(310.000,178.000)
+\put(0,0){\includegraphics{figures/9dbe6adb4db9350148bf5c089db0c3766e81e1b7e5ee62dd314f3ad3f8d0588f.pdf}}
+\put(35.251,36.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 2004}}}
+\put(71.467,36.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 2007}}}
+\put(107.684,36.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 2010}}}
+\put(143.900,36.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 2013}}}
+\put(180.117,36.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 2016}}}
+\put(216.333,36.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 2019}}}
+\put(252.549,36.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 2022}}}
+\put(18.238,85.478){\makebox(0,0)[lb]{\rotatebox{90}{{\fontspec{Nimbus Sans}\fontsize{8.598}{9.888}\selectfont ?}}}}
+\put(280.986,47.642){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont \$20}}}
+\put(280.986,82.482){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont \$40}}}
+\put(280.986,117.321){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont \$60}}}
+\put(292.933,72.241){\makebox(0,0)[lb]{\rotatebox{-90}{{\fontspec{Nimbus Sans}\fontsize{5.643}{6.489}\selectfont Stock price}}}}
+\put(152.720,159.097){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{13.972}{16.068}\selectfont ?}}}
+\put(54.367,138.245){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.598}{9.888}\selectfont The Coca-Cola Company's stock price (KO)}}}
+\put(135.850,148.800){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.643}{6.489}\selectfont correlates with}}}
+\put(50.280,6.869){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont Opening price of The Coca-Cola Company (KO) on the first trading day of the year}}}
+\end{picture}}\endgroup
+
+\end{minipage}\par
+\Needspace{5\baselineskip}\paragraph{Supplied chart reveal, not a causal answer.}\mbox{}\par\label{W2-tutorial-ans:T2-GUESS2}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{The hidden series is Google searches for `who is jk rowling'.}\par\smallskip
+
+
+\begingroup\setlength{\unitlength}{1bp}
+\resizebox{\linewidth}{!}{\begin{picture}(310.000,178.000)
+\put(0,0){\includegraphics{figures/81222b12188b828e65b8eda129851db8c8eded0c8bb248ee00621d03d9225fb6.pdf}}
+\put(35.251,36.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 2004}}}
+\put(71.467,36.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 2007}}}
+\put(107.684,36.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 2010}}}
+\put(143.900,36.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 2013}}}
+\put(180.117,36.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 2016}}}
+\put(216.333,36.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 2019}}}
+\put(252.549,36.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 2022}}}
+\put(25.722,69.854){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 20}}}
+\put(25.722,98.541){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 40}}}
+\put(25.722,127.228){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 60}}}
+\put(15.259,61.102){\makebox(0,0)[lb]{\rotatebox{90}{{\fontspec{Nimbus Sans}\fontsize{5.643}{6.489}\selectfont Rel. search volume}}}}
+\put(280.986,47.642){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont \$20}}}
+\put(280.986,82.482){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont \$40}}}
+\put(280.986,117.321){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont \$60}}}
+\put(292.933,72.241){\makebox(0,0)[lb]{\rotatebox{-90}{{\fontspec{Nimbus Sans}\fontsize{5.643}{6.489}\selectfont Stock price}}}}
+\put(63.205,158.713){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.598}{9.888}\selectfont Google searches for 'who is jk rowling'}}}
+\put(54.367,138.245){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.598}{9.888}\selectfont The Coca-Cola Company's stock price (KO)}}}
+\put(135.850,148.800){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.643}{6.489}\selectfont correlates with}}}
+\put(50.280,14.930){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont Relative volume of Google searches for 'who is jk rowling'}}}
+\put(50.280,6.869){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont Opening price of The Coca-Cola Company (KO) on the first trading day of the year}}}
+\end{picture}}\endgroup
+
+\end{minipage}\par
+\begin{itemize}
+\item Relative Google search volume is paired with the opening price of The Coca-Cola Company (KO) on the first trading day of the year. The reveal supplies an identity, not evidence of a mechanism.
+\end{itemize}
+
+\Needspace{5\baselineskip}\paragraph{A plausible-looking relationship is not enough either.}\mbox{}\par
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{Business degrees and accountants/auditors in Michigan.}\par\smallskip
+
+
+\begingroup\setlength{\unitlength}{1bp}
+\resizebox{\linewidth}{!}{\begin{picture}(310.000,181.000)
+\put(0,0){\includegraphics{figures/a71cc7d211c4cde5c5faf2524be130405bd2f0b5dc4c20a567bb217d9c2ee1e2.pdf}}
+\put(41.287,38.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 2012}}}
+\put(89.575,38.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 2014}}}
+\put(137.864,38.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 2016}}}
+\put(186.153,38.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 2018}}}
+\put(234.441,38.789){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 2020}}}
+\put(18.777,54.563){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 360K}}}
+\put(18.777,77.180){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 370K}}}
+\put(18.777,99.797){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 380K}}}
+\put(18.777,122.413){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 390K}}}
+\put(8.315,65.147){\makebox(0,0)[lb]{\rotatebox{90}{{\fontspec{Nimbus Sans}\fontsize{5.643}{6.489}\selectfont Degrees awarded}}}}
+\put(280.986,56.318){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 27.5K}}}
+\put(280.986,76.251){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 30K}}}
+\put(280.986,96.183){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 32.5K}}}
+\put(280.986,116.115){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont 35K}}}
+\put(298.165,53.815){\makebox(0,0)[lb]{\rotatebox{-90}{{\fontspec{Nimbus Sans}\fontsize{5.643}{6.489}\selectfont Accountants and auditors}}}}
+\put(59.074,160.713){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.598}{9.888}\selectfont Bachelor's degrees awarded in Business}}}
+\put(28.454,140.245){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.598}{9.888}\selectfont The number of accountants and auditors in Michigan}}}
+\put(135.850,150.800){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.643}{6.489}\selectfont correlates with}}}
+\put(50.280,16.930){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont Bachelor's degrees conferred by postsecondary institutions in Business}}}
+\put(50.280,8.869){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.374}{6.180}\selectfont BLS estimate of accountants and auditors in Michigan}}}
+\end{picture}}\endgroup
+
+\end{minipage}\par
+\begin{itemize}
+\item Bachelor's degrees conferred in Business and the BLS estimate of accountants and auditors in Michigan appear related. ``More business graduates, more accountants. Convinced?'' A plausible story still needs testing.
+\end{itemize}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{The same business-degree series with other outcomes.}\par\smallskip
+
+
+\begingroup\setlength{\unitlength}{1bp}
+\resizebox{\linewidth}{!}{\begin{picture}(425.000,116.000)
+\put(0,0){\includegraphics{figures/f68a5715a96c521b1b9db1f681447c1fcda4e660c7686fafef7ae7b20a3ba5f4.pdf}}
+\put(29.081,15.592){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{3.445}{3.962}\selectfont 2012}}}
+\put(60.035,15.592){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{3.445}{3.962}\selectfont 2014}}}
+\put(90.988,15.592){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{3.445}{3.962}\selectfont 2016}}}
+\put(121.942,15.592){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{3.445}{3.962}\selectfont 2018}}}
+\put(152.896,15.592){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{3.445}{3.962}\selectfont 2020}}}
+\put(14.652,25.703){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{3.445}{3.962}\selectfont 360K}}}
+\put(14.652,40.200){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{3.445}{3.962}\selectfont 370K}}}
+\put(14.652,54.698){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{3.445}{3.962}\selectfont 380K}}}
+\put(14.652,69.195){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{3.445}{3.962}\selectfont 390K}}}
+\put(7.946,32.487){\makebox(0,0)[lb]{\rotatebox{90}{{\fontspec{Nimbus Sans}\fontsize{3.617}{4.160}\selectfont Degrees awarded}}}}
+\put(182.731,27.079){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{3.445}{3.962}\selectfont \$100}}}
+\put(182.731,46.342){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{3.445}{3.962}\selectfont \$150}}}
+\put(182.731,65.606){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{3.445}{3.962}\selectfont \$200}}}
+\put(192.581,38.316){\makebox(0,0)[lb]{\rotatebox{-90}{{\fontspec{Nimbus Sans}\fontsize{3.617}{4.160}\selectfont Stock price}}}}
+\put(40.483,93.746){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.512}{6.338}\selectfont Bachelor's degrees awarded in Business}}}
+\put(56.768,80.626){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.512}{6.338}\selectfont McDonald's stock price (MCD)}}}
+\put(89.698,87.392){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{3.617}{4.160}\selectfont correlates with}}}
+\put(246.403,15.592){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{3.445}{3.962}\selectfont 2012}}}
+\put(277.357,15.592){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{3.445}{3.962}\selectfont 2014}}}
+\put(308.310,15.592){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{3.445}{3.962}\selectfont 2016}}}
+\put(339.264,15.592){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{3.445}{3.962}\selectfont 2018}}}
+\put(370.218,15.592){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{3.445}{3.962}\selectfont 2020}}}
+\put(231.974,25.703){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{3.445}{3.962}\selectfont 360K}}}
+\put(231.974,40.200){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{3.445}{3.962}\selectfont 370K}}}
+\put(231.974,54.698){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{3.445}{3.962}\selectfont 380K}}}
+\put(231.974,69.195){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{3.445}{3.962}\selectfont 390K}}}
+\put(225.268,32.487){\makebox(0,0)[lb]{\rotatebox{90}{{\fontspec{Nimbus Sans}\fontsize{3.617}{4.160}\selectfont Degrees awarded}}}}
+\put(400.053,63.400){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{3.445}{3.962}\selectfont 25}}}
+\put(400.053,51.230){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{3.445}{3.962}\selectfont 50}}}
+\put(400.053,39.059){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{3.445}{3.962}\selectfont 75}}}
+\put(400.053,26.889){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{3.445}{3.962}\selectfont 100}}}
+\put(407.712,27.779){\makebox(0,0)[lb]{\rotatebox{-90}{{\fontspec{Nimbus Sans}\fontsize{3.617}{4.160}\selectfont Incidents (axis flipped)}}}}
+\put(257.805,93.746){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.512}{6.338}\selectfont Bachelor's degrees awarded in Business}}}
+\put(261.360,80.626){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.512}{6.338}\selectfont Number of pirate attacks in Indonesia}}}
+\put(307.020,87.392){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{3.617}{4.160}\selectfont correlates with}}}
+\end{picture}}\endgroup
+
+\end{minipage}\par
+\begin{itemize}
+\item The degree series also tracks McDonald's opening stock price (MCD) on the first trading day of the year, and actual/attempted pirate attacks in Indonesia when the incidents axis is flipped. Axis manipulation and shared trends can make unrelated series look persuasive.
+\item A chart cannot tell us \emph{why} lines move together: we need context, a model of data generation and one or more ways to test alternative explanations.
+\end{itemize}
+
+\Needspace{6\baselineskip}\subsubsection{Causality means changing outcomes under an intervention}
+\begin{itemize}
+\item \textbf{Superstition: association promoted to causation without a mechanism.}
+  \begin{itemize}
+  \item A striker scores twice in new boots and treats them as lucky; a successful group presentation leads someone to wear the red jumper for every later presentation. Both are examples of an unsupported causal inference from co-occurrence.
+  \item In Skinner's (1948) pigeon example, food arrived at fixed intervals regardless of behaviour. Pigeons repeated behaviours coinciding with food (turning in circles, bobbing their heads), as though these had produced it. The teaching contrast is behaviour-independent reward versus an imagined behaviour-to-reward link.
+  \end{itemize}
+\item \textbf{Intervention.} Boots cause goals if changing the boots, while leaving other determining conditions unchanged, changes the distribution of goals. A cause need not be the only influence or work on every occasion: a switch can cause a light to turn on even though a failed bulb or absent electricity prevents it.
+\item \textbf{Probability, not certainty.} ``Causes'' means ``changes the chances of''. Formally, $X$ causes $Y$ if intervening to change $X$ changes the probability distribution of $Y$. It need not change every realised $Y$, nor change it with certainty.
+  \begin{itemize}
+  \item \textbf{Supplementary precision --- independent.} Compare $\mathcal L(Y\mid\operatorname{do}(X=x))$ with $\mathcal L(Y\mid\operatorname{do}(X=x'))$ for relevant $x\ne x'$. An intervention replaces the process determining $X$; it leaves other structural mechanisms unchanged, not necessarily descendants of $X$ numerically fixed. Descendants may change because they transmit the effect.
+  \item An observational conditional distribution $\mathcal L(Y\mid X=x)$ is generally different: the groups with different $X$ may differ in other causes of $Y$.
+  \end{itemize}
+\item \textbf{Counterfactual difficulty.} We observe what happened, not what would have happened to the same case with the other boots. Identifying the effect therefore requires assumptions about how the data came to be.
+\end{itemize}
+
+
+\Needspace{6\baselineskip}\subsubsection{Causal discussion T2-CAUSAL1: patent lawsuits and profits}
+\label{W2-tutorial-q:T2-CAUSAL1}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{Original two-variable starting diagram.}\par\smallskip
+
+
+\begingroup\setlength{\unitlength}{1bp}
+\resizebox{\linewidth}{!}{\begin{picture}(221.000,40.000)
+\put(0,0){\includegraphics{figures/5295ce415bb43d5c66a4bd020076cd6dba490a660a53e572eab7809e10494668.pdf}}
+\put(18.297,22.588){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.966}{10.311}\selectfont Spending on}}}
+\put(13.908,11.629){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.966}{10.311}\selectfont patent lawsuits}}}
+\put(169.069,16.277){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.966}{10.311}\selectfont Profit}}}
+\end{picture}}\endgroup
+
+\end{minipage}\par
+\textbf{Complete supplied question.} ``Does spending on patent lawsuits hurt a firm's profits? Assume that in the data, firms that spend more on lawsuits earn more.'' ``What do we believe is going on? Three arguments:''
+\Needspace{5\baselineskip}\paragraph{Supplied tutorial-written discussion.}\mbox{}\par\label{W2-tutorial-ans:T2-CAUSAL1}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{Original proposed causal model with technology-firm status.}\par\smallskip
+
+
+\begingroup\setlength{\unitlength}{1bp}
+\resizebox{\linewidth}{!}{\begin{picture}(221.000,100.000)
+\put(0,0){\includegraphics{figures/9c1d9df7994b6a8f139ace82571c2f964c4a045a053e11deb5f75be61586f14d.pdf}}
+\put(18.297,22.588){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.966}{10.311}\selectfont Spending on}}}
+\put(13.908,11.629){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.966}{10.311}\selectfont patent lawsuits}}}
+\put(169.069,16.277){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.966}{10.311}\selectfont Profit}}}
+\put(96.080,81.474){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.966}{10.311}\selectfont Tech firm}}}
+\end{picture}}\endgroup
+
+\end{minipage}\par
+\begin{itemize}
+\item Tech firms spend much more on patent lawsuits; tech firms also earn higher profits; lawsuits affect profit. The boxes represent measurable variables. The picture is a model of how the data arose; the data alone cannot choose it, since many stories produce the same correlations.
+\item \textbf{Independent precision --- nonofficial.} Technology status is a proposed confounder: it points into both spending and profit. A positive raw spending--profit association need not mean that spending raises profit, and it does not refute a negative causal effect. The proposed arrows do not specify a numerical effect or prove its sign.
+\item \textbf{Source wording retained and qualified.} The deck says ``The arrow shows association.'' In a \emph{causal DAG}, a directed arrow asserts an assumed direct causal relation, not merely association. Associations can arise along indirect or confounded paths without a direct arrow.
+\end{itemize}
+
+
+\Needspace{6\baselineskip}\subsubsection{Causal discussion T2-CAUSAL2: does the delivery badge sell?}
+\label{W2-tutorial-q:T2-CAUSAL2}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{Original delivery-badge DAG.}\par\smallskip
+
+
+\begingroup\setlength{\unitlength}{1bp}
+\resizebox{\linewidth}{!}{\begin{picture}(220.000,110.000)
+\put(0,0){\includegraphics{figures/f27c454f2ecbbb81e2dcbf05d4800d17b79891ca798ec9cc89d8f138ff0df3f1.pdf}}
+\put(25.353,21.799){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.966}{10.311}\selectfont Delivery}}}
+\put(29.101,10.840){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.966}{10.311}\selectfont badge}}}
+\put(166.415,15.331){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.966}{10.311}\selectfont Sales}}}
+\put(25.546,95.396){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.966}{10.311}\selectfont Stocked}}}
+\put(24.210,84.438){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.966}{10.311}\selectfont near you}}}
+\put(125.552,95.437){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.966}{10.311}\selectfont Popular}}}
+\put(125.826,84.478){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.966}{10.311}\selectfont product}}}
+\end{picture}}\endgroup
+
+\end{minipage}\par
+\textbf{Complete supplied setup.} An online shop puts a ``delivered tomorrow'' badge on some products. Products with the badge sell twice as much. We want to understand the effect of the badge on sales. But the shop only promises next day delivery on products it keeps in the warehouse near you. Also, it turns out that the shop keeps the popular products there, which sell well anyway.
+\Needspace{5\baselineskip}\paragraph{Supplied tutorial-written discussion.}\mbox{}\par\label{W2-tutorial-ans:T2-CAUSAL2}
+\begin{itemize}
+\item Two routes connect badge and sales. One is the effect of the badge itself. The other says ``popular products get the badge and sell a lot'', independently of that effect. Added together in the data, they make the badge look much more powerful than it is.
+\item \textbf{Independent qualification --- nonofficial.} The diagram supplies this proposed explanation; a two-to-one raw sales ratio alone supplies neither the causal effect size nor even the sign of the bias without further assumptions. A directed acyclic graph has directed edges and no directed cycle. Its arrows encode the assumed data-generating process, not something recoverable from the plot alone.
+\end{itemize}
+
+\Needspace{5\baselineskip}\paragraph{Front door and back door: classify paths.}\mbox{}\par
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{Original path-labelled diagram.}\par\smallskip
+
+
+\begingroup\setlength{\unitlength}{1bp}
+\resizebox{\linewidth}{!}{\begin{picture}(221.000,146.000)
+\put(0,0){\includegraphics{figures/299f2ac975316cb937f4d83eba92956864e01b307a1e659af020f2a6542aad58.pdf}}
+\put(27.258,57.543){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.966}{10.311}\selectfont Delivery}}}
+\put(31.006,46.584){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.966}{10.311}\selectfont badge}}}
+\put(168.320,51.075){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.966}{10.311}\selectfont Sales}}}
+\put(27.451,131.141){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.966}{10.311}\selectfont Stocked}}}
+\put(26.115,120.182){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.966}{10.311}\selectfont near you}}}
+\put(127.457,131.181){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.966}{10.311}\selectfont Popular}}}
+\put(127.731,120.222){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.966}{10.311}\selectfont product}}}
+\put(90.149,26.487){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.966}{10.311}\selectfont Badge}}}
+\put(116.071,26.487){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.966}{10.311}\selectfont  $\to$}}}
+\put(130.273,26.487){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.966}{10.311}\selectfont Sales}}}
+\put(44.705,6.644){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.966}{10.311}\selectfont Badge}}}
+\put(70.627,6.644){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.966}{10.311}\selectfont  $\leftarrow$}}}
+\put(84.829,6.644){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.966}{10.311}\selectfont Stocked}}}
+\put(116.866,6.644){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.966}{10.311}\selectfont  $\leftarrow$}}}
+\put(131.069,6.644){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.966}{10.311}\selectfont Popular}}}
+\put(161.519,6.644){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.966}{10.311}\selectfont  $\to$}}}
+\put(175.722,6.644){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{8.966}{10.311}\selectfont Sales}}}
+\end{picture}}\endgroup
+
+\end{minipage}\par
+\begin{itemize}
+\item Seeing someone leave a house does not tell us whether they used the front door, back door, window or chimney. Likewise, observing an association does not identify its route.
+  \begin{itemize}
+  \item \textbf{Causal route:} $\text{Badge}\to\text{Sales}$, beginning with an arrow leaving the badge. This is the effect of interest here.
+  \item \textbf{Back-door route:} $\text{Badge}\leftarrow\text{Stocked}\leftarrow\text{Popular}\to\text{Sales}$, beginning with an arrow entering the badge. It creates association through another explanation.
+  \end{itemize}
+\item Draw every reasonable open route, including apparently redundant alternative explanations. The source calls the outgoing route a ``front door''; this is an informal metaphor, \emph{not} a demonstration of the technical front-door identification criterion. In a general DAG, starting with an outgoing arrow alone does not guarantee that the whole path is directed and causal.
+\end{itemize}
+
+
+\Needspace{6\baselineskip}\subsubsection{Three identification strategies and their assumptions}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{Original diagrams: randomisation, control and a proposed instrument.}\par\smallskip
+
+
+\begingroup\setlength{\unitlength}{1bp}
+\resizebox{\linewidth}{!}{\begin{picture}(443.000,101.000)
+\put(0,0){\includegraphics{figures/abbdc8510e5b202d11d5900eb3cf3566ab2a38ecc9852b91766dc414ef92c3c8.pdf}}
+\put(11.673,44.994){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.559}{6.393}\selectfont Delivery badge}}}
+\put(104.116,44.381){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.559}{6.393}\selectfont Sales}}}
+\put(66.981,85.376){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.559}{6.393}\selectfont Popular product}}}
+\put(20.292,88.748){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.559}{6.393}\selectfont Stocked}}}
+\put(19.464,81.953){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.559}{6.393}\selectfont near you}}}
+\put(20.184,8.007){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.559}{6.393}\selectfont Coin flip}}}
+\put(157.799,44.685){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.559}{6.393}\selectfont Delivery badge}}}
+\put(250.242,44.072){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.559}{6.393}\selectfont Sales}}}
+\put(213.107,85.068){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.559}{6.393}\selectfont Popular product}}}
+\put(166.418,88.441){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.559}{6.393}\selectfont Stocked}}}
+\put(165.590,81.646){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{5.559}{6.393}\selectfont near you}}}
+\put(339.825,50.437){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{4.842}{5.568}\selectfont Delivery badge}}}
+\put(415.747,49.903){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{4.842}{5.568}\selectfont Sales}}}
+\put(387.996,85.609){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{4.842}{5.568}\selectfont Popular product}}}
+\put(347.333,88.546){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{4.842}{5.568}\selectfont Stocked}}}
+\put(346.611,82.628){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{4.842}{5.568}\selectfont near you}}}
+\put(302.960,85.622){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{4.842}{5.568}\selectfont Late lorry}}}
+\end{picture}}\endgroup
+
+\end{minipage}\par
+\begin{itemize}
+\item \textbf{Randomisation: an experiment or A/B test.} Show the badge at random, with only a coin flip deciding whether the customer sees it. The original link from stocking to displayed badge is removed, closing the displayed back door at its first arrow.
+  \begin{itemize}
+  \item \textbf{Independent conditions.} Assignment must truly be random, with comparable treatment delivery, adequate overlap and no relevant interference between experimental units. Keep actual delivery service unchanged if the target is the \emph{badge's} information effect, rather than badge plus delivery quality.
+  \end{itemize}
+\item \textbf{Control: compare like with like.} Compare products equally popular, using, for example, customer ratings or page views; holding popularity fixed blocks the displayed route through popularity.
+  \begin{itemize}
+  \item \textbf{Independent conditions.} The control must block all relevant noncausal paths and be measured sufficiently well. Ratings or views are only proxies, not automatically complete controls; use pretreatment measures so the control is not itself changed by the badge. There must be both badged and unbadged observations at the covariate values being compared (positivity).
+  \end{itemize}
+\item \textbf{Instrumental variable: the late lorry.} A supplier's lorry problem delays delivery; its products lose the badge for a week. The proposed comparison is with the same products while bearing the badge, assuming popularity, prices and everything else relevant remain unchanged. The intended principle is to find something that moves the badge and nothing else affecting sales.
+  \begin{itemize}
+  \item \textbf{Independent definition and restrictions.} An instrument $Z$ changes treatment $B$ (relevance), is independent of unobserved outcome determinants under the design (independence), and affects sales $Y$ only through $B$ (exclusion). A late lorry is not automatically valid: reduced stock, changed delivery speed, timing or availability can directly affect sales. A before/after comparison alone also admits time confounding.
+  \item With binary $Z,B$, exclusion, independence, nonzero first stage and monotonicity (no defiers), the Wald ratio
+\[
+ \frac{E[Y\mid Z=1]-E[Y\mid Z=0]}{E[B\mid Z=1]-E[B\mid Z=0]}
+\]
+identifies a local average effect for units whose badge status changes with $Z$, not necessarily every product's effect. This is supplementary nonofficial explanation; the tutorial does not estimate this ratio.
+  \end{itemize}
+\item \textbf{Recap.} Randomisation breaks the confounded assignment process; valid controls block its noncausal paths; a valid instrument isolates exogenous treatment variation. Each relies on different assumptions, not on the lines looking alike.
+\end{itemize}
+
+
+\Needspace{6\baselineskip}\subsubsection{Two controls to avoid: a mediator and a collider}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{Original mediator and birth-weight collider diagrams.}\par\smallskip
+
+
+\begingroup\setlength{\unitlength}{1bp}
+\resizebox{\linewidth}{!}{\begin{picture}(420.000,66.000)
+\put(0,0){\includegraphics{figures/e805d3c35bb730ce8468c2f6bb53288d8aeeb42c86012b0399eef08cd6b417fc.pdf}}
+\put(20.528,53.105){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{7.173}{8.249}\selectfont Cigarette}}}
+\put(27.253,44.338){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{7.173}{8.249}\selectfont price}}}
+\put(86.767,52.416){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{7.173}{8.249}\selectfont Cigarettes}}}
+\put(90.626,43.649){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{7.173}{8.249}\selectfont smoked}}}
+\put(160.778,48.085){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{7.173}{8.249}\selectfont Health}}}
+\put(247.120,52.037){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{6.456}{7.424}\selectfont Mother}}}
+\put(246.109,44.146){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{6.456}{7.424}\selectfont smokes}}}
+\put(352.446,52.037){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{6.456}{7.424}\selectfont Birth}}}
+\put(350.516,44.146){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{6.456}{7.424}\selectfont defect}}}
+\put(295.012,18.006){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{6.456}{7.424}\selectfont Low birth}}}
+\put(298.892,10.115){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{6.456}{7.424}\selectfont weight}}}
+\put(375.724,17.315){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{6.456}{7.424}\selectfont Infant}}}
+\put(375.627,9.424){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{6.456}{7.424}\selectfont death}}}
+\put(287.637,54.664){\makebox(0,0)[lb]{{\fontspec{Nimbus Sans}\fontsize{6.456}{7.424}\selectfont looks negative}}}
+\end{picture}}\endgroup
+
+\end{minipage}\par
+\begin{itemize}
+\item \textbf{Mediator: cigarette price $\to$ cigarettes smoked $\to$ health.} Higher prices improve health by reducing smoking. Holding cigarette consumption fixed blocks that transmission, removing the mediated effect. If the diagram contains only this route, the total effect vanishes in such a controlled comparison.
+  \begin{itemize}
+  \item A mediator is a variable lying on a directed causal path from treatment to outcome. Do not control it when estimating the \emph{total} effect. A direct-effect estimand is different and requires its own identification assumptions; with additional direct routes, controlling the mediator need not remove every causal effect.
+  \end{itemize}
+\item \textbf{Collider: mother smokes $\to$ low birth weight $\leftarrow$ birth defect.} The diagram also links low birth weight and birth defects to infant death. Two arrows collide at low birth weight.
+  \begin{itemize}
+  \item Smoking makes babies small; low-birth-weight babies die more often. Among low-birth-weight babies alone, babies whose mothers smoked can nevertheless appear to fare better: a small baby of a nonsmoking mother is more likely to be small for a worse reason, such as a serious birth defect.
+  \item Filtering on low birth weight induces an association between its competing causes and changes the sample. The diagram's ``looks negative'' association is not evidence that smoking protects infants.
+  \item \textbf{Independent precision.} A collider is a node at which both arrows on a particular path point inward. That path is blocked unless the collider \emph{or a descendant} is conditioned on. A variable can be a collider on one path and a noncollider on another; classify paths, not variables in isolation. Conditioning can open a harmful path even while closing another.
+  \end{itemize}
+\item \textbf{Recap.} Holding a mediator fixed can erase the effect we want; holding a collider fixed can create an association that was absent. More controls are not necessarily better.
+\end{itemize}
+
+
+\Needspace{6\baselineskip}\subsubsection{Identification checklist and vocabulary}
+\begin{enumerate}
+\item \textbf{Draw the story.} List every reasonable route between the focal variable and outcome, even ones that appear redundant. The causal diagram represents the data-generating process (DGP).
+\item \textbf{Sort paths.} In this example the directed outgoing path is the effect of interest; an incoming first arrow marks a back-door path. Use the full arrow sequence, not just the first edge, in more general graphs.
+\item \textbf{Identify paths already shut.} A path with an unconditioned collider is blocked unless a descendant of that collider is conditioned on. Do not open such paths by selection or control.
+\item \textbf{Choose a valid adjustment set.} Close every otherwise open back-door path without blocking the total-effect paths or opening colliders. For the standard back-door criterion, use no descendants of treatment. In the correctly specified DAG, an admissible adjustment set $C$ supports
+\[
+ P(Y=y\mid\operatorname{do}(B=b))=
+ \sum_c P(Y=y\mid B=b,C=c)P(C=c),
+\]
+with an integral for continuous $C$, and consistency, conditional exchangeability and positivity. This formula and its named conditions are supplementary, nonofficial explanation.
+\item \textbf{Interpretation.} If these assumptions hold and all back doors are closed, the adjusted comparison identifies the causal effect. Otherwise the association includes confounding routes. Closing back doors is one identification strategy, not the only possible one (a valid IV is another).
+\end{enumerate}
+
+\begin{center}\small
+\begin{tabular}{p{0.45\linewidth}p{0.47\linewidth}}\toprule
+Tutorial illustration & Textbook concept \\\midrule
+Two lines moving together & Correlation \\
+Killian and air bags; lucky boots & Spurious correlation / unsupported causal inference \\
+Change boots and the goals change & Causal effect \\
+Boxes and directed arrows; the story of the data & Causal diagram (DAG); data-generating process \\
+Tech-firm status; popularity & Confounder (common cause, directly or through ancestors) \\
+Coin flip & Experiment; randomisation \\
+Compare like with like; hold a box fixed & Control for a variable \\
+Late lorry & Proposed instrumental variable, subject to validity restrictions \\
+Cigarettes smoked, through which price acts & Mediator \\
+Low birth weight, where arrows meet & Collider on the specified path \\
+Every back door closed under the stated assumptions & Identification by adjustment \\\bottomrule
+\end{tabular}
+\end{center}
+
+
+\Needspace{6\baselineskip}\subsubsection{Correlation versus causation: economics classes and earnings}
+\begin{itemize}
+\item Let $x$ be number of economics classes taken and $y$ earnings later in life. \textbf{Positive correlation}: on average large $x$ accompanies large $y$; ``People who take a lot of economics classes earn lots later in life.''
+\item \textbf{Causation}: holding other determining circumstances fixed, increasing $x$ increases $y$; ``If you take one more economics class, you will earn more.''
+\item \textbf{Independent precision.} The first compares observed groups; the second compares interventions. Ability, family resources or motivation may change both class choice and earnings. Correlation alone does not establish the counterfactual effect of one extra class, nor its sign.
+\end{itemize}
+\end{document}

@@ -1,0 +1,718 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\usepackage{tikz,multirow}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{183B50}
+\definecolor{lagoon}{HTML}{087568}
+\usepackage[hidelinks,bookmarksopen=false,linktoc=all]{hyperref}
+\setlength{\parskip}{1.5pt plus .5pt minus .5pt}
+\raggedbottom
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Microeconomics 2}}
+\fancyhead[R]{\small\hyperlink{bookcontents}{Contents}\quad /\quad Study notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{ink!76!black}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{ink!76!black}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{9mm}
+{\sffamily\bfseries\color{lagoon}BUSI50001\hfill 2026--27\par}
+\vspace{3mm}{\color{ink}\hrule height 1.1pt}
+\vspace*{19mm}
+{\fontsize{36}{40}\selectfont\bfseries\color{ink}Microeconomics 2\par}
+\vspace{3mm}{\Large Lectures, worked problems and past papers\par}
+\vspace{19mm}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ink!30] (0,0) -- (15.6,0);
+\draw[ink!30] (0,0) -- (0,4.2);
+\fill[lagoon!9] (0,3.9) -- (7.8,2) -- (0,0.1) -- cycle;
+\draw[ink, line width=1.3pt] (0,3.9) -- (15.6,.1);
+\draw[lagoon,line width=1.3pt] (0,.1) -- (15.6,3.9);
+\draw[ink!45,dashed] (0,2) -- (7.8,2) -- (7.8,0);
+\fill[ink] (7.8,2) circle(2.6pt);
+\end{tikzpicture}
+\vspace{15mm}
+{\large\bfseries\color{ink}Demand estimation and game theory\par}
+\vspace{3mm}
+{\large Markets and prices\quad $\cdot$\quad Strategic interaction\quad $\cdot$\quad Information and incentives\par}
+\vfill
+{\color{lagoon}\hrule height 1pt}\vspace{3mm}
+{\small FULL VERSION: source citations and review information included\par}
+\end{titlepage}
+\pagenumbering{roman}
+\hypertarget{bookcontents}{}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\section{Problem Set 2: Demand estimation and game theory (22 October--5 November)}
+
+\label{problem set:2}
+
+\phantomsection\label{course:ps2}\par
+\textbf{Part I: Demand estimation.} Questions 1--4 distinguish a causal curve from the relationship between observed equilibria. Part II applies best responses to coordination, free riding and location.\par
+\par\noindent\par\noindent\begin{minipage}{\linewidth}
+\Needspace{8\baselineskip}\subsection{PS2 DE Q1 --- Alternative causal stories}
+\label{mega-q-PS2-DE-Q1}
+\textbf{Complete original question.}\par
+
+1. For each of the following statements, suggest one possible explanation which involves a causal relationship and one which does not: 
+
+\textbf{(a)}  In schools with smaller class sizes, children score better on exams on average. 
+
+\textbf{(b)}  Workers who are unemployed for longer experience lower wages in their first jobs after unemployment. 
+
+\textbf{(c)}  Surgeries performed by older doctors have higher mortality rates. 
+
+\textbf{(d)}  Consumers who see more ads for a product are more likely to purchase that product. 
+
+\textbf{(e)}  Firms which list on the stock market grow faster than those that do not.
+
+\end{minipage}\par\par
+
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/PS2-1.pdf}}{pp. 1}
+
+
+\label{mega-answer-PS2-DE-Q1-W3}
+\sourcecite{\detokenize{source/tutorials/2026-11-05_05/Problem Set 2 solutions.pdf}}{pp. 1--2}
+\Needspace{5\baselineskip}\paragraph{Supplied solution and tutorial explanation.}\mbox{}\par\label{W3-tutorial-ans:PS2-DE-Q1}
+\begin{itemize}
+\item \textbf{(a) Class size. Causal explanation:} Smaller classes $\to$ teachers give students more individual attention, resulting in more learning and eventually better exam outcomes. \textbf{Correlation story:} Schools able to afford many teachers have smaller classes. Well-funded schools likely have more other resources, which may improve performance, and attract/hire better teachers. They attract higher-income students more likely to succeed regardless of class size.
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/Tutorial 3 slides.pdf}}{physical pp.~27--29; answer p.~29}
+\item \textbf{(b) Unemployment. Causal explanation:} Spending time unemployed reduces the chance to maintain or improve professional skills, lowering productivity and wages. \textbf{Correlation story:} The least motivated workers search less intensely, spend longer unemployed, and may be generally less able; they would earn lower wages regardless of unemployment duration.
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/Tutorial 3 slides.pdf}}{physical pp.~30--31; answer p.~31}
+\item \textbf{(c) Doctor age. Causal explanation:} Increased doctor age $\to$ skills deteriorate, leading to poorer surgical performance. \textbf{Correlation story:} The most experienced/oldest doctors are assigned the most challenging surgeries, whose mortality is high regardless of the doctor performing them.
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/Tutorial 3 slides.pdf}}{physical pp.~32--33; answer p.~33}
+\item \textbf{(d) Advertising. Causal explanation:} Advertising makes previously ignorant consumers aware of a new product, and some purchase it. \textbf{Correlation story:} Advertising targets consumers who would purchase anyway, regardless of advertising exposure.
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/Tutorial 3 slides.pdf}}{physical pp.~34--35; answer p.~35}
+\item \textbf{(e) Listing. Causal explanation:} Listed firms have access to more investors and can raise expansion funds easily and at low cost, allowing faster growth. \textbf{Correlation story:} Only firms expecting fast growth choose to go public, given the costs and bureaucratic hassle of listing.
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/Tutorial 3 slides.pdf}}{physical pp.~36--37; answer p.~37}
+\end{itemize}
+\textbf{Independent qualification --- nonofficial.} Each causal story describes a possible intervention channel; each correlation story offers confounding or selection without that channel. These are hypotheses, not established facts about schoolchildren, unemployed workers or older doctors. More than one channel can operate simultaneously; the observed association does not select among them.
+
+
+\par\noindent\par\noindent\begin{minipage}{\linewidth}
+\Needspace{8\baselineskip}\subsection{PS2 DE Q2 --- Demand regression}
+\label{mega-q-PS2-DE-Q2}
+\textbf{Complete original question.}\par
+
+2. Explain why regressing (log) price on (log) quantity will generally not yield an accurate estimate of the demand elasticity. Do you expect the resulting estimate to be too large or too small, relative to the true demand elasticity?
+
+\end{minipage}\par\par
+
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/PS2-1.pdf}}{pp. 1}
+
+
+\label{mega-answer-PS2-DE-Q2-W3}
+
+\Needspace{5\baselineskip}\paragraph{Independent derivation and interpretation.}\mbox{}\par\label{W3-tutorial-ans:PS2-DE-Q2}
+\begin{itemize}
+\item Price and quantity are jointly determined by supply and demand; a demand shock moves an equilibrium along supply, while a supply shock moves it along demand. A regression through mixed equilibrium movements is generally neither structural curve.
+\item \textbf{Direction caveat.} The literal regression of log \emph{price on quantity} estimates an inverse-demand slope, not the demand elasticity. With fixed demand $\log y=a-\delta\log p$, the structural inverse slope is $-1/\delta$, not $-\delta$. Inverting a noisy OLS coefficient is not equivalent to switching the regression's dependent variable.
+\item \textbf{Explicit model and sign proof.} Write $q=\log y$, $r=\log p$, demand $q=a-\delta r$ and supply $q=b+\sigma r$, with $\delta,\sigma>0$. Let demand and supply intercept shocks $a,b$ be uncorrelated, with finite variances $V_a,V_b\geq0$ and $V_a+V_b>0$. Solving gives
+\[
+ r=\frac{a-b}{\delta+\sigma},\qquad q=\frac{\sigma a+\delta b}{\delta+\sigma}.
+\]
+Consequently the population \emph{quantity-on-price} slope is
+\[
+ \beta_{q\mid r}=\frac{\operatorname{Cov}(q,r)}{\operatorname{Var}(r)}
+ =\frac{\sigma V_a-\delta V_b}{V_a+V_b}.
+\]
+It is a variance-weighted average of $\sigma$ and $-\delta$. Demand shocks make the signed slope less negative than $-\delta$, possibly positive. If reported as a positive demand-elasticity magnitude $\hat\delta=-\beta_{q\mid r}$, it is too small under these assumptions (strictly if $V_a>0$).
+\item The literal inverse-regression slope is instead
+\[
+ \beta_{r\mid q}=\frac{\sigma V_a-\delta V_b}{\sigma^2V_a+\delta^2V_b},
+\]
+which cannot simply be compared with positive $\delta$. Correlated shocks, measurement error, changing elasticities or misspecification remove the general sign guarantee. Without such extra assumptions there is no universal ``too large/too small'' answer.
+\end{itemize}
+\textbf{Recap.} Equilibrium variation combines two mechanisms. Decide which variable is on which side of the regression and what shocks move it before interpreting either slope as an elasticity.
+
+
+
+\label{mega-answer-PS2-DE-Q2-W4}
+
+
+\sourcecite{\detokenize{source/tutorials/2026-11-05_05/Problem Set 2 solutions.pdf}}{pp. 2}
+\Needspace{5\baselineskip}\paragraph{Supplied solution and tutorial explanation.}\mbox{}\par
+\label{W4-tutorial-W4-tutorial-ans:W4-PS2-DE-Q2}
+\begin{itemize}
+\item Demand elasticity describes the causal price effect on quantity demanded, expected to be negative when signed. A demand shock, such as nice weather bringing customers to a restaurant, raises demand and pushes both price and quantity up along supply or marginal cost.
+\item A regression mixes that positive association with the negative demand relationship. Quantity can appear relatively insensitive to price, or even increasing in price. The positive demand-elasticity magnitude is underestimated under the maintained assumptions.
+\end{itemize}
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/Tutorial 4 - slides.pdf}}{physical pp.~4--5}
+
+\Needspace{5\baselineskip}\paragraph{Supplied recap: which curve do the observations trace?}\mbox{}\par
+The restaurant charges a factor $\mu$ over marginal cost:
+\[
+ p=\mu c'(y),\qquad c(y)=Cy^\theta,\qquad
+ c'(y)=\theta Cy^{\theta-1},\qquad
+ \log p=\log(\mu\theta C)+(\theta-1)\log y.
+\]
+Here $C>0$, $y>0$ and $\theta>0$; the upward-supply pictures additionally require $\theta>1$. \textbf{The elasticity of total cost is $\theta$, while the elasticity of marginal cost is $\theta-1$.} The latter, not $\theta$, follows from the displayed cost function. For $\theta\ne1$, the inverse relation shown is
+\[
+ \log y=\frac1{\theta-1}\log p-\frac1{\theta-1}\log(\mu\theta C).
+\]
+\sourceinfo{Physical p.~7 calls $\theta$ ``the elasticity of marginal cost with respect to output $y$''. That supplied label is inconsistent with its own $c(y)=Cy^\theta$ and $c'(y)=\theta Cy^{\theta-1}$; the necessary correction is visible in both editions.}
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/Tutorial 4 - slides.pdf}}{physical pp.~6--8}
+
+\Needspace{22\baselineskip}
+\noindent\par\noindent\begin{minipage}{\linewidth}
+\centering
+\par\noindent\begin{minipage}{.48\linewidth}\centering\resizebox{\linewidth}{!}{
+% Original source vector artwork; all text replaced with selectable native labels.
+\begingroup\setlength{\unitlength}{1bp}
+\resizebox{.64\linewidth}{!}{\begin{picture}(173.00,164.00)
+\put(0,0){\includegraphics{figures/01fe9d1925c3992733aef101c475b8b4480fc55f30dc12099dcd224bf5bfc5db.pdf}}
+\put(141.36,56.17){\makebox(0,0){\rotatebox{-48}{\fontsize{7}{8}\selectfont Demand}}}
+\put(126.04,135.61){\makebox(0,0){\rotatebox{48}{\fontsize{7}{8}\selectfont low $C$}}}
+\put(135.57,121.22){\makebox(0,0){\rotatebox{48}{\fontsize{7}{8}\selectfont Supply}}}
+\put(149.35,89.64){\makebox(0,0){\rotatebox{48}{\fontsize{7}{8}\selectfont high $C$}}}
+\put(100.61,9.68){\makebox(0,0){\rotatebox{0}{\fontsize{7}{8}\selectfont Log Price}}}
+\put(16.03,88.45){\makebox(0,0){\rotatebox{90}{\fontsize{7}{8}\selectfont Log Quantity}}}
+\end{picture}}\endgroup
+}\end{minipage}\par\hfill
+\par\noindent\begin{minipage}{.48\linewidth}\centering\resizebox{\linewidth}{!}{
+% Original source vector artwork; all text replaced with selectable native labels.
+\begingroup\setlength{\unitlength}{1bp}
+\resizebox{.64\linewidth}{!}{\begin{picture}(173.00,164.00)
+\put(0,0){\includegraphics{figures/9dd9287462b1f9e4fb94ad74be3b6becc3562f62bd143a8aa25ee5cea6bd1d37.pdf}}
+\put(145.17,60.52){\makebox(0,0){\rotatebox{-48}{\fontsize{7}{8}\selectfont Demand}}}
+\put(104.41,14.03){\makebox(0,0){\rotatebox{0}{\fontsize{7}{8}\selectfont Log Price}}}
+\put(19.84,92.80){\makebox(0,0){\rotatebox{90}{\fontsize{7}{8}\selectfont Log Quantity}}}
+\end{picture}}\endgroup
+}\end{minipage}\par
+\par\smallskip\raggedright\textbf{Only cost shocks: ideal case.} Draw $C$ randomly, holding demand and the markup factor fixed. Low/high cost shifts supply; resulting price--quantity observations trace the unchanged demand curve, allowing its elasticity to be identified.
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/Tutorial 4 - slides.pdf}}{physical pp.~8--9; original vector artwork, native labels}
+\end{minipage}\par
+
+\Needspace{22\baselineskip}
+\noindent\par\noindent\begin{minipage}{\linewidth}
+\centering
+\par\noindent\begin{minipage}{.48\linewidth}\centering\resizebox{\linewidth}{!}{
+% Original source vector artwork; all text replaced with selectable native labels.
+\begingroup\setlength{\unitlength}{1bp}
+\resizebox{.64\linewidth}{!}{\begin{picture}(173.00,164.00)
+\put(0,0){\includegraphics{figures/10600feaee187f226b32c5df4fce87c40d0e5b19001ef62ab206f1dd8cb7c5ae.pdf}}
+\put(137.26,126.89){\makebox(0,0){\rotatebox{48}{\fontsize{7}{8}\selectfont Supply}}}
+\put(112.30,47.26){\makebox(0,0){\rotatebox{-48}{\fontsize{7}{8}\selectfont low $d$}}}
+\put(133.17,74.10){\makebox(0,0){\rotatebox{-48}{\fontsize{7}{8}\selectfont Demand}}}
+\put(149.02,88.64){\makebox(0,0){\rotatebox{-48}{\fontsize{7}{8}\selectfont high $d$}}}
+\put(102.42,15.20){\makebox(0,0){\rotatebox{0}{\fontsize{7}{8}\selectfont Log Price}}}
+\put(17.85,93.96){\makebox(0,0){\rotatebox{90}{\fontsize{7}{8}\selectfont Log Quantity}}}
+\end{picture}}\endgroup
+}\end{minipage}\par\hfill
+\par\noindent\begin{minipage}{.48\linewidth}\centering\resizebox{\linewidth}{!}{
+% Original source vector artwork; all text replaced with selectable native labels.
+\begingroup\setlength{\unitlength}{1bp}
+\resizebox{.64\linewidth}{!}{\begin{picture}(173.00,164.00)
+\put(0,0){\includegraphics{figures/5f053b76d0cc071a0fb68e054c1458495d3487c3b993cbf261d7592e2b26cc6d.pdf}}
+\put(142.07,126.89){\makebox(0,0){\rotatebox{48}{\fontsize{7}{8}\selectfont Supply}}}
+\put(107.23,15.20){\makebox(0,0){\rotatebox{0}{\fontsize{7}{8}\selectfont Log Price}}}
+\put(22.66,93.96){\makebox(0,0){\rotatebox{90}{\fontsize{7}{8}\selectfont Log Quantity}}}
+\end{picture}}\endgroup
+}\end{minipage}\par
+\par\smallskip\raggedright\textbf{Only demand shocks: worst case for estimating demand.} Demand is $y=dp^{-\delta}$, hence $\log y=\log d-\delta\log p$. Hold $C$ and supply fixed; draw $d$ randomly. Good/bad weather changes restaurant demand, moving the observed equilibria \emph{along supply}, not along demand. Estimating a demand elasticity from these observations gets the wrong curve.
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/Tutorial 4 - slides.pdf}}{physical pp.~10--12; original vector artwork, native labels}
+\end{minipage}\par
+\begin{itemize}
+\item \textbf{Reality.} Both supply and demand shocks occur, mixing the negative demand relationship with positive supply comovement. Demand shocks bias the inferred demand-elasticity magnitude downward in the maintained model; supply shocks help identify demand. The slides point to Lecture Note 2 for a mathematical proof.
+\item \textbf{Three identification strategies.} Experimentation, controls, instrumental variables. \emph{Supplementary explanation:} a price experiment breaks the correlation with unobserved demand; adequate controls absorb confounding demand determinants; a valid cost-side instrument moves price without directly moving demand. Each strategy needs its own independence/exclusion assumptions.
+\end{itemize}
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/Tutorial 4 - slides.pdf}}{physical pp.~13--14}
+
+\Needspace{5\baselineskip}\paragraph{Independent qualification and sign check --- nonofficial.}\mbox{}\par
+\textbf{Regression direction matters.} The preserved question says to regress log \emph{price on quantity}. The elasticity in $q=\log y=a-\delta r$, $r=\log p$, is instead the \emph{quantity-on-price} slope $-\delta$. Under demand $q=a-\delta r$ and supply $q=b+\sigma r$, with $\delta,\sigma>0$, uncorrelated intercept shocks $a,b$, finite variances $V_a,V_b\geq0$, and $V_a+V_b>0$,
+\[
+ r=\frac{a-b}{\delta+\sigma},\qquad
+ q=\frac{\sigma a+\delta b}{\delta+\sigma},\qquad
+ \beta_{q\mid r}=\frac{\sigma V_a-\delta V_b}{V_a+V_b}.
+\]
+Thus $\hat\delta=-\beta_{q\mid r}\leq\delta$, strictly if $V_a>0$. It can even be negative if observed equilibrium comovement is positive. The literal inverse-regression slope is
+\[
+ \beta_{r\mid q}=\frac{\sigma V_a-\delta V_b}{\sigma^2V_a+\delta^2V_b},
+\]
+which is not directly comparable with positive $\delta$. Correlated shocks, measurement error or misspecification remove the general bias-sign guarantee. The slides' qualitative conclusion uses the correctly oriented demand-elasticity interpretation and maintained shock assumptions, not an unrestricted property of every regression.
+
+\textbf{Recap.} Cost shocks can trace demand, while demand shocks trace supply. Identify the moving curve and the regression direction before treating a correlation as an elasticity.
+
+
+\clearpage
+
+\par\noindent\par\noindent\begin{minipage}{\linewidth}
+\Needspace{8\baselineskip}\subsection{PS2 DE Q3 --- Consultant pricing advice}
+\label{mega-q-PS2-DE-Q3}
+\textbf{Complete original question.}\par
+
+3. A firm hires you as a consultant to advise it on its pricing decisions. You can assume the firm is a monopolist. Currently the firm sets its price 75\% above marginal cost. You regress (log) price on (log) quantity and obtain an estimate of the demand elasticity $\hat\delta$ equal to 4. With only this information, can you offer the firm any useful advice?
+
+\end{minipage}\par\par
+
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/PS2-1.pdf}}{pp. 1}
+
+
+\label{mega-answer-PS2-DE-Q3-W3}
+
+\Needspace{5\baselineskip}\paragraph{Independent derivation and interpretation.}\mbox{}\par\label{W3-tutorial-ans:PS2-DE-Q3}
+A 75\% markup over marginal cost means $p/c'=1.75=7/4$, not a Lerner index of 0.75. Its Lerner index is $3/7$, consistent with an optimal elasticity $\delta=7/3$ under the differentiable interior monopoly rule.
+\begin{itemize}
+\item \textbf{If $\hat\delta=4$ is a valid causal demand-elasticity estimate}, the desired factor is $4/(4-1)=4/3$, below $7/4$; at fixed marginal cost the desired price is $(4/3)/(7/4)=16/21$ of the current price, a reduction of about 23.81\%.
+\item \textbf{A useful conditional bound}, if ``regress price on quantity'' is the sheet's shorthand for estimating elasticity using the quantity-on-price specification and the uncorrelated-shock model of Q2 applies: $\hat\delta=4\leq\delta$, so the optimal markup is at most $4/3<7/4$. This supports lowering price, even though the exact target is unidentified. This bound is not valid merely because the coefficient is called an elasticity.
+\item \textbf{With only the literal information given}, regression direction and endogenous variation do not establish that 4 is a causal elasticity or a valid lower bound. Offer the pricing rule and recommend an identified demand experiment/instrument, not an unconditional numerical price cut. Nonconstant marginal cost, capacity constraints or changes in the demand curve require further analysis.
+\end{itemize}
+\textbf{Recap.} A valid elasticity of at least four would imply excessive markup. The unqualified regression described in the question does not establish that premise.
+
+
+
+\label{mega-answer-PS2-DE-Q3-W4}
+
+
+\sourcecite{\detokenize{source/tutorials/2026-11-05_05/Problem Set 2 solutions.pdf}}{pp. 2--3}
+\Needspace{5\baselineskip}\paragraph{Supplied solution and tutorial explanation.}\mbox{}\par
+\label{W4-tutorial-W4-tutorial-ans:W4-PS2-DE-Q3}
+The regression does not give a reliable exact demand elasticity. Under the downward-bias interpretation, the true magnitude satisfies $\delta>\hat\delta=4$. Let $\mu$ be the optimal price-to-marginal-cost factor, and $\hat\mu$ the factor inferred from the estimate. Since $\mu=\delta/(\delta-1)$ decreases in $\delta>1$,
+\[
+ \delta>\hat\delta\quad\Longrightarrow\quad
+ \mu<\hat\mu=\frac{\hat\delta}{\hat\delta-1}=\frac43\simeq1.33<1.75.
+\]
+Lower the markup factor to 1.33 at most, and possibly less; its precise optimal level is not identified.
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/Tutorial 4 - slides.pdf}}{physical pp.~16--18}
+
+\Needspace{5\baselineskip}\paragraph{Independent qualification and arithmetic --- nonofficial.}\mbox{}\par
+The formula follows from $MR=p(1-1/\delta)=MC$ for a differentiable interior monopoly optimum with positive marginal cost and $\delta>1$; $d\mu/d\delta=-1/(\delta-1)^2<0$. A 75\% markup over cost means $\mu=1.75=7/4$, not a Lerner index of 0.75. Its implied optimal elasticity would be $7/3$. At \emph{unchanged} marginal cost, changing the factor from $7/4$ to $4/3$ changes price by a factor $16/21$, a reduction of about 23.81\%; with endogenous marginal cost this is not a direct numerical price recommendation.
+
+The advice is conditional on treating 4 as a lower bound on the positive causal elasticity in the correctly oriented regression and the uncorrelated-shock model above. If demand shocks have zero variance, the weak bound $\delta\geq4$ gives $\mu\leq4/3$; strict inequality needs actual demand-shock variation. The literal price-on-quantity regression alone does not establish either bound, so with only that literal information one should identify demand before making an unconditional numerical price-cut recommendation.
+
+\textbf{Recap.} A valid elasticity lower bound of four is enough to show that a 75\% cost markup is too high. The regression's name alone does not establish that bound.
+
+
+\clearpage
+
+\par\noindent\par\noindent\begin{minipage}{\linewidth}
+\Needspace{8\baselineskip}\subsection{PS2 DE Q4 --- Supply estimation}
+\label{mega-q-PS2-DE-Q4}
+\textbf{Complete original question.}\par
+
+4. In the lectures we focused on the problem of estimating the demand elasticity $\delta$. Here we show the same ideas apply to estimating the supply elasticity $\sigma$. Let’s suppose we are studying the market for wheat, which we can assume is perfectly competitive. Assume you have data on the price and quantity of wheat in many geographically separate markets (US states, for example), and there is no trade or other contact between these markets. You consider the following model of supply \[y=S(p)=sp^{\sigma},\] and in particular decide to take logs of both sides of this equation \[\log(y)=\log(s)+\sigma\log(p).\] The price and quantity of wheat vary across these different markets for a number of reasons: in some locations, people have a strong taste for bread — made of wheat, of course — while in others they do not; and in some locations, the climate is very favorable for growing wheat. 
+
+\textbf{(a)}  Explain why the supply curve represents a causal relationship. 
+
+\textbf{(b)}  Suppose you regress price on quantity. Do you expect to get a coefficient on price which is larger or smaller than the true supply elasticity $\sigma$? Now suppose you learn that the only difference between different markets is in how much consumers in each market enjoy bread, i.e., there are only demand shocks, but no supply shocks. 
+
+\textbf{(c)}  Draw a supply and demand diagram which compares price and quantity across two markets — labelled A and B — in which consumers enjoy bread to different degrees. Assume that they enjoy bread more in A than in B. 
+
+\textbf{(d)}  By inspecting this diagram, can you explain why your answer to (b) might change once you learn that the only difference between different markets is in how much consumers in each market enjoy bread? 
+
+\textbf{(e)}  Suppose in particular that the observed price in A is 10\% higher than the observed price in B, and that the observed quantity is 25\% higher. Provide an ‘estimate’ of the supply elasticity $\sigma$. 
+
+\textbf{(f)}  Finally, drop the assumption that the only source of variation is demand shocks, but now suppose you have unlimited resources with which to conduct an experiment. Provide an example of an experiment that might help you estimate the supply elasticity.
+
+\end{minipage}\par\par
+
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/PS2-1.pdf}}{pp. 1--2}
+
+
+\label{mega-answer-PS2-DE-Q4-W3}
+
+\Needspace{5\baselineskip}\paragraph{Independent derivation and interpretation.}\mbox{}\par\label{W3-tutorial-ans:PS2-DE-Q4}
+\begin{itemize}
+\item \textbf{(a) Causal supply curve.} For $p,s>0$, $S(p;s)=sp^\sigma$ represents how competitive producers change output when their received price is varied while technology, climate, input prices and other supply determinants are held fixed. $\sigma=\partial\log S/\partial\log p$ is a structural response, not the raw equilibrium association across states.
+\item \textbf{(b) Direction defect preserved.} The source says ``regress price on quantity'' yet asks for ``a coefficient on price''. A regression of price on quantity has a coefficient on \emph{quantity}. To estimate $\sigma$ as written in $\log y=\log s+\sigma\log p$, regress log quantity on log price. In the uncorrelated-shock model of Q2,
+\[
+ \beta_{q\mid r}=\frac{\sigma V_a-\delta V_b}{V_a+V_b}\leq\sigma.
+\]
+Climate/supply shocks move equilibrium along falling demand and bias the signed slope downward (strictly if $V_b>0$). For a literal price-on-quantity regression the structural benchmark is $1/\sigma$, not $\sigma$, and no direct comparison with $\sigma$ is meaningful. With unrestricted correlated shocks, even the first sign claim need not hold.
+\item \textbf{(c) Diagram and equilibrium comparison.} The following is an \emph{independent schematic}, not a supplied original figure. Use the same upward supply $S$ in both markets; market A has outward-shifted demand $D_A$, compared with $D_B$. Both intersections lie on $S$, with $p_A>p_B$ and $y_A>y_B$.
+\end{itemize}
+\Needspace{17\baselineskip}
+\noindent\par\noindent\begin{minipage}{\linewidth}\centering
+
+\setlength{\unitlength}{1mm}\begin{picture}(105,57)
+\put(10,8){\vector(1,0){85}}\put(10,8){\vector(0,1){45}}
+\put(96,6){$y$}\put(6,53){$p$}
+\put(16,14){\line(2,1){68}}\put(85,47){$S$}
+\put(18,43){\line(2,-1){62}}\put(39,49.5){\line(2,-1){56}}
+\put(80,10){$D_B$}\put(95,21){$D_A$}
+\put(46,29){\circle*{1.5}}\put(63,37.5){\circle*{1.5}}
+\put(47,32){$B$}\put(65,40){$A$}
+\put(2,27){$p_B$}\put(2,36){$p_A$}
+\put(43,3){$y_B$}\put(62,3){$y_A$}
+\end{picture}
+
+\par\raggedright\small Independent supply/demand sketch: axes and intersections are schematic, not calibrated data.
+\end{minipage}\par
+\begin{itemize}
+\item \textbf{(d) Only demand shocks.} A common supply intercept means $V_b=0$; variation in tastes moves price and quantity along that one supply curve. The correctly oriented population log-quantity-on-log-price slope is now exactly $\sigma$ in the noiseless constant-elasticity model. The inverse slope is $1/\sigma$.
+\item \textbf{(e) Percentage and exact-log estimates.} The classroom percentage approximation is $25\%/10\%=2.5$. For the stated finite changes and exact isoelastic supply,
+\[
+ \frac{y_A}{y_B}=\left(\frac{p_A}{p_B}\right)^\sigma,\qquad
+ \sigma=\frac{\log(1.25)}{\log(1.10)}\approx2.341235.
+\]
+These are distinct conventions, not an arithmetic error. Their inverse-regression counterparts are $0.4$ and about $0.4271$.
+\item \textbf{(f) Experiment.} Randomly assign isolated markets or farms guaranteed producer purchase prices (or random per-unit subsidies), financed externally; record wheat supplied. Hold input costs, technology, risk, timing and expected future policy fixed, prevent trade/spillovers, and do not let the intervention itself alter capacity or supply conditions. Regress log output on log \emph{producer-received} price under actual random price assignment. If only a subsidy is random and realised price remains endogenous, use assignment as an instrument, requiring relevance, independence and exclusion. Distinguish short-run from long-run supply and treatment assignment from take-up.
+\end{itemize}
+\textbf{Recap.} To trace supply, shift demand or experimentally vary producer price without changing supply itself. Mixed equilibrium shifts do not identify the supply response.
+
+
+
+\label{mega-answer-PS2-DE-Q4-W4}
+
+
+\sourcecite{\detokenize{source/tutorials/2026-11-05_05/Problem Set 2 solutions.pdf}}{pp. 3--5}
+\Needspace{5\baselineskip}\paragraph{Supplied solution and tutorial explanation.}\mbox{}\par
+\label{W4-tutorial-W4-tutorial-ans:W4-PS2-DE-Q4}
+\begin{itemize}
+\item \textbf{(a)} Supply tells how much firms increase production when price increases, holding everything else constant: a causal statement.
+\item \textbf{(b)} A regression captures a price--quantity correlation mixing supply and demand. Falling demand mixed with rising supply tends to bias the supply-elasticity estimate downward.
+\end{itemize}
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/Tutorial 4 - slides.pdf}}{physical pp.~19--23}
+
+\Needspace{25\baselineskip}
+\noindent\par\noindent\begin{minipage}{\linewidth}
+\centering
+% Original source vector artwork; all text replaced with selectable native labels.
+\begingroup\setlength{\unitlength}{1bp}
+\resizebox{.64\linewidth}{!}{\begin{picture}(232.00,175.00)
+\put(0,0){\includegraphics{figures/d970287f099a26938c2e6cc0d7a77eaf6dccb3a876d2a1a2e274ba52694bd22d.pdf}}
+\put(19.00,166.00){\makebox(0,0){\rotatebox{0}{\fontsize{7}{8}\selectfont Price $p$}}}
+\put(190.00,7.00){\makebox(0,0){\rotatebox{0}{\fontsize{7}{8}\selectfont Quantity $y$}}}
+\put(45.00,96.00){\makebox(0,0){\rotatebox{0}{\fontsize{7}{8}\selectfont $P_D^B(y)$}}}
+\put(77.00,136.00){\makebox(0,0){\rotatebox{0}{\fontsize{7}{8}\selectfont $P_D^A(y)$}}}
+\put(195.00,157.00){\makebox(0,0){\rotatebox{0}{\fontsize{7}{8}\selectfont $P_S^A(y)=P_S^B(y)$}}}
+\put(10.00,87.00){\makebox(0,0){\rotatebox{0}{\fontsize{7}{8}\selectfont $p_A$}}}
+\put(10.00,68.00){\makebox(0,0){\rotatebox{0}{\fontsize{7}{8}\selectfont $p_B$}}}
+\put(134.00,9.00){\makebox(0,0){\rotatebox{0}{\fontsize{7}{8}\selectfont $y_A$}}}
+\put(115.00,9.00){\makebox(0,0){\rotatebox{0}{\fontsize{7}{8}\selectfont $y_B$}}}
+\end{picture}}\endgroup
+
+\par\smallskip\raggedright
+\textbf{(c)} A's inverse demand curve shifts right relative to B's because consumers enjoy bread more, increasing demand for wheat. There is no supply variation: $P_S^A(y)=P_S^B(y)$. Therefore $p_A>p_B$ and $y_A>y_B$. Original source artwork; selectable native labels.
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/Tutorial 4 - slides.pdf}}{physical pp.~24--25; repeated diagram consolidated from pp.~26--27}
+\end{minipage}\par
+\begin{itemize}
+\item \textbf{(d)} With only demand shocks, equilibria lie along the common supply curve. The observed log price--quantity relationship then gives the supply curve and an unbiased estimate of $\sigma$ in the correctly oriented regression.
+\item \textbf{(e)} Using percentage changes gives $25\%/10\%=2.5$, the ratio of percentage changes in quantity supplied and price. Treat an estimate based on just two points with scepticism.
+\item \textbf{(f)} Any experiment shifting demand without directly moving supply can identify supply. The supplied example: randomly select treatment and control markets; distribute 10\% wheat-purchase discount vouchers in treatment markets; this moves their demand to the right relative to controls. Resulting equilibrium price and quantity changes identify supply as in (d), under the experiment's identifying assumptions.
+\end{itemize}
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/Tutorial 4 - slides.pdf}}{physical pp.~26--31}
+\Needspace{8\baselineskip}\paragraph{Supplied voucher calculation.}
+Suppose the average price received by growers rises by $2\%$ while equilibrium sales rise by $10\%$. The percentage-change estimate for supply is $10/2=5$. Consumers pay approximately $10\%-2\%=8\%$ less. The implied magnitude of the demand elasticity is therefore $10/8=1.25$, assuming symmetric responses and no direct effect of the voucher beyond its price reduction.
+\sourcecite{\detokenize{source/tutorials/2026-11-05_05/Problem Set 2 solutions.pdf}}{p. 5, part (f)}
+
+\textbf{Independent check: which prices enter?} A farmer who previously received 100 now receives 102. The shopper pays $0.9\times102=91.8$, a fall of $8.2\%$, not exactly $8\%$. Keeping finite percentage changes gives $10/8.2\simeq1.220$. For constant elasticities the exact log changes give
+\[
+ \sigma=\frac{\log(1.10)}{\log(1.02)}\simeq4.813,\qquad
+ \delta=-\frac{\log(1.10)}{\log(0.918)}\simeq1.114.
+\]
+The distinction is between a first-order approximation and an exact finite move, not two different experiments.
+\Needspace{5\baselineskip}\paragraph{Independent qualifications and exact check --- nonofficial.}\mbox{}\par
+\begin{itemize}
+\item \textbf{Regression wording.} The original (b) says ``regress price on quantity'' but asks for a ``coefficient on price''. Such a regression has a coefficient on quantity. In $\log y=\log s+\sigma\log p$, it is the log-quantity-on-log-price regression that targets $\sigma$. With the uncorrelated-shock notation above,
+\[
+ \beta_{q\mid r}=\frac{\sigma V_a-\delta V_b}{V_a+V_b}\leq\sigma,
+\]
+strictly if $V_b>0$. Supply shocks move equilibria along demand; only demand shocks ($V_b=0$) give exactly $\sigma$. The literal inverse-regression slope under only demand shocks is $1/\sigma$, not $\sigma$. General correlated shocks need not give the stated bias direction.
+\item \textbf{Finite changes.} The percentage approximation 2.5 and the exact constant-elasticity result are different conventions:
+\[
+ \frac{y_A}{y_B}=\left(\frac{p_A}{p_B}\right)^\sigma,
+ \qquad \sigma=\frac{\log(1.25)}{\log(1.10)}\simeq2.341235.
+\]
+Keep 2.5 as the supplied answer; do not silently replace it with the exact-log calculation.
+\item \textbf{Experiment validity.} Vouchers must change consumers' effective purchase price without directly changing farmers' technology, costs, capacity or producer-received price schedule. Measure \emph{producer-received} equilibrium price, not the discounted consumer price. Randomisation, relevance, no trade/spillovers between markets, and exclusion of direct supply effects are necessary. If realised price remains endogenous, treatment assignment can instrument it; a raw comparison of treated prices alone is not automatically a causal elasticity. Specify the production horizon and distinguish assignment from voucher take-up.
+\end{itemize}
+\textbf{Recap.} To measure supply, move demand while holding supply conditions fixed. The supplied percentage estimate is local; exact finite log changes give a different number.
+\clearpage
+\textbf{Part II: Game theory.}\par
+\par\noindent\begin{minipage}{\linewidth}
+\Needspace{8\baselineskip}\subsection{PS2 GT Q1 --- Restaurant coordination}
+\label{mega-q-PS2-GT-Q1}
+\textbf{Complete original question.}\par
+
+1. Consider the following problem. Alice (A) and Bob (B) both enjoy going out for dinner, but they have different favorite restaurants. In particular Alice prefers a Chinese restaurant (C) while Bob prefers an Indian restaurant (I). Alice and Bob also enjoy each other’s company, and always prefer to eat together than alone. In particular, lets suppose that if they go to the Chinese restaurant together, their payoffs are (2,1); if they go to the Indian restaurant together their payoffs are (1,2); and if they eat separately they receive payoffs (0,0). 
+
+\textbf{(a)}  Draw the payoff matrix for this game. 
+
+\textbf{(b)}  Indicate Alice’s best responses to Bob’s actions and vice-versa. 
+
+\textbf{(c)}  What are the pure strategy Nash equilibria of this game? Explain. 
+
+\textbf{(d)}  Are there any mixed strategy Nash equilibria?
+
+\end{minipage}\par\par
+
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/PS2-1.pdf}}{pp. 2--3}
+
+
+\label{mega-answer-PS2-GT-Q1-W3}
+
+\Needspace{5\baselineskip}\paragraph{Independent derivation and interpretation.}\mbox{}\par\label{W3-tutorial-ans:PS2-GT-Q1}
+\begin{itemize}
+\item A \textbf{best response} maximises a player's payoff given the other's strategy. A \textbf{Nash equilibrium} is a strategy profile in which each strategy is a best response: no profitable unilateral deviation. A pure strategy chooses an action with certainty; a mixed strategy is a probability distribution over actions, with independent randomisation in the usual mixed Nash concept.
+\item \textbf{(a), (b) Payoff matrix.} Rows are Alice, columns Bob. Each ordered pair is (Alice payoff, Bob payoff); bold entries mark each player's best-response component.
+\end{itemize}
+\begin{center}\begin{tabular}{c|cc}
+&$C$&$I$\\\hline
+$C$&$(\mathbf2,\mathbf1)$&$(0,0)$\\
+$I$&$(0,0)$&$(\mathbf1,\mathbf2)$
+\end{tabular}\end{center}
+Against $C$ both choose $C$; against $I$ both choose $I$. Thus \textbf{(c)} $(C,C)$ and $(I,I)$ are the pure equilibria. The mismatched profiles are not equilibria because either player gains by joining the other.
+
+\textbf{(d) Fully mixed equilibrium.} Let $a=\Pr(A=C)$ and $b=\Pr(B=C)$, $a,b\in[0,1]$. Alice's indifference requires $2b=1-b$, hence $b=1/3$. Bob's requires $a=2(1-a)$, hence $a=2/3$. Therefore the unique fully mixed equilibrium has Alice choose Chinese with probability $2/3$, Bob with probability $1/3$. Each receives expected payoff $2/3$. These probabilities make the \emph{other} player indifferent; they do not make coordination certain. Strict preferences in the pure coordination cells rule out additional partially mixed equilibria.
+
+\textbf{Recap.} Both pure equilibria coordinate, but disagree on the preferred restaurant. Randomisation is also stable when each player exactly balances the other's expected payoffs.
+
+
+
+\label{mega-answer-PS2-GT-Q1-W4}
+
+
+\sourcecite{\detokenize{source/tutorials/2026-11-05_05/Problem Set 2 solutions.pdf}}{pp. 5--7}
+\Needspace{5\baselineskip}\paragraph{Supplied solution and tutorial explanation.}\mbox{}\par
+\label{W4-tutorial-W4-tutorial-ans:W4-PS2-GT-Q1}
+\textbf{(a)--(c).} Alice ($A$) is across columns and Bob ($B$) down rows. Entries remain (Alice payoff, Bob payoff); bold components denote each player's best-response payoff.
+\begin{center}\begin{tabular}{cc|cc}
+&&\multicolumn{2}{c}{Alice $A$}\\
+&&$C$&$I$\\\hline
+Bob $B$&$C$&$(\mathbf2,\mathbf1)$&$(0,0)$\\
+&$I$&$(0,0)$&$(\mathbf1,\mathbf2)$
+\end{tabular}\end{center}
+A pure-strategy Nash equilibrium is a pair of strategies that are best responses to one another. The supplied answer gives two: $(C,C)$ and $(I,I)$.
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/Tutorial 4 - slides.pdf}}{physical pp.~33--36; matrix and explicit (c) answer on p.~36}
+
+\textbf{(d).} In a mixed strategy a player assigns a probability to each available action instead of choosing one action with certainty. In the interior equilibrium neither can improve their expected payoff by changing the chance of $C$ or $I$, so those actions give the same payoff on average. Let Alice choose $C$ with probability $p_A$, and $I$ with $1-p_A$; Bob chooses $C$ with $p_B$, and $I$ with $1-p_B$. The supplied equilibrium is
+\[
+ p_A=\frac23,\qquad p_B=\frac13.
+\]
+It is worse than either pure Nash equilibrium for both players because they sometimes eat alone and receive $(0,0)$, but neither has an incentive to deviate.
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/Tutorial 4 - slides.pdf}}{physical pp.~37--39; repeated payoff matrices consolidated}
+
+\Needspace{5\baselineskip}\paragraph{Independent best-response explanation and probability check --- nonofficial.}\mbox{}\par
+\textbf{(b)} Alice's best response to Bob choosing $C$ is $C$ ($2>0$), and to Bob choosing $I$ is $I$ ($1>0$). Bob's best response to Alice's $C$ is $C$ ($1>0$), and to Alice's $I$ is $I$ ($2>0$). Neither mismatched cell is a Nash equilibrium.
+
+For $p_A,p_B\in[0,1]$, Alice's indifference is $2p_B=1-p_B$, giving $p_B=1/3$; Bob's is $p_A=2(1-p_A)$, giving $p_A=2/3$. These probabilities make the \emph{other} player indifferent. With independent mixing, outcome probabilities are
+\begin{center}\begin{tabular}{c|cccc}
+Outcome&$(C,C)$&$(C,I)$&$(I,C)$&$(I,I)$\\\hline
+Probability&$2/9$&$4/9$&$1/9$&$2/9$
+\end{tabular}\end{center}
+They coordinate with probability $4/9$ and eat alone with probability $5/9$. Each expected payoff is $2/3$, below both players' payoffs in either pure equilibrium. There is one fully mixed equilibrium and no additional partially mixed equilibrium because the best responses to pure actions are strict. The indifference argument applies to actions in a mixed strategy's support, not to every action in every game.
+
+\textbf{Recap.} The two pure equilibria coordinate at different restaurants. The mixed equilibrium is stable because the probabilities balance the other player's incentives, not because it avoids coordination failure.
+
+
+\clearpage
+
+\par\noindent\par\noindent\begin{minipage}{\linewidth}
+\Needspace{8\baselineskip}\subsection{PS2 GT Q2 --- Group effort}
+\label{mega-q-PS2-GT-Q2}
+\textbf{Complete original question.}\par
+
+2. Consider the problem of completing a group assignment with a classmate. If you both work hard (W) you will produce an excellent assignment and get a high grade — 100, let’s say. But no one enjoys working hard, so let’s say each player’s total payoff in this case is 100-20 = 80. You also have the option of slacking off (S). If you slack off and your partner works hard, your group will produce a decent assignment and get a grade of 85. Since you have not exerted any effort, this is just equal to your total payoff; meanwhile your partner’s payoff will be 85 - 20 = 65. Finally if both you and your partner slack off, you will produce a terrible assignment and earn a grade of 20. 
+
+\textbf{(a)}  Draw the payoff matrix for this game. 
+
+\textbf{(b)}  Indicate your and your classmate’s best responses on the payoff matrix. 
+
+\textbf{(c)}  Will you ever produce an excellent assignment? Or a terrible assignment? Use the idea of Nash equilibrium to explain why. Feel free to ignore the possibility of mixed-strategy equilibria. Now suppose I promise to be a harsher grader; in particular, a decent assignment will now only receive a grade of 50, rather than 85. 
+
+\textbf{(d)}  What are the (pure strategy) Nash equilibria of the game now? 
+
+\textbf{(e)}  Is the typical student better or worse off under the harsh grading regime?
+
+\end{minipage}\par\par
+
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/PS2-1.pdf}}{pp. 3}
+
+
+\label{mega-answer-PS2-GT-Q2-W3}
+
+\Needspace{5\baselineskip}\paragraph{Supplied solution and Tutorial 5: effort and free riding.}\mbox{}\par\label{W3-tutorial-ans:PS2-GT-Q2}
+\textbf{(a), (b).} You choose the row; your classmate chooses the column. Payoffs are (you, classmate), net of effort cost 20 for a worker. Bold components are best responses.
+\begin{center}\begin{tabular}{c|cc}
+&$W$&$S$\\\hline
+$W$&$(80,80)$&$(\mathbf{65},\mathbf{85})$\\
+$S$&$(\mathbf{85},\mathbf{65})$&$(20,20)$
+\end{tabular}\end{center}
+\textbf{(c).} If the classmate works, prefer slack ($85>80$); if the classmate slacks, prefer work ($65>20$). The two pure Nash equilibria are $(W,S)$ and $(S,W)$, producing a decent assignment. $(W,W)$ is not stable because either can save effort and gain five; $(S,S)$ is not stable because working gains 45. Thus neither excellent nor terrible assignments occur in a pure equilibrium of this baseline model. This is an anti-coordination game, not a prisoner's dilemma.
+
+\textbf{(d).} A decent assignment now earns 50. The changed matrix is
+\begin{center}\begin{tabular}{c|cc}
+&$W$&$S$\\\hline
+$W$&$(\mathbf{80},\mathbf{80})$&$(\mathbf{30},50)$\\
+$S$&$(50,\mathbf{30})$&$(20,20)$
+\end{tabular}\end{center}
+Working is strictly dominant: $80>50$ against work, $30>20$ against slack. The unique pure Nash equilibrium is $(W,W)$, giving an excellent assignment and payoffs $(80,80)$.
+\sourcecite{\detokenize{source/tutorials/2026-11-05_05/Problem Set 2 solutions.pdf}}{pp. 7--9}\sourcecite{\detokenize{source/tutorials/2026-11-05_05/Tutorial 5 slides.pdf}}{pp. 3--14}
+\textbf{(e).} Baseline pure equilibrium gives one player 85 and the other 65; average payoff is 75. Harsh grading gives each 80, so average student payoff rises by five, and total payoff rises from 150 to 160. \textbf{Independent qualification.} This is \emph{not} a Pareto improvement relative to a particular baseline equilibrium: its slacker loses five, while its worker gains fifteen. ``Typical'' is interpreted as the mean across students or a symmetric ex-ante assignment of equilibrium roles. Mixed equilibria are excluded as the question permits; without an equilibrium-selection convention, an individual comparison is not unique.
+
+\textbf{Recap.} Tougher grading changes incentives, not merely marks. It makes working optimal even when the partner works and therefore improves average equilibrium payoffs, though not every student's payoff relative to every baseline role.
+
+
+\par\noindent\par\noindent\begin{minipage}{\linewidth}
+\Needspace{8\baselineskip}\subsection{PS2 GT Q3 --- Ice-cream locations}
+\label{mega-q-PS2-GT-Q3}
+\textbf{Complete original question.}\par
+
+3. You and a competitor both run ice-cream stands on a beach. 11 consumers are spread out evenly along the beach, and will buy from whichever ice cream stand is closer to them, regardless of the price it charges. You can position your stand in front of consumer 1, consumer 2,..., up to consumer 11, and for simplicity there is no space in between customers. You can assume each consumer is willing to pay exactly £1 for their ice-cream, so the optimal price for you to charge is always £1. Assume that it is possible for you and your competitor to put your stands in exactly the same location, and also assume that if a consumer is exactly the same distance from both of you he makes a random choice. 
+
+\textbf{(a)}  Suppose your competitor chooses to locate at some point x between 1 and 11. What is your best response for you for each value of x? Show your answer in a graph. 
+
+\textbf{(b)}  Depict your competitor’s best response on the same graph. 
+
+\textbf{(c)}  What is the Nash equilibrium? Explain intuitively. 
+
+\textbf{(d)}  Assume that consumers dislike walking, so that the utility of each consumer is just $-d$, where d is the distance the consumer must walk to their nearest ice-cream stand. You can assume that the total length of the beach is 11. Is the Nash equilibrium socially efficient, in the sense of maximising the welfare of consumers? 
+
+\textbf{(e)}  Based on your answers to (a) - (d), do you expect that in an election with two political candidates, the candidates will have very similar or very different platforms? 
+
+\textbf{(f)}  Based on your answers to (a) - (d), do you expect that if two firms compete by offering differentiated products, their will be too much or too little product differentiation?
+
+\end{minipage}\par\par
+
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/PS2-1.pdf}}{pp. 3--4}
+
+
+\label{mega-answer-PS2-GT-Q3-W3}
+
+\Needspace{5\baselineskip}\paragraph{Supplied solution and Tutorial 5: location choices.}\mbox{}\par\label{W3-tutorial-ans:PS2-GT-Q3}
+\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.49\linewidth]{figures/148462c32f37499c51af0e348eb28ccde8d6ded2abe682332c13b8d151aaf74c.pdf}\par
+\small\raggedright The blue schedule gives your location $y$ for each rival location $x$. The red schedule reverses the roles. The marked centre is the common best response. Only the eleven integer positions are feasible.\end{minipage}\par
+\sourcecite{\detokenize{source/tutorials/2026-11-05_05/Problem Set 2 solutions.pdf}}{pp. 9--12; graph p. 11}\sourcecite{\detokenize{source/tutorials/2026-11-05_05/Tutorial 5 slides.pdf}}{pp. 15--26}
+
+If the rival is at 3, moving to 4 attracts all eight consumers to its right. If it is at 6, matching it splits eleven sales in expectation and moving either way secures only five at best.
+
+\textbf{Independent calculation on the integer grid.} Here $i$ is your own position and $j$ your rival's; the discrete diagram below puts $i$ on the horizontal axis.\par
+Let locations $i,j$ belong to $X=\{1,2,\ldots,11\}$, and let each consumer buy one unit. At the supplied optimal price £1, expected revenue is the expected number of customers:
+\[
+ u(i,j)=\sum_{k=1}^{11}\left[\mathbf1\{|k-i|<|k-j|\}
+ +\frac12\mathbf1\{|k-i|=|k-j|\}\right].
+\]
+The best-response correspondence is $BR(j)=\operatorname*{arg\,max}_{i\in X}u(i,j)$. It is single-valued here.
+
+\textbf{(a), (b) All best responses, including both players on common axes.}
+\begin{center}\small\begin{tabular}{c|rrrrrrrrrrr}
+Opponent $x$&1&2&3&4&5&6&7&8&9&10&11\\\hline
+Your $BR(x)$&2&3&4&5&6&6&6&7&8&9&10\\
+Customers won&10&9&8&7&6&5.5&6&7&8&9&10
+\end{tabular}\end{center}
+\Needspace{21\baselineskip}
+\noindent\par\noindent\begin{minipage}{\linewidth}\centering
+
+\setlength{\unitlength}{1mm}\begin{picture}(87,77)
+\put(8,8){\vector(1,0){70}}\put(8,8){\vector(0,1){65}}
+\put(79,6){$i$}\put(4,73){$j$}
+\put(13,7){\line(0,1){2}}
+\put(7,13){\line(1,0){2}}
+\put(13,3){\makebox(0,0){\tiny 1}}
+\put(3,13){\makebox(0,0){\tiny 1}}
+\put(18,7){\line(0,1){2}}
+\put(7,18){\line(1,0){2}}
+\put(18,3){\makebox(0,0){\tiny 2}}
+\put(3,18){\makebox(0,0){\tiny 2}}
+\put(23,7){\line(0,1){2}}
+\put(7,23){\line(1,0){2}}
+\put(23,3){\makebox(0,0){\tiny 3}}
+\put(3,23){\makebox(0,0){\tiny 3}}
+\put(28,7){\line(0,1){2}}
+\put(7,28){\line(1,0){2}}
+\put(28,3){\makebox(0,0){\tiny 4}}
+\put(3,28){\makebox(0,0){\tiny 4}}
+\put(33,7){\line(0,1){2}}
+\put(7,33){\line(1,0){2}}
+\put(33,3){\makebox(0,0){\tiny 5}}
+\put(3,33){\makebox(0,0){\tiny 5}}
+\put(38,7){\line(0,1){2}}
+\put(7,38){\line(1,0){2}}
+\put(38,3){\makebox(0,0){\tiny 6}}
+\put(3,38){\makebox(0,0){\tiny 6}}
+\put(43,7){\line(0,1){2}}
+\put(7,43){\line(1,0){2}}
+\put(43,3){\makebox(0,0){\tiny 7}}
+\put(3,43){\makebox(0,0){\tiny 7}}
+\put(48,7){\line(0,1){2}}
+\put(7,48){\line(1,0){2}}
+\put(48,3){\makebox(0,0){\tiny 8}}
+\put(3,48){\makebox(0,0){\tiny 8}}
+\put(53,7){\line(0,1){2}}
+\put(7,53){\line(1,0){2}}
+\put(53,3){\makebox(0,0){\tiny 9}}
+\put(3,53){\makebox(0,0){\tiny 9}}
+\put(58,7){\line(0,1){2}}
+\put(7,58){\line(1,0){2}}
+\put(58,3){\makebox(0,0){\tiny 10}}
+\put(3,58){\makebox(0,0){\tiny 10}}
+\put(63,7){\line(0,1){2}}
+\put(7,63){\line(1,0){2}}
+\put(63,3){\makebox(0,0){\tiny 11}}
+\put(3,63){\makebox(0,0){\tiny 11}}
+\put(18,13){\circle{2.4}}
+\put(13,18){\makebox(0,0){$\times$}}
+\put(23,18){\circle{2.4}}
+\put(18,23){\makebox(0,0){$\times$}}
+\put(28,23){\circle{2.4}}
+\put(23,28){\makebox(0,0){$\times$}}
+\put(33,28){\circle{2.4}}
+\put(28,33){\makebox(0,0){$\times$}}
+\put(38,33){\circle{2.4}}
+\put(33,38){\makebox(0,0){$\times$}}
+\put(38,38){\circle{2.4}}
+\put(38,38){\makebox(0,0){$\times$}}
+\put(38,43){\circle{2.4}}
+\put(43,38){\makebox(0,0){$\times$}}
+\put(43,48){\circle{2.4}}
+\put(48,43){\makebox(0,0){$\times$}}
+\put(48,53){\circle{2.4}}
+\put(53,48){\makebox(0,0){$\times$}}
+\put(53,58){\circle{2.4}}
+\put(58,53){\makebox(0,0){$\times$}}
+\put(58,63){\circle{2.4}}
+\put(63,58){\makebox(0,0){$\times$}}
+\end{picture}
+
+\par\raggedright\small Independent native graph. Horizontal axis is your location $i$, vertical is competitor's location $j$. Circles are your responses $(BR(j),j)$; crosses are the competitor's responses $(i,BR(i))$. Only legal integer locations are plotted; do not interpolate them into extra feasible actions.
+\end{minipage}\par
+
+For $j<6$, moving immediately to its right, $i=j+1$, wins all $11-j$ consumers to that side. Any further move right weakly loses customers and any move left wins at most $j-1$; co-location wins $5.5<11-j$. Because locations and customer positions are integer, moving two steps right introduces a tied boundary consumer and strictly loses half a customer, so the adjacent response is unique. Symmetrically, for $j>6$, $BR(j)=j-1$. Against $j=6$, co-location wins $5.5$; any different location wins at most five, so $BR(6)=6$.
+
+\textbf{(c).} The unique pure Nash equilibrium is $(6,6)$: each is then best responding. If the stands differ, the one farther from the median can move toward it and improve; the tabulated correspondences intersect only at $(6,6)$. Each earns £5.50 in expected revenue.
+
+\textbf{(d) Supplied welfare argument.} Moving one stand from 6 to 7 leaves consumers 1--6 just as close to a stand while strictly reducing the walks of consumers 7--11. This is already enough to reject efficiency. For a continuous uniform beach the two halves are each served at their median: the quarter and three-quarter points. A seller cares about the marginal customer whose choice can be changed, not every customer's walk.
+
+\textbf{Independent finite-grid check.} With equally spaced point consumers, minimise total walking distance, or maximise its negative:
+\[
+ \max_{i,j\in X}W(i,j),\qquad
+ W(i,j)=-\Delta\sum_{k=1}^{11}\min\{|k-i|,|k-j|\},
+\]
+where $\Delta>0$ is the physical gap between adjacent consumers. At $(6,6)$ total index-distance is $30$. Two separated stands at $(3,8)$, $(3,9)$ or $(4,9)$ minimise it at $15$ (up to swapping owners). This is verified over all 121 legal pairs, and can also be seen by splitting the ordered consumers into two contiguous groups and locating each stand at its group's median. A group of $n$ consecutive integer consumers has minimum total distance $\lfloor n^2/4\rfloor$; the best 5/6 split gives $6+9=15$. The 4/7 split gives $4+12=16$ and more unbalanced splits are worse. Thus co-location is not socially efficient.
+
+The statement ``total length ... 11'' does not specify whether the first and last consumers lie at endpoints. If endpoints are at consumers 1 and 11, $\Delta=11/10$, giving distances 33 and 16.5. With unit index spacing and a half-unit margin at each end, $\Delta=1$, giving 30 and 15. The ranking and optimal locations are unchanged. Treating consumers as a continuous uniform mass would be a different model, not the 11 discrete consumers supplied.
+
+\textbf{(e).} Under the matching one-dimensional, two-candidate, nearest-platform, fixed-turnout assumptions, both candidates converge to the median position: similar platforms. This is a model prediction, not a claim about all elections; ideology, multiple dimensions, abstention or entry may alter it. The familiar complaint about lack of choice between the main UK or US parties fits the model; rising polarisation does not.
+
+\textbf{(f).} By analogy, the model predicts \emph{too little} product differentiation relative to the consumer-distance optimum: both firms bunch at the centre. This relies on exogenous identical prices and nearest-location purchasing; endogenous price competition can change the result. For example, positioning cereals on a sweetness--health spectrum can leave both ends poorly served even though neither producer wants to move.
+
+\textbf{Recap.} Each stand wants to capture the market on the other's larger side, driving both to the median. Consumers would walk less if the stands instead covered different parts of the beach.
+\end{document}

@@ -1,0 +1,374 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\usepackage{tikz,multirow}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{183B50}
+\definecolor{lagoon}{HTML}{087568}
+\usepackage[hidelinks,bookmarksopen=false,linktoc=all]{hyperref}
+\setlength{\parskip}{1.5pt plus .5pt minus .5pt}
+\raggedbottom
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Microeconomics 2}}
+\fancyhead[R]{\small\textcolor{lagoon}{\hyperlink{bookcontents}{Contents}}\quad /\quad Study notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{ink!76!black}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{ink!76!black}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{9mm}
+{\sffamily\bfseries\color{lagoon}BUSI50001\hfill 2026--27\par}
+\vspace{3mm}{\color{ink}\hrule height 1.1pt}
+\vspace*{19mm}
+{\fontsize{36}{40}\selectfont\bfseries\color{ink}Microeconomics 2\par}
+\vspace{3mm}{\Large Lectures, worked problems and past papers\par}
+\vspace{19mm}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ink!30] (0,0) -- (15.6,0);
+\draw[ink!30] (0,0) -- (0,4.2);
+\fill[lagoon!9] (0,3.9) -- (7.8,2) -- (0,0.1) -- cycle;
+\draw[ink, line width=1.3pt] (0,3.9) -- (15.6,.1);
+\draw[lagoon,line width=1.3pt] (0,.1) -- (15.6,3.9);
+\draw[ink!45,dashed] (0,2) -- (7.8,2) -- (7.8,0);
+\fill[ink] (7.8,2) circle(2.6pt);
+\end{tikzpicture}
+\def\thisbooktitle{Adverse selection and signalling}
+\def\completebook{Microeconomics 2 Complete}
+\ifx\thisbooktitle\completebook
+\par\vspace{12mm}
+{\sffamily\color{ink}
+\textbf{\hyperlink{bookcontents}{Contents}}\hfill\textbf{\hyperref[course:revision]{Revision guide}}\par
+\vspace{4mm}{\color{ink!28}\hrule}\vspace{4mm}
+\textbf{Problem sets}\hfill{\bfseries\color{lagoon}
+\hyperref[course:ps1]{1}\qquad\hyperref[course:ps2]{2}\qquad\hyperref[course:ps3]{3}\qquad\hyperref[course:ps4]{4}\qquad\hyperref[course:ps5]{5}\qquad\hyperref[course:ps6]{6}}\par
+\vspace{4mm}{\color{ink!28}\hrule}\vspace{4mm}
+\textbf{Past papers}\hfill{\bfseries\color{lagoon}\hyperref[course:exam25]{January 2025}\qquad\hyperref[course:exam26]{January 2026}}\par}
+\vspace{8mm}\noindent{\small\color{ink}The problem sets include the supplied solutions. The past papers have independent worked answers, with the lecturer’s guidance labelled separately.}\par
+\else
+\par\vspace{12mm}{\large\bfseries\color{ink}\thisbooktitle\par}
+\fi
+\vfill
+{\color{lagoon}\hrule height 1pt}\vspace{3mm}
+{\small CITATION-FREE STUDY NOTES: content not independently fact-checked\par}
+\end{titlepage}
+\pagenumbering{roman}
+\hypertarget{bookcontents}{}
+\tableofcontents
+\let\originalsection\section
+\renewcommand{\section}{\clearpage\originalsection}
+\clearpage
+\pagenumbering{arabic}
+\section{Problem Set 5: Adverse selection and signalling (26 November and 3 December)}
+
+\label{problem set:5}
+
+\phantomsection\label{course:ps5}\par
+\Needspace{26\baselineskip}
+\subsection{Adverse selection: used cars and inspections}
+
+\textbf{Question 1.} In a used car market there are two types of cars: bad (B) and good (G). Assume that the utility from a bad car $u_B=\$100$, and the utility from a good car $u_G=\$1000$. Manny, the owner of Manny's Used Cars, buys cars from the general public for his lot (assume he just keeps them on his lot for now). The owners of the cars who are selling to Manny know the qualities of the cars they are selling, but Manny does not.
+
+\begin{enumerate}
+\item[(a)] If car type is observable, what is the price paid for good and bad-type cars?
+\item[(b)] Describe the equilibrium in the market assuming that Manny can only offer the same buying price to any car in the market (i.e. cannot discriminate among sellers). What is the equilibrium used car price?
+\end{enumerate}
+
+Now assume that a repair shop can perform general inspections of used cars. The costs associated with inspecting a good car $c_G=\$100$, but it costs $c_B=\$600$ for a bad car to pass inspection.
+
+Also assume that Manny offers different purchase prices ($p_I$ and $p_{NI}$) for cars which have and have not undergone inspection. In the following steps you will derive the prices such that only good cars will undergo inspection.
+\begin{enumerate}
+\item[(c)] Write down the participation and self-selection constraints for the two types of cars. There should be four constraints in total.
+\item[(d)] Solve for for the $p_I$ and $p_{NI}$ which satisfy all these constraints. (Hint: the participation constraint is binding for good cars, and the self selection constraint is binding for bad cars.) Compare these prices to those in part (a).
+\item[(e)] What are the prices if $c_B$ takes on values of \$200 or \$1000? What happens to prices as $c_B$ increases?
+\end{enumerate}
+
+\Needspace{6\baselineskip}
+\subsubsection{Supplied worked solution: who sells at a given price?}
+
+\textbf{(a) Observable quality.} Both sides know the type. Under the competitive pricing assumption, the price equals the value of that type: $p_B=u_B=\$100$ and $p_G=u_G=\$1000$. The same values are the owners' payoffs from keeping their cars.
+
+\textbf{(b) One price.} Let $\alpha$ be the fraction of bad cars in the population. Before owners decide whether to sell, Manny values a random car at
+\[
+ EU=\alpha u_B+(1-\alpha)u_G=1000-900\alpha.
+\]
+With both types present, $100<EU<1000$. At this price a bad-car owner sells but a good-car owner keeps the car. Manny must value a car \emph{conditional on its being offered}: the fraction bad among sellers is now one. He offers $p=u_B=\$100$, and only bad cars trade, assuming owners sell when indifferent. A lower price attracts neither type; a price high enough for both exceeds the average value.
+
+\textbf{Tutorial distinction.} Information is asymmetric \emph{before} the transaction.
+\begin{itemize}
+\item \textbf{Adverse selection:} the offer changes the mix of goods available. The good cars disappear from the market precisely because the buyer cannot tell them apart from bad ones.
+\item \textbf{Screening:} the uninformed party designs a way of eliciting information. Here Manny offers a menu of two prices.
+\item \textbf{Signalling:} the informed party takes an observable action. Inspection can reveal quality because passing is much more costly for a bad car. It need not be impossible to imitate, just sufficiently unattractive.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\paragraph{(c) Participation versus self-selection.}
+For a type $j\in\{G,B\}$, measure the seller's gain relative to keeping the car. Inspection gives $p_I-u_j-c_j$ and no inspection gives $p_{NI}-u_j$. Participation compares the intended sale with \emph{no sale}; self-selection (incentive compatibility) compares it with the \emph{other sale}.
+\[
+\begin{aligned}
+ (1)\quad G\text{ participates:}\quad &p_I\ge u_G+c_G=1000+100,\\
+ (2)\quad B\text{ participates:}\quad &p_{NI}\ge u_B=100,\\
+ (3)\quad G\text{ inspects:}\quad &p_I-u_G-c_G\ge p_{NI}-u_G,\\
+ &p_I-1000-100\ge p_{NI}-1000,\\
+ (4)\quad B\text{ does not inspect:}\quad &p_I-u_B-c_B\le p_{NI}-u_B,\\
+ &p_I-100-600\le p_{NI}-100.
+\end{aligned}
+\]
+Equivalently, the price premium $p_I-p_{NI}$ must be at least $c_G$ to cover the good seller's cost but at most $c_B$ to deter the bad seller.
+
+\Needspace{6\baselineskip}
+\paragraph{(d) Prices supporting inspection by good cars alone.}
+Following the hint, bind (1) and (4). The inspected price just compensates a good seller, and the uninspected price just removes the bad seller's gain from copying:
+\[
+\begin{aligned}
+ p_I&=1000+100=1100,\\
+ 1100-100-600&=p_{NI}-100 \quad\Longrightarrow\quad p_{NI}=500.
+\end{aligned}
+\]
+Both prices rise relative to (a): $1100>1000$ and $500>100$. The good seller spends the entire extra \$100 on inspection. The bad seller receives \$400 more than the value of keeping the car.
+
+\textbf{Tutorial check.} The two unused conditions hold: (2) gives $500\ge100$ and (3) gives $0\ge-500$. Good sellers prefer inspection to an uninspected sale. Bad sellers would get the same gain of \$400 either way.
+
+\textbf{Qualification.} This is weak implementation: a good owner must accept when indifferent to keeping the car, and a bad owner must choose not to inspect at a tie. The four inequalities alone allow many menus. They concern sellers, not Manny's willingness to pay. If he values the cars at just $u_G,u_B$, both quoted prices exceed his values; this is a screening calculation, not a demonstration that a buyer would voluntarily make both offers.
+
+\Needspace{6\baselineskip}
+\paragraph{(e) Changing the cost of imitation.}
+The good seller's participation price remains $p_I=1100$. Binding (4) gives $1100-100-c_B=p_{NI}-100$, so $p_{NI}=1100-c_B$:
+\[
+\begin{array}{c|rr|r}
+ c_B & p_I & p_{NI} & p_I-p_{NI}\\ \hline
+ 200 &1100&900&200\\
+ 600 &1100&500&600\\
+ 1000&1100&100&1000
+\end{array}
+\]
+\textbf{Tutorial interpretation.} The uninspected price is what Manny must leave bad sellers so that copying is not worthwhile. Each extra dollar of inspection cost reduces that price by a dollar until it returns to $p_B=100$.
+
+\textbf{Independent boundary check.} Beyond $c_B=1000$, (2) prevents a further fall. With $p_I=1100$ the smallest feasible $p_{NI}$ is $\max\{100,1100-c_B\}$ for $c_B\ge100$. Below $100$, (3) and (4) require an impossible premium: at least $100$ but less than $100$.
+
+\Needspace{22\baselineskip}
+\subsection{Signalling: education with a wage threshold}
+
+\textbf{Question 1.} Assume that in the market there exist two types of worker, differentiated by their productivity. Type $k^G$ workers have productivity $k=2$, while the productivity of type $k^B$ workers is $k=1$. The cost of achieving a given level of education is greater for type $k^B$ workers than for type $k^G$. In particular, the cost of $e$ units of education for a type-$k$ worker is $c(e;k)=e/k$. The utility function of each individual is $U(w,e,k)=w-c(e;k)$.
+\begin{enumerate}
+\item[(a)] What should be the optimal education level if firms had the same information as the workers regarding $k$?
+\end{enumerate}
+
+Now, assume that the workers' productivity is not observable by firms, but that the educational level is. Furthermore, assume that firms believe that education greater than or equal to a certain level $e^0$ is a signal of high productivity, while education less than this level signals low productivity. Hence, firms offer wages according to $w^H=2$ if $e\ge e^0$ and $w^L=1$ if $e<e^0$.
+\begin{enumerate}
+\item[(b)] Given these wages, compute the level of education that each type of agent will choose.
+\item[(c)] Find the necessary conditions regarding $e^0$, such that education is an effective signal of productivity.
+\item[(d)] Prove that, for the values of $e^0$ found in c), the beliefs of the firms in equilibrium are coherent.
+\end{enumerate}
+
+\Needspace{6\baselineskip}
+\subsubsection{Supplied worked solution: the cheapest way to earn each wage}
+
+\textbf{(a) Full information.} Education does not change productivity. When firms see $k$, adding education changes neither a worker's type nor the wage it commands. Both types therefore choose $e=0$: any $e>0$ only adds cost.
+
+\textbf{(b) Hidden productivity.} For $e^0>0$, the worker solves $\max_{e\ge0}\{w(e)-e/k\}$. Every $0<e<e^0$ costs more than zero for the same low wage; every $e>e^0$ costs more than $e^0$ for the same high wage. Compare only $0$ and $e^0$.
+\begin{itemize}
+\item Type $G$ chooses $e^0$ if
+\[
+ w^H-c(e^0;2)\ge w^L-c(0;2)
+ \iff 2-\frac{e^0}{2}\ge1 \iff e^0\le2.
+\]
+\item Type $B$ strictly prefers zero if
+\[
+ w^L-c(0;1)>w^H-c(e^0;1)
+ \iff 1>2-e^0 \iff e^0>1.
+\]
+\end{itemize}
+
+\textbf{(c) Effective signal.} Only the productive worker acquires education under the supplied choice convention when $\boxed{1<e^0\le2}$. The same wage gain of $1$ covers the high type's education cost but not the low type's.
+
+\textbf{Endpoint clarification.} For either type, the gain from reaching the threshold is $1-e^0/k$. Below $k$ the worker strictly prefers the threshold, above $k$ the worker strictly prefers zero, and at $k$ both choices are optimal. Thus $e^0=2$ requires $G$ to choose education at a tie; $e^0=1$ could also separate with $B$ choosing zero at a tie. Both choices are strict only for $1<e^0<2$. A zero threshold makes the high wage available for free to both types.
+
+\Needspace{6\baselineskip}
+\paragraph{(d) Consistency of beliefs.}
+With both types present and the supplied convention, $G$ chooses $e^0$ and $B$ chooses $0$. Consequently
+\[
+ \Pr(G\mid e=e^0)=1,\qquad \Pr(G\mid e=0)=0.
+\]
+The corresponding expected productivities are exactly $2$ and $1$. Thus firms are paying the wages that make the choices optimal, and those choices confirm the firms' beliefs. Beliefs at unused levels are not pinned down by observations; the proposed wage rule there creates no better option.
+
+\Needspace{25\baselineskip}
+\subsection{Signalling: output, costs and entry deterrence}
+
+\textbf{Question 2.} Consider a market in which a homogeneous good is sold, and in which the demand function is $p=18-q$, where $q$ is the quantity of good offered by the firm(s). The market exists during two periods: in the first period, there is only one established firm ($F_1$) in a monopolistic position. Firm 1's production costs are either $C_1^G(q)=0$ or $C_1^B(q)=6q$. In the second period, a competitor ($F_2$) has to decide whether or not to enter the market. Firm 2's production costs are $C_2(q)=3q$, but it must also pay a fixed cost of 20 in case it decides to enter the market. In case $F_2$ enters the market, then the two firms compete à la Cournot. Finally, notice that the discount rate is 1, that means that $F_2$ will simply maximize the sum of the profits from the two periods.
+\begin{enumerate}
+\item[(a)] Assume that everyone knows the costs of the established firm. Compute $q_1^{Gm}$, $q_1^{Bm}$, $q_1^{Gd}$, $q_1^{Bd}$, $q_2^{Gd}$, $q_2^{Bd}$ ($m$ stands for monopoly and $d$ for duopoly). Moreover, compute the profits for each firm in each possible case: $\Pi_1^G$, $\Pi_1^B$, $\Pi_2^G$ and $\Pi_2^B$. Will $F_2$ enter the market in the second period?
+\item[(b)] If the costs of $F_1$ are unknown to $F_2$, show that the above decisions are no longer reasonable, since firm 1 has incentives to make firm 2 believe that it is of type $G$ whether it actually is or not.
+\item[(c)] Assume that the probability that firm 1 is of type $G$ is $1/2$. Would a situation in which both types of firm decide $q_1=9$ be a pooling equilibrium?
+\item[(d)] Would the situation of c) be a pooling equilibrium if the probability that firm 1 is of type $G$ is $9/10$?
+\end{enumerate}
+
+\Needspace{6\baselineskip}
+\subsubsection{Supplied worked solution: the price of looking efficient}
+
+\textbf{Timing.} Write $c_1=0$ for type $G$ and $c_1=6$ for type $B$; $c_2=3$. Use a discount \emph{factor} of one, as implied by the instruction to sum profits. It is the incumbent that earns profits in both periods. The entrant has no first-period sales. If entry occurs, the firms choose second-period quantities simultaneously. The supplied calculation uses the type-specific Cournot profits from (a) as the continuation payoffs after entry.
+
+\textbf{(a) Monopoly.} The incumbent chooses output to solve
+\[
+ \max_{q_1^m\ge0}\;\Pi_1^m=q_1^m(18-q_1^m-c_1).
+\]
+The marginal profit is $18-2q_1^m-c_1$ and the second derivative is $-2$. At the interior maximum,
+\[
+ q_1^m=\frac{18-c_1}{2},\qquad
+ p-c_1=18-c_1-q_1^m=\frac{18-c_1}{2},\qquad
+ \Pi_1^m=\frac{(18-c_1)^2}{4}.
+\]
+Hence $(q_1^{Gm},\Pi_1^{Gm})=(9,81)$, while $(q_1^{Bm},\Pi_1^{Bm})=(6,36)$. These are also the second-period outcomes if the entrant stays out.
+
+\Needspace{6\baselineskip}
+\paragraph{Cournot competition after entry.}
+Once entry has occurred the cost of 20 is sunk. With $p=18-q_1^d-q_2^d$, each firm takes its rival's quantity as given. The operating profit problems and interior first-order conditions are
+\[
+\begin{aligned}
+ \max_{q_1^d\ge0}\;q_1^d(18-q_1^d-q_2^d-c_1)
+ &\quad\Longrightarrow\quad 2q_1^d+q_2^d=18-c_1,\\
+ \max_{q_2^d\ge0}\;q_2^d(18-q_1^d-q_2^d-c_2)
+ &\quad\Longrightarrow\quad q_1^d+2q_2^d=18-c_2.
+\end{aligned}
+\]
+\textbf{Tutorial calculation.} Substitute $q_2^d=18-2q_1^d-c_1$ into the second condition:
+\[
+ 18-q_1^d-2(18-2q_1^d-c_1)-c_2=0
+ \quad\Longrightarrow\quad 3q_1^d=18-2c_1+c_2.
+\]
+Interchanging firm indices gives the other quantity. Each condition also says $p-c_i=q_i^d$, so operating profit is the square of output, not the square of price.
+\[
+\begin{aligned}
+ q_1^d&=\frac{18-2c_1+c_2}{3},&\Pi_1^d&=\frac{(18-2c_1+c_2)^2}{9},\\
+ q_2^d&=\frac{18-2c_2+c_1}{3},&\Pi_2^d&=\frac{(18-2c_2+c_1)^2}{9}.
+\end{aligned}
+\]
+Both outputs are positive in each case. The entrant compares the last column with zero \emph{before} paying the fixed cost.
+\[
+\begin{array}{c|rrr|rr|r}
+ F_1\text{ type}&q_1^d&q_2^d&p&\Pi_1^d&\Pi_2^d&\Pi_2^d-20\\ \hline
+ G&7&4&7&49&16&-4\\
+ B&3&6&9&9&36&16
+\end{array}
+\]
+\begin{itemize}
+\item Against $G$, $F_2$ stays out. The realised totals are $\Pi_1^G=81+81=162$ and $\Pi_2^G=0$.
+\item Against $B$, $F_2$ enters. The realised totals are $\Pi_1^B=36+9=45$ and $\Pi_2^B=36-20=16$.
+\end{itemize}
+The supplied figures $16$ and $36$ for the entrant are \emph{gross} profits conditional on entry. Adding monopoly and duopoly profits for $F_1$ applies only when entry occurs.
+
+\Needspace{6\baselineskip}
+\paragraph{(b) Why the full-information choices cannot separate.}
+Suppose $F_2$ reads $9$ as evidence of $G$ and $6$ as evidence of $B$. The low-cost incumbent already wants to produce $9$. A high-cost incumbent that copies it earns
+\[
+ \underbrace{(18-9)9-6\cdot9}_{27\text{ in period 1}}
+ +\underbrace{36}_{\text{monopoly in period 2}}=63>45.
+\]
+It loses $36-27=9$ now but gains $36-9=27$ later. The prospect of deterring entry more than pays for the first-period distortion. This profitable deviation is why $9$ cannot simply be taken as proof of low costs.
+
+\Needspace{6\baselineskip}
+\paragraph{(c) and (d) Can both types pool at nine?}
+If both choose $9$, the observation reveals nothing: the posterior probability of $G$ remains the prior, say $\mu$. Given the continuation payoffs in (a), expected gross profit is $16\mu+36(1-\mu)=36-20\mu$. Entry is strictly profitable for $\mu<4/5$ and strictly unprofitable for $\mu>4/5$; at equality the entrant is indifferent.
+\begin{itemize}
+\item \textbf{(c) No, for $\mu=1/2$.} Expected gross profit is $\tfrac12(16)+\tfrac12(36)=26>20$, so entry follows $9$. The tutorial compares $B$'s pooling profit $27+9=36$ with $36+9=45$ if it chooses $6$ and still faces entry ($q_1^{Bd}=3$). If deviation deters entry, it does even better. Thus the conclusion needs no assumption that entry occurs after \emph{every} observation.
+\item \textbf{(d) Yes, for $\mu=9/10$, with suitable beliefs.} Expected gross profit is $\tfrac9{10}(16)+\tfrac1{10}(36)=18<20$. Staying out after $9$ gives $B$ the $63$ from (b). The tutorial also checks $G$: it produces its monopoly quantity and keeps the market, earning $162$.
+\end{itemize}
+
+\textbf{Independent equilibrium check.} For (d), let $F_2$ infer $B$ after any first-period output other than $9$ and enter. Such an observation is off the equilibrium path, so Bayes' rule does not fix this belief. Even the best deviation then yields at most $36+9=45$ for $B$ and $81+49=130$ for $G$. Neither improves. The supplied profit averaging presumes the type is known when post-entry quantities are set. If uncertainty persists into simultaneous quantity choice, $F_2$ cannot choose a different output for each unobserved type; a Bayesian Cournot calculation would be required instead.
+
+\Needspace{17\baselineskip}
+\subsection{Signalling: pooling and separation in Spence's model}
+
+\textbf{Question 3.} Consider Spence's signalling model. A worker's type is $t\in 0,1$. The probability that any worker is of type $t=1$ is equal to $\frac{2}{3}$, while the probability that $t=0$ is equal to $\frac{1}{3}$. The productivity of a worker in a job is $(t+1)^2$. Each worker chooses a level of education $e\ge0$. The total cost of obtaining education level $e$ is $C(e\mid t)=e^2(2-t)$. The worker's wage is equal to his expected productivity.
+\begin{enumerate}
+\item[(a)] Characterize all pooling perfect Bayesian equilibria in which both types of workers choose a strictly positive education level.
+\item[(b)] Find all separating perfect Bayesian equilibria.
+\item[(c)] Which separating equilibrium survives the intuitive criterion? Is it the one with the lowest education level?
+\end{enumerate}
+
+\Needspace{6\baselineskip}
+\subsubsection{Supplied worked solution: education and posterior wages}
+
+\textbf{Tutorial set-up.} Read the type set as $t\in\{0,1\}$. The high type $H$ ($t=1$) produces $4$ and pays $e^2$; the low type $L$ ($t=0$) produces $1$ and pays $2e^2$. In a perfect Bayesian equilibrium (PBE):
+\begin{itemize}
+\item Each type chooses $e\ge0$ to maximise $w(e)-e^2(2-t)$ given the wage schedule.
+\item The wage equals expected productivity. With $\mu(e)=\Pr(t=1\mid e)$, this means $w(e)=4\mu(e)+1[1-\mu(e)]=1+3\mu(e)$.
+\item At every education level reached with positive probability, firms use Bayes' rule. Elsewhere, beliefs must still support optimal choices but cannot be calculated by conditioning on a positive-probability observation.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\paragraph{(a) Pooling at a strictly positive level.}
+Both workers choose $\bar e>0$, so $\mu(\bar e)=2/3$ and $w(\bar e)=\tfrac23\cdot4+\tfrac13\cdot1=3$. As in the supplied construction, suppose the firm infers $L$ at every other level, so $w(e)=1$ for $e\ne\bar e$. The most attractive deviation is zero education: the wage is the same as at every other deviation and the cost is zero.
+\[
+\begin{aligned}
+ H:\quad 3-\bar e^2&\ge 1-e^2\quad(\text{all }e\ne\bar e)
+ &&\iff 3-\bar e^2\ge1\iff\bar e\le\sqrt2,\\
+ L:\quad 3-2\bar e^2&\ge 1-2e^2\quad(\text{all }e\ne\bar e)
+ &&\iff 3-2\bar e^2\ge1\iff\bar e\le1.
+\end{aligned}
+\]
+\textbf{Correction to the deviation terms.} The right-hand costs use $e$, not $\bar e$ as printed in the written comparisons. The tutorial uses the deviating choice. The low type's restriction is tighter, giving the continuum $\boxed{0<\bar e\le1}$. No other positive pooling level is possible because zero education always earns at least $1$, even under the most pessimistic belief.
+
+\Needspace{6\baselineskip}
+\paragraph{(b) Separation.}
+If the types choose distinct levels $e_H$ and $e_L$, Bayes' rule requires $\mu(e_H)=1$ and $\mu(e_L)=0$. Thus wages are $4$ and $1$, respectively. Again set the wage to $1$ at unused levels.
+\begin{itemize}
+\item \textbf{Low type's own choice.} Against any alternative $e\ne e_H$, require $1-2e_L^2\ge1-2e^2$. Since zero earns at least $1$ whatever the belief, the low type cannot pay a positive cost to earn $1$. Therefore $e_L=0$.
+\item \textbf{High type's incentive not to drop out.} For every $e\ne e_H$, require $4-e_H^2\ge1-e^2$. At the best alternative, zero, this becomes $4-e_H^2\ge1$, or $e_H\le\sqrt3$.
+\item \textbf{Low type's incentive not to imitate.} Require
+\[
+ 1-2e_L^2\ge4-2e_H^2
+ \iff 2e_H^2\ge3+2e_L^2
+ \iff e_H\ge\sqrt{3/2}\quad(e_L=0).
+\]
+This last lower bound comes from the \emph{low} type's constraint, not the high type's as labelled in the written solution.
+\end{itemize}
+Consequently all separating education pairs have
+\[
+ \boxed{e_L=0,\qquad e_H\in[\sqrt{3/2},\sqrt3]\simeq[1.22,1.73].}
+\]
+The signal must cost enough to discourage imitation, but not so much that the high type prefers the low wage. At the lower endpoint $L$ is indifferent; at the upper endpoint $H$ is indifferent.
+
+\textbf{Independent completion: which off-path beliefs work?} The pessimistic beliefs above establish existence, not uniqueness of beliefs. Let $(V_H,V_L)$ be $(3-\bar e^2,3-2\bar e^2)$ in (a) or $(4-e_H^2,1)$ in (b). For every unused $e\ge0$, any $\mu(e)\in[0,1]$ satisfying
+\[
+ 1+3\mu(e)\le\min\{V_H+e^2,\;V_L+2e^2\}
+\]
+works, and the inequality is necessary. Subtract each type's cost to recover its no-deviation condition. These restrictions, together with the on-path beliefs, describe the supporting wage schedules for the stated pure choices.
+
+\Needspace{18\baselineskip}
+\paragraph{(c) The intuitive criterion.}
+\textbf{Supplied result: yes.} Only the least costly separating outcome survives: $e_L=0$, $e_H=a$, where $a=\sqrt{3/2}$. The intuitive criterion tests beliefs after an unexpected signal. If one type would be worse off even at the highest possible wage, while the other could gain, the firm should not attribute that signal to the former.
+
+\textbf{Boundary correction and proof.} The written rule assigns the high wage only for $e>a$, which would pay $1$ at the very level meant to identify $H$. The tutorial uses $e\ge a$. A supporting belief at the surviving outcome is
+\[
+ \Pr(t=1\mid e)=\begin{cases}1,&e\ge a,\\0,&0\le e<a.\end{cases}
+\]
+\begin{itemize}
+\item For any candidate $e_H>a$, take $a<e'<e_H$. Even at wage $4$, $L$ would get $4-2(e')^2<1$. But $H$ could get $4-(e')^2>4-e_H^2\ge1$. The deviation must be attributed to $H$, so it pays $4$ and is profitable. Using an interior $e'$ avoids relying on what an indifferent low type would do at $a$.
+\item At $e_H=a$, $H$ earns $4-a^2=5/2$. Extra education cannot raise the wage above $4$. At any lower positive level, $L$ could also improve at wage $4$ because $4-2e^2>1$. Thus the criterion cannot force firms to infer $H$ there. At $a$ itself Bayes' rule gives wage $4$; $L$ may choose zero since $4-2a^2=1$.
+\end{itemize}
+The high type can shed any education above the minimum credible signal without attracting imitators. At that minimum, cutting education further would make imitation attractive too.
+\end{document}

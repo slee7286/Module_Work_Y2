@@ -1,0 +1,461 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\usepackage{tikz,multirow}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{183B50}
+\definecolor{lagoon}{HTML}{087568}
+\usepackage[hidelinks,bookmarksopen=false,linktoc=all]{hyperref}
+\setlength{\parskip}{1.5pt plus .5pt minus .5pt}
+\raggedbottom
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Microeconomics 2}}
+\fancyhead[R]{\small\textcolor{lagoon}{\hyperlink{bookcontents}{Contents}}\quad /\quad Study notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{ink!76!black}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{ink!76!black}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{9mm}
+{\sffamily\bfseries\color{lagoon}BUSI50001\hfill 2026--27\par}
+\vspace{3mm}{\color{ink}\hrule height 1.1pt}
+\vspace*{19mm}
+{\fontsize{36}{40}\selectfont\bfseries\color{ink}Microeconomics 2\par}
+\vspace{3mm}{\Large Lectures, worked problems and past papers\par}
+\vspace{19mm}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ink!30] (0,0) -- (15.6,0);
+\draw[ink!30] (0,0) -- (0,4.2);
+\fill[lagoon!9] (0,3.9) -- (7.8,2) -- (0,0.1) -- cycle;
+\draw[ink, line width=1.3pt] (0,3.9) -- (15.6,.1);
+\draw[lagoon,line width=1.3pt] (0,.1) -- (15.6,3.9);
+\draw[ink!45,dashed] (0,2) -- (7.8,2) -- (7.8,0);
+\fill[ink] (7.8,2) circle(2.6pt);
+\end{tikzpicture}
+\def\thisbooktitle{Signalling}
+\def\completebook{Microeconomics 2 Complete}
+\ifx\thisbooktitle\completebook
+\par\vspace{12mm}
+{\sffamily\color{ink}
+\textbf{\hyperlink{bookcontents}{Contents}}\hfill\textbf{\hyperref[course:revision]{Revision guide}}\par
+\vspace{4mm}{\color{ink!28}\hrule}\vspace{4mm}
+\textbf{Problem sets}\hfill{\bfseries\color{lagoon}
+\hyperref[course:ps1]{1}\qquad\hyperref[course:ps2]{2}\qquad\hyperref[course:ps3]{3}\qquad\hyperref[course:ps4]{4}\qquad\hyperref[course:ps5]{5}\qquad\hyperref[course:ps6]{6}}\par
+\vspace{4mm}{\color{ink!28}\hrule}\vspace{4mm}
+\textbf{Past papers}\hfill{\bfseries\color{lagoon}\hyperref[course:exam25]{January 2025}\qquad\hyperref[course:exam26]{January 2026}}\par}
+\vspace{8mm}\noindent{\small\color{ink}The problem sets include the supplied solutions. The past papers have independent worked answers, with the lecturer’s guidance labelled separately.}\par
+\else
+\par\vspace{12mm}{\large\bfseries\color{ink}\thisbooktitle\par}
+\fi
+\vfill
+{\color{lagoon}\hrule height 1pt}\vspace{3mm}
+{\small CITATION-FREE STUDY NOTES: content not independently fact-checked\par}
+\end{titlepage}
+\pagenumbering{roman}
+\hypertarget{bookcontents}{}
+\tableofcontents
+\let\originalsection\section
+\renewcommand{\section}{\clearpage\originalsection}
+\clearpage
+\pagenumbering{arabic}
+\section{Lecture 8: Signalling (23 November)}
+
+\label{lecture:8}
+
+\phantomsection\label{course:l8}\par
+\subsection{Who can credibly reveal private information?}
+
+A worker knows that her productivity exceeds the average. Every other applicant can say the same thing. What could she \emph{do} that an employer can observe, that she would find worth doing, but that a less productive applicant would prefer not to imitate?
+
+
+\begin{itemize}
+\item \textbf{Adverse selection (Akerlof).} A hidden characteristic matters for trade. A price based on the average quality of participants can drive out better types and so change that average. Here we first hold participation fixed to isolate the effect of information on wages.
+\item \textbf{Competitive screening (Rothschild and Stiglitz).} The less informed side moves first. Competing risk-neutral insurers design combinations of premium and cover; privately informed, risk-averse customers reveal something about risk through their contract choices.
+\item \textbf{Signalling (Spence).} The better informed side moves first. A \emph{signal} is an observable decision or activity that credibly conveys private information about ability, other characteristics or market conditions.
+  \begin{itemize}
+  \item The sender knows her type, chooses a message, and anticipates the receiver's response. The receiver observes the message, updates beliefs and acts. The sequence makes the game dynamic; the hidden type makes information incomplete.
+  \item An employer can promise a particular wage to someone with a master's degree. It cannot condition that promise directly on innate ability when ability is unobservable. If a test directly revealed the type, this inference problem would disappear.
+  \end{itemize}
+\end{itemize}
+
+
+\Needspace{6\baselineskip}
+\subsubsection{Competitive wages with two types of worker}
+
+Worker $A$ is of type $G$ with probability $q\in(0,1)$ and type $B$ with probability $1-q$. These labels rank productivity, not character. The worker knows the type; firms $P$ know the shares. Success on a project produces gross profit $\Pi_s$, failure $\Pi_f$, with $\Pi_s>\Pi_f$; $\Pi_f$ can be zero or negative. The success probabilities satisfy $p^G>p^B$. Many risk-neutral firms bid for this worker: a lower bid than expected output can be profitably outbid, a higher one loses money in expectation. With observable type the competitive wages are therefore
+\begin{align*}
+ w^{G*}&=p^G\Pi_s+(1-p^G)\Pi_f,\\
+ w^{B*}&=p^B\Pi_s+(1-p^B)\Pi_f,\\
+ w^{G*}-w^{B*}&=(p^G-p^B)(\Pi_s-\Pi_f)>0.
+\end{align*}
+Write $U^{G*}=U(w^{G*})$ and $U^{B*}=U(w^{B*})$ for the utilities before any education costs, with common increasing utility of earnings $U$ (linear under risk neutrality). Earnings can be the present value of a whole career, not just the first year's pay.
+
+
+With hidden type, no means of signalling and both types working, each receives
+\[
+ \bar w=q w^{G*}+(1-q)w^{B*},\qquad w^{B*}<\bar w<w^{G*}.
+\]
+The low type gains $q(w^{G*}-w^{B*})$ in wages relative to full information. The high type loses $(1-q)(w^{G*}-w^{B*})$. This gives the latter a reason to seek recognition. It does not yet show that a market with signalling makes high types better off.
+
+
+\Needspace{6\baselineskip}
+\subsubsection{Education as a pure signal}
+
+\textbf{Question.} Education is not productive. Btw, do you agree?
+
+\textbf{Lecturer's discussion.} This is a modelling assumption. In the pure signalling model a degree changes what firms infer, not the worker's productivity. In a human capital model study also develops skills. An internship offer made just after a student arrives at a selective university such as Imperial, Oxford or Cambridge can reflect selection on strong A levels before the university has taught much. That timing illustrates the information channel; it does not establish that the subsequent degree adds no human capital.
+
+
+Before applying for work, choose observable education $t\in\{0,t'\}$. Zero can mean stopping at the compulsory or baseline level; $t'$ could be a bachelor's degree. Both types \emph{can} qualify. The opportunity cost includes foregone work and leisure, extra study and possibly repeating a year. The same doctorate might require five years from one student but fifteen from another. Normalise $v^i(0)=0$ and assume
+\[
+ 0<v^G(t')\equiv v^G<v^B(t')\equiv v^B.
+\]
+With two types playing pure strategies there can be at most two choices observed in equilibrium. Restricting the feasible set to two choices also removes other possible deviations; we will restore those in the continuous model.
+
+
+\Needspace{6\baselineskip}
+\subsection{Beliefs and self-selection with a binary signal}
+
+Let $s_i(t)=\Pr(t\mid i)$ be the probability that type $i\in\{G,B\}$ sends $t$. Bayes' rule gives the posterior and hence the competitive offer:
+\begin{align*}
+ q(t)&=\Pr(G\mid t)=\frac{q s_G(t)}{q s_G(t)+(1-q)s_B(t)}
+ &&\text{if }\Pr(t)>0,\\
+ w(t)&=q(t)w^{G*}+[1-q(t)]w^{B*}.
+\end{align*}
+If the prior is $30\%$ and everyone obtains the same degree, observing that degree leaves the probability at $30\%$. If only $G$ obtains it, the posterior is one. A never-chosen message instead gives a zero denominator: Bayes' rule alone supplies no posterior there.
+
+
+\begin{itemize}
+\item \textbf{Separating candidate:} $G$ chooses $t'$, $B$ chooses $0$. Thus $q(t')=1$, $q(0)=0$, $w(t')=w^{G*}$ and $w(0)=w^{B*}$. Check \emph{incentive compatibility} (IC), also called self-selection: each type must prefer its prescribed action, weakly, to mimicking the other.
+\begin{align*}
+ \text{IC for }G:\quad U^{G*}-v^G&\ge U^{B*}-0,\\
+ \text{IC for }B:\quad U^{B*}-0&\ge U^{G*}-v^B.
+\end{align*}
+A mimicker earns the other wage but retains her \emph{own} costs. Rearranging gives the exact test in this two-action case:
+\[
+ v^G\le U^{G*}-U^{B*}\le v^B.
+\]
+Thus $v^B\ge v^G$ is necessary but not sufficient. Too small a premium discourages $G$; too large a premium attracts $B$ too. At equality the indifferent type must follow the proposed strategy.
+
+\item \textbf{Pooling candidate:} both choose $0$. Set $q(0)=q$ by Bayes' rule and suppose $q(t')=0$ off the equilibrium path. Then $w(0)=\bar w$ and $w(t')=w^{B*}$. For each $i\in\{G,B\}$ the IC condition is
+\[
+ U^i(\bar w)\ge U^i(w^{B*})-v^i,
+\]
+where $U^i$ denotes type $i$'s utility of wages, here the common $U$. A deviation both cuts the wage and incurs a cost. This is self-confirming: firms do not reward education, so nobody acquires it, so the belief concerning graduates is never tested.
+
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Who could benefit from an unexpected degree?}
+
+Give the deviator the \emph{best} possible interpretation, $q(t')=1$. The wage cannot exceed $w^{G*}$. Suppose
+\begin{align*}
+ U^B(\bar w)&>U^{G*}-v^B, & U^G(\bar w)&<U^{G*}-v^G.
+\end{align*}
+Equivalently $v^G<U^{G*}-U(\bar w)<v^B$. Even the best response leaves $B$ strictly worse off, whereas $G$ would gain if recognised. A firm reasoning in this way attributes the deviation to $G$, pays the high wage and makes the deviation profitable. The pessimistic belief supporting pooling then fails this extra test. At equality a type may be indifferent; lack of a strict gain is not the same as a strict loss under every response.
+
+
+Different costs make it easier to find a signal worth sending only for the high type. Similar costs may make the two want to do the same thing, in which case the action is uninformative. These are intuitions about separation and pooling, not a uniqueness theorem. The separation test uses the \emph{full wage gap}; the deviation test from pooling uses the \emph{gain over the average}. Both patterns can be consistent with equilibrium before restrictions on unexpected messages are added.
+
+
+\Needspace{6\baselineskip}
+\subsection{Spence's labour market game with continuous education}
+
+Let productivity be $\theta\in\{\theta_L,\theta_H\}$, $0<\theta_L<\theta_H$, and let $p=\Pr(\theta_H)\in(0,1)$ (also denoted $\lambda$). Here $p$ is a \emph{population share}, not a project success probability. The worker chooses $e\ge0$, measured for example in years of further education. Write $c_i(e)=c(e,\theta_i)$ for $i=L,H$ and $\Delta=\theta_H-\theta_L$. With utility $u(w,e\mid\theta)=w-c(e,\theta)$, the indifference curve for utility $u_0$ is $w=u_0+c(e,\theta)$.
+
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.49\linewidth]{figures/61911a39d75c217ae88df1a4fa097b277aa1178f3ff36cc78b78566cf50b74ca.png}\par
+{\small Wages and education on two indifference curves for the same worker.\par}
+\end{minipage}\par
+
+\begin{itemize}
+\item \textbf{Reading preferences.} Wages are a good, education a cost. Moving up at fixed $e$ or left at fixed $w$ raises utility. A rise in $e$ requires more pay to leave the worker indifferent. The compensating slope is $dw/de\vert_{u_0}=c_e(e,\theta)$.
+\item \textbf{Cost assumptions.} For each type $c(0,\theta)=0$. For $e>0$, $c_e>0$ and $c_{ee}>0$: each additional year costs more at the margin. Also $c_\theta<0$, so for example a four-year degree with a placement costs $c(4,\theta_H)<c(4,\theta_L)$.
+\item \textbf{Single crossing.} The stronger marginal condition $c_{e\theta}<0$ gives $c'_H(e)<c'_L(e)$ for every positive $e$. Through the same bundle the low type's curve is steeper: for the same additional education this type needs a larger pay rise. The vertical gap between a low and a high indifference curve has derivative $c'_L-c'_H>0$, so it can change sign only once. To the right of a crossing, the low curve is above the high one; to the left, below.
+\end{itemize}
+
+
+\textbf{Check with the cubic example.} For $u=w-e^3/\theta$ the curve is $w=u_0+e^3/\theta$, and
+\[
+ c_e=\frac{3e^2}{\theta},\quad c_{ee}=\frac{6e}{\theta},\quad
+ c_\theta=-\frac{e^3}{\theta^2},\quad c_{e\theta}=-\frac{3e^2}{\theta^2}.
+\]
+The strict signs apply away from zero: in particular marginal cost starts at zero here. Higher ability reduces both total and marginal cost, not just the level of cost.
+
+
+\Needspace{6\baselineskip}
+\subsubsection{Perfect Bayesian equilibrium and the wage schedule}
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.54\linewidth]{figures/f50082a24ca6ced6f07961e77a22180149c2a6d7f79bb21a1962bc8520f7502f.png}\par
+{\small Two candidate wage responses through the same two required points.\par}
+\end{minipage}\par
+
+The horizontal coordinate is education, the vertical coordinate pay. The schedule is like a budget line: each worker chooses the highest attainable indifference curve, not necessarily the highest wage. A step at a master's degree and a schedule that rises gradually or even falls after a higher degree may agree at both observed messages. The figure imposes the firm's restrictions first; it does not establish that a positive $e_L$ is optimal.
+
+
+A \textbf{perfect Bayesian equilibrium} (PBE) adds beliefs and their consistency to the requirement of sequentially optimal play in a dynamic game. In this competitive model specify all three objects:
+\begin{enumerate}
+\item An education choice for \emph{each} type:
+\[
+ e_i\in\operatorname*{arg\,max}_{e\in[0,\infty)}\{w(e)-c_i(e)\},\qquad i\in\{L,H\}.
+\]
+\item A belief $\mu(\theta_H\mid e)\in[0,1]$ at \emph{every} message, obtained by Bayes' rule wherever the strategies give that message positive probability.
+\item A competitive best response at every message:
+\[
+ w(e)=\theta_L+\mu(\theta_H\mid e)\Delta\in[\theta_L,\theta_H].
+\]
+\end{enumerate}
+In separation $\mu(\theta_H\mid e_L)=0$ and $\mu(\theta_H\mid e_H)=1$, so $w(e_L)=\theta_L$ and $w(e_H)=\theta_H$. For $e\notin\{e_L,e_H\}$ any belief in the unit interval is initially admissible, but its implied wage must not attract either type away. Checking only the two intended choices misses this last condition.
+
+
+\Needspace{6\baselineskip}
+\subsection{Constructing all separating outcomes}
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.48\linewidth]{figures/73b546bab20bd5f0884f96232a850073a37e3875abd5f929ef7c7df14a85bb1c.png}\hfill\includegraphics[width=.48\linewidth]{figures/07cae432ad9414f67a86fe5f7a77ecb2597a792bf446e5868acb114c438b3f8a.png}\par
+{\small Checking deviations by $L$ (left) and $H$ (right). The red offers at $A$ and $B$ lie below the relevant equilibrium indifference curve.\par}
+\end{minipage}\par
+
+\begin{itemize}
+\item \textbf{Why $e_L=0$.} A recognised low type earns the lowest possible wage. If $e_L>0$ she gets $\theta_L-c_L(e_L)<\theta_L$ but could choose $0$ and receive at least $\theta_L$. No belief can punish this deviation enough. It is unnecessary to assume that \emph{every} other message identifies her as low.
+\item \textbf{Which schedules work?} At $e_1$ and $e_2$, the low type compares the red schedule with the curve through $(0,\theta_L)$. The grey alternative rising above that curve would induce a deviation. The high type compares the schedule with the curve through $(e_H,\theta_H)$, including the option of choosing zero. Read the red schedule as reaching the intended high point exactly. In symbols, for \emph{every} $e\ge0$,
+\begin{align*}
+ w(e)&\le \theta_L+c_L(e),\\
+ w(e)&\le \theta_H-c_H(e_H)+c_H(e).
+\end{align*}
+An offer above either curve raises that type's net utility. Equality permits indifference.
+\end{itemize}
+
+
+\Needspace{6\baselineskip}
+\subsubsection{The two bounds and a supporting schedule}
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.48\linewidth]{figures/1d72a39103afabfd74920830af35b891aae7729c7e30035da7c4bf350979ca3f.png}\hfill\includegraphics[width=.48\linewidth]{figures/425b7a703ae6d1478845712ee416abaf26a16826b25c83f222ba6ac3b5f0a1cf.png}\par
+{\small A step supporting minimum separation (left); a more costly separating outcome (right). The left threshold becomes $e_3$ on the right.\par}
+\end{minipage}\par
+
+First compare the two on-path offers. At the high offer, $L$ must not want to imitate; at the low offer, $H$ must not want to give up:
+\begin{align*}
+ \theta_L &\ge \theta_H-c_L(e_H) &&\Longleftrightarrow & c_L(e_H)&\ge\Delta,\\
+ \theta_H-c_H(e_H)&\ge\theta_L &&\Longleftrightarrow &c_H(e_H)&\le\Delta.
+\end{align*}
+Let $e_{\min}$ solve $c_L(e_{\min})=\Delta$ and $e_{\max}$ solve $c_H(e_{\max})=\Delta$. Increasing continuous costs that grow beyond the wage gap give unique roots. Since $c_H(e)<c_L(e)$ for $e>0$, $0<e_{\min}<e_{\max}$. Below the first threshold everyone would want the high wage. Above the second, even $H$ would refuse the years of study: a requirement of seven postdoctoral positions could be too expensive even for a very able applicant.
+
+
+\textbf{Sufficiency.} Pick any $h\in[e_{\min},e_{\max}]$ and let firms believe the worker is high precisely when $e\ge h$:
+\[
+ w_h(e)=\begin{cases}\theta_L,&0\le e<h,\\ \theta_H,&e\ge h.\end{cases}
+\]
+Each flat segment offers the same wage throughout, so only its least costly point, $0$ or $h$, can be optimal. The two inequalities above now suffice for $L$ to choose $0$ and $H$ to choose $h$. Both on-path beliefs are correct. Other schedules, including curved ones, support the same outcome if they pass through the two required points and satisfy both deviation bounds. The outcome is the same even though the full off-path strategies differ.
+
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.47\linewidth]{figures/73ab1c7c14c26932adf13b5317627be8d371c66cc2bbff6be6e06222659ccd39.png}\par
+{\small Separating range: intersect each curve through $(0,\theta_L)$ with the high wage line.\par}
+\end{minipage}\par
+
+The steeper curve fixes the \emph{minimum} through the low type's IC, the flatter curve the \emph{maximum} through the high type's IC. Thus the full set of separating education pairs is $(0,h)$ for $e_{\min}\le h\le e_{\max}$. For $c=e^3/\theta$ these endpoints are $(\theta_L\Delta)^{1/3}$ and $(\theta_H\Delta)^{1/3}$. For $h>e_{\min}$, a step schedule treats a slightly lower qualification as evidence of low ability even when a low type would never find that qualification worth acquiring. This is the weakness of the more costly outcomes.
+
+
+\Needspace{6\baselineskip}
+\subsection{How much education can everyone acquire in a pool?}
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.48\linewidth]{figures/21e705802ae8a81e84d4aa3dd0007615be34d713a17bdc636161ebe2aff1490a.png}\hfill\includegraphics[width=.48\linewidth]{figures/7fcde28418a0e855cdb6b459990d6f116d0053e86121959be0274ad8888e38bd.png}\par
+{\small Pooling at $A$: the required average wage (left), then the low type's comparison with $C$ and $D$ (right).\par}
+\end{minipage}\par
+
+Write $z$ for the common education level labelled $e^*$ in the pooling diagrams. Since everyone sends the same message, $\mu(\theta_H\mid z)=p$ and
+\[
+ w(z)=\mathbb E[\theta]=p\theta_H+(1-p)\theta_L=\theta_L+p\Delta\equiv m.
+\]
+For $e\ne z$, the unrestricted posterior lies in $[0,1]$, so the wage lies in $[\theta_L,\theta_H]$. Point $A=(z,m)$ must lie on the schedule. The low type must prefer it to lower education with less pay at $C$ and to extra education at $D$, as well as to every other offer.
+
+
+\textbf{Question.} Why does $IC_L$ originate at $\theta_L$ or above?
+
+\textbf{Lecturer's answer.} Its intercept is the utility $m-c_L(z)$ of pooling, expressed as the equivalent wage at zero education. Choosing zero guarantees at least $\theta_L$, however pessimistic the response. Therefore
+\[
+ m-c_L(z)\ge\theta_L\quad\Longleftrightarrow\quad c_L(z)\le p\Delta.
+\]
+Let $\bar e_P$ solve $c_L(\bar e_P)=p\Delta$. This is an \emph{upper} bound. Asking for more would induce $L$ to give up the average wage to save on education. A lower common qualification makes both types happier at the same average wage.
+
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.48\linewidth]{figures/cd9be2bd736bcb76751d126c3f0960aeff6d60588c3b5856d2f7e6ddb254b6e1.png}\hfill\includegraphics[width=.48\linewidth]{figures/045d4b132c50320ad2f5a0ed265fe45bbfbe61ad2ccfee052d26e4d85714f05b.png}\par
+{\small The high type's deviations (left) and both curves through the maximum pooling bundle (right).\par}
+\end{minipage}\par
+
+Because $c_H(z)\le c_L(z)$, the high type also gets at least $\theta_L$ at $A$. Even a deviation to a higher wage can be unprofitable if the extra education costs too much. The exact joint check for every $e\ne z$ is
+\[
+ w(e)\le\min_{i\in\{L,H\}}\{m-c_i(z)+c_i(e)\}.
+\]
+To the left of $A$ the low type's curve is the tighter upper bound: $L$ saves more by cutting education. To the right, extra education costs $H$ less and the high type's curve binds first.
+
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.48\linewidth]{figures/bb28b02f6a4b54bf6e5557afa906754d86409f68cd363f3568529b87cfc39bf8.png}\hfill\includegraphics[width=.48\linewidth]{figures/86485745e8cec3bec5a7a292772804122297040a950bee11512957a4d97e01b9.png}\par
+{\small A lower common education level (left); all sustainable pooling levels from zero to the upper bound (right).\par}
+\end{minipage}\par
+
+\textbf{Sufficiency.} For any $z\in[0,\bar e_P]$, pay $m$ at $z$ and $\theta_L$ everywhere else, with posteriors $p$ and $0$ respectively. Neither type could earn net utility above $\theta_L$ by deviating. Thus every such $z$ is sustainable, including $0$. The red curves illustrate less extreme schedules. There are two continua of pure-strategy outcomes before refinement: pooling up to $\bar e_P$, and separation with high education between $e_{\min}$ and $e_{\max}$. Since $p<1$, $\bar e_P<e_{\min}$: deterring imitation for the full wage premium requires more education than the low type will tolerate for the average premium.
+
+
+\Needspace{6\baselineskip}
+\subsection{Cho and Kreps' Intuitive Criterion}
+
+The 1987 refinement asks which types could rationally send an unexpected message. In this two-type game, compute each type's payoff from that message at the highest possible wage $\theta_H$. If one type would still be \emph{strictly worse off}, exclude that type when interpreting the message. If the remaining type must then be recognised and would strictly gain, the original equilibrium cannot survive. This is an additional restriction, not an application of Bayes' rule to a zero-probability event.
+
+
+\Needspace{6\baselineskip}
+\textbf{Question.} Which of all the separating PBEs we identified survive the Intuitive Criterion?
+
+\textbf{Lecturer's answer, with the deviation argument written out.} Only the least-costly separating outcome. In the notation $e^*$ for the \emph{separating} threshold this time,
+\begin{align*}
+ u(w_L=\theta_L,0\mid\theta_L)&=u(w_H=\theta_H,e^*\mid\theta_L)\\
+ \Longleftrightarrow\quad\theta_L&=\theta_H-c_L(e^*)
+ \quad\Longleftrightarrow\quad c_L(e^*)=\Delta.
+\end{align*}
+Thus $e^*=e_{\min}$, not the maximum of the pooling range.
+\begin{itemize}
+\item \textbf{Elimination.} If $H$ is required to choose $h>e_{\min}$, select $e_{\min}<e'<h$. Even for the top wage, $\theta_H-c_L(e')<\theta_L$, so $L$ would not deviate. The message must come from $H$. But then $H$ earns $\theta_H$ with lower cost, since $\theta_H-c_H(e')>\theta_H-c_H(h)$. The pessimistic response needed at $e'$ is no longer credible.
+\item \textbf{Survival.} At $h=e_{\min}$, a higher signal cannot improve $H$'s pay and increases cost. For any $0<e'<e_{\min}$, even $L$ would gain if paid $\theta_H$, so the criterion cannot exclude $L$ and force that high wage. The step schedule at $e_{\min}$ still works. At the threshold $L$ is indifferent and chooses zero.
+\end{itemize}
+The argument selects the minimum education sufficient to separate, not a unique belief at every unused message. Using an interior deviation avoids relying on a strict loss for $L$ at the very point where $L$ is indifferent.
+
+
+\Needspace{6\baselineskip}
+\textbf{Question.} Which of all the pooling PBEs we found survive the Intuitive Criterion?
+
+\textbf{Lecturer's answer: none.}
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.58\linewidth]{figures/a628b03a15441603e7ba8a30e225e025a834ad2e250e3f20a998e53ee381cfdd.png}\par
+{\small The unexpected signal $e'$ at the high wage lies between the two curves through the pooling point $A$.\par}
+\end{minipage}\par
+
+The red dot represents the wage \emph{after} the new inference, not the old red schedule at $e'$. Starting at $A=(z,m)$, move right and ask where each indifference curve reaches $\theta_H$. At that wage the low type can afford less extra study. An education level strictly between the two intersections is attractive only to $H$.
+
+
+\textbf{Algebra behind the diagram.} For each $i\in\{L,H\}$ define $d_i>z$ by
+\[
+ c_i(d_i)-c_i(z)=\theta_H-m=(1-p)\Delta>0.
+\]
+Since $c'_L>c'_H$ for positive education, the cost increase from $z$ to any $e'>z$ is greater for $L$ than for $H$. Hence $d_L<d_H$. For any $e'\in(d_L,d_H)$,
+\begin{align*}
+ \theta_H-c_L(e')&<m-c_L(z),\\
+ \theta_H-c_H(e')&>m-c_H(z).
+\end{align*}
+Consequently the unexpected qualification identifies $H$, who then wants to deviate. This works at zero, at the maximum pool and everywhere in between. If the candidate interval is written $[e_1,e_2]$ with endpoints at the intersections, use its \emph{interior} for strict comparisons: at one end $L$ is indifferent and at the other $H$ is indifferent. It takes only one such deviation to rule out a pool.
+
+
+\Needspace{6\baselineskip}
+\subsection{Welfare: can high types regret being identifiable?}
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.56\linewidth]{figures/61b8315f6b280db29a22310a092e096c7d75fed7967aebefb3474e0e93b8cca1.png}\par
+{\small Least-cost separation versus the wage at zero education for a low or a high share $p$ of able workers.\par}
+\end{minipage}\par
+
+Compare a market with the signalling technology to one in which education is unavailable. Without it all earn $m$ at zero cost. This differs from one high type privately refusing to study \emph{in a separating market}: that worker is taken for a low type and gets only $\theta_L$.
+
+
+\begin{itemize}
+\item \textbf{Firms} make zero expected profit with or without signalling because of competition.
+\item \textbf{Low types} go from $m$ to $\theta_L$ with no education cost in either case. They unambiguously lose $p\Delta$.
+\item \textbf{High types} earn their own productivity, but pay $c_H(e_{\min})$. The intercept of the blue curve is their net utility. Relative to no signalling, their gain is
+\[
+ \theta_H-c_H(e_{\min})-m=(1-p)\Delta-c_H(e_{\min}).
+\]
+It is positive precisely for $p<1-c_H(e_{\min})/\Delta$, zero at equality and negative above. The cutoff lies strictly between zero and one by single crossing and the low type's binding IC.
+\end{itemize}
+
+
+\textbf{The 99 good apples problem.} If 99 workers out of 100 are high types, the average wage is already close to the high wage. Yet each of the 99 studies to avoid being mistaken for the one low type. A unilateral deviation is unattractive even when collectively removing the signal would benefit both types. With fixed employment, additive monetary payoffs and no human capital effect, mean output stays $m$ and mean net welfare falls by $p\,c_H(e_{\min})$. This loss is real effort and foregone time, not the wage redistribution. A productive role for education would change that calculation.
+
+
+\Needspace{6\baselineskip}
+\subsection{Worked labour market question: linear education costs}
+
+\textbf{Question 2 (past exam, reconstructed from the classroom reading).} Consider a labour market with two types $t=1,2$. High types $t=2$ represent a fraction $x$ of the population and low types $t=1$ the remaining $1-x$. The productivity of each type $t$ is $t$. All types have zero outside options. Workers of type $t$ can get an education level $e$ at a cost equal to $e/(2t)$.
+\begin{enumerate}
+\item[(a)] Characterise all the pooling perfect Bayesian equilibria.
+\item[(b)] Find all the separating perfect Bayesian equilibria.
+\item[(c)] Which separating equilibrium survives the Intuitive Criterion?
+\item[(d)] Concentrate on the least-costly separating equilibrium. Compare welfare with a world with no education. How does the answer depend on $x$?
+\end{enumerate}
+
+
+\textbf{Worked answer (lecturer's solution, with explicit supporting beliefs).} Take $0<x<1$, $e\ge0$ and competitive wages. Here $t$ is \emph{type}, no longer education. Costs are $e/2$ and $e/4$; these are straight lines, not strictly convex, but the strict ordering of slopes needed for single crossing still holds. All proposed utilities exceed the outside option. The relevant alternative is often employment without education at wage $1$, not staying out for $0$.
+
+
+\begin{itemize}
+\item \textbf{(a) Pooling.} On observing the common level $z$, the posterior is $x$ and the wage is $2x+1(1-x)=1+x$. A low type must prefer this to revealing herself at zero:
+\[
+ 1+x-\frac z2\ge 1-0\quad\Longleftrightarrow\quad 0\le z\le 2x.
+\]
+For $H$, $1+x-z/4\ge1+x-z/2\ge1$. Every $z$ in the interval works with posterior zero and wage $1$ at all other messages. More generally any off-path posterior $\mu(e)\in[0,1]$ works if $1+\mu(e)-e/(2t)\le1+x-z/(2t)$ for both types and every $e\ne z$.
+
+\item \textbf{(b) Separation.} $e_L=0$, $w(0)=1$ and $w(h)=2$ at the high type's choice $h$. The two IC conditions give
+\begin{align*}
+ 1\ge2-h/2&\quad\Longleftrightarrow\quad h/2\ge1\quad\Longleftrightarrow\quad h\ge2,\\
+ 2-h/4\ge1&\quad\Longleftrightarrow\quad h/4\le1\quad\Longleftrightarrow\quad h\le4.
+\end{align*}
+Every $h\in[2,4]$ works: assign probability zero to the high type below $h$ and one from $h$ upwards. Equivalently, any other off-path wage $1+\mu(e)$ must leave the net payoffs no higher than $1$ for $L$ and $2-h/4$ for $H$.
+
+\item \textbf{(c) Refinement.} Only $(e_L,w_L)=(0,1)$ and $(e_H,w_H)=(2,2)$ survive. For $h>2$ any $2<e'<h$ costs $L$ more than the entire wage gain but saves $H$ money if recognised. No pool survives either: from $z$, at wage $2$ an extra $2(1-x)$ units of study exhaust the low type's gain and $4(1-x)$ exhaust the high type's. Choose an increment strictly in between.
+
+\end{itemize}
+
+\Needspace{9\baselineskip}
+\textbf{(d) Welfare.} The separating high type spends $2/4=1/2$. Without education the wage is the population mean. The payoffs are therefore
+\[
+\begin{array}{lccc}
+ &\text{No signalling}&\text{Separation}&\text{Change}\\ \hline
+ \text{Firm (expected profit)}&0&0&0\\
+ L&1+x&1&-x\\
+ H&1+x&2-2/4=3/2&1/2-x
+\end{array}
+\]
+High types gain if $x<1/2$, break even at $x=1/2$ and lose if $x>1/2$. Low types lose for every positive $x$. Thus at or above the cutoff, removing the signal is a Pareto improvement: at least one group gains and no one loses. Below it there is a distributional conflict even though mean net welfare falls by $x/2$ with signalling.
+
+
+\textbf{Reading.} Chapter 17; Mas-Colell et al., section 13.C.
+\end{document}

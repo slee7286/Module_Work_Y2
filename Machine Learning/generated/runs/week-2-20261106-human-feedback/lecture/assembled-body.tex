@@ -1,0 +1,966 @@
+% Authored fragment: lecture only; wrapper, contents and reference appendix belong to parent.
+\subsection{Supervised Learning I: scope and notation}
+\begin{itemize}
+\item Week 2, Lecture 2: probability review, the choice of predictors and loss, and identification of optimal predictors. The working date is 12 October 2026.
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2-1.pdf}}{physical PDF pp.1--3}
+\reviewflag{Date inferred from the source folder, not confirmed by a timetable. Transcript 1 line 6 says 2025, whereas both slide covers say EFDS 2026. The two transcripts are treated as separate deliveries, not assigned morning/afternoon identities.}
+\item Three questions organise supervised learning: what should $X$ and $Y$ be; how should prediction performance be measured; and what is the best possible predictor? Probability provides the tools for answering the last question.
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF pp.3,20}
+\item Capitals denote random variables; lower-case letters denote their realised values. A hat usually denotes an estimated quantity. Use $\mathbb E$ for expectation and $\mathbb P$ for probability.
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_1.txt}}{transcript lines 212--228,612--624}
+\end{itemize}
+
+\subsection{Expectation and LOTUS}
+\begin{itemize}
+\item The law of the unconscious statistician (LOTUS) computes the expectation of a function directly from the distribution of its argument.
+\begin{itemize}
+\item For a finite discrete $W$ with support $\{w_1,\ldots,w_K\}\subset\mathbb R^d$ and $g:\mathbb R^d\to\mathbb R^k$,
+\[
+\mathbb E[g(W)]=\sum_{j=1}^K g(w_j)\mathbb P(W=w_j)\in\mathbb R^k.
+\]
+Apply $g$ to every possible value, then weight that result by its probability. Equal weights can be factored out; unequal weights cannot simply be replaced by $1/K$.
+\item For a scalar continuous $W$ with density $f_W$,
+\[
+\mathbb E[g(W)]=\int_{-\infty}^{\infty}g(w)f_W(w)\,dw,
+\]
+provided the expectation exists. The integral replaces the sum and the density replaces the mass function. Higher-dimensional versions exist, although the lecture writes the continuous formula in one dimension.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.6}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_1.txt}}{transcript lines 20--46,112--176}
+\item Density is not point probability. For a continuous variable, an individual point has probability zero; probabilities come from areas over intervals. In the example $f_W(w)=2w$ on $[0,1]$, equal small intervals near larger values receive more probability than equal intervals near smaller values. A density value of $2$ is allowed: it is not a probability of $2$.
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_1.txt}}{transcript lines 112--130}
+\item \textbf{Practice questions.}
+\begin{itemize}
+\item Let $W$ be the result of rolling a fair die, with $\mathbb P(W=j)=1/6$ for $j=1,\ldots,6$. Compute $\mathbb E[W^2]$.
+\item Let $W$ have density
+\[
+f_W(w)=\begin{cases}2w,&0\leq w\leq1,\\0,&\text{otherwise}.\end{cases}
+\]
+Compute $\mathbb E[W^2]$.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.8}
+\item \textbf{Official supplied solutions.}
+\begin{align*}
+\mathbb E[W^2]&=\frac{1^2+2^2+3^2+4^2+5^2+6^2}{6}
+=\frac{91}{6}\approx15.17,\\
+\mathbb E[W^2]&=\int_0^1 w^2(2w)\,dw
+=2\int_0^1w^3\,dw
+=2\left[\frac{w^4}{4}\right]_0^1=\frac12.
+\end{align*}
+The continuous integral is restricted to $[0,1]$ because the density is zero elsewhere. These are expectations of squares, not squares of expectations.
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.9}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_1.txt}}{transcript lines 64--108}
+\end{itemize}
+
+\subsection{Conditional distributions and expectations}
+\begin{itemize}
+\item Conditioning uses the information that another variable takes a specified value.
+\begin{itemize}
+\item Discrete case, for $\mathbb P(W_2=w_2)>0$:
+\[
+\mathbb P(W_1=w_1\mid W_2=w_2)
+=\frac{\mathbb P(W_1=w_1,W_2=w_2)}{\mathbb P(W_2=w_2)}.
+\]
+\item Continuous case, for $f_{W_2}(w_2)>0$:
+\[
+f_{W_1\mid W_2}(w_1\mid w_2)
+=\frac{f_{W_1,W_2}(w_1,w_2)}{f_{W_2}(w_2)}.
+\]
+\item The denominator is the marginal probability or density of the \emph{conditioning} variable. The resulting conditional mass function sums to $1$, or conditional density integrates to $1$, over $w_1$. The density ratio is not division by the zero probability of a continuous point.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.11}
+\item Conditional expectation is the same weighted-average operation using the conditional distribution:
+\begin{align*}
+\mathbb E[W_1\mid W_2=w_2]
+&=\sum_{w_1}w_1\mathbb P(W_1=w_1\mid W_2=w_2),\\
+\mathbb E[W_1\mid W_2=w_2]
+&=\int_{-\infty}^{\infty}w_1f_{W_1\mid W_2}(w_1\mid w_2)\,dw_1.
+\end{align*}
+\begin{itemize}
+\item For fixed $w_2$, this is a number $m(w_2)$. Before $W_2$ is realised, $\mathbb E[W_1\mid W_2]=m(W_2)$ is itself a random variable and a function of $W_2$ only.
+\item For discrete $W_2$, one can write
+\[
+m(W_2)=\sum_{w_2}\mathbf1_{\{W_2=w_2\}}m(w_2).
+\]
+An indicator (also called a dummy) is $1$ when its condition holds and $0$ otherwise. This sum is a discrete representation, not a formula for continuous $W_2$.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2-1.pdf}}{physical PDF p.12}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.12}
+\reviewflag{The solution version introduces the indicator sum with ``In either case''. The sum is valid for discrete conditioning support only; the general definition is the function $m(W_2)$.}
+\end{itemize}
+
+\subsection{Information, factorisation and the Law of Iterated Expectations}
+\begin{itemize}
+\item A deterministic function $h(W)$ cannot contain more information than $W$.
+\begin{itemize}
+\item Knowing $W$ determines $h(W)$, but knowing $h(W)$ need not determine $W$. Non-injective transformations lose distinctions: if $h(w)=w^2$ and $h(W)=1$, $W$ might be $1$ or $-1$.
+\item An injective transformation preserves the recoverable information on its image. For financial information, keeping only the last year, or the last two days, discards the rest of the observed history.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.13}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_1.txt}}{transcript lines 230--254}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_2.txt}}{transcript lines 148--186}
+\item \textbf{Factorisation: take out what is known.} With the required integrability,
+\[
+\mathbb E[h(W)Z\mid W]=h(W)\mathbb E[Z\mid W].
+\]
+Given $W$, the factor $h(W)$ is known. This does not permit pulling a random function of $W$ outside an \emph{unconditional} expectation.
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.13}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_1.txt}}{transcript lines 254--272,1380--1426}
+\item \textbf{Law of Iterated Expectations:}
+\[
+\mathbb E\!\left[\mathbb E[W\mid V,U]\mid U\right]=\mathbb E[W\mid U].
+\]
+If $U$ is constant, this reduces to $\mathbb E[\mathbb E(W\mid V)]=\mathbb E[W]$.
+\begin{itemize}
+\item Let $W$ be a stock price in two years, $U$ today's information, and $V$ next year's additional information. $\mathbb E[W\mid V,U]$ is next year's forecast, still random from today's perspective.
+\item Actually observing $V$ may improve a forecast. Merely averaging today over possible future information does not create that information: today's expectation of next year's expectation equals today's expectation.
+\item The outer conditioning set is $U$ on both sides. The inner expression has more information, but the outer expectation averages over the $V$ that is not yet known. It does not assert that future information is useless once observed.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.13}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_1.txt}}{transcript lines 274--308,990--1176}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_2.txt}}{transcript lines 194--244}
+\end{itemize}
+
+\subsection{Worked joint-distribution exercise}
+\begin{itemize}
+\item \textbf{Question.} The following table gives the joint distribution, with its marginals. Compute $\mathbb P(W_1=0\mid W_2=4)$, $\mathbb P(W_1=1\mid W_2=4)$, $\mathbb P(W_1=2\mid W_2=4)$ and $\mathbb E[W_1\mid W_2=4]$.
+\begin{center}
+\begin{tabular}{c rrr r}
+\toprule
+& $W_2=4$ & $W_2=5$ & $W_2=6$ & $\mathbb P(W_1=w_1)$\\
+\midrule
+$W_1=0$ & $0.10$ & $0.20$ & $0.10$ & $0.40$\\
+$W_1=1$ & $0.15$ & $0.20$ & $0.10$ & $0.45$\\
+$W_1=2$ & $0.05$ & $0.05$ & $0.05$ & $0.15$\\
+\midrule
+$\mathbb P(W_2=w_2)$ & $0.30$ & $0.45$ & $0.25$ & $1.00$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each interior cell is a \emph{joint} probability. Row sums and column sums give marginals; all interior cells together sum to $1$.
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.15}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_1.txt}}{transcript lines 314--344}
+\item \textbf{Official supplied solution.} Condition on column $W_2=4$ and divide each entry by $0.30$:
+\begin{align*}
+\mathbb P(W_1=0\mid W_2=4)&=0.10/0.30=1/3,\\
+\mathbb P(W_1=1\mid W_2=4)&=0.15/0.30=1/2,\\
+\mathbb P(W_1=2\mid W_2=4)&=0.05/0.30=1/6,\\
+\mathbb E[W_1\mid W_2=4]&=0\cdot\frac13+1\cdot\frac12+2\cdot\frac16=\frac56.
+\end{align*}
+The weights sum to $1$. The expectation is not an unweighted average of $0,1,2$. The answer $5/6$ is also the optimal squared-loss prediction of $W_1$ when $W_2=4$, by the theorem below.
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.16}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_2.txt}}{transcript lines 274--300,1112--1122}
+\end{itemize}
+
+\subsection{Choosing predictors: the flight case study}
+\begin{itemize}
+\item \textbf{Lighter-than-air versus heavier-than-air flight.}
+\begin{itemize}
+\item The slides attribute the hot-air balloon (``globe a\'erostatique'') to Joseph and \'Etienne Montgolfier and date the first confirmed human-piloted flight to 1783. Heating lowers the density of the air inside the balloon; buoyancy can support the balloon and its passengers.
+\item The legend of Daedalus and Icarus imagines heavier-than-air flight: feathers attached to a leather harness with beeswax, escape from captivity on Crete, a warning not to approach the sun, and Icarus falling into the sea when the wax melts. The warning also includes avoiding the sea because water wets the wings.
+\item This is a legend, not evidence that human flight was possible. The lecturer questions its heat story: climbing a mountain or flying higher normally brings colder conditions over the familiar altitude range, not hotter conditions merely from being closer to the sun.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF pp.22--23}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_1.txt}}{transcript lines 424--466}
+\item \textbf{Le Conte's data and conclusion (1888).} Joseph Le Conte, identified in the slides as a UC Berkeley professor and later AAAS president, used birds as evidence about heavier-than-air flight. The slide gives these approximate weights:
+\begin{center}
+\begin{tabular}{lcl}
+\toprule
+Bird & Weight (kg) & Flight\\
+\midrule
+Turkey cock & $5$--$11$ & Yes\\
+Andean condor & $9$--$15$ & Yes\\
+Great bustard & $8$--$18$ & Yes\\
+Emu & $30$--$60$ & No\\
+Ostrich & $90$--$160$ & No\\
+Dinornis (male) & $34$--$85+$ & No\\
+Dinornis (female) & $100$--$250+$ & No\\
+Aepyornis & $300$--$500+$ & No\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item Large flying birds appeared close to a weight limit because they rose with difficulty, whereas larger birds were flightless. The examples show a boundary between the roughly $18$ kg flying examples and the roughly $30$ kg lower end for larger flightless birds, and mention arguments about quadratic versus cubic growth.
+\item This made weight-based prediction within those data reasonable, but did not establish impossibility for engineered aircraft. The lecture's conclusion is that the selected variables did not capture what was needed to solve the human-flight problem.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF pp.24,28,61}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_1.txt}}{transcript lines 468--490}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_2.txt}}{transcript lines 360--398,440--464}
+\item \textbf{Collect data that answer the engineering question.}
+\begin{itemize}
+\item Otto Lilienthal collected bird and wing-design lift data. The slides show a flight photograph dated 1891 and say that he crashed in 1896 after about 2,000 flights.
+\item The slides place the Wright brothers' powered human flight on 17 December 1903 at Kitty Hawk, North Carolina. They built on John Smeaton and George Cayley's work and used wind-tunnel lift measurements to correct a Smeaton coefficient.
+\item The Wright brothers were bicycle mechanics; painstaking measurement mattered more than a clever algorithm alone. Relevant predictors include engine power, wing angle, length, shape and curvature, and the weight to be lifted. The windy, sandy launch setting illustrates that the circumstances of a test matter.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF pp.25--27}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_1.txt}}{transcript lines 492--530}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_2.txt}}{transcript lines 396--438,454--468}
+\end{itemize}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.96\linewidth]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106/lecture/figures/lecture2_sol-p27.png}}
+\caption{Original wind-tunnel and measurement-record slide. The explanatory point is controlled data collection across designs; individual entries in the photographed handwritten record are not reliably legible.}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.27}
+\end{figure}
+\begin{itemize}
+\item \textbf{Prediction lesson: define the information set before fitting a model.}
+\begin{itemize}
+\item With $X=\text{weight}$ and $Y=\text{flight yes/no}$, even good analysis may miss the human-flight problem. A neural network cannot recover information that was never collected.
+\item Collect plausible relevant predictors accurately; consult domain experts or experienced colleagues when choosing them. Aircraft colour is the lecture's example of an irrelevant predictor.
+\item Extra irrelevant variables are not literally costless with finite data, storage or computation. Omitted necessary information is a more fundamental limitation. Techniques for handling extra variables are deferred.
+\item The recorded label $Y$ may contain measurement error. The risk below is calculated for the recorded $(X,Y)$ distribution, so errors in the labels can affect what the predictor learns. Recovering a latent, correctly measured outcome needs additional assumptions.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.28}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_1.txt}}{transcript lines 516--546}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_2.txt}}{transcript lines 470--512,616--636}
+\end{itemize}
+
+\subsection{Predictors, loss and population risk}
+\begin{itemize}
+\item A predictor is a function $f:\mathcal X\to\mathcal Y$, chosen from a function class $\mathcal F\subseteq\{h:\mathcal X\to\mathcal Y\}$.
+\begin{itemize}
+\item $X\in\mathcal X\subseteq\mathbb R^p$: features, predictors, independent or explanatory variables.
+\item $Y\in\mathcal Y\subseteq\mathbb R$: label, outcome, dependent or explained variable. The lecture uses a scalar outcome; $X$ may be high-dimensional.
+\item Classification has finitely many labels; regression has an infinite or continuous outcome space in the lecture's convention. The finite-support examples are not a definition excluding countably infinite discrete distributions in probability theory.
+\item Optimising over functions is different from optimising a single number. Restricting to a parametric class makes the search smaller, but may exclude the unrestricted optimum.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.30}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_1.txt}}{transcript lines 550--590}
+\item \textbf{Linear-regression example.} The input and output spaces are
+\[
+\mathcal X=\{1\}\times\mathbb R,\qquad \mathcal Y=\mathbb R,
+\qquad X=(1,X_1)'\in\mathcal X.
+\]
+The class of linear functions is
+\[
+\begin{aligned}
+\mathcal F=\bigl\{h:\mathcal X\to\mathcal Y\mid{}&h(X)=X'\beta=\beta_0+X_1\beta_1,\\
+&\beta\in\mathbb R^2\bigr\}.
+\end{aligned}
+\]
+Each choice of $\beta=(\beta_0,\beta_1)'$ specifies one function $h$ in the class. The fixed first coordinate of $X$ allows an intercept: $\beta_0$ moves the line vertically, while $\beta_1$ changes its gradient. For example, $3+x_1/2$ and $1.5-x_1$ are two possible lines, not estimated results. Econometrics chooses the best predictor \emph{within} this linear class.
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.30}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_1.txt}}{transcript lines 580--618}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_2.txt}}{transcript lines 530--548,564--576}
+\item For observed features $x$, predict $\widehat y=f(x)$. Choose a non-negative loss $\ell(y,\widehat y)$ representing the cost of that prediction when the outcome is $y$.
+\begin{itemize}
+\item This is a contextual choice, not something the data alone determine. Predicting that an aircraft flies when it does not may cost a life; wrongly rejecting a workable design may sacrifice an opportunity. Symmetric error counts need not represent these costs.
+\item Loss concerns one outcome--prediction pair. Risk averages it over $P_{X,Y}$, the joint data-generating distribution:
+\[
+R(f)=\mathbb E_{X,Y}[\ell(Y,f(X))].
+\]
+Some $(x,y)$ pairs occur more often than others, so an unweighted catalogue of possible mistakes is not population risk.
+\item In practice $P_{X,Y}$ is unknown. We observe $(X_i,Y_i)_{i=1}^n$ and want low expected loss on new data, not just low loss on those observations. This lecture first treats the distribution as known to identify the benchmark; estimation comes later.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.31}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_2.txt}}{transcript lines 550--636}
+\end{itemize}
+
+\subsection{Four loss functions and their risks}
+\begin{itemize}
+\item \textbf{Squared loss (regression):}
+\[
+\ell(y,\widehat y)=(y-\widehat y)^2,
+\qquad R(f)=\mathbb E[(Y-f(X))^2]\quad\text{(MSE)}.
+\]
+\begin{itemize}
+\item In OLS, $\widehat y_i=X_i'\widehat\beta$ and $y_i-\widehat y_i$ is a residual. Minimising its sum of squares is minimising empirical squared loss; division by $n$ does not change the minimiser.
+\item Signed residuals can cancel. Squaring prevents cancellation and penalises large errors strongly: errors $1/2$, $2$ and $3$ give losses $1/4$, $4$ and $9$. It can therefore make a fitted line sensitive to extreme observations.
+\item Squared loss is differentiable. With a linear predictor, differentiation gives linear normal equations, which explains its computational convenience. MSE is the conventional name even though it is an expected loss, hence a risk.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.32}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_1.txt}}{transcript lines 652--714}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_2.txt}}{transcript lines 638--688}
+\item \textbf{Absolute loss (regression):}
+\[
+\ell(y,\widehat y)=|y-\widehat y|,
+\qquad R(f)=\mathbb E[|Y-f(X)|]\quad\text{(MAE)}.
+\]
+Errors $1$ and $2$ cost $1$ and $2$, rather than $1$ and $4$. Extreme errors are less heavily penalised than under squared loss. The graph is V-shaped, with slopes $-1$ and $1$ and no derivative at zero. Ordinary smooth first-order-condition arguments are therefore not directly applicable there; this does not make optimisation impossible.
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.32}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_1.txt}}{transcript lines 702--734}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_2.txt}}{transcript lines 690--704}
+\item \textbf{Zero--one loss (classification):}
+\[
+\ell(y,\widehat y)=\mathbf1_{\{y\ne\widehat y\}},
+\qquad R(f)=\mathbb P(Y\ne f(X)).
+\]
+A correct classification costs $0$; every incorrect classification costs $1$. The identity $\mathbb E[\mathbf1_A]=\mathbb P(A)$ converts expected indicator loss to misclassification probability. Equal penalties are appropriate only when the application treats mistakes equally.
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.32}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_1.txt}}{transcript lines 736--764}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_2.txt}}{transcript lines 718--758}
+\item \textbf{Weighted loss (classification).} For classes $1,\ldots,C$, let $w_{c_t,c_p}\geq0$ be the cost when truth is $c_t$ and prediction is $c_p$:
+\begin{align*}
+\ell(Y,f(X))
+&=\sum_{c_t=1}^C\sum_{c_p=1}^C
+w_{c_t,c_p}\mathbf1_{\{Y=c_t,\,f(X)=c_p\}},\\
+R(f)&=\sum_{c_t=1}^C\sum_{c_p=1}^C
+w_{c_t,c_p}\mathbb P(Y=c_t,f(X)=c_p).
+\end{align*}
+\begin{itemize}
+\item The indicators select exactly one cell for each realised truth--prediction pair. They do not add the costs of all possible mistakes to every observation. Typically diagonal costs are zero, but the general formula permits non-negative diagonal costs too.
+\item The weights are chosen costs, not probabilities. The probabilities enter when taking expectations. Multiplying \emph{all} costs by the same strictly positive constant preserves the minimisers; multiplying by zero makes every predictor tie.
+\item Negative log-likelihood is deferred to the later parametric/neural-network discussion. Differentiable surrogate objectives can be computationally useful; they are not a reason to ignore the application's actual decision cost. Precision and recall are optional further reading.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.32}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_1.txt}}{transcript lines 764--804,1186--1226}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_2.txt}}{transcript lines 706--734,758--780,906--940}
+\reviewflag{Transcript 2 line 714 says ``non-negative coefficient''. The invariance needs a strictly positive coefficient; zero removes the objective. Slide pointers DL 11.1, 6.2.1 and ISL pp.300,385 were not supplied as local readings.}
+\end{itemize}
+
+\subsection{Loan decisions: choosing an appropriate loss}
+\begin{itemize}
+\item \textbf{Question.} Predict whether a customer repays a loan with principal \pounds100,000. Repayment produces net present value profit of \pounds4,000; non-repayment loses the principal. What is an appropriate loss function?
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF pp.34--35}
+\item \textbf{Lecturer's spoken answer, not a supplied written solution.} This is classification with two possible outcomes. Interpret prediction ``repay'' as lending and prediction ``default'' as refusing the loan. In thousands of pounds, use:
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+True outcome & Predict repay: lend & Predict default: refuse\\
+\midrule
+Repay & $0$ & $4$\\
+Default & $100$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item A correct decision has zero loss. Lending to a defaulter loses $100$; refusing a repayer misses profit of $4$. The expensive error is $25$ times as costly.
+\item Zero--one loss incorrectly treats the two errors equally. Scaling the whole table to pounds, or dividing all cells by a common positive number, leaves the decision unchanged.
+\item These entries are decision regret relative to the best action for each realised outcome, not raw negative profit. This explains why a profitable correct loan has loss zero rather than a negative loss.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_1.txt}}{transcript lines 868--936}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_2.txt}}{transcript lines 814--894}
+\reviewflag{The supplied solution PDF p.35 repeats the question but contains no numerical loss matrix. The matrix above is supported by both spoken deliveries, not inferred from that page's Solution heading.}
+\item \textbf{Explanatory derivation (not an official slide answer).} Let $p(x)=\mathbb P(\text{repay}\mid X=x)$. Expected conditional regret is
+\begin{align*}
+L(\text{lend}\mid x)&=100(1-p(x)),\\
+L(\text{refuse}\mid x)&=4p(x).
+\end{align*}
+Lend when
+\[
+100(1-p(x))\leq4p(x)
+\quad\Longleftrightarrow\quad
+p(x)\geq\frac{100}{104}=\frac{25}{26}\approx0.96154.
+\]
+Either decision ties at equality. At repayment probability $0.51$, zero--one loss favours lending, but weighted loss gives $49$ versus $2.04$ (thousands) and favours refusal. Equivalently, expected lending profit is $4p-100(1-p)$, with refusal profit zero: the same threshold maximises profit.
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_1.txt}}{transcript lines 958--984}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF pp.32,34}
+\item \textbf{Why not try many losses and choose the most accurate?} A test set can compare predictors under a chosen criterion, but it cannot decide what the business should value. Fit and evaluate against the actual costs; model training also consumes data, time and computation. Under the true distribution, minimising the correctly specified cost gives the best risk \emph{for that objective}; it does not guarantee that every finite-sample weighted-loss fit beats every alternative fit.
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_1.txt}}{transcript lines 938--984}
+\end{itemize}
+
+\subsection{The Three Steps of Statistical Inference}
+\begin{itemize}
+\item \textbf{Identification: what would we like to do?} Suppose the joint distribution $P_{X,Y}$ is known and data and computation are unlimited. Characterise the ideal solution. This avoids choosing methods only because a team member prefers neural networks, random forests or linear regression.
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.38}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_2.txt}}{transcript lines 998--1024}
+\item \textbf{Estimation: what can we do?} With a finite sample $(X_i,Y_i)_{i=1}^n$ and limited computation, approximate the identified solution. Deadlines, computing budgets and the available observations constrain the implementation.
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.38}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_2.txt}}{transcript lines 1026--1038}
+\item \textbf{Inference: how uncertain is the estimated result?} Quantify statistical noise in estimates, usually reduced by more data under suitable conditions.
+\begin{itemize}
+\item Safety decisions require more than a plausible point prediction: a nuclear plant that is safe on only $99\%$ of days shows why a superficially high success rate can still be unacceptable.
+\item Ask whether a new predictor improves sufficiently reliably on existing business practice to justify implementation. It need not attain the population optimum to be useful; it must improve on the relevant baseline.
+\item Sampling uncertainty about an estimate is distinct from the outcome's inherent unpredictability. A default probability or accuracy percentage alone is not a standard error or a confidence interval.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.38}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_1.txt}}{transcript lines 1234--1278}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_2.txt}}{transcript lines 1040--1086}
+\item This lecture solves identification for squared-loss regression and zero--one classification. Estimation is the next topic; the course plan assigns a later session to inference. This is a description of the supplied plan, not work on later weeks.
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF pp.2,38,49}
+\reviewflag{Transcript 2 line 1572 calls the solved problem ``inference'', but its next sentence and the slide identify it as identification. The supplied plan allows revision/mock examination to move to an eleventh session.}
+\end{itemize}
+
+\subsection{Squared-loss regression: the conditional mean is optimal}
+\begin{itemize}
+\item \textbf{Theorem.} For unrestricted measurable predictors with the required second moments, define $m(x)=\mathbb E[Y\mid X=x]$. Then
+\[
+\min_{f:\mathbb R^d\to\mathbb R}\mathbb E[(Y-f(X))^2].
+\]
+Here $f$ is the prediction rule: it maps $d$ features to a real-valued prediction $f(x)$; $d=p$ is the feature dimension. The risk $R(f)=\mathbb E[(Y-f(X))^2]$ averages its squared prediction error over the joint distribution of $(X,Y)$. The minimum is attained by
+\[
+f^*(x)=m(x)=\mathbb E[Y\mid X=x].
+\]
+The optimality is specific to squared loss and to the information contained in $X$. Predictors equal to $m(X)$ almost surely have the same risk; changing values at probability-zero inputs cannot worsen risk.
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF pp.40--41}
+\item \textbf{Supplied proof, with intermediate steps explained.} Add and subtract $m(X)$, group the terms and expand the square:
+\begin{align*}
+Y-f(X)&=(Y-m(X))+(m(X)-f(X)),\\
+R(f)&=\mathbb E[(Y-m(X))^2]
++\mathbb E[(m(X)-f(X))^2]\\
+&\quad+2\mathbb E[(Y-m(X))(m(X)-f(X))].
+\end{align*}
+The cross-term is zero. Apply the Law of Iterated Expectations and factorisation, setting $A=Y-m(X)$ and $B=m(X)-f(X)$ to keep the conditioning steps clear:
+\begin{align*}
+\mathbb E[AB]&=\mathbb E[\mathbb E[AB\mid X]]\\
+&=\mathbb E[B\mathbb E[A\mid X]] &&\text{(factorisation)}\\
+\mathbb E[A\mid X]&=\mathbb E[Y\mid X]-\mathbb E[m(X)\mid X]\\
+&=m(X)-m(X)=0. &&\text{(linearity; known function)}
+\end{align*}
+\begin{itemize}
+\item $B$ is known given $X$, whereas $Y$ is not generally known given $X$. Factorisation removes $B$ from the inner conditional expectation, \emph{not} from the outer unconditional one.
+\item Linearity permits the expectation of the expanded sum to be split into a sum of expectations; it does not require independence.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.41}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_1.txt}}{transcript lines 1308--1444}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_2.txt}}{transcript lines 1136--1288}
+\item Therefore
+\[
+R(f)=\underbrace{\mathbb E[(Y-m(X))^2]}_{\text{unchanged when }f\text{ changes}}
++\underbrace{\mathbb E[(m(X)-f(X))^2]}_{\text{non-negative; zero for }f=m}.
+\]
+The first term is the unavoidable squared-loss risk given the selected information. The second is the additional risk from departing from the conditional mean. \textbf{In simple terms:} once $X$ is known, the conditional mean is the best average prediction of $Y$. Choosing a different prediction adds squared error on average; it cannot remove the variation in $Y$ that $X$ does not explain. No other method can beat the \emph{true} conditional mean under this objective, although methods can differ greatly in how well they estimate it.
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.41}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_1.txt}}{transcript lines 1446--1476}
+\item The lecturer says that the formal optimality proof is not examined; understanding why conditional expectations matter remains the central lesson.
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_1.txt}}{transcript lines 1300--1306}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_2.txt}}{transcript lines 1124--1134,1276--1288}
+\end{itemize}
+
+\subsection{Zero--one classification: the Bayes classifier}
+\begin{itemize}
+\item \textbf{Theorem.} With finitely many labels and unrestricted classifiers, the classification problem is
+\[
+\min_{f:\mathbb R^d\to\mathbb R}\mathbb P[Y\ne f(X)].
+\]
+A solution is the Bayes classifier
+\[
+f^*(x)=\operatorname*{arg\,max}_{y\in\mathcal Y}\mathbb P[Y=y\mid X=x].
+\]
+Here the argmax denotes a selected most probable label. Writing $\mathcal Y=\{1,\ldots,C\}$, an equivalent expression that allows ties explicitly is
+\[
+f^*(x)\in\operatorname*{arg\,max}_{c\in\{1,\ldots,C\}}
+\mathbb P(Y=c\mid X=x)
+\]
+Any such choice minimises $\mathbb P(Y\ne f(X))$. Its misclassification risk is the \emph{Bayes risk} or \emph{Bayes error}. If several classes tie, any maximising class is optimal.
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.42}
+\item \textbf{Supplied proof, with an equivalent final simplification.} Write $p_c(x)=\mathbb P(Y=c\mid X=x)$. Convert probability to expectation and use the Law of Iterated Expectations:
+\begin{align*}
+R(f)&=\mathbb E[\mathbf1_{\{Y\ne f(X)\}}]\\
+&=\mathbb E\!\left[\mathbb E[\mathbf1_{\{Y\ne f(X)\}}\mid X]\right],\\
+\mathbb E[\mathbf1_{\{Y\ne f(X)\}}\mid X=x]
+&=\sum_{c=1}^C\mathbf1_{\{f(x)\ne c\}}p_c(x)\\
+&=1-p_{f(x)}(x).
+\end{align*}
+\begin{itemize}
+\item For unrestricted functions, choose the prediction separately at each $x$; the outer expectation then averages these conditional losses. A restrictive parametric class need not permit independent choices at every $x$.
+\item Predicting a class removes its probability from the sum of all class probabilities. Remove the largest term to minimise the remaining sum: choose the most probable class. \textbf{In simple terms:} At a given feature value $x$, predicting the most probable class gives the smallest chance of being wrong at that $x$. Do this for every possible feature value; averaging those smallest conditional errors gives the smallest overall misclassification risk.
+\item For conditional class probabilities $1/3,1/2,1/6$. Predict the second class; conditional error is $1/3+1/6=1/2$. Consequently the overall Bayes risk can also be written $\mathbb E[1-\max_c p_c(X)]$.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.43}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_1.txt}}{transcript lines 1478--1530}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_2.txt}}{transcript lines 1334--1444}
+\item \textbf{Other losses change the target.} Absolute loss is minimised by a conditional median, not generally the conditional mean. \sourceinfo{The lecture states this result without a proof.} For weighted classification, the same conditioning argument gives the explanatory extension
+\[
+f_w^*(x)\in\operatorname*{arg\,min}_{a\in\{1,\ldots,C\}}
+\sum_{c=1}^Cw_{c,a}p_c(x).
+\]
+The most probable class need not minimise financial cost. This formula and the loan threshold above are supplementary derivations. \sourceinfo{The lecture defers the weighted-loss exercise to a later problem set; its official answer is not supplied here.}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF pp.32,43}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_1.txt}}{transcript lines 1532--1544}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_2.txt}}{transcript lines 1464--1478}
+\reviewflag{Delivery 2 identifies the weighted-loss exercise as problem set 2 and expects a solution next week. That material is not in this lecture corpus; no later-week material has been retrieved or authored. Solution PDF p.46 is an empty Practice slide, not a recoverable additional exercise.}
+\end{itemize}
+
+\subsection{What machine-learning methods must approximate}
+\begin{itemize}
+\item The benchmarks identify the target, not a universal winning algorithm: approximate conditional means for squared-loss regression and conditional class probabilities for classification decisions. A more complicated method is worthwhile only if its approximation and practical performance justify its extra cost.
+\begin{itemize}
+\item Inspect and plot data first, check for obvious problems, and use linear regression as a fast initial baseline rather than assuming that complexity is necessary.
+\item An unrestricted squared-loss optimum can be achieved by a linear predictor only when the conditional mean belongs to the chosen linear class (on the relevant support). Non-linear conditional means motivate richer classes.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.44}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_1.txt}}{transcript lines 1544--1562}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_2.txt}}{transcript lines 1446--1462,1484--1520}
+\item \textbf{Saturated regression.} A regression is saturated when it gives each possible discrete covariate combination its own freely chosen fitted value; it does not force different groups to lie on one common straight line.  For finitely many covariate combinations, include an indicator for every combination. The example uses two gender categories and three age groups (young, middle-aged, old), giving six cells: male--young, male--middle-aged, male--old, female--young, female--middle-aged and female--old.
+\begin{itemize}
+\item \textbf{Supplementary explanation.} Write the possible covariate values as $x_1,\ldots,x_K$. Define one dummy for each cell:
+\[
+D_j(x)=\mathbf1_{\{x=x_j\}},\qquad
+f_\beta(x)=\sum_{j=1}^{K}\beta_jD_j(x).
+\]
+Exactly one dummy equals one for each observation, so $f_\beta(x_j)=\beta_j$. Choosing $\beta_j^*=\mathbb E[Y\mid X=x_j]$ therefore represents the conditional mean separately in every cell, even when it is not a straight-line function of age or another covariate.
+\item OLS chooses each coefficient independently by minimising the squared errors in that cell. If the cell contains $n_j>0$ observations,
+\[
+\widehat\beta_j=\frac{1}{n_j}\sum_{i:X_i=x_j}Y_i.
+\]
+\textbf{Supplementary example:} if the outcomes in one cell are 2 and 4, its fitted value is 3; other cells have their own fitted means. This is why saturated regression can match the population conditional-mean benchmark while its estimated cell means still contain sampling noise.
+\item A separate coefficient for each cell can represent an arbitrary conditional mean on those six cells. With no intercept, all six indicators can be used; with an intercept, omit one to avoid exact collinearity.
+\item Population coefficients equal the cell conditional means. A fitted OLS coefficient is a \emph{sample} cell mean when that cell is observed, not the true conditional mean known without error. Empty or small cells cause estimation problems. Population representability does not guarantee finite-sample superiority over every regularised alternative.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.44}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_1.txt}}{transcript lines 1562--1584}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_2.txt}}{transcript lines 1520--1558}
+\reviewflag{Both deliveries describe saturated OLS as unbeatable. The exact benchmark is the population conditional mean; finite-sample cell means still have sampling noise. The intercept/rank and empty-cell qualifications are explanatory safeguards.}
+\end{itemize}
+
+\subsection{Optional appendix: conditional-expectation proofs}
+\begin{itemize}
+\item These appendix proofs are optional and non-examinable. They treat the discrete case; adapting them to the continuous case is a further exercise.
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.51}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_1.txt}}{transcript lines 1586--1606}
+\item \textbf{Factorisation proof.} For a conditioning value with positive probability,
+\begin{align*}
+\mathbb E[h(W)Z\mid W=w]
+&=\mathbb E[h(w)Z\mid W=w]\\
+&=\sum_z h(w)z\mathbb P(Z=z\mid W=w)\\
+&=h(w)\sum_z z\mathbb P(Z=z\mid W=w)\\
+&=h(w)\mathbb E[Z\mid W=w].
+\end{align*}
+The essential step is that $h(w)$ is constant within the conditional sum.
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.53}
+\item \textbf{Law of Iterated Expectations proof.} Condition first on $U=u$, insert the conditional law of total probability, then exchange the summations:
+\begin{align*}
+\mathbb E[W\mid U=u]
+&=\sum_w w\mathbb P(W=w\mid U=u)\\
+&=\sum_w\sum_v w\mathbb P(W=w\mid V=v,U=u)\\
+&\hspace{34mm}\cdot\mathbb P(V=v\mid U=u)\\
+&=\sum_v\left[\sum_w w\mathbb P(W=w\mid V=v,U=u)\right]\\
+&\hspace{34mm}\cdot\mathbb P(V=v\mid U=u)\\
+&=\sum_v\mathbb E[W\mid V=v,U=u]\mathbb P(V=v\mid U=u)\\
+&=\mathbb E[\mathbb E[W\mid V,U]\mid U=u].
+\end{align*}
+For finite supports, exchanging the sums is immediate; extensions require the appropriate existence/integrability conditions. This is the algebra behind the financial-information intuition.
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.54}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture_transcript_1.txt}}{transcript lines 1152--1176}
+\item \textbf{Independence property.} If $W$ and $V$ are independent, conditioning on $V$ does not change the expectation:
+\begin{align*}
+\mathbb E[W\mid V=v]
+&=\sum_w w\frac{\mathbb P(W=w,V=v)}{\mathbb P(V=v)}\\
+&=\sum_w w\frac{\mathbb P(W=w)\mathbb P(V=v)}{\mathbb P(V=v)}\\
+&=\sum_w w\mathbb P(W=w)=\mathbb E[W].
+\end{align*}
+This property appears in the appendix even though it is absent from the three bullets on the main properties slide. Independence implies the equality; the equality of conditional and unconditional means alone does not establish independence.
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF pp.13,55}
+\end{itemize}
+
+\subsection{Optional appendix: the three steps for OLS}
+\begin{itemize}
+\item \textbf{Identification.} Suppose $Y=X'\beta+U$, $Q=\mathbb E[XX']$ is invertible (rank condition), and $\mathbb E[XU]=0$ (the slide's exogeneity condition), with the required moments:
+\begin{align*}
+0&=\mathbb E[XU]=\mathbb E[X(Y-X'\beta)]\\
+&=\mathbb E[XY]-\mathbb E[XX']\beta,\\
+\mathbb E[XY]&=Q\beta,
+\qquad \beta=Q^{-1}\mathbb E[XY].
+\end{align*}
+This identifies the population parameter from population moments. Orthogonality $\mathbb E[XU]=0$ alone is weaker than $\mathbb E[U\mid X]=0$: it does not ensure that $X'\beta$ is the unrestricted conditional-mean predictor or identify a causal effect without further assumptions.
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.57}
+\item \textbf{Estimation by sample analogues.} Replace expectations by averages, motivated by the law of large numbers:
+\begin{align*}
+\widehat Q_n&=\frac1n\sum_{i=1}^nX_iX_i',\\
+\widehat\beta
+&=\widehat Q_n^{-1}\left(\frac1n\sum_{i=1}^nX_iY_i\right).
+\end{align*}
+This is the OLS estimator obtained from minimising squared residuals, provided the sample design has full rank. Under the relevant sampling and moment conditions, $\widehat Q_n\to Q$ and sample moments approach their population counterparts.
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.58}
+\item \textbf{Inference.} Substitute $Y_i=X_i'\beta+U_i$ and cancel the population-parameter term:
+\begin{align*}
+\widehat\beta
+&=\widehat Q_n^{-1}\left(\widehat Q_n\beta
++\frac1n\sum_{i=1}^nX_iU_i\right),\\
+\sqrt n(\widehat\beta-\beta)
+&=\widehat Q_n^{-1}\frac1{\sqrt n}\sum_{i=1}^nX_iU_i.
+\end{align*}
+With independent identically distributed observations, $Q$ finite and invertible, $\mathbb E[XU]=0$, and finite covariance $\Omega=\operatorname{Var}(XU)$, the multivariate central limit theorem and Slutsky's lemma give
+\begin{align*}
+\widehat Q_n^{-1}&\xrightarrow{p}Q^{-1},\\
+\frac1{\sqrt n}\sum_{i=1}^nX_iU_i&\xrightarrow{d}\mathcal N(0,\Omega),\\
+\sqrt n(\widehat\beta-\beta)&\xrightarrow{d}
+\mathcal N(0,Q^{-1}\Omega Q^{-1}).
+\end{align*}
+The inverse needs no distinct transpose here because $Q=\mathbb E[XX']$ is symmetric. These are limits, not assertions that finite-sample distributions are exactly normal.
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.59}
+\reviewflag{The slide abbreviates the assumptions as observations being i.i.d. with finite variance. The CLT here requires finite covariance of the score $XU$ and an LLN for $XX'$; finite variances of $X$ and $U$ separately need not suffice.}
+\item \textbf{Homoscedastic conditional-mean-zero special case.} Add the slide's assumptions
+\[
+\mathbb E[U\mid X]=0,
+\qquad \mathbb E[U^2\mid X]=\sigma_U^2.
+\]
+The first is a conditional-mean restriction; the second is a constant conditional second moment, which is conditional variance under the first. Then
+\begin{align*}
+\Omega
+&=\mathbb E[(XU)(XU)']-\mathbb E[XU]\mathbb E[XU]'\\
+&=\mathbb E[XX'U^2] &&(\mathbb E[XU]=0)\\
+&=\mathbb E[\mathbb E[XX'U^2\mid X]]\\
+&=\mathbb E[XX'\mathbb E[U^2\mid X]]\\
+&=\sigma_U^2Q,\\
+Q^{-1}\Omega Q^{-1}&=\sigma_U^2Q^{-1}.
+\end{align*}
+For $\widehat\beta$ itself, the large-sample covariance is approximately $\sigma_U^2Q^{-1}/n$, not $\sigma_U^2Q^{-1}$: the latter is the covariance of the limiting distribution of $\sqrt n(\widehat\beta-\beta)$. Replacing $Q$ by $\widehat Q_n$ yields $\widehat\sigma_U^2(\sum_iX_iX_i')^{-1}$, whose diagonal square roots give the familiar estimated standard errors.
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.60}
+\end{itemize}
+
+
+\clearpage
+\subsection{Supplied lecture slides with solutions: original reference}
+\paragraph{Supplied lecture solution slides: original PDF page 1.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p01.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.1}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 2.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p02.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.2}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 3.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p03.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.3}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 4.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p04.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.4}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 5.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p05.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.5}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 6.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p06.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.6}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 7.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p07.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.7}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 8.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p08.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.8}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 9.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p09.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.9}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 10.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p10.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.10}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 11.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p11.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.11}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 12.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p12.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.12}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 13.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p13.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.13}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 14.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p14.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.14}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 15.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p15.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.15}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 16.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p16.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.16}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 17.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p17.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.17}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 18.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p18.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.18}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 19.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p19.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.19}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 20.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p20.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.20}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 21.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p21.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.21}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 22.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p22.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.22}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 23.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p23.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.23}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 24.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p24.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.24}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 25.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p25.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.25}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 26.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p26.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.26}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 27.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p27.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.27}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 28.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p28.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.28}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 29.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p29.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.29}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 30.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p30.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.30}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 31.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p31.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.31}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 32.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p32.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.32}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 33.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p33.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.33}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 34.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p34.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.34}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 35.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p35.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.35}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 36.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p36.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.36}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 37.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p37.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.37}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 38.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p38.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.38}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 39.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p39.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.39}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 40.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p40.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.40}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 41.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p41.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.41}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 42.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p42.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.42}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 43.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p43.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.43}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 44.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p44.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.44}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 45.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p45.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.45}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 46.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p46.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.46}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 47.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p47.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.47}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 48.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p48.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.48}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 49.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p49.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.49}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 50.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p50.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.50}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 51.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p51.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.51}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 52.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p52.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.52}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 53.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p53.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.53}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 54.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p54.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.54}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 55.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p55.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.55}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 56.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p56.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.56}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 57.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p57.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.57}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 58.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p58.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.58}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 59.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p59.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.59}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 60.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p60.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.60}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 61.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p61.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.61}
+\clearpage
+\paragraph{Supplied lecture solution slides: original PDF page 62.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106-human-feedback/lecture/original-pages/8a640b0d56d532d394c0-p62.png}}
+\end{center}
+\sourcecite{\detokenize{source/lectures/2026-10-12_02/lecture2_sol.pdf}}{physical PDF p.62}

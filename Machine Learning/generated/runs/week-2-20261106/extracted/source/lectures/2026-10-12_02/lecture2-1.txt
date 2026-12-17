@@ -1,0 +1,907 @@
+=== PHYSICAL PDF PAGE 1 ===
+Supervised Learning I
+Machine Learning EFDS 2026
+Lecture 2
+
+=== PHYSICAL PDF PAGE 2 ===
+–
+Lecture Plan
+Week
+Topic
+Week 1
+Introduction to module & ML
+Week 2
+Supervised Learning I
+Week 3
+Supervised Learning II
+Week 4
+Optimization
+Week 5
+Regularized Regression
+Week 6
+Post-Selection Inference & Double Machine Learning
+Week 7
+Neural Networks I
+Week 8
+Neural Networks II
+Week 9
+Unsupervised Learning & Reinforcement Learning
+Week 10
+Revision & Mock exam
+The revision & mock exam session may be scheduled as an 11th session if the lecture is slower than
+expected.
+2 / 42
+
+=== PHYSICAL PDF PAGE 3 ===
+–
+Outline
+Probability Review for Supervised Learning
+Expectation
+Conditional Distribution and Expectation
+Supervised Learning
+Case Study: Flying
+Formalizing Supervised Learning
+Steps of Statistical Inference
+Identification: Best Predictors
+2 / 42
+
+=== PHYSICAL PDF PAGE 4 ===
+Notes
+
+=== PHYSICAL PDF PAGE 5 ===
+Probability Review for Supervised Learning –
+Outline
+Probability Review for Supervised Learning
+Expectation
+Conditional Distribution and Expectation
+Supervised Learning
+Case Study: Flying
+Formalizing Supervised Learning
+Steps of Statistical Inference
+Identification: Best Predictors
+3 / 42
+
+=== PHYSICAL PDF PAGE 6 ===
+Probability Review for Supervised Learning – Expectation
+Expectation & Law of the Unconscious Statistician (LOTUS)
+Discrete Case
+Let W be a discrete random variable taking values {w1, . . . , wK} ⊂Rd, and let g : Rd →Rk be any
+function. Then
+E[g(W )] =
+K
+X
+k=1
+g(wk) P[W = wk] ∈Rk
+Continuous Case
+Let W be a random variable with density f, and let g : R →R be any function. Then
+E[g(W )] =
+Z ∞
+−∞
+g(w) f(w) dw,
+provided the integral exists.
+4 / 42
+
+=== PHYSICAL PDF PAGE 7 ===
+Probability Review for Supervised Learning – Expectation
+How do you know you know?
+Public Domain
+
+=== PHYSICAL PDF PAGE 8 ===
+Probability Review for Supervised Learning – Expectation
+Practice: Law of the Unconscious Statistician
+Discrete Example
+Let W be the result of rolling a fair dice, so that P[W = k] = 1
+6 for k = 1, . . . , 6. Compute
+E[W 2].
+Continuous Example
+Let W be a continuous random variable on [0, 1] with pdf
+f(w) =
+(
+2w,
+0 ≤w ≤1,
+0,
+otherwise.
+Compute the expectation
+E[W 2].
+5 / 42
+
+=== PHYSICAL PDF PAGE 9 ===
+Probability Review for Supervised Learning – Expectation
+Solutions: Law of the Unconscious Statistician
+6 / 42
+
+=== PHYSICAL PDF PAGE 10 ===
+Notes
+
+=== PHYSICAL PDF PAGE 11 ===
+Probability Review for Supervised Learning – Conditional Distribution and Expectation
+Conditional Distribution
+Discrete Case
+For discrete random variables W1, W2, the conditional probability mass function of W1 given
+W2 = w2 is
+P[W1 = w1 | W2 = w2] = P[W1 = w1, W2 = w2]
+P[W2 = w2]
+,
+for all P[W2 = w2] > 0.
+Continuous Case
+For continuous random variables with joint density fW1,W2, the conditional density of W1 given
+W2 = w2 is
+fW1|W2(w1 | w2) = fW1,W2(w1, w2)
+fW2(w2)
+,
+for all fW2(w2) > 0.
+The conditional distribution describes the behavior of one random variable when the value of another
+is known. It is again a valid probability distribution:
+P
+w1 P[W1 = w1 | W2 = w2] = 1 or
+R
+fW1|W2(w1 | w2) dw1 = 1.
+7 / 42
+
+=== PHYSICAL PDF PAGE 12 ===
+Probability Review for Supervised Learning – Conditional Distribution and Expectation
+Conditional Expectation
+Definition (Discrete Case)
+For discrete random variables W1, W2, the conditional expectation of W1 given W2 = w2 is
+E[W1 | W2 = w2] =
+X
+w1
+w1 P[W1 = w1 | W2 = w2].
+Definition (Continuous Case)
+For continuous random variables with joint density fW1,W2,
+E[W1 | W2 = w2] =
+Z ∞
+−∞
+w1 fW1|W2(w1 | w2) dw1.
+E[W1 | W2 = w2] is a number depending on w2. Then E[W1 | W2] is a random variable
+— it tells us the expected value of W1 for each possible value of W2.
+8 / 42
+
+=== PHYSICAL PDF PAGE 13 ===
+Probability Review for Supervised Learning – Conditional Distribution and Expectation
+Key Properties of Conditional Expectation
+Appendix: Proofs.
+G f (W ) cannot have more information than W
+G factorization property E[f (W )Z |W ] = f (W )E[Z |W ]
+G law of iterated expectation (tower property) E[E[W |V, U ]|U ] = E[W |U ]
+9 / 42
+
+=== PHYSICAL PDF PAGE 14 ===
+Probability Review for Supervised Learning – Conditional Distribution and Expectation
+How do you know you know?
+Public Domain
+
+=== PHYSICAL PDF PAGE 15 ===
+Probability Review for Supervised Learning – Conditional Distribution and Expectation
+Practice: Conditional Distribution
+W2 = 4
+W2 = 5
+W2 = 6
+P[W1 = w1]
+W1 = 0
+0.1
+0.20
+0.1
+0.4
+W1 = 1
+0.15
+0.2
+0.10
+0.45
+W1 = 2
+0.05
+0.05
+0.05
+0.15
+P[W2 = w2]
+0.30
+0.45
+0.25
+1.00
+Compute
+G P[W1 = 0|W2 = 4], P[W1 = 1|W2 = 4], P[W1 = 2|W2 = 4]
+G E[W1|W2 = 4]
+10 / 42
+
+=== PHYSICAL PDF PAGE 16 ===
+Probability Review for Supervised Learning – Conditional Distribution and Expectation
+Solution: Conditional Distribution
+11 / 42
+
+=== PHYSICAL PDF PAGE 17 ===
+Probability Review for Supervised Learning – Conditional Distribution and Expectation
+Now you know!
+Public Domain
+
+=== PHYSICAL PDF PAGE 18 ===
+Notes
+
+=== PHYSICAL PDF PAGE 19 ===
+Supervised Learning –
+Outline
+Probability Review for Supervised Learning
+Expectation
+Conditional Distribution and Expectation
+Supervised Learning
+Case Study: Flying
+Formalizing Supervised Learning
+Steps of Statistical Inference
+Identification: Best Predictors
+12 / 42
+
+=== PHYSICAL PDF PAGE 20 ===
+Supervised Learning –
+Supervised Learning
+G objective: predict Y given X
+G we will discuss
+1. What should X and Y be?
+2. How can we measure performance of a predictor?
+3. Is there an optimal way to make predictions?
+13 / 42
+
+=== PHYSICAL PDF PAGE 21 ===
+Notes
+
+=== PHYSICAL PDF PAGE 22 ===
+Supervised Learning – Case Study: Flying
+Lighter-than-air Flight
+G Joseph and Étienne Montgolfier invented the
+“globe aérostatique”, the hot-air balloon.
+G In 1783, They launched the first known
+confirmed human-piloted flight.
+G It is based on heating up the air in the balloon,
+making the air inside the balloon lighter than
+the air around the balloon.
+14 / 42
+
+=== PHYSICAL PDF PAGE 23 ===
+Supervised Learning – Case Study: Flying
+Heavier-than-air Flight
+According to legend,
+G Daedalus built wings for himself and his son,
+Icarus, to escape captivity of King Menos of
+Crete.
+G Daedalus made wings were with bird feathers,
+attached to a leather harness with bee wax.
+G Daedalus warned Icarus not to fly too close to
+the sun as the heat would melt the bee wax.
+G Icarus eventually ignored Daedalus’ warning,
+flew too close to the sun. The sun melted the
+beewax so that Icarus fell into the sea and
+drowned.
+This would be heavier-than-air flight.
+15 / 42
+
+=== PHYSICAL PDF PAGE 24 ===
+Supervised Learning – Case Study: Flying
+Is heavier-than-air flight possible for humans?
+G This was an open question in the 19th century.
+G Joseph Le Conte, professor at UC Berkeley and later president of the American Association for the
+Advancement of Sciences analyzed the data:
+Bird
+Weight
+Flight
+Turkey cock
+∼5–11 kg
+✓
+Andean condor
+∼9–15 kg
+✓
+Great bustard
+∼8–18 kg
+✓
+Emu
+∼30–60 kg
+×
+Ostrich
+∼90–160 kg
+×
+Dinornis (male)
+∼34–85+ kg
+×
+Dinornis (female)
+∼100–250+ kg
+×
+Aepyornis
+∼300–500+ kg
+×
+“The largest flying-birds, such as the bustard, the turkey-cock, and the condor, rise with diﬀiculty.
+They are evidently near the limit. There are [...] birds which are much larger, such as the
+ostrich, the emu, and especially the extinct Dinornis and [Aepyornis], but these are all flightless.”
+- Le Conte (1888)
+16 / 42
+
+=== PHYSICAL PDF PAGE 25 ===
+Supervised Learning – Case Study: Flying
+Otto Lilienthal, 1891
+G Otto Lilienthal collected data from birds and
+collected data on the the lift observed from
+various wing designs.
+G You can see his data collection efforts on the
+next slide, varying angles, lengths etc.
+G This picture of him in 1891 is the first known
+photograph of human heavier-than-air flight.
+G He crashed in 1896 after about 2000 flights.
+17 / 42
+
+=== PHYSICAL PDF PAGE 26 ===
+Supervised Learning – Case Study: Flying
+Wilbur and Orville Wright, 1903
+G The Wright brothers on
+December 17, 1903 in Kitty
+Hawk, North Carolina.
+G This is arguably the first
+known picture of powered
+flight with a human pilot.
+G To understand the lift of
+various designs, they built
+on work by John Smeaton
+and George Cayley.
+G For this, they constructed a
+windtunnel in which they
+measured the lift and
+corrected a coeﬀicient due
+to Smeaton, see next page.
+18 / 42
+
+=== PHYSICAL PDF PAGE 27 ===
+Supervised Learning – Case Study: Flying
+The Wrights’ Wind Tunnel and Data Collection
+19 / 42
+
+=== PHYSICAL PDF PAGE 28 ===
+Supervised Learning – Case Study: Flying
+Lessons
+G Le Conte was wrong. But why?
+G Given that his data were
+G X=weight,
+G Y=flight (yes or no),
+his solution to the prediction problem is very reasonable.
+G The problem was that he had not considered all the Xs which were necessary, such as power of the
+engine/turbine, angle, length and shape of the wings relative to the weight of these components.
+G We learn from this that even sound data analysis can be wrong if it fails to include important
+variables. In a business setting, one of the most common errors when applying Machine Learning
+tools for prediction is Le Conte’s error. The tests by Lilienthal and the Wright brothers demonstrate
+how data collection and analysis is useful for prediction problems once one carefully collects the
+appropriate data with suﬀicient accuracy.
+G As we will see later, it is okay to measure Y with error. It is even okay to have some Xs which are
+irrelevant (such as the color of the bird or airplane). But failing to include necessary components of
+X can dramatically limit the potential performance of the prediction problem.
+20 / 42
+
+=== PHYSICAL PDF PAGE 29 ===
+Notes
+
+=== PHYSICAL PDF PAGE 30 ===
+Supervised Learning – Formalizing Supervised Learning
+Prediction
+G Our goal is to come up with some function f to predict Y from X
+G X ∈X ⊂Rp: features / predictors / independent variables / explanatory variables
+G Y ∈Y ⊂R: label / outcome/ dependent variable / explained variable
+G We call the prediction problem a classiciation problem if Y is finite, and a regression problem if Y
+infinite/continuous.
+G We look for the “best” (more soon) f in a particular set of functions F ⊂{h : X →Y}
+Connection: Linear Regression
+In lecture 1-3 of Econometrics, you learn about linear regression. There, you consider Y = R,
+i.e. a regression problem; X may be X = {1} × R; the set of linear functions, i.e.
+F = {h : X →Y | h(X) = X′β = β0 + X1β1 for any β ∈R2}.
+21 / 42
+
+=== PHYSICAL PDF PAGE 31 ===
+Supervised Learning – Formalizing Supervised Learning
+Performance Measures
+G A critical step in any application of supervised machine learning is measuring the performance of a
+predictor. This decision must be based on your understanding of the context, there is no theory to
+tell you what the appropriate performance measure is. Ensuring that the performance measure lines
+up with your objectives sets you apart from standard approaches.
+G Let f ∈F be a predictor. For a given x ∈X, it predicts ˆy := f(x).
+G We measure the performance of this prediction by measuring how far it is away from the true label.
+G If y is the true label and ˆy is the prediction, we have to come up with a loss ℓ(y, ˆy ) ≥0.
+G But this is only for a particular pair (x, y). In practice, some (x, y) pairs are more likely than others.
+The joint distribution of (X, Y ), denoted PX,Y, measures how likely each pair (X, Y ) is.
+G The risk function is the expectation of the loss function with respect to PX,Y:
+R(f ) = EX,Y[ℓ(Y, f (X ))].
+G Typically, PX,Y is the data-generating process which is unknown to the machine learner. The
+challenge is to be given some data (Xi, Yi)i=1,...,n and use it to come up with a function f which
+minimizes the loss on average on new, unseen data. More on this in lecture 3.
+22 / 42
+
+=== PHYSICAL PDF PAGE 32 ===
+Supervised Learning – Formalizing Supervised Learning
+Examples of Loss and Risk Functions
+DL 11.1, 6.2.1;
+ISL p300 & 385
+G regression
+G squared loss l(Y, f(X)) = (Y −f(X))2
+G risk: mean squared error (MSE) E[(Y −f(X))2]
+G absolute loss l(Y, f(X)) = |Y −f(X)|
+G risk: mean absolute error (MAE) E[|Y −f(X)|]
+G classification
+G 0-1 loss l(Y, f(X)) = 1Y̸=f(X)
+G risk: missclassification probability EX,y[1Y̸=f(X)] = PX,Y[Y̸ = f(X)]
+G weighted loss l(Y, f(X)) = ∑C
+ct=1
+∑C
+cp=1 wct,cp1Y=ct,f(X)=cp
+G risk: ∑C
+ct=1
+∑C
+cp=1 wct,cpP[Y = ct, f(X) = cp]
+23 / 42
+
+=== PHYSICAL PDF PAGE 33 ===
+Supervised Learning – Formalizing Supervised Learning
+How do you know you know?
+Public Domain
+
+=== PHYSICAL PDF PAGE 34 ===
+Supervised Learning – Formalizing Supervised Learning
+Choosing an appropriate loss function
+G Imagine you have to predict whether a customer repays a loan with a principal 100k£.
+G If the customer repays, you make a net present value profit of 4k£.
+G If the customer does not repay, you loose the principal.
+G What would be an appropriate loss function in this case?
+24 / 42
+
+=== PHYSICAL PDF PAGE 35 ===
+Supervised Learning – Formalizing Supervised Learning
+Solution: Choosing an appropriate loss function
+25 / 42
+
+=== PHYSICAL PDF PAGE 36 ===
+Supervised Learning – Formalizing Supervised Learning
+Now you know!
+Public Domain
+
+=== PHYSICAL PDF PAGE 37 ===
+Notes
+
+=== PHYSICAL PDF PAGE 38 ===
+Supervised Learning – Steps of Statistical Inference
+The Three Steps of Statistical Inference
+Appendix: OLS
+as an example.
+1. Identification
+G Can you solve your problem with infinite data and computational power?
+G This means you know the joint distribution PX,Y and can compute anything that you can write down as a
+formula.
+2. Estimation
+G How can you best approximate your solution with finite data and computational power?
+G This means you have a finite sample (Xi, Yi)i=1,...,n and can compute what your computer allows you to.
+3. Inference
+G Can you quantify the statistical uncertainty of your solution?
+G How much statistical noise is there in your estimates? The noise usually gets smaller as you get more data.
+Today, we will first discuss & solve the identification problem in important cases. Afterwards, we will
+talk about estimation for different problems in lecture 3,4,5,7 & 8. Only in lecture 6 will we talk about
+inference.
+26 / 42
+
+=== PHYSICAL PDF PAGE 39 ===
+Notes
+
+=== PHYSICAL PDF PAGE 40 ===
+Supervised Learning – Identification: Best Predictors
+Regression
+Theorem
+Consider the regression problem
+min
+f:Rd→R E[(Y −f (X ))2].
+The solution is given by the conditional expectation
+f ∗(x) = E[Y | X = x].
+27 / 42
+
+=== PHYSICAL PDF PAGE 41 ===
+Supervised Learning – Identification: Best Predictors
+Proof: Optimality of Conditional Expectation
+For any function f,
+E[(Y −f (X ))2] = E[(Y −E[Y |X ] + E[Y |X ] −f (X ))2]
+= E[(Y −E[Y |X ])2] + E[(E[Y |X ] −f (X ))2] + 2 E
+
+(Y −E[Y |X ])(E[Y |X ] −f (X ))
+
+.
+Using the Law of Iterated Expectation on the cross-term yields
+E[(Y −E[Y |X ])(E[Y |X ] −f (X ))] = E
+
+E[(Y −E[Y |X ])(E[Y |X ] −f (X )) | X ]
+
+= E
+
+(E[Y |X ] −f (X )) E[Y −E[Y |X ] | X ]
+
+= 0.
+Hence,
+E[(Y −f(X ))2] = E[(Y −E[Y |X ])2] + E[(E[Y |X ] −f (X ))2].
+The first term does not depend on f, and the second is minimized when f(x) = E[Y | X = x].
+28 / 42
+
+=== PHYSICAL PDF PAGE 42 ===
+Supervised Learning – Identification: Best Predictors
+Classification
+Theorem
+Consider the classification problem (a.k.a. the Bayes problem)
+min
+f:Rd→R P[Y̸ = f (X )].
+The solution is given by the Bayes classifier
+f∗(x) = arg max
+y∈Y
+P[Y = y|X = x].
+The risk of f ∗is called Bayes error or risk.
+29 / 42
+
+=== PHYSICAL PDF PAGE 43 ===
+Supervised Learning – Identification: Best Predictors
+Proof: Optimality of the Bayes Classifier
+We use the Law of Iterated Expectations to expand the misclassification probability:
+P[Y̸ = f(X)] = E[1{Y̸ = f(X)}] = E
+
+E[1{Y̸ = f(X)} | X]
+
+.
+The outer expectation averages over values of X, so minimizing the overall risk amounts to minimizing
+the inner term for each possible value x of X:
+E[1{Y̸ = f(X)} | X = x] =
+C
+X
+c=1
+1{f(x)̸ = c} P[Y = c | X = x].
+We can choose f(x) without regard to f(x′) or f(x′′). Above, f(x) only appears in the indicator
+1{f(x)̸ = c}, the misclassification error is equivalent to choosing the class c which maximizes
+P[Y = c | X = x]. Hence, the optimal classifier is
+f∗(x) = arg max
+c∈{1,...,C}
+P[Y = c | X = x].
+30 / 42
+
+=== PHYSICAL PDF PAGE 44 ===
+Supervised Learning – Identification: Best Predictors
+Interpretation
+G For supervised learning, both regression and classification, we have been able to characterize the
+best possible predictor using the conditional distribution.
+G For regression and squared loss, the optimal predictor is the conditional expectation.
+G For classification and 0-1 loss, the optimal classifier is the one which maximizes the conditional
+probability.
+G This clarifies the purpose of machine learning tools, from linear regression to neural networks: They
+have to approximate the conditional expectation/probability as well as possible.
+G You also learn that linear regression can only be an optimal regressor if the conditional expectation
+function itself is linear. This is an extremely restrictive assumption so that we will often work with
+more general approaches. One case in which linear regression can reach the optimality benchmark is
+when the regression is saturated, i.e. there is a dummy for each of finitely many discrete cases.
+31 / 42
+
+=== PHYSICAL PDF PAGE 45 ===
+Where we are –
+Outline
+Probability Review for Supervised Learning
+Expectation
+Conditional Distribution and Expectation
+Supervised Learning
+Case Study: Flying
+Formalizing Supervised Learning
+Steps of Statistical Inference
+Identification: Best Predictors
+32 / 42
+
+=== PHYSICAL PDF PAGE 46 ===
+Where we are –
+Lecture Plan
+Week
+Topic
+Week 1
+Introduction to module & ML
+Week 2
+Supervised Learning I
+Week 3
+Supervised Learning II
+Week 4
+Optimization
+Week 5
+Regularized Regression
+Week 6
+Post-Selection Inference & Double Machine Learning
+Week 7
+Neural Networks I
+Week 8
+Neural Networks II
+Week 9
+Unsupervised Learning & Reinforcement Learning
+Week 10
+Revision & Mock exam
+The revision & mock exam session may be scheduled as an 11th session if the lecture is slower than
+expected.
+33 / 42
+
+=== PHYSICAL PDF PAGE 47 ===
+Notes
+
+=== PHYSICAL PDF PAGE 48 ===
+Appendix – Purpose
+On The Appendix
+G You have reached the appendix.
+G The material here is for interested students and not examinable, i.e., I will not ask you about this
+material. However, the appendix is designed to make you understand the material better which may
+help you perform better on the exam or in problem sets.
+G You can pick & choose whatever material you find interesting in the appendix.
+G For this lecture,
+1. I provide proofs of the properties of conditional expectations in the discrete case. It will deepen your
+understanding of conditional expectations. Challenge yourself by writing the same proofs in the
+continuous case.
+2. I go through the three steps of statistical inference for OLS. This should connect today’s discussion with
+what you have learned/are learning in Econometrics.
+34 / 42
+
+=== PHYSICAL PDF PAGE 49 ===
+Notes
+
+=== PHYSICAL PDF PAGE 50 ===
+Appendix – Proofs for Conditional Expectations
+Proof: Factorization Property
+E[ f(W)Z | W = w ] =E[ f(w)Z | W = w ]
+=
+X
+z
+f(w) z P[Z = z | W = w]
+=f(w)
+X
+z
+z P[Z = z | W = w]
+=f(w)E[Z|W = w]
+35 / 42
+
+=== PHYSICAL PDF PAGE 51 ===
+Appendix – Proofs for Conditional Expectations
+Proof: Law of Iterated Expectation
+By definition of the conditional probability and the conditional law of total probability
+E[W | U = u] =
+X
+w
+w P[W = w | U = u]
+=
+X
+w
+w
+ X
+v
+P[W = w | V = v, U = u] P[V = v | U = u]
+!
+=
+X
+v
+ X
+w
+w P[W = w | V = v, U = u]
+!
+P[V = v | U = u]
+=
+X
+v
+ 
+E[W|V = v, U = u]
+!
+P[V = v | U = u]
+=E[ E[W|V, U] |U = u]
+36 / 42
+
+=== PHYSICAL PDF PAGE 52 ===
+Appendix – Proofs for Conditional Expectations
+Proof: Independence Property
+E[W | V = v] =
+X
+w
+w P[W = w | V = v]
+=
+X
+w
+w P[W = w and V = v]
+P[V = v]
+(def of cond probability)
+=
+X
+w
+w P[W = w]P[V = v]
+P[V = v]
+(def of independence)
+=
+X
+w
+w P[W = w]
+=E[W].
+37 / 42
+
+=== PHYSICAL PDF PAGE 53 ===
+Notes
+
+=== PHYSICAL PDF PAGE 54 ===
+Appendix – Steps of Statistical Inference for OLS
+Identification: OLS
+Consider the linear model
+Y = X′β + U
+where we assume that
+1. E[XX′] is invertible (sometimes called rank condition)
+2. E[XU] = 0 this is the exogeneity condition
+Under these two assumptions, we can identify β as follows
+0 = E[XU] = E[X(Y −X′β)] = E[XY −XX′β] = E[XY] −E[XX′]β
+Rearranging yields E[XY] = E[XX′]β. Multiplying from the left with E[XX′]−1 yields
+β = E[XX′]−1E[XY].
+This is the true parameter! It is sometimes called the population parameter. In econometrics,
+you have skipped the identification argument so far, but it will come up
+when you look at causal inference.
+38 / 42
+
+=== PHYSICAL PDF PAGE 55 ===
+Appendix – Steps of Statistical Inference for OLS
+Estimation: OLS
+In econometrics, you have motivated the OLS estimator with the idea of minimizing the sum of
+squared residuals. Here, we will look at a way to get the same estimator directly from our identification
+argument. We know that
+β = E[XX′]−1E[XY].
+We also know (from the Law of Large Numbers) that averages will eventually converge to
+expectations. Hence we can just replace the expectations with averages and get the OLS estimator:
+ˆβ =
+ 
+1
+n
+n
+X
+i=1
+XiX′
+i
+!−1
+1
+n
+n
+X
+i=1
+XiYi.
+39 / 42
+
+=== PHYSICAL PDF PAGE 56 ===
+Appendix – Steps of Statistical Inference for OLS
+Inference: OLS
+The Central Limit Theorem suggests that the convergence rate should be √n. If the observations are
+i.i.d. and have finite variance, then by the CLT and Slutsky’s Lemma
+√n
+
+ˆβ −β
+
+= √n
+
+
+ 
+1
+n
+n
+X
+i=1
+XiX′
+i
+!−1
+1
+n
+n
+X
+i=1
+XiYi −β
+
+
+= √n
+
+
+ 
+1
+n
+n
+X
+i=1
+XiX′
+i
+!−1
+1
+n
+n
+X
+i=1
+Xi(X′
+iβ + Ui) −β
+
+
+= √n
+
+
+ 
+1
+n
+n
+X
+i=1
+XiX′
+i
+!−1 
+1
+n
+n
+X
+i=1
+XiX′
+i
+!
+β +
+ 
+1
+n
+n
+X
+i=1
+XiX′
+i
+!−1
+1
+n
+n
+X
+i=1
+XiUi −β
+
+
+=
+ 
+1
+n
+n
+X
+i=1
+XiX′
+i
+!−1
+|
+{z
+}
+→E[XX′]−1
+1
+√n
+n
+X
+i=1
+XiUi
+|
+{z
+}
+→N (0,Var(XiUi))
+→N
+ 0, E[XX′]−1Var(XU)E[XX′]−1
+40 / 42
+
+=== PHYSICAL PDF PAGE 57 ===
+Appendix – Steps of Statistical Inference for OLS
+Inference: OLS II
+You might have only seen the case for the homoscedastic case, i.e.
+E[U|X] = 0
+and
+E[U2|X] = σ2
+U.
+Then
+Var(XU) = E[(XU)(XU)′] −E[XU]E[XU]′
+= E[(XU)(XU)′] −E[E[XU|X]]E[XU]′
+= E[(XU)(XU)′] −E[XE[U|X]]E[XU]′
+= E[(XU)(XU)′] −E[X0]E[XU]′
+= E[(XU)(XU)′] = E[XX′U2] = E[E[XX′U2|X]] = E[XX′E[U2|X]] = E[XX′σ2
+U] = σ2
+UE[XX′]
+Thus
+E[XX′]−1Var(XU)E[XX′]−1 = E[XX′]−1σ2
+UE[XX′]E[XX′]−1 = σ2
+UE[XX′]−1E[XX′]E[XX′]−1 = σ2
+UE[XX′]−1.
+This is the formula you use in Econometrics to compute standard errors.
+41 / 42
+
+=== PHYSICAL PDF PAGE 58 ===
+Appendix – Steps of Statistical Inference for OLS
+References I
+Le Conte, J. (1888): “The Problem of a Flying-Machine,” Popular Science Monthly, 34,
+https://en.wikisource.org/wiki/Popular_Science_Monthly/Volume_34/November_1888/The_
+Problem_of_a_Flying-Machine.
+42 / 42
+
+=== PHYSICAL PDF PAGE 59 ===
+Notes

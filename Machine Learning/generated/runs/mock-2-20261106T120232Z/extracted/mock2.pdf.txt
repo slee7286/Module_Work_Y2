@@ -1,0 +1,181 @@
+=== PHYSICAL PAGE 1 ===
+BSc Economics, Finance and Data Science 2025/2026
+Machine Learning (BUSI50003)
+MOCK MIDTERM 2 (for practice)
+CLOSED BOOK
+Instructions
+Answer ALL questions and sub-questions. In total, 100 points can be attained:
+Problem 1 – 45 points
+Problem 2 – 35 points
+Problem 3 – 20 points
+Note: When computing integrals, you get full points by getting to the point where you
+have computed the antiderivative. You don’t need to plug in the numbers. No calculators are
+allowed.
+Page 1 of 4
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+Page 1 of 4
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+Page 1 of 4
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+
+
+=== PHYSICAL PAGE 2 ===
+Problem 1. Supervised Learning — 45 points in total
+A bakery wants to forecast how much bread it will sell on a given day. Let Y ∈R be the
+number of loaves sold in units of 100 loaves and let X ∈[0, 1] be a footfall score of the day,
+based on the weather forecast and local events. Suppose X has density fX(x) = 2x on [0, 1],
+and that given X = x the sales Y have the conditional distribution
+Y |X = x ∼N
+(
+1 + 2x, σ2)
+where σ = 1. Consider the following dataset with 6 observations. Producing a loaf of bread
+costs $4, and the bakery sells it for $6.
+X
+0.1
+0.3
+0.4
+0.6
+0.7
+0.9
+Y
+1
+2
+2
+3
+3
+2
+1. What is an appropriate loss function in this case? 4 points
+For the remainder of Problem 1 we work with the squared loss.
+2. Derive the optimal predictor under the squared loss. 3 points
+3. Compute the risk of this predictor. 4 points
+4. 1-Nearest Neighbours regression. Use the Euclidean distance on X.
+(a) Derive the 1-NN regression function using the 6 observations. 3 points
+(b) What is the training error of this 1-NN regression function? 1 point
+(c) Compute the test error of this 1-NN regression function. 6 points
+(d) Estimate the test error of this 1-NN regression function manually with 6-fold cross-
+validation. 6 points
+(e) Compare your answers to (b), (c) and (d). Briefly discuss. 3 points
+5. Bias–variance. Tomorrow is forecast to be a quiet day with footfall score x0 = 0.15.
+Treat the six X-values x1, . . . , x6 in the table as fixed and the responses as random,
+i.e. Yi = f(xi) + εi with independent εi ∼N(0, σ2), and f(x) = 2x + 1. Let Nk(x0) ⊆
+{1, . . . , 6} be the indices of the k observations closest to x0, and let
+ˆfk(x0) = 1
+k
+∑
+i∈Nk(x0)
+Yi
+be the k-NN regression estimate of f(x0).
+(a) Write down the formula for the bias and the variance of any prediction function ˆf
+in the nonparametric regression model. 4 points
+(b) Derive the bias of the k-NN regression model at x0. 4 points
+(c) Show that Var
+( ˆfk(x0)
+)
+= σ2
+k . 3 points
+(d) Use the formulas you derived to look for the k with the lowest risk. 4 points
+Page 2 of 4
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+Page 2 of 4
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+Page 2 of 4
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+
+
+=== PHYSICAL PAGE 3 ===
+Problem 2. Optimization — 35 points in total
+Consider the optimization problem
+min
+(x,y)∈R2 (x −6)2 + (y −6)2
+subject to
+{
+x + y ≤20,
+x2 + y2 ≤8.
+(1)
+1. Is this problem convex? Justify your answer. 4 points
+2. Does strong duality hold? State the condition you check and verify it. 4 points
+3. Write down the Lagrangian. 3 points
+4. Write down the KKT conditions. 5 points
+5. Solve for all solutions of the KKT conditions. Document your derivations. 10 points
+6. Is the (x∗, y∗) you found optimal in (1)? Justify. 4 points
+7. Interpret the multipliers λ∗and µ∗of the constraints x + y ≤20 and x2 + y2 ≤8,
+respectively. 5 points
+Page 3 of 4
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+Page 3 of 4
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+Page 3 of 4
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+
+
+=== PHYSICAL PAGE 4 ===
+Problem 3. Coding — 20 points in total
+The following code tries to estimate, by Monte Carlo simulation, the conditional probability
+P[Y = 1 | X ∈[0, 0.5]] for a model in which X ∼Uniform[0, 1] and P[Y = 1 | X = x] = x2.
+The questions are below.
+1
+import numpy as np
+2
+np.random.seed(1)
+3
+n = 1_000_000
+4
+X = np.random.rand(n)
+5
+py = X ** 2
+6
+Y = (np.random.rand(n) < py).astype(int)
+7
+mask = X < 0.5
+8
+result = np.sum(Y[mask]) / n
+9
+print("Monte Carlo result:", result)
+10
+print("Option 1:", (1 / 3) * (1 / 2 ** 3))
+11
+print("Option 2:", 2 * (1 / 3) * (1 / 2 ** 3))
+When run, the code prints:
+Monte Carlo result: 0.0417...
+Option 1: 0.041666...
+Option 2: 0.083333...
+1. What is the purpose of line 2? 1 point
+2. What does line 4 do, i.e. what is X? 1 point
+3. What does line 5 compute? 1 point
+4. What does line 6 do? Please explain carefully. 3 points
+5. Explain what mask looks like. 2 points
+6. Explain how result is computed. 4 points
+7. Compute the value of P[Y = 1 | X ∈[0, 0.5]] analytically. 4 points
+8. Is the code correctly estimating the conditional probability of interest with result?
+Please explain. 4 points
+END OF MOCK EXAM
+Page 4 of 4
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+Page 4 of 4
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+Page 4 of 4
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26

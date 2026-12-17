@@ -1,0 +1,2016 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{upquote}
+\usepackage[british]{babel}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Machine Learning}
+\fancyhead[R]{\small Study notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{gray}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{gray}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\emergencystretch=3em
+\setlength{\parindent}{0pt}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\LARGE\bfseries Machine Learning --- Week 4\par}
+  \vspace{0.6cm}
+  {\large Machine Learning\par}
+  \vspace{0.3cm}
+  {\large 2026--27\par}
+  \vfill
+  {\small FULL VERSION: source citations and review information included\par}
+\end{titlepage}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\section{Lecture 4: Optimization (26 October 2026)}
+
+\label{lecture:4}
+
+\begin{itemize}
+
+\item \reviewflag{Teaching date follows the staged event folder; no independent timetable was supplied.}
+
+\end{itemize}
+
+\subsection{Lecture 4: Optimisation --- 26 October 2026 (provisional)}
+\label{lec:optimisation}
+\sourceinfo{The title slide identifies ``Optimization'', Lecture 4, Machine Learning EFDS 2026. The date is the event-folder date, not a verified timetable date. Both complete transcript streams and both PDF editions are synthesised here. Page citations are physical PDF pages, not the slides' printed page labels.}
+
+\subsubsection{Why machine learning needs optimisation}
+\label{lec:motivation}
+\begin{itemize}
+\item $k$-nearest neighbours requires distances, sorting and then an average (regression) or vote (classification). Its simplicity exposes underfitting, overfitting and the bias--variance trade-off without a substantial parameter-optimisation problem.
+\item Most other methods choose parameters by optimising a loss. For observations $x_i\in\mathbb R^d$, $y_i\in\mathbb R$, ordinary least squares solves
+\[
+ \min_{\beta\in\mathbb R^d}\frac1n\sum_{i=1}^n(y_i-x_i^{\mathsf T}\beta)^2.
+\]
+Its first-order conditions are linear equations and admit a hand-derived solution; neural-network fitting and general lasso problems instead require numerical algorithms rather than a general closed-form formula.
+\item The main tools are canonical formulation; global and local solutions; grid search, gradient descent and Newton--Raphson; convexity; Lagrangian duality and the Karush--Kuhn--Tucker (KKT) conditions.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture4_sol.pdf}}{physical PDF pp.1--4}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_1.txt}}{transcript lines 1--54}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_2.txt}}{transcript lines 1--36}
+
+\subsubsection{Canonical form and feasible choices}
+\label{lec:canonical}
+\begin{itemize}
+\item With dimension $d\in\mathbb N$, $d\ge1$, and $m$ inequality constraints, write
+\begin{align}
+ &\inf_{x\in\mathbb R^d}f_0(x)
+ &&\text{subject to }f_j(x)\le0,\quad j=1,\ldots,m,\label{eq:canonical}\\
+ &\mathcal F=\{x\in\mathbb R^d:f_j(x)\le0\text{ for every }j=1,\ldots,m\},
+ &&\inf_{x\in\mathcal F}f_0(x).\nonumber
+\end{align}
+Here $f_0:\mathbb R^d\to\mathbb R$ is the objective and $f_j:\mathbb R^d\to\mathbb R$ are constraint functions. A point is \emph{feasible} precisely when it satisfies all the constraints simultaneously. With no constraints, $m=0$ and $\mathcal F=\mathbb R^d$.
+\item Maximising $u$ is equivalent to minimising $-u$; the optimisers agree and the optimal values have opposite signs. Rewrite inequalities so that zero is on the right and the direction is $\le$. An equality can be represented by two opposite inequalities, though this representation need not admit a strictly feasible point.
+\item An intrinsic function domain must also be respected. A real-valued square root or logarithm is not defined on all of $\mathbb R^d$. One can explicitly restrict the domain, or use an extended-valued objective equal to $+\infty$ outside it; do not evaluate an undefined expression at an infeasible trial point.
+\end{itemize}
+\begin{center}\includegraphics[width=.66\linewidth]{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-4-20261106T104612Z/lecture/figures/canonical.png}\end{center}
+\begin{itemize}
+\item For $f_0(x)=\tfrac14(x-4)^2$ and $\mathcal F=[1,2]$, choose $f_1(x)=1-x$ and $f_2(x)=x-2$. The unconstrained minimum is at $4$; feasibility prevents reaching it. On $[1,2]$, $f'_0(x)=(x-4)/2<0$, so the constrained minimiser is $x^*=2$, with value $1$.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture4_sol.pdf}}{physical PDF pp.7--8}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_1.txt}}{transcript lines 55--100}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_2.txt}}{transcript lines 37--68}
+
+\paragraph{Practice: canonical optimisation problem.}\label{lec:q-canonical}
+Consider a consumer's utility optimisation problem. There are two goods, $x_1$ and $x_2$. The consumer's utility function is $u(x_1,x_2)=\sqrt{x_1x_2}$. The prices are $p_1$ and $p_2$, respectively. Suppose the consumer has a budget $B$ which can be used to buy, but not sell products.
+\begin{enumerate}
+\item Formulate the consumer's utility maximisation problem.
+\item Bring the consumer's utility maximisation problem into canonical form.
+\end{enumerate}
+\paragraph{Supplied written answer, with explicit domain qualification.}
+\begin{enumerate}
+\item The problem is
+\[
+ \max_{x_1,x_2\ge0}\sqrt{x_1x_2}
+ \quad\text{subject to }p_1x_1+p_2x_2\le B.
+\]
+The non-negativity restrictions encode buying but not selling. In the usual economic interpretation, $p_1,p_2>0$ and $B\ge0$; the requested rewriting itself does not require solving for the optimum.
+\item Set $x=(x_1,x_2)^{\mathsf T}$, $d=2$, $m=3$ and
+\begin{align*}
+ f_0(x)&=-\sqrt{x_1x_2},&
+ f_1(x)&=p_1x_1+p_2x_2-B,\\
+ f_2(x)&=-x_1,&f_3(x)&=-x_2.
+\end{align*}
+Then minimise $f_0(x)$ subject to $f_j(x)\le0$ for $j=1,2,3$. Interpret the displayed square root on $\mathbb R_+^2$ (or extend $f_0$ by $+\infty$ elsewhere). The canonical optimum $f^*$ is the negative of maximum utility, not maximum utility itself.
+\end{enumerate}
+\emph{Recap.} Reverse the objective's sign, move the budget to the left, and turn each non-negativity restriction into a negative quantity bounded above by zero.
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture4_sol.pdf}}{physical PDF pp.10--11}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_1.txt}}{transcript lines 101--173}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_2.txt}}{transcript lines 69--126}
+
+\subsubsection{Global versus local minimisers and minimum values}
+\label{lec:local}
+\begin{center}\includegraphics[width=.72\linewidth]{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-4-20261106T104612Z/lecture/figures/local-global.png}\end{center}
+\begin{itemize}
+\item The optimal value is $f^*:=\inf\{f_0(x):x\in\mathcal F\}$. A \emph{global minimiser} is a point $x^*\in\mathcal F$ such that $f_0(x^*)=f^*$. The optimal set is
+\[
+ X^*=\{x\in\mathbb R^d:x\in\mathcal F,\ f_0(x)=f^*\};\qquad x^*\in X^*.
+\]
+The minimiser is an input; the minimum is its objective value. An infimum is the greatest lower bound and need not be attained: $\inf_{x\in\mathbb R}e^x=0$, but no finite $x$ attains zero. An unbounded-below problem has $f^*=-\infty$ and no finite-valued minimiser. An empty feasible set has infimum $+\infty$ under the usual extended-real convention.
+\item A feasible $\widetilde x$ is a \emph{local minimiser} if some $\varepsilon>0$ makes it optimal for
+\[
+ \inf_{x\in\mathcal F}f_0(x)
+ \quad\text{subject to }\|x-\widetilde x\|_2^2
+       =\sum_{k=1}^d(x_k-\widetilde x_k)^2\le\varepsilon.
+\]
+This preserves the slides' squared-distance convention: the ball's radius is $\sqrt\varepsilon$. Equivalently, require $f_0(\widetilde x)\le f_0(x)$ for every sufficiently close feasible $x$.
+\item Every global minimiser is local, but the reverse need not hold. In a non-convex problem, an iterative method can enter a local basin rather than find the best feasible point. Neural-network optimisation typically cannot promise a global solution.
+\item At a differentiable \emph{interior unconstrained} local optimum, $\nabla f_0(\widetilde x)=0\in\mathbb R^d$. Proof: for each coordinate direction $e_k$, $t\mapsto f_0(\widetilde x+te_k)$ has a local minimum at zero, so its derivative there is zero. This holds for every $k$.
+  \begin{itemize}
+  \item Stationarity is necessary, not sufficient: $-x^2$ has a stationary maximum at zero, while $x^3$ has a stationary point that is neither a minimum nor maximum. A saddle point rises in some directions and falls in others, e.g. $x_1^2-x_2^2$ at $(0,0)$.
+  \item Boundary optima need not have zero gradient: the preceding constrained parabola is minimised at $2$, where $f'_0(2)=-1$.
+  \end{itemize}
+\end{itemize}
+\emph{Recap.} A local test compares nearby feasible inputs only. A global test compares all feasible inputs; a zero derivative alone supplies neither comparison.
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture4_sol.pdf}}{physical PDF pp.14--15, 27, 38}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_1.txt}}{transcript lines 174--244}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_2.txt}}{transcript lines 127--174, 728--740}
+
+\subsubsection{Derivative information and computational cost}
+\label{lec:orders}
+\begin{itemize}
+\item \textbf{Zeroth order:} function evaluation only, e.g. grid search. \textbf{First order:} function and gradient, e.g. gradient descent. \textbf{Second order:} function, gradient and Hessian, e.g. Newton--Raphson.
+\item For a differentiable scalar objective $f_0:\mathbb R^d\to\mathbb R$,
+\[
+ \nabla f_0(x)=\begin{pmatrix}\partial f_0/\partial x_1\\\vdots\\\partial f_0/\partial x_d\end{pmatrix}\in\mathbb R^{d\times1},\qquad
+ H(x)=\nabla^2f_0(x)
+   =\left[\frac{\partial^2f_0(x)}{\partial x_k\partial x_\ell}\right]_{k,\ell=1}^d\in\mathbb R^{d\times d}.
+\]
+If second partial derivatives are continuous, equality of mixed partials (Schwarz's theorem) makes $H$ symmetric. It then has $d(d+1)/2$ distinct entries, approximately $d^2/2$; the complete matrix still has $d^2$ positions.
+\item More derivative information can reduce iteration counts, but derivatives may not exist and each step can become much more expensive. Counting scalar entries gives $1$, $d$, and approximately $d^2/2$ for function, gradient and symmetric Hessian. These are information/storage counts, not a universal number of independent full objective evaluations: automatic differentiation can reuse computations.
+\item At $d=10^6$, the gradient has $10^6$ entries; the symmetric Hessian has $500{,}000{,}500{,}000$ distinct entries, approximately 500-thousand million. Forming, storing and solving with it can be prohibitive for a single update. This motivates first-order methods and cheaper curvature approximations rather than full dense Newton steps.
+\item Momentum, Nesterov momentum, AdaGrad, RMSProp and Adam are mentioned as further methods, not examinable here. Their detailed algorithms are not part of the supplied lecture. Some use accumulated first-order information to improve updates; they are not all literal Hessian approximations.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture4_sol.pdf}}{physical PDF p.18}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_1.txt}}{transcript lines 245--352}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_2.txt}}{transcript lines 175--238}
+
+\subsubsection{Grid search: evaluate candidates and retain the best}
+\label{lec:grid}
+\begin{center}\includegraphics[width=.70\linewidth]{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-4-20261106T104612Z/lecture/figures/grid.png}\end{center}
+\begin{itemize}
+\item Choose feasible candidates $x_1^G,\ldots,x_{n_G}^G\in\mathcal F$, on a regular/adaptive grid or by random sampling, then choose
+\[
+ g^*\in\operatorname*{arg\,min}_{g\in\{1,\ldots,n_G\}}f_0(x_g^G),
+ \qquad x_{g^*}^G\text{ as the numerical solution}.
+\]
+In the illustration, the second grid point has the lowest sampled objective; it is close to, but not necessarily exactly at, the global minimiser.
+\item A finer covering can improve accuracy for a sufficiently regular objective, but increases evaluations. A grid with $q$ coordinates on each of $d$ axes has $q^d$ points: $q=10$ gives $10,100,1000$ points in one, two and three dimensions. This is the curse of dimensionality.
+\item Grid search is practical mainly for low-dimensional problems (often one to three, sometimes four dimensions), especially where derivatives are unavailable. It is not a viable general way of training a million-parameter model. Adaptive candidate placement and simulated annealing are mentioned but not developed; theoretical global convergence of some annealing schemes does not make them fast in practice.
+\end{itemize}
+\sourceinfo{The slides also show a dimensionality illustration attributed to Figure 5.9 of the Deep Learning book. Its counting principle is preserved natively above; the plot of candidate choices is retained. The spoken percentage for the prevalence of grid search is an informal estimate, not an empirical guarantee.}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture4_sol.pdf}}{physical PDF pp.20--21}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_1.txt}}{transcript lines 353--418}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_2.txt}}{transcript lines 239--282}
+
+\paragraph{Practice: grid search.}\label{lec:q-grid}
+Consider the objective function $f_0(x)=x^3-4x^2+x$.
+\begin{itemize}
+\item Consider the grid $-2,-1,0,1,2$.
+\item Evaluate $f_0$ on these grid points.
+\item Which grid point minimises $f_0$?
+\end{itemize}
+\paragraph{Supplied written and spoken answer.}
+\[
+\begin{array}{c|rrrrr}
+x&-2&-1&0&1&2\\\hline
+f_0(x)&-8-16-2&-1-4-1&0&1-4+1&8-16+2\\
+      &-26&-6&0&-2&-6
+\end{array}
+\]
+The best grid point is $x=-2$, with value $-26$. It is also the true minimiser \emph{on $[-2,2]$}, but not on $\mathbb R$: the cubic is unbounded below as $x\to-\infty$. Thus the global-minimum statement requires the interval restriction. This example happens to have zero grid error; a finite grid does not generally locate an exact continuous optimum.
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture4_sol.pdf}}{physical PDF pp.23--24}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_1.txt}}{transcript lines 419--460}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_2.txt}}{transcript lines 283--326}
+
+\subsubsection{Gradient descent: follow a local linear approximation}
+\label{lec:gd}
+\begin{center}\includegraphics[width=.70\linewidth]{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-4-20261106T104612Z/lecture/figures/log-tangent.png}\end{center}
+\begin{itemize}
+\item Differentiability at $x_0$ gives the first-order Taylor expansion
+\begin{align*}
+ f_0(x)&=f_0(x_0)+\nabla f_0(x_0)^{\mathsf T}(x-x_0)+r(x-x_0),\\
+ \lim_{x\to x_0}\frac{r(x-x_0)}{\|x-x_0\|_2}&=0.
+\end{align*}
+For $f_0(x)=\log x$, $x>0$, at $x_0=1$, $f_0(1)=0$, $f'_0(1)=1$, so the tangent is $x-1$. The remainder is $\log x-(x-1)$; it is small relative to $|x-1|$ nearby, not uniformly small far from $1$.
+\item Write $v=\nabla f_0(x_0)\ne0$. Under the Euclidean displacement restriction $\|h\|_2\le\delta$, $\delta>0$, Cauchy--Schwarz gives
+\[
+ -\delta\|v\|_2\le v^{\mathsf T}h\le\delta\|v\|_2.
+\]
+The extrema are attained by $h=\mp\delta v/\|v\|_2$. Consequently
+\begin{align*}
+ x_{\rm tangent,max}&=x_0+\frac{\delta}{\|\nabla f_0(x_0)\|_2}\nabla f_0(x_0),\\
+ x_{\rm tangent,min}&=x_0-\frac{\delta}{\|\nabla f_0(x_0)\|_2}\nabla f_0(x_0).
+\end{align*}
+The gradient points towards steepest \emph{ascent}; its negative points towards steepest \emph{descent}. These formulae optimise the tangent, not necessarily the actual nonlinear objective. If $v=0$, every allowed displacement has the same linearised value; normalisation is undefined. Other displacement norms generally give other steepest directions.
+\end{itemize}
+\emph{Recap.} Among equally short Euclidean moves, moving opposite the gradient reduces the linear approximation most. Small steps make that approximation trustworthy for the real function.
+\begin{center}\includegraphics[width=.52\linewidth]{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-4-20261106T104612Z/lecture/figures/gd-contours.png}\end{center}
+\begin{itemize}
+\item Choose a starting point $x_0\in\mathbb R^d$ and non-negative learning rates $(\alpha_i)_{i\ge0}$; recursively compute
+\[
+ x_{i+1}=x_i-\alpha_i\nabla f_0(x_i),\qquad i=0,1,2,\ldots.
+\]
+The gradient is normal to regular level sets: if a curve $c(t)$ lies in a level set, differentiating $f_0(c(t))$ gives $\nabla f_0(c(t))^{\mathsf T}c'(t)=0$. Hence the contour illustration crosses contours orthogonally at each starting point; finite update segments need not be normal to every contour they cross.
+\item Initialisation, computing the gradient and choosing the learning-rate schedule are the three practical decisions. A small rate tends to keep the Taylor remainder small but can make progress slow; a large rate can overshoot, increase loss or diverge.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture4_sol.pdf}}{physical PDF pp.27--30}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_1.txt}}{transcript lines 461--594}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_2.txt}}{transcript lines 327--428}
+
+\paragraph{Learning-rate rules, normalisation and monitoring.}\label{lec:rates}
+\begin{itemize}
+\item \textbf{Constant:} $\alpha_i=\alpha$, with $0.01$ a common illustrative starting choice, not a universally safe value. Units, curvature and gradient scale matter.
+\item \textbf{Diminishing:} use positive rates satisfying
+\[
+ \sum_{i=1}^\infty\alpha_i=\infty,\qquad
+ \sum_{i=1}^\infty\alpha_i^2<\infty.
+\]
+For example $\alpha_i=1/i$, $i\ge1$ (or $1/(i+1)$ when indexing from zero): the harmonic series diverges but $\sum_{i=1}^{\infty}i^{-2}=\pi^2/6$. More generally $c/(i+1)^p$ works for $c>0$, $1/2<p\le1$. The first condition prevents finite total travel; the second controls accumulated squared steps. Convergence also requires objective/gradient and, for stochastic methods, noise assumptions; these two sums alone do not guarantee a minimiser.
+\item \textbf{Exact line search:}
+\[
+ \alpha_i\in\operatorname*{arg\,min}_{\alpha\ge0}
+ f_0\bigl(x_i-\alpha\nabla f_0(x_i)\bigr).
+\]
+It is a one-dimensional optimisation even for high-dimensional $x$. A grid in $\alpha$ can approximate it, but repeated function evaluations can be too costly. The argmin may be empty if the infimum along the ray is not attained.
+\item \textbf{Backtracking:} start with a large trial rate and reduce until the objective declines. Sufficient-decrease rules such as Armijo--Goldstein are mentioned as not examinable. At a non-stationary differentiable point, a sufficiently small positive step along $-\nabla f_0$ decreases the objective because its directional derivative is $-\|\nabla f_0\|_2^2<0$.
+\item \textbf{Normalised gradient:} for nonzero gradient use
+\[
+ x_{i+1}=x_i-\alpha_i\frac{\nabla f_0(x_i)}{\|\nabla f_0(x_i)\|_2}.
+\]
+It preserves direction and sets the Euclidean step length to $\alpha_i$, rather than $\alpha_i\|\nabla f_0(x_i)\|_2$. It can prevent large-gradient leaps, but does not prevent all overshooting or ensure convergence; stop or define an explicit zero-gradient rule. Common practice combines constant-rate phases with later reductions.
+\item \textbf{Monitor progress:} periodically log objective values, iterates and gradient norms. Function values are not required to compute the basic GD update, but are essential diagnostics for an expensive run. Compare successive values rather than judging an isolated loss as large or small; an increasing deterministic loss can indicate excessive steps, while a flat trace can indicate slow progress or stationarity. Decreasing loss alone does not prove proximity to a global optimum.
+\end{itemize}
+\paragraph{Supplementary intuition: the ``devil's swing''.}
+For $f(x)=\tfrac a2x^2$ with $a>0$, constant-rate GD gives $x_{i+1}=(1-a\alpha)x_i$. It converges to zero exactly when $|1-a\alpha|<1$, i.e. $0<\alpha<2/a$. If $1<a\alpha<2$, signs alternate but magnitudes shrink; if $a\alpha>2$, both signs and magnitudes alternate with growing amplitude. The controlling quantity is rate times curvature, not distance from the minimum alone. For diminishing rates on this quadratic, eventually small rates can recover from a large finite transient; one must not infer permanent divergence merely from a few initial swings.
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture4_sol.pdf}}{physical PDF p.30}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_1.txt}}{transcript lines 595--666, 698--726}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_2.txt}}{transcript lines 429--500, 622--692}
+
+\paragraph{Practice: gradient descent.}\label{lec:q-gd}
+Consider $f_0(x)=x^3-4x^2+x$.
+\begin{itemize}
+\item Start at $x_0=1$.
+\item Use decreasing step size $s_i=1/(6i+2)$.
+\item Evaluate the function at $x_0$.
+\item Evaluate the derivative at $x_0$.
+\item Take a GD step to compute $x_1$.
+\item Evaluate the function at $x_1$.
+\item Evaluate the derivative at $x_1$.
+\item Take a GD step to compute $x_2$.
+\item Evaluate the function at $x_2$.
+\end{itemize}
+\paragraph{Supplied written and spoken answer.}
+The derivative is $f'_0(x)=3x^2-8x+1$, and $s_0=1/2$, $s_1=1/8$. Thus
+\begin{align*}
+ f_0(x_0)&=f_0(1)=1-4+1=-2,& f'_0(x_0)&=3-8+1=-4,\\
+ x_1&=1-\tfrac12(-4)=3,&f_0(x_1)&=27-36+3=-6,\\
+ f'_0(x_1)&=27-24+1=4,&x_2&=3-\tfrac18(4)=\tfrac52,\\
+ f_0(x_2)&=\tfrac{125}{8}-4\tfrac{25}{4}+\tfrac52
+           =-\tfrac{55}{8}=-6.875.
+\end{align*}
+\begin{center}\includegraphics[width=.84\linewidth]{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-4-20261106T104612Z/lecture/figures/gd-worked.png}\end{center}
+The objective decreases in both steps. The first step crosses the local minimiser: the derivative changes from negative to positive, so the second move reverses direction. The second step crosses back slightly. Neither crossing prevents a decrease. In higher dimensions, overshooting can differ by direction; recomputing the full gradient handles the next direction automatically.
+\begin{align*}
+ f'_0(x)=0
+ &\iff x=\frac{8\pm\sqrt{64-12}}6=\frac{8\pm\sqrt{52}}6,\\
+ f''_0(x)&=6x-8.
+\end{align*}
+The larger root, approximately $2.5352$, is a local minimiser ($f''_0>0$); the smaller, approximately $0.1315$, is a local maximiser ($f''_0<0$). This is an unconstrained calculation: $x_1=3$ is allowed, unlike the earlier grid's interval.
+\begin{center}\includegraphics[width=.76\linewidth]{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-4-20261106T104612Z/lecture/figures/cubic-global.png}\end{center}
+The cubic tends to $-\infty$ as $x\to-\infty$, so it has no global minimiser on $\mathbb R$. Starting sufficiently far to the left sends descent leftwards rather than towards the positive local minimum. Starting point and learning-rate choices therefore matter. Two favourable updates are not a proof of convergence of the infinite sequence.
+\emph{Recap.} The verified values $-2,-6,-6.875$ show progress towards a local valley, not a global optimum; in this example no global optimum exists.
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture4_sol.pdf}}{physical PDF pp.32--35}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_1.txt}}{transcript lines 667--816}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_2.txt}}{transcript lines 501--621, 693--727}
+
+\subsubsection{Newton--Raphson: linearise the gradient}
+\label{lec:newton}
+\begin{itemize}
+\item Seek a root of $\nabla f_0$, rather than a root of $f_0$. With twice differentiable $f_0$, the first-order expansion of its gradient is
+\[
+ \nabla f_0(x)=\nabla f_0(x_i)+H(x_i)(x-x_i)+r_i(x-x_i),
+ \qquad \frac{\|r_i(h)\|_2}{\|h\|_2}\longrightarrow0.
+\]
+There is \emph{no factor $1/2$} here: that factor belongs to the quadratic term in the scalar function's second-order Taylor expansion. Set the approximate gradient to zero:
+\begin{align*}
+ 0&=\nabla f_0(x_i)+H(x_i)(x_{i+1}-x_i),\\
+ x_{i+1}&=x_i-H(x_i)^{-1}\nabla f_0(x_i),\qquad i=0,1,2,\ldots.
+\end{align*}
+The inverse requires a non-singular $d\times d$ Hessian. In implementation, solve $H(x_i)p_i=-\nabla f_0(x_i)$ and set $x_{i+1}=x_i+p_i$ rather than explicitly forming the inverse.
+\item Newton uses a matrix-valued curvature adjustment in place of GD's $\alpha_iI_d$. This accounts for different curvature in different directions; it is a local quadratic-model benchmark, not a universally optimal step for arbitrary objectives. An indefinite Hessian can yield a non-descent direction; singular Hessians make the formula undefined. Newton can converge to a maximum or saddle.
+\end{itemize}
+\begin{center}\includegraphics[width=.62\linewidth]{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-4-20261106T104612Z/lecture/figures/newton-root.png}\end{center}
+\begin{itemize}
+\item In the illustration, regard the blue curve as a one-dimensional derivative. A tangent's root supplies the next point; successive tangents put the third point very close to the true root. This illustrates root finding, not a universal three-step guarantee.
+\end{itemize}
+\sourceinfo{Original Newton illustration: Wikimedia user Hastati, CC-BY-SA-3.0, as attributed on the supplied slide; cropped without altering the plot.}
+\paragraph{Supplementary precision: local quadratic convergence.}
+Let $x^*$ be a stationary point, and suppose the Hessian is Lipschitz with constant $K$ near $x^*$, non-singular there, and $\|H(x)^{-1}\|_{\rm op}\le M$ in a sufficiently small neighbourhood. For $e_i=x_i-x^*$, the fundamental theorem of calculus gives
+\begin{align*}
+ \nabla f_0(x_i)&=\int_0^1H(x^*+t e_i)e_i\,dt,\\
+ e_{i+1}&=H(x_i)^{-1}\int_0^1[H(x_i)-H(x^*+t e_i)]e_i\,dt,\\
+ \|e_{i+1}\|_2&\le M K\int_0^1(1-t)\|e_i\|_2^2\,dt
+                  =\frac{MK}{2}\|e_i\|_2^2.
+\end{align*}
+Choose $x_0$ sufficiently close that the bound keeps subsequent iterates in that neighbourhood and contracts the error. This proves local quadratic convergence under the stated assumptions. An error $0.01$ can become of order $(0.01)^2=0.0001$, up to the problem-dependent constant; quadratic is not merely ``twice as fast''. Linear convergence means $\|e_{i+1}\|\le q\|e_i\|$ eventually for some $0<q<1$. GD has that behaviour for, for example, suitable smooth strongly convex objectives and rates, not every differentiable objective.
+\emph{Recap.} Newton cancels the linear part of the gradient error, leaving a second-order error nearby. This speed is local and depends on a well-behaved, invertible Hessian.
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture4_sol.pdf}}{physical PDF pp.38--39}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_1.txt}}{transcript lines 817--866}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_2.txt}}{transcript lines 728--784}
+
+\paragraph{Practice: Newton--Raphson.}\label{lec:q-newton}
+Consider $f_0(x)=3(x-4)^2+2$.
+\begin{itemize}
+\item Start at $x_0=2$.
+\item Evaluate the function at $x_0$.
+\item Evaluate the derivative at $x_0$.
+\item Evaluate the second derivative at $x_0$.
+\item Take a NR step to compute $x_1$.
+\end{itemize}
+\paragraph{Supplied written and spoken answer.}
+\begin{align*}
+ f_0(2)&=3(2-4)^2+2=14,\\
+ f'_0(x)&=6(x-4),&f'_0(2)&=-12,\\
+ f''_0(x)&=6,&f''_0(2)&=6,\\
+ x_1&=2-\frac{-12}{6}=4,&f_0(4)&=2,\quad f'_0(4)=0.
+\end{align*}
+The positive second derivative and quadratic form show that $4$ is the unique global minimiser. From \emph{any} starting point $z$, $z-6(z-4)/6=4$; the alternative-starting-point extension gives the same answer.
+\paragraph{Supplementary generalisation and necessary restriction.}
+For $f(x)=\tfrac12x^{\mathsf T}Ax+b^{\mathsf T}x+c$, $A=A^{\mathsf T}\succ0$, Newton gives
+\[
+ x_1=x_0-A^{-1}(Ax_0+b)=-A^{-1}b.
+\]
+The gradient is affine, so its linear approximation is exact. Positive definiteness makes the stationary point the unique minimiser. An invertible \emph{indefinite} quadratic also reaches its stationary point in one step, but that point need not be a minimum. A singular quadratic has no inverse-Hessian update. For OLS, the one-step statement therefore requires full column rank (or a separately specified singular-system method).
+\emph{Recap.} One-step success is exactness of the quadratic model, not a guarantee for every nonlinear function or every quadratic Hessian.
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture4_sol.pdf}}{physical PDF pp.41--42}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_1.txt}}{transcript lines 867--947}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_2.txt}}{transcript lines 785--906}
+\sourceinfo{During the second transcript's break, lines 890--900 clarify a previous supervised-learning point: even at a fixed test input $x^*$, a fitted predictor $\widehat f(x^*)$ remains random through the random training data. Conditioning on the test input alone does not remove training-sample variation. The surrounding break conversation is not additional optimisation theory.}
+
+\subsubsection{Convex sets and convex functions}
+\label{lec:convex}
+\begin{center}\includegraphics[width=.85\linewidth]{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-4-20261106T104612Z/lecture/figures/convex-sets.png}\end{center}
+\begin{itemize}
+\item $S\subseteq\mathbb R^d$ is \emph{convex} when
+\[
+ \lambda x+(1-\lambda)y\in S
+ \quad\text{for all }x,y\in S,\quad\lambda\in[0,1].
+\]
+The entire segment joining any two points must lie in the set. A filled disc is convex; a doughnut-shaped region with a hole is not. Some pairs inside the doughnut have admissible segments, but one counterexample disproves the universal requirement.
+\end{itemize}
+\begin{center}\includegraphics[width=.85\linewidth]{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-4-20261106T104612Z/lecture/figures/convex-functions.png}\end{center}
+\begin{itemize}
+\item On a convex domain $S\subseteq\mathbb R^d$, $f:S\to\mathbb R$ is \emph{convex} if
+\[
+ f(\lambda x+(1-\lambda)y)\le\lambda f(x)+(1-\lambda)f(y)
+ \quad\text{for all }x,y\in S,\quad\lambda\in[0,1].
+\]
+The graph is below its chords. It is \emph{concave} if $-f$ is convex, equivalently
+\[
+ f(\lambda x+(1-\lambda)y)\ge\lambda f(x)+(1-\lambda)f(y)
+ \quad(x,y\in S,\ \lambda\in[0,1]).
+\]
+A single chord lying below a purportedly convex graph refutes convexity. Convexity on one small part of the domain is not enough.
+\item On an interval, a twice differentiable function is convex iff $f''\ge0$ throughout its interior; concavity corresponds to $f''\le0$. At included endpoints, take continuous extension where appropriate. In multiple dimensions, replace $f''\ge0$ by positive semidefiniteness of $H(x)$ on an open convex domain: $v^{\mathsf T}H(x)v\ge0$ for every $v\in\mathbb R^d$. It is not enough for each matrix entry to be non-negative.
+\end{itemize}
+\paragraph{Supplementary justification of the derivative test.}
+For a twice differentiable $f$ on an interval, convexity implies non-negative central second differences and, on taking the limit, $f''(x)\ge0$. Conversely, $f''\ge0$ makes $f'$ non-decreasing by the mean value theorem. For $a<z<b$, the mean value theorem on $[a,z]$ and $[z,b]$ then gives
+\[
+ \frac{f(z)-f(a)}{z-a}\le\frac{f(b)-f(z)}{b-z},
+ \qquad
+ f(z)\le\frac{b-z}{b-a}f(a)+\frac{z-a}{b-a}f(b).
+\]
+This is the convexity inequality. Along any line in $\mathbb R^d$, the second derivative is $v^{\mathsf T}H(x)v$, giving the multidimensional version under the stated smoothness/domain assumptions. Apply the same argument to $-f$ for concavity.
+\emph{Recap.} Non-negative curvature makes slopes increase, so no chord can fall below the graph.
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture4_sol.pdf}}{physical PDF pp.47--50}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_1.txt}}{transcript lines 948--1012}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_2.txt}}{transcript lines 907--988}
+
+\paragraph{Practice: convex sets and functions.}\label{lec:q-convex}
+\begin{itemize}
+\item Are the following sets convex?
+  \begin{enumerate}
+  \item $[-1,3]$;
+  \item $[-1,0]\cup[1,2]$;
+  \item $\{(x,y)\in\mathbb R^2:x^2+y^2\le1\}$.
+  \end{enumerate}
+\item Are the following functions convex/concave?
+  \begin{enumerate}
+  \item $f(x)=3x-4$ on $\mathbb R$;
+  \item $f(x)=x^2$ on $\mathbb R$;
+  \item $f(x)=\sin x$ on $\mathbb R$;
+  \item $f(x)=\exp x$ on $\mathbb R$;
+  \item $f(x)=\sqrt x$ on $[0,\infty)$.
+  \end{enumerate}
+\end{itemize}
+A twice differentiable function on an interval is convex iff its second derivative is non-negative, and concave iff its second derivative is non-positive.
+\paragraph{Supplied written and spoken answer.}
+\begin{itemize}
+\item \textbf{Sets:}
+  \begin{enumerate}
+  \item The interval is convex: a weighted average of two numbers in $[-1,3]$ stays between them.
+  \item The disconnected union is not convex: $0,1$ belong, but $\tfrac12(0)+\tfrac12(1)=\tfrac12$ does not.
+  \item The unit disc is convex. For $a,b\in\mathbb R^2$ with $\|a\|_2,\|b\|_2\le1$ and $\lambda\in[0,1]$,
+  \[
+  \|\lambda a+(1-\lambda)b\|_2\le\lambda\|a\|_2+(1-\lambda)\|b\|_2\le1.
+  \]
+  The triangle inequality therefore keeps every convex combination inside the disc.
+  \end{enumerate}
+\item \textbf{Functions:}
+  \begin{enumerate}
+  \item $3x-4$ is both convex and concave: $f''=0$. More precisely, these are \emph{affine} functions ($ax+b$), not only linear maps through the origin.
+  \item $x^2$ is convex, not concave on $\mathbb R$, since $f''=2>0$.
+  \item $\sin x$ is neither on $\mathbb R$: $f''=-\sin x$ changes sign.
+  \item $e^x$ is convex, not concave, since $f''=e^x>0$.
+  \item $\sqrt x$ is concave, not convex: for $x>0$, $f''(x)=-\tfrac14x^{-3/2}<0$. Continuity at zero extends the concavity inequality to $[0,\infty)$ even though the derivative there is not finite.
+  \end{enumerate}
+\end{itemize}
+\emph{Recap.} Use one missing midpoint to disprove set convexity; use curvature over the \emph{whole specified domain} to classify a smooth function.
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture4_sol.pdf}}{physical PDF pp.50--51}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_1.txt}}{transcript lines 1013--1070}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_2.txt}}{transcript lines 989--1054}
+
+\subsubsection{Why convex optimisation is special}
+\label{lec:convex-problem}
+\begin{itemize}
+\item The canonical problem \eqref{eq:canonical} is a \emph{convex problem} if $f_0,f_1,\ldots,f_m$ are convex (on their common convex domain). Two consequences are:
+  \begin{enumerate}
+  \item the feasible set is convex;
+  \item every local minimiser is a global minimiser, so every attained local minimum value equals the global minimum value.
+  \end{enumerate}
+\item Proof of the first claim: for feasible $x,y$ and $\lambda\in[0,1]$, each constraint satisfies
+\[
+ f_j(\lambda x+(1-\lambda)y)
+ \le\lambda f_j(x)+(1-\lambda)f_j(y)\le0,\qquad j=1,\ldots,m.
+\]
+Thus the segment is feasible. The second claim's complete proof is in the optional appendix below.
+\item Convexity does not itself guarantee that a minimiser exists or that an arbitrary algorithm/rate converges. A linear objective can be unbounded below, while $e^x$ has an unattained infimum. Rather, \emph{if} an appropriate algorithm reaches a local minimiser of a convex problem, that minimiser is global. Strict convexity means $f_0(tx+(1-t)y)<tf_0(x)+(1-t)f_0(y)$ for distinct $x,y$ and $0<t<1$. It gives at most one minimiser: two distinct minimisers would have a feasible midpoint with strictly smaller value, a contradiction. It still does not establish existence.
+\end{itemize}
+\begin{center}\includegraphics[width=.60\linewidth]{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-4-20261106T104612Z/lecture/figures/convex-surface.png}\end{center}
+\begin{itemize}
+\item The two-input bowl $f:\mathbb R^2\to\mathbb R$, $f(x,y)=x^2+y^2$, has
+\[
+ \nabla f(x,y)=\begin{pmatrix}2x\\2y\end{pmatrix},\qquad
+ H(x,y)=\begin{pmatrix}2&0\\0&2\end{pmatrix}=2I_2\succ0.
+\]
+The gradient is a two-component vector, not the scalar $2x+2y$. The graph needs two input axes plus an output height (also encoded by colour). Its unique local/global minimiser is $(0,0)$, value zero.
+\end{itemize}
+\begin{center}\includegraphics[width=.60\linewidth]{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-4-20261106T104612Z/lecture/figures/nonconvex-surface.png}\end{center}
+\begin{itemize}
+\item The contrasting surface $f(x,y)=\sin x\cos y+0.1(x^2+y^2)$ is non-convex and has multiple valleys; a chord between valleys can lie below the intervening graph. Supplementary derivatives make the curvature check explicit:
+\[
+ \nabla f=\begin{pmatrix}\cos x\cos y+0.2x\\-\sin x\sin y+0.2y\end{pmatrix},\qquad
+ H=\begin{pmatrix}0.2-\sin x\cos y&-\cos x\sin y\\-\cos x\sin y&0.2-\sin x\cos y\end{pmatrix}.
+\]
+At $(\pi/2,0)$, $H=-0.8I_2$, so it cannot be convex on $\mathbb R^2$. The illustration is not an exhaustive catalogue of its stationary points.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture4_sol.pdf}}{physical PDF pp.53--56}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_1.txt}}{transcript lines 1071--1106}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_2.txt}}{transcript lines 1055--1156}
+
+\subsubsection{Lagrangians, primal and dual problems}
+\label{lec:dual}
+\begin{itemize}
+\item An unconstrained GD step from a feasible point can violate constraints. The Lagrangian provides a systematic bridge between the constrained \emph{primal} problem and optimisation over multipliers:
+\[
+ L(x,\lambda)=f_0(x)+\sum_{j=1}^m\lambda_j f_j(x),\qquad
+ (x,\lambda)\in\mathbb R^d\times\mathbb R_+^m,
+ \quad \mathbb R_+^m=\{\lambda\in\mathbb R^m:\lambda_j\ge0\ \forall j\}.
+\]
+The multipliers are unknowns to determine, not given coefficients; hold them fixed when minimising in $x$.
+\item For each fixed $x$, maximise over non-negative multipliers:
+\[
+ \sup_{\lambda\in\mathbb R_+^m}L(x,\lambda)=
+ \begin{cases}f_0(x),&x\in\mathcal F,\\+\infty,&x\notin\mathcal F.\end{cases}
+\]
+Proof: if all constraints are non-positive, every penalty is non-positive and $\lambda=0$ attains $f_0(x)$ (other multipliers can tie on binding constraints). If some $f_k(x)>0$, taking $\lambda_k\to\infty$, with the others zero, makes $L\to+\infty$. Infinity is a limiting supremum, not an admissible finite multiplier.
+\item Hence the primal optimal value and the dual problem are
+\begin{align*}
+ f^*&=\inf_{x\in\mathbb R^d}\sup_{\lambda\in\mathbb R_+^m}L(x,\lambda),\\
+ g(\lambda)&:=\inf_{x\in\mathbb R^d}L(x,\lambda),\qquad
+ g:\mathbb R_+^m\to\mathbb R\cup\{-\infty\},\\
+ g^*&:=\sup_{\lambda\in\mathbb R_+^m}g(\lambda)
+       =\sup_{\lambda\in\mathbb R_+^m}\inf_{x\in\mathbb R^d}L(x,\lambda).
+\end{align*}
+The dual reverses the infimum and supremum. The two orders are not generally interchangeable. Solving the inner problem for $g$ removes $x$; the outer maximisation then chooses the best fixed multiplier.
+\end{itemize}
+\emph{Recap.} In the primal min--max formulation the multiplier can respond to each infeasible input with an arbitrarily large penalty. The dual fixes the multiplier first, so it may provide only a lower bound rather than an identical optimum.
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture4_sol.pdf}}{physical PDF p.58}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_1.txt}}{transcript lines 1107--1208}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_2.txt}}{transcript lines 1157--1296}
+
+\paragraph{Practice: dual function.}\label{lec:q-dual}
+Consider the primal problem
+\[
+ \min_{x\in\mathbb R}x^2\quad\text{subject to }1-x\le0.
+\]
+\begin{enumerate}
+\item Solve the primal problem.
+\item Compute the dual function.
+\item Solve the dual problem.
+\end{enumerate}
+\paragraph{Supplied written and spoken answer.}
+\begin{enumerate}
+\item The feasible set is $[1,\infty)$. Since $x^2$ increases on this interval, $x^*=1$, $f^*=1$.
+\item For fixed $\lambda\ge0$,
+\begin{align*}
+ L(x,\lambda)&=x^2+\lambda(1-x)
+   =(x-\lambda/2)^2+\lambda-\lambda^2/4,\\
+ \partial_x L&=2x-\lambda=0\iff x(\lambda)=\lambda/2,\\
+ g(\lambda)&=\inf_{x\in\mathbb R}L(x,\lambda)
+ =\lambda^2/4+\lambda(1-\lambda/2)=\lambda-\lambda^2/4.
+\end{align*}
+The infimum is over all real $x$, not over primal-feasible $x\ge1$.
+\item Solve $\sup_{\lambda\ge0}\{\lambda-\lambda^2/4\}$. Its derivative is $1-\lambda/2$ and second derivative $-1/2$, so the maximiser is $\lambda^*=2\ge0$, with $g^*=1=f^*$. Alternatively, $g(\lambda)=\lambda(1-\lambda/4)$ has roots $0$ and $4$; symmetry puts its downward-opening parabola's apex at $2$. Recover $x(2)=1$.
+\end{enumerate}
+\emph{Recap.} Minimise in $x$ keeping $\lambda$ fixed, substitute the resulting $x(\lambda)$, then \emph{maximise} in non-negative $\lambda$. In this example the two optimal values agree.
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture4_sol.pdf}}{physical PDF pp.60--61}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_1.txt}}{transcript lines 1209--1272}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_2.txt}}{transcript lines 1297--1422}
+
+\paragraph{Dual concavity, weak duality and the gap.}\label{lec:weak-duality}
+\begin{itemize}
+\item \textbf{Concavity, even for a non-convex primal.} For $\lambda,\mu\in\mathbb R_+^m$ and $t\in[0,1]$, linearity in the multipliers gives
+\begin{align*}
+ g(t\lambda+(1-t)\mu)
+ &=\inf_{x\in\mathbb R^d}\{tL(x,\lambda)+(1-t)L(x,\mu)\}\\
+ &\ge t\inf_{x\in\mathbb R^d}L(x,\lambda)
+        +(1-t)\inf_{x\in\mathbb R^d}L(x,\mu)\\
+ &=tg(\lambda)+(1-t)g(\mu).
+\end{align*}
+Use the extended-real interpretation where necessary; on the effective domain $g> -\infty$ this is the ordinary concavity inequality. The infimum of affine functions of $\lambda$ is concave.
+\item \textbf{Weak duality.} For feasible $x$ and $\lambda\ge0$,
+\[
+ g(\lambda)=\inf_{z\in\mathbb R^d}L(z,\lambda)
+       \le L(x,\lambda)\le f_0(x).
+\]
+Taking the infimum over feasible $x$ and then supremum over $\lambda\ge0$ gives $g(\lambda)\le f^*$ and $g^*\le f^*$. For finite values, the non-negative number $f^*-g^*$ is the \emph{duality gap}; zero gap is \emph{strong duality}. Avoid subtracting infinities.
+\item For any computed feasible $\bar x$ and dual-feasible $\bar\lambda$ with finite $g(\bar\lambda)$,
+\[
+ g(\bar\lambda)\le g^*\le f^*\le f_0(\bar x),\qquad
+ 0\le f_0(\bar x)-f^*\le f_0(\bar x)-g(\bar\lambda).
+\]
+A small computable primal--dual gap certifies near-optimality, unlike a decreasing loss trace alone.
+\item The dual retains a sign restriction $\lambda\ge0$; it is \emph{not fully unconstrained}. Concavity does not imply differentiability, attainment or automatic convergence of unconstrained GD/Newton. A method must respect the non-negative orthant, the effective domain and the available derivatives (for example by projection or a justified constrained method).
+\end{itemize}
+\emph{Recap.} Every feasible multiplier gives a lower bound. Maximising this bound is always a concave optimisation problem, but it equals the primal optimum only under additional conditions or direct verification.
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture4_sol.pdf}}{physical PDF p.63}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_1.txt}}{transcript lines 1273--1302}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_2.txt}}{transcript lines 1423--1446}
+
+\subsubsection{Slater's condition and strong duality}
+\label{lec:slater}
+\begin{itemize}
+\item For the convex, finite-valued canonical problem on $\mathbb R^d$, \emph{Slater's condition} is the existence of a \emph{single} $\bar x\in\mathbb R^d$ such that
+\[
+ f_j(\bar x)<0\qquad\text{for every }j=1,\ldots,m.
+\]
+All inequalities must be strict at the same point. A boundary feasible point is not enough; ``strictly less than or equal'' is not the condition. With a nontrivial intrinsic domain, the appropriate relative-interior qualification is also needed.
+\item \textbf{Theorem.} Convexity plus Slater's condition implies strong duality. With finite primal optimum, these standard finite-dimensional assumptions also ensure existence of a dual optimal multiplier; a primal minimiser still needs to exist before there is an optimal input to recover. Slater is sufficient, not necessary.
+\end{itemize}
+\paragraph{Supplementary proof for the stated finite-valued setting.}
+Assume $f^*\in\mathbb R$ and all $f_j$ are finite convex functions on $\mathbb R^d$. Define the open convex upper set
+\[
+ C=\{(u,t)\in\mathbb R^m\times\mathbb R:
+       \exists x\in\mathbb R^d,\ f_j(x)<u_j\ (j=1,\ldots,m),\ f_0(x)<t\}.
+\]
+Convexity follows by mixing witnessing inputs and using convexity of each function; openness follows from the strict inequalities. The point $(0,f^*)$ is not in $C$, since a witness would be feasible with objective below its infimum. The separating-hyperplane theorem supplies a nonzero $(a,b)$ such that
+\[
+ a^{\mathsf T}u+bt\ge b f^*\quad\text{for every }(u,t)\in C.
+\]
+Here $a\ge0$, $b\ge0$: otherwise increasing the corresponding coordinate of the upper set without bound violates separation. Taking $u_j\downarrow f_j(x)$ and $t\downarrow f_0(x)$ yields
+\[
+ \sum_{j=1}^ma_jf_j(x)+b f_0(x)\ge b f^*\qquad\text{for all }x.
+\]
+If $b=0$, then $a\ne0$, and at a Slater point $\bar x$ the left side is strictly negative, a contradiction. Thus $b>0$. Set $\lambda^*=a/b\ge0$ to obtain $L(x,\lambda^*)\ge f^*$ for every $x$, hence $g(\lambda^*)\ge f^*$. Weak duality forces $g(\lambda^*)=g^*=f^*$.
+\emph{Supplementary intuition.} A separating hyperplane is a flat boundary that places a convex set on one side and an excluded point on the other. Its coefficients become non-negative constraint prices. Strict feasibility prevents the objective's coefficient from vanishing, so these prices are finite after normalisation.
+\emph{Recap.} Separation creates a weighted objective bounded below by the primal optimum; strict feasibility makes the weights usable as Lagrange multipliers. Weak duality then forces equality.
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture4_sol.pdf}}{physical PDF p.64}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_1.txt}}{transcript lines 1303--1318}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_2.txt}}{transcript lines 1447--1460}
+
+\paragraph{Practice: Slater's condition.}\label{lec:q-slater}
+Consider the primal problem
+\[
+ \min_{x\in\mathbb R}x^2\quad\text{subject to }1-x\le0.
+\]
+\begin{enumerate}
+\item Does Slater's condition hold?
+\item Does strong duality hold?
+\end{enumerate}
+\paragraph{Supplied written and spoken answer.}
+\begin{enumerate}
+\item Yes: $x=2$ gives $1-2=-1<0$. Any $x>1$ works, including the spoken choices $3$ and $5$. By contrast $x=0$ is infeasible ($1-0=1>0$), while $x=1$ is feasible but not strictly feasible ($1-1=0$).
+\item Yes: $f_0(x)=x^2$ and the affine $f_1(x)=1-x$ are convex. Slater's condition therefore implies strong duality. Direct calculation already gave $f^*=g^*=1$.
+\end{enumerate}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture4_sol.pdf}}{physical PDF pp.66--67}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_1.txt}}{transcript lines 1319--1354}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_2.txt}}{transcript lines 1461--1490}
+
+\subsubsection{KKT conditions: a certificate of optimality}
+\label{lec:kkt}
+\begin{itemize}
+\item For differentiable functions, a pair $(x,\lambda)\in\mathbb R^d\times\mathbb R^m$ satisfies KKT if
+\begin{align*}
+ \text{stationarity:}\quad&0=\nabla_xL(x,\lambda)
+  =\nabla f_0(x)+\sum_{j=1}^m\lambda_j\nabla f_j(x),\\
+ \text{primal feasibility:}\quad&x\in\mathcal F,\\
+ \text{dual feasibility:}\quad&\lambda_j\ge0,\qquad j=1,\ldots,m,\\
+ \text{complementary slackness:}\quad&\lambda_jf_j(x)=0,\qquad j=1,\ldots,m.
+\end{align*}
+There are $d$ stationarity equalities and $m$ complementary-slackness equalities for $d+m$ scalar unknowns. Counting is a solving aid, not a guarantee of independence, uniqueness or solvability.
+\item For each constraint:
+  \begin{itemize}
+  \item $f_j(x)<0$ forces $\lambda_j=0$;
+  \item $\lambda_j>0$ forces $f_j(x)=0$;
+  \item $f_j(x)=0$ does \emph{not} force $\lambda_j>0$: both may be zero.
+  \end{itemize}
+To solve, enumerate possible active constraints/zero multipliers, solve the resulting equations, then check all feasibility and sign requirements. Reject negative multipliers even if the other equations hold.
+\item \textbf{Sufficiency for convex differentiable problems.} Any KKT pair $(x^*,\lambda^*)$ is primal and dual optimal and establishes strong duality.
+\item \textbf{Necessity with attainment.} If strong duality holds \emph{and the dual optimum is attained}, any primal minimiser $x^*$ can be paired with a dual optimiser $\lambda^*$ to satisfy KKT. Convexity plus Slater and a finite attained primal optimum are sufficient conditions. Equality of optimal values alone is not sufficient to guarantee an optimal multiplier.
+\end{itemize}
+\paragraph{Proof of sufficiency.}
+A differentiable convex function $h$ obeys $h(y)\ge h(x)+\nabla h(x)^{\mathsf T}(y-x)$: apply convexity to $x+t(y-x)$, rearrange, divide by $t>0$ and let $t\downarrow0$. Since $\lambda^*\ge0$, $L(\cdot,\lambda^*)$ is convex; stationarity therefore gives $L(z,\lambda^*)\ge L(x^*,\lambda^*)$ for every $z$. Complementary slackness gives $L(x^*,\lambda^*)=f_0(x^*)$. Thus
+\[
+ g(\lambda^*)=L(x^*,\lambda^*)=f_0(x^*),\qquad
+ g(\lambda^*)\le g^*\le f^*\le f_0(x^*).
+\]
+All quantities are equal: both optima are attained and there is no gap.
+\paragraph{Proof of necessity under dual attainment.}
+For primal and dual optimisers with finite common value,
+\[
+ f^*=g(\lambda^*)\le L(x^*,\lambda^*)\le f_0(x^*)=f^*.
+\]
+Equality means $x^*$ minimises the differentiable Lagrangian over $\mathbb R^d$, hence $\nabla_xL=0$. It also means $\sum_{j=1}^m\lambda_j^*f_j(x^*)=0$. Each summand is non-positive, so every summand is zero. Primal and dual feasibility already hold, giving all four conditions.
+\emph{Recap.} Stationarity minimises a convex Lagrangian; complementary slackness removes the penalty at the candidate solution. Matching the lower bound and feasible objective certifies global optimality.
+\paragraph{Supplementary counterexample: why the attainment qualification matters.}
+Consider $\min_{x\in\mathbb R}x$ subject to $x^2\le0$. The only feasible point is $x^*=0$, with $f^*=0$. For $\lambda>0$,
+\[
+ g(\lambda)=\inf_{x\in\mathbb R}(x+\lambda x^2)=-\frac1{4\lambda},\qquad
+ g(0)=-\infty.
+\]
+Thus $g^*=0=f^*$ as $\lambda\to\infty$, but no finite multiplier attains it. Stationarity at $x^*=0$ would require $1+2\lambda\cdot0=0$, which is impossible. The functions are convex and differentiable; strict feasibility fails. This directly repairs the unqualified necessity statement without weakening the valid sufficiency result.
+\sourceinfo{The slides' KKT necessity statement omits dual attainment (or a constraint qualification such as Slater). That omission is consequential, so the corrected scope and counterexample remain in both editions.}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture4_sol.pdf}}{physical PDF pp.69--70}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_1.txt}}{transcript lines 1355--1424}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_2.txt}}{transcript lines 1491--1588}
+
+\subsubsection{Interpreting Lagrange multipliers}
+\label{lec:envelope}
+\begin{itemize}
+\item Relax the constraints to $f_j(x)\le b_j$ and define the optimal-value function
+\[
+ v(b)=\inf_{x\in\mathbb R^d}\{f_0(x):f_j(x)\le b_j,\ j=1,\ldots,m\}.
+\]
+A positive $b_j$ relaxes constraint $j$. Under the regularity needed for a differentiable value function and valid optimal multipliers,
+\[
+ \frac{\partial v}{\partial b_j}(0)=-\lambda_j^*.
+\]
+Thus $\lambda_j^*$ measures the \emph{marginal decrease} in the minimum objective per unit relaxation of constraint $j$, in objective units per constraint unit. This is a local derivative, not generally an exact finite one-unit saving.
+\item \textbf{Supplementary derivation and non-smooth qualification.} If $g(\lambda^*)=v(0)$, then for every $b$,
+\[
+ v(b)\ge g(\lambda^*)-(\lambda^*)^{\mathsf T}b
+        =v(0)-(\lambda^*)^{\mathsf T}b.
+\]
+Indeed every $b$-feasible $x$ satisfies $f_0(x)\ge L(x,\lambda^*)-(\lambda^*)^{\mathsf T}b\ge g(\lambda^*)-(\lambda^*)^{\mathsf T}b$. This supporting inequality says $-\lambda^*$ is a subgradient of the convex value function. A subgradient is the slope of a supporting affine lower bound; if $v$ is differentiable it must equal the gradient. Otherwise it gives sensitivity bounds, not a uniquely defined ordinary derivative.
+\item A slack constraint has zero multiplier at a KKT point. A binding constraint can also have zero multiplier: binding and positive marginal value are different statements.
+\end{itemize}
+\emph{Recap.} Multipliers are shadow prices of relaxing constraints. The sign is negative for the derivative of a minimised value, because relaxation cannot make the best attainable objective worse.
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture4_sol.pdf}}{physical PDF p.71}
+
+\paragraph{Practice: KKT conditions.}\label{lec:q-kkt}
+Consider the primal problem
+\[
+ \min_{x_1,x_2\in\mathbb R}(x_1-1)^2+(x_2-3)^2
+ \quad\text{subject to}\quad
+ \begin{cases}-x_1\le0,\\x_1+x_2-3\le0.\end{cases}
+\]
+\begin{enumerate}
+\item Is the problem convex?
+\item Does strong duality hold?
+\item Write down the Lagrangian.
+\item Write down the KKT conditions.
+\item Can you find a KKT pair with $\lambda_1=0$ and $\lambda_2<0$?
+\item Can you find a KKT pair with $\lambda_1>0$ and $\lambda_2>0$?
+\item Can you find a KKT pair with $\lambda_1=0$ and $\lambda_2>0$?
+\item Interpret the Lagrange multipliers for the KKT point you found.
+\end{enumerate}
+\paragraph{Supplied written answer, corroborated by the available spoken working.}
+\begin{enumerate}
+\item Yes. The objective is a sum of convex quadratics, with Hessian $2I_2\succ0$; both constraints are affine and hence convex.
+\item Yes. At $(1,1)$ both constraints equal $-1<0$. Slater's condition and convexity imply strong duality.
+\item The Lagrangian is
+\[
+ L(x,\lambda)=(x_1-1)^2+(x_2-3)^2-\lambda_1x_1+\lambda_2(x_1+x_2-3).
+\]
+\item All four conditions are
+\begin{align*}
+ 2(x_1-1)-\lambda_1+\lambda_2&=0,&2(x_2-3)+\lambda_2&=0,\\
+ x_1&\ge0,&x_1+x_2&\le3,\\
+ \lambda_1&\ge0,&\lambda_2&\ge0,\\
+ \lambda_1x_1&=0,&\lambda_2(x_1+x_2-3)&=0.
+\end{align*}
+The first complementary product can be written $-\lambda_1x_1=0$ equivalently.
+\item No. $\lambda_2<0$ violates dual feasibility immediately; there is no need to solve any equations.
+\item No. Positive $\lambda_1$ forces $x_1=0$; positive $\lambda_2$ forces $x_1+x_2=3$, so $x_2=3$. The second stationarity equation then yields $\lambda_2=0$, contradicting $\lambda_2>0$.
+\item Yes. Positive $\lambda_2$ forces $x_1+x_2=3$. With $\lambda_1=0$, stationarity gives
+\begin{align*}
+ 2(x_1-1)&=-\lambda_2=2(x_2-3),\\
+ x_2&=x_1+2,\qquad 2x_1+2=3,\\
+ x^*&=(1/2,5/2),\qquad\lambda^*=(0,1).
+\end{align*}
+Verification: the constraint values are $-1/2$ and $0$, both multipliers are non-negative, both complementary products vanish, and both stationarity equations equal zero. KKT sufficiency gives the global optimum
+\[
+ f^*=(1/2-1)^2+(5/2-3)^2=1/4+1/4=1/2.
+\]
+Strict convexity makes the primal minimiser unique. Geometrically, the unconstrained minimiser $(1,3)$ violates the sum constraint; $(1/2,5/2)$ is its nearest feasible point on the line $x_1+x_2=3$.
+\item $\lambda_1^*=0$: marginally relaxing the first constraint has zero objective benefit. $\lambda_2^*=1$: a marginal relaxation of the sum constraint decreases the minimum objective at rate one per unit relaxation. It is not an exact one-unit finite decrease.
+\end{enumerate}
+\paragraph{Supplementary finite-change check.}
+Relax only the second constraint to $x_1+x_2\le3+b$. For $-1<b<1$, the first constraint stays slack and the second binds; projection gives
+\[
+ x^*(b)=\left(\frac{1+b}{2},\frac{5+b}{2}\right),\qquad
+ v(b)=\frac{(1-b)^2}{2},\qquad v'(0)=-1=-\lambda_2^*.
+\]
+A full unit relaxation reaches $(1,3)$ and reduces the value by $1/2$, not $1$. This separates the derivative interpretation from an incorrect finite-change interpretation.
+\emph{Recap.} Complementary slackness supplies candidate active constraints; solving stationarity is only part of the job. Checking every sign and feasibility condition turns a candidate into a valid global certificate.
+\sourceinfo{The negative-multiplier case in question 5 is intentional, not a typographical error. The first delivery initially changes it verbally, then recognises the intended dual-feasibility check (lines 1470--1490 and 1542--1552). Its transcript ends during the final feasibility check; the complete supplied written solution supplies the remaining verified details, including question 8. Both deliveries postpone multiplier interpretation to a later meeting, but the supplied slide and written answer are included here without claiming they were already explained aloud.}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture4_sol.pdf}}{physical PDF pp.73--75}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_1.txt}}{transcript lines 1425--1583}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_2.txt}}{transcript lines 1589--1758}
+
+\subsubsection{Optional, non-examinable appendix: grid accuracy and convexity proof}
+\label{lec:appendix}
+The following two topics are explicitly non-examinable appendix material. They explain why the methods work; they are distinct from the core practice requirements.
+\paragraph{Lipschitz continuity and an $\varepsilon$-covering grid.}
+\begin{itemize}
+\item A function $f_0:\mathcal F\to\mathbb R$ is Lipschitz with constant $L\ge0$ if
+\[
+ |f_0(x)-f_0(y)|\le L\|x-y\|\qquad\text{for all }x,y\in\mathcal F.
+\]
+This bounds how steeply objective values can change. The norm used must be the same in the grid's distance bound.
+\item Choose feasible grid points $x_1^G,\ldots,x_{n_G}^G$ satisfying
+\[
+ \min_{g\in\{1,\ldots,n_G\}}\|x-x_g^G\|\le\varepsilon
+ \quad\text{for every }x\in\mathcal F,
+ \qquad
+ g^*\in\operatorname*{arg\,min}_{g\in\{1,\ldots,n_G\}}f_0(x_g^G).
+\]
+For every attained minimiser $x^*$,
+\[
+ 0\le f_0(x_{g^*}^G)-f_0(x^*)
+       =|f_0(x^*)-f_0(x_{g^*}^G)|\le L\varepsilon.
+\]
+\end{itemize}
+\paragraph{Complete proof.}
+By the covering property, choose $\bar g$ such that $\|x^*-x_{\bar g}^G\|\le\varepsilon$. Feasibility of the grid, optimality of $x^*$ and the best-grid definition give
+\[
+ f_0(x^*)\le f_0(x_{g^*}^G)\le f_0(x_{\bar g}^G)
+             \le f_0(x^*)+L\|x_{\bar g}^G-x^*\|
+             \le f_0(x^*)+L\varepsilon.
+\]
+Subtract $f_0(x^*)$ to obtain the bound. For fixed dimension and norm, covering $[0,1]^d$ to distance $\varepsilon$ requires on the order of $\varepsilon^{-d}$ points. For a Euclidean rectangular grid, coordinate spacing of order $\varepsilon/\sqrt d$ suffices; dimension-dependent constants are suppressed in the order notation.
+\emph{Recap.} The optimum has a nearby grid neighbour; Lipschitz continuity bounds that neighbour's loss, and the best grid point cannot be worse than the neighbour. Smaller grid radius and flatter objectives give a tighter bound, at an exponential-in-dimension sampling cost.
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture4_sol.pdf}}{physical PDF pp.79--80}
+
+\paragraph{Practice: grid search and Lipschitz constants.}\label{lec:q-lipschitz}
+Consider again $f_0(x)=x^3-4x^2+x$ and the grid $-2,-1,0,1,2$.
+\begin{itemize}
+\item Is $f_0$ Lipschitz continuous on $[-2,2]$?
+\item If so, what is the best Lipschitz constant you can find?
+\item How far can $f_0(x_{g^*}^G)$ be at most from $f_0(x^*)$ if $x^*$ is in $[-2,2]$?
+\end{itemize}
+\paragraph{Supplied written answer, with the sharpness argument made explicit.}
+The continuous derivative $f'_0(x)=3x^2-8x+1$ is bounded on the compact interval. By the mean value theorem,
+\[
+ |f_0(x)-f_0(y)|\le\max_{z\in[-2,2]}|f'_0(z)|\,|x-y|\qquad(x,y\in[-2,2]).
+\]
+The derivative is a convex parabola with its minimum at $z=4/3$; its endpoint values and minimum are
+\[
+ f'_0(-2)=29,\qquad f'_0(4/3)=-13/3,\qquad f'_0(2)=-3.
+\]
+Thus $L=29$ works and is the best constant: right-hand secant slopes approaching $-2$ approach $f'_0(-2)=29$, so no smaller global Lipschitz constant can bound every pair.
+Every interval point is within $\varepsilon=1/2$ of the grid, giving
+\[
+ |f_0(x_{g^*}^G)-f_0(x^*)|\le L\varepsilon=29/2=14.5.
+\]
+The two stationary points are approximately $0.1315$ (local maximum) and $2.5352$ (local minimum outside this interval). Comparing the endpoints and the interior stationary point shows that the interval minimiser is $-2$, which is itself on the grid. The actual error is therefore zero. The bound is conservative because it uses only a uniform slope limit and covering radius, not this cubic's full shape.
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture4_sol.pdf}}{physical PDF pp.82--83}
+
+\paragraph{Complete proof: a local minimiser of a convex problem is global.}
+Let $\mathcal F\subseteq\mathbb R^d$ be convex and $f_0:\mathcal F\to\mathbb R$ convex. Suppose $x^*\in\mathcal F$ is a local minimiser. Take arbitrary $x\in\mathcal F$. If $x=x^*$ there is nothing to prove. Otherwise choose $0<\lambda\le1$ sufficiently small that
+\[
+ z_\lambda=\lambda x+(1-\lambda)x^*,\qquad
+ \|z_\lambda-x^*\|_2=\lambda\|x-x^*\|_2
+\]
+is within the local-minimum neighbourhood. Feasible-set convexity gives $z_\lambda\in\mathcal F$; local optimality and objective convexity give
+\begin{align*}
+ f_0(x^*)&\le f_0(z_\lambda)
+       \le\lambda f_0(x)+(1-\lambda)f_0(x^*),\\
+ \lambda f_0(x^*)&\le\lambda f_0(x),\\
+ f_0(x^*)&\le f_0(x).
+\end{align*}
+The final step divides by the strictly positive $\lambda$. Since $x$ was arbitrary, $x^*$ is a global minimiser. This proof needs no differentiability and permits boundary and non-unique minimisers.
+\emph{Recap.} If a better feasible point existed anywhere, convexity would produce better points arbitrarily close to the purported local minimum. Local optimality rules that out.
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture4_sol.pdf}}{physical PDF p.85}
+\sourceinfo{The appendix also points to Deep Learning, sections 8.3 and 8.5, for Momentum, Nesterov momentum, AdaGrad, RMSProp, Adam and refinements of GD/SGD. These are reading references, not additional supplied algorithm derivations. The slide's claim about a particular commercial model's optimiser is not independently documented by these materials and is not needed for study. Repeated outlines, course plans, decorative ``How do you know you know?''/``Now you know!'' images and blank Notes sheets are accounted for in coverage.json rather than appended as slides. The course plan allows revision/mock examination to become an eleventh session if delivery is slower than expected; this is a planning caveat, not confirmation of a particular timetable.}
+
+\subsubsection{Midterm preparation guidance retained from the recording}
+\label{lec:midterm}
+\begin{itemize}
+\item The spoken format is a 90-minute examination worth 30\% of the module grade: closed book, no internet, no calculators; answer all three questions. Points are printed beside questions. Relative expressions such as ``next Friday'' are not converted into a verified calendar date here.
+\item The first topic group is \emph{supervised learning}: losses and risks, Bayes rules, $k$-nearest neighbours, training/test errors, sample splitting, cross-validation, bias/variance, underfitting and overfitting. The second is optimisation: convexity, strong duality, Lagrangians, KKT and interpreting multipliers. Mock exams are not an exhaustive list of examinable material; lectures and problem sets determine the wider scope.
+\item The coding question is described as 20 points and short basic Python code to read and interpret (roughly 10--15 lines, possibly 20), using basic constructs such as loops, conditional blocks, powers/addition and operations on the NumPy cheat sheet. The cheat sheet is a study resource, not permission to bring it into the closed-book exam. The stated purpose of the code will be supplied to orient the midterm question; the transcript ends during examples of such purposes.
+\item Read later subparts even if an earlier one is difficult. Within a nested group, one subpart may depend on another; a different Roman-numbered group may still be independently answerable. State an assumed intermediate answer and continue where appropriate. Allocate time by marks and reserve about five minutes to check that nothing was missed. Correct answers receive their allocated marks without grading on a curve.
+\item Expect questions somewhat harder than the in-class practice but easier than problem sets. Use one mock to learn the format; reserve at least one for a full 90-minute attempt without consulting solutions. Recognising a worked solution is not the same as producing it independently. Delayed release of solutions is intended to encourage genuine attempts rather than memorisation or overfitting to the mocks.
+\end{itemize}
+\sourceinfo{The automatic transcript's marks passage is internally inconsistent: it says 45 points for the first question and later ``45 plus 45 gives you 80 points'', then 20 for coding. This cannot be accepted as an authoritative marks allocation. No exact division of the two non-coding questions or time-per-question table is inferred. The same passage calls the previous two weeks ``unsupervised'' despite listing supervised-learning topics. These discrepancies and the truncation are preserved in review-gaps.json. The recording mentions two mocks and a Friday 3 p.m. solution release; those resources and their actual availability are not part of this lecture corpus.}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_2.txt}}{transcript lines 1759--1917}
+
+\section{Tutorial 4: Problem Set 3 and classroom practice (29 October 2026)}
+
+\label{tutorial:4}
+
+\begin{itemize}
+
+\item \reviewflag{Teaching date follows the staged event folder; no independent timetable was supplied.}
+
+\item \reviewflag{Supplied PS3 PDFs say EFDS 2025 although the event folder is in 2026.}
+
+\end{itemize}
+
+\subsection{Nearest neighbours: prediction, validation and dimensionality}
+\sourceinfo{Native reconstruction of Problem Set 3 and its supplied solutions, not recovered original TeX. Both PDFs say EFDS 2025 and ``Discussed in week 4''. Authors: Jonas Lieber (Department of Economics \& Public Policy, Imperial College London; \nolinkurl{j.lieber@imperial.ac.uk}) and Rishindra Melanathuru (Department of Mathematics, Imperial College London; \nolinkurl{venkata.melanathuru19@imperial.ac.uk}). The folder date 29 October 2026 is provisional, not a verified timetable date. The supplied classroom PDF contains ten actual questions, not ten inferred answer keys. Its zero response/pin totals are not correct-answer indicators.}
+
+% PAIR PS3-1
+\Needspace{28\baselineskip}
+\subsubsection{Nearest-neighbour regression by hand}
+% QUESTION PS3-1
+\textbf{Problem 1.} Consider the training data
+\[
+(X,Y)=\{(0.5,1),(1,0),(2,1.5),(3,4),(4,3),(5,2),(5.5,3.5)\}.
+\]
+Solve the following question by hand. You can use code to verify your solution.
+\begin{enumerate}
+\item Plot the 1-NN regression line for $x\in[0,6]$.
+\item Plot the 2-NN regression line for $x\in[0,6]$.
+\item Plot the 4-NN regression line for $x\in[0,6]$.
+\item Compare how the smoothness of the regression function changes with $k$. How many discontinuities are there as a function of $k$?
+\end{enumerate}
+
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/ps3.pdf}}{physical PDF p.1}
+
+\Needspace{8\baselineskip}
+% ANSWER PS3-1
+\noindent\textbf{Supplied written official answer.}\par
+\sourceinfo{The supplied heading reads ``Solution 1. k-means. The actual question and all three supplied plots concern nearest-neighbour regression, not k-means.}
+\Needspace{15\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Original supplied Figure 1: 1-Nearest Neighbor Regression Line}\par
+
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/PS3_sol.pdf}}{physical PDF p.1}
+\begin{center}\includegraphics[width=.64\linewidth]{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-4-20261106T104612Z/tutorial/figures/official-knn-1.png}\par\end{center}
+\end{minipage}
+
+\Needspace{15\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Original supplied Figure 2: 2-Nearest Neighbor Regression Line}\par
+
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/PS3_sol.pdf}}{physical PDF p.2}
+\begin{center}\includegraphics[width=.64\linewidth]{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-4-20261106T104612Z/tutorial/figures/official-knn-2.png}\par\end{center}
+\end{minipage}
+
+\Needspace{15\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Original supplied Figure 3: 4-Nearest Neighbor Regression Line}\par
+
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/PS3_sol.pdf}}{physical PDF p.2}
+\begin{center}\includegraphics[width=.64\linewidth]{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-4-20261106T104612Z/tutorial/figures/official-knn-3.png}\par\end{center}
+\end{minipage}
+
+As we can see, the 1-NN regression line has 7 locally constant parts, so 6 jumps. The 2-NN regression line has 6 locally constant parts, so 5 jumps. The 4-NN regression line has 4 locally constant parts, so 3 jumps. Intuitively, we see here how 1-NN has a higher capacity than 4-NN: 1-NN can choose 7 levels and 4-NN can only choose 4. But 4-NN has more data points to take the averages over for each constant level so that the level averages should approximate the true expectation over that interval more closely.
+
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/PS3_sol.pdf}}{physical PDF p.1}
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/PS3_sol.pdf}}{physical PDF p.2}
+\paragraph{Supplementary check — not an official solution.}
+For ordered inputs $x_1<\cdots<x_7$, the $k$ closest points are consecutive. A switch from window $i,\ldots,i+k-1$ to $i+1,\ldots,i+k$ occurs at $(x_i+x_{i+k})/2$. The fitted level is the mean of that window's responses.
+\begin{center}\begin{tabular}{cll}\toprule
+$k$ & Switch locations & Successive fitted levels\\\midrule
+1 & $.75,1.5,2.5,3.5,4.5,5.25$ & $1,0,1.5,4,3,2,3.5$\\
+2 & $1.25,2,3,4,4.75$ & $.5,.75,2.75,3.5,2.5,2.75$\\
+4 & $2.25,3,3.75$ & $1.625,2.125,2.625,3.125$\\\bottomrule
+\end{tabular}\end{center}
+At an exact distance tie, a stated tie rule is needed to specify the value at the switch itself; the one-sided limits and jump counts are unchanged. For these data the count is $7-k$, $1\leq k\leq7$. In general $n-k$ is an upper bound: adjacent window averages can coincide. Increasing $k$ reduces the number of steps here; it does not make the function continuous. The original plots agree with these levels and switches.
+
+% ENDPAIR PS3-1
+
+% PAIR PS3-2
+\Needspace{12\baselineskip}
+\subsubsection{Training error, test risk and Bayes risk}
+% QUESTION PS3-2
+\textbf{Problem 2.} Consider the joint distribution $P_{X,Y}=P_{Y\mid X}P_X$ where $P_X$ has the linear density $f_X(x)=2x$ on $[0,1]$ and $Y$ is binary with
+\[
+P[Y=1\mid X=x]=\frac34\sqrt{x},\qquad x\in[0,1].
+\]
+Consider the following sample dataset with 8 observations.
+\begin{center}\begin{tabular}{c*{8}{c}}\toprule
+$X$ & 0.05 & 0.15 & 0.25 & 0.35 & 0.50 & 0.65 & 0.80 & 0.90\\
+$Y$ & 0 & 1 & 0 & 0 & 1 & 0 & 1 & 1\\\bottomrule
+\end{tabular}\end{center}
+\begin{enumerate}
+\item Compute the training error of the 1-NN classifier for 0-1 loss estimated with this data.
+\item Compute the training error of the 7-NN classifier for 0-1 loss estimated with this data.
+\item Compute the test error of the 1-NN classifier for 0-1 loss estimated with this data.
+\item Compute the test error of the 7-NN classifier for 0-1 loss estimated with this data.
+\item Estimate the test error for each of the above classifiers using leave-one-out evaluation on the training sample, under 0-1 loss.
+\item Bonus: Derive the Bayes classifier for this model and its Bayes risk.
+\item Interpret the results in the context of lecture 3.
+\end{enumerate}
+
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/ps3.pdf}}{physical PDF p.2}
+
+\Needspace{8\baselineskip}
+% ANSWER PS3-2
+\noindent\textbf{Supplied written official answer.}\par
+\textbf{Solution 2. Training Error vs Test Error for k-NN and Bayes Classifier}
+
+1-NN predicts as follows
+\[
+f^1(x)=\begin{cases}
+0&\text{if }x\in S_0:=\bigl([0,0.1]\cup[0.2,0.425]\cup[0.575,0.725]\bigr),\\
+1&\text{if }x\in S_1:=\bigl((0.1,0.2)\cup(0.425,0.575)\cup(0.725,1]\bigr).
+\end{cases}
+\]
+7-NN predicts as follows
+\[f^7(x)=\begin{cases}0&\text{if }x\leq0.475,\\1&\text{if }x>0.475.\end{cases}\]
+\begin{enumerate}
+\item The training error of 1-NN is 0.
+\item The training error of 7-NN is $2/8$ (The observations with $X=0.15$ and $X=0.65$ are misclassified.).
+\item The test error of 1-NN is, with the Law of Total Probability
+\begin{align*}
+P[Y\ne f^1(X)]&=P[Y\ne f^1(X)\ \&\ X\in S_1]+P[Y\ne f^1(X)\ \&\ X\in S_0]\\
+&=P[Y=0\ \&\ X\in S_1]+P[Y=1\ \&\ X\in S_0]\\
+&=\int_{S_1}(1-P[Y=1\mid X=x])f_X(x)\,dx+\int_{S_0}P[Y=1\mid X=x]f_X(x)\,dx\\
+&=\int_{S_1}\left[1-\frac34\sqrt{x}\right]2x\,dx+\int_{S_0}\frac34\sqrt{x}\,2x\,dx\\
+&=\int_{S_1}\left[2x-\frac32x^{3/2}\right]dx+\int_{S_0}\frac32x^{3/2}\,dx\\
+&=\left[\left(x^2-\frac35x^{5/2}\right)\right]_{S_1}+\left[\frac35x^{5/2}\right]_{S_0}\\
+&=\left[x^2-\frac35x^{5/2}\right]_{x=0.1}^{0.2}+\left[x^2-\frac35x^{5/2}\right]_{x=0.425}^{0.575}+\left[x^2-\frac35x^{5/2}\right]_{x=0.725}^{1.0}\\
+&\quad+\left[\frac35x^{5/2}\right]_{x=0}^{0.1}+\left[\frac35x^{5/2}\right]_{x=0.2}^{0.425}+\left[\frac35x^{5/2}\right]_{x=0.575}^{0.725}\\
+&\approx0.0211+0.07023+0.14291+0.00190+0.05992+0.11811\approx0.41423.
+\end{align*}
+\item We can apply the same logic to 7-NN.
+\begin{align*}
+P[Y\ne f^7(X)]&=P[Y\ne f^7(X)\ \&\ X\leq0.475]+P[Y\ne f^7(X)\ \&\ X>0.475]\\
+&=P[Y\ne0\ \&\ X\leq0.475]+P[Y\ne1\ \&\ X>0.475]\\
+&=P[Y=1\ \&\ X\leq0.475]+P[Y=0\ \&\ X>0.475]\\
+&=\int_0^{0.475}P[Y=1\mid X=x]f_X(x)\,dx+\int_{0.475}^1(1-P[Y=1\mid X=x])f_X(x)\,dx\\
+&=\int_0^{0.475}\frac34\sqrt{x}\,(2x)\,dx+\int_{0.475}^1\left(1-\frac34\sqrt{x}\right)(2x)\,dx\\
+&=\int_0^{0.475}\frac32x^{3/2}\,dx+\int_{0.475}^1\left(2x-\frac32x^{3/2}\right)dx\\
+&=\left[\frac35x^{5/2}\right]_{x=0}^{0.475}+\left[x^2-\frac35x^{5/2}\right]_{x=0.475}^{1}\\
+&=\frac35(0.475)^{5/2}+\left[(1)^2-\frac35(1)^{5/2}\right]-\left[(0.475)^2-\frac35(0.475)^{5/2}\right]\\
+&\approx0.36098.
+\end{align*}
+\item Let's first consider 7-NN. In total, the dataset has 4 0's and 4 1's. If we take out a point for testing purposes, the other 7 will vote for the opposing class so that the LOO estimate for the test error is 7/7=1. For 1-NN, 0.05, 0.15, 0.5, 0.65 are misclassified. For 0.25, one can debate, one can argue either for a mistake or not, depending on how the tie is broken. Suppose that it's classified correctly. Then the LOO estimate for the test error is 4/8. 5/8 is also possible, depending on how the tie is broken.
+\item Bonus: The Bayes classifier is
+\[f^*(x)=\begin{cases}0,&\text{if }x\leq\frac49,\\1,&\text{if }x>\frac49.\end{cases}\]
+Using the same logic as above, the Bayes risk is
+\begin{align*}
+P[Y\ne f^*(X)]&=P[Y=1,X\leq\tfrac49]+P[Y=0,X>\tfrac49]\\
+&=\int_0^{4/9}P[Y=1\mid X=x]f_X(x)\,dx+\int_{4/9}^1(1-P[Y=1\mid X=x])f_X(x)\,dx\\
+&=\int_0^{4/9}\frac34\sqrt{x}\,(2x)\,dx+\int_{4/9}^1\left(1-\frac34\sqrt{x}\right)(2x)\,dx\\
+&=\int_0^{4/9}\frac32x^{3/2}\,dx+\int_{4/9}^1\left(2x-\frac32x^{3/2}\right)dx=\frac{146}{405}\approx0.36.
+\end{align*}
+\item The test error of 1-NN is $\sim0.4$, much higher than its test error of 0. The LOO error estimate is way off for 1-NN, but at least we see how it is not 0. For 7-NN, the training error is below its test error. The LOO estimate for the test error is not too far off. The Bayes-classifier has the lowest risk, as expected. Since its error is 36\%, this is a pretty difficult testing problem. There is a lot of noise in the data. The test error if 7-NN is surprisingly close to the Bayes risk. We cannot get around all the noise in this example.
+\end{enumerate}
+
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/PS3_sol.pdf}}{physical PDF p.3}
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/PS3_sol.pdf}}{physical PDF p.4}
+\paragraph{Supplementary verification and corrections — not an official solution.}
+\begin{itemize}
+\item The supplied 7-NN training-error count and named errors are correct: $.15$ and $.65$. For $x<.475$, excluding the farthest input $.90$ leaves four zeros and three ones; for $x>.475$, excluding $.05$ leaves three zeros and four ones. The printed threshold therefore agrees with direct voting.
+\item The LOO 7-NN rate is $8/8=1$, not the printed denominator $7/7$, although the final value agrees. Each of eight held-out points faces all seven other labels, whose majority is its opposite.
+\item For LOO 1-NN, distance ties occur at $.15$ and $.25$. Both neighbours of $.15$ have label 0, so its error is unavoidable. At $.25$ the candidates have labels 1 and 0, giving overall $5/8$ or $4/8$. The supplied two possibilities are correct. Floating-point round-off must not silently choose a mathematical tie rule.
+\item In item 7, ``its test error of 0'' should read ``its training error of 0''. The assertion that the 7-NN LOO estimate is ``not too far off'' is not supported numerically: $1$ differs from $0.36098$ by about $0.63902$.
+\end{itemize}
+For fixed fitted classifier $g:[0,1]\to\{0,1\}$ and $\eta(x)=\frac34\sqrt{x}$, the Law of Iterated Expectations gives
+\[
+R(g)=\mathbb E[\mathbf1\{Y\ne g(X)\}]=\mathbb E[\eta(X)\mathbf1\{g(X)=0\}+(1-\eta(X))\mathbf1\{g(X)=1\}].
+\]
+At each fixed input, predicting 0 incurs conditional error $\eta(x)$ and predicting 1 incurs $1-\eta(x)$. Thus choose 1 when $\eta(x)>1/2$, equivalently $\frac34\sqrt{x}>\frac12\iff x>4/9$ on $[0,1]$.
+The antiderivatives above independently give $R(f^1)=0.414220882\ldots$ (the supplied final decimal is slightly rounded differently), $R(f^7)=0.360976560\ldots$ and $R(f^*)=146/405=0.360493827\ldots$. At $x=4/9$, either Bayes label minimises the conditional error; the chosen endpoint convention has no risk effect because $X$ has a density.
+
+\textbf{Plain-language recap.} Training error tests the fitted rule on reused labels; test risk averages fresh-label mistakes over the stated population. Choosing the more likely label at every input gives the smallest possible risk, but cannot remove the randomness in $Y$. LOO is an estimate, not a guarantee of closeness on this eight-point sample.
+
+% ENDPAIR PS3-2
+
+% PAIR PS3-3
+\Needspace{12\baselineskip}
+\subsubsection{Implementing classification and weighted voting}
+% QUESTION PS3-3
+\textbf{Problem 3. Implement k-Nearest Neighbors for Classification}
+
+In this exercise, you’ll implement a basic version of the k-Nearest Neighbors (k-NN) algorithm for classification. Given a dataset of feature-label pairs, your goal is to classify a new data point based on the labels of its nearest neighbors.
+
+You are given a training dataset $(X_i,Y_i)$ for $i=1,\ldots,n$, where:
+\begin{itemize}
+\item Each input $X_i\in\mathbb R^d$ is a $d$-dimensional feature vector.
+\item Each label $Y_i\in\{0,1,\ldots,C-1\}$ is a class label.
+\end{itemize}
+Tasks:
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{Distance Function:} Write a Python function to compute the distance between two vectors $x$ and $\tilde x$ using the Euclidean distance:
+\[d(x,\tilde x)=\sqrt{\sum_{r=1}^d(x_r-\tilde x_r)^2}\]
+(You can later extend this to other $\ell_p$ distances as a bonus.)
+\item \textbf{Nearest Neighbors:} Write a function that, given a new test point $x$, computes its distances to all training points $X_i$, and returns the indices of the $k$ nearest neighbors.
+\item \textbf{Majority Vote:} Using the $k$ closest training points, return the most frequent label among them (i.e., use majority vote).
+\item \textbf{Complete Classifier:} Put everything together into a function:
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true]
+def knn_classify(X_train, Y_train, x_test, k):
+    # Your code here
+    pass
+\end{Verbatim}
+This function should return the predicted label for x\_test.
+\item \textbf{Try It Out:} Create a small 2D dataset with at least 2 classes and a few labeled points (e.g. 10–20). Then test your classifier with several values of $k$ (e.g. 1, 3, 5) and visualize the results.
+\end{enumerate}
+Bonus:
+\begin{itemize}
+\item Add a tie-breaking rule in case of equal votes.
+\item Implement support for weighted voting: give more importance to nearer neighbors.
+\item Extend the distance function to support different $p$-norms.
+\end{itemize}
+
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/ps3.pdf}}{physical PDF p.3}
+
+\Needspace{8\baselineskip}
+% ANSWER PS3-3
+\noindent\textbf{Supplied written official answer.}\par
+\textbf{Solution 3. Implementing k-Nearest Neighbors for Classification}
+
+\textbf{(a) Distance Function (Euclidean)} The Euclidean distance between two vectors $x,\tilde x\in\mathbb R^d$ is defined as:
+\[d(x,\tilde x)=\sqrt{\sum_{r=1}^d(x_r-\tilde x_r)^2}\]
+Python Implementation:
+% CODE sol-p5-1
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true]
+import numpy as np
+
+def euclidean_distance(x, x_tilde):
+    return np.sqrt(np.sum((x - x_tilde)**2))
+\end{Verbatim}
+\textbf{(b) Find Nearest Neighbors} Compute the distance of a test point to each training point and return the indices of the $k$ nearest:
+% CODE sol-p5-2
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true]
+def get_k_nearest_neighbors(X_train, x_test, k):
+    distances = np.linalg.norm(X_train - x_test, axis=1)
+    return np.argsort(distances)[:k]
+\end{Verbatim}
+\textbf{(c) Majority Vote} Count the frequency of class labels among the $k$ nearest neighbors and return the majority:
+% CODE sol-p5-3
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true]
+from collections import Counter
+
+def majority_vote(Y_train, neighbor_indices):
+    labels = Y_train[neighbor_indices]
+    vote_counts = Counter(labels)
+    return vote_counts.most_common(1)[0][0]
+\end{Verbatim}
+\textbf{(d) Complete k-NN Classifier}
+% CODE sol-p5-4
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true]
+def knn_classify(X_train, Y_train, x_test, k):
+    neighbor_ids = get_k_nearest_neighbors(X_train, x_test, k)
+    return majority_vote(Y_train, neighbor_ids)
+\end{Verbatim}
+\textbf{(e) Try It Out} Create a toy dataset and classify a test point for different values of $k$:
+% CODE sol-p6-1
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true]
+import matplotlib.pyplot as plt
+
+# Toy data
+X_train = np.array([[0, 1], [1, 1], [1, 0], [4, 4], [5, 5], [5, 4]])
+Y_train = np.array([0, 0, 0, 1, 1, 1])
+x_test = np.array([2, 2])
+
+for k in [1, 3, 5]:
+    prediction = knn_classify(X_train, Y_train, x_test, k)
+    print(f"k = {k}, predicted class = {prediction}")
+
+# Plotting
+plt.scatter(X_train[:,0], X_train[:,1], c=Y_train, cmap=’coolwarm’, label=’Train’)
+plt.scatter(x_test[0], x_test[1], c=’black’, marker=’x’, s=100, label=’Test’)
+plt.title("k-NN Classification (Try It Out)")
+plt.legend()
+plt.grid(True)
+plt.show()
+\end{Verbatim}
+\textbf{Bonus (Optional Extensions)}
+\begin{itemize}
+\item \textbf{Tie-breaking:} Modify the vote function to resolve ties deterministically (e.g., return the smallest label).
+\item \textbf{Weighted voting:} Use inverse distance weighting:
+\end{itemize}
+% CODE sol-p6-2
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true]
+def weighted_vote(X_train, Y_train, x_test, neighbor_indices):
+    weights = []
+    labels = []
+    for i in neighbor_indices:
+        d = np.linalg.norm(x_test - X_train[i])
+        weights.append(1 / (d + 1e-5))  # Avoid divide by zero
+        labels.append(Y_train[i])
+    label_weights = {}
+    for w, y in zip(weights, labels):
+        label_weights[y] = label_weights.get(y, 0) + w
+    return max(label_weights.items(), key=lambda x: x[1])[0]
+\end{Verbatim}
+\begin{itemize}\item \textbf{Generalized $\ell_p$ norm:}\end{itemize}
+% CODE sol-p6-3
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true]
+def lp_distance(x, x_tilde, p):
+    return np.sum(np.abs(x - x_tilde)**p)**(1/p)
+\end{Verbatim}
+
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/PS3_sol.pdf}}{physical PDF p.5}
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/PS3_sol.pdf}}{physical PDF p.6}
+\paragraph{Supplementary implementation notes — not an official solution.}
+\begin{itemize}
+\item Shapes: training features $X\in\mathbb R^{n\times d}$, labels $Y\in\{0,\ldots,C-1\}^{n}$, query $x\in\mathbb R^d$, and integer $1\leq k\leq n$. Euclidean distance is scalar; the vector of all distances has shape $(n,)$. A valid $\ell_p$ norm requires $p\geq1$; $p=\infty$ uses the maximum absolute coordinate difference.
+\item The supplied toy example has six points, not the suggested 10–20. Its prediction is 0 for $k=1,3,5$: the closest three labels are all 0, and a five-point vote contains three zeros and two ones.
+\item Curly apostrophes in the supplied plotting strings are retained exactly, but are not valid Python string delimiters. Replace them with straight quotes in a separately edited runnable copy, not in the transcription.
+\item \texttt{Counter.most\_common} resolves equal counts by encounter order, not necessarily the smallest label. Distance sorting also needs a deterministic tie rule if reproducibility is required. With multiple classes, the most frequent label is a plurality; it need not exceed half the votes.
+\item The supplied inverse-distance weight uses $1/(d+10^{-5})$; this avoids division by zero but does not give exact matches exclusive priority. An alternative policy is to vote using exact matches only when any exist. Equal total weights still require a tie rule.
+\end{itemize}
+\Needspace{16\baselineskip}
+\noindent\textbf{Supplementary computed toy example — not an official solution.}\par
+\includegraphics[width=\linewidth]{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-4-20261106T104612Z/tutorial/figures/supplementary-toy.png}\par
+Twelve labelled training points satisfy the requested two-class example size. Stars mark three query points; the deterministic predictions for $k=1,3,5$ are recorded in the independent check results.
+
+% ENDPAIR PS3-3
+
+% PAIR PS3-4
+\Needspace{12\baselineskip}
+\subsubsection{Simulating asymmetric label noise}
+% QUESTION PS3-4
+\textbf{Problem 4. Simulating a Noisy Classification Boundary and Exploring k-Nearest Neighbors}
+
+In this question, you’ll simulate a classification problem with a smooth and noisy decision boundary, and apply k-Nearest Neighbors (k-NN) to classify new data points.
+
+\textbf{Background:} Imagine we want to predict whether a customer responds to a marketing campaign. Each customer is described by two features $X_1,X_2\in[0,1]$. The ground truth separating responders and non-responders is given by a smooth function $f(t)$ defined as:
+\[f(t)=\frac13+\frac14\sin(3\pi t)+\frac t4\]
+However, real-world data is noisy. So we simulate uncertainty in the labels using a probabilistic rule.
+
+Tasks:
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{Visualizing the Ground Truth} Plot the function $f(t)$ for $t\in[0,1]$ using Python. Is the function linear or nonlinear? What does its shape suggest about the classification boundary?
+\item \textbf{Simulating Labels with Noise} Define the probability of a customer responding as:
+\[P[Y=1\mid X_1,X_2]=\max(\mathbf1\{X_2<f(X_1)-\alpha\},\alpha)\]
+where $\alpha\in[0,0.5]$ is a noise parameter.
+\begin{itemize}
+\item Explain in words what this rule does.
+\item Why do we use the max function with $\alpha$? What could go wrong without it?
+\end{itemize}
+\item \textbf{Write a Simulation Function} Write a Python function that:
+\begin{itemize}
+\item Accepts inputs $X_1,X_2$ and a parameter $\alpha$,
+\item Computes $P[Y=1\mid X_1,X_2]$,
+\item Simulates a label $Y\in\{0,1\}$ using that probability.
+\end{itemize}
+(Hint: Use \texttt{np.random.binomial} or \texttt{np.random.rand < prob} to draw from a Bernoulli distribution. Why are these equivalent?)
+\item \textbf{Generate Training and Test Sets}
+\begin{itemize}
+\item Generate a training dataset of $n=100$ points. Let each $(X_1,X_2)$ be sampled uniformly from $[0,1]^2$, and simulate labels using the function from (c).
+\item Create a test grid of $200\times200$ points over the same space.
+\end{itemize}
+\item \textbf{Classify with k-NN} Use your k-NN classifier from Q2 with $k=1$ and $k=5$ to classify each point in the test grid based on the training data.
+\item \textbf{Plot the Results} For each value of $k$:
+\begin{itemize}
+\item Show the predicted labels on the test grid (use color and opacity).
+\item Overlay the training points with their true labels (use size or shape to distinguish them).
+\item Optionally, plot the true boundary $f(t)$.
+\end{itemize}
+What differences do you observe between $k=1$ and $k=5$? Which one seems smoother or more accurate?
+\item \textbf{Short Reflection} In your own words, how does increasing $k$ change the behavior of the classifier? How might this relate to ideas of overfitting and underfitting?
+\end{enumerate}
+Optional Bonus:
+\begin{itemize}
+\item Try using other values of $k$, e.g., 3 or 10. Does the decision boundary change meaningfully?
+\item Visualize the classification confidence, e.g., the proportion of neighbors voting for class 1.
+\end{itemize}
+
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/ps3.pdf}}{physical PDF p.4}
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/ps3.pdf}}{physical PDF p.5}
+
+\Needspace{8\baselineskip}
+% ANSWER PS3-4
+\noindent\textbf{Supplied written official answer.}\par
+\textbf{Solution 4. Simulating Classification and Model Complexity}
+
+\textbf{(a) Plotting the function $f(t)$:} We define
+\[f(t)=\frac13+\frac14\sin(3\pi t)+\frac t4,\qquad t\in[0,1]\]
+The function is smooth and nonlinear. It fluctuates due to the sine term and grows gently due to the linear term.
+% CODE sol-p7-1
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true]
+import numpy as np
+import matplotlib.pyplot as plt
+
+t = np.linspace(0, 1, 500)
+f = (1/3) + (1/4)*np.sin(3*np.pi*t) + (t/4)
+
+plt.plot(t, f)
+plt.title("Plot of f(t)")
+plt.xlabel("t")
+plt.ylabel("f(t)")
+plt.grid(True)
+plt.show()
+\end{Verbatim}
+\textbf{(b) Understanding the probability rule:} The rule
+\[P[Y=1\mid X_1,X_2]=\max(\mathbf1\{X_2<f(X_1)-\alpha\},\alpha)\]
+assigns probability 1 (certainty of response) when $X_2<f(X_1)-\alpha$, but adds noise via the clipping at $\alpha$ to prevent degenerate probabilities. Without the clip, some probabilities might become exactly 0 or 1, which is not desirable for simulation.
+
+\textbf{(c) Simulating a label:}
+% CODE sol-p7-2
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true]
+def simulate_label(x1, x2, alpha):
+    from numpy.random import rand
+    f_val = (1/3) + (1/4)*np.sin(3*np.pi*x1) + (x1/4)
+    prob = max(int(x2 < f_val - alpha), alpha)
+    return int(rand() < prob)
+\end{Verbatim}
+\textbf{(d) Generating data and test grid:}
+% CODE sol-p7-3
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true]
+def generate_data(n, alpha):
+    x1 = np.random.rand(n)
+    x2 = np.random.rand(n)
+    y = np.array([simulate_label(x1[i], x2[i], alpha) for i in range(n)])
+    return np.column_stack((x1, x2)), y
+
+grid_x1, grid_x2 = np.meshgrid(np.linspace(0,1,200), np.linspace(0,1,200))
+grid_points = np.column_stack((grid_x1.ravel(), grid_x2.ravel()))
+\end{Verbatim}
+\textbf{(e) k-NN Classifier:}
+% CODE sol-p8-1
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true]
+from collections import Counter
+
+def knn_classify(X_train, Y_train, x_test, k):
+    distances = np.linalg.norm(X_train - x_test, axis=1)
+    nearest_indices = distances.argsort()[:k]
+    nearest_labels = Y_train[nearest_indices]
+    return Counter(nearest_labels).most_common(1)[0][0]
+\end{Verbatim}
+\textbf{(f) Plotting predictions:}
+% CODE sol-p8-2
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true]
+def classify_grid(X_train, Y_train, grid, k):
+    return np.array([knn_classify(X_train, Y_train, pt, k) for pt in grid])
+
+# Example for one configuration
+X_train, Y_train = generate_data(100, alpha=0.2)
+Y_pred = classify_grid(X_train, Y_train, grid_points, k=3)
+
+plt.figure(figsize=(6,6))
+plt.scatter(grid_points[:,0], grid_points[:,1], c=Y_pred, alpha=0.2, s=1, cmap=’coolwarm’)
+plt.scatter(X_train[:,0], X_train[:,1], c=Y_train, edgecolors=’k’, cmap=’coolwarm’)
+plt.title("k-NN Decision Regions with k=3")
+plt.xlabel("X1")
+plt.ylabel("X2")
+plt.show()
+\end{Verbatim}
+\textbf{(g) Discussion:} The choice of $k$ impacts the bias-variance tradeoff:
+\begin{itemize}
+\item Small $k$ (e.g., 1) leads to high variance (overfitting).
+\item Large $k$ (e.g., 5 or more) smooths predictions but may underfit when the dataset is small or noisy.
+\end{itemize}
+In general:
+\begin{itemize}
+\item Larger $n$ (more data) allows for larger $k$.
+\item Larger $\alpha$ (more noise) may benefit from larger $k$ to average out the noise.
+\end{itemize}
+\begin{center}\begin{tabular}{cccp{.56\linewidth}}\toprule
+$n$ & $\alpha$ & Preferred $k$ & Comments\\\midrule
+30 & 0.0 & 1 & Low data, low noise – small $k$ performs well\\
+100 & 0.2 & 3 & More data, moderate noise – middle ground\\
+1000 & 0.4 & 5 & Large data, high noise – smooth needed\\\bottomrule
+\end{tabular}\end{center}
+\textbf{Bonus:} Heatmaps and confidence scoring can be added by computing the proportion of neighbors voting for class 1:
+% CODE sol-p9-1
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true]
+def classify_with_confidence(X_train, Y_train, x_test, k):
+    distances = np.linalg.norm(X_train - x_test, axis=1)
+    nearest_indices = distances.argsort()[:k]
+    nearest_labels = Y_train[nearest_indices]
+    confidence = np.mean(nearest_labels)
+    return int(confidence > 0.5), confidence
+\end{Verbatim}
+
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/PS3_sol.pdf}}{physical PDF p.7}
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/PS3_sol.pdf}}{physical PDF p.8}
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/PS3_sol.pdf}}{physical PDF p.9}
+\paragraph{Supplementary clarification and worked completion — not an official solution.}
+\begin{itemize}
+\item The literal model is asymmetric: its probability is 1 below $f(x_1)-\alpha$ and $\alpha$ elsewhere. The maximum replaces zero by $\alpha$; it does \emph{not} remove probability 1. Without the maximum, the indicator still gives valid probabilities, but labels are deterministic and there are no positive responses outside the lower region. This corrects the supplied explanation about avoiding both 0 and 1.
+\item $f$ maps $[0,1]$ into $[0,1]$; $f'(t)=\frac{3\pi}{4}\cos(3\pi t)+\frac14$. For $0\leq\alpha<1/2$, the Bayes boundary is $x_2=f(x_1)-\alpha$, wherever it lies inside the square, not $f(x_1)$. At $\alpha=1/2$, both labels are optimal outside that region.
+\item For $U\sim\mathrm{Uniform}[0,1)$, $\mathbf1\{U<p\}$ has success probability $p$, so it has the same Bernoulli law as a one-trial binomial draw. Two implementations need not yield the same random sequence.
+\item ``Q2'' in (e) refers to a classifier implementation that actually occurs in Problem 3. The supplied example uses $k=3$, not both requested values 1 and 5. The table's preferred values are illustrative recommendations, not computed optima.
+\item The independently authored deterministic experiment below uses 100 training points, a $200\times200$ grid, and $k=1,3,5,10$. It plots training labels, the nominal curve $f$, the actual probability transition $f-\alpha$, and class-1 vote proportions. Smooth-looking predictions alone do not establish lower test error.
+\end{itemize}
+\Needspace{18\baselineskip}
+\noindent\textbf{Supplementary computed figures — not supplied artwork.}\par
+\includegraphics[width=\linewidth]{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-4-20261106T104612Z/tutorial/figures/supplementary-boundaries.png}\par
+\includegraphics[width=.78\linewidth]{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-4-20261106T104612Z/tutorial/figures/supplementary-confidence.png}\par
+The class-1 vote fraction estimates local class probability; it is not automatically a calibrated confidence score. In the independently computed run, the numerical population-risk estimates are reported in the check-results table below.
+
+% ENDPAIR PS3-4
+
+% PAIR PS3-5
+\Needspace{12\baselineskip}
+\subsubsection{Cross-validation and hyperparameter selection}
+% QUESTION PS3-5
+\textbf{Problem 5. Cross-Validation for k-NN Classifier}
+
+You implemented a k-nearest neighbors classifier and explored how the performance of k-NN varies depending on the choice of $k$, the size of the training dataset $n$, and the noise level $\alpha$ in the data.
+
+In this question, we will go one step further: rather than relying on visual inspection or manual tuning, we will use cross-validation to choose $k$ automatically.
+\begin{enumerate}
+\item Read the documentation of \texttt{KFold} of scikit-learn.
+\item Reuse the data-generating process from Problem 4. Generate a training set of size $n=100$ using a noise level of $\alpha=0.2$. Create a plot of this dataset.
+\item For a given $k\in\{1,3,5,7,9,11,13,15\}$, use 5-fold cross-validation to estimate the classification error of your k-NN classifier. Use your function from problem 2 of this problem set or \linebreak\texttt{KNeighborsClassifier} from scikit-learn. Plot the result.
+\item Repeat part 3. Do the 5-fold CV estimates change? Does the shape of the figure change? Briefly interpret.
+\item Based on your plot, which value of $k$ minimizes the 5-fold CV error? Use this value to classify a dense test grid and visualize the prediction boundary (as in PS3).
+\item Repeat the process for different values of $\alpha$, specifically $\alpha=0$, $\alpha=0.1$, $\alpha=0.3$ and $\alpha=0.4$. Does the best $k$ change with noise? Visualize your results.
+\item \textbf{Multiple Hyperparameter Tuning}
+
+Extend your cross-validation function to evaluate multiple combinations of hyperparameters:
+\begin{itemize}
+\item Number of neighbors: $k\in\{1,3,5,7,9\}$
+\item Distance metric: "euclidean" or "manhattan"
+\end{itemize}
+Which is the best combination of parameters according to 5-fold CV? Which tuning parameter seems more important, metric or number of neighbors?
+\end{enumerate}
+
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/ps3.pdf}}{physical PDF p.6}
+
+\Needspace{8\baselineskip}
+% ANSWER PS3-5
+\noindent\textbf{Supplied written official answer.}\par
+\textbf{Solution 5. Cross-Validation and Hyperparameter Tuning for k-NN}
+
+\textbf{(a) Train-Test Split:} Split your generated dataset into a training set and a test set.
+% CODE sol-p9-2
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true]
+from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+\end{Verbatim}
+\textbf{(b) Implement 5-Fold Cross-Validation:} Use 5-fold cross-validation to evaluate the average classification error for fixed $k$.
+% CODE sol-p9-3
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true]
+from sklearn.model_selection import KFold
+from sklearn.metrics import accuracy_score
+import numpy as np
+
+def cross_validate_fixed_k(X, Y, k, folds=5):
+    kf = KFold(n_splits=folds, shuffle=True, random_state=0)
+    errors = []
+
+    for train_idx, val_idx in kf.split(X):
+        X_tr, X_val = X[train_idx], X[val_idx]
+        Y_tr, Y_val = Y[train_idx], Y[val_idx]
+
+        preds = [knn_classify(X_tr, Y_tr, x, k) for x in X_val]
+        err = 1 - accuracy_score(Y_val, preds)
+        errors.append(err)
+
+    return np.mean(errors)
+\end{Verbatim}
+\textbf{(c) Visualization:} Plot the predictions of the trained model on the test grid using the best $k$.
+% CODE sol-p9-4
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true]
+# Predict over mesh grid
+Z = np.array([knn_classify(X_train, y_train, x, k=3) for x in grid_points])
+
+# Plot using matplotlib
+plt.scatter(X_train[:, 0], X_train[:, 1], c=y_train, edgecolor=’k’, label=’Train’)
+plt.scatter(grid_points[:, 0], grid_points[:, 1], c=Z, alpha=0.2, label=’Prediction’)
+plt.legend()
+plt.title("k-NN Classification with k=3")
+plt.show()
+\end{Verbatim}
+\textbf{(d) Cross-Validation on the Function from PS2 Q3/Q4:} Repeat steps above using the probabilistic boundary from:
+\[P[Y=1\mid X_1,X_2]=\max(\mathbf1\{X_2<f(X_1)-\alpha\},\alpha)\]
+Generate labels by sampling from a Bernoulli distribution.
+% CODE sol-p10-1
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true]
+def generate_labels(X1, X2, alpha):
+    f = lambda t: 1/3 + 1/4 * np.sin(3 * np.pi * t) + t / 4
+    probs = np.maximum((X2 < (f(X1) - alpha)).astype(float), alpha)
+    return np.random.binomial(1, probs)
+\end{Verbatim}
+\textbf{(e) Varying $k$:} Compute validation errors for various $k$.
+% CODE sol-p10-2
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true]
+errors = []
+for k in [1, 3, 5, 7, 9]:
+    err = cross_validate_fixed_k(X, y, k)
+    errors.append((k, err))
+
+# Print or plot
+print(errors)
+\end{Verbatim}
+\textbf{(f) Comment on Best $k$:} Smaller $k$ may overfit, especially when $n$ is small or $\alpha$ is large. Larger $k$ may underfit but provide smoother boundaries. Choose the $k$ with the lowest validation error.
+
+\textbf{(g) Hyperparameter Tuning (Optional but Recommended):} Search across:
+\begin{itemize}
+\item $k\in\{1,3,5,7,9\}$
+\item Distance: "euclidean", "manhattan"
+\item Weighting: "uniform", "distance"
+\end{itemize}
+% CODE sol-p10-3
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true]
+def knn_classify(X_train, Y_train, x_test, k=3, distance=’euclidean’, weight=’uniform’):
+    # Assume this supports both metrics and weighting
+    ...
+
+results = []
+for k in [1, 3, 5, 7, 9]:
+    for dist in [’euclidean’, ’manhattan’]:
+        for w in [’uniform’, ’distance’]:
+            error = cross_validate_knn(X, y, k, dist, w)
+            results.append((k, dist, w, error))
+\end{Verbatim}
+\textbf{Report and Visualize:}
+\begin{itemize}
+\item Plot best model’s decision boundary
+\item Optionally use heatmap of validation error
+\end{itemize}
+\textbf{Bonus (Heatmap Example):}
+% CODE sol-p11-1
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true]
+import seaborn as sns
+import pandas as pd
+
+df = pd.DataFrame(results, columns=[’k’, ’metric’, ’weight’, ’error’])
+pivot = df.pivot_table(index=’k’, columns=’weight’, values=’error’)
+sns.heatmap(pivot, annot=True, cmap=’viridis’)
+\end{Verbatim}
+
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/PS3_sol.pdf}}{physical PDF p.9}
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/PS3_sol.pdf}}{physical PDF p.10}
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/PS3_sol.pdf}}{physical PDF p.11}
+\paragraph{Supplementary worked completion — not an official solution.}
+\begin{itemize}
+\item For each candidate, fit only on four folds and score the fifth. Here all five validation folds have 20 observations, so the mean of fold error rates equals total validation mistakes divided by 100. For unequal fold sizes these are different averaging conventions.
+\item \texttt{KFold(n\_splits=5, shuffle=True, random\_state=0)} partitions row indices into five folds. It does not stratify by class. Reusing the same fixed data and random state reproduces identical estimates; changing the fold seed can change their values and ranking. A fresh data draw changes a different source of randomness.
+\item The supplied solution is a partial template: its shown scan stops at 9 rather than 15; it fixes $k=3$ for the boundary without deriving it from a minimum; its metric/weight search calls an undefined \texttt{cross\_validate\_knn}; its classifier body is an ellipsis. Its heatmap averages over the omitted metric dimension by default. None of these are a verified numerical answer to the full question.
+\item The references to problem 2 and PS2 Q3/Q4 are retained above; the actual generating model and classifier are Problems 4 and 3 here. Any held-out test set must stay outside tuning; a minimal CV error is not an unbiased final test-performance estimate.
+\item The following deterministic experiment completes every requested $k$, noise level and metric comparison on the same fixed features and uniforms. The underlying noise model changes the probability transition as well as the labels, so the best $k$ need not rise monotonically with $\alpha$.
+\end{itemize}
+\Needspace{18\baselineskip}
+\noindent\textbf{Supplementary computed CV curves — not an official solution.}\par
+\includegraphics[width=\linewidth]{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-4-20261106T104612Z/tutorial/figures/supplementary-cv.png}\par
+\includegraphics[width=\linewidth]{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-4-20261106T104612Z/tutorial/figures/supplementary-best-boundaries.png}\par
+\begin{center}\begin{tabular}{cc}\toprule
+$k$ & Grid-averaged population error ($\alpha=.2$)\\\midrule
+1 & 0.24887\\
+3 & 0.21017\\
+5 & 0.19795\\
+10 & 0.21206\\
+\bottomrule\end{tabular}\end{center}
+These errors average $\eta(x)$ for a predicted zero and $1-\eta(x)$ for a predicted one over the fixed grid; they are quadrature estimates, not a separately sampled test error or an official answer.
+\begin{center}\begin{tabular}{ccc}\toprule
+$\alpha$ & Smallest CV-minimising $k$ (seed 0) & Minimum CV error\\\midrule
+0.0 & 3 & 0.060\\
+0.1 & 7 & 0.130\\
+0.2 & 13 & 0.190\\
+0.3 & 5 & 0.290\\
+0.4 & 3 & 0.410\\
+\bottomrule\end{tabular}\end{center}
+Fixed-seed repetitions agree exactly. Changing the fold seed changes the estimates, and can alter the ranking. Tied minima are resolved by choosing the smallest $k$. These are run-specific results, not universal optimal values.
+
+\textbf{Metric tuning ($\alpha=.2$, seed 0).}
+\begin{center}\begin{tabular}{ccc}\toprule
+$k$ & Euclidean error & Manhattan error\\\midrule
+1 & 0.350 & 0.330\\
+3 & 0.280 & 0.270\\
+5 & 0.230 & 0.250\\
+7 & 0.240 & 0.250\\
+9 & 0.220 & 0.270\\
+\bottomrule\end{tabular}\end{center}
+The selected combination is $k=9$ with euclidean distance (error 0.220). For this run, the maximum error change across $k$ at a fixed metric is 0.130; the maximum metric change at a fixed $k$ is 0.050. This comparison is sample- and fold-specific, not a general importance ranking.
+
+
+% ENDPAIR PS3-5
+
+% PAIR PS3-6
+\Needspace{12\baselineskip}
+\subsubsection{Local sample density in high dimensions}
+% QUESTION PS3-6
+\textbf{Problem 6. The Curse of Dimensionality}
+
+Let $p\in\mathbb N$ be the number of features. Consider features $X\in\mathbb R^p$, where for each $j\in\{1,\ldots,p\}$, the component $X_j$ is uniformly distributed on the interval $[0,1]$. Assume the components are mutually independent. We are interested in predicting the properties of a point located at the center of the space:
+\[x^*=(0.5,0.5,\ldots,0.5)\in\mathbb R^p.\]
+\begin{enumerate}
+\item Write a Python function that draws $n$ independent samples of such feature vectors in $\mathbb R^p$, and computes the number of neighbors (data points) within distance 0.3 of the fixed point $x^*$. Use the $\ell_\infty$ distance (maximum absolute coordinate difference) as measure of the distance of two points.
+\item Write a second function that takes as input the values $n$, $p$, and $S$, performs the sampling and counting from part 1. independently $S$ times, and returns the average number of neighbors found within the specified distance.
+\item Set $n=10000$ and $S=100$. Create a plot with dimension $p$ on the x-axis and the average number of neighbors (from part b) on the y-axis, for increasing values of $p$ from 1 to 30. Interpret what you see.
+\item Explain, in your own words, what the “curse of dimensionality” is. How does your figure help illustrate this phenomenon?
+\end{enumerate}
+
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/ps3.pdf}}{physical PDF p.7}
+
+\Needspace{8\baselineskip}
+% ANSWER PS3-6
+\noindent\textbf{Supplied written official answer.}\par
+\textbf{Solution 6. The Curse of Dimensionality}
+
+We investigate how the number of neighbors near a fixed central point decays as the dimension increases. This highlights a classic challenge in high-dimensional spaces known as the “curse of dimensionality”.
+
+\textbf{(a) Sampling and Distance Counting} We implement a function that:
+\begin{itemize}
+\item Draws $n$ i.i.d. samples from $[0,1]^d$
+\item Computes the number of points within distance $\delta$ of $x^*=(0.5,\ldots,0.5)$, using either the $\ell_1$ or $\ell_\infty$ norm
+\end{itemize}
+% CODE sol-p11-2
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true]
+import numpy as np
+
+def count_neighbors_within_radius(n, d, delta=0.1, norm=’l1’):
+    X = np.random.uniform(0, 1, (n, d))
+    x_star = np.full(d, 0.5)
+
+    if norm == ’l1’:
+        distances = np.sum(np.abs(X - x_star), axis=1)
+    elif norm == ’linf’:
+        distances = np.max(np.abs(X - x_star), axis=1)
+    else:
+        raise ValueError("Use ’l1’ or ’linf’ norm")
+
+    return np.sum(distances <= delta)
+\end{Verbatim}
+\textbf{(b) Repeated Sampling and Averaging} Repeat the above experiment $S$ times to obtain an average number of neighbors:
+% CODE sol-p11-3
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true]
+def average_neighbors(n, d, S=100, delta=0.1, norm=’l1’):
+    counts = [count_neighbors_within_radius(n, d, delta, norm) for _ in range(S)]
+    return np.mean(counts)
+\end{Verbatim}
+\textbf{(c) Plotting vs Dimension} We fix $n=100$, and vary $d\in\{1,2,\ldots,20\}$. For each dimension, we compute the average number of neighbors within distance $\delta$:
+% CODE sol-p12-1
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true]
+import matplotlib.pyplot as plt
+
+dims = range(1, 21)
+avg_counts = [average_neighbors(n=100, d=d, S=100, delta=0.1, norm=’l1’) for d in dims]
+
+plt.plot(dims, avg_counts, marker=’o’)
+plt.xlabel("Dimension d")
+plt.ylabel("Average number of neighbors within radius")
+plt.title("Decay of Local Density in Higher Dimensions")
+plt.grid(True)
+plt.show()
+\end{Verbatim}
+\textbf{Interpretation:} The number of neighbors close to the center drops rapidly as $d$ increases. In high dimensions, even 100 random points are unlikely to be “close” to the center.
+
+\textbf{(d) What is the Curse of Dimensionality?} The curse of dimensionality refers to the fact that as the number of dimensions increases:
+\begin{itemize}
+\item Data becomes increasingly sparse.
+\item Distances between points increase, hence neighbors are less comparable.
+\item Neighborhood-based methods (e.g., k-NN) require exponentially (in the dimension) more data to maintain performance.
+\end{itemize}
+\textbf{(e) How the Plot Illustrates the Curse} As $d$ increases, the average number of neighbors within a fixed radius of the center drops toward zero. This implies that in high dimensions:
+\begin{itemize}
+\item Most points lie near the boundaries of the space.
+\item Local information becomes hard to exploit because ”local neighborhoods” are nearly empty.
+\end{itemize}
+This clearly demonstrates the difficulty of using distance-based methods in high-dimensional settings without additional techniques such as dimensionality reduction.
+
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/PS3_sol.pdf}}{physical PDF p.11}
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/PS3_sol.pdf}}{physical PDF p.12}
+\paragraph{Supplementary corrected experiment — not an official solution.}
+The supplied code defaults to $\ell_1$, $\delta=0.1$, $n=100$ and dimensions 1–20. These differ from the requested $\ell_\infty$, $\delta=0.3$, $n=10000$ and dimensions 1–30. Its literal code is preserved above; the independent implementation below uses the requested settings and $S=100$ independent repetitions.
+
+Under the question's independence assumptions,
+\[
+\|X-x^*\|_\infty\leq0.3\iff X_j\in[0.2,0.8]\quad\text{for every }j,
+\qquad q_p=P(\|X-x^*\|_\infty\leq0.3)=0.6^p.
+\]
+For the count $N_p$ in one repetition,
+\[
+\begin{aligned}
+N_p&\sim\operatorname{Binomial}(10000,0.6^p),\qquad \mathbb E[N_p]=10000(0.6)^p,\\
+\operatorname{Var}\!\left(\frac1{100}\sum_{s=1}^{100}N_{p,s}\right)&=\frac{10000(0.6)^p(1-0.6^p)}{100}.
+\end{aligned}
+\]
+\Needspace{18\baselineskip}
+\noindent\textbf{Supplementary computed figure — actual simulation and analytical expectation.}\par
+\includegraphics[width=.86\linewidth]{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-4-20261106T104612Z/tutorial/figures/supplementary-dimensions.png}\par
+\begin{center}\begin{tabular}{rrr}\toprule
+$p$ & Actual average count & Expected count\\\midrule
+1 & 6005.70 & 6000.000000\\
+5 & 776.30 & 777.600000\\
+10 & 60.10 & 60.466176\\
+15 & 4.89 & 4.701850\\
+20 & 0.44 & 0.365616\\
+25 & 0.03 & 0.028430\\
+30 & 0.00 & 0.002211\\
+\bottomrule\end{tabular}\end{center}
+To retain an expected $m$ neighbours at this radius requires $n=m/0.6^p$: sample size grows exponentially with dimension. Under $\ell_\infty$, distance is bounded by $0.5$ at the centre; it approaches that bound rather than growing without limit. ``Near the boundaries'' means that at least one coordinate is close to a face, not that every coordinate is close to its endpoint.
+
+\textbf{Plain-language recap.} Each extra independent coordinate imposes another 60\%-probability requirement. Multiplying these probabilities empties the fixed neighbourhood rapidly, so local averaging needs much more data.
+
+\paragraph{Independent runnable check implementation.}
+The following implementation is supplementary, deterministic and not supplied course code. It is the implementation exercised by the local verifier; it implements the question's sampling/counting and the classification/CV completions without executing any transcribed code.
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true]
+"""Supplementary implementation; not official or transcribed code.
+Requires NumPy. Distances rounded to 12 decimal places use
+original row order for ties; vote/weight ties use the smallest
+label. Only this authored code runs.
+"""
+import numpy as np
+
+def distance(a, b, p=2):
+    if p < 1:
+        raise ValueError('p must be at least one')
+    v = np.abs(np.asarray(a) - np.asarray(b))
+    return np.max(v, axis=-1) if p == np.inf else (
+        np.sum(v ** p, axis=-1) ** (1 / p))
+
+def classify(X, y, queries, k, p=2, weighted=False):
+    X, y = np.asarray(X), np.asarray(y)
+    if not 1 <= k <= len(y):
+        raise ValueError('invalid neighbour count')
+    predictions, confidence = [], []
+    for q in np.atleast_2d(queries):
+        ds = distance(X, q, p)
+        ids = sorted(range(len(y)),
+                     key=lambda i: (round(float(ds[i]), 12), i))[:k]
+        dd, yy = ds[ids], y[ids]
+        if weighted and np.any(dd <= 1e-12):
+            yy = yy[dd <= 1e-12]
+            weights = np.ones(len(yy))
+        else:
+            weights = 1 / dd if weighted else np.ones(k)
+        labels = np.unique(yy)
+        totals = [float(weights[yy == c].sum()) for c in labels]
+        predictions.append(labels[np.argmax(totals)])
+        confidence.append(float(weights[yy == 1].sum() / weights.sum()))
+    return np.array(predictions), np.array(confidence)
+
+def boundary(t):
+    return 1 / 3 + np.sin(3 * np.pi * t) / 4 + t / 4
+
+def probabilities(X, alpha):
+    if not 0 <= alpha <= .5:
+        raise ValueError('alpha outside question domain')
+    return np.where(X[:, 1] < boundary(X[:, 0]) - alpha, 1., alpha)
+
+def sample_labels(X, alpha, uniforms):
+    return (np.asarray(uniforms) < probabilities(X, alpha)).astype(int)
+
+def cv_error(X, y, k, seed=0, p=2, weighted=False):
+    # Authored implementation: five equally sized validation sets for n=100.
+    indices = np.random.default_rng(seed).permutation(len(y))
+    folds = np.array_split(indices, 5)
+    errors = []
+    for val in folds:
+        train = np.setdiff1d(np.arange(len(y)), val)
+        pred, _ = classify(X[train], y[train], X[val], k, p, weighted)
+        errors.append(float(np.mean(pred != y[val])))
+    return float(np.mean(errors))
+
+def count_neighbours(n, p, rng):
+    X = rng.uniform(0, 1, (n, p))
+    return int(np.count_nonzero(np.max(abs(X - .5), axis=1) <= .3))
+
+def average_neighbours(n, p, S, rng):
+    counts = [count_neighbours(n, p, rng) for _ in range(S)]
+    return float(np.mean(counts)), counts
+\end{Verbatim}
+
+
+% ENDPAIR PS3-6
+\subsection{Classroom practice: array shapes, simulation and cross-validation}
+\sourceinfo{All ten classroom pages contain a prompt and four complete alternatives. No standalone code-only or introductory classroom page occurs in this particular file. Code is transcribed natively; source line numbers are retained where shown. Poll response/pin totals are zero on every page and are recorded as non-answer metadata, not used as a key. No supplied official classroom answer is present.}
+
+% PAIR POLL-1
+\Needspace{28\baselineskip}
+\begin{minipage}{\linewidth}
+\subsubsection{Classroom question 1}
+% QUESTION POLL-1
+Consider the line:
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true,numbers=left,firstnumber=1]
+X = np.random.rand(n, 2)
+\end{Verbatim}
+What does X contain, and what is its dimension?
+\begin{enumerate}[label=\Alph*.]
+\item An array with 2 rows and $n$ columns, containing $n$ observations.
+\item An array with $n$ rows and 2 columns, containing the class labels and predicted probabilities.
+\item An array with $n$ rows and 2 columns, containing two features for each observation, with values sampled uniformly from $[0,1)$.
+\item An array with $n$ elements, each representing the Euclidean distance between two observations.
+\end{enumerate}
+
+% ANSWER POLL-1
+\noindent\textbf{Worked practice answer — not an official solution.}\par
+C. The shape is $(n,2)$: rows are observations and columns are the two features. Each entry is a uniform draw on $[0,1)$.
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/tutorial_w_c_26_10_26_-_ml.pdf}}{physical PDF p.1}
+\end{minipage}
+% ENDPAIR POLL-1
+
+% PAIR POLL-2
+\Needspace{28\baselineskip}
+\begin{minipage}{\linewidth}
+\subsubsection{Classroom question 2}
+% QUESTION POLL-2
+Consider the expression
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true,numbers=left,firstnumber=1]
+X[:, 1] < f(X[:, 0]) - alpha
+\end{Verbatim}
+What do \texttt{X[:,1]} and \texttt{X[:,0]} represent?
+\begin{enumerate}[label=\Alph*.]
+\item \texttt{X[:,1]} contains the second feature for every observation, and \texttt{X[:,0]} contains the first feature for every observation.
+\item \texttt{X[:,1]} contains the second observation, and \texttt{X[:,0]} contains the first observation.
+\item \texttt{X[:,1]} contains the class labels, and \texttt{X[:,0]} contains the predicted labels.
+\item \texttt{X[:,1]} contains the first feature, and \texttt{X[:,0]} contains the second feature.
+\end{enumerate}
+
+% ANSWER POLL-2
+\noindent\textbf{Worked practice answer — not an official solution.}\par
+A. A colon selects all rows; the second index selects a zero-indexed column. Each result has shape $(n,)$.
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/tutorial_w_c_26_10_26_-_ml.pdf}}{physical PDF p.2}
+\end{minipage}
+% ENDPAIR POLL-2
+
+% PAIR POLL-3
+\Needspace{28\baselineskip}
+\begin{minipage}{\linewidth}
+\subsubsection{Classroom question 3}
+% QUESTION POLL-3
+Consider the following code, with \texttt{alpha = 0.2}:
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true,numbers=left,firstnumber=1]
+probs = np.maximum(
+    (X[:, 1] < f(X[:, 0]) - alpha).astype(float),
+    alpha
+)
+\end{Verbatim}
+Which values can appear in \texttt{probs}?
+\begin{enumerate}[label=\Alph*.]
+\item Either 1.0 when the condition is true or 0.2 when the condition is false.
+\item Only 0.0 and 1.0, because a comparison always produces a Boolean value.
+\item Only 0.0 and 0.2, because \texttt{np.maximum} replaces ones with \texttt{alpha}.
+\item Only 0.2 and 0.5, because the maximum operation caps the probabilities.
+\end{enumerate}
+
+% ANSWER POLL-3
+\noindent\textbf{Worked practice answer — not an official solution.}\par
+A. The comparison becomes 0.0 or 1.0; taking its elementwise maximum with 0.2 gives 0.2 or 1.0. This operation floors, rather than caps, the probability.
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/tutorial_w_c_26_10_26_-_ml.pdf}}{physical PDF p.3}
+\end{minipage}
+% ENDPAIR POLL-3
+
+% PAIR POLL-4
+\Needspace{28\baselineskip}
+\begin{minipage}{\linewidth}
+\subsubsection{Classroom question 4}
+% QUESTION POLL-4
+Consider the following line:
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true,numbers=left,firstnumber=1]
+Y = (np.random.rand(n) < probs).astype(int)
+\end{Verbatim}
+Which statement best describes what it does?
+\begin{enumerate}[label=\Alph*.]
+\item It assigns label 1 exactly when the second feature is above the decision boundary.
+\item It rounds each value in \texttt{probs} to the nearest integer and uses that as the label.
+\item It generates binary labels randomly, with the probability of class 1 for each observation given by its corresponding value in \texttt{probs}.
+\item It assigns each observation the majority label among its nearest neighbours.
+\end{enumerate}
+
+% ANSWER POLL-4
+\noindent\textbf{Worked practice answer — not an official solution.}\par
+C. For each row, comparing a fresh uniform draw with its probability produces a Bernoulli label. This needs a length-$n$ probability vector with entries in $[0,1]$.
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/tutorial_w_c_26_10_26_-_ml.pdf}}{physical PDF p.4}
+\end{minipage}
+% ENDPAIR POLL-4
+
+% PAIR POLL-5
+\Needspace{28\baselineskip}
+\begin{minipage}{\linewidth}
+\subsubsection{Classroom question 5}
+% QUESTION POLL-5
+Consider the following code:
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true,numbers=left,firstnumber=1]
+kf = KFold(
+    n_splits=5,
+    shuffle=True,
+    random_state=1
+)
+\end{Verbatim}
+What do these arguments control?
+\begin{enumerate}[label=\Alph*.]
+\item The number of neighbours, whether labels are shuffled, and the number of observations.
+\item The proportion of observations used for validation, the model’s predictions, and the selected value of $k$.
+\item The number of classes, whether each fold has exactly the same class proportions, and the number of repetitions.
+\item The number of folds, whether observations are shuffled before splitting, and the reproducibility of the shuffled split.
+\end{enumerate}
+
+% ANSWER POLL-5
+\noindent\textbf{Worked practice answer — not an official solution.}\par
+D. Five folds are formed after a reproducible shuffle of row indices. This is not stratification, repeated CV or a choice of neighbour count.
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/tutorial_w_c_26_10_26_-_ml.pdf}}{physical PDF p.5}
+\end{minipage}
+% ENDPAIR POLL-5
+
+% PAIR POLL-6
+\Needspace{28\baselineskip}
+\begin{minipage}{\linewidth}
+\subsubsection{Classroom question 6}
+% QUESTION POLL-6
+Consider the loop header:
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true]
+for train_idx, val_idx in kf.split(X):
+\end{Verbatim}
+What are \texttt{train\_idx} and \texttt{val\_idx}?
+\begin{enumerate}[label=\Alph*.]
+\item The actual feature values in the training set and the actual labels in the validation set.
+\item Arrays of row indices identifying the observations assigned to the training and validation sets in the current fold.
+\item The predicted labels for the training and validation sets.
+\item The indices of the nearest and farthest neighbours of each observation.
+\end{enumerate}
+
+% ANSWER POLL-6
+\noindent\textbf{Worked practice answer — not an official solution.}\par
+B. The arrays are row indices, not feature values or labels. Indexing the same rows in X and y preserves feature–label pairing.
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/tutorial_w_c_26_10_26_-_ml.pdf}}{physical PDF p.6}
+\end{minipage}
+% ENDPAIR POLL-6
+
+% PAIR POLL-7
+\Needspace{28\baselineskip}
+\begin{minipage}{\linewidth}
+\subsubsection{Classroom question 7}
+% QUESTION POLL-7
+7. Consider the function:
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true,numbers=left,firstnumber=1]
+def cross_validate_knn(X, y, k, folds=5):
+    kf = KFold(n_splits=folds, shuffle=True, random_state=1)
+    errors = []
+    for train_idx, val_idx in kf.split(X):
+        X_tr, X_val = X[train_idx], X[val_idx]
+        y_tr, y_val = y[train_idx], y[val_idx]
+        model = KNeighborsClassifier(n_neighbors=k)
+        model.fit(X_tr, y_tr)
+        preds = model.predict(X_val)
+        err = 1 - accuracy_score(y_val, preds)
+        errors.append(err)
+    return np.mean(errors)
+\end{Verbatim}
+What is the main objective of this function?
+\begin{enumerate}[label=\Alph*.]
+\item To estimate the classification error for a specified $k$ by averaging validation errors across the folds.
+\item To fit one classifier on the full dataset and calculate its training error.
+\item To calculate the theoretical Bayes risk from the conditional distribution of $Y$ given $X$.
+\item To select the best value of $k$ automatically without evaluating other candidate values.
+\end{enumerate}
+
+% ANSWER POLL-7
+\noindent\textbf{Worked practice answer — not an official solution.}\par
+A. Each fold yields one held-out error for the fixed supplied k, then the function averages those errors. Selecting k requires an outer comparison across candidate values.
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/tutorial_w_c_26_10_26_-_ml.pdf}}{physical PDF p.7}
+\end{minipage}
+% ENDPAIR POLL-7
+
+% PAIR POLL-8
+\Needspace{28\baselineskip}
+\begin{minipage}{\linewidth}
+\subsubsection{Classroom question 8}
+% QUESTION POLL-8
+8. Consider the expression:
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true,numbers=left,firstnumber=1]
+np.linspace(0, 1, 300)
+\end{Verbatim}
+What does it return?
+\begin{enumerate}[label=\Alph*.]
+\item A sequence from 0 to 1 in increments of exactly 0.01, containing 101 values.
+\item An array of 300 randomly sampled values between 0 and 1.
+\item An array of 300 equally spaced values between 0 and 1, including both endpoints.
+\item An array containing 300 coordinate pairs whose entries sum to 1.
+\end{enumerate}
+
+% ANSWER POLL-8
+\noindent\textbf{Worked practice answer — not an official solution.}\par
+C. There are 300 values and 299 intervals, so the step is $1/299$, not 0.01. The shape is $(300,)$.
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/tutorial_w_c_26_10_26_-_ml.pdf}}{physical PDF p.8}
+\end{minipage}
+% ENDPAIR POLL-8
+
+% PAIR POLL-9
+\Needspace{28\baselineskip}
+\begin{minipage}{\linewidth}
+\subsubsection{Classroom question 9}
+% QUESTION POLL-9
+9. Consider the following code:
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true,numbers=left,firstnumber=1]
+xx, yy = np.meshgrid(
+    np.linspace(0, 1, 300),
+    np.linspace(0, 1, 300)
+)
+\end{Verbatim}
+What does \texttt{np.meshgrid} return here?
+\begin{enumerate}[label=\Alph*.]
+\item Two one-dimensional arrays, each containing 300 values from the original dataset.
+\item Two two-dimensional arrays, each of shape $(300,300)$, encoding the $x$- and $y$-coordinates of all combinations of the coordinate values.
+\item One array containing the training features and another containing the training labels.
+\item One array of shape $(90{,}000,2)$ containing coordinate pairs and one array of shape $(300,300)$ containing predicted labels.
+\end{enumerate}
+
+% ANSWER POLL-9
+\noindent\textbf{Worked practice answer — not an official solution.}\par
+B. Default xy indexing gives two coordinate matrices. Every pair of the two one-dimensional input coordinates occurs once; there are no labels or predictions at this stage.
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/tutorial_w_c_26_10_26_-_ml.pdf}}{physical PDF p.9}
+\end{minipage}
+% ENDPAIR POLL-9
+
+% PAIR POLL-10
+\Needspace{28\baselineskip}
+\begin{minipage}{\linewidth}
+\subsubsection{Classroom question 10}
+% QUESTION POLL-10
+Consider the following line:
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true,numbers=left,firstnumber=1]
+grid = np.c_[xx.ravel(), yy.ravel()]
+\end{Verbatim}
+What is contained in \texttt{grid}?
+\begin{enumerate}[label=\Alph*.]
+\item The original 100 training observations arranged into two columns.
+\item A two-dimensional array of shape $(300,300)$ containing predicted classes.
+\item A one-dimensional array of 90,000 distances from grid points to their nearest training observations.
+\item A two-dimensional array of shape $(90{,}000,2)$, with each row containing one $(x,y)$ coordinate pair from the grid.
+\end{enumerate}
+
+% ANSWER POLL-10
+\noindent\textbf{Worked practice answer — not an official solution.}\par
+D. Each ravelled matrix contains 90,000 entries; column concatenation makes 90,000 rows and two columns. Matching flattening order preserves coordinate pairs.
+\sourcecite{\detokenize{source/tutorials/2026-10-29_04/tutorial_w_c_26_10_26_-_ml.pdf}}{physical PDF p.10}
+\end{minipage}
+% ENDPAIR POLL-10
+\end{document}

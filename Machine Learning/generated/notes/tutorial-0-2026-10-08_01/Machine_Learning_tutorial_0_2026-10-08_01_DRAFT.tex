@@ -1,0 +1,1260 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[british]{babel}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Machine Learning}
+\fancyhead[R]{\small Study notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\footnotesize\textcolor{gray}{[#1, #2]}}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\LARGE\bfseries Machine Learning --- Tutorial 0: Problem Set 0 materials\par}
+  \vspace{0.6cm}
+  {\large Machine Learning\par}
+  \vspace{0.3cm}
+  {\large 2026--27\par}
+  \vfill
+  {\small DRAFT --- source-linked study notes\par}
+\end{titlepage}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\section{Tutorial 0: Problem Set 0 materials (8 October 2026)}
+
+\label{tutorial:0}
+
+\begin{itemize}
+
+\item \reviewflag{Unnumbered supporting source(s) grouped with item 0 based on the shared date folder; confirm relevance}
+
+\item \reviewflag{Visual content requires human review: source/tutorials/2026-10-08\_01/EFDS\_ML\_Week 0\_ps0.pdf p.8}
+
+\end{itemize}
+
+\subsection{cheatsheet.py}
+\paragraph{Python source from the tutorial (lines 1--114).}
+\begin{quote}\small
+\ttfamily
+import numpy as np\newline
+\par
+\# === Initialization ===\newline
+a = np.array([1, 2, 3])\newline
+a\newline
+type(a)\newline
+type(a[1])\newline
+\par
+b = np.array([(1.5, 2, 3), (4, 5, 6)], dtype=float)\newline
+\par
+c = np.array([[(1.5, 2, 3), (4, 5, 6)], [(3, 2, 1), (4, 5, 6)]], dtype=float)\newline
+c.shape  \# common attribute\newline
+c.sum()  \# common method\newline
+type(c)\newline
+\par
+np.zeros((3, 4))                    \# Create an array of zeros\newline
+np.ones((2, 3, 4), dtype=np.int16)  \# Create an array of ones\newline
+np.arange(10, 26, 1)                \# Create an array of evenly spaced values\newline
+np.linspace(0, 2, 9)                \# Create an array of evenlyspaced values\newline
+np.full((2, 3), 7)                  \# Create a constant array\newline
+np.eye(5)                           \# Create a 2X2 identity matrix\newline
+np.random.random((2, 2))            \# Create an array with random values\newline
+np.empty((3, 2))                    \# Create an empty array\newline
+\par
+\# === Some Linear Algebra ===\newline
+a = np.array([1, 3, 5])\newline
+b = np.array([2, 4, 6])\newline
+np.dot(a, b)\newline
+result = np.inner(a, b)\newline
+\# solve a linear system\newline
+A = np.array([[2, 4], [6, 8]])\newline
+b = np.array([5, 6])\newline
+x = np.linalg.solve(A, b)\newline
+np.dot(np.linalg.inv(A), A)\newline
+np.matmul(np.linalg.inv(A), A)\newline
+np.linalg.inv(A) * A\newline
+np.matmul(np.linalg.inv(A), b)\newline
+\par
+\# === example: OLS by hand ===\newline
+n = 2000\newline
+p = 5\newline
+X = np.random.normal(loc=0, scale=1, size=(n, p))\newline
+beta = np.linspace(0, p-1, p)\newline
+error = np.random.normal(loc=0, scale=1, size=(n, 1)).flatten()\newline
+y = np.matmul(X, beta) + error\newline
+betahat = np.linalg.solve(np.matmul(X.T, X), np.matmul(X.T, y))\newline
+\par
+\# === Inspecting an array ===\newline
+a = np.array([[1, 2, 3], [4, 5, 6]], dtype=float)\newline
+a.shape      \# dimensions of the array, e.g. (2, 3)\newline
+a.ndim       \# number of dimensions (axes)\newline
+a.size       \# total number of elements\newline
+a.dtype      \# data type of the elements\newline
+a.itemsize   \# size in bytes of each element\newline
+len(a)       \# length of the first axis\newline
+a.astype(np.int64)  \# cast to a different data type\newline
+\par
+\# === Indexing, slicing and selection ===\newline
+a = np.arange(10)\newline
+a[2]            \# single element\newline
+a[2:5]          \# slice (elements 2, 3, 4)\newline
+a[-1]           \# last element\newline
+a[::2]          \# every second element\newline
+a[::-1]         \# reversed array\newline
+M = np.arange(12).reshape(3, 4)\newline
+M[1, 2]         \# element in row 1, column 2\newline
+M[0, :]         \# first row\newline
+M[:, 1]         \# second column\newline
+M[0:2, 1:3]     \# sub-block of rows 0-1 and columns 1-2\newline
+\# boolean / mask indexing (very common for filtering data and labels)\newline
+mask = a > 5\newline
+a[mask]                 \# keep only elements greater than 5\newline
+a[a \% 2 == 0]           \# keep even elements\newline
+a[(a > 2) \& (a < 8)]    \# combine conditions with \& (and), | (or), \textasciitilde{} (not)\newline
+\# fancy indexing with an array of indices\newline
+idx = np.array([0, 2, 4])\newline
+a[idx]                  \# select elements at positions 0, 2 and 4\newline
+\par
+\# === Reshaping and rearranging an array ===\newline
+a = np.arange(12)\newline
+a.reshape(3, 4)            \# reshape to a 3x4 array\newline
+a.reshape(3, -1)           \# -1 lets numpy infer the remaining dimension\newline
+a.reshape(4, 3).T          \# transpose (swap axes)\newline
+a.reshape(3, 4).flatten()  \# flatten to 1D (returns a copy)\newline
+a.reshape(3, 4).ravel()    \# flatten to 1D (returns a view when possible)\newline
+\# add / remove dimensions (needed to make shapes line up for ML models)\newline
+v = np.array([1, 2, 3])\newline
+v[:, np.newaxis]              \# shape (3, 1): turn a row into a column\newline
+v[np.newaxis, :]             \# shape (1, 3): explicit row vector\newline
+np.expand\_dims(v, axis=0)    \# same as adding a new axis\newline
+np.squeeze(v[:, np.newaxis]) \# remove axes of length 1\newline
+\par
+\# === Stacking and splitting arrays ===\newline
+a = np.array([1, 2, 3])\newline
+b = np.array([4, 5, 6])\newline
+np.concatenate([a, b])              \# join 1D arrays end to end\newline
+np.vstack([a, b])                   \# stack as rows -> shape (2, 3)\newline
+np.hstack([a, b])                   \# stack horizontally -> shape (6,)\newline
+np.column\_stack([a, b])             \# columns -> shape (3, 2)\newline
+np.stack([a, b], axis=0)            \# stack along a new axis\newline
+M = np.arange(12).reshape(3, 4)\newline
+np.concatenate([M, M], axis=0)      \# stack matrices on top of each other\newline
+np.concatenate([M, M], axis=1)      \# stack matrices side by side\newline
+np.split(a, 3)                      \# split into 3 equal parts\newline
+np.hsplit(M, 2)                     \# split columns into 2 groups\newline
+\par
+\# === Element-wise math and ufuncs ===\newline
+a = np.array([1.0, 2.0, 3.0])\newline
+b = np.array([4.0, 5.0, 6.0])\newline
+a + b          \# element-wise addition (also -, *, /, **)\newline
+a * 2          \# scalar broadcasting\newline
+np.exp(a)      \# exponential (used in softmax, logistic function)\newline
+np.log(a)      \# natural log (used in log-likelihood, cross-entropy)\newline
+np.log1p(a)    \# log(1 + x), numerically stable for small x\newline
+\end{quote}
+ \sourcecite{source/tutorials/2026-10-08\_01/cheatsheet.py}{lines 1--114}
+\paragraph{Python source from the tutorial (lines 115--200).}
+\begin{quote}\small
+\ttfamily
+np.sqrt(a)     \# square root\newline
+np.power(a, 2) \# element-wise power\newline
+np.abs(a - b)  \# absolute value\newline
+np.sign(a)     \# sign of each element\newline
+np.round(a, 2) \# round to 2 decimals\newline
+np.floor(a)    \# round down\newline
+np.ceil(a)     \# round up\newline
+\par
+\# === Aggregations and the axis argument ===\newline
+\# max / min of a vector (and where the extreme value sits)\newline
+v = np.array([3.0, 7.0, 1.0, 5.0])\newline
+np.max(v)        \# largest element (same as v.max())\newline
+np.min(v)        \# smallest element (same as v.min())\newline
+np.argmax(v)     \# index of the largest element\newline
+np.argmin(v)     \# index of the smallest element\newline
+np.ptp(v)        \# peak-to-peak range: max - min\newline
+np.maximum(v, 4) \# element-wise max against a value/array\newline
+np.minimum(v, 4) \# element-wise min against a value/array\newline
+M = np.arange(12).reshape(3, 4).astype(float)\newline
+M.sum()              \# sum of all elements\newline
+M.sum(axis=0)        \# column sums (collapse rows) -> shape (4,)\newline
+M.sum(axis=1)        \# row sums (collapse columns) -> shape (3,)\newline
+M.mean(axis=0)       \# column means (feature means)\newline
+M.std(axis=0)        \# column standard deviations\newline
+M.var(axis=0)        \# column variances\newline
+M.min(axis=0)        \# column minimums\newline
+M.max(axis=0)        \# column maximums\newline
+M.cumsum(axis=0)     \# cumulative sum along rows\newline
+M.prod(axis=1)       \# product along columns\newline
+\# argmax / argmin: index of the extreme value (used to pick predicted class)\newline
+scores = np.array([[0.1, 0.7, 0.2], [0.8, 0.1, 0.1]])\newline
+np.argmax(scores, axis=1)   \# predicted class for each row\newline
+np.argmin(scores, axis=1)\newline
+\# keepdims keeps the reduced axis so broadcasting still works\newline
+M - M.mean(axis=1, keepdims=True)   \# subtract each row's mean\newline
+\par
+\# === Conditional and set-style selection ===\newline
+a = np.array([-2, -1, 0, 1, 2])\newline
+np.where(a > 0, a, 0)        \# keep positive values, replace the rest with 0\newline
+np.clip(a, -1, 1)            \# clip values into the range [-1, 1]\newline
+np.nonzero(a)                \# indices of non-zero elements\newline
+np.unique(np.array([1, 1, 2, 3, 3, 3]))             \# unique values\newline
+np.unique([1, 1, 2, 3], return\_counts=True)         \# values + counts\newline
+np.isnan(np.array([1.0, np.nan]))          \# detect missing values\newline
+np.isinf(np.array([1.0, np.inf]))          \# detect infinities\newline
+np.nan\_to\_num(np.array([np.nan, np.inf]))  \# replace nan/inf with numbers\newline
+\par
+\# === Sorting ===\newline
+a = np.array([3, 1, 2])\newline
+np.sort(a)         \# sorted copy\newline
+np.argsort(a)      \# indices that would sort the array\newline
+a[np.argsort(a)]   \# sort using the index array\newline
+\par
+\# === More linear algebra for ML ===\newline
+A = np.array([[2.0, 1.0], [1.0, 3.0]])\newline
+np.outer(np.array([1, 2]), np.array([3, 4])) \# outer product\newline
+A @ A                       \# matrix multiplication with the @ operator\newline
+np.linalg.norm(A)           \# Frobenius norm\newline
+np.linalg.norm(A, axis=1)   \# row norms\newline
+np.linalg.matrix\_rank(A)    \# rank of a matrix\newline
+np.trace(A)                 \# sum of the diagonal\newline
+np.diag(A)                  \# extract the diagonal\newline
+np.linalg.det(A)            \# determinant\newline
+np.linalg.pinv(A)           \# Moore-Penrose pseudo-inverse\newline
+np.linalg.eig(A)            \# eigenvalues, eigenvectors\newline
+np.linalg.svd(X, full\_matrices=False)   \# singular value decomp -> (U, S, Vt)\newline
+\par
+\# === Broadcasting ===\newline
+\# broadcasting lets arrays of different shapes combine without loops\newline
+X = np.ones((3, 4))\newline
+col = np.array([1, 2, 3])          \# shape (3,)\newline
+row = np.array([10, 20, 30, 40])   \# shape (4,)\newline
+X + col[:, np.newaxis]             \# add a value to each row\newline
+X + row                            \# add a value to each column\newline
+\par
+\# === Random numbers (reproducibility) ===\newline
+rng = np.random.default\_rng(seed=42)   \# modern recommended generator\newline
+rng.normal(0, 1, size=(2, 3))          \# normal samples\newline
+rng.uniform(0, 1, size=5)              \# uniform samples\newline
+rng.integers(0, 10, size=5)            \# random integers\newline
+rng.permutation(10)                    \# random permutation of 0..9\newline
+\# legacy interface (still often used)\newline
+np.random.seed(0)                      \# set the global seed\newline
+np.random.rand(2, 3)                   \# uniform [0, 1)\newline
+np.random.randn(2, 3)                  \# standard normal\newline
+np.random.randint(0, 10, size=5)       \# random integers\newline
+\end{quote}
+ \sourcecite{source/tutorials/2026-10-08\_01/cheatsheet.py}{lines 115--200}
+\subsection{EFDS\_ML\_Week 0\_ps0.pdf}
+\paragraph{Question text from the source (p.1).}
+\begin{quote}\small
+Problem Set 0: Python, Probability and Statistics\newline
+                       Refresher\newline
+\par
+                        Machine Learning\newline
+\par
+\par
+This problem set is designed to refresh your understanding of basic Python programming\newline
+and essential concepts in probability and statistics which were covered in the first year. Ide-\newline
+ally, you should work through this problem set before the first Machine Learning lecture so\newline
+that you have time to cover any gaps in your knowledge, if necessary.\newline
+\par
+The python examples seem arbitrary (search algorithms for example) but practice the es-\newline
+sential skills (for loop, if-else, numpy etc.). The probability and stats concepts have been\newline
+introduced in the first year. Practicing them with Python will deepen your understanding.\newline
+\par
+This problem set is much longer than all other problem sets for machine learning.  For\newline
+this problem set, you do not have to work through every question. Rather, every question\newline
+is an invitation to refresh a certain bit of material.  Feel free to skip something of which\newline
+you are certain that you are able to do without help. Solutions to this problem set will be\newline
+posted on the Monday of the week of the first lecture. Use them only after you have given\newline
+the problem a fair shot.  It is deceivingly easy to think something is understood once one\newline
+reads the solutions. This also applies to using generative AI.\newline
+\par
+You are allowed and welcome to use generative AI (ChatGPT and friends) at any point\newline
+of the course, including for problem sets, but not for the final exam. There are more and\newline
+less smart ways of using it. A less smart way would be to copy \& paste a problem into\newline
+generative AI, wait for it to give an answer, and then copy \& paste that answer into your\newline
+submission file. While this often leads to reasonable submissions and grades, little intellec-\newline
+tual growth materializes. It is analogous to using a robot to move weights at the gym - your\newline
+muscles will not grow. The smart way of using it is to try a question yourself.  If you can\newline
+solve it yourself, comparing the answer to genAI is often insightful.  If you cannot solve it\newline
+yourself, you can start a conversation with it, asking it to re-explain the concepts involved,\newline
+describe what you are confused by - much as  if it were your study partner. Remember\newline
+that it can make mistakes, too. So always try to understand its output and reasoning before\newline
+submitting anything. This is exactly how you will be expected to use genAI in the workplace.\newline
+\par
+An exceptional resource to this course is EdStem.  It is a discussion forum in which you\newline
+can ask and answer questions, post and even run code, all anonymously to your peers. You\newline
+can start using it as soon as you have access to it. The module and tutorial lead will an-\newline
+swer questions there. You can even post your genAI conversations there if there''s something\newline
+you''re confused by or find worth sharing for whichever reason.\newline
+\par
+\par
+                                       1\newline
+\end{quote}
+ \sourcecite{source/tutorials/2026-10-08\_01/EFDS\_ML\_Week 0\_ps0.pdf}{p.1}
+\paragraph{Question text from the source (p.2).}
+\begin{quote}\small
+Contents\newline
+\par
+1  Python Refresher                                                  3\newline
+    1.1  Compute the Average .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .    3\newline
+    1.2  Count Above Average    .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .    4\newline
+    1.3  Linear Search   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .    5\newline
+    1.4  Binary Search (Optional) .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .    6\newline
+    1.5  Implement Bubble Sort .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .    8\newline
+    1.6  Trace Merge sort   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .    9\newline
+    1.7  Modify Merge Sort   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .   11\newline
+    1.8  Implement max() (Without Built-in Function)  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .   12\newline
+    1.9  Frequency Counter (Using a Dictionary)   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .   13\newline
+\par
+2  Probability and Statistics Refresher                                  14\newline
+    2.1  Simulate a Coin Flip (Using NumPy)  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .   14\newline
+    2.2  Estimate Probability from Data (Empirical Probability) .  .  .  .  .  .  .  .  .  .  .  .   15\newline
+    2.3  Dice Roll Simulation (Using NumPy and Matplotlib)   .  .  .  .  .  .  .  .  .  .  .  .  .   16\newline
+    2.4  Compute Mean, Variance, and Standard Deviation    .  .  .  .  .  .  .  .  .  .  .  .  .  .   17\newline
+    2.5  Correlation (Visualization and Interpretation)   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .   18\newline
+    2.6  Gaussian Distribution (Normal Distribution)  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .   19\newline
+    2.7  Independence of Events .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .   20\newline
+    2.8  Conditional Probability (Diagnostic Testing)  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .   21\newline
+    2.9  Joint Distributions and Independence  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .   22\newline
+\par
+\par
+\par
+\par
+\par
+                                       2\newline
+\end{quote}
+ \sourcecite{source/tutorials/2026-10-08\_01/EFDS\_ML\_Week 0\_ps0.pdf}{p.2}
+\paragraph{Question text from the source (p.3).}
+\begin{quote}\small
+1  Python Refresher\newline
+\par
+1.1  Compute the Average\newline
+\par
+Write a Python function that takes a list of numbers and returns the average (arithmetic\newline
+mean) using a for loop.\newline
+  Example input: [4, 5, 6, 7]\newline
+Expected output: 5.5\newline
+\par
+   Steps to Follow:\newline
+\par
+   1. Define a function called compute\_average that accepts a list as input.\newline
+\par
+   2. Initialize a variable total to 0.\newline
+\par
+   3. Use a for loop to iterate through the list and add each number to total.\newline
+\par
+   4. After the loop, divide total by the number of elements in the list to get the average.\newline
+\par
+   5. Use an if statement to check if the list is empty before dividing, and return an appro-\newline
+      priate message or None.\newline
+\par
+   Hint: Use len() to get the number of elements in the list. Consider how your function\newline
+should behave if the list is empty.\newline
+\par
+  Bonus Questions:\newline
+\par
+   \textbullet{} What should your function return if the list is empty?\newline
+\par
+   \textbullet{} How does this implementation compare with using Python''s built-in sum() and len()\newline
+      for large lists? Which is more efficient or readable?\newline
+\par
+\par
+\par
+\par
+\par
+                                       3\newline
+\end{quote}
+ \sourcecite{source/tutorials/2026-10-08\_01/EFDS\_ML\_Week 0\_ps0.pdf}{p.3}
+\paragraph{Question text from the source (p.4).}
+\begin{quote}\small
+1.2  Count Above Average\newline
+\par
+Write a Python function that takes a list of numbers and returns how many elements are\newline
+greater than the average of the list.\newline
+\par
+  Example input: [4, 5, 6, 7]\newline
+Expected output: 2   (since 6 and 7 are greater than the average, which is 5.5)\newline
+\par
+   Steps to Follow:\newline
+\par
+   1. First, use your function from Q1 (compute\_average) to calculate the average of the\newline
+        list.\newline
+\par
+   2. Create a new function called count\_above\_average.\newline
+\par
+   3. Initialize a variable, such as count, to 0.\newline
+\par
+   4. Use a for loop to go through each number in the list.\newline
+\par
+   5. Inside the loop, use an if statement to check if the current number is greater than the\newline
+      average.\newline
+\par
+   6.  If it is, increase your count by 1.\newline
+\par
+   7. After the loop, return the value of count.\newline
+\par
+\par
+   Hint: This is a two-pass algorithm: you first compute the average, then loop again to\newline
+compare values.\newline
+\par
+  Bonus Questions:\newline
+\par
+   \textbullet{} What should your function return if the list is empty? Can you reuse logic from your\newline
+     compute\_average function to handle that case?\newline
+\par
+   \textbullet{} Could you write this more concisely using Python''s built-in sum() and a list compre-\newline
+     hension? Try rewriting it using:\newline
+\par
+\par
+     sum(1 for x in lst if x > average)\newline
+\par
+\par
+\par
+   \textbullet{} Which version is more readable or efficient? When might you prefer one over the other?\newline
+\par
+\par
+\par
+\par
+\par
+                                       4\newline
+\end{quote}
+ \sourcecite{source/tutorials/2026-10-08\_01/EFDS\_ML\_Week 0\_ps0.pdf}{p.4}
+\paragraph{Question text from the source (p.5).}
+\begin{quote}\small
+1.3  Linear Search\newline
+\par
+Write a Python function that implements a linear search algorithm.\newline
+\par
+   \textbullet{} Input: a list arr and a target element target\newline
+\par
+   \textbullet{} Output: the index of target in arr, or -1 if it is not found\newline
+\par
+\par
+  Example input/output:\newline
+\par
+arr = [10, 22, 35, 47]\newline
+target = 35\newline
+Expected output: 2\newline
+\par
+\par
+   Steps to Follow:\newline
+\par
+   1. Define a function called linear\_search with parameters arr and target.\newline
+\par
+   2. Use a for loop with range(len(arr)) to iterate over indices of the list.\newline
+\par
+   3. Inside the loop, check if the current element is equal to the target using an if statement.\newline
+\par
+   4.  If it matches, return the current index.\newline
+\par
+   5.  If the loop finishes without finding the target, return -1.\newline
+\par
+\par
+   Hint: You can also loop with for item in arr and use an index counter, but using\newline
+index access is easier for this task.\newline
+\par
+   Bonus:\newline
+\par
+   \textbullet{} Test your function with a value that does not appear in the list.\newline
+\par
+   \textbullet{} Try searching in an empty list. What happens?\newline
+\par
+   \textbullet{} Python already provides a built-in function: arr.index(target). How does your\newline
+     implementation compare to it?\newline
+\par
+      -- What happens if the value is not present in the list?\newline
+\par
+      -- Which version is more robust?\newline
+\par
+\par
+   Complexity Analysis (Aside):\newline
+\par
+   \textbullet{} Time complexity: O(n), where n is the number of elements in the list.\newline
+\par
+      -- In the worst case, the function examines every element.\newline
+\par
+   \textbullet{} Space complexity: O(1)\newline
+\par
+      -- The algorithm uses a constant amount of memory, regardless of the input size.\newline
+\par
+\par
+                                       5\newline
+\end{quote}
+ \sourcecite{source/tutorials/2026-10-08\_01/EFDS\_ML\_Week 0\_ps0.pdf}{p.5}
+\paragraph{Question text from the source (p.6).}
+\begin{quote}\small
+1.4  Binary Search (Optional)\newline
+\par
+Write a Python function that implements a binary search algorithm.  This algorithm\newline
+assumes that the list is already sorted in ascending order.\newline
+\par
+   Input:\newline
+\par
+   \textbullet{} A sorted list arr\newline
+\par
+   \textbullet{} A target value target\newline
+\par
+   Output: The index of the target value in the list, or -1 if it is not found.\newline
+\par
+  Example input/output:\newline
+\par
+arr = [3, 5, 7, 9, 11]\newline
+target = 7\newline
+Expected output: 2\newline
+\par
+\par
+   Steps to Follow:\newline
+\par
+   1. Define a function binary\_search(arr, target).\newline
+\par
+   2. Create two pointers: low = 0 and high = len(arr) - 1.\newline
+\par
+   3. Use a while loop that runs as long as low <= high.\newline
+\par
+   4. Inside the loop, calculate the middle index: mid = (low + high) // 2.\newline
+\par
+   5. Check if arr[mid] is equal to target. If yes, return mid.\newline
+\par
+   6.  If arr[mid] is less than the target, search the right half (low = mid + 1).\newline
+\par
+   7.  If arr[mid] is greater than the target, search the left half (high = mid - 1).\newline
+\par
+   8.  If the loop ends without finding the target, return -1.\newline
+\par
+\par
+   Q1: What happens if the list is not sorted?\newline
+\par
+   \textbullet{} Try running your binary search function on an unsorted list like [9, 3, 7, 1]. What\newline
+      result do you get?\newline
+\par
+   \textbullet{} Explain why this behavior occurs.\newline
+\par
+   \textbullet{} Why is it important that binary search assumes a sorted list?\newline
+\par
+\par
+   Q2: Complexity Analysis\newline
+   Answer the following questions:\newline
+\par
+   1. What is the time complexity of binary search when the input is sorted?\newline
+\par
+\par
+                                       6\newline
+\end{quote}
+ \sourcecite{source/tutorials/2026-10-08\_01/EFDS\_ML\_Week 0\_ps0.pdf}{p.6}
+\paragraph{Question text from the source (p.7).}
+\begin{quote}\small
+2. How does this compare to linear search?\newline
+\par
+3. What is the space complexity of your implementation?\newline
+\par
+4.  If you implemented binary search recursively, how would the space complexity change?\newline
+\par
+\par
+ Hints:\newline
+\par
+ \textbullet{} In each step of binary search, you cut the search space in half.\newline
+\par
+ \textbullet{} Iterative binary search uses constant space.\newline
+\par
+ \textbullet{} Recursive binary search adds a new frame to the call stack each time.\newline
+\par
+\par
+\par
+\par
+\par
+                                     7\newline
+\end{quote}
+ \sourcecite{source/tutorials/2026-10-08\_01/EFDS\_ML\_Week 0\_ps0.pdf}{p.7}
+\paragraph{Question text from the source (p.8).}
+\begin{quote}\small
+1.5  Implement Bubble Sort\newline
+\par
+Write a Python function to implement the bubble sort algorithm.\newline
+   Bubble sort is a simple comparison-based sorting algorithm. It repeatedly steps through\newline
+the list, compares adjacent elements, and swaps them if they are in the wrong order.\newline
+\par
+  Example input/output:\newline
+\par
+Input: [5, 1, 4, 2, 8]\newline
+Expected output: [1, 2, 4, 5, 8]\newline
+\par
+   Steps to Follow:\newline
+\par
+   1. Define a function called bubble\_sort that takes a list as input.\newline
+\par
+   2. Use two for loops:\newline
+\par
+       \textbullet{} Outer loop runs n times (where n is the length of the list).\newline
+\par
+       \textbullet{} Inner loop compares adjacent elements and swaps them if needed.\newline
+\par
+   3. After each full pass of the inner loop, the largest unsorted element should be at the\newline
+     end.\newline
+\par
+   4. Continue until the list is fully sorted.\newline
+\par
+\par
+   Bonus:\newline
+\par
+   \textbullet{} Modify your implementation to exit early if no swaps were made during a pass.\newline
+\par
+   \textbullet{} Compare the performance of bubble sort with Python''s built-in sorted() function on\newline
+     long lists.\newline
+\par
+   \textbullet{} Visualize each pass of the bubble sort algorithm (optional).\newline
+\par
+   Hint: Use a flag variable (like swapped) to check whether any swaps occurred during a\newline
+pass.\newline
+\par
+   Reminder:\newline
+\par
+   \textbullet{} Time complexity: Worst-case and average-case: O(n2)\newline
+\par
+   \textbullet{} Space complexity: O(1)\newline
+\par
+   \textbullet{} Bubble sort is not efficient for large datasets, but useful for educational purposes.\newline
+\par
+\par
+\par
+\par
+\par
+                                       8\newline
+\end{quote}
+ \sourcecite{source/tutorials/2026-10-08\_01/EFDS\_ML\_Week 0\_ps0.pdf}{p.8}
+\reviewflag{visual material on this page has not been independently checked}
+\paragraph{Question text from the source (p.9).}
+\begin{quote}\small
+1.6  Trace Merge sort\newline
+\par
+Below is a Python implementation of merge sort. Use the array [5, 2, 9, 1, 6] to trace\newline
+the steps of how this function works.\newline
+\par
+   Merge sort is a divide-and-conquer algorithm:\newline
+\par
+   \textbullet{} It splits the array into smaller subarrays\newline
+\par
+   \textbullet{} Sorts the subarrays recursively\newline
+\par
+   \textbullet{} Merges them back together in sorted order\newline
+\par
+  Your Tasks:\newline
+\par
+  (a) Write out how the list [5, 2, 9, 1, 6] is split at each recursive level.\newline
+\par
+ (b) Show what happens during the merge() steps --- which two lists are being merged at\newline
+     each step, and what the result is.\newline
+\par
+  (c) In your own words:\newline
+\par
+       \textbullet{} What is the base case in this recursion?\newline
+       \textbullet{} What does the merge() function do?\newline
+       \textbullet{} Why does merge sort always produce a sorted result?\newline
+\par
+\par
+  Code for Reference:\newline
+\par
+def merge\_sort(arr):\newline
+    if len(arr) <= 1:\newline
+        return arr\newline
+    mid = len(arr) // 2\newline
+    left = merge\_sort(arr[:mid])\newline
+    right = merge\_sort(arr[mid:])\newline
+    return merge(left, right)\newline
+\par
+def merge(left, right):\newline
+    result = []\newline
+    i = j = 0\newline
+    while i < len(left) and j < len(right):\newline
+        if left[i] < right[j]:\newline
+            result.append(left[i])\newline
+            i += 1\newline
+        else:\newline
+            result.append(right[j])\newline
+            j += 1\newline
+    result.extend(left[i:])\newline
+    result.extend(right[j:])\newline
+    return result\newline
+\par
+                                       9\newline
+\end{quote}
+ \sourcecite{source/tutorials/2026-10-08\_01/EFDS\_ML\_Week 0\_ps0.pdf}{p.9}
+\paragraph{Question text from the source (p.10).}
+\begin{quote}\small
+Bonus:\newline
+\par
+\textbullet{} What is the time complexity of merge sort in the best and worst case? What about\newline
+  space complexity?\newline
+\par
+\textbullet{} Use the time module in Python to compare the runtime of merge sort and bubble sort\newline
+  on lists of different lengths. For example, create a list of 1 million random numbers\newline
+  using NumPy or the random module, and measure the time it takes to sort it.\newline
+\par
+\textbullet{} How does the observed runtime scale with the size of the input? Does it match your\newline
+  expectation from the theoretical complexity?\newline
+\par
+\par
+\par
+\par
+\par
+                                    10\newline
+\end{quote}
+ \sourcecite{source/tutorials/2026-10-08\_01/EFDS\_ML\_Week 0\_ps0.pdf}{p.10}
+\paragraph{Question text from the source (p.11).}
+\begin{quote}\small
+1.7  Modify Merge Sort\newline
+\par
+Modify the merge() function so that it sorts the list in descending order.\newline
+\par
+\par
+\par
+\par
+\par
+                                       11\newline
+\end{quote}
+ \sourcecite{source/tutorials/2026-10-08\_01/EFDS\_ML\_Week 0\_ps0.pdf}{p.11}
+\paragraph{Question text from the source (p.12).}
+\begin{quote}\small
+1.8  Implement max() (Without Built-in Function)\newline
+\par
+Write your own function to find the maximum value in a list without using Python''s\newline
+built-in max() function.\newline
+\par
+  Example input/output:\newline
+\par
+Input: [4, 7, 2, 9, 1]\newline
+Expected output: 9\newline
+\par
+   Steps to Follow:\newline
+\par
+   1. Define a function called my\_max that takes a list as input.\newline
+\par
+   2. Assume the first element is the largest so far: assign it to a variable max\_value.\newline
+\par
+   3. Loop through the rest of the list using a for loop.\newline
+\par
+   4. In each iteration, compare the current number to max\_value.\newline
+\par
+   5.  If the current number is larger, update max\_value.\newline
+\par
+   6. After the loop finishes, return max\_value.\newline
+\par
+   Hint: Use for number in arr[1:]: if you start with max\_value = arr[0].\newline
+\par
+   Bonus:\newline
+\par
+   \textbullet{} What should your function do if the list is empty? (Should it return None? Raise an\newline
+      error?)\newline
+\par
+   \textbullet{} Try modifying your function to return the index of the maximum value instead.\newline
+\par
+   \textbullet{} Can you think of a divide-and-conquer algorithm to compute the maximum?\newline
+\par
+\par
+\par
+\par
+\par
+                                       12\newline
+\end{quote}
+ \sourcecite{source/tutorials/2026-10-08\_01/EFDS\_ML\_Week 0\_ps0.pdf}{p.12}
+\paragraph{Question text from the source (p.13).}
+\begin{quote}\small
+1.9  Frequency Counter (Using a Dictionary)\newline
+\par
+Write a function that counts how many times each element appears in a list. Your function\newline
+should return a dictionary where:\newline
+\par
+   \textbullet{} The keys are the unique elements in the list\newline
+\par
+   \textbullet{} The values are the number of times each element appears\newline
+\par
+\par
+  Example input/output:\newline
+\par
+Input: [``cat'', ``dog'', ``cat'', ``bird'']\newline
+Expected output: \{``cat'': 2, ``dog'': 1, ``bird'': 1\}\newline
+\par
+   Steps to Follow:\newline
+\par
+   1. Define a function called count\_frequencies that takes a list as input.\newline
+\par
+   2. Create an empty dictionary called freq\_dict.\newline
+\par
+   3. Loop through each element in the list.\newline
+\par
+   4. For each element:\newline
+\par
+       \textbullet{}  If it is already in the dictionary, increment its count.\newline
+\par
+       \textbullet{}  If it is not in the dictionary, add it with a count of 1.\newline
+\par
+   5. After the loop, return the dictionary.\newline
+\par
+\par
+   Hints:\newline
+\par
+   \textbullet{} Use syntax like if item in freq\_dict: and freq\_dict[item] += 1\newline
+\par
+   \textbullet{} Otherwise use freq\_dict[item] = 1\newline
+\par
+\par
+   Bonus:\newline
+\par
+   \textbullet{} Modify your function to return a list of elements sorted by frequency in descending\newline
+      order.\newline
+\par
+   \textbullet{} What happens if the list is empty?\newline
+\par
+\par
+\par
+\par
+\par
+                                       13\newline
+\end{quote}
+ \sourcecite{source/tutorials/2026-10-08\_01/EFDS\_ML\_Week 0\_ps0.pdf}{p.13}
+\paragraph{Question text from the source (p.14).}
+\begin{quote}\small
+2  Probability and Statistics Refresher\newline
+\par
+Note: To ensure reproducibility of your simulation results, always set a random seed using\newline
+np.random.seed(...), e.g., np.random.seed(42). Without setting a seed, each run may\newline
+yield different outputs, which can make debugging or comparing results more difficult.\newline
+\par
+2.1  Simulate a Coin Flip (Using NumPy)\newline
+\par
+Simulate flipping a fair coin 1000 times using NumPy and estimate the proportion of heads.\newline
+Then repeat the simulation with 100 flips and compare the results.\newline
+\par
+   Instructions:\newline
+\par
+   1. Import NumPy: import numpy as np\newline
+\par
+   2. Use np.random.choice([0, 1], size=n) to simulate coin flips, where 1 = heads and\newline
+     0 = tails.\newline
+\par
+   3. Use np.mean() to compute the proportion of heads.\newline
+\par
+   4. Repeat for both 1000 flips and 100 flips.\newline
+\par
+\par
+   Discussion:\newline
+\par
+   \textbullet{} Are the proportions the same for 1000 vs. 100 flips?\newline
+\par
+   \textbullet{} Why might a smaller sample show more variation?\newline
+\par
+\par
+   Bonus: Run the simulation multiple times. How does increasing the number of flips\newline
+affect the stability of your estimate?\newline
+\par
+\par
+\par
+\par
+\par
+                                       14\newline
+\end{quote}
+ \sourcecite{source/tutorials/2026-10-08\_01/EFDS\_ML\_Week 0\_ps0.pdf}{p.14}
+\paragraph{Question text from the source (p.15).}
+\begin{quote}\small
+2.2  Estimate Probability from Data (Empirical Probability)\newline
+\par
+Given the list of outcomes:\newline
+\par
+[``pass'', ``fail'', ``pass'', ``pass'', ``fail'', ``pass'']\newline
+\par
+   Estimate the probability of a student passing based on this data.\newline
+\par
+   Steps to Follow:\newline
+\par
+   1. Define a list called results with the values above.\newline
+\par
+   2. Use Python to count how many times ``pass'' occurs.\newline
+\par
+   3. Count the total number of entries in the list.\newline
+\par
+   4. Compute the empirical probability using:\newline
+\par
+                                     Number of ``pass''\newline
+                           Probability(pass) =\newline
+                                             Total number of trials\newline
+\par
+\par
+   Hint: You can use:\newline
+\par
+   \textbullet{} results.count(``pass'') to count how many times ``pass'' appears\newline
+\par
+   \textbullet{} len(results) to get the total number of outcomes\newline
+\par
+  Bonus Questions:\newline
+\par
+   \textbullet{} What assumptions are you making when you calculate this probability?\newline
+\par
+   \textbullet{} Is each trial (pass/fail outcome) assumed to be independent?\newline
+\par
+   \textbullet{} Try changing the list and observe how the estimated probability changes. What hap-\newline
+     pens if all values are ``pass'' or ``fail''?\newline
+\par
+\par
+\par
+\par
+\par
+                                       15\newline
+\end{quote}
+ \sourcecite{source/tutorials/2026-10-08\_01/EFDS\_ML\_Week 0\_ps0.pdf}{p.15}
+\reviewflag{visual material on this page has not been independently checked}
+\paragraph{Question text from the source (p.16).}
+\begin{quote}\small
+2.3  Dice Roll Simulation (Using NumPy and Matplotlib)\newline
+\par
+Simulate rolling a fair 6-sided die 5000 times.  Then plot a bar chart to visualize how\newline
+frequently each outcome (1--6) appears. Is the distribution approximately uniform?\newline
+\par
+   Steps to Follow:\newline
+\par
+   1. Import the libraries:\newline
+\par
+\par
+     import numpy as np\newline
+     import matplotlib.pyplot as plt\newline
+\par
+   2. Generate the outcomes:\newline
+\par
+\par
+     rolls = np.random.randint(1, 7, size=5000)\newline
+\par
+   3. Count how often each number appears using:\newline
+\par
+\par
+     counts = np.bincount(rolls - 1)\newline
+\par
+   4. Plot a bar chart of the frequencies using plt.bar().\newline
+\par
+   5. Label the axes and display the plot.\newline
+\par
+\par
+   Discussion:\newline
+\par
+   \textbullet{} Are all outcomes roughly equally likely?\newline
+\par
+   \textbullet{} How much variation is there?\newline
+\par
+   \textbullet{} Would you expect better uniformity with 100 rolls? 10000? Why?\newline
+\par
+\par
+   Bonus:\newline
+\par
+   \textbullet{} Repeat the simulation with 100 and 10000 rolls and compare.\newline
+\par
+   \textbullet{} Plot relative frequencies (percentages) instead of counts.\newline
+\par
+   \textbullet{} Add a horizontal line at the expected frequency  size .                                                                   6\newline
+\par
+\par
+\par
+\par
+\par
+                                       16\newline
+\end{quote}
+ \sourcecite{source/tutorials/2026-10-08\_01/EFDS\_ML\_Week 0\_ps0.pdf}{p.16}
+\reviewflag{visual material on this page has not been independently checked}
+\paragraph{Question text from the source (p.17).}
+\begin{quote}\small
+2.4  Compute Mean, Variance, and Standard Deviation\newline
+\par
+Given the list:\newline
+\par
+[4, 7, 6, 3, 9, 5, 8]\newline
+\par
+   Compute the following:\newline
+\par
+   \textbullet{} Mean\newline
+\par
+   \textbullet{} Variance\newline
+\par
+   \textbullet{} Standard deviation\newline
+\par
+\par
+   Part 1: Manual Calculation\newline
+\par
+   \textbullet{} Let the list be called data.\newline
+\par
+   \textbullet{} Compute the total sum and divide by the number of elements to get the mean.\newline
+\par
+   \textbullet{} Subtract the mean from each element and square the result.\newline
+\par
+   \textbullet{} Compute the average of these squared differences for the variance.\newline
+\par
+   \textbullet{} Take the square root of the variance to get the standard deviation.\newline
+\par
+   Show your intermediate steps: include the sum, squared deviations, and averages.\newline
+\par
+   Part 2: Using NumPy\newline
+\par
+   1. Import NumPy: import numpy as np\newline
+\par
+   2. Define the list: data = [4, 7, 6, 3, 9, 5, 8]\newline
+\par
+   3. Use the following functions:\newline
+\par
+\par
+     np.mean(data)\newline
+     np.var(data)\newline
+     np.std(data)\newline
+\par
+   4. Compare your results with your manual calculations.\newline
+\par
+\par
+   Bonus:\newline
+\par
+   \textbullet{} Try using ddof=1 in np.var() and np.std(). What difference do you observe?\newline
+\par
+   \textbullet{} Look up the difference between population and sample statistics!\newline
+\par
+\par
+\par
+\par
+\par
+                                       17\newline
+\end{quote}
+ \sourcecite{source/tutorials/2026-10-08\_01/EFDS\_ML\_Week 0\_ps0.pdf}{p.17}
+\paragraph{Question text from the source (p.18).}
+\begin{quote}\small
+2.5  Correlation (Visualization and Interpretation)\newline
+\par
+Generate two arrays using NumPy:\newline
+\par
+import numpy as np\newline
+x = np.arange(10)\newline
+y = x + np.random.normal(0, 1, 10)\newline
+\par
+   Tasks:\newline
+\par
+   1. Plot the values of x and y using a scatter plot. Use plt.scatter, add an x label and\newline
+     a ylabel along with a title.\newline
+\par
+   2. Compute the Pearson correlation coefficient between x and y. Use np.corrcoef,\newline
+     what does it return? and read the documentation to figure out the correlation coeffi-\newline
+      cient.\newline
+\par
+   3. Interpret what the correlation tells you about their relationship.\newline
+\par
+   Discussion:\newline
+\par
+   \textbullet{} Is the correlation coefficient close to 1? Why or why not?\newline
+\par
+   \textbullet{} What kind of relationship does this suggest between x and y?\newline
+\par
+   \textbullet{} What would a correlation of 0 or -1 indicate?\newline
+\par
+   Bonus:\newline
+\par
+   \textbullet{} Change the standard deviation in np.random.normal(0, 1, 10) and observe the ef-\newline
+       fect.\newline
+\par
+   \textbullet{} Try replacing y with np.random.normal(0, 1, 10). What happens to the correla-\newline
+      tion?\newline
+\par
+\par
+\par
+\par
+\par
+                                       18\newline
+\end{quote}
+ \sourcecite{source/tutorials/2026-10-08\_01/EFDS\_ML\_Week 0\_ps0.pdf}{p.18}
+\paragraph{Question text from the source (p.19).}
+\begin{quote}\small
+2.6  Gaussian Distribution (Normal Distribution)\newline
+\par
+Let X ∼N(5, 4), meaning X is a normal distribution.\newline
+\par
+   Tasks:\newline
+\par
+   1. State the values of the mean, variance, and standard deviation.\newline
+\par
+   2. Use Python to estimate the probability that X lies between 3 and 7.\newline
+\par
+   Hint: Use the cumulative distribution function (CDF) from scipy.stats.norm.\newline
+\par
+from scipy.stats import norm\newline
+\par
+mu = 5\newline
+sigma = 2\newline
+\par
+p\_3 = norm.cdf(3, loc=mu, scale=sigma)\newline
+p\_7 = norm.cdf(7, loc=mu, scale=sigma)\newline
+prob = p\_7 - p\_3\newline
+print("P(3 <= X <= 7):", prob)\newline
+\par
+\par
+   Bonus:\newline
+\par
+   \textbullet{} What is the probability that X > 7?\newline
+\par
+   \textbullet{} What proportion of values fall within one standard deviation of the mean?\newline
+\par
+\par
+\par
+\par
+\par
+                                       19\newline
+\end{quote}
+ \sourcecite{source/tutorials/2026-10-08\_01/EFDS\_ML\_Week 0\_ps0.pdf}{p.19}
+\paragraph{Question text from the source (p.20).}
+\begin{quote}\small
+2.7  Independence of Events\newline
+\par
+You are given:\newline
+\par
+                 P(A) = 0.3,  P(B) = 0.5,  P(A ∩B) = 0.15\newline
+\par
+   Question: Are events A and B independent? Justify your answer.\newline
+   Reminder: Two events A and B are independent if:\newline
+\par
+                       P(A ∩B) = P(A) · P(B)\newline
+\par
+   Instructions:\newline
+\par
+   1. Compute P(A) · P(B)\newline
+\par
+   2. Compare it with P(A ∩B)\newline
+\par
+   3. Conclude whether the events are independent or dependent\newline
+\par
+\par
+   Bonus:\newline
+\par
+   \textbullet{} What does it mean in practice if A and B are not independent?\newline
+\par
+   \textbullet{} Give an example of two real-world events that are clearly dependent.\newline
+\par
+\par
+\par
+\par
+\par
+                                       20\newline
+\end{quote}
+ \sourcecite{source/tutorials/2026-10-08\_01/EFDS\_ML\_Week 0\_ps0.pdf}{p.20}
+\paragraph{Question text from the source (p.21).}
+\begin{quote}\small
+2.8  Conditional Probability (Diagnostic Testing)\newline
+\par
+A medical test for a rare disease is 99\% accurate. The disease affects only 0.1\% of the\newline
+population.\newline
+\par
+   You are given:\newline
+\par
+   \textbullet{} P(Positive | Has Disease) = 0.99 (Sensitivity)\newline
+\par
+   \textbullet{} P(Negative | No Disease) = 0.99 (Specificity)\newline
+\par
+   \textbullet{} P(Has Disease) = 0.001\newline
+\par
+\par
+   Question:  If someone tests positive, what is the probability they actually have the\newline
+disease?\newline
+\par
+   Reminder: Conditional probability is calculated using:\newline
+\par
+                                P(A ∩B)\newline
+                        P(A | B) =\newline
+                                    P(B)\newline
+\par
+\par
+   Steps to Follow:\newline
+\par
+   1. Let:\newline
+\par
+       \textbullet{} Has Disease: the event that a person has the disease\newline
+\par
+       \textbullet{} Positive: the event that they test positive\newline
+\par
+   2. You are asked to compute P(Has Disease | Positive)\newline
+\par
+   3. Think through:\newline
+\par
+       \textbullet{} What is P(Has Disease ∩Positive)?\newline
+\par
+       \textbullet{} Use the law of total probability to calculate P(Positive)?\newline
+\par
+       \textbullet{} Is the result close to 0.99, 0.5, or much lower?\newline
+\par
+\par
+   Bonus:\newline
+\par
+   \textbullet{} Why might this result be surprising despite the test being 99\% accurate?\newline
+\par
+   \textbullet{} What does this teach us about interpreting results for rare events?\newline
+\par
+\par
+\par
+\par
+\par
+                                       21\newline
+\end{quote}
+ \sourcecite{source/tutorials/2026-10-08\_01/EFDS\_ML\_Week 0\_ps0.pdf}{p.21}
+\reviewflag{visual material on this page has not been independently checked}
+\paragraph{Question text from the source (p.22).}
+\begin{quote}\small
+2.9  Joint Distributions and Independence\newline
+\par
+Let X and Y be two discrete random variables with the following joint distribution:\newline
+\par
+                                Y = 0  Y = 1\newline
+                  X = 0    0.1      0.2\newline
+                  X = 1    0.3      0.4\newline
+\par
+   Tasks:\newline
+\par
+   1. Verify that this is a valid joint distribution (i.e., all values are non-negative and sum\newline
+      to 1).\newline
+\par
+   2. Compute the marginal probabilities:\newline
+\par
+       \textbullet{} P(X = 1)\newline
+\par
+       \textbullet{} P(Y = 1)\newline
+\par
+   3. Compute the conditional probability P(X = 1 | Y = 1).\newline
+\par
+   4. Determine whether X and Y are independent. Justify using the definition.\newline
+\par
+   5. Bonus: Draw 1000 samples from this joint distribution using Python.\newline
+\par
+\par
+  Bonus Discussion:\newline
+\par
+   \textbullet{} Try sketching a probability tree to help visualize joint outcomes.\newline
+\par
+   \textbullet{} Does your sample appear to match the theoretical probabilities?\newline
+\par
+\par
+\par
+\par
+\par
+                                       22\newline
+\end{quote}
+ \sourcecite{source/tutorials/2026-10-08\_01/EFDS\_ML\_Week 0\_ps0.pdf}{p.22}
+\reviewflag{visual material on this page has not been independently checked}
+\end{document}

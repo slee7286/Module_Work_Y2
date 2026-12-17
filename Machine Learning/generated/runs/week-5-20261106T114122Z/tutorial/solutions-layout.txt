@@ -1,0 +1,410 @@
+                                Solution to Problem Set 4
+                                    Machine Learning
+                                       EFDS 2025
+                             Jonas Lieber∗ & Rishindra Melanathuru†
+                                          Discussed in week 5
+
+
+Solution 1. Gradient Descent on a Simple Function
+
+ (a) f (x) = 12 (x − 2)2 implies f ′ (x) = x − 2.
+
+ (b) Here is the plot. See below for the code to generate it.
+
+
+
+
+                                             Figure 1: Caption
+
+
+
+
+  ∗
+      Department of Economics & Public Policy, Imperial College London. j.lieber@imperial.ac.uk
+  †
+      Department of Mathematics, Imperial College London. venkata.melanathuru19@imperial.ac.uk
+
+
+                                                       1
+(c) The stationary point is the solution to f ′ (x) = 0. This is x = 2. The second derivative at this
+    point is f ′′ (x) = 1 ≥ 0. Thus, we have a local minimum. Since f (x) is convex (the second
+    derivative is 1 ≥ 0 everywhere, it has a unique global minimizer at x = 2. The optimal value
+    is
+                                    f ∗ = f (2) = 21 (2 − 2)2 + 3 = 3.
+
+(d) Yes, see above.
+
+(e) If x0 = 3 and α = 0.1, then
+
+                        xk+1 = xk − αf ′ (xk ) = xk − 0.1(xk − 2) = 0.9xk + 0.2.
+
+    Hence,
+                       x1 = 0.9 ∗ 3 + 0.2 = 2.9,         x2 = 0.9 ∗ 2.9 + 0.2 = 2.81.
+
+(f) Two steps from x0 = 1, α = 0.1:
+
+                       x1 = 0.9 ∗ 1 + 0.2 = 1.1,         x2 = 0.9 ∗ 1.1 + 0.2 = 1.19.
+
+(g) Effect of the derivative’s sign: The update rule xk+1 = xk − αf ′ (xk ) moves opposite to
+    the sign of the derivative:
+
+       • If f ′ (xk ) > 0, then xk+1 < xk (move left).
+       • If f ′ (xk ) < 0, then xk+1 > xk (move right).
+
+    Hence gradient descent always moves downhill toward the minimum - as long as α is small
+    enough so that the tangent is a good approximation to the function.
+
+(h) Python implementation:
+
+    import numpy as np
+    import matplotlib.pyplot as plt
+
+    # Define function and derivative
+    def f(x): return 0.5*(x - 2)**2 + 3
+    def fp(x): return x - 2
+
+    # Plot f and f’ on [0,4]
+    xs = np.linspace(0, 4, 400)
+    plt.figure(figsize=(7,4))
+    plt.plot(xs, f(xs), label=’f(x)’)
+    plt.plot(xs, fp(xs), label="f’(x)")
+    plt.scatter([2], [f(2)], color=’red’, marker=’o’)
+    plt.legend(); plt.grid(alpha=0.3); plt.show()
+
+    # Gradient descent setup
+    alpha = 0.01
+    n_steps = 10000
+    x0 = 3.0
+
+                                                   2
+xs_gd = np.empty(n_steps + 1)
+xs_gd[0] = x0
+for k in range(n_steps):
+    xs_gd[k + 1] = xs_gd[k] - alpha * fp(xs_gd[k])
+
+x_final = xs_gd[-1]
+print(f"x_final = {x_final}")
+print(f"f(x_final) = {f(x_final)}")
+
+# Plot all iterates (hollow circles)
+plt.figure(figsize=(7,4))
+plt.plot(xs, f(xs), label=’f(x)’)
+plt.scatter(xs_gd, f(xs_gd),
+            facecolors=’none’, edgecolors=’blue’, s=30,
+            label=’gradient descent iterates’)
+plt.xlabel(’x’)
+plt.ylabel(’f(x)’)
+plt.title(’Gradient descent trajectory (all iterates)’)
+plt.legend(); plt.grid(alpha=0.3)
+plt.show()
+
+Result:
+                 xfinal ≈ 2.000000000000,       f (xfinal ) = 3.000000000000.
+The algorithm converges to the global minimum x∗ = 2, f ∗ = 3.
+
+
+
+
+                                 Figure 2: Caption
+
+
+
+                                            3
+Solution 2. Solving OLS: Gradient Descent vs Normal Equation
+
+Let the objective be
+                           f (β) = ∥Y − Xβ∥22 = (Y − Xβ)⊤ (Y − Xβ).
+
+  1. Closed form OLS estimate if X t X is invertible
+
+                                           β̂ OLS = (X t X)−1 X t Y.
+
+  2. Gradient of the objective
+     Differentiate f w.r.t. β:
+
+                                 ∇β f (β) = −2X t (Y − Xβ) = 2X t (Xβ − Y ).
+
+  3. See code below.
+
+  4. The Hessian is
+                                              ∇2β f (β) = 2X t X.
+     This is a positive-semidefinite matrix so that f is convex: for any v ∈ Rd
+
+                            v t (X t X)v = v t X t Xv = (Xv)t Xv = ∥Xv∥22 ≥ 0.
+
+  5. –9. See code below.
+
+
+
+
+                                                   4
+import numpy as np
+import matplotlib.pyplot as plt
+import time
+
+
+def ols_closed_form(X, Y):
+    return np.linalg.solve(X.T@X, X.T@Y)
+
+
+def obj(X, Y, b):
+    r = Y - X@b
+    return float(r.T@r/X.shape[1])
+
+
+def grad(X, Y, b):
+    return 2*(X.T@(X@b - Y))/X.shape[1]
+
+
+def hess(X, Y=None, b=None):
+    return 2*(X.T@X)/X.shape[1]
+
+
+def generate_data(n, p):
+    rng = np.random.default_rng(0)
+    X = rng.random((n, p))
+    beta_true = np.arange(1, p+1, dtype=float)
+    U = rng.normal(size=(n,))
+    Y = X@beta_true + U
+    return X, Y
+
+
+
+
+                                     5
+def gradient_descent_OLS(X, Y, beta_0=None, alpha=0.01):
+    if beta_0 is None:
+        beta_0 = np.zeros(X.shape[1])
+
+    beta_star = ols_closed_form(X, Y)
+    b = beta_0
+    max_iters = 10000          # overallocate memory
+    objs_gd = np.zeros(max_iters + 1)
+    objs_gd[0] = obj(X, Y, b)
+    it_gd = 0
+    t0 = time.perf_counter()
+
+    while np.linalg.norm(b - beta_star) > 1e-2 and it_gd < max_iters:
+        g = grad(X, Y, b)
+        b = b - alpha * g
+        it_gd += 1
+        objs_gd[it_gd] = obj(X, Y, b)
+
+    t_gd = time.perf_counter() - t0
+    objs_gd = objs_gd[:it_gd+1] # trim unused space
+    return b, objs_gd, it_gd, t_gd
+
+
+def Newton_Rhapson_OLS(X, Y, beta_0=None, alpha=0.01):
+    if beta_0 is None:
+        beta_0 = np.zeros(X.shape[1])
+    b = beta_0
+    H = hess(X)
+    max_iters = 10000          # overallocate memory
+    objs_newton = np.zeros(max_iters + 1)
+    objs_newton[0] = obj(X, Y, b)
+    beta_star = ols_closed_form(X, Y)
+    it_newton = 0
+    t0 = time.perf_counter()
+    while np.linalg.norm(b - beta_star) > 1e-2 and it_newton < 10:
+        g = grad(X, Y, b)
+        delta = np.linalg.solve(H, g)
+        b = b - delta
+        it_newton += 1
+        objs_newton[it_newton] = obj(X, Y, b)
+
+    t_newton = time.perf_counter() - t0
+    objs_newton = objs_newton[:it_newton+1] # trim unused space
+    return b, objs_newton, it_newton, t_newton
+
+
+                                   6
+def main(n, p, make_plot=False):
+    X, Y = generate_data(n, p)
+    b_gd, objs_gd, it_gd, t_gd = gradient_descent_OLS(X, Y)
+    b_newton, objs_newton, it_newton, t_newton = Newton_Rhapson_OLS(X, Y)
+    beta_star = ols_closed_form(X, Y)
+    print("GD iterations:", it_gd, "time(s):", t_gd)
+    print("Newton iterations:", it_newton, "time(s):", t_newton)
+    print("||beta_gd - beta*||:", np.linalg.norm(b_gd - beta_star))
+    print("||beta_newton - beta*||:", np.linalg.norm(b_newton - beta_star))
+
+    if make_plot:
+        plt.figure()
+        plt.plot(objs_gd, label=’Gradient Descent’)
+        plt.plot(objs_newton, marker=’o’, label=’Newton’)
+        plt.yscale(’log’)
+        plt.xlabel(’Iteration’)
+        plt.ylabel(’Objective f(beta)’)
+        plt.legend()
+        plt.tight_layout()
+        plt.show()
+
+
+# main part of the question
+main(50, 5, True)
+
+# trying some other parameters
+pairs = [(100, 5), (50, 20), (200, 50)]
+for (n, p) in pairs:
+    main(n, p)
+
+Some comments
+
+  • Gradient descent requires many iterations; using step size 0.01 guarantees monotone
+    decrease because I divided objective (and hence gradient) by n in the code. Iteration
+    count increases with p and n.
+  • Newton-Raphson for this quadratic problem reaches the exact closed-form solution in
+    one iteration (up to numerical precision) because the Hessian is constant: the Newton
+    update is β ← β − (2X ⊤ X)−1 2X ⊤ (Xβ − Y ) = (X ⊤ X)−1 X ⊤ Y .
+  • Runtime trade-off: GD has cheap iterations but many; Newton has expensive iterations
+    but just one. Newton is faster unless p is very large. Note that the code for Newton
+    does not invert the H matrix. Instead, it solves the linear system g = Hv for v. This is
+    equivalent to solving the inverse because the solution is v = H −1 g but computationally
+    much more efficient.
+
+
+
+
+                                          7
+Solution 3. This question is intended to show you the convexity of the OLS objective without
+using the positive semi-definite argument that you can find in the solution 2 part 4.
+   1. Let gx,y (β) = y − pj=1 xj βj . For λ ∈ [0, 1] and β1 , β2 ∈ Rp :
+                        P
+
+                                                  p
+                                                  X
+                   gx,y (λβ1 + (1 − λ)β2 ) =y −         xj (λβ1j + (1 − λ)β2j )
+                                                  j=1
+                                                                 p
+                                                                 X
+                                           =λy + (1 − λ)y −             xj (λβ1j + (1 − λ)β2j )
+                                                                  j=1
+                                                     p                              p
+                                                     X                              X
+                                           =λ(y −          xj β1j ) + (1 − λ)(y −         xj β2j )
+                                                     j=1                            j=1
+
+                                           =λgx,y (β1 ) + (1 − λ)gx,y (β2 ).
+     This implies convexity because equality implies weak inequality. (It also implies concavity.
+     In general, linear functions are convex and concave. In fact, a function is linear if and only
+     if it is convex and concave.)
+  2. Let h(z) = z 2 . A simple argument for convexity is to show that the second derivative (which
+     is 2) is non-negative. An argument without convexity uses Young’s inequality: For a, b ∈ R,
+                                                  1
+                                              ab ≤ (a2 + b2 ).
+                                                  2
+     For any λ ∈ [0, 1] and z1 , z2 ∈ R:
+                              h(λz1 + (1 − λ)z2 ) = (λz1 + (1 − λ)z2 )2
+                                                    1         1
+                                                  ≤ λ2 z12 + (1 − λ)2 z22
+                                                    2         2
+                                                  ≤ λz1 + (1 − λ)z22
+                                                      2
+
+                                                  = λh(z1 ) + (1 − λ)h(z2 ).
+
+  3. Let qx,y (β) = h(gx,y (β)) = (gx,y (β))2 . Since h is convex and non-decreasing on [0, ∞) and
+     gx,y is linear, qx,y is convex as the composition of a convex function with an affine function:
+     For any β 1 , β 2 and λ ∈ [0, 1],
+                       qx,y (λβ 1 + (1 − λ)β 2 ) =h(gx,y (λβ 1 + (1 − λ)β 2 ))
+                                                 =h(λgx,y (β 1 ) + (1 − λ)g(β 2 ))
+                                                 ≤λh(gx,y (β 1 )) + (1 − λ)h(gx,y (β 2 )).
+
+  4. For λ ∈ [0, 1]:
+                 t(λw1 + (1 − λ)w2 ) = r(λw1 + (1 − λ)w2 ) + s(λw1 + (1 − λ)w2 )
+                                     ≤ λr(w1 ) + (1 − λ)r(w2 ) + λs(w1 ) + (1 − λ)s(w2 )
+                                     ≤ λ(r(w1 ) + s(w1 )) + (1 − λ)(r(w2 ) + s(w2 ))
+                                     = λt(w1 ) + (1 − λ)t(w2 ).
+
+     Hence t is convex.
+
+                                                    8
+5. To show something by induction, we first do a base-step. In this case, the base step could
+   be n = 1 (that would be trivial) or n = 2 (that’s the previous question). Now let’s look at
+   the inductive step. Suppose the statement is true for n − 1. Then
+                                                 n−1
+                                                 X
+                                      v(z) =           vi (z) + vn (z)
+                                                 i=1
+
+  is convex as the sum of two convex functions. Hence by induction, the sum of n convex
+  functions is convex.
+
+6. The OLS objective is
+                                    n            p
+                                                                !2       n
+                                    X            X                       X
+                          f (β) =         yi −         xij βj        =         qxi ,yi (β),
+                                    i=1          j=1                     i=1
+
+
+  where each qxi ,yi (β) = (yi − x⊤   2
+                                  i β) is convex by question 3. By the previous step, the sum is
+  convex. Hence f (β) is convex.
+
+7. Convexity is useful for optimization because any local minimum is also a global minimum,
+   and efficient algorithms (gradient descent, Newton, etc.) are guaranteed to converge to the
+   global optimum under mild conditions.
+
+
+
+
+                                                  9
+Solution 4. Bonus: Convexity of Norms
+
+  a) Let f be a norm. For λ ∈ [0, 1] and x, y ∈ Rp :
+
+                   f (λx + (1 − λ)y) ≤ f (λx) + f ((1 − λ)y) = λf (x) + (1 − λ)f (y),
+
+     where we used f (ax) = |a|f (x) and f (x + y) ≤ f (x) + f (y). Hence any norm is convex.
+
+ b) Let d(x, y) = ∥x − y∥ for a norm ∥ · ∥.
+
+      (i) The norm properties imply for d:
+            • d(x, y) ≥ 0 (The distance cannot be negative.)
+            • d(x, y) = 0 ⇐⇒ x = y (The distance is zero if and only if the two points are the
+              same.),
+            • d(ax, ay) = |a|d(x, y) (If we scale two vectors by a factor of 2, their distance also
+              scales by 2.),
+            • d(x, z) ≤ d(x, y) + d(y, z) (Triangle inequality: The direct distance between x and
+              y is at least as short as any detour from x to y over z).
+      (ii) ∥x∥ measures the distance from x to the origin.
+                            √     √
+     (iii) Example: x = (1/ 2, 1/ 2) ∈ R2
+                                q √             √       √
+             • ℓ2 norm: ∥x∥2 = (1/ 2)2 + (1/ 2)2 = 1 = 1,
+                                  √        √         √     √
+             • ℓ1 norm: ∥x∥1 = |1/ 2| + |1/ 2| = 2/ 2 = 2 ≈ 1.4 > 1
+                                                                   √         √
+           The same argument works in any dimension by replacing 1/ 2 with 1/ d.
+     (iv) Using the same idea as before, let
+                                                        √
+                                                        p
+                                                                      √
+                                                                      p
+                                                 x = (1/ d, . . . , 1/ d).
+
+          Then ∥x∥p = 1 but
+
+                     d 
+                                      !1/q        d
+                                                                   !1/q
+                     X        √  q               X            q
+                                                                                     q
+                                                                                          1/q    
+                                                                                                       1− pq
+                                                                                                               1/q      1   1
+                                                                                                                      = dq−p .
+                              p
+            ∥x∥q =          1/ d             =           1/d   p          = d ∗ 1/d   p          = d
+                      i=1                          i=1
+
+          If p ̸= q, the exponent on d is not 0 so that as long as d > 1, the distance of x to the
+          origin is not 1. If p < q, it is less than 1 and if p > q, it is larger than 1.
+
+
+
+
+                                                         10
+

@@ -1,0 +1,179 @@
+=== PHYSICAL PAGE 1 ===
+BSc Economics, Finance and Data Science 2025/2026
+Machine Learning (BUSI50003)
+MOCK MIDTERM 1 (for practice)
+CLOSED BOOK
+Instructions
+Answer ALL questions and sub-questions. In total, 100 points can be attained:
+Problem 1 – 45 points
+Problem 2 – 35 points
+Problem 3 – 20 points
+Note: When computing integrals, you get full points by getting to the point where you
+have computed the antiderivative. You don’t need to plug in the numbers. No calculators are
+allowed.
+Page 1 of 4
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+Page 1 of 4
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+Page 1 of 4
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+
+
+=== PHYSICAL PAGE 2 ===
+Problem 1. Supervised Learning — 45 points in total
+A hospital runs a screening test for a disease. Let Y = 1 if a patient has the disease and
+Y = 0 otherwise. Many raw measurements are available (blood markers, imaging features,
+questionnaire answers, etc.). Denote the vector of them by Xog ∈Rp with p large. The lab
+has condensed them into a single biomarker score X = g(Xog) ∈[0, 1], and you may assume
+that the conditional distribution of Y given Xog equals the conditional distribution of Y given
+X = g(Xog). Suppose X has density fX(x) = 2x on [0, 1] and
+η(x) := P[Y = 1 | X = x] = x2,
+x ∈[0, 1].
+Consider the following dataset with 6 observations.
+X
+0.08
+0.22
+0.47
+0.60
+0.83
+0.95
+Y
+0
+0
+0
+1
+1
+1
+1. Formalize the assumption on the conditional distributions in an equation. 2 points
+2. What predictors should we use? X or Xog? Please justify your answer.5 points
+3. Choosing a loss function. A false negative prediction costs 50, a false positive pre-
+diction costs 1, and a correct decision costs 0.
+(a) Write down the 2 × 2 loss matrix ℓ(y, d) for prediction ˆy ∈{0, 1} and true label
+y ∈{0, 1}. 3 points
+(b) Using η(x), derive the decision rule that minimizes the expected loss at a point x,
+expressed as a threshold on η(x). 5 points
+4. For the remainder of Problem 1 we work with the 0–1 loss and use X, not Xog.
+(a) Derive the Bayes classifier. 3 points
+(b) Derive the Bayes risk. 5 points
+5. 1-Nearest Neighbours.
+(a) Derive the 1-NN classification function using the 6 observations. 2 points
+(b) What is the training error of this 1-NN classifier? 1 point
+(c) Compute the test error of this 1-NN classifier. 5 points
+(d) Estimate the test error of this 1-NN classifier manually with 6-fold cross-validation.
+6 points
+(e) Provide an upper bound for the asymptotic test error of the 1-NN classifier for this
+PX,Y . 3 points
+6. Why must we distinguish between training error and test error? 5 points
+Page 2 of 4
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+Page 2 of 4
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+Page 2 of 4
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+
+
+=== PHYSICAL PAGE 3 ===
+Problem 2. Optimization — 35 points in total
+Consider the optimization problem
+min
+(x,y)∈R2 (x −2)2 + (y −5)2
+subject to
+{
+x + y ≤3,
+x2 + y2 ≤20.
+(1)
+1. Is this problem convex? Justify your answer. 4 points
+2. Does strong duality hold? State the condition you check and verify it. 4 points
+3. Write down the Lagrangian. 3 points
+4. Write down the KKT conditions. 5 points
+5. Solve for all solutions of the KKT conditions. Document your derivations. 10 points
+6. Is the (x∗, y∗) you found optimal in (1)? Justify. 4 points
+7. Interpret the multiplier λ∗of the constraint x + y ≤3. 5 points
+Page 3 of 4
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+Page 3 of 4
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+Page 3 of 4
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+
+
+=== PHYSICAL PAGE 4 ===
+Problem 3. Coding — 20 points in total
+The following code is meant to compare, by Monte Carlo simulation, the mean squared error
+(MSE) of two estimators of a mean vector µ ∈Rd: the sample mean (the OLS/maximum-
+likelihood estimator) and the (positive-part) James–Stein estimator. The questions are below.
+1
+import numpy as np
+2
+3
+def js_vs_ols(mu, n=10, S=1000, seed=0):
+4
+d = len(mu)
+5
+mse_ols = 0.0
+6
+mse_js = 0.0
+7
+for s in range(S):
+8
+np.random.seed(seed)
+9
+Y = mu + np.random.normal(0.0, 1.0, size=(n, d))
+10
+mean_hat = Y.mean(axis=0)
+11
+factor = max(0.0, 1.0 −(d −2) / (n * np.dot(mean_hat, mean_hat)))
+12
+js_hat = factor * mean_hat
+13
+mse_ols += np.dot(mean_hat −mu, mean_hat −mu) / S
+14
+mse_js += np.dot(js_hat −mu, js_hat −mu) / S
+15
+return mse_ols, mse_js
+16
+17
+mu = np.ones(5)
+18
+print(js_vs_ols(mu))
+1. What is the value of d when the function is called in line 18? 1 point
+2. What does line 10 compute, and which estimator of µ is it? 2 points
+3. What does line 11 compute? Connect it to the material covered. 3 points
+4. What do the returned values mse_ols and mse_js represent? 2 points
+5. What is the purpose of running the loop over s and dividing by S in lines 13–14? 2
+points
+6. There is a conceptual bug in the code. Identify and explain it. 6 points
+7. How would the code have to be changed to be correct? 2 points
+8. From a Machine Learning perspective, what would you predict the comparison of the
+two estimators to look like in the corrected code? Please justify.2 points
+END OF MOCK EXAM
+Page 4 of 4
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+Page 4 of 4
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+Page 4 of 4
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26

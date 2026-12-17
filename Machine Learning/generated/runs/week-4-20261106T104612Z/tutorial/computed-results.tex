@@ -1,0 +1,28 @@
+\begin{center}\begin{tabular}{cc}\toprule
+$k$ & Grid-averaged population error ($\alpha=.2$)\\\midrule
+1 & 0.24887\\
+3 & 0.21017\\
+5 & 0.19795\\
+10 & 0.21206\\
+\bottomrule\end{tabular}\end{center}
+These errors average $\eta(x)$ for a predicted zero and $1-\eta(x)$ for a predicted one over the fixed grid; they are quadrature estimates, not a separately sampled test error or an official answer.
+\begin{center}\begin{tabular}{ccc}\toprule
+$\alpha$ & Smallest CV-minimising $k$ (seed 0) & Minimum CV error\\\midrule
+0.0 & 3 & 0.060\\
+0.1 & 7 & 0.130\\
+0.2 & 13 & 0.190\\
+0.3 & 5 & 0.290\\
+0.4 & 3 & 0.410\\
+\bottomrule\end{tabular}\end{center}
+Fixed-seed repetitions agree exactly. Changing the fold seed changes the estimates, and can alter the ranking. Tied minima are resolved by choosing the smallest $k$. These are run-specific results, not universal optimal values.
+
+\textbf{Metric tuning ($\alpha=.2$, seed 0).}
+\begin{center}\begin{tabular}{ccc}\toprule
+$k$ & Euclidean error & Manhattan error\\\midrule
+1 & 0.350 & 0.330\\
+3 & 0.280 & 0.270\\
+5 & 0.230 & 0.250\\
+7 & 0.240 & 0.250\\
+9 & 0.220 & 0.270\\
+\bottomrule\end{tabular}\end{center}
+The selected combination is $k=9$ with euclidean distance (error 0.220). For this run, the maximum error change across $k$ at a fixed metric is 0.130; the maximum metric change at a fixed $k$ is 0.050. This comparison is sample- and fold-specific, not a general importance ranking.

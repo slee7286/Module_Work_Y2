@@ -1,0 +1,1917 @@
+1: [Auto-generated transcript. Edits may have been applied for clarity.]
+2: I just. Get used to it.
+3: 
+4: Yeah. This one. I see it every day. Yeah.
+5: 
+6: You know what? I mean.
+7: 
+8: It's perfect. So.
+9: 
+10: It's. Like a table.
+11: 
+12: Okay. Oh. Were you listening for that part? Oh, yeah.
+13: 
+14: It's generally two halves. So today we've been talking about optimisation for most of the lecture over the last couple of minutes.
+15: 
+16: I used to give you a study guide for the midterm. So so far we've seen k nearest neighbours.
+17: 
+18: It is a very nice and simple testbed for our methods for essentially discussing some fundamentals of supervised learning.
+19: 
+20: And we could explore these topics without having to want to worry too much, because we didn't have to do any kind of optimisation.
+21: 
+22: Really, what we have to do to do prediction was to sort well, to compute distances, and then to sort by distance and take an average of a load.
+23: 
+24: That's not very complicated. So pretty much all other machine learning algorithms require some sort of optimisation.
+25: 
+26: And that is why today we'll devote the lecture to this.
+27: 
+28: So you've already seen this kind of thing in econometrics, where you have minimised the sum of squared residuals to derive the hours estimated.
+29: 
+30: You know, in econometrics you could solve this by hand.
+31: 
+32: That was the quadratic optimisation problem you can solve by hand in machine learning.
+33: 
+34: Very often we cannot solve it by hand. There's no closed form expression.
+35: 
+36: Instead we'll have to rely on iterative methods. First the basics.
+37: 
+38: Essentially we'll frame every optimisation problem in the same way.
+39: 
+40: We call this the canonical optimisation problem. So that's a canonical optimisation problem.
+41: 
+42: We minimise the function f0. Let's call the objective function. F0 takes in xz, which are dx.
+43: 
+44: So these are vectors. There could be many parabolas subject to a bunch of constraints okay.
+45: 
+46: F1 f2 up to f2. This is what I mentioned over which we optimise.
+47: 
+48: And we say that a particular x is feasible whenever it satisfies all of the constraints at the same time.
+49: 
+50: In fact, this is such an important set that we call it a feasible set.
+51: 
+52: Bold f. And allow this bold f allows us to write the optimisation problem.
+53: 
+54: In this compact format. We're trying to minimise f0 by choosing x in the feasible set.
+55: 
+56: So here's an example. Now to minimise f zero.
+57: 
+58: Yeah that's a parabola. Another form. Our feasible set is 1 to 2.
+59: 
+60: And for that we could use two constraint functions like.
+61: 
+62: So we could say if we set F1 to be one minus x and require that to be less than or equal to zero.
+63: 
+64: That's the same as say that x is less than or equal is larger than or equal to one.
+65: 
+66: On the other hand, x minus two less than or equal to zero is another way of saying that x is less than or equal to two.
+67: 
+68: The key bit is that whenever these two constraints are less than or equal to zero, then we um, then we have a feasible solution.
+69: 
+70: So you are familiar with this problem here, the utility maximisation problem.
+71: 
+72: From my theory. I want you to write it down in the classic format that you've seen in macro theory.
+73: 
+74: So maximise utility subject to budget constraint. But budget constraint is p1 times x1 plus p2 times x2 is less than or equal to b.
+75: 
+76: You cannot spend more than you have. And then to bring that into the canonical form.
+77: 
+78: So figure out what are the objectives and what are the constraints.
+79: 
+80: If you have any questions, please raise your hands. I'll be walking around. After the first half formulating the utility maximisation problem.
+81: 
+82: So this will be a classical way in which you would express it. The consumer can only buy things.
+83: 
+84: So we x x is have to be non-negative. You're not allowed to sell. Your expenditure cannot be more than your budget and you try to maximise it only.
+85: 
+86: Now. I ask you what does f0, what should f0 be, what should f1 be?
+87: 
+88: And so on, so that we can write this in the form of a canonical optimisation problem.
+89: 
+90: I want to do F1. How do we write this so that whenever F1 is less or equal to zero, the budget constraint is satisfied?
+91: 
+92: I always answer yes and I ask you to ask like what is it like?
+93: 
+94: You now have the F thing on the like the set, but whatever.
+95: 
+96: Uh, here the f f f f a feasible set.
+97: 
+98: That's what you mean? Yeah, I know what that looks like.
+99: 
+100: Uh, you can have it on the second line again. Yeah.
+101: 
+102: If you subtract b exactly, you subtract b. Okay, then f of x is p1 x1 plus p2 x2 minus b.
+103: 
+104: And whenever that is less than or equal to zero. Budget constraint holds.
+105: 
+106: How about the second constraint that x1 is non-negative. So our solution over here.
+107: 
+108: Exactly F2 would be negative x1 because whenever minus x1 is less than or equal to zero.
+109: 
+110: You know that X1 is actually larger than equal to zero, and we do the same for F3.
+111: 
+112: F3 of x is minus x2. Okay. Like so.
+113: 
+114: So when I mention of a problem, the number of x's we have to choose is two and the number of constraints is three.
+115: 
+116: Right. Ah. And the objective. Okay.
+117: 
+118: We're always minimising whenever we are trying to actually maximise something we just minimise minus one objective.
+119: 
+120: When you. It's a classic trick.
+121: 
+122: Okay. So in other words let's say you go to to a job which is supposed to maximise something.
+123: 
+124: You don't tell them that only ever learn to minimise something, just minimise the minus that objective.
+125: 
+126: That's the same as maximising. All right. So global versus local minimum.
+127: 
+128: So these are probably things you've seen in high school already. But we go over it anyway.
+129: 
+130: So the the global minimum or sometimes called optimal value, is just the infimum of of the objective value over the feasible set.
+131: 
+132: Now, there may or may not exist a minimiser, but if a exist one or we call any x a minimiser if it also has two conditions.
+133: 
+134: First one has to be feasible, and the second one it has to realise f star okay.
+135: 
+136: The global minimum. Capital X star is sometimes called the optimal set.
+137: 
+138: Small x stars are optimal points, and sometimes we maybe asking for global minima is too much too hard.
+139: 
+140: So in these cases we use local minimiser and local minima.
+141: 
+142: What's a local minima? A local minima is a global minima of a slightly changed problem.
+143: 
+144: Okay. You find some kind of neighbourhood epsilon of a particular point, and you say that this point is a local minimum.
+145: 
+146: If every point that is within an epsilon distance of x tilde.
+147: 
+148: Have at least that does not have a smaller objective.
+149: 
+150: Okay. So here we have a bunch of constraints which are hidden because they are here written in bold f.
+151: 
+152: And then we add additional constraint requiring that the distance between x and x tilde must not be larger than epsilon.
+153: 
+154: So we have the same notation for local minima and so on.
+155: 
+156: So I want to show you this in a figure. So here the feasible set is the entire x axis.
+157: 
+158: And what we see on the left here is a global minimiser.
+159: 
+160: That's the x value that realises the smallest Objective value of the function of the entire real line.
+161: 
+162: The s value associated is called the global minimum, and here's a local minimiser.
+163: 
+164: The function value associated is a local minimum.
+165: 
+166: And to show that this is a local minimiser here, all we have to do is to choose an epsilon so that the distance between here would be x tilde.
+167: 
+168: Okay, that's our external. And if we let this be x tilde minus epsilon and let us be x tilde plus epsilon.
+169: 
+170: But if we constrain the function to be between these two lines we can go much further here.
+171: 
+172: And so on. Right. Then x tilde is the global minimiser of this constraint problem.
+173: 
+174: Do we see how that works. So.
+175: 
+176: Okay. What are the tools or what are the methods that we'll be using.
+177: 
+178: So we're looking at three classes essentially of tools.
+179: 
+180: And they're always we will classify them by the number of derivatives that you have to compute to actually implement them.
+181: 
+182: So there are zero order methods where you have to it's enough to compute the zeroth order derivative which is zero for the derivative.
+183: 
+184: But it's not the first derivative, it's just the function itself. So zero order methods only ask you to evaluate the function itself.
+185: 
+186: Okay. But most common tool here is is a grid search.
+187: 
+188: Then first order methods use first derivatives and the function itself.
+189: 
+190: The examples are gradient descent and some variations of it.
+191: 
+192: We see later there are a bunch of additional methods that are used in industry these days.
+193: 
+194: You won't have time to talk about them, but you can read about the deep learning program.
+195: 
+196: So next up we'll have a second order method.
+197: 
+198: Second order methods are allowed to evaluate a function the gradient and the second derivative the Hessian matrix.
+199: 
+200: The most important example of these methods is Newton-Raphson. As you've probably studied in high school at some point okay.
+201: 
+202: Now in high school, these were all one dimensional methods for one dimensional functions that you were optimising.
+203: 
+204: Maybe two dimensional at most. I would be surprised if you did that.
+205: 
+206: So in general, although some of course some education systems are better than others.
+207: 
+208: So higher order solution methods usually require fewer steps to reach the same conclusion, so there are many fewer steps.
+209: 
+210: Each step can be faster in some way, so you can reach your goal faster.
+211: 
+212: On the other hand, these larger steps are more involved in the computation. So.
+213: 
+214: The cost of evaluating derivatives is exponential in the order of derivatives.
+215: 
+216: So for example if you look at the gradient right there are the partial derivatives as you have to compute.
+217: 
+218: When you look at the Hessian that's a matrix of all the second derivatives.
+219: 
+220: Now they are in principle d squared second derivatives.
+221: 
+222: As you may know, the Hessian matrix is symmetric because of Schwarz lemma.
+223: 
+224: And so in more or less it's not exact but more or less it's one half d squared.
+225: 
+226: Because actually we have to convert diagonal and Okay. Now, what does that mean in practice?
+227: 
+228: If we are training a neural network with a million parameters, we have to compute 1 million partial derivatives or gradient descent.
+229: 
+230: So let's say 1 million dimensional vector. But the Hessian would have 500,000 million parameters.
+231: 
+232: So that's a lot of parameters. And then we try and do some inversion that we'll talk about in a second.
+233: 
+234: So essentially it's impossible, almost prohibitive to apply second order methods to typical machine learning models.
+235: 
+236: Which is why there have been various ways of. So some of these methods that you see greyed out,
+237: 
+238: not acceptable are trying to do some kind of approximation of a second order method with derivative information only.
+239: 
+240: Okay. But let's talk about the first method the most boneheaded version of optimisation grid search.
+241: 
+242: So what you do here is you try as many X's as possible, and then you choose the X which has the lowest objective value.
+243: 
+244: That's all. Okay. So how do you choose the X's. You can choose them on a grid or you can choose them randomly.
+245: 
+246: Of course you have to choose them in the feasible set. And then you choose the one with the smallest part.
+247: 
+248: So in the appendix there's a little bit of algebra of how tight you have to choose the grid.
+249: 
+250: If you want to have a certain accuracy depending on essentially a, um, a bound on the derivative.
+251: 
+252: And this works well and is used when you have a low dimensional problem.
+253: 
+254: So 2 or 3, maybe four, often one dimension.
+255: 
+256: Then grid search works quite well. You don't have to think about how do you compute any derivatives.
+257: 
+258: sometimes don't exist. So here it's quite nice.
+259: 
+260: You just try a bunch of them. Now the number of grid points is exponential in D.
+261: 
+262: Just like the curse of dimensionality we've seen last week.
+263: 
+264: And so when we have a million parameters, there's no chance that we can use a grid search for training mode.
+265: 
+266: All right. There are slightly more sophisticated zeroth order methods.
+267: 
+268: In principle, some of them have global convergence, such as simulated annealing. But in practice they really don't work or they are extremely slow.
+269: 
+270: So people either use grid search or. Higher order methods.
+271: 
+272: So here's an example. There's a function with C a couple of times a day.
+273: 
+274: So here is a global minimum. Here's a local minimum.
+275: 
+276: The grid is essentially just v seven points.
+277: 
+278: What we will do now is to evaluate the grid on each point and choose a grid point, which has a lowest objective value.
+279: 
+280: Here's an objective value. Here's a lower one. That's higher higher higher higher higher.
+281: 
+282: So we'll choose the second grid point because it has the lowest objective value among the grid points.
+283: 
+284: Okay. So that's an easy. So let's do it. Here's a function X23 minus four x squared plus x.
+285: 
+286: We will evaluate it at five grid points from -2 to 2.
+287: 
+288: We'll have minus two over here and minus one over here.
+289: 
+290: We have zero over there. We have one over there.
+291: 
+292: And we have two over there. Okay. Go for it. 30s.
+293: 
+294: TaxAct. Like a bit of algebra. When you take this.
+295: 
+296: Sweetheart. Well, you are a blessed group of honour.
+297: 
+298: So basically, we're going to. Try.
+299: 
+300: To make up your. Mind.
+301: 
+302: To focus. On group one.
+303: 
+304: Right. Exactly. -26. Over here.
+305: 
+306: So you have x equal to minus one, minus one minus six 2300.
+307: 
+308: Group four. Minus one, minus two and group five.
+309: 
+310: Minus what? Minus six. Okay. Let's see.
+311: 
+312: Here are the numbers. I think all groups were right.
+313: 
+314: Or at least all those who spoke up. So well done. So here we choose x is equal to minus two.
+315: 
+316: It has the lowest number of the five numbers lowest meaning here the objective.
+317: 
+318: The objective not of course the x value. Uh, in fact, it turns out that here we were lucky x is equal to minus two is actually the global minimiser.
+319: 
+320: Okay,
+321: 
+322: so this grid search here we are slightly more sophisticated versions where you choose a good adaptively depending on how the function looks like,
+323: 
+324: blah blah, blah, blah blah. We don't have time for that.
+325: 
+326: I think you will see some of this next year or next term when you have a hyper example optimisation, operations research or something.
+327: 
+328: All right. First order methods. The basic idea is one that you saw in high school, which is that at any optimum, the derivative has to be zero.
+329: 
+330: When you can, if the derivative is positive, then you can go to the left and decrease the objective value if the derivative is negative.
+331: 
+332: You go to the right and decrease your volume. So the only way that it can be a local minimum is if the derivative is zero.
+333: 
+334: Now how can we use that for iterative solution. We can use it for example by approximating the function with a with the tangent okay.
+335: 
+336: And that tells us. How does the function behave locally okay.
+337: 
+338: Because locally the function actually is well approximated by the tangent.
+339: 
+340: So here's a point I'm taking is a nonlinear function the logarithm.
+341: 
+342: Now I approximate it with the tangent. Then it will turn out that at x values at a very close to one.
+343: 
+344: This approximation is actually very good, very good in ways that you can quantify using Taylor's approximation theorem and so on.
+345: 
+346: But that's foundations for here. It's just important, but close enough values to this point where we compute the tangent.
+347: 
+348: The tangent is a good approximation of the function itself. And so in one dimension it's easy right.
+349: 
+350: Again if a function if a tangent is upward sloping we want to minimise the function.
+351: 
+352: We have to go to the left because that will lead us downhill.
+353: 
+354: If a tangent is downward sloping, we have to go to the right from our starting point to get downhill.
+355: 
+356: Okay, but how does that work when the tangent is actually a hyperplane that gets a bit harder?
+357: 
+358: So that's the case that we're actually looking at. So imagine you have a d dimensional vector.
+359: 
+360: You approximate with the. Compute the tangent at x0.
+361: 
+362: Now here the gradient is the vector of partial derivatives and you approximate the function with the hyper tangent.
+363: 
+364: Okay. Then it turns out you can show this using the Cauchy-Schwarz inequality. Have you seen Cauchy-Schwarz here one.
+365: 
+366: Yes. Excellent. So you can verify this yourself. Some discussion.
+367: 
+368: If you are allowed at most to take a step size or distance of delta in Euclidean norm or any norm, whatever you want doesn't matter.
+369: 
+370: This is the value that maximises the hyper tangent within a distance delta of x0.
+371: 
+372: Okay, so x star is essentially. We'll have a lower objective value okay for the tangent.
+373: 
+374: But will it also have a low objective value for the real function?
+375: 
+376: So what you take away from this is that the gradient points into the direction of steepest descent.
+377: 
+378: And if a gradient upward sloping it has to go to the right.
+379: 
+380: And you would increase the function and so on. And this also works in higher dimensions.
+381: 
+382: So the gradient is direction of steepest descent.
+383: 
+384: If we want to go downwards because we're trying to minimise the function, if we go in the other direction that is the direction of steepest descent.
+385: 
+386: So. Now these x stars will minimise the value of a hyper tangent.
+387: 
+388: But to which extent is this hyper tangent a good approximation of a function only for closed values,
+389: 
+390: just like in the figure where before the logarithm was well approximated by the line close to x equal to one, but not for x is equal to 25.
+391: 
+392: So you have to make sure that your step is not too large. And so here's our gradient step works.
+393: 
+394: You choose a starting point x0. We talk more about how it is done in specific methods.
+395: 
+396: You choose a learning size or learning rate schedule alpha I.
+397: 
+398: Okay so an operations research optimisation theory they go to step size in machine learning.
+399: 
+400: Of course is called a learning algorithm. These are non-negative.
+401: 
+402: Okay. And then here's the formula for gradient descent.
+403: 
+404: Your new point is your old point. Minus a small step in the direction of a gradient.
+405: 
+406: And so minus the gradient is the other direction of gradient. Okay.
+407: 
+408: Here's an example of how great this looks like in a two dimensional case. Here the function is illustrated as having contour lines.
+409: 
+410: So these are this x value. And this x value at the same point have the same objective value.
+411: 
+412: And here so. In the middle in the bullseye there's the lowest objective value.
+413: 
+414: Now what will the gradient. What will gradient sign do. Whenever you're taking a step here it will be.
+415: 
+416: Will be working essentially orthogonal to that contour line.
+417: 
+418: So here this this line. So it will work. Orthogonal. Then here again orthogonal before going on to each contour line whenever you take a step.
+419: 
+420: Until hopefully it converges to the to the centre. Now there's a basic trade off when choosing.
+421: 
+422: Optimal learning rates. On the one hand, you want the learning rate to be small.
+423: 
+424: Because then you can better trust the approximation of a function with the tangent or we have a tangent on the other hand.
+425: 
+426: You want bigger step sizes or learning rates because when you move faster.
+427: 
+428: So there is fundamentally a trade off here. And so a bunch of proposals have been made of how to choose learning rates.
+429: 
+430: So here's sort of one that is common. It's a bit of a meme.
+431: 
+432: Maybe also comes on step size.
+433: 
+434: Alpha is 0.01. If you don't know what step size is to start with, start with constant 0.01.
+435: 
+436: Actually, you find a surprising amount of, uh, neural networks that are trained with 0.01.
+437: 
+438: Um, a second type of step size has some theoretical properties.
+439: 
+440: I'm sure you discover them next year. You choose step sizes that are non-negative and that if you sum them up.
+441: 
+442: You get infinity. But if you sum up the squares, the squares are small.
+443: 
+444: Numbers are much smaller. If you sum of the squares, you get to find that number.
+445: 
+446: Does anyone know a sequence which satisfies these properties? What are the ends bed like?
+447: 
+448: Exactly, exactly. Exactly. So one over n squared is square solvable, but one over n is not square solvable.
+449: 
+450: It's a harmonic series, right? I'm sure you studied this with 100. So that is the classic step size rule that is decreasing.
+451: 
+452: And that can achieve that achieves certain properties that you're interested in.
+453: 
+454: Then there's. Another idea here.
+455: 
+456: So we want to work in the direction of minus a gradient.
+457: 
+458: But we can choose how far and how far is a univariate parameter.
+459: 
+460: Univariate alpha. How can we optimise our univariate choices?
+461: 
+462: Grid search. Grid search. Exactly.
+463: 
+464: And we couldn't do grid search in x space because x y dimensional that we can do grid search in alpha space because alpha is invariant.
+465: 
+466: So people do this sometimes. Um, although it depends a little bit of how costly it is to evaluate the gradient and the function itself.
+467: 
+468: Okay. So it's rarely done in machine learning, but it is possible to study it.
+469: 
+470: And it's a good theoretical benchmark. Then next year you study this one a lot backtracking line search where you start optimistic.
+471: 
+472: You think you know what could possibly go wrong. If I take a big step and then you realise, oh, actually, maybe there was no decline of the objective.
+473: 
+474: I wanted the objective to go down. So I must have I must reduce my step size and I will check that the stem cells go down?
+475: 
+476: If not, when I reduce it further until eventually I know if I get really small step sizes, I know that I will go down in terms of injecting.
+477: 
+478: Okay, so we'll study this next year. The classical rule here is via gallstone rule.
+479: 
+480: Now. It is very common in good practice in general to normalise a gradient.
+481: 
+482: What does it mean to normalise a gradient. To compute a gradient vector. That's a large dimensional vector.
+483: 
+484: You compute its norm and divide by end. Right. So if you that's a scalar.
+485: 
+486: And by dividing a vector by a scalar, all you change is not the direction which it points is only the length.
+487: 
+488: Okay. And all you need really from the gradient is that it points in a direction steepest descent.
+489: 
+490: So you can go on the other direction of steepest descent. And sometimes it happens that the gradient is really large.
+491: 
+492: And if you were to follow it you get on certain Vicious cycles,
+493: 
+494: and you can avoid this by normalising the gradient so that you still go in the right direction, but maybe not too far.
+495: 
+496: And then maybe your heuristic choices choices are more reliable.
+497: 
+498: So in machine learning will use a mix of these, usually normalising gradients and then somewhat diminishing step sizes,
+499: 
+500: although they usually don't have the justifications. Okay.
+501: 
+502: Time to practice. Work through these questions.
+503: 
+504: If you find the value a bit slow, sorry, it will be normalised.
+505: 
+506: It really doesn't. If you are very far from the optimal. Then the gradient is very high so you have no problem.
+507: 
+508: Yeah. So yeah. Actually, I'm going to answer that after the.
+509: 
+510: After the example when everybody knows exactly how it works. And then I think it would make more sense.
+511: 
+512: But I'll come back to it. And if not, raise your hand again. So everybody try this.
+513: 
+514: If you know that you're struggling, then leave out the function evaluations.
+515: 
+516: You don't have to evaluate a function. It's not necessary for gradient send, but compute the step sizes.
+517: 
+518: Compute the derivative. Do the gradient descent step. Um, yeah.
+519: 
+520: Do you have any questions? Raise your hand. Okay.
+521: 
+522: Thank you. Okay. Great.
+523: 
+524: I hope. You don't have to take it.
+525: 
+526: Did you have. Fun.
+527: 
+528: Oh. That's awesome. Yeah. That's okay.
+529: 
+530: We have to ask you a question. Yes.
+531: 
+532: I want to ask. Those two things. Yeah.
+533: 
+534: Yeah. So you're doing.
+535: 
+536: This. So what?
+537: 
+538: Is it? This one? Yes. Yes.
+539: 
+540: Yes. Oh. Because the green, you know, I don't even know.
+541: 
+542: Right? Yeah, this makes sense.
+543: 
+544: One zero minus this step.
+545: 
+546: Yeah. Okay.
+547: 
+548: Oh, yeah. Okay, let's keep going. What do you guys think?
+549: 
+550: Uh, so I guess I have to go to work from there. Yeah, we just want.
+551: 
+552: To make. Sure that all the time the derivative is.
+553: 
+554: Oh. .00.
+555: 
+556: And the reason why is because when the is.
+557: 
+558: Something. That.
+559: 
+560: I've never. Seen this year.
+561: 
+562: Oh, yeah. Yeah. That's right.
+563: 
+564: So, yeah, that's the problem.
+565: 
+566: I think that's probably one of the differences between the two.
+567: 
+568: That's my question. So I'm guessing.
+569: 
+570: That you just don't get. It.
+571: 
+572: That would be a lot of fun. 2020.
+573: 
+574: So the numbers are quite obvious. And.
+575: 
+576: This is the point. This. Has been used.
+577: 
+578: To. Replace the rest of the world.
+579: 
+580: Except for this. This was.
+581: 
+582: His first. So? When he said that.
+583: 
+584: His first. And that's what it was like a little while ago.
+585: 
+586: That's right. Yeah. Yeah.
+587: 
+588: That's why I was starting. To come back to you.
+589: 
+590: Because you. Know, it's not like.
+591: 
+592: You have to wait. What's up? What's up? What's the first?
+593: 
+594: Date? Yeah. So we'll see how it goes.
+595: 
+596: Yeah. Okay. Thanks for this. It's looking good.
+597: 
+598: But there's one solution to make sure everybody's on the same page. So first the step sizes are a half and an eighth.
+599: 
+600: All right. Here is the function and the gradient evaluated at the first point which allows us to do the first gradient update okay.
+601: 
+602: X1 is equal to x zero minus learning rate times the gradient.
+603: 
+604: In which case it's just the first derivative here. So we get 0.1 minus one half times gradient okay.
+605: 
+606: And we go to a gradient of three.
+607: 
+608: So now let's develop the function and the gradient at that new point three and see what we get from the function is now minus six.
+609: 
+610: Before it was minus two. So we had in some ways success.
+611: 
+612: The function Decreased as we moved in that direction, but actually the gradient tells us a bit more.
+613: 
+614: It tells us actually we kind of overshot a little bit because before the derivative was negative, okay,
+615: 
+616: we go in that direction and now the derivative is positive and meaning we have to walk back a little bit.
+617: 
+618: There must have been a like a point where the derivative was zero and we went beyond it.
+619: 
+620: And now we are on the upward trajectory again.
+621: 
+622: So why did I ask you to compute the value of the function?
+623: 
+624: So that's a classical rookie mistake. When you do machine learning any kind of optimisation is you code up.
+625: 
+626: You spend all week coding up your estimator or your optimiser. And then on Friday afternoon you're entirely sure you have it nailed.
+627: 
+628: And then you press run. You know, you put it on your jacket and you leave.
+629: 
+630: And on Monday you'll be like, oh, yes, on Monday I'm coming back and I'll show off to the team.
+631: 
+632: You know how nice the optimiser works out. And then you come back on Monday, and if you're still running, you're like, what is that?
+633: 
+634: Did it converge or not? Should I interrupt it now? But all my progress the entire weekend will be lost.
+635: 
+636: So maybe I should just run it and let it run until lunchtime at 1 p.m.. A meeting like.
+637: 
+638: Oh, God. So by printing the objective value, at least every now and then, you get a sense.
+639: 
+640: Is it going downhill?
+641: 
+642: Because very often it will happen if the snap size is too large and you don't normalise that, you get essentially like a devil's swing.
+643: 
+644: Again, you go further and further away from the middle, and it's just exactly what your colleague was asking.
+645: 
+646: What can go wrong here? Okay, I'll talk about that in a second.
+647: 
+648: So print the gradient documented and also document your, um, your access every now and then.
+649: 
+650: Yes. Why wouldn't you just like, increase your alpha as you go.
+651: 
+652: So that's what that's what people do, right. So if you look at step size schedules.
+653: 
+654: That is what it means here. If anything else wants to be Somerville, it has to converge to zero.
+655: 
+656: Right. So one over n converges to zero.
+657: 
+658: But it can still happen even with alpha one over n or one over I or whatever that you have this sort of what I like to call the devil's swing.
+659: 
+660: Okay. So it's like a nightmare. So imagine you choose a small alpha.
+661: 
+662: Okay. So imagine that's your function.
+663: 
+664: Okay. It's a very simple parabola. What is the derivative?
+665: 
+666: When you get very far to the right. It's essentially it's infinity. It has a very large derivative.
+667: 
+668: This is the derivative of a parabola. Right.
+669: 
+670: And if we go from very far away you you are your derivative.
+671: 
+672: Derivative is really large. And what will happen then is when if you have some step size, you go on.
+673: 
+674: We sort of you go towards this direction, but you're gradually further away on the other side and now your gradient is even larger,
+675: 
+676: meaning that you go overshoot even further to the other side.
+677: 
+678: And then from here your derivative is even larger, meaning you overshoot even further to the other side.
+679: 
+680: You can avoid this to some extent by normalising, because at that point, if you normalise, you know, okay,
+681: 
+682: I have to go to the left, you have to go to the left, you have to go to the left, you have to go to the left and so on.
+683: 
+684: So yeah, but it's very important to choose the step size in a reasonable way okay.
+685: 
+686: And so in advanced machine learning for example, you'll try various step size schedules.
+687: 
+688: And we'll do this even when we talk about neural networks. And you sort of try around.
+689: 
+690: And it turns out that sums get you know for certain problems, certain subsets are really good and there's a little bit of experimentation.
+691: 
+692: All right. Did I answer your question? All right.
+693: 
+694: So. Um, that allowed us to compute our x2, which is 2.5, and it has some objective value,
+695: 
+696: which is again a little bit smaller than the objective value at x1.
+697: 
+698: And in fact. As a service okay.
+699: 
+700: Here I computed the actual minimum of a function.
+701: 
+702: You compute the derivative, you set it to zero, you can solve it and you find x is 2.54 is actually a local minimiser of that function.
+703: 
+704: And we got quite close with um with just two steps.
+705: 
+706: So that's sort of intuitively of how this is working. And I'd like to also show you how this looks like.
+707: 
+708: If you plot it right, we sample if x is equal to one. Then we moved to x is equal to three.
+709: 
+710: But you can see that we overshot right. We went the other direction of a minimum but we went too far.
+711: 
+712: So we have to go backwards a little bit. And we go to 2.5 which is again slightly overshooting because the truth is at 2.54.
+713: 
+714: Just a little bit to the right. But the next step.
+715: 
+716: And so we get very close. On the other hand there's maybe a bit of a warning because what's going on with this function.
+717: 
+718: We have found this Minimiser. That's a local Minimiser. If you look at XS that are sort of between here and there, this will be the best X.
+719: 
+720: But if you go really far to the left, you can essentially send the objective value to a minus infinity.
+721: 
+722: Okay. So really really really small. So it turns out actually if we had started here, you would have found this.
+723: 
+724: You would have gone Left left left left left left left. Never stopped. But if you start here or maybe there, you would not.
+725: 
+726: Okay, so it depends where you start and how fast you choose your learning rates to which kind of either local or global minimum you converge.
+727: 
+728: Okay. Now final method is Newton-Raphson. Remember we have a first order condition.
+729: 
+730: And maybe instead of approximating the function with a tangent, what about we approximate the derivative of the tangent.
+731: 
+732: Okay. So since we're trying to find.
+733: 
+734: So you've seen in high school probably Newton-Raphson for solving the root of a function meaning of an x where f of x is equal to zero.
+735: 
+736: Now we'll apply Newton-Raphson to the root of a gradient Because the river gradient is a local optimum, is at least a stationary point.
+737: 
+738: It can be a saddle point, blah blah blah. But at least for starters, we want to see that f delta f of x.
+739: 
+740: So gradient of f is zero. So how do we do it.
+741: 
+742: Maybe we approximate the gradient with a tangent. Okay.
+743: 
+744: Another gradient you have to remember is a vector. So it's approximated with the vector of the gradient at a particular point.
+745: 
+746: Plus the Hessian matrix okay.
+747: 
+748: One half times the Hessian matrix actually um times the difference between x and X1XI.
+749: 
+750: And now you choose x I plus one so that this here is equal to zero.
+751: 
+752: And you can do that by hand. It comes out as this. So that's Newton's method.
+753: 
+754: And it has very nice properties. Essentially, locally it converges in some way twice as fast, as great extent, but as local quadratic convergence.
+755: 
+756: You learn more about what this means in operations research.
+757: 
+758: So quadratic convergence meaning imagine you have a you have an error between x and x star.
+759: 
+760: The next time the error will be sort of the square of the old error. And if your initial error is that's when one that's quite fast.
+761: 
+762: Convergence. Before we're ready to send this a bit it's a bit it's much slower okay.
+763: 
+764: It gives us also a benchmark on what optimal step sizes should look like.
+765: 
+766: Because look at this formula. It looks so similar to gradient descent right.
+767: 
+768: The only difference is that instead of alpha you have the Hessian inverse.
+769: 
+770: That's the only difference. The step size is a single number.
+771: 
+772: The Hessian inverse is this massive D squared dimensional matrix and computing inverses is its own problem, right?
+773: 
+774: As you have seen with Simon already. But here's how it looks like.
+775: 
+776: Here's a function. Okay, this is the gradient. And we're trying to find the root of the gradient at this point here.
+777: 
+778: How do we do it. We start somewhere and we approximate the gradient with its tangent and find the root of that tangent.
+779: 
+780: Now that's our new point. And that new point. We compute the tangent of a function and we find the root of that tangent.
+781: 
+782: That's our next point. At that point we find the root of the tangent of a function.
+783: 
+784: And we find the root of a tangent, which is essentially almost perfectly the root of a stationary point.
+785: 
+786: All right. So let's do it. Yeah.
+787: 
+788: We look at this function. Three times x minus two and so on.
+789: 
+790: I want to start somewhere at x equal to two. If there is a function.
+791: 
+792: Take a step. Of Newton-Raphson.
+793: 
+794: And if you're bored or whatever try another starting point and do the same thing.
+795: 
+796: All right. How do we convert a matrix by hand? How big is the Hessian matrix in this case?
+797: 
+798: X here is one by one. It's a single number okay.
+799: 
+800: In matrix matrices of one times one you invert them just by dividing the number Okay.
+801: 
+802: I'll think about that. Okay.
+803: 
+804: So this is. What you do, which is fine.
+805: 
+806: You have to do whatever you got. To do.
+807: 
+808: Yeah. I guess. So X1X2X2X0.
+809: 
+810: Um, in person. So what?
+811: 
+812: Do you think? Okay. Let's do it together. Yeah.
+813: 
+814: Function at the first point. It's. The first point by itself.
+815: 
+816: What the first function evaluation is doesn't essentially tell you anything.
+817: 
+818: It only tells you something as soon as you compare it to the next function evaluation.
+819: 
+820: Okay, here's the derivative. We evaluate it to -12.
+821: 
+822: That's pretty large. Large gradient. The second derivative is just six.
+823: 
+824: Doesn't even depend on x. So that means our next point x1 is our own point.
+825: 
+826: Minus gradient divided by Hessian minus derivative divided by second derivative.
+827: 
+828: Using giving us four. Has anyone tried another starting point?
+829: 
+830: Yes. It turns out.
+831: 
+832: It doesn't matter which point you choose. Neutral.
+833: 
+834: Always in one step goes to the global minimiser of the quadratic function.
+835: 
+836: Why is that? Because essentially what Newton is relying on is a linear approximation of a gradient.
+837: 
+838: But the gradient of a quadratic function is a linear function. And so the approximation is exact.
+839: 
+840: You know, solving that saying that equal to zero gives you a stationary point immediately.
+841: 
+842: Which is very nice. Any questions on gradient descent?
+843: 
+844: Newton. No. And. We can do this with cubic function as well.
+845: 
+846: Possibly. Cubic functions. Multi dimensional functions. Yeah.
+847: 
+848: Okay. Let's take a break until 3 p.m. and then hold on 2 p.m..
+849: 
+850: But this is just a wrong. That's so until the full hour of full hour.
+851: 
+852: I'm sorry. I like that.
+853: 
+854: Yeah actually. I.
+855: 
+856: Would like to do this. I think one day we're going to do.
+857: 
+858: This. I'm going.
+859: 
+860: Yeah. I've. Always.
+861: 
+862: Been. Like.
+863: 
+864: That. I don't like that.
+865: 
+866: I know that. I mean, I can. Just.
+867: 
+868: Wait. But. Okay. And then I feel bad.
+869: 
+870: Oh my God. Yeah.
+871: 
+872: Which was the point in time. The first time. And oh my God.
+873: 
+874: So it's the same thing. Exactly. So it's the intensity inside of the substance and then.
+875: 
+876: No no, no. And then you modify the.
+877: 
+878: Connection. Actually.
+879: 
+880: That's a problem. I don't know.
+881: 
+882: Yeah. Maybe you make one.
+883: 
+884: Yeah. So that's what I did. I did not write.
+885: 
+886: That. It's just the explanation. I think.
+887: 
+888: Really? It makes sense if.
+889: 
+890: You look at. This point last week's lecture.
+891: 
+892: But this one. Right I thought for the factorisation like the property.
+893: 
+894: Um, wouldn't this just be, uh, like, because this, uh, this function depends on x x star, right?
+895: 
+896: And if it's given X star, they wouldn't call it just, uh, just be constant.
+897: 
+898: No, because it has random. So f hat depends on the training data okay.
+899: 
+900: So that's random. Oh okay. Okay okay okay.
+901: 
+902: Here you see an example on the. Left.
+903: 
+904: Okay. Where does that. Business preview.
+905: 
+906: Okay. So we have now learned.
+907: 
+908: We have now learned methods for unconstrained optimisation problems.
+909: 
+910: Unconstrained problems. Problems are good kind of problems for them.
+911: 
+912: We can do gradient Newton-Raphson. It takes a bit of work.
+913: 
+914: But at the end of the day it's not. It's not super hard. But constrained optimisation is much harder, right.
+915: 
+916: If you think about what would you like to spend your money on if you had infinite surplus, that's not so hard.
+917: 
+918: You get this and this and this and this and there's no trade off.
+919: 
+920: But as soon as there are constraints, it's much harder.
+921: 
+922: And should I spend my money on going to see my family, or should I go use it for buying a book for studying,
+923: 
+924: or should I go do it for, I don't know, my personal activities in the weekend or whatever.
+925: 
+926: And now there is a constraint that binds in constrained optimisation is much harder than unconcerned optimisation.
+927: 
+928: So to study it we'll be looking at a particular case.
+929: 
+930: First is we set the set of examples of convex sets and convex functions.
+931: 
+932: Essentially you have to bear with me for two slides until it will become clear why this is a useful thing.
+933: 
+934: So a set in D is convex if for any two points x and y in that set, and for any connection relation parameter.
+935: 
+936: So weight between 0 and 1. This here which we call the convex combination of x and y.
+937: 
+938: This is really the line between the points x and y. That entire line has to be in the set okay.
+939: 
+940: So here's an example.
+941: 
+942: As I said, you put your fingers, two fingers anywhere in the set, and then the entire line between your fingers has to be within that set.
+943: 
+944: Here's an example of a set that is not convex a doughnut, right?
+945: 
+946: There are still ways in which you can put your fingers so that the line between those is is going to be in the, in the doughnut.
+947: 
+948: But the requirement for convex set is that this holds for all x and y is in particular for these ones.
+949: 
+950: And here the line between x and y is not entirely in the doughnut. So that's not a convex line.
+951: 
+952: Okay. Should we go over more bakery items.
+953: 
+954: How about a brownie. Is a brownie convex. Yes or no. Is a convex yes or no?
+955: 
+956: Yeah. Well it depends. So okay. That's a that's that's a longstanding discussion of how should we consider look like?
+957: 
+958: Is it like this or is it straight? I'm not going into this.
+959: 
+960: If it's like this, it's not context, but like a trendy context. It's just.
+961: 
+962: Oh, okay. Okay. Okay. I didn't anticipate so much agitation with croissant.
+963: 
+964: So. But this is the difference between a convex and a non-convex set.
+965: 
+966: All right. Convex functions.
+967: 
+968: A function is convex if for any two points x, y is the main which has become x.
+969: 
+970: It is true that the function evaluated at the convex combination is less than the convex combination of a function.
+971: 
+972: Values. This is a convex combination of a function values. And what does that mean in the figure?
+973: 
+974: It means that you put your fingers on two points of the graph of a function like so.
+975: 
+976: And then what we have on the right here this is the string between those two points.
+977: 
+978: It has to be true that the function is always below that string.
+979: 
+980: Always. I mean between for the between the two fingers.
+981: 
+982: Okay, that's a convex function.
+983: 
+984: Here's a non-convex function because here you can find x and y variable such that the line is actually below the function.
+985: 
+986: But the line should always be above the function okay.
+987: 
+988: A concave function is a function where minus itself is convex.
+989: 
+990: So are the following sets. Convex interval from -1 to 3.
+991: 
+992: Yes, exactly. You take any two points that are between -1 and 3.
+993: 
+994: The convex combination is going to be larger than one minus one and less than free interval between -1 and 3.
+995: 
+996: What about this interval? Or the union of these two intervals?
+997: 
+998: Can someone give us x, y and lambda so that this does not work?
+999: 
+1000: You know 1.5 exactly x equal to zero.
+1001: 
+1002: Y is equal to one. Lambda is equal to one half. Right.
+1003: 
+1004: Then you get a complex combination. You get one half that's not in the set. So we found sort of this pair right.
+1005: 
+1006: What about the disc. Convex or not.
+1007: 
+1008: Essentially like a pizza, you put your two fingers on two points in a pizza, the line between your fingers is in the pizza.
+1009: 
+1010: All right. What about the functions? Okay. For functions, here's a tip.
+1011: 
+1012: Second derivative. If it's positive. It's convex. Okay, so what about three x minus four?
+1013: 
+1014: If it's not negative it has to be not negative three x minus four.
+1015: 
+1016: Is it convex? Yes.
+1017: 
+1018: Someone said yeah. It's a gradient.
+1019: 
+1020: Yeah. Does it matter. Okay.
+1021: 
+1022: But that's something more interesting here. But. So I asked you to look at the second derivative.
+1023: 
+1024: Yeah. Second derivative. If the second derivative is not negative then it's convex.
+1025: 
+1026: Second derivative zero. It's a linear function. So it's convex because zero is larger than or equal to zero.
+1027: 
+1028: It also happens to be concave because minus the function also has a second derivative of zero.
+1029: 
+1030: So linear functions are the only functions which are both convex and concave.
+1031: 
+1032: So they play an important role in optimisation, executed? What about x squared parameter?
+1033: 
+1034: Convex y. Function.
+1035: 
+1036: What about the sine function? No two oscillating can immediately see it.
+1037: 
+1038: What about the exponential function? Why is it going next?
+1039: 
+1040: What is not? Okay, but why do we care about with a negative second derivative?
+1041: 
+1042: We care about the second derivative of it okay. The second.
+1043: 
+1044: The first derivative of e to the x is e to the x. The second derivative, e to the x is also e to the x and e to the x is always non-negative.
+1045: 
+1046: Therefore, the function is convex, right?
+1047: 
+1048: What about root x? Concave.
+1049: 
+1050: Meaning that minus root is convex. Okay, so here are all the solutions.
+1051: 
+1052: Is there one more? No. That's it. All right.
+1053: 
+1054: Now you know. So this came kind of out of nowhere with convex sets.
+1055: 
+1056: Convex functions. Why do you care? Because it has.
+1057: 
+1058: It's very closely linked to performance of optimisation problems unconstrained optimisation problems.
+1059: 
+1060: So we're looking at this thing here. Our canonical optimisation program.
+1061: 
+1062: And we call this program convex if. All of the functions f0, f1 f, m are all convex.
+1063: 
+1064: And this convex problems have two key properties.
+1065: 
+1066: And they're super nice. First one is that a feasible set of a convex problem is convex.
+1067: 
+1068: And you take two convex points. At two feasible points you put a string between them.
+1069: 
+1070: Everything on the line is also feasible. That's very nice.
+1071: 
+1072: Secondly, local minimiser are global minimiser and local minima are global minima.
+1073: 
+1074: There is not the problem that we had before. There was oh, here's a local minimum. There's a global minimum.
+1075: 
+1076: Or maybe there's a sort of a thing going to minus infinity. No no no it doesn't happen okay.
+1077: 
+1078: A local minimum is a global minimum. So as you will see in operations research or optimisation theory and so on,
+1079: 
+1080: you will be able to choose step sizes in a way that will guarantee convergence to a local minimum.
+1081: 
+1082: And that means for convex problems that you can solve them.
+1083: 
+1084: Because if you can guarantee that you converge to a local minimum.
+1085: 
+1086: Because local minima are global minima. For convex problems, you converge to a global minimum.
+1087: 
+1088: So the proof here is very nice very short. It's in the appendix. You can find it amusing yourself.
+1089: 
+1090: So this here is not a convex function. Clearly we can see whenever you take the line between two minimises local and global you violate.
+1091: 
+1092: But this is actually a global local minimum. So or in other words if you take the if you take a line between local minimises.
+1093: 
+1094: It cannot be that this function is uniformly below the convex function.
+1095: 
+1096: So before people asked about how does it look like when actually we're looking at a problem with two dimensions for example.
+1097: 
+1098: So here's a two dimensional example. Okay.
+1099: 
+1100: We're trying to visualise a three dimensional two dimensional function meaning it takes x1 and x2 two numbers and it spits out one number Okay.
+1101: 
+1102: To plot one function, we need a function from R to r. We need already the coordinate axes.
+1103: 
+1104: So two of them. For a three dimensional we need three axes. And we do this essentially with coloured a little bit okay.
+1105: 
+1106: So x axis y axis.
+1107: 
+1108: And um the so actually x actually the x and the z axis here as you remember from high school, these are the values.
+1109: 
+1110: And the y sort of one will go straight out as a function value.
+1111: 
+1112: And here you should imagine this like um, a kind of like a sail or like a bag where it is being held down some kind of weight inside.
+1113: 
+1114: And in this case you have actually someone what's the gradient of this function?
+1115: 
+1116: The gradient. Two x sorry to x plus two y is oh is almost good.
+1117: 
+1118: Okay. Hold on. Let's let's discuss what the gradient is. I don't know what is.
+1119: 
+1120: The gradient is a vector of partial derivatives. Right.
+1121: 
+1122: So here it would be almost like a colleague said it would be 2X2Y.
+1123: 
+1124: So it's a two dimensional vector. What about the Hessian matrix here.
+1125: 
+1126: What's the Hessian matrix. Oh no no no no one.
+1127: 
+1128: Does dot. Right.
+1129: 
+1130: So that's the Hessian matrix. It's a matrix of all second derivatives.
+1131: 
+1132: You take the second division respect to X1. That's your top left corner.
+1133: 
+1134: You take the second with respect to x2. Where's your bottom right corner? I don't know if I can make this bit higher.
+1135: 
+1136: That's all I can do. And then on the off diagonal you have the cross derivative.
+1137: 
+1138: Okay. And because this is a this is what's it called. Symmetric. This number is the same as this number.
+1139: 
+1140: These are identical. That's the name of Schwarz. Okay.
+1141: 
+1142: So in this case what would be the Hessian. 2002.
+1143: 
+1144: Okay. Did you see this?
+1145: 
+1146: It looks a bit like. Was they covered gradients?
+1147: 
+1148: Yes. Yeah. In which class?
+1149: 
+1150: Ma foundations. Ma foundations. Thank god.
+1151: 
+1152: Here's a non-convex function. You can see it has two local minima.
+1153: 
+1154: Again, this intuition that if we put the string between these two local minima.
+1155: 
+1156: The string is going to be below that function. So that cannot be a convex function.
+1157: 
+1158: Now okay. So we've learned something about unconstrained optimisation.
+1159: 
+1160: We know that it can converge to a local minima. We know that for convex problems local minima and global minima.
+1161: 
+1162: What can you tell us about constraint problems. Well now's the time.
+1163: 
+1164: Now's the time to bring out the Lagrangian.
+1165: 
+1166: Okay. But you. Need to go back in time.
+1167: 
+1168: Oh, no. What was that sound? Why was that so much? What happened?
+1169: 
+1170: Which class did you learn? About what Lagrangian. You did?
+1171: 
+1172: But why was there so much apprehension about the Lagrangian? You learned so much.
+1173: 
+1174: Oh, yeah. I invite you to a thought experiment.
+1175: 
+1176: Okay. Travel. Imagine you had never heard about the Lagrangian.
+1177: 
+1178: Oh, I thought it was the sound of relief now. So imagine never heard about the Lagrangian and now you learn about it on one slide.
+1179: 
+1180: All right, so here is our problem answer. See, from that side I get some positive energy.
+1181: 
+1182: So we try to minimise an objective subject to a bunch of constraints Okay.
+1183: 
+1184: And we have. We have something that we can apply to unconstrained problems.
+1185: 
+1186: So how can we squeeze this constraint problem into an unconstrained problem?
+1187: 
+1188: Lagrangian is the Lagrangian. Lagrangian is the objective.
+1189: 
+1190: Plus you sum up all of the constraints and each constraint you multiply with an individual multiplier lambda jl okay, so that is the Lagrangian.
+1191: 
+1192: How do we get to this particular way of combining objective and constraints?
+1193: 
+1194: Hmm. So let's see.
+1195: 
+1196: Let's try to argue from first principles what might be a reasonable approach.
+1197: 
+1198: Okay. Maybe this looks entirely foreign to you. Maybe you've forgotten everything from our foundations.
+1199: 
+1200: That's a bit too much. Okay. Now, the prior primary problem's equivalent to the following one.
+1201: 
+1202: Ooh. What's this problem? In this problem, you have two choices to make.
+1203: 
+1204: It's a min max problem. In the on the outer problem here you choose x.
+1205: 
+1206: Then for each x you maximise this thing here with respect to lambda.
+1207: 
+1208: Okay. So first you choose an x. Then you maximise the inner thing to lambda.
+1209: 
+1210: Then you change x to minimise the entire thing. So it's like two players pushing in different directions.
+1211: 
+1212: X is pushing down but lambda is pushing up. But the lambda has the upper hand because the lambda can choose itself over.
+1213: 
+1214: Lambda can adapt to the x. Okay. Now why why is that equivalent to the original problem.
+1215: 
+1216: So there's two cases. Case one Ex is not feasible.
+1217: 
+1218: Imagine ex is not feasible. What does it mean for ex to not be feasible? To do.
+1219: 
+1220: One of the constraints is positive. Let's say F3 is 1 or 2.
+1221: 
+1222: Let's say two. Okay. F3 is strictly larger than zero. That's a violation of a constraint.
+1223: 
+1224: And now what happens if you have such a point. If you have an ex that's not feasible.
+1225: 
+1226: And now you choose lambdas to maximise this thing here.
+1227: 
+1228: What are you going to choose Lambda three to be. Well if you choose zero you get zero times 3 or 2 you get zero infinite.
+1229: 
+1230: You just get an infinite penalty. That's very, very hopeful.
+1231: 
+1232: So surely you never choose an ex.
+1233: 
+1234: That's not feasible, because as soon as the amount of feasibility, the lambda for that constraint will just be set to infinity.
+1235: 
+1236: And you have no nothing to gain. You just get infinite.
+1237: 
+1238: But what if you choose an X that is feasible? If you choose, an expert is feasible.
+1239: 
+1240: All of these F's are less than or equal to zero. And what is the best choice of lambdas that you can do?
+1241: 
+1242: This is as small as possible, as small as possible, but we are constrained to be non non-negative.
+1243: 
+1244: You can make them negative. So the best choice is to set an equal to zero.
+1245: 
+1246: If you have a feasible x, the best choice here is have a lambda equal to zero.
+1247: 
+1248: And that is amazing. Now because y x was feasible.
+1249: 
+1250: Our objective is to minimise f zero.
+1251: 
+1252: If we set oh alumnus to zero we can just get f zero.
+1253: 
+1254: So in other words we get back to the original problem we had which was to choose XZ but minimise f zero.
+1255: 
+1256: So whenever x is feasible, the Lagrangian of this thing here evaluates to just f0.
+1257: 
+1258: Whenever x is unfeasible, evaluates to infinity, and anything is better than infinity if you want to minimise.
+1259: 
+1260: Okay. We have a time to ask a question if you have any.
+1261: 
+1262: All right. So let's say we agree that this problem minimise the objective subject to x being feasible is the same as solving this problem.
+1263: 
+1264: But that's kind of a min max problem. First x is pushing down.
+1265: 
+1266: When lambda is pushing up, it's really nasty and annoying and now has a crazy idea which is to,
+1267: 
+1268: you know, something that you love to do in math foundations. I'm sure to switch limits, right?
+1269: 
+1270: Switching limits. That was one of the best things in math Foundations.
+1271: 
+1272: And what we would do now is to just assume or just take a look at what what would happen if we switched limits.
+1273: 
+1274: Okay. Here infimum is a limit. The supremum is a limit.
+1275: 
+1276: What if we just switch them? We know in general this will not be the same number okay.
+1277: 
+1278: There are some conditions that are needed for these numbers to be identical. But this thing here infimum over Lagrangian over x.
+1279: 
+1280: Keeping lambda fixed. That is what we call the dual function.
+1281: 
+1282: And it turns out that the dual function would have very nice properties.
+1283: 
+1284: In particular, the dual function is always concave, always concave, meaning minus the dual function is always.
+1285: 
+1286: And that means. Huh?
+1287: 
+1288: That means that the local minima are local minima, a global minima, and we can really go right in there with our gradient descent or Newton-Raphson.
+1289: 
+1290: Okay. We know we converge. It's okay.
+1291: 
+1292: You know the entire chain now. So you clip it and then you flip.
+1293: 
+1294: Exactly. But can you flip it back? So we learn.
+1295: 
+1296: We learn a condition under which way it will work. But first. I want to look at this function, this optimisation problem.
+1297: 
+1298: We're minimising x squared subject to one minus x less than equal to zero.
+1299: 
+1300: Okay. What's the solution to that problem.
+1301: 
+1302: Is. Zero feasible. So x equals zero is not an approach.
+1303: 
+1304: So it has to be greater equal to one. So what are you going to choose.
+1305: 
+1306: One. Exactly. All right. So this is a toy example. I'm just trying to make it less intimidating because I know the momentum is on.
+1307: 
+1308: All right. So x is equal to one is the best choice here. Okay.
+1309: 
+1310: It's a very simple problem. Now what I want you to do is to compute the dual function of that problem.
+1311: 
+1312: What was the dual function? Well, I'm glad you asked.
+1313: 
+1314: It is this the infimum of the Lagrangian? So you write down the Lagrangian right now as a function of lambda.
+1315: 
+1316: Lambda has just fixed some number. And you minimise the Lagrangian respect to x.
+1317: 
+1318: Then you get the dual function. So everybody compute the dual function. If you have any questions raise your hand.
+1319: 
+1320: I'll be walking around. So how?
+1321: 
+1322: Are you? So how do you know how to read?
+1323: 
+1324: I know, this is really tough.
+1325: 
+1326: Yeah. And then you just. You take the subject and you make it like a lambda.
+1327: 
+1328: Minus. Lambda one x minus one.
+1329: 
+1330: Is. That right? Yeah.
+1331: 
+1332: I want you to But yeah, I don't know because.
+1333: 
+1334: I was like, oh yeah, this is a good.
+1335: 
+1336: Idea. And so do you see how that would be the perfect direction?
+1337: 
+1338: That's just not pretty. I just don't think I did that.
+1339: 
+1340: So I just. Wanted.
+1341: 
+1342: To. Say. Yeah.
+1343: 
+1344: That's all right. It takes. So long.
+1345: 
+1346: Wait, what is this? This is one of.
+1347: 
+1348: Them? No. Thank.
+1349: 
+1350: You. Oh, dear. Yes. Off you go. Go and try to explain it as you go along.
+1351: 
+1352: Okay. I mean, first I found the Lagrangian because that's what we ultimately want to get.
+1353: 
+1354: So. That and we know this is just x squared.
+1355: 
+1356: And this is just one minus x. Now I mean you can write it out more.
+1357: 
+1358: And now we just want to. Now we want to find G of lambda ultimately, which we know is the infimum for no not that sorry the infimum of the Lagrangian.
+1359: 
+1360: So that is the minimum. And we know how to find a minimum for a quadratic.
+1361: 
+1362: You just take the first derivative. So I'll take the first derivative with respect to x because we are just minimising it in terms of x.
+1363: 
+1364: So that is two x minus lambda which if we evaluate at our optimiser we can set the zero.
+1365: 
+1366: So then lambda comes out to be sorry x comes out to be. Lambda by two.
+1367: 
+1368: So now that we have that we can just plug it in over here.
+1369: 
+1370: Because now G of lambda is Digest the Lagrangian at our optimal x for some lambda, which we know is lambda.
+1371: 
+1372: Yeah. Sorry. It's just. Yeah. So sorry. This is becomes lambda.
+1373: 
+1374: And then that's just. My guess.
+1375: 
+1376: Yeah I mean just evaluate that. I think I probably did something wrong here.
+1377: 
+1378: Yeah. This should be Lambda. Yeah.
+1379: 
+1380: That comes out to something like this. And that's G of lambda.
+1381: 
+1382: Is that right? Any questions? Any questions on how the Lagrangian is obtained?
+1383: 
+1384: Okay, so this was great. Thank you very much. It was amazing. So just to make sure that everybody can read it at the same time.
+1385: 
+1386: Okay. Here's a Lagrangian for a fixed lambda which is quadratic.
+1387: 
+1388: You take the derivative okay. Minimise that x is equal to lambda half.
+1389: 
+1390: Now we plug x equal to lambda half into the Lagrangian itself. We get the dual function.
+1391: 
+1392: That's a dual function just as we actually found. And it's a concave function.
+1393: 
+1394: It's a parabola that's opened downwards. So that's it.
+1395: 
+1396: Now we solve the dual problem. Everybody minimise. Sorry sorry.
+1397: 
+1398: Maximise the dual function with respect to lambda. Lambda has to be non-negative.
+1399: 
+1400: Yes I minimise I mean maximise. If I say so. That's like a computer. So you have to maximise the dual function okay.
+1401: 
+1402: Find the apex. I'm going to do it without using any algebra.
+1403: 
+1404: Without using any derivatives. Classic tricks from high school, huh?
+1405: 
+1406: If you factorise it right, you get a lambda out, you get lambda times lambda, and then times one minus lambda fourth.
+1407: 
+1408: And then you can read off the roots. And between the two roots is the apex.
+1409: 
+1410: Okay. Here's the solution. Is lambda is equal to true.
+1411: 
+1412: That's good because it's positive. And you get g star is equal to one.
+1413: 
+1414: Now what is significance of what is the significance of one.
+1415: 
+1416: It's the same as Esther. So here it was.
+1417: 
+1418: Okay to flip the order of infimum and maximum or supremum.
+1419: 
+1420: Okay. Here it was okay. But Hajar would not be happy if you were always just interchanging suprema and maxima frivolously.
+1421: 
+1422: So we need a condition that allows us to exchange the two.
+1423: 
+1424: Okay, blah blah blah. So the dual problem is always a lower bound.
+1425: 
+1426: Okay, so f star is always bounded from below by g of lambda.
+1427: 
+1428: In particular, if we choose the best lambda which maximises g of lambda which is g star,
+1429: 
+1430: then f star is always bounded from below by lambda by g, meaning you can some in some sense guess.
+1431: 
+1432: Imagine you found an X value and you can plug that into F and you know what's the best F you found?
+1433: 
+1434: You found the solution to the dual problem. And that's sort of here pretty close.
+1435: 
+1436: And you know there's not so much to lose because it turns out that f g.
+1437: 
+1438: This is called the duality gap. It's a bit like in the tube the gap.
+1439: 
+1440: So we also mind the gap. And the gap is always non-negative.
+1441: 
+1442: And if a gap is zero we call that the. We say that the problem exhibits strong duality, meaning that we can interchange the infimum and the maximum.
+1443: 
+1444: And now what you're all yearning for is a condition under which we can do this.
+1445: 
+1446: When can we solve a dual problem of a primal problem?
+1447: 
+1448: And it turns out if a the primary problem is convex.
+1449: 
+1450: So that's another way in which it is useful. So if a private problem is convex and Slater's conditions condition holds, then we have strong reality.
+1451: 
+1452: Now you may wonder what is the latest condition? Yes.
+1453: 
+1454: The answer there has to be an x one value such that all of the constraints bind with a strictly less than strictly less, not less than or equal.
+1455: 
+1456: That would be feasible.
+1457: 
+1458: The latest condition asks you to find a single x such that all other constraints, but at the same time, then strong gravity rules.
+1459: 
+1460: And you can solve either the dual problem or a primal problem. Now.
+1461: 
+1462: Get some practice in. So remember this problem here.
+1463: 
+1464: Minimise x squared subject to one minus x is less than or equal to zero.
+1465: 
+1466: Does status condition hold? Can you find an X that satisfies this latest condition?
+1467: 
+1468: So any x such that one minus x is strictly less than zero.
+1469: 
+1470: Any x. One.
+1471: 
+1472: Sorry. What did you say? Three.
+1473: 
+1474: Four. Three. Four. Five. Six. You know anything? Anything with larger than one.
+1475: 
+1476: For example three. All right. One minus three is less than zero.
+1477: 
+1478: Strictly less than zero. Because it's minus two. That's all. Just look at it and think, oh my three.
+1479: 
+1480: That's fine. And immediately you found a point that satisfies this condition.
+1481: 
+1482: And because the problem is convex. Second derivative here is positive. Second derivative here is positive or non-negative at least.
+1483: 
+1484: We're done. Okay. This problem exhibits strong duality. So here it shows x equal to two.
+1485: 
+1486: But you can choose anything larger than one really. So because it's convex and you have this condition this problem makes it a strong reality.
+1487: 
+1488: And that's good because we just verify it by hand, by solving each problem individually and finding the same value.
+1489: 
+1490: That is, it does have strong validity. All right.
+1491: 
+1492: And that brings us to a. Coffin which is the caked conditions.
+1493: 
+1494: So what we're now looking for is not just the axis. It's also the lambdas.
+1495: 
+1496: So we're now looking for x in dx and lambda in r m plus.
+1497: 
+1498: Okay. So what's going on.
+1499: 
+1500: What do we need. We have four conditions four of them.
+1501: 
+1502: The first one is stationarity. Stationarity says the derivative of a Lagrangian with respect to x has to be zero.
+1503: 
+1504: Okay. As a first condition that gives you de equality constraints.
+1505: 
+1506: Because when a vector is equal to zero, it means that every single component must equal zero.
+1507: 
+1508: So out of this you get de constraints. The second one is primal feasibility.
+1509: 
+1510: X has to be in the feasible set. The second one or third one is the dual feasibility lambdas.
+1511: 
+1512: The lambdas have to all be non-negative, so this is largely equal to zero.
+1513: 
+1514: But lambda is a vector, meaning every single component of lambda has to be larger than or equal to zero.
+1515: 
+1516: And finally. Complementary slackness.
+1517: 
+1518: Complementary slackness says for every constraint from one to m, m is the number of constraints.
+1519: 
+1520: On. The product lambda j times fj has to be equal to zero.
+1521: 
+1522: What do you know? If a product has to be equal to zero zero, one of them has to be zero, either the first one or the second one.
+1523: 
+1524: Maybe you're lucky and both are zero, but at least one of them has to be zero.
+1525: 
+1526: And so what you will use, how will we how will you use this at the end of the day?
+1527: 
+1528: And when I say at the end of the day, I mean in two minutes. Here you get P or D or I don't remember what's the dimension of X.
+1529: 
+1530: But here you get as many constraints as there are x's, right.
+1531: 
+1532: But then you also have to solve for lambda. For that you need an additional m constraints because we have m lambdas.
+1533: 
+1534: Now what you will be looking at is essentially a bunch of cases.
+1535: 
+1536: You know that the products have to be zero. So you'll be looking at the case when lambda one is equal to zero.
+1537: 
+1538: F1 is strictly less than zero. That's one case. Or the case where lambda one is zero is positive and f is um.
+1539: 
+1540: That's one equal to zero. Okay.
+1541: 
+1542: And there will be a bunch of cases like this. But each time we have m of these constraints and for each constraint,
+1543: 
+1544: either you know that lambda is equal to zero in a particular given case I have a lambda equal to zero.
+1545: 
+1546: And you don't solve for it anymore. Or if lambda is positive, then what do you know?
+1547: 
+1548: So let's say lambda three is equal to zero. What do you know about F3. Sorry.
+1549: 
+1550: Lambda three is equal to five a positive number. What do you know about F3 zero equal to zero.
+1551: 
+1552: That gives you another equality constraint that you can use to solve your problem.
+1553: 
+1554: So you always have an equal number of constraints and variables to solve for.
+1555: 
+1556: So in each case you will use the complementary slackness conditions and the stationarity condition to solve for x and lambda.
+1557: 
+1558: And you will find some numbers and then you will check. Do these numbers satisfy primal feasibility and do BI satisfied dual feasibility?
+1559: 
+1560: That's the recipe. Okay.
+1561: 
+1562: Now imagine you know how to do this. And you have a convex problem where all the functions are differentiable.
+1563: 
+1564: Both the objective and the constraints. Then it turns out.
+1565: 
+1566: If strong duality holds.
+1567: 
+1568: And you have a anything, there exists an optimal minimiser in the primal problem.
+1569: 
+1570: Then there exists a lambda such that x star.
+1571: 
+1572: Lambda star is a pair. Okay, that's a necessary condition.
+1573: 
+1574: That is what we will use to justify. Why do we look for k pairs?
+1575: 
+1576: Because we know whenever there is an x diverge optimal, there will be a lambda star.
+1577: 
+1578: So that x star lambda star is a pair. But also we have a second part.
+1579: 
+1580: The second part says imagine you found a pair in the convex problem.
+1581: 
+1582: Well then what? Then strong duality holds and.
+1583: 
+1584: You have a global optimum or a global minimiser for the primal problem.
+1585: 
+1586: That's how we solve a constrained optimisation problem. Yeah.
+1587: 
+1588: Lambda is also optimal material problem. So we solve everything at once.
+1589: 
+1590: Okay. And now. Let's look at this problem.
+1591: 
+1592: This is a two dimensional problem okay. We have x1 and x2.
+1593: 
+1594: We have also two constraints. I just tell you if this problem is convex okay.
+1595: 
+1596: You can see the solution a second. I would like to ask you does strong duality hold.
+1597: 
+1598: Yes. Yes. Yes. Yes. Can you.
+1599: 
+1600: Can you give me x1 and x2 that satisfies your condition? X equals 1X2.
+1601: 
+1602: Let me write it down. I'm sure you're right. Uh, so your colleague is saying a classmate is saying X1 is equal to one, I think.
+1603: 
+1604: And x2 is equal to one. One is. Well.
+1605: 
+1606: Excellent choice. Okay. Now let's verify what has to be true.
+1607: 
+1608: It has to be true that both constraints are satisfied with a strictly less.
+1609: 
+1610: Let's check it out first one here. If we plug in one for x1, we get minus one.
+1611: 
+1612: That is actually strictly less than zero. So indeed we get a strictly less than or equal here.
+1613: 
+1614: What about the second one. We have one plus one minus three. That's minus one strictly less than zero.
+1615: 
+1616: So indeed, your colleague has found a point which satisfies this condition.
+1617: 
+1618: And why did you even check that condition? I asked you if we have strong duality. Oh, because you need slightly condition and fancy.
+1619: 
+1620: Exactly. We need convexity and setters point. And we know we have strong duality.
+1621: 
+1622: So now let's write down Lagrangian. Write down the conditions.
+1623: 
+1624: Okay. I want you to write down all four conditions and particularly for the complementary slackness.
+1625: 
+1626: There's two two complementary conditions right. Well done. Excellent.
+1627: 
+1628: Excellent. Any questions?
+1629: 
+1630: Raise your hand. No.
+1631: 
+1632: Thank you. Just so we don't move this conversation around for the first time.
+1633: 
+1634: It was a very bad idea. know. It's just. It's just, um.
+1635: 
+1636: Okay. I trust you've all been able to write down the conditions.
+1637: 
+1638: Question five. Will there be a pair where lambda one is equal to zero and lambda two is strictly less than zero.
+1639: 
+1640: Yeah. One second.
+1641: 
+1642: So this should be a question where you don't even have to take your pen in your hand.
+1643: 
+1644: If you have your pen in your hand right now, you're doing something wrong. So lambda one is zero and lambda two is strictly less than zero.
+1645: 
+1646: Can there be a pair like this? Why not the right answer?
+1647: 
+1648: Dual feasibility requires the lambda to be larger than or equal to zero.
+1649: 
+1650: That can be zero, but not negative. So we immediately know this cannot be a pair.
+1651: 
+1652: There only are ever two cases. Lambda is positive or lambda is equal to zero.
+1653: 
+1654: These are the two cases. Less no more cases. So now check if number six is a lambda.
+1655: 
+1656: One is positive and lambda two is positive. What do you know in these cases?
+1657: 
+1658: Sorry. It doesn't have to come from my two factors. It doesn't have slackness.
+1659: 
+1660: So we always have complementary slackness. But complementary slackness now implies something else.
+1661: 
+1662: It implies that F1 and f2 are equal to zero because lambda one times f1 must be zero.
+1663: 
+1664: So if lambda one is positive, that means that f1 must must be zero, right?
+1665: 
+1666: And same for f2. F2 must be zero because lambda two is positive.
+1667: 
+1668: So now that gives you actually a bunch of constraints.
+1669: 
+1670: You can write down the stationarity. But you know actually if both are positive you know the constraints bind.
+1671: 
+1672: So you know minus x1 is less than is equal to zero. And you know x1 x2 minus three is equal to zero.
+1673: 
+1674: Now you have two linear equations in two variables.
+1675: 
+1676: We can solve it x1 equal to zero. Then what's left for x2 three?
+1677: 
+1678: Done. Okay, so we found our point. Um, now is that point.
+1679: 
+1680: Does that point satisfy the condition? Now why not? The stationary second actually variable.
+1681: 
+1682: Exactly. So now if we look at. So here we have.
+1683: 
+1684: This is the question right. Yeah. So first one here we get x1 to zero.
+1685: 
+1686: Then the second one we get x2 is equal to three. That's exactly what we just did.
+1687: 
+1688: Then the second session narrative condition where we take the derivative of Lagrangian with respect to x2.
+1689: 
+1690: And we can plug in the numbers for x. Plugging in the numbers for x will give us this trust, okay.
+1691: 
+1692: And that gives us lambda two is equal to zero. And when it says contradiction.
+1693: 
+1694: Why is this a contradiction. Yeah. And the question is where exactly.
+1695: 
+1696: We assume that lambda two was positive. Now it's zero. There can't be.
+1697: 
+1698: There can be two at the same time. So contradiction. This is not a pair.
+1699: 
+1700: So. Last question for today is.
+1701: 
+1702: How is lambda one equal to zero and lambda two positive.
+1703: 
+1704: Is that a pair. That takes a second to figure out.
+1705: 
+1706: So I'd love to give you more time. But since we have to discuss the midterm, let's walk through it together.
+1707: 
+1708: So. Yes. Okay. Just because of dramatic effect.
+1709: 
+1710: Of course it is a point. So lambda is equal.
+1711: 
+1712: Lambda two is larger than zero. Means that F2 must be equal to zero.
+1713: 
+1714: F2 was x1 plus x two minus three is equal to its larger value less than or equal to zero.
+1715: 
+1716: So that gives us a linear constraint x1 x2 must be equal to three, right?
+1717: 
+1718: Then what's next? We know that lambda lambda one is equal to zero.
+1719: 
+1720: So what do we get from stationarity. This is stationarity respect to the first.
+1721: 
+1722: So that's delta Lagrangian delta x1. We get two times x1 minus one.
+1723: 
+1724: In principle we also get plus lambda one. But we know lambda one is equal to zero.
+1725: 
+1726: So um. But also there's a second constraint in the second constraint x1 also appears.
+1727: 
+1728: So we have another uh lambda two in that constraint.
+1729: 
+1730: Okay. So what do we have.
+1731: 
+1732: We have lambda one and zero X1, x2 is equal to three.
+1733: 
+1734: And we have this constraint here, which is another linear constraint okay.
+1735: 
+1736: We can solve this to linear constraints and get x star as well as lambda star.
+1737: 
+1738: All right. And now we verify that these x's are primal feasible.
+1739: 
+1740: First thing to check is is x1 less than equal to zero. Yes.
+1741: 
+1742: Is x1 x2 minus three less than or equal to zero?
+1743: 
+1744: Yes. And this is three. Minus three is exactly equal to zero.
+1745: 
+1746: And that's exactly compatible with lambda in this format. All right.
+1747: 
+1748: So okay cat conditions hold. And that's all we what we need.
+1749: 
+1750: So by the sufficient property we are done.
+1751: 
+1752: Okay. Sorry.
+1753: 
+1754: Let me give everyone the time. But I see a lot of people taking Pictures.
+1755: 
+1756: You do know that these are recorded and you get this also. And so okay.
+1757: 
+1758: Now you know. So I wish we could have had more time, but we'll finish this next time instead.
+1759: 
+1760: Now we'll be looking at something much more interesting. Which is the midterm study guide.
+1761: 
+1762: Okay. If you paid no attention up till now, now is a good time.
+1763: 
+1764: So what's going on next Friday? So you have one and a half weeks left.
+1765: 
+1766: So go to bed. Thank you. So it's 90 minutes long.
+1767: 
+1768: It's 30% of a grade. It's close book close internet.
+1769: 
+1770: No calculators. Okay. You and your pen. All right.
+1771: 
+1772: Are you enjoying that lot? Uh, no no no no.
+1773: 
+1774: It's okay. It's okay. It's okay. You don't have to scratch it with your fingernails into the wax board.
+1775: 
+1776: Okay. So for every question, I will tell you exactly how many points do you get for it?
+1777: 
+1778: It's right next to it. There will be three questions. You have to answer each question.
+1779: 
+1780: Okay. Usually every year we have some problem with some people. Oh, but I thought I didn't have to do question two nobody else had to do question two.
+1781: 
+1782: Every question matters. Okay, here's how the points are allocated.
+1783: 
+1784: The first question is the longest one. It gives you 45 points. It's unsupervised learning for the last two weeks.
+1785: 
+1786: Topics include but are not limited to loss functions.
+1787: 
+1788: Which are based risks. K-nearest neighbours. Training versus test error.
+1789: 
+1790: Sample splitting. Cross-validation. Bias. Variance. Trade-off. underfitting overfitting what should be executed.
+1791: 
+1792: Okay. All these kind of things. Question two optimisation.
+1793: 
+1794: Convexity. Strong duality Lagrangian conditions.
+1795: 
+1796: Interpreting multipliers. We do that next week okay. So that's 45 plus 45 gives you 80 points.
+1797: 
+1798: Okay. So I understand that there has been a lot of anxiety I guess every year to say thing.
+1799: 
+1800: Uh because number question three is the coding question right now I understand that a lot of people are not happy with coding question.
+1801: 
+1802: But the good news is, even if you don't even look at the code, you can still get any points.
+1803: 
+1804: Okay. And I'm not doing any kind of curving. If you get the answer right, you get all the points.
+1805: 
+1806: Okay. So if you if you don't know anything about coding, you don't want to start it for the midterm.
+1807: 
+1808: You're right. But for the final, you got to get goin.
+1809: 
+1810: Okay? Maybe after next Friday. So the coding question is just 20 points.
+1811: 
+1812: I will give you code. You will read it. It's just a couple lines. There's no crazy.
+1813: 
+1814: There's nothing crazy going on. I'll only be using really basic Python.
+1815: 
+1816: Okay. A for loop, maybe an if block. Uh, maybe your power is taken.
+1817: 
+1818: Maybe two things are added together. Okay, so just basic things. Plus, anything on the numpy cheat sheet is fair game.
+1819: 
+1820: If you don't get it. You don't get it.
+1821: 
+1822: No no no no. But cheat sheet. I know it's called cheat sheet, but not in that way.
+1823: 
+1824: Okay. Cheat sheet is while you work with it. So here is a service column.
+1825: 
+1826: That is. How much time should you allocate per question? Okay, so I've done the division for you.
+1827: 
+1828: Let me also tell you very often there will be some questions that are somewhat connected together.
+1829: 
+1830: Okay I'll use an iterated enumerate environment. So you'll see question one.
+1831: 
+1832: And then sub question Roman numeral one.
+1833: 
+1834: And then sub question ABC okay.
+1835: 
+1836: Question B will depend on question A. But you can still do Roman numeral two.
+1837: 
+1838: So it's not an exam of a kind if you don't know.
+1839: 
+1840: Question one A yeah. Order like not one of those okay.
+1841: 
+1842: But maybe not for sub questions.
+1843: 
+1844: But do remember that because often I see people and then they look at their exams and they're like, oh, but I would have known that answer.
+1845: 
+1846: So show me. Okay. So come back to to go back to later questions.
+1847: 
+1848: Or sometimes you can assume that this is the answer and then proceed as if it were the right answer.
+1849: 
+1850: Okay. That's also fine. So this is how much time you should allocate.
+1851: 
+1852: If you want to spend five minutes on looking over that, you didn't forget anything.
+1853: 
+1854: Problem one and two are going to be very similar to the in-class questions.
+1855: 
+1856: However, the in-class questions are slightly simpler than in the exam, so it will be a bit harder.
+1857: 
+1858: But I also have good news. The problem sets are harder than the midterm.
+1859: 
+1860: All right. So if you can do if you can do the process you can do the exam.
+1861: 
+1862: Now you you want to know what kind of convex combination between the in-class question and the problem is a question are we to expect.
+1863: 
+1864: Well you will get two mock exams. There will be uploaded in about one minute in the midterm materials module on canvas.
+1865: 
+1866: There will be two of them. They're structured exactly like the exam.
+1867: 
+1868: There could be the exam. There could be not.
+1869: 
+1870: It's not going to be exactly like that. But I wrote three exams and one must be examined.
+1871: 
+1872: The other with a midterms. And I kind of flipped a coin. Right. So. it means that these are enormous legal resources.
+1873: 
+1874: And if we have learned one thing unsupervised learning, then we should avoid overfitting.
+1875: 
+1876: Overfitting. Aha. So when you study, do not just remember, you know, I give you the solutions as a service to you.
+1877: 
+1878: The solutions are only uploaded on Friday at 3 p.m., so that you don't get into the range of overfitting too fast,
+1879: 
+1880: because the classic mistake is you print out the exam. You look at it for five minutes, you're like, I can't do that.
+1881: 
+1882: M instead of going back to study, you look at the solutions and you're like, well, I could do that, you know.
+1883: 
+1884: And then you meet me amazed. I'm like, yeah, I could, I could do the exam.
+1885: 
+1886: But then in the exam it is unfortunately the case that you're not given the solutions.
+1887: 
+1888: So you have to train as you fight.
+1889: 
+1890: Okay. At least one of the mock exams, you can look at mock exam one while you study.
+1891: 
+1892: Oh, okay. That's what I have to expect. That's kind of the thing that you expect.
+1893: 
+1894: But then leave Mock Exam two or do it the other way round, I don't know.
+1895: 
+1896: I don't care. Okay, but leave at least one and do it as if it were the exam.
+1897: 
+1898: Sit for 90 minutes. If you can't do anything, then still sit there for 90 minutes.
+1899: 
+1900: Because in these 90 minutes, you'll regret your life choices so much that you will then go back to studying.
+1901: 
+1902: Okay, um, the mock exams don't cover all that could be covered, right?
+1903: 
+1904: All the grammar could be covered is in the problem sets and in the lectures. Um.
+1905: 
+1906: The coding. Okay. This is a it's a short program.
+1907: 
+1908: It's like ten, 15 lines or something. That's maybe 20. Okay. Um, for the midterm, I know there's a lot of anxiety, so I will.
+1909: 
+1910: In fact, usually I will just give you code and ask you to interpret it in the final.
+1911: 
+1912: We'll get to that later. But in the meantime, I should tell you what is the objective of a code so you're entirely lost.
+1913: 
+1914: Okay. If it does create conditions, I will tell you. We are trying to get a condition to the following code.
+1915: 
+1916: Or if I'm trying to do bias. Variance.
+1917: 

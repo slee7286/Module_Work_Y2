@@ -1,0 +1,69 @@
+\subsection{How to use these practice notes}
+\begin{itemize}
+\item Tutorial 1, 8 October 2026: PS0 is the preparatory refresher, not PS1.
+  \begin{itemize}
+  \item Try each question before reading the worked answer immediately below it. All original PS0 and poll questions are reconstructed as editable text, equations, tables and code; original scatter plots are retained. Source-page labels identify the original material, not this document's page numbers.
+  \item Every answer below is a \textbf{Worked practice answer --- not an official solution}. No official PS0 solution file was supplied. All poll scores are zero: they are response displays, not an answer key.
+  \item GenAI is permitted for course practice but not the final exam; PS0 recommends trying the task before comparing answers and checking generated reasoning. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF pp. 1}
+  \end{itemize}
+\item Random outputs below are one seeded run, not target answers to memorise. \sourceinfo{The companion \texttt{verify\_practice.py} contains executable implementations and numerical checks; supplied teaching code is not executed.}
+\end{itemize}
+
+\subsection{Python and NumPy: a working mental model}
+\begin{itemize}
+\item \textbf{Loops and state.} Initialise an accumulator outside a loop; update it once per relevant element; return after the loop unless a match permits early exit. Python indices start at zero and \texttt{range(n)} excludes \texttt{n}. A function's inputs should determine its loop bounds, not a global list. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF pp. 3--5, 8, 12--13} \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 21}
+  \begin{itemize}
+  \item A list is an ordered mutable sequence; a dictionary maps hashable keys to values. Test empty inputs explicitly. Distinguish returning a sentinel (\texttt{None}, \texttt{-1}) from raising an exception.
+  \item \texttt{sorted(xs)} returns a new list; an in-place sort mutates \texttt{xs}. Do not accidentally compare timings after one method has already sorted the shared input.
+  \end{itemize}
+\item \textbf{Array construction and inspection.} \texttt{array}, \texttt{zeros}, \texttt{ones}, \texttt{full}, \texttt{eye}, \texttt{arange} and \texttt{linspace} create arrays. \texttt{arange} excludes its stop; \texttt{linspace} includes both endpoints by default. Inspect \texttt{shape}, \texttt{ndim}, \texttt{size}, \texttt{dtype}, \texttt{itemsize}; \texttt{len} reads the first dimension only. \texttt{astype} converts dtype. \texttt{empty} allocates uninitialised values, not guaranteed zeros. \sourcecite{\detokenize{source/miscellaneous/cheatsheet(1).py}}{lines 4--23, 49--56}
+\item \textbf{Indexing and shape.} \texttt{M[1,2]} selects one entry; \texttt{M[:,1]} selects a one-dimensional column; \texttt{M[:,1:2]} retains a column axis. Slices exclude the endpoint; negative indices count from the end. Boolean masks filter entries; combine comparisons with parenthesised \texttt{\&}, \texttt{|}, \texttt{\~{}} rather than Python scalar \texttt{and/or}. Integer arrays select chosen positions. \sourcecite{\detokenize{source/miscellaneous/cheatsheet(1).py}}{lines 59--77}
+  \begin{itemize}
+  \item Reshape preserves element count; one \texttt{-1} infers a dimension. \texttt{(p,)} is a one-dimensional vector, \emph{not} an explicit row matrix. \texttt{v[:,None]} has shape \texttt{(p,1)}; \texttt{v[None,:]} has shape \texttt{(1,p)}. Transposing a one-dimensional array does not turn it into a column.
+  \item \texttt{flatten()} returns a copy; \texttt{ravel()} returns a view when possible. Slices and reshapes may share data, so take a copy when independent mutation matters. \texttt{squeeze} removes singleton axes. \sourcecite{\detokenize{source/miscellaneous/cheatsheet(1).py}}{lines 80--91}
+  \end{itemize}
+\item \textbf{Joining and reducing.} \texttt{concatenate} joins an existing axis; \texttt{stack} adds an axis. For one-dimensional inputs, \texttt{hstack} joins end-to-end and \texttt{column\_stack} makes columns; \texttt{split}/\texttt{hsplit} separate equal parts when requested. Reducing \texttt{axis=0} collapses rows, leaving a statistic per column; \texttt{axis=1} collapses columns, leaving one per row. \texttt{keepdims=True} retains singleton dimensions for later broadcasting. \sourcecite{\detokenize{source/miscellaneous/cheatsheet(1).py}}{lines 94--105, 125--149}
+\item \textbf{Elementwise versus matrix operations.} \texttt{*}, powers and ufuncs such as \texttt{exp}, \texttt{log}, \texttt{log1p}, \texttt{sqrt}, \texttt{abs}, \texttt{sign}, rounding, floor and ceiling act elementwise. \texttt{@} multiplies matrices. \texttt{dot}, \texttt{inner} and \texttt{matmul} agree on vector inner products, but their higher-dimensional contraction rules differ. \sourcecite{\detokenize{source/miscellaneous/cheatsheet(1).py}}{lines 26--37, 108--121}
+  \begin{itemize}
+  \item Broadcasting compares trailing dimensions: each pair must match or have length one. Thus \texttt{(n,)} plus \texttt{(n,1)} gives \texttt{(n,n)}, not \texttt{(n,1)}. Check shapes before trusting a numerical result. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 6--7, 14} \sourcecite{\detokenize{source/miscellaneous/cheatsheet(1).py}}{lines 182--188}
+  \item \texttt{where}, \texttt{clip}, \texttt{nonzero}, \texttt{unique(return\_counts=True)}, \texttt{isnan}, \texttt{isinf} and \texttt{nan\_to\_num} support selection and diagnostics. Replacing missing or infinite data is a modelling decision, not automatic statistical repair. \texttt{sort} returns ordered values; \texttt{argsort} returns their indices. \sourcecite{\detokenize{source/miscellaneous/cheatsheet(1).py}}{lines 152--166}
+  \end{itemize}
+\item \textbf{Linear algebra and randomness.} \texttt{solve(A,b)} solves a square nonsingular system; prefer it to explicitly forming an inverse. \texttt{pinv} handles rank-deficient cases; \texttt{lstsq} directly solves least squares. Norm, rank, trace, diagonal, determinant, eigenvalues/eigenvectors and SVD describe different matrix properties. For reproducibility use a local \texttt{default\_rng(seed)} and record the NumPy version and call order; its sequence differs from the legacy global seed interface. \sourcecite{\detokenize{source/miscellaneous/cheatsheet(1).py}}{lines 30--46, 169--180, 190--200}
+\end{itemize}
+
+
+\subsection{Tutorial application: OLS, loss and covariance}
+\begin{itemize}
+\item \textbf{OLS shapes and derivation.} Let \(X\in\mathbb R^{n\times p}\), \(\beta\in\mathbb R^p\), and \(y=X\beta+\epsilon\in\mathbb R^n\). In the supplied example \(n=2000,p=5\), and \(\beta=(0,1,2,3,4)^\top\); there is no intercept column unless one is explicitly added. \sourcecite{\detokenize{source/miscellaneous/cheatsheet(1).py}}{lines 39--46} \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 1--15}
+  \begin{itemize}
+  \item Minimise \(\|y-Xb\|_2^2\). Differentiating gives \(-2X^\top(y-Xb)=0\), hence \((X^\top X)\hat\beta=X^\top y\). If X has full column rank, the unique solution is \((X^\top X)^{-1}X^\top y\).
+  \item Dimensions: \(X^\top:(p,n)\), \(X^\top X:(p,p)\), \(X^\top y:(p,)\). \texttt{solve} computes a linear-system solution, not an exact interpolation \(X\hat\beta=y\). The fitted residual is orthogonal to each column of X.
+  \item In numerical work prefer direct \texttt{lstsq(X,y,rcond=None)} for stability: forming the normal equations squares the two-norm condition number. Singular designs do not have the unique inverse-form answer. Our run has rank 5 and \(\hat\beta\approx(0.01956,1.03668,2.00078,2.97508,4.02303)^\top\), not exactly the generating coefficients because of noise.
+  \end{itemize}
+\item \textbf{Empirical versus expected loss.} For squared loss, \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 21--26}
+\[
+\widehat R_n(f)=\frac1n\sum_{i=1}^n(f(x_i)-y_i)^2,
+\qquad R(f)=E_{(X,Y)\sim P}[(f(X)-Y)^2].
+\]
+  \begin{itemize}
+  \item Empirical loss averages observed examples; when these are the training examples, it is training loss. Expected loss evaluates a fresh draw from the deployment distribution. An empirical average can also be computed on held-out data: ``empirical'' does not intrinsically mean ``training''.
+  \item For a fixed f under IID sampling the empirical average is an unbiased estimate of risk (when integrable). After choosing f to fit the same sample, its training error is typically optimistic; memorising noise can lower training error without improving fresh-data performance. There is no universal inequality ordering training and expected loss for every sample/model.
+  \item Expected loss is the target generalisation metric under the specified distribution and loss; independent validation/test loss estimates it. The finite-sample estimate is the proxy for population risk. Distribution shift changes which population is relevant.
+  \end{itemize}
+\item \textbf{Multivariate Gaussian geometry.} The tutorial uses \(\mu=(0,0)^\top\) and \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 27--33}
+\[
+\Sigma_1=\begin{pmatrix}2&0\\0&1\end{pmatrix},\qquad
+\Sigma_2=\begin{pmatrix}2&0.9\\0.9&1\end{pmatrix}.
+\]
+  \begin{itemize}
+  \item A covariance matrix is symmetric positive semidefinite; its diagonal entries are variances, off-diagonals covariances. For any unit direction u, \(\operatorname{Var}(u^\top Z)=u^\top\Sigma u\). An eigenvector direction has variance equal to its eigenvalue, so ellipse semiaxis lengths scale as square roots of eigenvalues.
+  \item \(\Sigma_1\) has eigenvalues 2 along x and 1 along y: an axis-aligned ellipse, wider horizontally. Zero covariance implies independent coordinates here because the joint distribution is Gaussian, not for arbitrary distributions.
+  \item \(\det\Sigma_2=2-0.9^2=1.19>0\); its characteristic equation is \(\lambda^2-3\lambda+1.19=0\). Thus eigenvalues are \((3\pm\sqrt{4.24})/2\approx2.52956,0.47044\), both positive. Its positive covariance tilts the major axis toward the positive diagonal.
+  \item Important correction: covariance 0.9 is \emph{not} correlation 0.9. The correlation is \(0.9/\sqrt{2\cdot1}\approx0.63640\). A verbal label such as ``strong'' is context-dependent; the verified conclusion is positive association of this size.
+  \item Each row of a \texttt{size=1000} draw is a two-dimensional observation: shape \texttt{(1000,2)}. Estimate covariance with \texttt{np.cov(samples,rowvar=False)}. Our sample gives approximately \(\left(\begin{smallmatrix}1.92417&0.87547\\0.87547&1.02629\end{smallmatrix}\right)\), not exactly \(\Sigma_2\).
+  \end{itemize}
+\end{itemize}
+
+
+\paragraph{Useful NumPy corrections.}
+\textbf{Cheatsheet comments.} \texttt{np.eye(5)} creates a \(5\times5\), not a \(2\times2\), identity (line 21). A \texttt{(3,)} array is one-dimensional, not a row matrix (line 88's ``turn a row into a column'' is informal). \texttt{np.empty} is uninitialised, not an all-zero array (line 23). \texttt{inv(A) * A} is elementwise and generally does not give identity, unlike matrix multiplication. These corrections are independently checked or follow directly from operation definitions. \sourcecite{\detokenize{source/miscellaneous/cheatsheet(1).py}}{lines 21--23, 34--36, 87--89}

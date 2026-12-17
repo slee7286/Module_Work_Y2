@@ -1,0 +1,2796 @@
+\documentclass[11pt,a4paper]{article}
+
+
+\usepackage{fontspec}
+\usepackage[british]{babel}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Machine Learning}
+\fancyhead[R]{\small Study notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{gray}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{gray}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\usepackage{upquote}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\LARGE\bfseries Machine Learning --- Week 1 Tutorial\par}
+  \vspace{0.6cm}
+  {\large Machine Learning\par}
+  \vspace{0.3cm}
+  {\large 2026--27\par}
+  \vfill
+  {\small FULL VERSION: source citations and review information included\par}
+\end{titlepage}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\section{Tutorial 1: Python, NumPy, probability and statistics refresher --- Problem Set 0 (8 October 2026)}
+
+\label{tutorial:1}
+
+\begin{itemize}
+
+\item \reviewflag{Teaching date follows the uploaded dated event folder; no separate dated timetable was supplied.}
+
+\item \reviewflag{No separate official PS0 solutions were supplied; derived practice answers are not an official answer key.}
+
+\end{itemize}
+
+\subsection{How to use these practice notes}
+\begin{itemize}
+\item Tutorial 1, 8 October 2026: PS0 is the preparatory refresher, not PS1.
+  \begin{itemize}
+  \item Try each question before reading the worked answer immediately below it. All original PS0 and poll questions are reconstructed as editable text, equations, tables and code; original scatter plots are retained. Source-page labels identify the original material, not this document's page numbers.
+  \item Every answer below is a \textbf{Worked practice answer --- not an official solution}. No official PS0 solution file was supplied. All poll scores are zero: they are response displays, not an answer key.
+  \item GenAI is permitted for course practice but not the final exam; PS0 recommends trying the task before comparing answers and checking generated reasoning. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF pp. 1}
+  \end{itemize}
+\item Random outputs below are one seeded run, not target answers to memorise. \sourceinfo{The companion \texttt{verify\_practice.py} contains executable implementations and numerical checks; supplied teaching code is not executed.}
+\end{itemize}
+
+\subsection{Python and NumPy: a working mental model}
+\begin{itemize}
+\item \textbf{Loops and state.} Initialise an accumulator outside a loop; update it once per relevant element; return after the loop unless a match permits early exit. Python indices start at zero and \texttt{range(n)} excludes \texttt{n}. A function's inputs should determine its loop bounds, not a global list. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF pp. 3--5, 8, 12--13} \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 21}
+  \begin{itemize}
+  \item A list is an ordered mutable sequence; a dictionary maps hashable keys to values. Test empty inputs explicitly. Distinguish returning a sentinel (\texttt{None}, \texttt{-1}) from raising an exception.
+  \item \texttt{sorted(xs)} returns a new list; an in-place sort mutates \texttt{xs}. Do not accidentally compare timings after one method has already sorted the shared input.
+  \end{itemize}
+\item \textbf{Array construction and inspection.} \texttt{array}, \texttt{zeros}, \texttt{ones}, \texttt{full}, \texttt{eye}, \texttt{arange} and \texttt{linspace} create arrays. \texttt{arange} excludes its stop; \texttt{linspace} includes both endpoints by default. Inspect \texttt{shape}, \texttt{ndim}, \texttt{size}, \texttt{dtype}, \texttt{itemsize}; \texttt{len} reads the first dimension only. \texttt{astype} converts dtype. \texttt{empty} allocates uninitialised values, not guaranteed zeros. \sourcecite{\detokenize{source/miscellaneous/cheatsheet(1).py}}{lines 4--23, 49--56}
+\item \textbf{Indexing and shape.} \texttt{M[1,2]} selects one entry; \texttt{M[:,1]} selects a one-dimensional column; \texttt{M[:,1:2]} retains a column axis. Slices exclude the endpoint; negative indices count from the end. Boolean masks filter entries; combine comparisons with parenthesised \texttt{\&}, \texttt{|}, \texttt{\~{}} rather than Python scalar \texttt{and/or}. Integer arrays select chosen positions. \sourcecite{\detokenize{source/miscellaneous/cheatsheet(1).py}}{lines 59--77}
+  \begin{itemize}
+  \item Reshape preserves element count; one \texttt{-1} infers a dimension. \texttt{(p,)} is a one-dimensional vector, \emph{not} an explicit row matrix. \texttt{v[:,None]} has shape \texttt{(p,1)}; \texttt{v[None,:]} has shape \texttt{(1,p)}. Transposing a one-dimensional array does not turn it into a column.
+  \item \texttt{flatten()} returns a copy; \texttt{ravel()} returns a view when possible. Slices and reshapes may share data, so take a copy when independent mutation matters. \texttt{squeeze} removes singleton axes. \sourcecite{\detokenize{source/miscellaneous/cheatsheet(1).py}}{lines 80--91}
+  \end{itemize}
+\item \textbf{Joining and reducing.} \texttt{concatenate} joins an existing axis; \texttt{stack} adds an axis. For one-dimensional inputs, \texttt{hstack} joins end-to-end and \texttt{column\_stack} makes columns; \texttt{split}/\texttt{hsplit} separate equal parts when requested. Reducing \texttt{axis=0} collapses rows, leaving a statistic per column; \texttt{axis=1} collapses columns, leaving one per row. \texttt{keepdims=True} retains singleton dimensions for later broadcasting. \sourcecite{\detokenize{source/miscellaneous/cheatsheet(1).py}}{lines 94--105, 125--149}
+\item \textbf{Elementwise versus matrix operations.} \texttt{*}, powers and ufuncs such as \texttt{exp}, \texttt{log}, \texttt{log1p}, \texttt{sqrt}, \texttt{abs}, \texttt{sign}, rounding, floor and ceiling act elementwise. \texttt{@} multiplies matrices. \texttt{dot}, \texttt{inner} and \texttt{matmul} agree on vector inner products, but their higher-dimensional contraction rules differ. \sourcecite{\detokenize{source/miscellaneous/cheatsheet(1).py}}{lines 26--37, 108--121}
+  \begin{itemize}
+  \item Broadcasting compares trailing dimensions: each pair must match or have length one. Thus \texttt{(n,)} plus \texttt{(n,1)} gives \texttt{(n,n)}, not \texttt{(n,1)}. Check shapes before trusting a numerical result. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 6--7, 14} \sourcecite{\detokenize{source/miscellaneous/cheatsheet(1).py}}{lines 182--188}
+  \item \texttt{where}, \texttt{clip}, \texttt{nonzero}, \texttt{unique(return\_counts=True)}, \texttt{isnan}, \texttt{isinf} and \texttt{nan\_to\_num} support selection and diagnostics. Replacing missing or infinite data is a modelling decision, not automatic statistical repair. \texttt{sort} returns ordered values; \texttt{argsort} returns their indices. \sourcecite{\detokenize{source/miscellaneous/cheatsheet(1).py}}{lines 152--166}
+  \end{itemize}
+\item \textbf{Linear algebra and randomness.} \texttt{solve(A,b)} solves a square nonsingular system; prefer it to explicitly forming an inverse. \texttt{pinv} handles rank-deficient cases; \texttt{lstsq} directly solves least squares. Norm, rank, trace, diagonal, determinant, eigenvalues/eigenvectors and SVD describe different matrix properties. For reproducibility use a local \texttt{default\_rng(seed)} and record the NumPy version and call order; its sequence differs from the legacy global seed interface. \sourcecite{\detokenize{source/miscellaneous/cheatsheet(1).py}}{lines 30--46, 169--180, 190--200}
+\end{itemize}
+
+
+\subsection{Tutorial application: OLS, loss and covariance}
+\begin{itemize}
+\item \textbf{OLS shapes and derivation.} Let \(X\in\mathbb R^{n\times p}\), \(\beta\in\mathbb R^p\), and \(y=X\beta+\epsilon\in\mathbb R^n\). In the supplied example \(n=2000,\allowbreak p=5\), and \(\beta=(0,\allowbreak 1,\allowbreak 2,\allowbreak 3,\allowbreak 4)^\top\); there is no intercept column unless one is explicitly added. \sourcecite{\detokenize{source/miscellaneous/cheatsheet(1).py}}{lines 39--46} \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 1--15}
+  \begin{itemize}
+  \item Minimise \(\|y-Xb\|_2^2\). Differentiating gives \(-2X^\top(y-Xb)=0\), hence \((X^\top X)\hat\beta=X^\top y\). If X has full column rank, the unique solution is \((X^\top X)^{-1}X^\top y\).
+  \item Dimensions: \(X^\top:(p,\allowbreak n)\), \(X^\top X:(p,\allowbreak p)\), \(X^\top y:(p,\allowbreak )\). \texttt{solve} computes a linear-system solution, not an exact interpolation \(X\hat\beta=y\). The fitted residual is orthogonal to each column of X.
+  \item In numerical work prefer direct \texttt{lstsq(X,y,rcond=None)} for stability: forming the normal equations squares the two-norm condition number. Singular designs do not have the unique inverse-form answer. Our run has rank 5 and \(\hat\beta\approx(0.01956,\allowbreak 1.03668,\allowbreak 2.00078,\allowbreak 2.97508,\allowbreak 4.02303)^\top\), not exactly the generating coefficients because of noise.
+  \end{itemize}
+\item \textbf{Empirical versus expected loss.} For squared loss, \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 21--26}
+\[
+\widehat R_n(f)=\frac1n\sum_{i=1}^n(f(x_i)-y_i)^2,
+\qquad R(f)=E_{(X,Y)\sim P}[(f(X)-Y)^2].
+\]
+  \begin{itemize}
+  \item Empirical loss averages observed examples; when these are the training examples, it is training loss. Expected loss evaluates a fresh draw from the deployment distribution. An empirical average can also be computed on held-out data: ``empirical'' does not intrinsically mean ``training''.
+  \item For a fixed f under IID sampling the empirical average is an unbiased estimate of risk (when integrable). After choosing f to fit the same sample, its training error is typically optimistic; memorising noise can lower training error without improving fresh-data performance. There is no universal inequality ordering training and expected loss for every sample/model.
+  \item Expected loss is the target generalisation metric under the specified distribution and loss; independent validation/test loss estimates it. The finite-sample estimate is the proxy for population risk. Distribution shift changes which population is relevant.
+  \end{itemize}
+\item \textbf{Multivariate Gaussian geometry.} The tutorial uses \(\mu=(0,\allowbreak 0)^\top\) and \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 27--33}
+\[
+\Sigma_1=\begin{pmatrix}2&0\\0&1\end{pmatrix},\qquad
+\Sigma_2=\begin{pmatrix}2&0.9\\0.9&1\end{pmatrix}.
+\]
+  \begin{itemize}
+  \item A covariance matrix is symmetric positive semidefinite; its diagonal entries are variances, off-diagonals covariances. For any unit direction u, \(\operatorname{Var}(u^\top Z)=u^\top\Sigma u\). An eigenvector direction has variance equal to its eigenvalue, so ellipse semiaxis lengths scale as square roots of eigenvalues.
+  \item \(\Sigma_1\) has eigenvalues 2 along x and 1 along y: an axis-aligned ellipse, wider horizontally. Zero covariance implies independent coordinates here because the joint distribution is Gaussian, not for arbitrary distributions.
+  \item \(\det\Sigma_2=2-0.9^2=1.19>0\); its characteristic equation is \(\lambda^2-3\lambda+1.19=0\). Thus eigenvalues are \((3\pm\sqrt{4.24})/2\approx2.52956,\allowbreak 0.47044\), both positive. Its positive covariance tilts the major axis toward the positive diagonal.
+  \item Important correction: covariance 0.9 is \emph{not} correlation 0.9. The correlation is \(0.9/\sqrt{2\cdot1}\approx0.63640\). A verbal label such as ``strong'' is context-dependent; the verified conclusion is positive association of this size.
+  \item Each row of a \texttt{size=1000} draw is a two-dimensional observation: shape \texttt{(1000,2)}. Estimate covariance with \texttt{np.cov(samples,rowvar=False)}. Our sample gives approximately \(\left(\begin{smallmatrix}1.92417&0.87547\\0.87547&1.02629\end{smallmatrix}\right)\), not exactly \(\Sigma_2\).
+  \end{itemize}
+\end{itemize}
+
+
+\paragraph{Useful NumPy corrections.}
+\textbf{Cheatsheet comments.} \texttt{np.eye(5)} creates a \(5\times5\), not a \(2\times2\), identity (line 21). A \texttt{(3,)} array is one-dimensional, not a row matrix (line 88's ``turn a row into a column'' is informal). \texttt{np.empty} is uninitialised, not an all-zero array (line 23). \texttt{inv(A) * A} is elementwise and generally does not give identity, unlike matrix multiplication. These corrections are independently checked or follow directly from operation definitions. \sourcecite{\detokenize{source/miscellaneous/cheatsheet(1).py}}{lines 21--23, 34--36, 87--89}
+
+\clearpage\subsection{Problem Set 0: questions and worked answers}
+\paragraph{Problem Set 0, original PDF page 1.}
+\label{ps0-original-page-1}
+\begingroup
+\emergencystretch=2em
+\begin{center}
+{\Large Problem Set 0: Python, Probability and Statistics\\Refresher\par}
+\medskip
+Machine Learning
+\end{center}
+This problem set is designed to refresh your understanding of basic Python programming and essential concepts in probability and statistics which were covered in the first year. Ideally, you should work through this problem set before the first Machine Learning lecture so that you have time to cover any gaps in your knowledge, if necessary.
+
+The python examples seem arbitrary (search algorithms for example) but practice the essential skills (for loop, if-else, numpy etc.). The probability and stats concepts have been introduced in the first year. Practicing them with Python will deepen your understanding.
+
+This problem set is much longer than all other problem sets for machine learning. For this problem set, you do not have to work through every question. Rather, every question is an invitation to refresh a certain bit of material. Feel free to skip something of which you are certain that you are able to do without help. Solutions to this problem set will be posted on the Monday of the week of the first lecture. Use them only after you have given the problem a fair shot. It is deceivingly easy to think something is understood once one reads the solutions. This also applies to using generative AI.
+
+You are \textbf{allowed and welcome to use generative AI} (ChatGPT and friends) at any point of the course, including for problem sets, but not for the final exam. There are more and less smart ways of using it. A less smart way would be to copy \& paste a problem into generative AI, wait for it to give an answer, and then copy \& paste that answer into your submission file. While this often leads to reasonable submissions and grades, little intellectual growth materializes. It is analogous to using a robot to move weights at the gym - your muscles will not grow. The smart way of using it is to try a question yourself. If you can solve it yourself, comparing the answer to genAI is often insightful. If you cannot solve it yourself, you can start a conversation with it, asking it to re-explain the concepts involved, describe what you are confused by - much as if it were your study partner. Remember that it can make mistakes, too. So always try to understand its output and reasoning before submitting anything. This is exactly how you will be expected to use genAI in the workplace.
+
+An exceptional resource to this course is EdStem. It is a discussion forum in which you can ask and answer questions, post and even run code, all anonymously to your peers. You can start using it as soon as you have access to it. The module and tutorial lead will answer questions there. You can even post your genAI conversations there if there’s something you’re confused by or find worth sharing for whichever reason.
+\par\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF p.1}
+\endgroup
+
+\clearpage
+\paragraph{Problem Set 0, original PDF page 2.}
+\label{ps0-original-page-2}
+\begingroup
+\emergencystretch=2em
+\section*{Contents}
+\noindent\textbf{1\quad Python Refresher}\hfill\textbf{3}\par
+\noindent\hspace*{1em}1.1\quad Compute the Average\dotfill 3\par
+\noindent\hspace*{1em}1.2\quad Count Above Average\dotfill 4\par
+\noindent\hspace*{1em}1.3\quad Linear Search\dotfill 5\par
+\noindent\hspace*{1em}1.4\quad Binary Search (Optional)\dotfill 6\par
+\noindent\hspace*{1em}1.5\quad Implement Bubble Sort\dotfill 8\par
+\noindent\hspace*{1em}1.6\quad Trace Merge sort\dotfill 9\par
+\noindent\hspace*{1em}1.7\quad Modify Merge Sort\dotfill 11\par
+\noindent\hspace*{1em}1.8\quad Implement max() (Without Built-in Function)\dotfill 12\par
+\noindent\hspace*{1em}1.9\quad Frequency Counter (Using a Dictionary)\dotfill 13\par
+\medskip
+\noindent\textbf{2\quad Probability and Statistics Refresher}\hfill\textbf{14}\par
+\noindent\hspace*{1em}2.1\quad Simulate a Coin Flip (Using NumPy)\dotfill 14\par
+\noindent\hspace*{1em}2.2\quad Estimate Probability from Data (Empirical Probability)\dotfill 15\par
+\noindent\hspace*{1em}2.3\quad Dice Roll Simulation (Using NumPy and Matplotlib)\dotfill 16\par
+\noindent\hspace*{1em}2.4\quad Compute Mean, Variance, and Standard Deviation\dotfill 17\par
+\noindent\hspace*{1em}2.5\quad Correlation (Visualization and Interpretation)\dotfill 18\par
+\noindent\hspace*{1em}2.6\quad Gaussian Distribution (Normal Distribution)\dotfill 19\par
+\noindent\hspace*{1em}2.7\quad Independence of Events\dotfill 20\par
+\noindent\hspace*{1em}2.8\quad Conditional Probability (Diagnostic Testing)\dotfill 21\par
+\noindent\hspace*{1em}2.9\quad Joint Distributions and Independence\dotfill 22\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF p.2}
+\endgroup
+
+\clearpage
+\paragraph{Problem Set 0, original PDF page 3.}
+\label{ps0-original-page-3}
+\begingroup
+\emergencystretch=2em
+\section*{1\quad Python Refresher}
+\subsection*{1.1\quad Compute the Average}
+Write a Python function that takes a list of numbers and returns the average (arithmetic mean) using a \textbf{for loop}.
+
+\textbf{Example input:} \verb|[4, 5, 6, 7]|\\
+\textbf{Expected output:} \verb|5.5|
+
+\textbf{Steps to Follow:}
+\begin{enumerate}
+\item Define a function called \verb|compute_average| that accepts a list as input.
+\item Initialize a variable \verb|total| to 0.
+\item Use a \verb|for| loop to iterate through the list and add each number to \verb|total|.
+\item After the loop, divide \verb|total| by the number of elements in the list to get the average.
+\item Use an \verb|if| statement to check if the list is empty before dividing, and return an appropriate message or \verb|None|.
+\end{enumerate}
+\textbf{Hint:} Use \verb|len()| to get the number of elements in the list. Consider how your function should behave if the list is empty.
+
+\textbf{Bonus Questions:}
+\begin{itemize}
+\item What should your function return if the list is empty?
+\item How does this implementation compare with using Python’s built-in \verb|sum()| and \verb|len()| for large lists? Which is more efficient or readable?
+\end{itemize}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF p.3}
+\endgroup
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF pp. 3}
+\begin{itemize}
+\item Accumulate \(T=\sum_{i=1}^n x_i\), then return \(T/n\). For \([4,\allowbreak 5,\allowbreak 6,\allowbreak 7]\), \(T=22\), \(n=4\), so the mean is \(5.5\).
+\item Empty-list bonus: return \texttt{None} before dividing; there is no arithmetic mean of an empty list. Raising \texttt{ValueError} is another defensible contract, but do not silently call the mean zero.
+\item Efficiency bonus: loop and \texttt{sum(xs)/len(xs)} both take \(O(n)\) time and \(O(1)\) auxiliary space for a list. The built-in is shorter and normally faster through lower interpreter overhead, not a better asymptotic complexity. The companion's \texttt{compute\_average} uses the requested loop.
+\end{itemize}
+\begin{verbatim}
+def compute_average(xs):
+    if not xs:
+        return None
+    total = 0
+    for x in xs:
+        total += x
+    return total / len(xs)
+\end{verbatim}
+\clearpage
+\paragraph{Problem Set 0, original PDF page 4.}
+\label{ps0-original-page-4}
+\begingroup
+\emergencystretch=2em
+\subsection*{1.2\quad Count Above Average}
+Write a Python function that takes a list of numbers and returns how many elements are greater than the average of the list.
+
+\textbf{Example input:} \verb|[4, 5, 6, 7]|\\
+\textbf{Expected output:} \verb|2|\quad (since 6 and 7 are greater than the average, which is 5.5)
+
+\textbf{Steps to Follow:}
+\begin{enumerate}
+\item First, use your function from Q1 (\verb|compute_average|) to calculate the average of the list.
+\item Create a new function called \verb|count_above_average|.
+\item Initialize a variable, such as \verb|count|, to 0.
+\item Use a \verb|for| loop to go through each number in the list.
+\item Inside the loop, use an \verb|if| statement to check if the current number is greater than the average.
+\item If it is, increase your \verb|count| by 1.
+\item After the loop, return the value of \verb|count|.
+\end{enumerate}
+\textbf{Hint:} This is a two-pass algorithm: you first compute the average, then loop again to compare values.
+
+\textbf{Bonus Questions:}
+\begin{itemize}
+\item What should your function return if the list is empty? Can you reuse logic from your\newline \verb|compute_average| function to handle that case?
+\item Could you write this more concisely using Python’s built-in \verb|sum()| and a list comprehension? Try rewriting it using:
+\begin{verbatim}
+sum(1 for x in lst if x > average)
+\end{verbatim}
+\item Which version is more readable or efficient? When might you prefer one over the other?
+\end{itemize}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF p.4}
+\endgroup
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF pp. 4}
+\begin{itemize}
+\item Compute the mean once, then increment a counter whenever \(x_i>\bar x\). Only 6 and 7 exceed 5.5, so return 2. Two passes still take \(O(n)\), not \(O(n^2)\).
+\item Empty-list bonus: reuse the \texttt{None} check from 1.1 and return zero qualifying elements. This is a count convention, not a claim that the empty list has mean zero.
+\item Concise bonus: after checking the mean is defined, \texttt{sum(1 for x in xs if x > avg)} counts matches. This is a generator expression, despite the question's list-comprehension wording; brackets would allocate a list. Both are \(O(n)\); the generator keeps \(O(1)\) auxiliary space. Prefer an explicit loop when learning or debugging the update.
+\end{itemize}
+\clearpage
+\paragraph{Problem Set 0, original PDF page 5.}
+\label{ps0-original-page-5}
+\begingroup
+\emergencystretch=2em
+\subsection*{1.3\quad Linear Search}
+Write a Python function that implements a \textbf{linear search} algorithm.
+\begin{itemize}
+\item \textbf{Input:} a list \verb|arr| and a target element \verb|target|
+\item \textbf{Output:} the index of \verb|target| in \verb|arr|, or \verb|-1| if it is not found
+\end{itemize}
+\textbf{Example input/output:}
+\begin{verbatim}
+arr = [10, 22, 35, 47]
+target = 35
+Expected output: 2
+\end{verbatim}
+\textbf{Steps to Follow:}
+\begin{enumerate}
+\item Define a function called \verb|linear_search| with parameters \verb|arr| and \verb|target|.
+\item Use a \verb|for| loop with \verb|range(len(arr))| to iterate over indices of the list.
+\item Inside the loop, check if the current element is equal to the target using an \verb|if| statement.
+\item If it matches, return the current index.
+\item If the loop finishes without finding the target, return \verb|-1|.
+\end{enumerate}
+\textbf{Hint:} You can also loop with \verb|for item in arr| and use an index counter, but using index access is easier for this task.
+
+\textbf{Bonus:}
+\begin{itemize}
+\item Test your function with a value that does not appear in the list.
+\item Try searching in an empty list. What happens?
+\item Python already provides a built-in function: \verb|arr.index(target)|. How does your implementation compare to it?
+\begin{itemize}
+\item What happens if the value is not present in the list?
+\item Which version is more robust?
+\end{itemize}
+\end{itemize}
+\textbf{Complexity Analysis (Aside):}
+\begin{itemize}
+\item \textbf{Time complexity:} $O(n)$, where $n$ is the number of elements in the list.
+\begin{itemize}\item In the worst case, the function examines every element.\end{itemize}
+\item \textbf{Space complexity:} $O(1)$
+\begin{itemize}\item The algorithm uses a constant amount of memory, regardless of the input size.\end{itemize}
+\end{itemize}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF p.5}
+\endgroup
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF pp. 5}
+\begin{itemize}
+\item Scan indices from zero; on the first equality return the index; return \texttt{-1} after the loop. Searching \([10,\allowbreak 22,\allowbreak 35,\allowbreak 47]\) for 35 returns 2; a missing target and an empty list both return \texttt{-1}. Duplicate targets return the first occurrence.
+\item Built-in bonus: \texttt{arr.index(target)} also returns the first match but raises \texttt{ValueError} when absent. Neither contract is inherently more robust: a sentinel is convenient but \texttt{arr[-1]} is a valid last-element access, so always check it. Catch a documented exception when using \texttt{index}.
+\item Worst-case time \(O(n)\), best case \(O(1)\); auxiliary space \(O(1)\). The companion includes found, absent, empty and duplicate tests.
+\end{itemize}
+\clearpage
+\paragraph{Problem Set 0, original PDF page 6.}
+\label{ps0-original-page-6}
+\begingroup
+\emergencystretch=2em
+\subsection*{1.4\quad Binary Search (Optional)}
+Write a Python function that implements a \textbf{binary search} algorithm. This algorithm assumes that the list is already \textbf{sorted in ascending order}.
+
+\textbf{Input:}
+\begin{itemize}
+\item A sorted list \verb|arr|
+\item A target value \verb|target|
+\end{itemize}
+\textbf{Output:} The index of the target value in the list, or \verb|-1| if it is not found.
+
+\textbf{Example input/output:}
+\begin{verbatim}
+arr = [3, 5, 7, 9, 11]
+target = 7
+Expected output: 2
+\end{verbatim}
+\textbf{Steps to Follow:}
+\begin{enumerate}
+\item Define a function \verb|binary_search(arr, target)|.
+\item Create two pointers: \verb|low = 0| and \verb|high = len(arr) - 1|.
+\item Use a \verb|while| loop that runs as long as \verb|low <= high|.
+\item Inside the loop, calculate the middle index: \verb|mid = (low + high) // 2|.
+\item Check if \verb|arr[mid]| is equal to \verb|target|. If yes, return \verb|mid|.
+\item If \verb|arr[mid]| is less than the target, search the right half (\verb|low = mid + 1|).
+\item If \verb|arr[mid]| is greater than the target, search the left half (\verb|high = mid - 1|).
+\item If the loop ends without finding the target, return \verb|-1|.
+\end{enumerate}
+\textbf{Q1: What happens if the list is not sorted?}
+\begin{itemize}
+\item Try running your binary search function on an unsorted list like \verb|[9, 3, 7, 1]|. What result do you get?
+\item Explain why this behavior occurs.
+\item Why is it important that binary search assumes a sorted list?
+\end{itemize}
+\textbf{Q2: Complexity Analysis}\\
+Answer the following questions:
+\begin{enumerate}
+\item What is the time complexity of binary search when the input is sorted?
+\end{enumerate}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF p.6}
+\endgroup
+
+\clearpage
+\paragraph{Problem Set 0, original PDF page 7.}
+\label{ps0-original-page-7}
+\begingroup
+\emergencystretch=2em
+\begin{enumerate}[start=2]
+\item How does this compare to linear search?
+\item What is the \textbf{space complexity} of your implementation?
+\item If you implemented binary search recursively, how would the space complexity change?
+\end{enumerate}
+\textbf{Hints:}
+\begin{itemize}
+\item In each step of binary search, you cut the search space in half.
+\item Iterative binary search uses constant space.
+\item Recursive binary search adds a new frame to the call stack each time.
+\end{itemize}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF p.7}
+\endgroup
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF pp. 6--7}
+\begin{itemize}
+\item Maintain the inclusive candidate interval \([\mathrm{low},\allowbreak \mathrm{high}]\). Compare the middle element; move to \(\mathrm{mid}+1\) or \(\mathrm{mid}-1\), thereby discarding the middle too. Stop when low exceeds high. For \([3,\allowbreak 5,\allowbreak 7,\allowbreak 9,\allowbreak 11]\), target 7 is initially at midpoint 2.
+\item Q1: sortedness justifies discarding a whole half. On \([9,\allowbreak 3,\allowbreak 7,\allowbreak 1]\), the implemented search finds targets 3 and 7 at indices 1 and 2 but misses the present targets 9 and 1 (returns \texttt{-1}). An unsorted search can succeed by accident; it has no correctness guarantee.
+\item Q2: after \(k\) eliminations the candidate count is at most roughly \(n/2^k\); hence worst-case \(O(\log n)\) time versus linear search's \(O(n)\). Iterative auxiliary space is \(O(1)\); recursive search using index bounds has \(O(\log n)\) stack space. Recursive list slicing adds copying overhead; that is a different implementation. Sorting first costs time and changes original indices unless tracked.
+\end{itemize}
+\begin{verbatim}
+# Assumes xs is already sorted ascending.
+lo, hi = 0, len(xs) - 1
+while lo <= hi:
+    mid = (lo + hi) // 2
+    if xs[mid] == target:
+        return mid
+    if xs[mid] < target:
+        lo = mid + 1
+    else:
+        hi = mid - 1
+return -1
+\end{verbatim}
+\clearpage
+\paragraph{Problem Set 0, original PDF page 8.}
+\label{ps0-original-page-8}
+\begingroup
+\emergencystretch=2em
+\subsection*{1.5\quad Implement Bubble Sort}
+Write a Python function to implement the \textbf{bubble sort} algorithm.
+
+Bubble sort is a simple comparison-based sorting algorithm. It repeatedly steps through the list, compares adjacent elements, and swaps them if they are in the wrong order.
+
+\textbf{Example input/output:}
+\begin{verbatim}
+Input: [5, 1, 4, 2, 8]
+Expected output: [1, 2, 4, 5, 8]
+\end{verbatim}
+\textbf{Steps to Follow:}
+\begin{enumerate}
+\item Define a function called \verb|bubble_sort| that takes a list as input.
+\item Use two \verb|for| loops:
+\begin{itemize}
+\item Outer loop runs \verb|n| times (where \verb|n| is the length of the list).
+\item Inner loop compares adjacent elements and swaps them if needed.
+\end{itemize}
+\item After each full pass of the inner loop, the largest unsorted element should be at the end.
+\item Continue until the list is fully sorted.
+\end{enumerate}
+\textbf{Bonus:}
+\begin{itemize}
+\item Modify your implementation to exit early if no swaps were made during a pass.
+\item Compare the performance of bubble sort with Python’s built-in \verb|sorted()| function on long lists.
+\item Visualize each pass of the bubble sort algorithm (optional).
+\end{itemize}
+\textbf{Hint:} Use a flag variable (like \verb|swapped|) to check whether any swaps occurred during a pass.
+
+\textbf{Reminder:}
+\begin{itemize}
+\item \textbf{Time complexity:} Worst-case and average-case: $O(n^2)$
+\item \textbf{Space complexity:} $O(1)$
+\item Bubble sort is not efficient for large datasets, but useful for educational purposes.
+\end{itemize}
+\hrule
+\medskip
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF p.8}
+\endgroup
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF pp. 8}
+\begin{itemize}
+\item During pass \(i\), compare indices \(j,\allowbreak j+1\) for \(j=0,\allowbreak \ldots,\allowbreak n-2-i\); swap if out of order. The largest remaining value moves to the rightmost unsorted position, which later passes need not revisit.
+\item Trace/visualisation bonus: \([5,\allowbreak 1,\allowbreak 4,\allowbreak 2,\allowbreak 8]\) becomes \([1,\allowbreak 4,\allowbreak 2,\allowbreak 5,\allowbreak 8]\) after pass 1, then \([1,\allowbreak 2,\allowbreak 4,\allowbreak 5,\allowbreak 8]\) after pass 2. A third pass makes no swaps and the early-exit variant stops.
+\item Early-exit bonus: reset \texttt{changed=False} each pass, set it on a swap, and break after a swap-free pass. Worst/average time is \(O(n^2)\), but a pre-sorted input then takes \(O(n)\). The unoptimised loop still makes \(n(n-1)/2\) comparisons on sorted inputs.
+\item Performance bonus: use fresh copies of identical random inputs and time each method; the companion compares bubble, merge and built-in sorting at sizes 100, 500 and 1500. \texttt{sorted} uses a production adaptive sort, generally much faster. In-place bubble sort uses \(O(1)\) auxiliary space; saving every pass for a trace adds \(O(n^2)\) storage, so tracing is optional and off during benchmarks.
+\end{itemize}
+\begin{verbatim}
+for i in range(len(xs)):
+    changed = False
+    for j in range(len(xs) - 1 - i):
+        if xs[j] > xs[j + 1]:
+            xs[j], xs[j + 1] = xs[j + 1], xs[j]
+            changed = True
+    if not changed:
+        break
+\end{verbatim}
+\clearpage
+\paragraph{Problem Set 0, original PDF page 9.}
+\label{ps0-original-page-9}
+\begingroup
+\emergencystretch=2em
+\small
+\subsection*{1.6\quad Trace Merge sort}
+Below is a Python implementation of merge sort. Use the array \verb|[5, 2, 9, 1, 6]| to trace the steps of how this function works.
+
+Merge sort is a \textbf{divide-and-conquer} algorithm:
+\begin{itemize}
+\item It splits the array into smaller subarrays
+\item Sorts the subarrays recursively
+\item Merges them back together in sorted order
+\end{itemize}
+\textbf{Your Tasks:}
+\begin{enumerate}[label=(\alph*)]
+\item Write out how the list \verb|[5, 2, 9, 1, 6]| is split at each recursive level.
+\item Show what happens during the \verb|merge()| steps — which two lists are being merged at each step, and what the result is.
+\item In your own words:
+\begin{itemize}
+\item What is the \textbf{base case} in this recursion?
+\item What does the \textbf{merge()} function do?
+\item Why does merge sort always produce a sorted result?
+\end{itemize}
+\end{enumerate}
+\textbf{Code for Reference:}
+{\footnotesize
+\begin{verbatim}
+def merge_sort(arr):
+    if len(arr) <= 1:
+        return arr
+    mid = len(arr) // 2
+    left = merge_sort(arr[:mid])
+    right = merge_sort(arr[mid:])
+    return merge(left, right)
+
+def merge(left, right):
+    result = []
+    i = j = 0
+    while i < len(left) and j < len(right):
+        if left[i] < right[j]:
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+    result.extend(left[i:])
+    result.extend(right[j:])
+    return result
+\end{verbatim}
+}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF p.9}
+\endgroup
+
+\clearpage
+\paragraph{Problem Set 0, original PDF page 10.}
+\label{ps0-original-page-10}
+\begingroup
+\emergencystretch=2em
+\textbf{Bonus:}
+\begin{itemize}
+\item What is the time complexity of merge sort in the best and worst case? What about space complexity?
+\item Use the \verb|time| module in Python to compare the runtime of merge sort and bubble sort on lists of different lengths. For example, create a list of 1 million random numbers using NumPy or the \verb|random| module, and measure the time it takes to sort it.
+\item How does the observed runtime scale with the size of the input? Does it match your expectation from the theoretical complexity?
+\end{itemize}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF p.10}
+\endgroup
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF pp. 9--10}
+\begin{itemize}
+\item (a) Split tree, using floor division at each midpoint:
+\[
+[5,2,9,1,6]\longrightarrow[5,2]\mid[9,1,6]
+\longrightarrow([5]\mid[2])\mid([9]\mid[1,6]),
+\qquad[1,6]\longrightarrow[1]\mid[6].
+\]
+\item (b) Merge operations in recursive return order:
+\[
+[5]+[2]\to[2,5],\quad [1]+[6]\to[1,6],\quad
+[9]+[1,6]\to[1,6,9],\quad
+[2,5]+[1,6,9]\to[1,2,5,6,9].
+\]
+\item (c) A list of length zero or one is the base case. To merge two sorted lists, repeatedly append the smaller front element and advance only its pointer; when one side is exhausted append the other remainder. Induction: singleton outputs are sorted; each merge preserves sortedness and every element, so the final output is a sorted permutation.
+\item Complexity bonus: \(T(n)=2T(n/2)+O(n)\) gives \(\Theta(n\log n)\) best and worst time for this version. Peak auxiliary storage is \(O(n)\) for output/slices, plus an \(O(\log n)\) stack; do not confuse total allocations over the whole run with peak live memory.
+\item Timing bonus: the executed companion checks increasing sizes against bubble and \texttt{sorted}; it also sorts one million generated values with merge sort and verifies equality with \texttt{sorted}. The optional million-element \emph{bubble} run is deliberately not attempted: its worst case entails 499,999,500,000 comparisons. Small-input timing is evidence, not a formal proof of asymptotic rates.
+\item Stability caveat: the supplied reference chooses the right side on ties (strict \texttt{<}), so it is not a stable merge for labelled equal keys. Choosing the left side on equality preserves original tie order; our companion does this.
+\end{itemize}
+\begin{center}\begin{tabular}{rrrr}\toprule
+$n$ & Bubble (ms) & Merge (ms) & Built-in (ms) \\\midrule
+100 & 0.3989 & 0.1470 & 0.0044 \\
+500 & 11.3149 & 0.8116 & 0.0316 \\
+1500 & 95.7299 & 1.7724 & 0.0894 \\
+\bottomrule\end{tabular}\end{center}
+Observed results from the executed practice run (not course-provided answers): bubble time grows more steeply than merge time as n increases, consistent with quadratic versus n-log-n work. Built-in sorting is fastest at these tested sizes. Million-element merge time was 2.119 seconds; see the JSON for exact host-dependent timings. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF pp. 8--10}
+\clearpage
+\paragraph{Problem Set 0, original PDF page 11.}
+\label{ps0-original-page-11}
+\begingroup
+\emergencystretch=2em
+\subsection*{1.7\quad Modify Merge Sort}
+Modify the \verb|merge()| function so that it sorts the list in descending order.
+\par\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF p.11}
+\endgroup
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF pp. 11}
+\begin{itemize}
+\item Make both recursive halves descending and choose the \emph{larger} front element in the merge. Replace the comparison by \texttt{left[i] >= right[j]} to prefer the left side on ties. For the preceding example the result is \([9,\allowbreak 6,\allowbreak 5,\allowbreak 2,\allowbreak 1]\).
+\item Changing only the outermost merge while leaving recursively sorted halves ascending is wrong: the merger assumes its inputs already have the desired ordering. The companion passes \texttt{descending=True} into every recursive call. Complexity is unchanged.
+\end{itemize}
+\clearpage
+\paragraph{Problem Set 0, original PDF page 12.}
+\label{ps0-original-page-12}
+\begingroup
+\emergencystretch=2em
+\subsection*{1.8\quad Implement max() (Without Built-in Function)}
+Write your own function to find the maximum value in a list \textbf{without using} Python’s built-in \verb|max()| function.
+
+\textbf{Example input/output:}
+\begin{verbatim}
+Input: [4, 7, 2, 9, 1]
+Expected output: 9
+\end{verbatim}
+\textbf{Steps to Follow:}
+\begin{enumerate}
+\item Define a function called \verb|my_max| that takes a list as input.
+\item Assume the first element is the largest so far: assign it to a variable \verb|max_value|.
+\item Loop through the rest of the list using a \verb|for| loop.
+\item In each iteration, compare the current number to \verb|max_value|.
+\item If the current number is larger, update \verb|max_value|.
+\item After the loop finishes, return \verb|max_value|.
+\end{enumerate}
+\textbf{Hint:} Use \verb|for number in arr[1:]:| if you start with \verb|max_value = arr[0]|.
+
+\textbf{Bonus:}
+\begin{itemize}
+\item What should your function do if the list is empty? (Should it return \verb|None|? Raise an error?)
+\item Try modifying your function to return the index of the maximum value instead.
+\item Can you think of a divide-and-conquer algorithm to compute the maximum?
+\end{itemize}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF p.12}
+\endgroup
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF pp. 12}
+\begin{itemize}
+\item Start with the first element and compare every later element to the current maximum; update only when strictly greater. For \([4,\allowbreak 7,\allowbreak 2,\allowbreak 9,\allowbreak 1]\), successive records are 4, 7, 9, so return 9.
+\item Empty-input bonus: our \texttt{my\_max} raises \texttt{ValueError}, matching the undefined maximum; returning \texttt{None} would require a different documented contract.
+\item Index bonus: keep the index of the record rather than its value. Return index 3 here; using strict comparison returns the first occurrence of a tied maximum. Iterate over indices rather than \texttt{arr[1:]} to avoid a copied slice.
+\item Divide-and-conquer bonus: recursively find each half's maximum, then compare the two. A singleton is the base case; with index bounds \(T(n)=2T(n/2)+1=O(n)\), using \(O(\log n)\) stack space versus \(O(1)\) for the loop. Exactly \(n-1\) comparisons suffice for nonempty input. Companion functions cover both methods.
+\end{itemize}
+\clearpage
+\paragraph{Problem Set 0, original PDF page 13.}
+\label{ps0-original-page-13}
+\begingroup
+\emergencystretch=2em
+\subsection*{1.9\quad Frequency Counter (Using a Dictionary)}
+Write a function that counts how many times each element appears in a list. Your function should return a dictionary where:
+\begin{itemize}
+\item The \textbf{keys} are the unique elements in the list
+\item The \textbf{values} are the number of times each element appears
+\end{itemize}
+\textbf{Example input/output:}
+\begin{verbatim}
+Input: [‘cat’, ‘dog’, ‘cat’, ‘bird’]
+Expected output: {‘cat’: 2, ‘dog’: 1, ‘bird’: 1}
+\end{verbatim}
+\textbf{Steps to Follow:}
+\begin{enumerate}
+\item Define a function called \verb|count_frequencies| that takes a list as input.
+\item Create an empty dictionary called \verb|freq_dict|.
+\item Loop through each element in the list.
+\item For each element:
+\begin{itemize}
+\item If it is already in the dictionary, increment its count.
+\item If it is not in the dictionary, add it with a count of 1.
+\end{itemize}
+\item After the loop, return the dictionary.
+\end{enumerate}
+\textbf{Hints:}
+\begin{itemize}
+\item Use syntax like \verb|if item in freq_dict:| and \verb|freq_dict[item] += 1|
+\item Otherwise use \verb|freq_dict[item] = 1|
+\end{itemize}
+\textbf{Bonus:}
+\begin{itemize}
+\item Modify your function to return a list of elements sorted by frequency in descending order.
+\item What happens if the list is empty?
+\end{itemize}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF p.13}
+\endgroup
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF pp. 13}
+\begin{itemize}
+\item For each value \texttt{x}, assign \texttt{counts[x] = counts.get(x,0) + 1}. The example returns \texttt{\{'cat':2,'dog':1,'bird':1\}}. Empty input returns \texttt{\{\}}. Keys must be hashable (a nested list is not).
+\item Descending-frequency bonus: \texttt{sorted(counts, key=counts.get, reverse=True)} returns elements, here \texttt{['cat','dog','bird']}. Sorting is stable, so tied counts retain dictionary insertion order; state another tie rule if required. \texttt{sorted(counts.items(), ...)} instead returns value--count pairs.
+\item Expected counting time is \(O(n)\) with dictionary operations, storage \(O(k)\) for \(k\) distinct values; ranking costs \(O(k\log k)\).
+\end{itemize}
+\clearpage
+\paragraph{Problem Set 0, original PDF page 14.}
+\label{ps0-original-page-14}
+\begingroup
+\emergencystretch=2em
+\section*{2\quad Probability and Statistics Refresher}
+\textbf{Note:} To ensure reproducibility of your simulation results, always set a random seed using\newline \verb|np.random.seed(...)|, e.g., \verb|np.random.seed(42)|. Without setting a seed, each run may yield different outputs, which can make debugging or comparing results more difficult.
+\subsection*{2.1\quad Simulate a Coin Flip (Using NumPy)}
+Simulate flipping a fair coin 1000 times using NumPy and estimate the proportion of heads. Then repeat the simulation with 100 flips and compare the results.
+
+\textbf{Instructions:}
+\begin{enumerate}
+\item Import NumPy: \verb|import numpy as np|
+\item Use \verb|np.random.choice([0, 1], size=n)| to simulate coin flips, where 1 = heads and 0 = tails.
+\item Use \verb|np.mean()| to compute the proportion of heads.
+\item Repeat for both 1000 flips and 100 flips.
+\end{enumerate}
+\textbf{Discussion:}
+\begin{itemize}
+\item Are the proportions the same for 1000 vs. 100 flips?
+\item Why might a smaller sample show more variation?
+\end{itemize}
+\textbf{Bonus:} Run the simulation multiple times. How does increasing the number of flips affect the stability of your estimate?
+\par\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF p.14}
+\endgroup
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF pp. 14}
+\begin{itemize}
+\item Generate 0/1 outcomes and average them: the sample mean is the heads fraction. Our seeded run gives \(509/1000=0.509\) and \(57/100=0.57\). Different random APIs/call orders yield different valid counts.
+\item For independent Bernoulli\((p)\) trials, \(E\hat p=p\), \(\operatorname{Var}(\hat p)=p(1-p)/n\). For a fair coin the standard errors are 0.01581 and 0.05. A larger sample is typically closer to one half, not guaranteed closer in every pair of runs.
+\item Bonus: across 5000 repeated samples the observed standard deviations were 0.01591 and 0.05047. This tests stability across repetitions, rather than mistaking one run for a law of probability.
+\end{itemize}
+\begin{verbatim}
+rng = np.random.default_rng(42)
+flips = rng.choice([0, 1], size=1000)
+heads_fraction = flips.mean()
+\end{verbatim}
+\clearpage
+\paragraph{Problem Set 0, original PDF page 15.}
+\label{ps0-original-page-15}
+\begingroup
+\emergencystretch=2em
+\subsection*{2.2\quad Estimate Probability from Data (Empirical Probability)}
+Given the list of outcomes:
+\begin{verbatim}
+[‘pass’, ‘fail’, ‘pass’, ‘pass’, ‘fail’, ‘pass’]
+\end{verbatim}
+Estimate the probability of a student passing based on this data.
+
+\textbf{Steps to Follow:}
+\begin{enumerate}
+\item Define a list called \verb|results| with the values above.
+\item Use Python to count how many times ‘pass’ occurs.
+\item Count the total number of entries in the list.
+\item Compute the empirical probability using:
+\[
+\text{Probability(pass)} = \frac{\text{Number of ‘pass’}}{\text{Total number of trials}}
+\]
+\end{enumerate}
+\textbf{Hint:} You can use:
+\begin{itemize}
+\item \verb|results.count(‘pass’)| to count how many times ‘pass’ appears
+\item \verb|len(results)| to get the total number of outcomes
+\end{itemize}
+\textbf{Bonus Questions:}
+\begin{itemize}
+\item What assumptions are you making when you calculate this probability?
+\item Is each trial (pass/fail outcome) assumed to be independent?
+\item Try changing the list and observe how the estimated probability changes. What happens if all values are ‘pass’ or ‘fail’?
+\end{itemize}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF p.15}
+\endgroup
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF pp. 15}
+\begin{itemize}
+\item Four of the six outcomes are passes: \(\hat P(\mathrm{pass})=4/6=2/3\). Changing the observations changes the estimated proportion; all-pass data give 1 and all-fail data give 0. These finite-sample estimates do not prove the population probability is exactly 1 or 0.
+\item Assumptions bonus: the empirical fraction itself is just a description and does not require independence. To use it as a reliable estimate for future students, ask whether observations represent the target population and are drawn under comparable conditions. IID sampling supports the usual consistency and binomial uncertainty formula; dependence can reduce effective sample size. Empty data give an undefined proportion, not zero.
+\end{itemize}
+\clearpage
+\paragraph{Problem Set 0, original PDF page 16.}
+\label{ps0-original-page-16}
+\begingroup
+\emergencystretch=2em
+\subsection*{2.3\quad Dice Roll Simulation (Using NumPy and Matplotlib)}
+Simulate rolling a fair 6-sided die 5000 times. Then plot a bar chart to visualize how frequently each outcome (1–6) appears. Is the distribution approximately uniform?
+
+\textbf{Steps to Follow:}
+\begin{enumerate}
+\item Import the libraries:
+\begin{verbatim}
+import numpy as np
+import matplotlib.pyplot as plt
+\end{verbatim}
+\item Generate the outcomes:
+\begin{verbatim}
+rolls = np.random.randint(1, 7, size=5000)
+\end{verbatim}
+\item Count how often each number appears using:
+\begin{verbatim}
+counts = np.bincount(rolls - 1)
+\end{verbatim}
+\item Plot a bar chart of the frequencies using \verb|plt.bar()|.
+\item Label the axes and display the plot.
+\end{enumerate}
+\textbf{Discussion:}
+\begin{itemize}
+\item Are all outcomes roughly equally likely?
+\item How much variation is there?
+\item Would you expect better uniformity with 100 rolls? 10000? Why?
+\end{itemize}
+\textbf{Bonus:}
+\begin{itemize}
+\item Repeat the simulation with 100 and 10000 rolls and compare.
+\item Plot relative frequencies (percentages) instead of counts.
+\item Add a horizontal line at the expected frequency $\frac{\text{size}}{6}$.
+\end{itemize}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF p.16}
+\endgroup
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF pp. 16}
+\begin{itemize}
+\item Draw integers in \([1,\allowbreak 7)\) and use \texttt{bincount(rolls-1,minlength=6)}. The executed 5000-roll counts for faces 1--6 were \([819,\allowbreak 815,\allowbreak 866,\allowbreak 850,\allowbreak 778,\allowbreak 872]\); they sum to 5000 and fluctuate around \(5000/6=833.33\).
+\item Relative-frequency/line bonuses: divide counts by \(n\); the resulting values are \([0.1638,\allowbreak 0.1630,\allowbreak 0.1732,\allowbreak 0.1700,\allowbreak 0.1556,\allowbreak 0.1744]\). A count chart uses a horizontal reference \(n/6\); a relative-frequency chart uses \(1/6\), or \(100/6\) when the vertical axis is percent. Label horizontal axis ``die face'' and vertical axis ``count'' or ``relative frequency''.
+\item Repeat bonus: at 100 rolls counts were \([11,\allowbreak 23,\allowbreak 16,\allowbreak 24,\allowbreak 15,\allowbreak 11]\); at 10,000 rolls \([1682,\allowbreak 1692,\allowbreak 1642,\allowbreak 1655,\allowbreak 1703,\allowbreak 1626]\). Relative-frequency root-mean-square errors from uniformity were 0.05185, 0.00655 and 0.00277 for \(n=100,\allowbreak 5000,\allowbreak 10000\). A single face's standard error is \(\sqrt{(1/6)(5/6)/n}\); absolute count fluctuations can grow with \(n\) even as relative errors shrink.
+\item Plotting is specified here, but numerical counts and their uniformity diagnostics, not newly generated charts, were executed. The original question is retained unchanged.
+\end{itemize}
+\clearpage
+\paragraph{Problem Set 0, original PDF page 17.}
+\label{ps0-original-page-17}
+\begingroup
+\emergencystretch=2em
+\subsection*{2.4\quad Compute Mean, Variance, and Standard Deviation}
+Given the list:
+\begin{verbatim}
+[4, 7, 6, 3, 9, 5, 8]
+\end{verbatim}
+Compute the following:
+\begin{itemize}
+\item Mean
+\item Variance
+\item Standard deviation
+\end{itemize}
+\textbf{Part 1: Manual Calculation}
+\begin{itemize}
+\item Let the list be called \verb|data|.
+\item Compute the total sum and divide by the number of elements to get the mean.
+\item Subtract the mean from each element and square the result.
+\item Compute the average of these squared differences for the variance.
+\item Take the square root of the variance to get the standard deviation.
+\end{itemize}
+\textbf{Show your intermediate steps:} include the sum, squared deviations, and averages.
+
+\textbf{Part 2: Using NumPy}
+\begin{enumerate}
+\item Import NumPy: \verb|import numpy as np|
+\item Define the list: \verb|data = [4, 7, 6, 3, 9, 5, 8]|
+\item Use the following functions:
+\begin{verbatim}
+np.mean(data)
+np.var(data)
+np.std(data)
+\end{verbatim}
+\item Compare your results with your manual calculations.
+\end{enumerate}
+\textbf{Bonus:}
+\begin{itemize}
+\item Try using \verb|ddof=1| in \verb|np.var()| and \verb|np.std()|. What difference do you observe?
+\item Look up the difference between population and sample statistics!
+\end{itemize}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF p.17}
+\endgroup
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF pp. 17}
+\[
+\sum x_i=42,\quad n=7,\quad\bar x=6,\qquad
+(x_i-\bar x)^2=[4,1,0,9,9,1,4],\quad \sum(x_i-\bar x)^2=28.
+\]
+\begin{itemize}
+\item Population/descriptive variance \(v=28/7=4\); standard deviation \(\sqrt v=2\). These match \texttt{np.mean}, \texttt{np.var} and \texttt{np.std} with their default \texttt{ddof=0}.
+\item Bonus: \texttt{ddof=1} divides by \(7-1\), giving \(s^2=28/6=14/3\approx4.66667\) and \(s\approx2.16025\). For IID samples with finite variance, the divisor \(n-1\) corrects the variance estimator's downward bias from estimating the mean. Its square root is not generally an unbiased estimator of the population standard deviation. Treating all observed values as the population versus estimating a larger population are different goals.
+\end{itemize}
+\clearpage
+\paragraph{Problem Set 0, original PDF page 18.}
+\label{ps0-original-page-18}
+\begingroup
+\emergencystretch=2em
+\subsection*{2.5\quad Correlation (Visualization and Interpretation)}
+Generate two arrays using NumPy:
+\begin{verbatim}
+import numpy as np
+x = np.arange(10)
+y = x + np.random.normal(0, 1, 10)
+\end{verbatim}
+\textbf{Tasks:}
+\begin{enumerate}
+\item Plot the values of \verb|x| and \verb|y| using a scatter plot. Use \verb|plt.scatter|, add an \verb|x| label and a \verb|ylabel| along with a title.
+\item Compute the \textbf{Pearson correlation coefficient} between \verb|x| and \verb|y|. Use \verb|np.corrcoef|, what does it return? and read the documentation to figure out the correlation coefficient.
+\item Interpret what the correlation tells you about their relationship.
+\end{enumerate}
+\textbf{Discussion:}
+\begin{itemize}
+\item Is the correlation coefficient close to 1? Why or why not?
+\item What kind of relationship does this suggest between \verb|x| and \verb|y|?
+\item What would a correlation of 0 or -1 indicate?
+\end{itemize}
+\textbf{Bonus:}
+\begin{itemize}
+\item Change the standard deviation in \verb|np.random.normal(0, 1, 10)| and observe the effect.
+\item Try replacing \verb|y| with \verb|np.random.normal(0, 1, 10)|. What happens to the correlation?
+\end{itemize}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF p.18}
+\endgroup
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF pp. 18}
+\[
+r=\frac{\sum_i(x_i-\bar x)(y_i-\bar y)}
+ {\sqrt{\sum_i(x_i-\bar x)^2\sum_i(y_i-\bar y)^2}}.
+\]
+\begin{itemize}
+\item For \(x=0,\allowbreak \ldots,\allowbreak 9\) and \(y=x+\epsilon\), a scatter plot (horizontal \(x\), vertical \(y\), title ``signal plus Gaussian noise'') should show an upward, approximately linear cloud. \texttt{np.corrcoef(x,y)} returns the \(2\times2\) correlation matrix; entry \texttt{[0,1]} is the cross-correlation, not the whole array. Our seeded example gives \(r\approx0.97238\).
+\item \(r=0\) means no linear sample association, not necessarily independence; \(r=-1\) means a perfect decreasing affine relation for nonconstant variables. Zero variance makes correlation undefined. Correlation is not evidence of causation.
+\item Noise bonus: keeping the same underlying noise draw and changing its scale from 0 to 1 to 5 gives correlations approximately 1, 0.97238 and 0.77746. Larger independent noise generally weakens the signal relative to noise, but individual sample correlations need not decrease monotonically for every realisation.
+\item Independent-noise bonus: replacing \(y\) by an independent Gaussian draw gives \(r\approx0.04191\) in this run; a sample of ten need not have exactly zero correlation. Plot instructions are explained, numerical correlations were executed without a plotting dependency.
+\end{itemize}
+\clearpage
+\paragraph{Problem Set 0, original PDF page 19.}
+\label{ps0-original-page-19}
+\begingroup
+\emergencystretch=2em
+\subsection*{2.6\quad Gaussian Distribution (Normal Distribution)}
+Let $X \sim \mathcal{N}(5, 4)$, meaning $X$ is a normal distribution.
+
+\textbf{Tasks:}
+\begin{enumerate}
+\item State the values of the mean, variance, and standard deviation.
+\item Use Python to estimate the probability that $X$ lies between 3 and 7.
+\end{enumerate}
+\textbf{Hint:} Use the cumulative distribution function (CDF) from \verb|scipy.stats.norm|.
+\begin{verbatim}
+from scipy.stats import norm
+
+mu = 5
+sigma = 2
+
+p_3 = norm.cdf(3, loc=mu, scale=sigma)
+p_7 = norm.cdf(7, loc=mu, scale=sigma)
+prob = p_7 - p_3
+print("P(3 <= X <= 7):", prob)
+\end{verbatim}
+\textbf{Bonus:}
+\begin{itemize}
+\item What is the probability that $X > 7$?
+\item What proportion of values fall within one standard deviation of the mean?
+\end{itemize}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF p.19}
+\endgroup
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF pp. 19}
+\begin{itemize}
+\item In the stated variance parameterisation \(X\sim N(5,\allowbreak 4)\), \(\mu=5\), \(\sigma^2=4\), \(\sigma=2\). Standardise: \(Z=(X-5)/2\sim N(0,\allowbreak 1)\).
+\end{itemize}
+\begin{align*}
+P(3\le X\le7)&=P(-1\le Z\le1)=\Phi(1)-\Phi(-1)\\
+ &=0.6826894921,\\
+P(X>7)&=1-\Phi(1)=0.1586552539.
+\end{align*}
+\begin{itemize}
+\item The interval is exactly one standard deviation either side of the mean, so the last bonus has the same 68.27\% answer. Continuous distributions assign zero probability to endpoints. The supplied SciPy expression is a CDF calculation, not a Monte Carlo estimate; our verifier independently obtains the same values with \texttt{math.erf}/\texttt{erfc}, avoiding an unnecessary SciPy dependency.
+\end{itemize}
+\clearpage
+\paragraph{Problem Set 0, original PDF page 20.}
+\label{ps0-original-page-20}
+\begingroup
+\emergencystretch=2em
+\subsection*{2.7\quad Independence of Events}
+You are given:
+\[
+P(A) = 0.3,\qquad P(B) = 0.5,\qquad P(A \cap B) = 0.15
+\]
+\textbf{Question:} Are events $A$ and $B$ independent? Justify your answer.\\
+\textbf{Reminder:} Two events $A$ and $B$ are independent if:
+\[
+P(A \cap B) = P(A) \cdot P(B)
+\]
+\textbf{Instructions:}
+\begin{enumerate}
+\item Compute $P(A) \cdot P(B)$
+\item Compare it with $P(A \cap B)$
+\item Conclude whether the events are independent or dependent
+\end{enumerate}
+\textbf{Bonus:}
+\begin{itemize}
+\item What does it mean in practice if $A$ and $B$ are not independent?
+\item Give an example of two real-world events that are clearly dependent.
+\end{itemize}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF p.20}
+\endgroup
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF pp. 20}
+\begin{itemize}
+\item \(P(A)P(B)=0.3\times0.5=0.15=P(A\cap B)\), so these events are independent. Equivalently \(P(A\mid B)=0.15/0.5=0.3=P(A)\).
+\item Bonus: dependence means information about one event changes the other's probability (when conditioning is defined). Example: let \(A\) be ``a fair die shows 6'' and \(B\) ``it shows an even number''. Then \(P(A\mid B)=1/3\ne1/6\). Unlike disjoint non-null events, independent events can occur together.
+\end{itemize}
+\clearpage
+\paragraph{Problem Set 0, original PDF page 21.}
+\label{ps0-original-page-21}
+\begingroup
+\emergencystretch=2em
+\subsection*{2.8\quad Conditional Probability (Diagnostic Testing)}
+A medical test for a rare disease is 99\% accurate. The disease affects only 0.1\% of the population.
+
+You are given:
+\begin{itemize}
+\item $P(\text{Positive}\mid\text{Has Disease}) = 0.99$ (Sensitivity)
+\item $P(\text{Negative}\mid\text{No Disease}) = 0.99$ (Specificity)
+\item $P(\text{Has Disease}) = 0.001$
+\end{itemize}
+\textbf{Question:} If someone tests positive, what is the probability they actually have the disease?
+
+\textbf{Reminder:} Conditional probability is calculated using:
+\[
+P(A\mid B) = \frac{P(A\cap B)}{P(B)}
+\]
+\textbf{Steps to Follow:}
+\begin{enumerate}
+\item Let:
+\begin{itemize}
+\item \textbf{Has Disease:} the event that a person has the disease
+\item \textbf{Positive:} the event that they test positive
+\end{itemize}
+\item You are asked to compute $P(\text{Has Disease}\mid\text{Positive})$
+\item Think through:
+\begin{itemize}
+\item What is $P(\text{Has Disease}\cap\text{Positive})$?
+\item Use the law of total probability to calculate $P(\text{Positive})$?
+\item Is the result close to 0.99, 0.5, or much lower?
+\end{itemize}
+\end{enumerate}
+\textbf{Bonus:}
+\begin{itemize}
+\item Why might this result be surprising despite the test being 99\% accurate?
+\item What does this teach us about interpreting results for rare events?
+\end{itemize}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF p.21}
+\endgroup
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF pp. 21}
+\begin{itemize}
+\item Let \(D\) denote disease and \(+\) a positive result. The explicit sensitivity and specificity, not the informal word ``accurate'', determine the conditionals. \(P(D)=0.001\), \(P(+\mid D)=0.99\), \(P(+\mid D^c)=0.01\).
+\end{itemize}
+\begin{align*}
+P(D\cap +)&=0.99(0.001)=0.00099,\\
+P(+)&=0.99(0.001)+0.01(0.999)=0.01098,\\
+P(D\mid+)&=\frac{0.00099}{0.01098}=\frac{11}{122}
+ \approx0.0901639344=9.0164\%.
+\end{align*}
+\begin{itemize}
+\item Count interpretation/bonuses: among 100,000 people, expect 100 with disease and 99,900 without. Expect 99 true positives and 999 false positives, hence only \(99/(99+999)\) of positives are genuine. These are expected counts, not exact guarantees in a random sample.
+\item Most people begin without the disease, so even a small false-positive rate produces many false alarms. Sensitivity \(P(+\mid D)\) is not the reversed conditional \(P(D\mid+)\); prevalence must enter the calculation. Do not use this pedagogical calculation as individual medical advice.
+\end{itemize}
+\clearpage
+\paragraph{Problem Set 0, original PDF page 22.}
+\label{ps0-original-page-22}
+\begingroup
+\emergencystretch=2em
+\subsection*{2.9\quad Joint Distributions and Independence}
+Let $X$ and $Y$ be two discrete random variables with the following joint distribution:
+\begin{center}
+\begin{tabular}{c|cc}
+ & $Y = 0$ & $Y = 1$ \\
+\hline
+$X = 0$ & 0.1 & 0.2 \\
+$X = 1$ & 0.3 & 0.4
+\end{tabular}
+\end{center}
+\textbf{Tasks:}
+\begin{enumerate}
+\item Verify that this is a valid joint distribution (i.e., all values are non-negative and sum to 1).
+\item Compute the marginal probabilities:
+\begin{itemize}
+\item $P(X = 1)$
+\item $P(Y = 1)$
+\end{itemize}
+\item Compute the conditional probability $P(X = 1\mid Y = 1)$.
+\item Determine whether $X$ and $Y$ are independent. Justify using the definition.
+\item \textbf{Bonus:} Draw 1000 samples from this joint distribution using Python.
+\end{enumerate}
+\textbf{Bonus Discussion:}
+\begin{itemize}
+\item Try sketching a probability tree to help visualize joint outcomes.
+\item Does your sample appear to match the theoretical probabilities?
+\end{itemize}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF p.22}
+\endgroup
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/EFDS_ML_Week 0_ps0.pdf}}{physical PDF pp. 22}
+\begin{itemize}
+\item All four entries are nonnegative and \(0.1+0.2+0.3+0.4=1\), so the table is a valid joint distribution. Marginals: \(P(X=1)=0.3+0.4=0.7\), \(P(Y=1)=0.2+0.4=0.6\).
+\item \(P(X=1\mid Y=1)=0.4/0.6=2/3\). Independence would require \(P(X=1,\allowbreak Y=1)=0.7(0.6)=0.42\), but the actual entry is 0.4. One counterexample suffices to establish dependence.
+\item Sampling bonus: sample a categorical index \(k\in\{0,\allowbreak 1,\allowbreak 2,\allowbreak 3\}\) with probabilities \([0.1,\allowbreak 0.2,\allowbreak 0.3,\allowbreak 0.4]\), then decode \(X=k\mathbin{//}2\), \(Y=k\bmod2\). The 1000-sample frequencies in table order were \([0.114,\allowbreak 0.192,\allowbreak 0.292,\allowbreak 0.402]\), close but not equal to the specified probabilities. Sampling X and Y independently from their marginals would incorrectly replace the joint distribution.
+\item Tree bonus: first branch on \(X=0\) with probability 0.3 or \(X=1\) with 0.7. Given \(X=0\), branch to \(Y=0,\allowbreak 1\) with \(1/3,\allowbreak 2/3\); given \(X=1\), use \(3/7,\allowbreak 4/7\). Multiplying along the four paths recovers 0.1, 0.2, 0.3, 0.4.
+\end{itemize}
+\clearpage\subsection{Tutorial 1 polls: questions and worked answers}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 1.}
+{\small\textsf{Mentimeter (Menti)}}\par
+What is the shape of X, and what does each dimension represent?
+\par\medskip
+{\fontsize{9}{10.5}\selectfont
+\begin{verbatim}
+import numpy as np
+n = 2000
+p = 5
+
+X = np.random.normal(
+    loc=0,
+    scale=1,
+    size=(n, p)
+)
+
+a = np.ones((n, 1))
+b = np.zeros((n, 1))
+\end{verbatim}
+}
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} (5, 2000) \textemdash{} 5 observations and \newline 2000 features\quad\textit{Score: 0}
+\item{} (2000, 5) \textemdash{} 2000 observations \newline and 5 features\quad\textit{Score: 0}
+\item{} (2000, 5) \textemdash{} 2000 features and 5 \newline observations\quad\textit{Score: 0}
+\item{} (2000,) \textemdash{} 2000 observations, with \newline 5 generated values per \newline observation\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.1}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 2: \(X:(2000,\allowbreak 5)\), with 2000 observation rows and 5 feature columns; \texttt{size=(n,p)} fixes that order. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 1}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 2.}
+{\small\textsf{Mentimeter (Menti)}}\par
+Which statement correctly describes a?
+\par\medskip
+{\fontsize{9}{10.5}\selectfont
+\begin{verbatim}
+import numpy as np
+n = 2000
+p = 5
+
+X = np.random.normal(
+    loc=0,
+    scale=1,
+    size=(n, p)
+)
+
+a = np.ones((n, 1))
+b = np.zeros((n, 1))
+\end{verbatim}
+}
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} It creates a vector with shape (n,) \newline containing 2000 ones\quad\textit{Score: 0}
+\item{} It creates a matrix with shape \newline (1,n) containing 2000 ones\quad\textit{Score: 0}
+\item{} It creates a column vector with \newline shape (n,1) containing 2000 ones\quad\textit{Score: 0}
+\item{} It creates a 2000 \(\times\) 2000 matrix \newline of ones\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.2}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 3: \texttt{np.ones((n,1))} gives a \(2000\times1\) column, not a one-dimensional vector. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 2}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 3.}
+{\small\textsf{Mentimeter (Menti)}}\par
+Suppose we want to add an intercept column to X. Which expression produces \newline the correct shape?
+\par\medskip
+{\fontsize{9}{10.5}\selectfont
+\begin{verbatim}
+import numpy as np
+n = 2000
+p = 5
+
+X = np.random.normal(
+    loc=0,
+    scale=1,
+    size=(n, p)
+)
+
+a = np.ones((n, 1))
+b = np.zeros((n, 1))
+\end{verbatim}
+}
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} np.ones(n)\quad\textit{Score: 0}
+\item{} np.ones((n, 1))\quad\textit{Score: 0}
+\item{} np.ones((1, n))\quad\textit{Score: 0}
+\item{} np.ones((p, 1))\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.3}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 2: \texttt{np.ones((n,1))}. Concatenate with X along axis 1, giving \texttt{(2000,6)} if the original five columns are retained. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 3}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 4.}
+{\small\textsf{Mentimeter (Menti)}}\par
+Which pair of shapes is produced
+\par\medskip
+{\fontsize{9}{10.5}\selectfont
+\begin{verbatim}
+import numpy as np
+beta = np.linspace(0, p-1, p)
+
+beta_col = beta.reshape(p, 1)
+
+print(beta.shape)
+print(beta_col.shape)
+
+\end{verbatim}
+}
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} beta.shape = (5,1), \newline beta\_col.shape = (5,)\quad\textit{Score: 0}
+\item{} beta.shape = (5,), \newline beta\_col.shape = (5,1)\quad\textit{Score: 0}
+\item{} beta.shape = (1,5), \newline beta\_col.shape = (5,1)\quad\textit{Score: 0}
+\item{} beta.shape = (5,), \newline beta\_col.shape = (1,5)\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.4}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 2: beta has shape \texttt{(5,)} and beta\_col has shape \texttt{(5,1)}. Reshaping does not add a sixth value. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 4}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 5.}
+{\small\textsf{Mentimeter (Menti)}}\par
+Which statement about the following is correct?
+\par\medskip
+{\fontsize{9}{10.5}\selectfont
+\begin{verbatim}
+import numpy as np
+beta = np.linspace(0, p-1, p)
+
+beta_col = beta.reshape(p, 1)
+
+print(beta.shape)
+print(beta_col.shape)
+
+\end{verbatim}
+}
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} beta\_col contains different \newline values from beta because \newline reshape recalculates the \newline sequence\quad\textit{Score: 0}
+\item{} beta\_col has one more \newline observation than beta\quad\textit{Score: 0}
+\item{} beta\_col contains the same \newline values but changes their \newline arrangement to a column vector\quad\textit{Score: 0}
+\item{} reshape(-1,1) changes the number \newline of elements from 5 to 6\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.5}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 3: same five coefficients, rearranged into a column; no values are recalculated or observations created. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 5}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 6.}
+{\small\textsf{Mentimeter (Menti)}}\par
+What is the shape of y?
+\par\medskip
+{\fontsize{9}{10.5}\selectfont
+\begin{verbatim}
+n = 2000
+error = np.random.normal(
+    loc=0,
+    scale=1,
+    size=(n, 1)
+).flatten()
+
+y = np.matmul(X, beta) + error
+\end{verbatim}
+}
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} (2000, 1)\quad\textit{Score: 0}
+\item{} (5,)\quad\textit{Score: 0}
+\item{} (2000,)\quad\textit{Score: 0}
+\item{} (2000, 2000)\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.6}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 3: \(X\beta\), flattened error and y each have shape \texttt{(2000,)}. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 6}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 7.}
+{\small\textsf{Mentimeter (Menti)}}\par
+Now remove .flatten(),What is the most likely shape of y?
+\par\medskip
+{\fontsize{9}{10.5}\selectfont
+\begin{verbatim}
+n = 2000
+error = np.random.normal(
+    loc=0,
+    scale=1,
+    size=(n, 1)
+).flatten()
+
+y = np.matmul(X, beta) + error
+\end{verbatim}
+}
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} (2000,1)\quad\textit{Score: 0}
+\item{} (2000,)\quad\textit{Score: 0}
+\item{} (5,2000)\quad\textit{Score: 0}
+\item{} (2000,2000)\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.7}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 4: error is \texttt{(2000,1)}, while \(X\beta\) is \texttt{(2000,)}. Broadcasting makes y \texttt{(2000,2000)}; entry \(y_{ij}=\epsilon_i+(X\beta)_j\). This is a bug, not 2000 intended targets. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 7}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 8.}
+{\small\textsf{Mentimeter (Menti)}}\par
+What is the value of all three variables? dot\_ab, inner\_ab, matmul\_ab respectively
+\par\medskip
+{\fontsize{9}{10.5}\selectfont
+\begin{verbatim}
+a = np.arange(1, 4)
+b = np.arange(4, 7)
+
+dot_ab = np.dot(a, b)
+inner_ab = np.inner(a, b)
+matmul_ab = np.matmul(a, b)
+\end{verbatim}
+}
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} [4,10,18], [4,10,18], \newline [4,10,18]\quad\textit{Score: 0}
+\item{} 32,32,32\quad\textit{Score: 0}
+\item{} 21,15,32\quad\textit{Score: 0}
+\item{} 32, [4,10,18], 32\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.8}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 2: all three give \(1(4)+2(5)+3(6)=32\). Elementwise multiplication would instead give \([4,\allowbreak 10,\allowbreak 18]\). The poll uses \texttt{arange(1,4)} and \texttt{arange(4,7)}; the supplied cheatsheet has a different vector example. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 8}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 9.}
+{\small\textsf{Mentimeter (Menti)}}\par
+Now consider X.shape = (2000,5) and beta.shape=(5,)
+\par\medskip
+{\fontsize{9}{10.5}\selectfont
+\begin{verbatim}
+a = np.arange(1, 4)
+b = np.arange(4, 7)
+
+dot_ab = np.dot(a, b)
+inner_ab = np.inner(a, b)
+matmul_ab = np.matmul(a, b)
+\end{verbatim}
+}
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} np.dot(X, beta) and \newline np.inner(X,beta) must always \newline produce identical results\quad\textit{Score: 0}
+\item{} np.matmul(x,beta) is invalid \newline because beta in 1-dimensional\quad\textit{Score: 0}
+\item{} np.dot(X,beta) and \newline np.matmul(X,beta) produce a \newline result with shape (2000,)\quad\textit{Score: 0}
+\item{} np.matmul(X,beta) produces a \newline shape (5,2000) because NumPy \newline automatically transposes X.\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.9}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Options 1 and 3 are both correct for the stated shapes: dot equals inner, and dot/matmul give shape \texttt{(2000,)}. No automatic transpose occurs. The lowercase x in one distractor is also not the specified X. See the discrepancy derivation. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 9}
+
+
+\textbf{Poll 9 has multiple correct assertions.} For \(X:(2000,\allowbreak 5)\), \(\beta:(5,\allowbreak )\), both \texttt{dot} and \texttt{inner} compute \(\sum_jX_{ij}\beta_j\). Both match \texttt{matmul} and have shape \texttt{(2000,)}. Options 1 and 3 are true in the stated setting; the word ``always'' must stay restricted to these dimensions. This is not an official key. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 9}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 10.}
+{\small\textsf{Mentimeter (Menti)}}\par
+Which option gives the correct shapes? X.T, A, b
+\par\medskip
+{\fontsize{9}{10.5}\selectfont
+\begin{verbatim}
+X.shape
+# (2000,5)
+
+y.shape
+# (2000,)
+
+Xt = X.T
+
+A = Xt @ X
+b = Xt @ y
+\end{verbatim}
+}
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} (5,2000), (5,5), (5,)\quad\textit{Score: 0}
+\item{} (2000,5),\newline (2000,2000), (2000,)\quad\textit{Score: 0}
+\item{} (5,2000), (2000,2000),\newline (5,)\quad\textit{Score: 0}
+\item{} (5,2000), (5,2000), \newline (2000,)\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.10}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 1: \(X^\top:(5,\allowbreak 2000)\), \(A=X^\top X:(5,\allowbreak 5)\), \(b=X^\top y:(5,\allowbreak )\). Contract matching inner dimensions. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 10}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 11.}
+{\small\textsf{Mentimeter (Menti)}}\par
+A student changes,  A = X.T@X to A = X@X.T, what happens?
+\par\medskip
+{\fontsize{9}{10.5}\selectfont
+\begin{verbatim}
+X.shape
+# (2000,5)
+
+y.shape
+# (2000,)
+
+Xt = X.T
+
+A = Xt @ X
+b = Xt @ y
+\end{verbatim}
+}
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} The result remains (5,5) because \newline multiplication is commutative\quad\textit{Score: 0}
+\item{} The result becomes (2000,2000)\quad\textit{Score: 0}
+\item{} The operation becomes invalid \newline because X must be square\quad\textit{Score: 0}
+\item{} The result becomes (5,) because \newline X.T reduces one dimension\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.11}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 2: \(XX^\top:(2000,\allowbreak 2000)\), not \(X^\top X:(5,\allowbreak 5)\). Matrix multiplication is not commutative. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 11}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 12.}
+{\small\textsf{Mentimeter (Menti)}}\par
+What mathematical problem is np.linalg.solve solving here?
+\par\medskip
+{\fontsize{9}{10.5}\selectfont
+\begin{verbatim}
+betahat = np.linalg.solve(
+    X.T @ X,
+    X.T @ y
+)
+\end{verbatim}
+}
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} Xbetahat = y\quad\textit{Score: 0}
+\item{} (X.TX)betahat = X.Ty\quad\textit{Score: 0}
+\item{} X.TX = X.Tybetahat\quad\textit{Score: 0}
+\item{} betahat = \newline (X.TX)\textasciicircum{}-1X.Ty\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.12}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 2 states the actual system \((X^\top X)\hat\beta=X^\top y\). Option 4 is an equivalent algebraic solution formula only when invertible; it is not a description of forming an inverse inside \texttt{solve}. With noise, generally \(X\hat\beta\ne y\). \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 12}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 13.}
+{\small\textsf{Mentimeter (Menti)}}\par
+Which change would make the following code mathematically equivalent to the \newline original OLS calculation, assuming the matrix is invertible?
+\par\medskip
+{\fontsize{9}{10.5}\selectfont
+\begin{verbatim}
+betahat = np.linalg.solve(
+    X.T @ X,
+    X.T @ y
+)
+\end{verbatim}
+}
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} betahat = np.linalg.inv(X \newline @ X.T) @ X.T @ y\quad\textit{Score: 0}
+\item{} betahat = np.linalg.inv(X \newline @ X.T) @ X.T @ y\quad\textit{Score: 0}
+\item{} betahat = \newline np.linalg.inv(X.T) @ X @ y\quad\textit{Score: 0}
+\item{} betahat = X.T @ \newline np.linalg.inv(X) @ y\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.13}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+No offered expression is correct for the supplied rectangular design. Both first expressions use \(XX^\top\); the other two invert a rectangular matrix. The corrected comparison is \texttt{inv(X.T @ X) @ X.T @ y}, conditional on full column rank, not a replacement official option. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 13}
+
+
+\textbf{Poll 13 has no correct offered formula.} Render inspection confirms that the first two expressions use \(XX^\top\), not \(X^\top X\); the latter options invert rectangular X or \(X^\top\). Since \(\operatorname{rank}(XX^\top)\le5<2000\), \(XX^\top\) is singular here regardless of the question's invertibility proviso. Even a hypothetical \(2000\times2000\) inverse followed by \(X^\top:(5,\allowbreak 2000)\) has incompatible dimensions. The correct \emph{comparison}, not a replacement option, is \(\hat\beta=(X^\top X)^{-1}X^\top y\) when X has full column rank. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 13}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 14.}
+{\small\textsf{Mentimeter (Menti)}}\par
+What are the shapes of X @ beta, error, and y?
+\par\medskip
+{\fontsize{9}{10.5}\selectfont
+\begin{verbatim}
+X = np.random.normal(0, 1, size=(n,p))
+
+beta = np.linspace(0, p-1, p).reshape(p,1)
+
+error = np.random.normal(
+    0, 1, size=(n,1)
+)
+
+y = X @ beta + error
+
+\end{verbatim}
+}
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} (2000,), (2000,),\newline (2000,)\quad\textit{Score: 0}
+\item{} (2000,1), (2000,1),\newline (2000,1)\quad\textit{Score: 0}
+\item{} (5,1), (2000,1), (5,2000)\quad\textit{Score: 0}
+\item{} (2000,1), (2000,1), \newline (2000,2000)\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.14}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 2: \(X\beta:(2000,\allowbreak 1)\), error \texttt{(2000,1)}, and y \texttt{(2000,1)} because this screenshot explicitly reshapes beta to \texttt{(p,1)}. No unwanted broadcast occurs. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 14}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 15.}
+{\small\textsf{Mentimeter (Menti)}}\par
+Which statement gives the best overall interpretation of the code?
+\par\medskip
+{\fontsize{9}{10.5}\selectfont
+\begin{verbatim}
+n = 2000
+p = 5
+
+X = np.random.normal(
+    0, 1, size=(n,p)
+)
+
+beta = np.linspace(
+    0, p-1, p
+)
+
+error = np.random.normal(
+    0, 1, size=(n,1)
+).flatten()
+
+y = X @ beta + error
+
+betahat = np.linalg.solve(
+    X.T @ X,
+    X.T @ y
+)
+\end{verbatim}
+}
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} The code estimates the mean of y using a \newline randomly generated design matrix and \newline then normalises the coefficients.\quad\textit{Score: 0}
+\item{} The code generates synthetic observations \newline from a linear model with known coefficients \newline and random noise, then estimates the \newline coefficients using OLS.\quad\textit{Score: 0}
+\item{} The code generates random coefficients \newline and uses OLS to determine which \newline observations belong to each feature.\quad\textit{Score: 0}
+\item{} The code performs a matrix decomposition \newline of X, uses the resulting eigenvectors to \newline predict y, and stores them in betahat\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.15}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 2: simulate a linear model with known coefficients plus noise, then estimate its coefficients with OLS. The coefficients here are a fixed sequence, not a random clustering assignment. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 15}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 16.}
+{\small\textsf{Mentimeter (Menti)}}\par
+Suppose lst = [4,1,3,2], what happens when j= 0, and what is he list after this pass?
+\par\medskip
+{\fontsize{9}{10.5}\selectfont
+\begin{verbatim}
+def function(lst):
+    for i in range(len(lst)):
+        for j in range(len(lst)-1-i):
+            if lst[j] > lst[j+1]:
+                lst[j], lst[j+1] = lst[j+1], lst[j]
+            else:
+                pass
+    return lst
+\end{verbatim}
+}
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} [4,1,3,2]\quad\textit{Score: 0}
+\item{} [1,4,3,2]\quad\textit{Score: 0}
+\item{} [1,3,4,2]\quad\textit{Score: 0}
+\item{} ([2,3,1,4])\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.16}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+At \(j=0\), swap 4 and 1: \([1,\allowbreak 4,\allowbreak 3,\allowbreak 2]\), matching option 2. Continuing that pass gives \([1,\allowbreak 3,\allowbreak 4,\allowbreak 2]\), then \([1,\allowbreak 3,\allowbreak 2,\allowbreak 4]\). The wording conflates a comparison with a pass and none of the displayed lists is the completed pass; keep both interpretations. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 16}
+
+
+\textbf{Poll 16 conflates a comparison with a pass.} At \(j=0\), the first swap gives \([1,\allowbreak 4,\allowbreak 3,\allowbreak 2]\). The complete first pass gives \([1,\allowbreak 3,\allowbreak 2,\allowbreak 4]\), which is not the displayed final alternative \([2,\allowbreak 3,\allowbreak 1,\allowbreak 4]\). Both interpretations are retained. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 16}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 17.}
+{\small\textsf{Mentimeter (Menti)}}\par
+Suppose we have a sorted list = [1,2,3,4], what would happen if we run the \newline algorithm with this
+\par\medskip
+{\fontsize{9}{10.5}\selectfont
+\begin{verbatim}
+def function(lst):
+    for i in range(len(lst)):
+        for j in range(len(lst)-1-i):
+            if lst[j] > lst[j+1]:
+                lst[j], lst[j+1] = lst[j+1], lst[j]
+            else:
+                pass
+    return lst
+\end{verbatim}
+}
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} The algorithm immediately stops\quad\textit{Score: 0}
+\item{} Every pair is swapped\quad\textit{Score: 0}
+\item{} No swaps occur, but the \newline algorithm still performs its loops\quad\textit{Score: 0}
+\item{} The list becomes reversed\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.17}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 3 for the displayed unoptimised algorithm: no swaps, but both loops still run. Immediate termination would require an added swap-free-pass check. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 17}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 18.}
+{\small\textsf{Mentimeter (Menti)}}\par
+Note that the second loop is indexed as len(lst)-1-i. After the first pass, why do we \newline not need to consider the final element?
+\par\medskip
+{\fontsize{9}{10.5}\selectfont
+\begin{verbatim}
+def function(lst):
+    for i in range(len(lst)):
+        for j in range(len(lst)-1-i):
+            if lst[j] > lst[j+1]:
+                lst[j], lst[j+1] = lst[j+1], lst[j]
+            else:
+                pass
+    return lst
+\end{verbatim}
+}
+\textbf{Results}\par
+{\footnotesize Displayed response score: 0. The original option field is blank; this is not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.18}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Each first pass pushes the maximum to the last position; after i passes the last i positions are already final. The invariant justifies shrinking the next inner loop. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 18}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 19.}
+{\small\textsf{Mentimeter (Menti)}}\par
+For a list containing n elements, approximately how many comparisons take \newline place? Hence, deduce the time complexity of the algorithm.
+\par\medskip
+{\fontsize{9}{10.5}\selectfont
+\begin{verbatim}
+def function(lst):
+    for i in range(len(lst)):
+        for j in range(len(lst)-1-i):
+            if lst[j] > lst[j+1]:
+                lst[j], lst[j+1] = lst[j+1], lst[j]
+            else:
+                pass
+    return lst
+\end{verbatim}
+}
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} O(n)\quad\textit{Score: 0}
+\item{} O(log n)\quad\textit{Score: 0}
+\item{} O(n log n)\quad\textit{Score: 0}
+\item{} O(n\textasciicircum{}2)\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.19}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 4: \((n-1)+(n-2)+\cdots+1=n(n-1)/2\), hence \(\Theta(n^2)\) comparisons for the shown unoptimised version. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 19}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 20.}
+{\small\textsf{Mentimeter (Menti)}}\par
+What would happen if the second loop was indexed as range(len(lst)-2) instead?  \newline Would the time complexity change?
+\par\medskip
+{\fontsize{9}{10.5}\selectfont
+\begin{verbatim}
+def function(lst):
+    for i in range(len(lst)):
+        for j in range(len(lst)-1-i):
+            if lst[j] > lst[j+1]:
+                lst[j], lst[j+1] = lst[j+1], lst[j]
+            else:
+                pass
+    return lst
+\end{verbatim}
+}
+\textbf{Results}\par
+{\footnotesize Displayed response score: 0. The original option field is blank; this is not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.20}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Using the constant \texttt{range(n-2)} never compares the last pair, so it need not sort: \([2,\allowbreak 1]\) receives no comparisons and stays unsorted. For n at least 2 the loop performs \(n(n-2)\) comparisons and is still \(\Theta(n^2)\) for growing n; unchanged complexity does not imply correctness. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 20}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 21.}
+{\small\textsf{Mentimeter (Menti)}}\par
+The function average\_squared\_loss uses range(len(data)) but divides by \newline len(targets). If len(data)  != len(targets), what is the consqeuence
+\par\medskip
+{\fontsize{9}{10.5}\selectfont
+\begin{verbatim}
+predictions = [210, 180, 250]
+data = [200, 200, 240]
+def loss_function(predictions,data):
+    loss_fun = 0
+    for i in range(len(data)):
+        loss_fun += (predictions[i]-data[i])**2/len(data)
+    return loss_fun
+# print(loss_function(predictions,data))
+
+def average_squared_loss(predictions,targets):
+    loss = 0
+    for i in range(len(data)):
+        loss += (predictions[i]-targets[i])**2/len(targets)
+    return loss
+\end{verbatim}
+}
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} The function will raise an IndexError\quad\textit{Score: 0}
+\item{} The function will compute a weighted \newline average.\quad\textit{Score: 0}
+\item{} The function will silently produce an \newline incorrect loss because the loop and the \newline normalisation use different lengths.\quad\textit{Score: 0}
+\item{} The function will automatically truncate the \newline longer list.\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.21}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+No single option covers all mismatches. Targets shorter than the global data loop may cause \texttt{IndexError}; longer targets silently omit entries and divide by the wrong length. Both options 1 and 3 describe possible outcomes. Validate predictions/targets and remove the global data dependency. For the equal-length example, squared errors are \([100,\allowbreak 400,\allowbreak 100]\), MSE 200. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 21}
+
+
+\textbf{Poll 21 is not a single universal error case.} The shown function loops over a global \texttt{data}, indexes \texttt{predictions} and \texttt{targets}, but divides by \texttt{len(targets)}. Too-short inputs can raise \texttt{IndexError}; longer targets silently omit observations and misnormalise. An empty denominator with a nonempty loop can raise \texttt{ZeroDivisionError}; an empty loop can return zero without performing a division. Validate equal, nonzero input lengths and iterate over the function's arguments. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 21}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 22.}
+{\small\textsf{Mentimeter (Menti)}}\par
+The questions concerns empirical loss and expected loss. Which statement is \newline correct?
+\par\medskip
+{\fontsize{9}{10.5}\selectfont
+\begin{verbatim}
+predictions = [210, 180, 250]
+data = [200, 200, 240]
+def loss_function(predictions,data):
+    loss_fun = 0
+    for i in range(len(data)):
+        loss_fun += (predictions[i]-data[i])**2/len(data)
+    return loss_fun
+# print(loss_function(predictions,data))
+
+def average_squared_loss(predictions,targets):
+    loss = 0
+    for i in range(len(data)):
+        loss += (predictions[i]-targets[i])**2/len(targets)
+    return loss
+\end{verbatim}
+}
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} Empirical loss is the loss on unseen data; \newline expected loss is the loss on training data.\quad\textit{Score: 0}
+\item{} Empirical loss is the average loss on the \newline observed training data; expected loss is the \newline average loss over the true data-generating \newline distribution.\quad\textit{Score: 0}
+\item{} Empirical loss and expected loss are \newline always equal when the model is correctly \newline specified.\quad\textit{Score: 0}
+\item{} Expected loss can be computed exactly \newline from a finite training set without any \newline assumptions.\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.22}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 2 in this training context: observed-data mean loss versus an expectation over the true data-generating distribution. See the risk formulas; expected risk is not exactly known from a finite sample without assumptions. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 22}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 23.}
+{\small\textsf{Mentimeter (Menti)}}\par
+Why is minimising the expected loss (rather than the empirical loss) the \newline fundamental goal of supervised learning?
+\par\medskip
+{\fontsize{9}{10.5}\selectfont
+\begin{verbatim}
+predictions = [210, 180, 250]
+data = [200, 200, 240]
+def loss_function(predictions,data):
+    loss_fun = 0
+    for i in range(len(data)):
+        loss_fun += (predictions[i]-data[i])**2/len(data)
+    return loss_fun
+# print(loss_function(predictions,data))
+
+def average_squared_loss(predictions,targets):
+    loss = 0
+    for i in range(len(data)):
+        loss += (predictions[i]-targets[i])**2/len(targets)
+    return loss
+\end{verbatim}
+}
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} Because the expected loss is always \newline smaller than the empirical loss.\quad\textit{Score: 0}
+\item{} Because minimising the empirical loss can \newline lead to memorisation of noise, whereas the \newline expected loss measures true \newline generalisation to unseen data.\quad\textit{Score: 0}
+\item{} Because the expected loss can be \newline computed in closed form for all models.\quad\textit{Score: 0}
+\item{} Because the empirical loss is not \newline differentiable, so gradient descent cannot \newline be used.\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.23}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 2: memorisation can reduce training loss while expected loss measures new-data performance. Neither universal closed forms nor nondifferentiability justify the distinction. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 23}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 24.}
+{\small\textsf{Mentimeter (Menti)}}\par
+Which of the following best describes the relationship between empirical loss \newline and expected loss in a typical overfitting scenario?
+\par\medskip
+{\fontsize{9}{10.5}\selectfont
+\begin{verbatim}
+predictions = [210, 180, 250]
+data = [200, 200, 240]
+def loss_function(predictions,data):
+    loss_fun = 0
+    for i in range(len(data)):
+        loss_fun += (predictions[i]-data[i])**2/len(data)
+    return loss_fun
+# print(loss_function(predictions,data))
+
+def average_squared_loss(predictions,targets):
+    loss = 0
+    for i in range(len(data)):
+        loss += (predictions[i]-targets[i])**2/len(targets)
+    return loss
+\end{verbatim}
+}
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} Both are high;\quad\textit{Score: 0}
+\item{} Empirical loss is low but \newline expected loss is high;.\quad\textit{Score: 0}
+\item{} Both are low\quad\textit{Score: 0}
+\item{} Empirical loss is high but \newline expected loss is low\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.24}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 2: low training empirical loss but substantially higher population risk. This is a typical pattern, not an algebraic identity for every realised dataset. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 24}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 25.}
+{\small\textsf{Mentimeter (Menti)}}\par
+The question states that the expected loss "serves as a proxy for the model's \newline ability to generalise." What does this mean?
+\par\medskip
+{\fontsize{9}{10.5}\selectfont
+\begin{verbatim}
+predictions = [210, 180, 250]
+data = [200, 200, 240]
+def loss_function(predictions,data):
+    loss_fun = 0
+    for i in range(len(data)):
+        loss_fun += (predictions[i]-data[i])**2/len(data)
+    return loss_fun
+# print(loss_function(predictions,data))
+
+def average_squared_loss(predictions,targets):
+    loss = 0
+    for i in range(len(data)):
+        loss += (predictions[i]-targets[i])**2/len(targets)
+    return loss
+\end{verbatim}
+}
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} The expected loss is a theoretical quantity \newline that we cannot estimate in practice, so it is \newline useless.\quad\textit{Score: 0}
+\item{} Minimising the expected loss encourages \newline the model to capture the underlying \newline pattern rather than memorise the training \newline sample, leading to better perfor\quad\textit{Score: 0}
+\item{} The expected loss and the training loss are \newline identical when the model is linear.\quad\textit{Score: 0}
+\item{} The expected loss can only be minimised \newline by using a neural network.\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.25}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 2 is the closest: target population patterns rather than sample noise. Its final word is truncated in the source, so no missing wording is invented. Strictly, population risk defines the objective; independent test loss is a finite-sample proxy for it. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 25}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 26.}
+{\small\textsf{Mentimeter (Menti)}}\par
+Why is minimizing expected loss important in machine learning? How does it \newline relate to performance on new (unseen) data?
+\par\medskip
+{\fontsize{9}{10.5}\selectfont
+\begin{verbatim}
+predictions = [210, 180, 250]
+data = [200, 200, 240]
+def loss_function(predictions,data):
+    loss_fun = 0
+    for i in range(len(data)):
+        loss_fun += (predictions[i]-data[i])**2/len(data)
+    return loss_fun
+# print(loss_function(predictions,data))
+
+def average_squared_loss(predictions,targets):
+    loss = 0
+    for i in range(len(data)):
+        loss += (predictions[i]-targets[i])**2/len(targets)
+    return loss
+\end{verbatim}
+}
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.26}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Minimise \(E_{(X,\allowbreak Y)\sim P}\ell(f(X),\allowbreak Y)\) to improve performance on fresh observations from P, rather than just the fitted sample. Use separate validation for model choice and independent test data for evaluation; population shift limits the interpretation. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 26}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 27.}
+{\small\textsf{Mentimeter (Menti)}}\par
+What does np.random.multivariate\_normal(mu, sigma\_1, 1000) return?
+\par\medskip
+{\fontsize{9}{10.5}\selectfont
+\begin{verbatim}
+mu = np.array([0, 0])
+
+sigma_1 = np.array([[2, 0],
+                    [0, 1]])
+
+sigma_2 = np.array([[2, 0.9],
+                    [0.9, 1]])
+
+eigenvalues_1, eigenvectors_1 = np.linalg.eigh(sigma_1)
+eigenvalues_2, eigenvectors_2 = np.linalg.eigh(sigma_2)
+
+sample_mult_1 = np.random.multivariate_normal(mu, sigma_1, 1000)
+sample_mult_2 = np.random.multivariate_normal(mu, sigma_2, 1000)
+
+x1, y1 = sample_mult_1[:, 0], sample_mult_1[:, 1]
+x2, y2 = sample_mult_2[:, 0], sample_mult_2[:, 1]
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
+ax1.scatter(x1, y1, alpha=0.5)
+ax1.set_aspect('equal')
+ax2.scatter(x2, y2, alpha=0.5)
+ax2.set_aspect('equal')
+plt.show()
+\end{verbatim}
+}
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} A single 2-dimensional vector \newline drawn from a Gaussian with \newline mean mu and covariance sigma\_1\quad\textit{Score: 0}
+\item{} A 1000\(\times\)21000\(\times\)2 array where \newline each row is an independent draw \newline from N(\(\mu\),\(\Sigma\)1)N(\(\mu\),\(\Sigma\)1\quad\textit{Score: 0}
+\item{} A 2\(\times\)10002\(\times\)1000 array of \newline standard normal samples.\quad\textit{Score: 0}
+\item{} The eigenvalues and \newline eigenvectors of sigma\_1.\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.27}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 2, despite duplicated mathematical text in the rendered option: a \(1000\times2\) array, each row an independent \(N(\mu,\allowbreak \Sigma_1)\) draw. Coordinates within a row need not generally be independent; here the diagonal Gaussian covariance does make them independent. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 27}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 28.}
+{\small\textsf{Mentimeter (Menti)}}\par
+What are the eigenvalues of sigma\_1
+\par\medskip
+{\fontsize{9}{10.5}\selectfont
+\begin{verbatim}
+mu = np.array([0, 0])
+
+sigma_1 = np.array([[2, 0],
+                    [0, 1]])
+
+sigma_2 = np.array([[2, 0.9],
+                    [0.9, 1]])
+
+eigenvalues_1, eigenvectors_1 = np.linalg.eigh(sigma_1)
+eigenvalues_2, eigenvectors_2 = np.linalg.eigh(sigma_2)
+
+sample_mult_1 = np.random.multivariate_normal(mu, sigma_1, 1000)
+sample_mult_2 = np.random.multivariate_normal(mu, sigma_2, 1000)
+
+x1, y1 = sample_mult_1[:, 0], sample_mult_1[:, 1]
+x2, y2 = sample_mult_2[:, 0], sample_mult_2[:, 1]
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
+ax1.scatter(x1, y1, alpha=0.5)
+ax1.set_aspect('equal')
+ax2.scatter(x2, y2, alpha=0.5)
+ax2.set_aspect('equal')
+plt.show()
+\end{verbatim}
+}
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} 1 and 2\quad\textit{Score: 0}
+\item{} 0.5 and 1\quad\textit{Score: 0}
+\item{} 2 and 0.9\quad\textit{Score: 0}
+\item{} 0 and 1\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.28}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 1: 1 and 2 (order is immaterial). \texttt{eigh} returns them in ascending order with the corresponding eigenvectors in columns. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 28}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 29.}
+{\small\textsf{Mentimeter (Menti)}}\par
+The eigenvalues of sigma\_1 are 2 and 1. What does the eigenvalue 2 represent?
+\par\medskip
+{\fontsize{9}{10.5}\selectfont
+\begin{verbatim}
+mu = np.array([0, 0])
+
+sigma_1 = np.array([[2, 0],
+                    [0, 1]])
+
+sigma_2 = np.array([[2, 0.9],
+                    [0.9, 1]])
+
+eigenvalues_1, eigenvectors_1 = np.linalg.eigh(sigma_1)
+eigenvalues_2, eigenvectors_2 = np.linalg.eigh(sigma_2)
+
+sample_mult_1 = np.random.multivariate_normal(mu, sigma_1, 1000)
+sample_mult_2 = np.random.multivariate_normal(mu, sigma_2, 1000)
+
+x1, y1 = sample_mult_1[:, 0], sample_mult_1[:, 1]
+x2, y2 = sample_mult_2[:, 0], sample_mult_2[:, 1]
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
+ax1.scatter(x1, y1, alpha=0.5)
+ax1.set_aspect('equal')
+ax2.scatter(x2, y2, alpha=0.5)
+ax2.set_aspect('equal')
+plt.show()
+\end{verbatim}
+}
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} The data is tightly clustered \newline along the corresponding \newline eigenvector direction.\quad\textit{Score: 0}
+\item{} The data has high variance \newline (spread) along the corresponding \newline eigenvector direction.\quad\textit{Score: 0}
+\item{} The mean of the distribution is 2\quad\textit{Score: 0}
+\item{} The correlation between the two \newline variables is 2.\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.29}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 2: variance 2 along the corresponding eigenvector, not mean 2 or correlation 2. The directional standard deviation is \(\sqrt2\). \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 29}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 30.}
+{\small\textsf{Mentimeter (Menti)}}\par
+In sigma\_2, the off-diagonal entry is 0.9. What does this indicate?
+\par\medskip
+{\fontsize{9}{10.5}\selectfont
+\begin{verbatim}
+mu = np.array([0, 0])
+
+sigma_1 = np.array([[2, 0],
+                    [0, 1]])
+
+sigma_2 = np.array([[2, 0.9],
+                    [0.9, 1]])
+
+eigenvalues_1, eigenvectors_1 = np.linalg.eigh(sigma_1)
+eigenvalues_2, eigenvectors_2 = np.linalg.eigh(sigma_2)
+
+sample_mult_1 = np.random.multivariate_normal(mu, sigma_1, 1000)
+sample_mult_2 = np.random.multivariate_normal(mu, sigma_2, 1000)
+
+x1, y1 = sample_mult_1[:, 0], sample_mult_1[:, 1]
+x2, y2 = sample_mult_2[:, 0], sample_mult_2[:, 1]
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
+ax1.scatter(x1, y1, alpha=0.5)
+ax1.set_aspect('equal')
+ax2.scatter(x2, y2, alpha=0.5)
+ax2.set_aspect('equal')
+plt.show()
+\end{verbatim}
+}
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} The two variables are \newline uncorrelated.\quad\textit{Score: 0}
+\item{} There is a strong positive \newline correlation between the two \newline variables.\quad\textit{Score: 0}
+\item{} The variance of the second \newline variable is 0.9.\quad\textit{Score: 0}
+\item{} The mean of the distribution is 0.9.\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.30}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 2 is the closest qualitative choice: positive dependence. Precisely, the covariance is 0.9 and the correlation is \(0.9/\sqrt2\approx0.63640\), not 0.9. ``Strong has no universal numerical threshold. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 30}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 31.}
+{\small\textsf{Mentimeter (Menti)}}\par
+Which of the following best describes the difference between the two scatter \newline plots?
+\par\medskip
+\begin{center}
+\includegraphics[width=\linewidth]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-1-20261106-human-feedback/tutorial/figures/native-polls-scatter-pair.png}}
+\end{center}
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} Both plots show circular clouds with \newline no orientation.\quad\textit{Score: 0}
+\item{} The first plot shows an axis-aligned \newline ellipse; the second shows a tilted \newline ellipse due to the positive covariance.\quad\textit{Score: 0}
+\item{} Both plots show tilted ellipses.\quad\textit{Score: 0}
+\item{} The second plot shows a circular \newline cloud because the off-diagonal is \newline large.\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.31}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 2: first cloud axis-aligned, second tilted upward by positive covariance. The preserved plots use equal aspect ratios, which makes the spread comparison meaningful. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 31}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 32.}
+{\small\textsf{Mentimeter (Menti)}}\par
+In the first plot, the ellipse is wider along the x-axis than the y-axis. Why?
+\par\medskip
+\begin{center}
+\includegraphics[width=\linewidth]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-1-20261106-human-feedback/tutorial/figures/native-polls-scatter-pair.png}}
+\end{center}
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} Because the mean of X1X1 is \newline greater than the mean of X2X2.\quad\textit{Score: 0}
+\item{} Because the variance of X1X1 (2) \newline is larger than the variance of \newline X2X2 (1).\quad\textit{Score: 0}
+\item{} Because the covariance \newline between X1X1 and X2X2 is zero.\quad\textit{Score: 0}
+\item{} Because the sample size is 1000.\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.32}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 2: \(\operatorname{Var}(X_1)=2>1=\operatorname{Var}(X_2)\). Zero covariance explains axis alignment, not which direction is wider; different means would shift rather than widen the cloud. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 32}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 33.}
+{\small\textsf{Mentimeter (Menti)}}\par
+If you computed the empirical covariance matrix of sample\_mult\_2, which of \newline the following would you expect?
+\par\medskip
+{\fontsize{9}{10.5}\selectfont
+\begin{verbatim}
+mu = np.array([0, 0])
+
+sigma_1 = np.array([[2, 0],
+                    [0, 1]])
+
+sigma_2 = np.array([[2, 0.9],
+                    [0.9, 1]])
+
+eigenvalues_1, eigenvectors_1 = np.linalg.eigh(sigma_1)
+eigenvalues_2, eigenvectors_2 = np.linalg.eigh(sigma_2)
+
+sample_mult_1 = np.random.multivariate_normal(mu, sigma_1, 1000)
+sample_mult_2 = np.random.multivariate_normal(mu, sigma_2, 1000)
+
+x1, y1 = sample_mult_1[:, 0], sample_mult_1[:, 1]
+x2, y2 = sample_mult_2[:, 0], sample_mult_2[:, 1]
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
+ax1.scatter(x1, y1, alpha=0.5)
+ax1.set_aspect('equal')
+ax2.scatter(x2, y2, alpha=0.5)
+ax2.set_aspect('equal')
+plt.show()
+\end{verbatim}
+}
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} The diagonal entries would be near 0, \newline and the off-diagonal near 1\quad\textit{Score: 0}
+\item{} The empirical covariance would be \newline close to sigma\_2, with diagonal \newline entries near 2 and 1 and off-diagonal \newline near 0.9.\quad\textit{Score: 0}
+\item{} The empirical covariance would be \newline exactly equal to sigma\_1.\quad\textit{Score: 0}
+\item{} The empirical covariance would be \newline the identity matrix.\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.33}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 2: diagonal entries fluctuate around 2 and 1 and the off-diagonal around 0.9. Use \texttt{rowvar=False} for sample rows; a finite sample is not required to reproduce the exact matrix. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 33}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 34.}
+{\small\textsf{Mentimeter (Menti)}}\par
+Which probability is the question asking you to calculate?
+\par\medskip
+{\fontsize{9}{10.2}\selectfont
+\textbf{2.8\quad Conditional Probability (Diagnostic Testing)}
+
+A medical test for a rare disease is 99\% accurate. The disease affects only 0.1\% of the
+population.
+
+You are given:
+\begin{itemize}[nosep]
+\item $P(\text{Positive}\mid\text{Has Disease})=0.99$ (Sensitivity)
+\item $P(\text{Negative}\mid\text{No Disease})=0.99$ (Specificity)
+\item $P(\text{Has Disease})=0.001$
+\end{itemize}
+\textbf{Question:} If someone tests positive, what is the probability they actually have the
+disease?
+
+\textbf{Reminder:} Conditional probability is calculated using:
+\[P(A\mid B)=\frac{P(A\cap B)}{P(B)}\]
+\textbf{Steps to Follow:}
+\begin{enumerate}[nosep]
+\item Let:
+\begin{itemize}[nosep]
+\item Has Disease: the event that a person has the disease
+\item Positive: the event that they test positive
+\end{itemize}
+\item You are asked to compute $P(\text{Has Disease}\mid\text{Positive})$
+\item Think through:
+\begin{itemize}[nosep]
+\item What is $P(\text{Has Disease}\cap\text{Positive})$?
+\item Use the law of total probability to calculate $P(\text{Positive})$?
+\item Is the result close to 0.99, 0.5, or much lower?
+\end{itemize}
+\end{enumerate}
+\textbf{Bonus:}
+\begin{itemize}[nosep]
+\item Why might this result be surprising despite the test being 99\% accurate?
+\item What does this teach us about interpreting results for rare events?
+\end{itemize}
+}\par\medskip
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} P(Positive\(\mid\)Disease)\quad\textit{Score: 0}
+\item{} P(Disease\(\mid\)Positive)\quad\textit{Score: 0}
+\item{} P(Disease\(\mid\)Negative)\quad\textit{Score: 0}
+\item{} P(Positive\(\mid\)No~Disease\newline )\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.34}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 2: \(P(D\mid+)\), disease given a positive test. Sensitivity is the reverse conditional. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 34}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 35.}
+{\small\textsf{Mentimeter (Menti)}}\par
+What does the 99\% specificity tell us?
+\par\medskip
+{\fontsize{9}{10.2}\selectfont
+\textbf{2.8\quad Conditional Probability (Diagnostic Testing)}
+
+A medical test for a rare disease is 99\% accurate. The disease affects only 0.1\% of the
+population.
+
+You are given:
+\begin{itemize}[nosep]
+\item $P(\text{Positive}\mid\text{Has Disease})=0.99$ (Sensitivity)
+\item $P(\text{Negative}\mid\text{No Disease})=0.99$ (Specificity)
+\item $P(\text{Has Disease})=0.001$
+\end{itemize}
+\textbf{Question:} If someone tests positive, what is the probability they actually have the
+disease?
+
+\textbf{Reminder:} Conditional probability is calculated using:
+\[P(A\mid B)=\frac{P(A\cap B)}{P(B)}\]
+\textbf{Steps to Follow:}
+\begin{enumerate}[nosep]
+\item Let:
+\begin{itemize}[nosep]
+\item Has Disease: the event that a person has the disease
+\item Positive: the event that they test positive
+\end{itemize}
+\item You are asked to compute $P(\text{Has Disease}\mid\text{Positive})$
+\item Think through:
+\begin{itemize}[nosep]
+\item What is $P(\text{Has Disease}\cap\text{Positive})$?
+\item Use the law of total probability to calculate $P(\text{Positive})$?
+\item Is the result close to 0.99, 0.5, or much lower?
+\end{itemize}
+\end{enumerate}
+\textbf{Bonus:}
+\begin{itemize}[nosep]
+\item Why might this result be surprising despite the test being 99\% accurate?
+\item What does this teach us about interpreting results for rare events?
+\end{itemize}
+}\par\medskip
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} P(Disease\(\mid\)Positive)=0\newline .99\quad\textit{Score: 0}
+\item{} P(Positive\(\mid\)Disease)=0\newline .99\quad\textit{Score: 0}
+\item{} P(Negative\(\mid\)No~Diseas\newline e)=0.99\quad\textit{Score: 0}
+\item{} P(No~Disease\(\mid\)Negativ\newline e)=0.99\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.35}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 3: \(P(-\mid D^c)=0.99\). Its complement is the false-positive rate \(P(+\mid D^c)=0.01\), not the probability of disease after a positive result. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 35}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 36.}
+{\small\textsf{Mentimeter (Menti)}}\par
+Which group can generate false-positive results?
+\par\medskip
+{\fontsize{9}{10.2}\selectfont
+\textbf{2.8\quad Conditional Probability (Diagnostic Testing)}
+
+A medical test for a rare disease is 99\% accurate. The disease affects only 0.1\% of the
+population.
+
+You are given:
+\begin{itemize}[nosep]
+\item $P(\text{Positive}\mid\text{Has Disease})=0.99$ (Sensitivity)
+\item $P(\text{Negative}\mid\text{No Disease})=0.99$ (Specificity)
+\item $P(\text{Has Disease})=0.001$
+\end{itemize}
+\textbf{Question:} If someone tests positive, what is the probability they actually have the
+disease?
+
+\textbf{Reminder:} Conditional probability is calculated using:
+\[P(A\mid B)=\frac{P(A\cap B)}{P(B)}\]
+\textbf{Steps to Follow:}
+\begin{enumerate}[nosep]
+\item Let:
+\begin{itemize}[nosep]
+\item Has Disease: the event that a person has the disease
+\item Positive: the event that they test positive
+\end{itemize}
+\item You are asked to compute $P(\text{Has Disease}\mid\text{Positive})$
+\item Think through:
+\begin{itemize}[nosep]
+\item What is $P(\text{Has Disease}\cap\text{Positive})$?
+\item Use the law of total probability to calculate $P(\text{Positive})$?
+\item Is the result close to 0.99, 0.5, or much lower?
+\end{itemize}
+\end{enumerate}
+\textbf{Bonus:}
+\begin{itemize}[nosep]
+\item Why might this result be surprising despite the test being 99\% accurate?
+\item What does this teach us about interpreting results for rare events?
+\end{itemize}
+}\par\medskip
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} Only people who \newline have the disease\quad\textit{Score: 0}
+\item{} Only people who test \newline negative\quad\textit{Score: 0}
+\item{} People who do not \newline have the disease\quad\textit{Score: 0}
+\item{} Nobody, because the \newline test is 99\% accurate\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.36}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 3: people without disease who test positive. A diseased person testing positive is a true positive. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 36}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 37.}
+{\small\textsf{Mentimeter (Menti)}}\par
+Why does the disease prevalence of 0.1\% matter?
+\par\medskip
+{\fontsize{9}{10.2}\selectfont
+\textbf{2.8\quad Conditional Probability (Diagnostic Testing)}
+
+A medical test for a rare disease is 99\% accurate. The disease affects only 0.1\% of the
+population.
+
+You are given:
+\begin{itemize}[nosep]
+\item $P(\text{Positive}\mid\text{Has Disease})=0.99$ (Sensitivity)
+\item $P(\text{Negative}\mid\text{No Disease})=0.99$ (Specificity)
+\item $P(\text{Has Disease})=0.001$
+\end{itemize}
+\textbf{Question:} If someone tests positive, what is the probability they actually have the
+disease?
+
+\textbf{Reminder:} Conditional probability is calculated using:
+\[P(A\mid B)=\frac{P(A\cap B)}{P(B)}\]
+\textbf{Steps to Follow:}
+\begin{enumerate}[nosep]
+\item Let:
+\begin{itemize}[nosep]
+\item Has Disease: the event that a person has the disease
+\item Positive: the event that they test positive
+\end{itemize}
+\item You are asked to compute $P(\text{Has Disease}\mid\text{Positive})$
+\item Think through:
+\begin{itemize}[nosep]
+\item What is $P(\text{Has Disease}\cap\text{Positive})$?
+\item Use the law of total probability to calculate $P(\text{Positive})$?
+\item Is the result close to 0.99, 0.5, or much lower?
+\end{itemize}
+\end{enumerate}
+\textbf{Bonus:}
+\begin{itemize}[nosep]
+\item Why might this result be surprising despite the test being 99\% accurate?
+\item What does this teach us about interpreting results for rare events?
+\end{itemize}
+}\par\medskip
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} It determines the sensitivity of the \newline test\quad\textit{Score: 0}
+\item{} It determines the specificity of \newline the test\quad\textit{Score: 0}
+\item{} It tells us how common the \newline disease is before seeing the test \newline result\quad\textit{Score: 0}
+\item{} It tells us the probability that a \newline positive test is correct\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.37}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 3: the prior probability of disease before seeing the result, \(P(D)=0.001\); it does not determine sensitivity or specificity. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 37}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 38.}
+{\small\textsf{Mentimeter (Menti)}}\par
+Suppose we test 100,000 people. Approximately how many actually have the \newline disease?
+\par\medskip
+{\fontsize{9}{10.2}\selectfont
+\textbf{2.8\quad Conditional Probability (Diagnostic Testing)}
+
+A medical test for a rare disease is 99\% accurate. The disease affects only 0.1\% of the
+population.
+
+You are given:
+\begin{itemize}[nosep]
+\item $P(\text{Positive}\mid\text{Has Disease})=0.99$ (Sensitivity)
+\item $P(\text{Negative}\mid\text{No Disease})=0.99$ (Specificity)
+\item $P(\text{Has Disease})=0.001$
+\end{itemize}
+\textbf{Question:} If someone tests positive, what is the probability they actually have the
+disease?
+
+\textbf{Reminder:} Conditional probability is calculated using:
+\[P(A\mid B)=\frac{P(A\cap B)}{P(B)}\]
+\textbf{Steps to Follow:}
+\begin{enumerate}[nosep]
+\item Let:
+\begin{itemize}[nosep]
+\item Has Disease: the event that a person has the disease
+\item Positive: the event that they test positive
+\end{itemize}
+\item You are asked to compute $P(\text{Has Disease}\mid\text{Positive})$
+\item Think through:
+\begin{itemize}[nosep]
+\item What is $P(\text{Has Disease}\cap\text{Positive})$?
+\item Use the law of total probability to calculate $P(\text{Positive})$?
+\item Is the result close to 0.99, 0.5, or much lower?
+\end{itemize}
+\end{enumerate}
+\textbf{Bonus:}
+\begin{itemize}[nosep]
+\item Why might this result be surprising despite the test being 99\% accurate?
+\item What does this teach us about interpreting results for rare events?
+\end{itemize}
+}\par\medskip
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} 10\quad\textit{Score: 0}
+\item{} 100\quad\textit{Score: 0}
+\item{} 1000\quad\textit{Score: 0}
+\item{} 10000\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.38}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 2: expect \(100000(0.001)=100\) people with disease, leaving 99,900 without. Counts are expectations under the stated prevalence. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 38}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 39.}
+{\small\textsf{Mentimeter (Menti)}}\par
+Of the 99,900 people without the disease, approximately how many will test \newline positive if specificity is 99\%?
+\par\medskip
+{\fontsize{9}{10.2}\selectfont
+\textbf{2.8\quad Conditional Probability (Diagnostic Testing)}
+
+A medical test for a rare disease is 99\% accurate. The disease affects only 0.1\% of the
+population.
+
+You are given:
+\begin{itemize}[nosep]
+\item $P(\text{Positive}\mid\text{Has Disease})=0.99$ (Sensitivity)
+\item $P(\text{Negative}\mid\text{No Disease})=0.99$ (Specificity)
+\item $P(\text{Has Disease})=0.001$
+\end{itemize}
+\textbf{Question:} If someone tests positive, what is the probability they actually have the
+disease?
+
+\textbf{Reminder:} Conditional probability is calculated using:
+\[P(A\mid B)=\frac{P(A\cap B)}{P(B)}\]
+\textbf{Steps to Follow:}
+\begin{enumerate}[nosep]
+\item Let:
+\begin{itemize}[nosep]
+\item Has Disease: the event that a person has the disease
+\item Positive: the event that they test positive
+\end{itemize}
+\item You are asked to compute $P(\text{Has Disease}\mid\text{Positive})$
+\item Think through:
+\begin{itemize}[nosep]
+\item What is $P(\text{Has Disease}\cap\text{Positive})$?
+\item Use the law of total probability to calculate $P(\text{Positive})$?
+\item Is the result close to 0.99, 0.5, or much lower?
+\end{itemize}
+\end{enumerate}
+\textbf{Bonus:}
+\begin{itemize}[nosep]
+\item Why might this result be surprising despite the test being 99\% accurate?
+\item What does this teach us about interpreting results for rare events?
+\end{itemize}
+}\par\medskip
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} 9990\quad\textit{Score: 0}
+\item{} 999\quad\textit{Score: 0}
+\item{} 99\quad\textit{Score: 0}
+\item{} 99.9\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.39}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 2: expect \(99900(1-0.99)=999\) false positives. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 39}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 40.}
+{\small\textsf{Mentimeter (Menti)}}\par
+Based on the previous questions, which statement is correct?
+\par\medskip
+{\fontsize{9}{10.2}\selectfont
+\textbf{2.8\quad Conditional Probability (Diagnostic Testing)}
+
+A medical test for a rare disease is 99\% accurate. The disease affects only 0.1\% of the
+population.
+
+You are given:
+\begin{itemize}[nosep]
+\item $P(\text{Positive}\mid\text{Has Disease})=0.99$ (Sensitivity)
+\item $P(\text{Negative}\mid\text{No Disease})=0.99$ (Specificity)
+\item $P(\text{Has Disease})=0.001$
+\end{itemize}
+\textbf{Question:} If someone tests positive, what is the probability they actually have the
+disease?
+
+\textbf{Reminder:} Conditional probability is calculated using:
+\[P(A\mid B)=\frac{P(A\cap B)}{P(B)}\]
+\textbf{Steps to Follow:}
+\begin{enumerate}[nosep]
+\item Let:
+\begin{itemize}[nosep]
+\item Has Disease: the event that a person has the disease
+\item Positive: the event that they test positive
+\end{itemize}
+\item You are asked to compute $P(\text{Has Disease}\mid\text{Positive})$
+\item Think through:
+\begin{itemize}[nosep]
+\item What is $P(\text{Has Disease}\cap\text{Positive})$?
+\item Use the law of total probability to calculate $P(\text{Positive})$?
+\item Is the result close to 0.99, 0.5, or much lower?
+\end{itemize}
+\end{enumerate}
+\textbf{Bonus:}
+\begin{itemize}[nosep]
+\item Why might this result be surprising despite the test being 99\% accurate?
+\item What does this teach us about interpreting results for rare events?
+\end{itemize}
+}\par\medskip
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} There will be more true positives \newline than false positives\quad\textit{Score: 0}
+\item{} There will be roughly 99 true \newline positives and 999 false positives\quad\textit{Score: 0}
+\item{} Almost everyone who tests \newline positive will have the disease\quad\textit{Score: 0}
+\item{} Because sensitivity is 99\%, \newline approximately 99\% of positive \newline tests indicate disease\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.40}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 2: expect 99 true positives and 999 false positives, so positive predictive probability is \(99/1098\approx9.0164\%\), not 99\%. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 40}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 41.}
+{\small\textsf{Mentimeter (Menti)}}\par
+Which piece of information is most responsible for making the probability of \newline disease given a positive test much lower than 99\%?
+\par\medskip
+{\fontsize{9}{10.2}\selectfont
+\textbf{2.8\quad Conditional Probability (Diagnostic Testing)}
+
+A medical test for a rare disease is 99\% accurate. The disease affects only 0.1\% of the
+population.
+
+You are given:
+\begin{itemize}[nosep]
+\item $P(\text{Positive}\mid\text{Has Disease})=0.99$ (Sensitivity)
+\item $P(\text{Negative}\mid\text{No Disease})=0.99$ (Specificity)
+\item $P(\text{Has Disease})=0.001$
+\end{itemize}
+\textbf{Question:} If someone tests positive, what is the probability they actually have the
+disease?
+
+\textbf{Reminder:} Conditional probability is calculated using:
+\[P(A\mid B)=\frac{P(A\cap B)}{P(B)}\]
+\textbf{Steps to Follow:}
+\begin{enumerate}[nosep]
+\item Let:
+\begin{itemize}[nosep]
+\item Has Disease: the event that a person has the disease
+\item Positive: the event that they test positive
+\end{itemize}
+\item You are asked to compute $P(\text{Has Disease}\mid\text{Positive})$
+\item Think through:
+\begin{itemize}[nosep]
+\item What is $P(\text{Has Disease}\cap\text{Positive})$?
+\item Use the law of total probability to calculate $P(\text{Positive})$?
+\item Is the result close to 0.99, 0.5, or much lower?
+\end{itemize}
+\end{enumerate}
+\textbf{Bonus:}
+\begin{itemize}[nosep]
+\item Why might this result be surprising despite the test being 99\% accurate?
+\item What does this teach us about interpreting results for rare events?
+\end{itemize}
+}\par\medskip
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} The sensitivity being \newline 99\%\quad\textit{Score: 0}
+\item{} The specificity being \newline 99\%\quad\textit{Score: 0}
+\item{} The disease being \newline rare\quad\textit{Score: 0}
+\item{} The fact that the test \newline result is positive\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.41}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 3 is the intended comparative explanation: rarity creates many more disease-free people. A nonzero false-positive rate is also essential; at perfect specificity the base-rate effect would not generate false positives. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 41}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 42.}
+{\small\textsf{Mentimeter (Menti)}}\par
+Two diseases have the same test sensitivity and specificity. Disease A affects \newline 0.1\% of the population; Disease B affects 10\%. Which statement is corre
+\par\medskip
+{\fontsize{9}{10.2}\selectfont
+\textbf{2.8\quad Conditional Probability (Diagnostic Testing)}
+
+A medical test for a rare disease is 99\% accurate. The disease affects only 0.1\% of the
+population.
+
+You are given:
+\begin{itemize}[nosep]
+\item $P(\text{Positive}\mid\text{Has Disease})=0.99$ (Sensitivity)
+\item $P(\text{Negative}\mid\text{No Disease})=0.99$ (Specificity)
+\item $P(\text{Has Disease})=0.001$
+\end{itemize}
+\textbf{Question:} If someone tests positive, what is the probability they actually have the
+disease?
+
+\textbf{Reminder:} Conditional probability is calculated using:
+\[P(A\mid B)=\frac{P(A\cap B)}{P(B)}\]
+\textbf{Steps to Follow:}
+\begin{enumerate}[nosep]
+\item Let:
+\begin{itemize}[nosep]
+\item Has Disease: the event that a person has the disease
+\item Positive: the event that they test positive
+\end{itemize}
+\item You are asked to compute $P(\text{Has Disease}\mid\text{Positive})$
+\item Think through:
+\begin{itemize}[nosep]
+\item What is $P(\text{Has Disease}\cap\text{Positive})$?
+\item Use the law of total probability to calculate $P(\text{Positive})$?
+\item Is the result close to 0.99, 0.5, or much lower?
+\end{itemize}
+\end{enumerate}
+\textbf{Bonus:}
+\begin{itemize}[nosep]
+\item Why might this result be surprising despite the test being 99\% accurate?
+\item What does this teach us about interpreting results for rare events?
+\end{itemize}
+}\par\medskip
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} The positive predictive \newline probability must be the same for \newline both diseases\quad\textit{Score: 0}
+\item{} The rarer disease will generally \newline have a lower P(Disease\(\mid\)Positive)\quad\textit{Score: 0}
+\item{} The rarer disease will have higher \newline sensitivity\quad\textit{Score: 0}
+\item{} Prevalence has no effect on \newline conditional probability\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.42}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 2: with the same nondegenerate test, the rarer disease has lower positive predictive probability. At prevalence 0.001 it is 0.09016; at prevalence 0.1, \(0.099/(0.099+0.009)=0.91667\). Sensitivity and specificity remain unchanged. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 42}
+\clearpage
+\paragraph{Tutorial 1 poll, original PDF page 43.}
+{\small\textsf{Mentimeter (Menti)}}\par
+Suppose the prevalence of the disease increases while sensitivity and specificity \newline remain unchanged. What generally happens to P(Disease\(\mid\)Positive)?
+\par\medskip
+{\fontsize{9}{10.2}\selectfont
+\textbf{2.8\quad Conditional Probability (Diagnostic Testing)}
+
+A medical test for a rare disease is 99\% accurate. The disease affects only 0.1\% of the
+population.
+
+You are given:
+\begin{itemize}[nosep]
+\item $P(\text{Positive}\mid\text{Has Disease})=0.99$ (Sensitivity)
+\item $P(\text{Negative}\mid\text{No Disease})=0.99$ (Specificity)
+\item $P(\text{Has Disease})=0.001$
+\end{itemize}
+\textbf{Question:} If someone tests positive, what is the probability they actually have the
+disease?
+
+\textbf{Reminder:} Conditional probability is calculated using:
+\[P(A\mid B)=\frac{P(A\cap B)}{P(B)}\]
+\textbf{Steps to Follow:}
+\begin{enumerate}[nosep]
+\item Let:
+\begin{itemize}[nosep]
+\item Has Disease: the event that a person has the disease
+\item Positive: the event that they test positive
+\end{itemize}
+\item You are asked to compute $P(\text{Has Disease}\mid\text{Positive})$
+\item Think through:
+\begin{itemize}[nosep]
+\item What is $P(\text{Has Disease}\cap\text{Positive})$?
+\item Use the law of total probability to calculate $P(\text{Positive})$?
+\item Is the result close to 0.99, 0.5, or much lower?
+\end{itemize}
+\end{enumerate}
+\textbf{Bonus:}
+\begin{itemize}[nosep]
+\item Why might this result be surprising despite the test being 99\% accurate?
+\item What does this teach us about interpreting results for rare events?
+\end{itemize}
+}\par\medskip
+\textbf{Results}\par
+\textbf{Options (original left-to-right order).}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=2pt,parsep=0pt]
+\item{} It decreases\quad\textit{Score: 0}
+\item{} It stays exactly the \newline same\quad\textit{Score: 0}
+\item{} It increases\quad\textit{Score: 0}
+\item{} It becomes equal to \newline sensitivity\quad\textit{Score: 0}
+\end{enumerate}
+{\footnotesize Scores reproduce the displayed poll results; they are not an answer key.}\par
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF p.43}
+
+\par\medskip
+\paragraph{Worked practice answer --- not an official solution.}
+Option 3: positive predictive probability increases for fixed positive sensitivity s and false-positive rate q. With \(g(\pi)=s\pi/[s\pi+q(1-\pi)]\), \(g^{\prime}(\pi)=sq/[q+(s-q)\pi]^2>0\) when \(s,\allowbreak q>0\). Perfect specificity is a boundary case where defined PPV is already 1. \sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf}}{physical PDF pp. 43}
+\end{document}

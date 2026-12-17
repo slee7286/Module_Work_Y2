@@ -1,0 +1,327 @@
+=== PHYSICAL PDF PAGE 1 ===
+Solution to Problem Set 2
+Machine Learning
+EFDS 2025
+Jonas Lieber∗& Rishindra Melanathuru
+Discussed in week 3
+Solution 1.
+1. To minimize the expected 0–1 loss, we predict the label with the larger conditional probability.
+Since 0.7 > 0.3, we predict
+ˆy = 1,
+i.e., “no default”.
+2. We still make the same prediction. We should have much less confidence in it (in the sense
+that we only expect it to be true just a tiny bit more than 50% compared to a comparably
+comfortable 70%).
+3. When giving credit, the profit one makes from a repaid loan is (typically much) lower than
+the value of the loan.
+• Missing a true defaulter may result in a loss of the entire loan amount.
+• Rejecting a non-defaulter “only” costs the lost business of giving a loan.
+The 0–1 loss treats these outcomes as equally bad, which fails to reflect the true cost structure.
+4. We can use an asymmetric cost-sensitive loss. Let the loss matrix be:
+Y = 1 (truth)
+Y = 0 (truth)
+predict 1
+0
+b
+predict 0
+a
+0
+Here:
+• a is the cost of predicting “default” when the truth is “no default”.
+• b is the cost of predicting “no default” when the truth is “default”.
+We could set b = 200000, the average value of a mortage loan in the UK and a = 20000 in
+lost gains when classifying a lender who could repay as “default”. It would be equivalent to
+set a = 1 and b = 10. We’ll continue with these values.
+∗Department of Economics & Public Policy, Imperial College London. j.lieber@imperial.ac.uk
+1
+
+
+=== PHYSICAL PDF PAGE 2 ===
+5. The expected loss for fixed X = x from predicting 1 in this case will be
+0.7 ∗0 + 0.3 ∗b = 3.
+In contrast, the expected loss for fixed X = x from predicting 0 in this case will be
+0.7 ∗a + 0.3 ∗0 = 0.7.
+Now, it is better to predict “default” (i.e., not approve the loan). Thus, the Bayes classifier
+is not optimal for this altered loss function.
+6. Let p = 0.7. The conditional expected loss for each possible prediction is:
+L(1) = E[ℓ(1, Y ) | X = x] = (1 −p)b,
+L(0) = E[ℓ(0, Y ) | X = x] = pa.
+To minimize the conditional expected loss, we choose the prediction with the smaller expected
+loss:
+L(1) ≤L(0)
+⇐⇒
+(1 −p)b ≤pa.
+Rearranging gives the optimal decision rule:
+p ≥
+b
+a + b
+⇒
+ˆY = 1,
+p <
+b
+a + b
+⇒
+ˆY = 0.
+This is the Bayes classifier for the asymmetric loss. It predicts “no default” only when the
+posterior probability of repayment exceeds the cost-adjusted threshold
+b
+a+b.
+Proof of optimality.
+For any deterministic decision rule d(x) ∈{0, 1}, the conditional risk (expected loss given
+X = x) is
+R(d(x)) =
+(
+(1 −p)b,
+d(x) = 1,
+pa,
+d(x) = 0.
+Since there are only two possible actions, the minimal achievable conditional risk is
+R∗(x) = min{pa, (1 −p)b}.
+The rule that achieves this minimum is exactly
+d∗(x) =
+(
+1,
+p ≥
+b
+a+b,
+0,
+p <
+b
+a+b.
+Therefore, d∗minimizes the conditional expected loss pointwise for each x, and hence min-
+imizes the overall expected loss. By definition, d∗is the optimal (Bayes) classifier for this
+loss function.
+2
+
+
+=== PHYSICAL PDF PAGE 3 ===
+Solution 2.
+1. Marginals:
+X = 1
+X = 2
+X = 3
+PY (y)
+Y = 0
+0.1
+0.1
+0.2
+0.4
+Y = 1
+0.1
+0.3
+0.2
+0.6
+PX(x)
+0.2
+0.4
+0.4
+1.0
+2. Conditionals PY |X(y | x) = P(X = x, Y = y)
+PX(x)
+:
+x = 1
+x = 2
+x = 3
+P(Y = 0 | X = x)
+0.1
+0.2 = 0.5
+0.1
+0.4 = 0.25
+0.2
+0.4 = 0.5
+P(Y = 1 | X = x)
+0.1
+0.2 = 0.5
+0.3
+0.4 = 0.75
+0.2
+0.4 = 0.5
+3. Conditional expectations (since Y ∈{0, 1}, E[Y | Xx] = P(Y = 1 | X = x)):
+E[Y | X = 1] = 0.5,
+E[Y | X = 2] = 0.75,
+E[Y | X = 3] = 0.5.
+Interpretation: these are the optimal (MSE) predictions of Y given X — i.e. the predicted
+probability that Y = 1 for each x.
+4. Using the definition of the expectation, we compute
+E[E[Y | X]] =
+X
+x
+E[Y | X = x] PX(x) = 0.5 · 0.2 + 0.75 · 0.4 + 0.5 · 0.4 = 0.6.
+We can also directly compute
+E[Y ] = 0 · 0.4 + 1 · 0.6 = 0.6.
+Thus E[E[Y | X]] = E[Y ], as expected by the Law of Iterated Expectation.
+3
+
+
+=== PHYSICAL PDF PAGE 4 ===
+Solution 3.
+Question 1 and 2
+See below for how to draw uniformly distributed (pseudo-) random variables. Running this code
+several times will yield different (in fact, approximately independent) results. One can force repro-
+ducibility of the draws by setting a seed. This can be achieved by uncommenting the command
+np.random.seed(1). For the plot, note that it is good practice to include a title and labels for
+both axes.
+import numpy as np
+import
+matplotlib . pyplot as
+plt
+# np . random . seed (1)
+draws = np . random . uniform ( low = 0 , high = 1 ,
+s i z e = 50)
+plt . h i s t ( draws )
+plt . t i t l e (” Histogram
+of 50 U[ 0 , 1 ] Draws”)
+plt . xlabel (” Value ”)
+plt . ylabel (” Frequency ”)
+plt . show ()
+Question 3
+Because F is strictly increasing, it is invertible. In particular, F −1(U) ≤t if and only if U ≤F(t).
+Thus, we have
+P[F −1(U) ≤t] = P[U ≤F(t)] = F(t),
+(1)
+where in the last equation, we use the cdf of the Uniform distribution.
+4
+
+
+=== PHYSICAL PDF PAGE 5 ===
+Question 4
+We just apply the inverse of the normal cdf to get a normal. Here, we use norm from scipy. An
+alternative would be statistics which has the function statistics.NormalDist().inv cdf(0.95).
+import numpy as np
+import
+matplotlib . pyplot as
+plt
+from scipy . s t a t s
+import norm
+# np . random . seed (1)
+uniform draws = np . random . uniform ( low = 0 , high = 1 ,
+s i z e = 50)
+normals smirnov = norm . ppf ( uniform draws )
+normals canned = np . random . normal ( loc = 0 ,
+s c a l e = 1 ,
+s i z e = 50)
+bins = np . linspace ( −3.5 ,
+3.5 ,
+10)
+plt . h i s t ( normals smirnov ,
+alpha =0.3 ,
+bins=bins ,
+l a b e l =’Smirnov Transform ’ )
+plt . h i s t ( normals canned ,
+alpha =0.3 ,
+bins=bins ,
+l a b e l =’Canned Comamand’ )
+plt . t i t l e (” Comparing 50 N(0 ,1) Draws :
+Smirnov vs Canned”)
+plt . xlabel (” Value ”)
+plt . ylabel (” Frequency ”)
+plt . show ()
+We don’t see a noticeable difference between normals generated by the Smirnov/inverse transform
+method and the canned command for generating normals. From the previous question, we know
+that these two distributions are identical.
+5
+
+
+=== PHYSICAL PDF PAGE 6 ===
+Solution 4.
+import numpy as np
+import
+matplotlib . pyplot as
+plt
+import seaborn as sns
+# for
+colorblind
+palette
+palette = sns . c o l o r p a l e t t e ([”#0072B2” , ”#E69F00 ” ] )
+D = [2 ,
+5]
+# the 2 values
+for d ( dimension )
+n = 5
+# the number of
+observations
+S = 10000
+# the number of draws
+for
+the
+simulation
+def Monte Carlo (d , n , mu) :
+draws = np . random . normal (mu,
+1 , (n , d ))
+# compute estimators
+avg
+= np . mean( draws ,
+axis =0)
+JS
+= max(1 −(d −2) / (n∗sum( avg ∗∗2)) ,
+0)∗avg
+return avg , JS
+n grid = 100
+Mu = np . linspace (−3, 3 ,
+n grid )
+# grid
+of
+true means
+avg err = [ 0 . 0 ]
+∗len (Mu)
+JS err
+= [ 0 . 0 ]
+∗len (Mu)
+avg std = [ 0 . 0 ]
+∗len (Mu)
+JS std
+= [ 0 . 0 ]
+∗len (Mu)
+for d in D:
+for m in
+range ( n grid ) :
+estimates = np . array ( [ Monte Carlo (d , n , Mu[m] )
+for
+in
+range (S ) ] )
+# compute average
+e r r o r s
+avg err [m] = np . mean(np . sum(( estimates [ : ,
+0]−Mu[m])∗∗2 ,
+axis =1))
+JS err [m]
+= np . mean(np . sum(( estimates [ : ,
+1]−Mu[m])∗∗2 ,
+axis =1))
+# compute standard
+deviations
+avg std [m] = np . std ( estimates [ : ,
+0 ] )
+JS std [m]
+= np . std ( estimates [ : ,
+1 ] )
+plt . plot (Mu,
+avg err ,
+color = palette [ 0 ] ,
+l a b e l = ”Average ”)
+plt . plot (Mu,
+JS err ,
+color = palette [ 1 ] ,
+l a b e l = ”Weird Estimator ” ,
+l i n e s t y
+plt . f i l l b e t w e e n (Mu, np . array ( avg err )
+−1.96∗np . array ( avg std )/np . sqrt (S ) ,
+np . array ( avg err ) + 1.96∗np . array ( avg std )/np . sqrt (S ) ,
+plt . f i l l b e t w e e n (Mu, np . array ( JS err ) −
+1.96∗np . array ( JS std )/np . sqrt (S ) ,
+np . array ( JS err ) + 1.96∗np . array ( JS std )/np . sqrt (S ) ,
+c
+plt . t i t l e (”Monte Carlo Study of Two Estimators ”)
+plt . xlabel ( r ’ True Mean $\mu$’ )
+6
+
+
+=== PHYSICAL PDF PAGE 7 ===
+plt . ylabel (” Estimated Mean−Squared Error ”)
+plt . legend ()
+plt . show ()
+This is the (positive-part) James-Stein estimator. It outperforms OLS (i.e., the average) for any
+expectation for any d ≥3. This is an illustration of how unbiasedness is necessary for the Gauß-
+Markov Theorem: By trading off a lot of variance for a bit of bias, we get a better estimator in
+the squared error sense.
+7

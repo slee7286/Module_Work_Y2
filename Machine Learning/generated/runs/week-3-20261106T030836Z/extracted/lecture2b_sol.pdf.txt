@@ -1,0 +1,1225 @@
+=== PHYSICAL PDF PAGE 1 ===
+Supervised Learning II
+Machine Learning EFDS 2025
+Lecture 3
+
+
+=== PHYSICAL PDF PAGE 2 ===
+–
+Lecture Plan
+Week
+Topic
+Week 1
+Introduction to module & ML
+Week 2
+Supervised Learning I
+Week 3
+Supervised Learning II
+Week 4
+Optimization
+Week 5
+Regularized Regression
+Week 6
+Post-Selection Inference & Double Machine Learning
+Week 7
+Neural Networks I
+Week 8
+Neural Networks II
+Week 9
+Unsupervised Learning & Reinforcement Learning
+Week 10
+Revision & Mock exam
+The revision & mock exam session may be scheduled as an 11th session if the lecture is slower than
+expected.
+2 / 46
+
+
+=== PHYSICAL PDF PAGE 3 ===
+–
+Outline
+Nearest Neighbors: Our First ML Algorithm
+Tuning Parameters, Test Error and Training Error
+Connections
+Properties of Classical Estimators
+Curse of Dimensionality
+3 / 46
+
+
+=== PHYSICAL PDF PAGE 4 ===
+Notes
+
+
+=== PHYSICAL PDF PAGE 5 ===
+Nearest Neighbors: Our First ML Algorithm –
+Outline
+Nearest Neighbors: Our First ML Algorithm
+Tuning Parameters, Test Error and Training Error
+Connections
+Properties of Classical Estimators
+Curse of Dimensionality
+4 / 46
+
+
+=== PHYSICAL PDF PAGE 6 ===
+Nearest Neighbors: Our First ML Algorithm –
+Regression Example: Housing Prices
+This is a screenshot of rightmove, a web portal to buy and sell houses in the UK.
+I use it under the exceptions for “illustration for instruction” in the UK Copyright, Designs and Patents Act 1988.
+5 / 46
+
+
+=== PHYSICAL PDF PAGE 7 ===
+Nearest Neighbors: Our First ML Algorithm –
+Which Apartment is worth more? Red Star or Blue Diamond?
+6 / 46
+
+
+=== PHYSICAL PDF PAGE 8 ===
+Nearest Neighbors: Our First ML Algorithm –
+Regression Example
+7 / 46
+
+
+=== PHYSICAL PDF PAGE 9 ===
+Nearest Neighbors: Our First ML Algorithm –
+Regression Example
+7 / 46
+
+
+=== PHYSICAL PDF PAGE 10 ===
+Nearest Neighbors: Our First ML Algorithm –
+Regression Example
+7 / 46
+
+
+=== PHYSICAL PDF PAGE 11 ===
+Nearest Neighbors: Our First ML Algorithm –
+k-nearest neighbors
+G We use the standard data for supervised learning: (Xi, Yi)i=1,...,n for a finite n ∈N.
+G Consider a new point Xtest with unknown label.
+G How does nearest neighbors predict a label?
+1. Ask the user
+a. which k ∈{1, 2, 3, . . .} should be used, and
+b. how to measure distances on X.
+2. Find k nearest datapoints in sample that are “closest” to Xtest
+G Let’s call these (Xtest,1, Ytest,1), . . . , (Xtest,k, Ytest,k).
+3. Finally,
+G for regression, take the average of the k closest points
+ˆy = 1
+k
+k
+∑
+i=1
+Ytest,i
+G for classification, take the majority vote of the k closest points
+ˆy = arg max
+y∈{1,...,K}
+k
+∑
+i=1
+1Ytest,i=y
+8 / 46
+
+
+=== PHYSICAL PDF PAGE 12 ===
+Nearest Neighbors: Our First ML Algorithm –
+How do you know you know?
+Public Domain
+
+
+=== PHYSICAL PDF PAGE 13 ===
+Nearest Neighbors: Our First ML Algorithm –
+Exercises On k-NN: Regression
+Consider the training data (X, Y) = {(1, 0), (2, 1), (3, 4), (4, 3), (5, 2)}.
+1. Plot the 1-NN regression line from 0 to 6.
+2. Plot the 2-NN regression line from 0 to 6.
+3. Plot the 5-NN regression line from 0 to 6.
+9 / 46
+
+
+=== PHYSICAL PDF PAGE 14 ===
+Nearest Neighbors: Our First ML Algorithm –
+Solutions to Exercises On 1-NN: Regression
+10 / 46
+
+
+=== PHYSICAL PDF PAGE 15 ===
+Nearest Neighbors: Our First ML Algorithm –
+Solutions to Exercises On 2-NN: Regression
+11 / 46
+
+
+=== PHYSICAL PDF PAGE 16 ===
+Nearest Neighbors: Our First ML Algorithm –
+Solutions to Exercises On 5-NN: Regression
+12 / 46
+
+
+=== PHYSICAL PDF PAGE 17 ===
+Nearest Neighbors: Our First ML Algorithm –
+Now you know!
+Public Domain
+
+
+=== PHYSICAL PDF PAGE 18 ===
+Nearest Neighbors: Our First ML Algorithm –
+Interpretation of k
+G The parameter k is related to the complexity of the k-NN prediction function.
+G In the example you just solved,
+G when k = 1, there were 5 different predictions;
+G when k = 2, there were 4 different predictions;
+G when k = 5, there was only predictions for all Xs.
+G In general, n −k measures the complexity of the model.
+G There are many machine learning algorithms out there
+G regularized regression,
+G random forests,
+G neural networks.
+G They all seem quite different. But they all have one fundamental similarity: They have parameters
+which determine the complexity of their prediction function.
+G Today, you will learn that parameters related to the complexity of a predictor are fundamentally
+different to parameters you are used to, such as coeﬀicients in linear regression.
+13 / 46
+
+
+=== PHYSICAL PDF PAGE 19 ===
+Notes
+
+
+=== PHYSICAL PDF PAGE 20 ===
+Tuning Parameters, Test Error and Training Error –
+Outline
+Nearest Neighbors: Our First ML Algorithm
+Tuning Parameters, Test Error and Training Error
+Concepts
+Sample Split
+Cross-Validation
+Bias-Variance Tradeoff
+Connections
+Properties of Classical Estimators
+Curse of Dimensionality
+14 / 46
+
+
+=== PHYSICAL PDF PAGE 21 ===
+Tuning Parameters, Test Error and Training Error – Concepts
+Training and Test Error
+G As we’ve seen last class, we are interested in evaluating the test error/generalization error
+min
+f∈F EX,Y[ℓ(Y, f (X ))]
+G For k-NN, we have
+F := {h : X →Y | h is the k-NN prediction function for some 0 < k ∈N}.
+G In identification analysis, we assume that we know the joint distribution PX,Y because we can
+compute it exactly if we observe (Xi, Yi)i=1,...,∞. We also have unlimited computational power. We
+can then “just” evaluate the test loss for all k = 1, . . . , n and pick the best k.
+G For estimation, we do not know the joint distribution PX,Y. Instead, we only have a sample
+(Xi, Yi)i=1,...,n for a finite n ∈N. n is the number of observations/sample size.
+G So, how do we choose k when we only have n data points?
+15 / 46
+
+
+=== PHYSICAL PDF PAGE 22 ===
+Tuning Parameters, Test Error and Training Error – Concepts
+Approximating the Joint Distribution
+G We are interested in approximating PX,Y with the data.
+G A natural candidate is the empirical distribution ˆPX,Y.
+G Consider an urn model with n balls. Ball bi is identified with the observation (Xi, Yi). As n →∞, the
+empirical distribution looks like the true distribution.
+G The expectation with respect to the empirical distribution is the average
+EˆPX,Y[g(X, Y)] = 1
+n
+n
+∑
+i=1
+g(Xi, Yi).
+G As n →∞, the average will converge to the expectation. This is the Law of Large Numbers.
+G This is not equal to the expectation with respect to the true expectation EPX,Y[g(X, Y)].
+G You will practice drawing an empirical distribution from a theoretical distribution in problem 3 of
+problem set 2. This is important both conceptually and from a coding perspective - we will be doing
+it on many future problem sets and, almost certainly, on the exam. I encourage you all to do this
+question.
+16 / 46
+
+
+=== PHYSICAL PDF PAGE 23 ===
+Tuning Parameters, Test Error and Training Error – Concepts
+Defining Training Error and Test Error
+For any f ∈F, the
+G test error (also called generalization error) is defined as the risk of f, i.e. the expectation of the loss
+with respect to the joint distribution of (X, Y), i.e.
+EX,Y[ℓ(Y, f (X ))].
+G training error is defined as the average loss on our training sample, i.e. the expectation of the loss
+with respect to the empirical distribution.
+1
+n
+n
+X
+i=1
+ℓ(Yi, f (Xi)).
+17 / 46
+
+
+=== PHYSICAL PDF PAGE 24 ===
+Tuning Parameters, Test Error and Training Error – Concepts
+Practice: Training vs Test Error
+Consider the joint distribution PX,Y = PY|XPX where PX is the uniform distribution on [0, 1] and Y is
+binary such that
+P[Y = 1|X = x] = x2.
+Consider the following sample dataset.
+X
+0.0
+0.1
+0.3
+Y
+0
+0
+1
+1. Compute the training error of the 3-NN classifier for 0-1 loss.
+2. Compute the test error of the 3-NN classifier estimated with the training for 0-1 loss.
+3. Compute the training error of the 1-NN classifier for 0-1 loss.
+4. Compute the test error of the 1-NN classifier estimated with the training for 0-1 loss.
+18 / 46
+
+
+=== PHYSICAL PDF PAGE 25 ===
+Tuning Parameters, Test Error and Training Error – Concepts
+Solution: Training vs Test Error
+G 3-NN estimated with the training data predicts 0 everywhere.
+1. The training error is 1/3.
+2. The test error is P[Y = 1] =
+∫1
+0 P[Y = 1|X = x]fX(x )dx =
+∫1
+0 x2dx = 1
+3.
+G 1-NN estimated with the training data predicts 0 on [0,0.0.2) and 1 on (0.2,1]. It’s undefined at
+X = 0.2, but that occurs with probability 0, so it doesn’t matter.
+3. The training error of 1-NN is 0 as 1-NN perfectly fits all training points.
+4. The test error of 1-NN estimated with the training data is
+E[l(Y,ˆf(X ))] = P[Y̸ = ˆf(X )] =P[Y̸ = ˆf(X ), X ∈[0, .2]] + P[Y̸ = ˆf(X ), X ∈(.2, 1]]
+=
+0.2
+∫
+0
+P[Y = 1|X = x]fX(X )dx +
+1
+∫
+0.2
+P[Y = 0|X = x]fX(X )dx
+=
+0.2
+∫
+0
+x2dx +
+1
+∫
+0.2
+(1 −x2)dx ≈0.47 > 1
+3.
+19 / 46
+
+
+=== PHYSICAL PDF PAGE 26 ===
+Tuning Parameters, Test Error and Training Error – Concepts
+Summary
+G Using the empirical distribution always leads to k = 1 because then, the training error is 0.
+G Is k = 1 also the k which minimizes the test error?
+G No!
+G When there is noise in the data, the training error can dramatically underestimate the true test error.
+G This underestimation is asymmetric across k.
+G The training error is a good estimate for the test error for k = n.
+G The training error is a terrible estimate for the test error for k = 1.
+G We need a larger k to “insure” the average/majority vote against the noise in the data!
+G Key takeaway: Do not use the training error for selecting a tuning parameter when there is any
+noise in the data.
+G The difference between generalization error and training error is called generalization gap.
+20 / 46
+
+
+=== PHYSICAL PDF PAGE 27 ===
+Tuning Parameters, Test Error and Training Error – Concepts
+Underfitting/Overfitting trade-off
+Figure 5.3 in “Deep Learning”
+21 / 46
+
+
+=== PHYSICAL PDF PAGE 28 ===
+Notes
+
+
+=== PHYSICAL PDF PAGE 29 ===
+Tuning Parameters, Test Error and Training Error – Sample Split
+Sample Split
+G Why is the training error zero for k-NN and k = 1?
+G When we look at ℓ(Yi, f1−NN(Xi)), we always have f1−NN(Xi) = Yi as the closest datapoint to datapoint i
+is Xi.
+G We could break this with a sample split.
+G We have n observations (Yi, Xi)i=1,...,n. We could choose 0 < nest < n and
+G use observations 1, . . . , nest for estimation.
+G use observations nest + 1, . . . , n for evaluating the test error.
+G In practice, we would approximate the test error as follows
+1
+n −nest
+n
+∑
+i=nest+1
+ℓ(Yi, fk−NN(Xi)),
+where
+G for regression, take the average of the k closest points
+fk−NN(Xi) = 1
+k
+nest
+∑
+j=1
+Yj 1observation j is among k closest observations in estimation sample to observation i
+G for classification, take the majority vote of the k closest points
+fk−NN(Xi) = arg max
+y∈{1,...,K}
+nest
+∑
+j=1
+1Yi=y1observation j is among k closest observations in estimation sample to observation i
+22 / 46
+
+
+=== PHYSICAL PDF PAGE 30 ===
+Tuning Parameters, Test Error and Training Error – Sample Split
+Intuition of Sample Split
+G We usually assume that the data is independent and identically distributed.
+G If we use sample splitting, this means that the training sample and the test sample are independent.
+In particular, the statistical noise in the training sample and in the test sample are independent.
+G This is exactly what goes wrong when using the training sample as estimate of the test error for
+choosing tuning parameters.
+G For a fixed k, the sample split gives good approximations for the test errors. Importantly, the error
+of the sample-splitting estimate of the test-error is not asymmetric in k. This makes it great for
+choosing tuning parameters.
+23 / 46
+
+
+=== PHYSICAL PDF PAGE 31 ===
+Tuning Parameters, Test Error and Training Error – Sample Split
+Sample Split for Estimating Test Error
+G Once we use any estimate of the test error for choosing/selecting tuning parameters, these
+estimates are contaminated.
+G Intuitively, this contamination occurs because we choose a k as a function of the sample-split
+estimate for the test-error.
+G Do we care about an uncontaminated estimate of the test error?
+G An unbiased estimate of the test-error is one way to do step 3 of the three steps of statistical inference:
+Quantifying uncertainty.
+G Sometimes, we care about quantifying uncertainty. In academic research, quantifying the performance of
+a method in a fair way is crucial to judge the value of the method.
+G In your job, you may or may not care. You may care to get a sense of the amount of errors your method
+makes. If I were your supervisor, I would ask for it. But some don’t care. In most cases companies, any
+data-driven decision tool is better than the status quo. But you can only be sure if you construct an
+uncontaminated estimate of the test error.
+G The standard way of creating uncontaminated estimates of the test error is to use a three-fold
+sample split.
+24 / 46
+
+
+=== PHYSICAL PDF PAGE 32 ===
+Tuning Parameters, Test Error and Training Error – Sample Split
+3-fold Sample Split
+ESL 7.10
+G Often, we want to use the idea of sample splitting to
+1. select tuning parameters
+2. quantify the test error.
+G As we just saw, a single sample split can achieve either one or the other objective, but not both at
+the same time.
+G To achieve both goals at the same time, we just split the sample twice!
+G We use one part of the data to estimate the model. This is called the training sample.
+G We use the second part of the data to choose the tuning parameters. This is often called to “validate the
+model”. This is called the validation sample.
+G We use the third part of the data to estimate the training error. This is called the test sample. The test
+sample must not be “touched” during estimation & validation. In ML competitions, it is typically
+“hidden” from the participants of the competition - otherwise, the competitors could just “train” a 1-NN
+model on the test data and achieve the lowest test error rate.
+G How do we do the 3-fold sample split?
+G classic: 50% training sample, 25% validation sample, 25% test sample
+G modern: 99% training sample, 0.5% validation sample, 0.5% test sample We’ll see an example later
+today.
+25 / 46
+
+
+=== PHYSICAL PDF PAGE 33 ===
+Notes
+
+
+=== PHYSICAL PDF PAGE 34 ===
+Tuning Parameters, Test Error and Training Error – Cross-Validation
+Criticism of Sample-Splitting
+G When using sample splitting, some ML practitioners are concerned that the validation sample is not
+used eﬀiciently. This was particularly true when the recommendations for the size of the validation
+sample were 25%.
+G They would like to just add the validation sample to the training dataset. But that would be naive
+and lead to poorly chosen tuning parameters, as we saw above.
+G Here’s what they do instead
+1. Pool training and validation data into one dataset, called the new training data.
+2. Split the new training data into k folds. (k is k in Fraktur font. This k has nothing to do with the k used
+in k-NN. But the 11-th letter of the Latin alphabet is commonly used both cases. In fact, we say k-NN
+and we will say k-fold cross validation. So, I use the 11th letter of the Latin alphabet on this slidedeck,
+too, and distinguish the usage by the font. Hopefully, this isn’t too confusing!) We’ll discuss choice of k
+later.
+3. Loop j from 1 to k.
+G Use folds 1, . . . , j −1, j + 1, . . . , k for estimation. Use fold j for validation.
+4. This gives one cross-validation loss per observation. One can then average it over observations to get the
+average cross-validation loss which is sometimes called cross-validation loss.
+26 / 46
+
+
+=== PHYSICAL PDF PAGE 35 ===
+Tuning Parameters, Test Error and Training Error – Cross-Validation
+Visualization of Cross-Validation
+Entire Dataset
+Training Data
+Test Data
+Fold 1
+Fold 2
+Fold 3
+Fold 4
+Split 1
+Fold 1
+Fold 2
+Fold 3
+Fold 4
+Split 2
+Fold 1
+Fold 2
+Fold 3
+Fold 4
+Split 3
+Fold 1
+Fold 2
+Fold 3
+Fold 4
+Split 4
+Fold 1
+Fold 2
+Fold 3
+Fold 4
+Test Data
+Training fold
+Validation fold
+Test data
+27 / 46
+
+
+=== PHYSICAL PDF PAGE 36 ===
+Tuning Parameters, Test Error and Training Error – Cross-Validation
+Cross-Validation Pseudocode
+Define KFoldXV(D, A, ℓ, k):
+Require: D, the given dataset, with elements z(i). For supervised learning, z(i) = (Yi, Xi).
+Require: A, the learning algorithm, seen as a function that takes a dataset as input and outputs a
+learned function.
+Require: ℓ, the loss function, ℓ(Y,ˆf(X )) =: ˜ℓ(ˆf(·), Z) where Z = (Y, X ).
+Require: k, the number of folds
+Split D into k mutually exclusive subsets Dj, whose union is D
+for j from 1 to k do
+fj = A(D \ Dj)
+for i in Dj do
+ei := ˜ℓ(fj, z(i)) = ℓ(Yi, fj(Xi)).
+end for
+end for
+Return e
+28 / 46
+
+
+=== PHYSICAL PDF PAGE 37 ===
+Tuning Parameters, Test Error and Training Error – Cross-Validation
+How do you know you know?
+Public Domain
+
+
+=== PHYSICAL PDF PAGE 38 ===
+Tuning Parameters, Test Error and Training Error – Cross-Validation
+Exercises On k-NN: Regression
+Consider the training data (X, Y) = {(1, 1), (2, 0), (4, 2), (7, 5), (11, 9)}. Compute the 5-fold error for
+1-NN. I’ll assign 5 groups. Group i will consider observation i as test fold and all others as fold. (This
+is 5-fold CV.)
+X
+Y
+1
+2
+4
+7
+11
+1
+2
+5
+9
+29 / 46
+
+
+=== PHYSICAL PDF PAGE 39 ===
+Tuning Parameters, Test Error and Training Error – Cross-Validation
+Now you know!
+Public Domain
+
+
+=== PHYSICAL PDF PAGE 40 ===
+Notes
+
+
+=== PHYSICAL PDF PAGE 41 ===
+Tuning Parameters, Test Error and Training Error – Bias-Variance Tradeoff
+Bias-Variance Trade-off
+Appdx: Proof
+and OLS as ex
+Consider the non-parametric regression model for (X, Y, U ), where
+Y = f (X ) + U,
+where Y, U ∈R and X ∈Rd and f : Rd →R. Assume
+1. E[U |X ] = 0,
+2. E[U 2|X = x] = σ2.
+Consider an estimate ˆf of f based on some data. We are interested in the performance of ˆf on an
+unseen independent datapoint (X ∗, Y ∗, U ∗), i.i.d. from the data. Then we can split the MSE
+MSE(ˆf |X ∗) := E[(ˆf (X ∗) −Y ∗)2|X ∗] into bias, variance, and irreducible error:
+MSE
+
+ˆf
+X ∗
+=
+
+E[ˆf (X ∗)|X ∗] −f (X ∗)
+|
+{z
+}
+bias
+2
++ E
+
+ˆf (X ∗) −E[ˆf (X ∗)|X ∗]
+2X ∗
+
+|
+{z
+}
+variance
++
+σ2
+|{z}
+irreducible error
+.
+30 / 46
+
+
+=== PHYSICAL PDF PAGE 42 ===
+Tuning Parameters, Test Error and Training Error – Bias-Variance Tradeoff
+Bias Variance Trade-off
+Public Domain
+31 / 46
+
+
+=== PHYSICAL PDF PAGE 43 ===
+Tuning Parameters, Test Error and Training Error – Bias-Variance Tradeoff
+Bias Variance Trade-off II
+High Bias, Low
+Variance
+High Bias, High
+Variance
+Low Bias, Low
+Variance
+Low Bias, High
+Variance
+Created by Bernhard Thiery and licensed under the CC-BY-SA-3.0 license.
+32 / 46
+
+
+=== PHYSICAL PDF PAGE 44 ===
+Notes
+
+
+=== PHYSICAL PDF PAGE 45 ===
+Connections –
+Outline
+Nearest Neighbors: Our First ML Algorithm
+Tuning Parameters, Test Error and Training Error
+Connections
+Econometrics
+Finance
+Deep Learning
+Properties of Classical Estimators
+Curse of Dimensionality
+33 / 46
+
+
+=== PHYSICAL PDF PAGE 46 ===
+Notes
+
+
+=== PHYSICAL PDF PAGE 47 ===
+Connections – Econometrics
+Connection to Econometrics
+ACI p. 21 & 33-35
+G In Econometrics, you don’t (usually) distinguish between training error and test error.
+G You usually just look at the training error.
+G One exception are degree-of-freedom adjustments. You sometimes estimate the variance as
+1
+n−1
+∑n
+i=1(wi −w)2 instead of 1
+n
+∑n
+i=1(wi −w)2. Asymptotically, this makes no difference as
+∞−1 = ∞. But it reflects that to estimate the variance, you only have n-1 observations because you
+already used one to estimate the expectation with the average. You use a similar idea for computing
+standard errors, dividing by n −p instead of n.
+G This is because there are no tuning parameters: You are given a regression equation and take it as given.
+G The complexity of a regression equation is limited because you consider the case where the number of
+regressors is fixed (think: small) and you get more and more observations.
+G In Machine Learning,
+G We will consider linear regression where we consider the number of regressors as tuning parameter in
+lecture 5.
+G We will use k-fold CV to choose tuning parameters and cannot assume that the number of regressors is
+small compared to the number of observations.
+G When the number of regressors is large compared to the number of observations, many results from
+econometrics break down.
+34 / 46
+
+
+=== PHYSICAL PDF PAGE 48 ===
+Notes
+
+
+=== PHYSICAL PDF PAGE 49 ===
+Connections – Finance
+Finance
+G In finance, common applications of ML are stock price prediction (SL) or adaptive trading (RL).
+Let’s consider stock price prediction.
+G It is critical to ensure that the model predicts next year’s stock price only with information up to
+today.
+G It is possible to use the closing price for a given day to predict price movements during the day. But that
+is not useful in practice, you don’t know the closing price during the day!
+G Certain macroeconomic variables (e.g. US unemployment statistics published by the US Bureau of Labor
+Statistics) are measured at the monthly level. However, their first measurement is an estimate and they
+are subsequently revised. Using the revised variables is using information that would not be available yet.
+G With flexible models, you may overfit the training data, suggesting amazing performance of a predictor
+because your regression function just “remembers” the training data. Applied to new data, your
+predictor may still be terrible.
+G Do not predict stock prices after selecting on SP500 stocks! Survivorship bias.
+G In finance, these phenomena are often called “lookahead bias”, or “data leakage”.
+35 / 46
+
+
+=== PHYSICAL PDF PAGE 50 ===
+Connections – Finance
+August 1, 2025
+Ben Casselman and Tony Romm for the New York Times on August 1, 2025. Accessed on October 15, 2026 at
+https://www.nytimes.com/2025/08/01/business/economy/trump-bls-firing-jobs-report.html.
+36 / 46
+
+
+=== PHYSICAL PDF PAGE 51 ===
+Connections – Finance
+Training vs Test Data
+Public Domain
+37 / 46
+
+
+=== PHYSICAL PDF PAGE 52 ===
+Notes
+
+
+=== PHYSICAL PDF PAGE 53 ===
+Connections – Deep Learning
+Breakthrough Paper of Deep Learning Revolution
+38 / 46
+
+
+=== PHYSICAL PDF PAGE 54 ===
+Connections – Deep Learning
+Breakthrough Paper of Deep Learning Revolution
+39 / 46
+
+
+=== PHYSICAL PDF PAGE 55 ===
+Connections – Deep Learning
+Breakthrough Paper of Deep Learning Revolution
+40 / 46
+
+
+=== PHYSICAL PDF PAGE 56 ===
+Notes
+
+
+=== PHYSICAL PDF PAGE 57 ===
+Properties of Classical Estimators –
+Outline
+Nearest Neighbors: Our First ML Algorithm
+Tuning Parameters, Test Error and Training Error
+Connections
+Properties of Classical Estimators
+Curse of Dimensionality
+41 / 46
+
+
+=== PHYSICAL PDF PAGE 58 ===
+Properties of Classical Estimators –
+Asymptotics of k-NN for classification
+Theorem (Stone, 1977)
+If k →∞and k/n →0, then for all distributions, the probability of error of the k-nearest neighbor
+classifier converges to the Bayes risk.
+Interpretation:
+G If we let the number of neighbors increase with the sample size so that the number of neighbors
+increases more slowly than the number of observation, then the risk (i.e. test error, also known as
+probability of error for 0-1 loss) of k-nearest neighbors converges to the risk of the Bayes classifier.
+G Recall from lecture 2 that the Bayes classifier is the optimal classifier for 0-1 loss. (On PS2, you saw
+how to generalize it for weighted losses.)
+G So any such k-NN algorithm reaches the optimal risk and thus is an optimal classifier asymptotically.
+G Asymptotically is the keyword here. The result is not useful as a guidance to choose k: In
+applications, we have a fixed sample size n, it does not converge to infinity. But the result suggests
+that k-NN can be great!
+42 / 46
+
+
+=== PHYSICAL PDF PAGE 59 ===
+Properties of Classical Estimators –
+Nearest Neighbor as a Classifier
+Cover and Heart, 1967
+Consider any joint distribution PX,Y of (X, Y ) where X are the features and Y the label. Consider an
+i.i.d. sample of size n, i.e. (X1, Y1), . . . , (Xn, Yn). Let ˆf
+1
+n be the classification function of 1-nearest
+neighbors with the dataset of size n. Denote the Bayes risk by B ∗. Then for the 0-1 loss,
+lim sup
+n→∞EX,Y[ℓ(Y, ˆf
+1
+n(X ))] = lim sup
+n→∞PX,Y[Y̸ = ˆf
+1
+n(X )] ≤2B ∗(1 −B ∗) ≤2B ∗.
+G Cover and Heart say that if our data were infinitely large, 1-NN can only be improved by less than
+50% compared to the theoretically optimal estimator. So this result suggests that 1-NN is a very
+reasonable starting point asymptotically.
+G We’ve seen examples when 1-NN performs poorly (when there is much noise). But this was on a
+fixed dataset, not an asymptotically growing one. This is a warning about asymptotic results for
+machine-learning estimators: They may not apply to a given dataset as readily unless we know the
+speed of convergence. You have seen the speed of convergence for OLS (or just the mean) to be
+√n. So if you quadruple your dataset, you expect to cut the error by 1/2 (or the variance to 1/4th).
+Cover and Heart has no rate.
+43 / 46
+
+
+=== PHYSICAL PDF PAGE 60 ===
+Notes
+
+
+=== PHYSICAL PDF PAGE 61 ===
+Curse of Dimensionality –
+Outline
+Nearest Neighbors: Our First ML Algorithm
+Tuning Parameters, Test Error and Training Error
+Connections
+Properties of Classical Estimators
+Curse of Dimensionality
+44 / 46
+
+
+=== PHYSICAL PDF PAGE 62 ===
+Curse of Dimensionality –
+Is k-NN all we need?
+G The results by Stone by Cover and Heart suggest that k-NN can be optimal and, even in the case
+k = 1 not too far from optimal.
+G But: k-NN has weaknesses. One particularly important one is that as the dimension increases, it
+performs worse and worse.
+G This is called the curse of dimensionality.
+G The dimensionality did not show up in the theory: We moved n (and sometimes k), but never p!.
+This means that whatever the value of p is, it is tiny compared to the eventual value of n! So it is
+as if we were in low-dimensions.
+G The following slides illustrate the curse of dimensionality. In words, they say that in
+high-dimensions, “neighbors” are not as near as you might think or hope.
+G The typical applications in ML are high-dimensional: We often have many features.
+G For image classification, p is the number of pixels times 3 (for the three colors). Even a “small” image
+with 200x200 pixels thus has p = 200 ∗200 ∗3 = 120000. This is very large! We will often have n < p,
+i.e., less observations than dimension. This is called the high-dimensional regime.
+45 / 46
+
+
+=== PHYSICAL PDF PAGE 63 ===
+Curse of Dimensionality –
+Curse of Dimensionality I
+Number of ‘close’ data points out of a sample of 100,000 draws from the cube of dimension on the x-axis.
+“Close” here is loosely defined: Two points x1, x2 are ’close’ if maxj=1,...,d |x1
+j −x2
+j | < 0.3. The test point is
+(0.5,0.5,…).
+46 / 46
+
+
+=== PHYSICAL PDF PAGE 64 ===
+Curse of Dimensionality –
+Curse of Dimensionality II
+Figure 5.9 of the “Deep Learning” book.
+47 / 46
+
+
+=== PHYSICAL PDF PAGE 65 ===
+Curse of Dimensionality –
+Outline
+Nearest Neighbors: Our First ML Algorithm
+Tuning Parameters, Test Error and Training Error
+Connections
+Properties of Classical Estimators
+Curse of Dimensionality
+48 / 46
+
+
+=== PHYSICAL PDF PAGE 66 ===
+Curse of Dimensionality –
+Lecture Plan
+Week
+Topic
+Week 1
+Introduction to module & ML
+Week 2
+Supervised Learning I
+Week 3
+Supervised Learning II
+Week 4
+Optimization
+Week 5
+Regularized Regression
+Week 6
+Post-Selection Inference & Double Machine Learning
+Week 7
+Neural Networks I
+Week 8
+Neural Networks II
+Week 9
+Unsupervised Learning & Reinforcement Learning
+Week 10
+Revision & Mock exam
+The revision & mock exam session may be scheduled as an 11th session if the lecture is slower than
+expected.
+49 / 46
+
+
+=== PHYSICAL PDF PAGE 67 ===
+Appendix –
+On The Appendix
+G You have reached the appendix.
+G The material here is for interested students and not examinable, i.e., I will not ask you about this
+material. However, the appendix is designed to make you understand the material better which may
+help you perform better on the exam or in problem sets.
+G You can pick & choose whatever material you find interesting in the appendix.
+G For this lecture,
+1. I provide the proofs of the bias variance decomposition.
+2. I formalize the optimism of the training error.
+3. I introduce you to the concept of degrees of freedom.
+4. We consider OLS in the context of bias-variance tradeoff and the curse of dimensionality. We will return
+to this in week 5.
+G In addition to this, you find several references to advanced topics on the slides above.
+A1 / 46
+
+
+=== PHYSICAL PDF PAGE 68 ===
+Notes
+
+
+=== PHYSICAL PDF PAGE 69 ===
+Appendix – Proof of Bias-Variance Decomposition
+Proof of Bias-Variance Decomposition
+MSE(ˆf |X∗)
+:=E[(ˆf(X∗) −Y∗)2|X∗]
+=E[(ˆf(X∗) −E[ˆf(X∗)|X∗] + E[ˆf(X∗)|X∗] −Y∗)2|X∗]
+=E[(ˆf(X∗) −E[ˆf(X∗)|X∗])2 + (E[ˆf(X∗)|X∗] −Y∗)2 + 2E[(ˆf(X∗) −E[ˆf(X∗)|X∗])(E[Y|X] −Y∗)|X∗]
+=E[(ˆf(X∗) −E[ˆf(X∗)|X∗])2 + (E[ˆf(X∗)|X∗] −Y∗)2|X∗]
+(LIE & factorization)
+=E[(ˆf(X∗) −E[ˆf(X∗)|X∗])2|X∗] + E[(E[ˆf(X∗)|X∗] −f (X∗) −U∗)2|X∗]
+=E[(ˆf(X∗) −E[ˆf(X∗)|X∗])2|X∗]
++ E[(E[ˆf(X∗)|X∗] −f (X∗))2|X∗] + E[(U∗)2|X∗] + E[(E[ˆf(X∗)|X∗] −ˆf(X∗))(U∗)2|X∗]
+=E[(ˆf(X∗) −E[ˆf(X∗)|X∗])2|X∗] + E[(E[ˆf(X∗)|X∗] −f (X∗))2|X∗] + σ2
+= E[(ˆf(X∗) −E[ˆf(X∗)|X∗])2|X∗]
+|
+{z
+}
+variance
++ (E[ˆf(X∗)|X∗] −f (X∗))2
+|
+{z
+}
+bias
++
+σ2
+|{z}
+irreducible error
+A2 / 46
+
+
+=== PHYSICAL PDF PAGE 70 ===
+Appendix – Proof of Bias-Variance Decomposition
+How do you know you know?
+Public Domain
+
+
+=== PHYSICAL PDF PAGE 71 ===
+Appendix – Proof of Bias-Variance Decomposition
+Practice: Bias-Variance Decomposition
+Suppose that n i.i.d. draws (Yi, Xi, Ui) have been drawn according to
+Yi = X′
+iβ + Ui
+where
+1. E[Ui|Xi] = 0 and
+2. E[U2
+i |Xi] = σ2.
+Then the OLS estimator is ˆβOLS = (X′X)−1X′Y where X ∈Rn×p and Y ∈Rn. (We assume full rank.)
+1. Show that E[ˆβOLS|X] = β.
+2. Deduce that E[ˆβOLS] = β.
+3. Compute E[(X∗ˆβOLS −E[X∗ˆβOLS|X∗])2|X∗]. Suppose that X is fixed.
+A3 / 46
+
+
+=== PHYSICAL PDF PAGE 72 ===
+Appendix – Proof of Bias-Variance Decomposition
+Solution: Bias-Variance Decomposition I
+The OLS estimator is
+ˆβOLS = (X′X)−1X′Y
+where X ∈Rn×p and Y ∈Rn. Then
+E[ˆβOLS] =E[E[(X′X)−1X′Y|X]]
+=E[E[(X′X)−1X′(Xβ + U)|X]]
+=E[E[(X′X)−1X′Xβ + (X′X)−1X′U|X]]
+=E[E[β + (X′X)−1X′U|X]]
+=β + E[E[(X′X)−1X′U|X]]
+=β + E[(X′X)−1X′ E[U|X]
+| {z }
+=0
+] = β.
+So, OLS is unbiased.
+A4 / 46
+
+
+=== PHYSICAL PDF PAGE 73 ===
+Appendix – Proof of Bias-Variance Decomposition
+Solution: Bias-Variance Decomposition II
+On a previous appendix, I show that if X is fixed, then
+V(ˆβOLS) = σ2(X′X)−1.
+You’ve probably also seen this in econometrics. Then
+E
+h X∗ˆβOLS −E[X∗ˆβOLS | X∗]
+2|X∗i
+= Var(X∗ˆβOLS | X∗)
+=X∗Var(ˆβOLS | X ) (X∗)′
+=σ2 X∗(X⊤X )−1X∗⊤.
+A5 / 46
+
+
+=== PHYSICAL PDF PAGE 74 ===
+Appendix – Proof of Bias-Variance Decomposition
+Now you know!
+Public Domain
+
+
+=== PHYSICAL PDF PAGE 75 ===
+Notes
+
+
+=== PHYSICAL PDF PAGE 76 ===
+Appendix – Optimism of the Training Error
+Optimism of the Training Error
+Let X1, . . . , Xn ∈Rd be a set of features and PY|X be a conditional distribution of labels given features.
+For each Xi, draw a “training” label Yi and an independent “generalization” label ˜Yi from PY|Xi.
+Denote the training data by T and the generalization data by G. Using the training data, a prediction
+function ˆf(·) has been produced for quadratic loss. Then the expected optimism of the training error is
+1
+n
+n
+X
+i=1
+ET
+
+EG
+
+˜Yi −ˆf(Xi)
+2T
+
+−
+
+Yi −ˆf(Xi)
+2
+= 2
+n
+n
+X
+i=1
+Cov(Yi,ˆf(Xi)).
+This formalizes the intuitive discussion above: If Yi and ˆf(Xi) are independent given (X1, . . . , Xn as can
+be achieved by sample splitting. Given Xi (think of it as a test point), the only random part about
+ˆf(Xi) is the noise in the training data. If the training data and the test data are independent, the
+covariance is 0. See here for a proof.
+A6 / 46
+
+
+=== PHYSICAL PDF PAGE 77 ===
+Appendix – Optimism of the Training Error
+Degrees of Freedom
+Consider the non-parametric regression model for (X, Y, U), where
+Y = f (X ) + U,
+where Y, U ∈R and X ∈Rd and f : Rd →R. Assume
+1. E[U|X] = 0,
+2. E[U2|X = x] = σ2.
+Consider a dataset (Xi, Yi, Ui)i=1,...,n. Then the degrees of freedom of an estimated function ˆf,
+conditional on features X1, . . . , Xn, is defined as
+df (ˆf|X1, . . . , Xn) = 1
+σ2
+X
+i=1
+Cov(Yi,ˆf(Xi)).
+See here for a discussion of how to use the degrees of freedom to choose tuning parameters. This is an
+alternative to the algorithmic approach (sample-splitting, cross-validation) and has the advantage
+of using the data eﬀiciently. The disadvantage is that one needs to compute the
+covariance which is hard for most ML methods except for “linear smoothers”.
+A7 / 46
+
+
+=== PHYSICAL PDF PAGE 78 ===
+Notes
+
+
+=== PHYSICAL PDF PAGE 79 ===
+Appendix – Ordinary Least Squares
+Gauß-Markov Theorem
+Theorem
+Suppose that n i.i.d. draws (Yi, Xi, Ui) have been drawn according to
+Yi = X′
+iβ + Ui,
+where
+1. E[Ui|Xi] = 0 and
+2. E[U2
+i |Xi] = σ2.
+Assume further that the conditions for OLS are satisfied (rank condition). Then the OLS estimator is
+the best linear unbiased estimator of β: There is no other linear unbiased estimator of β which has a
+smaller variance. “OLS is BLUE.”
+G The Gauß-Markov Theorem suggests that OLS is the best estimator in a large class of estimators:
+The linear unbiased estimators.
+G As we see below, one can reduce the MSE by trading of a bit of bias against a lot of variance - at
+least in high dimensions.
+A8 / 46
+
+
+=== PHYSICAL PDF PAGE 80 ===
+Appendix – Ordinary Least Squares
+Simplest Regression Problem
+G Suppose we only have an intercept, i.e. p = 1, X = 1.
+G Then the optimal predictor is E[Y|X] = E[Y] =: µ
+G The average estimates the expectation: ˆµ = 1
+n
+Pn
+i=1 Yi
+G By the Gauß-Markov Theorem, we know that the average is BLUE.
+G It turns out that there is no universally better estimator when d = 1 or d = 2.
+G But for d ≥3, there suddenly are better estimators, for example the (positive part) James-Stein
+estimator.
+ˆµpositive part James Stein =
+
+
+
+
+1 −
+d −2
+n
+dP
+j=1
+
+ˆµmean
+j
+2
+
+
+
+
+
++
+1
+n
+n
+X
+i=1
+Yi,
+A9 / 46
+
+
+=== PHYSICAL PDF PAGE 81 ===
+Appendix – Ordinary Least Squares
+PS2 Problem 4
+A10 / 46
+
+
+=== PHYSICAL PDF PAGE 82 ===
+Appendix – Ordinary Least Squares
+Discussion of OLS & James-Stein
+G The JS estimator has a bias (it is biased to 0). OLS is unbiased.
+G JS has a much lower variance than OLS.
+G In the simulation above, we found that in terms of the MSE, the JS estimator outperforms OLS in
+terms of MSE. So if we care about the MSE, it is better to accept a small bias for a large reduction
+in the variance.
+G As we will see in future lectures, it is typical for ML methods to accept some bias to reduce the
+variance. Intuitively, because we use flexible models (with high capacity/complexity), the models are
+prone to have high variance. We have to control this variance. We often do this by regularization as
+we see in lecture 5. The cost is that we incur a bias. This has important consequences as we will
+see in lecture 6.
+G The existence of estimators outperforming OLS in high dimensions can be seen as another example
+of the curse of dimensionality: In low dimensions, OLS is optimal for the MSE. But in higher
+dimensions, combining data across dimensions allows us to outperform OLS. This is and should be
+seen as a surprise.
+A11 / 46
+
+
+=== PHYSICAL PDF PAGE 83 ===
+Notes
+
+
+=== PHYSICAL PDF PAGE 84 ===
+Appendix – Is there a best predictor?
+No Free Lunch Theorem
+No Free Lunch Theorem
+Averaged over all possible distributions of (X, Y), every classification algorithm has the same error rate
+when classifying previously unobserved points.
+G In words, the No-Free-Lunch Theorem says that no ML algorithm is universally better than any
+other.
+G This should be shocking!
+G Surely if we run n-NN for classifying a binary outcome, this should be better than anti-n-NN which
+predicts the less likely class! But averaged over all possible joint distributions, it is not better.
+G Similarly, 1-NN and 5-NN are the have the same average error rates.
+G Do we care about universality? Universality is a bit too much to ask. We, as humans, are
+reasonably good at making certain classifications: Is there a human in this image or not? Is this a
+cat or a dog? Is this a good answer to a question or not?
+G The manifold hypothesis is the idea that while the true joint distribution may be high-dimensional,
+we usually care about applications where the data are on a Manifold, i.e. a lower-dimensional
+subspace of the data. We’ll see an example now.
+A12 / 46
+
+
+=== PHYSICAL PDF PAGE 85 ===
+Appendix – Is there a best predictor?
+Random Picture
+A13 / 46
+
+
+=== PHYSICAL PDF PAGE 86 ===
+Appendix – Is there a best predictor?
+Not a Random Picture
+John William Waterhouse, The Lady of Shalott, 1888
+A14 / 46
+
+
+=== PHYSICAL PDF PAGE 87 ===
+Appendix – Is there a best predictor?
+Discussion of NFLT and Manifold Hypothesis
+G The manifold hypothesis claims that the data usually only occupy a small share of the possible
+values it may take. For example,
+G For example, the set of possible images with certain pixel values is pretty large. If you generate
+thousands of random images, the probability that you get a single one looking like anything recognizable
+is almost 0. This means that the space of images we care about is a low-dimensional manifold of the
+space of all images.
+G If you randomly type 50 letters of the English alphabet plus some symbols like ’.’,’,’,’!’,’?’, you can do
+this thousands of times before and still have a very low probability of seeing any sentence that makes
+sense as an English sentence. So human language is a low-dimensional manifold of the space of potential
+letter combinations.
+G In practice, the NFLT means that there is no one-size-fits-all ML algorithm. Instead, you should use
+your domain knowledge (about images, text etc) to construct an estimator that can be expected to
+work well for that application. In Advanced ML (a 3rd year elective), we’ll see how modern neural
+network architectures are designed to adapt to particular applications (games, images, language...).
+ChatGPT is one example.
+A15 / 46
+
+
+=== PHYSICAL PDF PAGE 88 ===
+Notes

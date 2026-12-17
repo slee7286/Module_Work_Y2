@@ -1,0 +1,117 @@
+[
+  {
+    "id": "sol-p5-1",
+    "page": 5,
+    "text": "import numpy as np\n\ndef euclidean_distance(x, x_tilde):\n    return np.sqrt(np.sum((x - x_tilde)**2))"
+  },
+  {
+    "id": "sol-p5-2",
+    "page": 5,
+    "text": "def get_k_nearest_neighbors(X_train, x_test, k):\n    distances = np.linalg.norm(X_train - x_test, axis=1)\n    return np.argsort(distances)[:k]"
+  },
+  {
+    "id": "sol-p5-3",
+    "page": 5,
+    "text": "from collections import Counter\n\ndef majority_vote(Y_train, neighbor_indices):\n    labels = Y_train[neighbor_indices]\n    vote_counts = Counter(labels)\n    return vote_counts.most_common(1)[0][0]"
+  },
+  {
+    "id": "sol-p5-4",
+    "page": 5,
+    "text": "def knn_classify(X_train, Y_train, x_test, k):\n    neighbor_ids = get_k_nearest_neighbors(X_train, x_test, k)\n    return majority_vote(Y_train, neighbor_ids)"
+  },
+  {
+    "id": "sol-p6-1",
+    "page": 6,
+    "text": "import matplotlib.pyplot as plt\n\n# Toy data\nX_train = np.array([[0, 1], [1, 1], [1, 0], [4, 4], [5, 5], [5, 4]])\nY_train = np.array([0, 0, 0, 1, 1, 1])\nx_test = np.array([2, 2])\n\nfor k in [1, 3, 5]:\n    prediction = knn_classify(X_train, Y_train, x_test, k)\n    print(f\"k = {k}, predicted class = {prediction}\")\n\n# Plotting\nplt.scatter(X_train[:,0], X_train[:,1], c=Y_train, cmap=’coolwarm’, label=’Train’)\nplt.scatter(x_test[0], x_test[1], c=’black’, marker=’x’, s=100, label=’Test’)\nplt.title(\"k-NN Classification (Try It Out)\")\nplt.legend()\nplt.grid(True)\nplt.show()"
+  },
+  {
+    "id": "sol-p6-2",
+    "page": 6,
+    "text": "def weighted_vote(X_train, Y_train, x_test, neighbor_indices):\n    weights = []\n    labels = []\n    for i in neighbor_indices:\n        d = np.linalg.norm(x_test - X_train[i])\n        weights.append(1 / (d + 1e-5))  # Avoid divide by zero\n        labels.append(Y_train[i])\n    label_weights = {}\n    for w, y in zip(weights, labels):\n        label_weights[y] = label_weights.get(y, 0) + w\n    return max(label_weights.items(), key=lambda x: x[1])[0]"
+  },
+  {
+    "id": "sol-p6-3",
+    "page": 6,
+    "text": "def lp_distance(x, x_tilde, p):\n    return np.sum(np.abs(x - x_tilde)**p)**(1/p)"
+  },
+  {
+    "id": "sol-p7-1",
+    "page": 7,
+    "text": "import numpy as np\nimport matplotlib.pyplot as plt\n\nt = np.linspace(0, 1, 500)\nf = (1/3) + (1/4)*np.sin(3*np.pi*t) + (t/4)\n\nplt.plot(t, f)\nplt.title(\"Plot of f(t)\")\nplt.xlabel(\"t\")\nplt.ylabel(\"f(t)\")\nplt.grid(True)\nplt.show()"
+  },
+  {
+    "id": "sol-p7-2",
+    "page": 7,
+    "text": "def simulate_label(x1, x2, alpha):\n    from numpy.random import rand\n    f_val = (1/3) + (1/4)*np.sin(3*np.pi*x1) + (x1/4)\n    prob = max(int(x2 < f_val - alpha), alpha)\n    return int(rand() < prob)"
+  },
+  {
+    "id": "sol-p7-3",
+    "page": 7,
+    "text": "def generate_data(n, alpha):\n    x1 = np.random.rand(n)\n    x2 = np.random.rand(n)\n    y = np.array([simulate_label(x1[i], x2[i], alpha) for i in range(n)])\n    return np.column_stack((x1, x2)), y\n\ngrid_x1, grid_x2 = np.meshgrid(np.linspace(0,1,200), np.linspace(0,1,200))\ngrid_points = np.column_stack((grid_x1.ravel(), grid_x2.ravel()))"
+  },
+  {
+    "id": "sol-p8-1",
+    "page": 8,
+    "text": "from collections import Counter\n\ndef knn_classify(X_train, Y_train, x_test, k):\n    distances = np.linalg.norm(X_train - x_test, axis=1)\n    nearest_indices = distances.argsort()[:k]\n    nearest_labels = Y_train[nearest_indices]\n    return Counter(nearest_labels).most_common(1)[0][0]"
+  },
+  {
+    "id": "sol-p8-2",
+    "page": 8,
+    "text": "def classify_grid(X_train, Y_train, grid, k):\n    return np.array([knn_classify(X_train, Y_train, pt, k) for pt in grid])\n\n# Example for one configuration\nX_train, Y_train = generate_data(100, alpha=0.2)\nY_pred = classify_grid(X_train, Y_train, grid_points, k=3)\n\nplt.figure(figsize=(6,6))\nplt.scatter(grid_points[:,0], grid_points[:,1], c=Y_pred, alpha=0.2, s=1, cmap=’coolwarm’)\nplt.scatter(X_train[:,0], X_train[:,1], c=Y_train, edgecolors=’k’, cmap=’coolwarm’)\nplt.title(\"k-NN Decision Regions with k=3\")\nplt.xlabel(\"X1\")\nplt.ylabel(\"X2\")\nplt.show()"
+  },
+  {
+    "id": "sol-p9-1",
+    "page": 9,
+    "text": "def classify_with_confidence(X_train, Y_train, x_test, k):\n    distances = np.linalg.norm(X_train - x_test, axis=1)\n    nearest_indices = distances.argsort()[:k]\n    nearest_labels = Y_train[nearest_indices]\n    confidence = np.mean(nearest_labels)\n    return int(confidence > 0.5), confidence"
+  },
+  {
+    "id": "sol-p9-2",
+    "page": 9,
+    "text": "from sklearn.model_selection import train_test_split\n\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)"
+  },
+  {
+    "id": "sol-p9-3",
+    "page": 9,
+    "text": "from sklearn.model_selection import KFold\nfrom sklearn.metrics import accuracy_score\nimport numpy as np\n\ndef cross_validate_fixed_k(X, Y, k, folds=5):\n    kf = KFold(n_splits=folds, shuffle=True, random_state=0)\n    errors = []\n\n    for train_idx, val_idx in kf.split(X):\n        X_tr, X_val = X[train_idx], X[val_idx]\n        Y_tr, Y_val = Y[train_idx], Y[val_idx]\n\n        preds = [knn_classify(X_tr, Y_tr, x, k) for x in X_val]\n        err = 1 - accuracy_score(Y_val, preds)\n        errors.append(err)\n\n    return np.mean(errors)"
+  },
+  {
+    "id": "sol-p9-4",
+    "page": 9,
+    "text": "# Predict over mesh grid\nZ = np.array([knn_classify(X_train, y_train, x, k=3) for x in grid_points])\n\n# Plot using matplotlib\nplt.scatter(X_train[:, 0], X_train[:, 1], c=y_train, edgecolor=’k’, label=’Train’)\nplt.scatter(grid_points[:, 0], grid_points[:, 1], c=Z, alpha=0.2, label=’Prediction’)\nplt.legend()\nplt.title(\"k-NN Classification with k=3\")\nplt.show()"
+  },
+  {
+    "id": "sol-p10-1",
+    "page": 10,
+    "text": "def generate_labels(X1, X2, alpha):\n    f = lambda t: 1/3 + 1/4 * np.sin(3 * np.pi * t) + t / 4\n    probs = np.maximum((X2 < (f(X1) - alpha)).astype(float), alpha)\n    return np.random.binomial(1, probs)"
+  },
+  {
+    "id": "sol-p10-2",
+    "page": 10,
+    "text": "errors = []\nfor k in [1, 3, 5, 7, 9]:\n    err = cross_validate_fixed_k(X, y, k)\n    errors.append((k, err))\n\n# Print or plot\nprint(errors)"
+  },
+  {
+    "id": "sol-p10-3",
+    "page": 10,
+    "text": "def knn_classify(X_train, Y_train, x_test, k=3, distance=’euclidean’, weight=’uniform’):\n    # Assume this supports both metrics and weighting\n    ...\n\nresults = []\nfor k in [1, 3, 5, 7, 9]:\n    for dist in [’euclidean’, ’manhattan’]:\n        for w in [’uniform’, ’distance’]:\n            error = cross_validate_knn(X, y, k, dist, w)\n            results.append((k, dist, w, error))"
+  },
+  {
+    "id": "sol-p11-1",
+    "page": 11,
+    "text": "import seaborn as sns\nimport pandas as pd\n\ndf = pd.DataFrame(results, columns=[’k’, ’metric’, ’weight’, ’error’])\npivot = df.pivot_table(index=’k’, columns=’weight’, values=’error’)\nsns.heatmap(pivot, annot=True, cmap=’viridis’)"
+  },
+  {
+    "id": "sol-p11-2",
+    "page": 11,
+    "text": "import numpy as np\n\ndef count_neighbors_within_radius(n, d, delta=0.1, norm=’l1’):\n    X = np.random.uniform(0, 1, (n, d))\n    x_star = np.full(d, 0.5)\n\n    if norm == ’l1’:\n        distances = np.sum(np.abs(X - x_star), axis=1)\n    elif norm == ’linf’:\n        distances = np.max(np.abs(X - x_star), axis=1)\n    else:\n        raise ValueError(\"Use ’l1’ or ’linf’ norm\")\n\n    return np.sum(distances <= delta)"
+  },
+  {
+    "id": "sol-p11-3",
+    "page": 11,
+    "text": "def average_neighbors(n, d, S=100, delta=0.1, norm=’l1’):\n    counts = [count_neighbors_within_radius(n, d, delta, norm) for _ in range(S)]\n    return np.mean(counts)"
+  },
+  {
+    "id": "sol-p12-1",
+    "page": 12,
+    "text": "import matplotlib.pyplot as plt\n\ndims = range(1, 21)\navg_counts = [average_neighbors(n=100, d=d, S=100, delta=0.1, norm=’l1’) for d in dims]\n\nplt.plot(dims, avg_counts, marker=’o’)\nplt.xlabel(\"Dimension d\")\nplt.ylabel(\"Average number of neighbors within radius\")\nplt.title(\"Decay of Local Density in Higher Dimensions\")\nplt.grid(True)\nplt.show()"
+  }
+]

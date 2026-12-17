@@ -1,0 +1,1107 @@
+Machine Learning — Week 2 Lecture
+Machine Learning
+2026–27
+CITATION-FREE STUDY NOTES: content not independently fact-checked
+
+Machine Learning
+Study notes
+Contents
+1
+Lecture 2: Supervised Learning I: loss, risk and optimal prediction (12 October
+2026)
+1
+1.1
+Supervised Learning I: scope and notation . . . . . . . . . . . . . . . . . . . . . . .
+1
+1.2
+Expectation and LOTUS
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+1
+1.3
+Conditional distributions and expectations . . . . . . . . . . . . . . . . . . . . . . .
+2
+1.4
+Information, factorisation and the tower property . . . . . . . . . . . . . . . . . . .
+2
+1.5
+Worked joint-distribution exercise . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3
+1.6
+Choosing predictors: the flight case study . . . . . . . . . . . . . . . . . . . . . . .
+3
+1.7
+Predictors, loss and population risk . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5
+1.8
+Four loss functions and their risks
+. . . . . . . . . . . . . . . . . . . . . . . . . . .
+5
+1.9
+Loan decisions: choosing an appropriate loss . . . . . . . . . . . . . . . . . . . . . .
+6
+1.10 Identification, estimation and inference . . . . . . . . . . . . . . . . . . . . . . . . .
+7
+1.11 Squared-loss regression: the conditional mean is optimal . . . . . . . . . . . . . . .
+8
+1.12 Zero–one classification: the Bayes classifier
+. . . . . . . . . . . . . . . . . . . . . .
+8
+1.13 What machine-learning methods must approximate . . . . . . . . . . . . . . . . . .
+9
+1.14 Optional source appendix material: conditional-expectation proofs . . . . . . . . .
+10
+1.15 Optional source appendix material: the three steps for OLS . . . . . . . . . . . . .
+10
+1.16 Source limits and further reading mentioned in the lecture . . . . . . . . . . . . . .
+12
+1.17 Supplied lecture slides with solutions: original reference
+. . . . . . . . . . . . . . .
+13
+i
+
+Machine Learning
+Study notes
+1
+Lecture 2: Supervised Learning I: loss, risk and optimal pre-
+diction (12 October 2026)
+1.1
+Supervised Learning I: scope and notation
+• Week 2, Lecture 2: probability review, the choice of predictors and loss, and identification of
+optimal predictors. The working date is 12 October 2026.
+• Three questions organise supervised learning: what should X and Y be; how should prediction
+performance be measured; and what is the best possible predictor? Probability provides the
+tools for answering the last question.
+• Capitals denote random variables; lower-case letters denote their realised values. A hat usually
+denotes an estimated quantity. Use E for expectation and P for probability.
+1.2
+Expectation and LOTUS
+• The law of the unconscious statistician (LOTUS) computes the expectation of a function
+directly from the distribution of its argument.
+– For a finite discrete W with support {w1, . . . , wK} ⊂Rd and g : Rd →Rk,
+E[g(W)] =
+K
+X
+j=1
+g(wj)P(W = wj) ∈Rk.
+Apply g to every possible value, then weight that result by its probability. Equal weights
+can be factored out; unequal weights cannot simply be replaced by 1/K.
+– For a scalar continuous W with density fW ,
+E[g(W)] =
+Z ∞
+−∞
+g(w)fW (w) dw,
+provided the expectation exists. The integral replaces the sum and the density replaces the
+mass function. Higher-dimensional versions exist, although the lecture writes the continuous
+formula in one dimension.
+• Density is not point probability. For a continuous variable, an individual point has probability
+zero; probabilities come from areas over intervals. In the example fW (w) = 2w on [0, 1], equal
+small intervals near larger values receive more probability than equal intervals near smaller
+values. A density value of 2 is allowed: it is not a probability of 2.
+• Practice questions.
+– Let W be the result of rolling a fair die, with P(W = j) = 1/6 for j = 1, . . . , 6. Compute
+E[W 2].
+– Let W have density
+fW (w) =
+(
+2w,
+0 ≤w ≤1,
+0,
+otherwise.
+Compute E[W 2].
+• Official supplied solutions.
+E[W 2] = 12 + 22 + 32 + 42 + 52 + 62
+6
+= 91
+6 ≈15.17,
+E[W 2] =
+Z 1
+0
+w2(2w) dw = 2
+Z 1
+0
+w3 dw = 2
+"
+w4
+4
+#1
+0
+= 1
+2.
+The continuous integral is restricted to [0, 1] because the density is zero elsewhere. These are
+expectations of squares, not squares of expectations.
+1
+
+Machine Learning
+Study notes
+1.3
+Conditional distributions and expectations
+• Conditioning uses the information that another variable takes a specified value.
+– Discrete case, for P(W2 = w2) > 0:
+P(W1 = w1 | W2 = w2) = P(W1 = w1, W2 = w2)
+P(W2 = w2)
+.
+– Continuous case, for fW2(w2) > 0:
+fW1|W2(w1 | w2) = fW1,W2(w1, w2)
+fW2(w2)
+.
+– The denominator is the marginal probability or density of the conditioning variable. The
+resulting conditional mass function sums to 1, or conditional density integrates to 1, over
+w1. The density ratio is not division by the zero probability of a continuous point.
+• Conditional expectation is the same weighted-average operation using the conditional distri-
+bution:
+E[W1 | W2 = w2] =
+X
+w1
+w1P(W1 = w1 | W2 = w2),
+E[W1 | W2 = w2] =
+Z ∞
+−∞
+w1fW1|W2(w1 | w2) dw1.
+– For fixed w2, this is a number m(w2). Before W2 is realised, E[W1 | W2] = m(W2) is itself
+a random variable and a function of W2 only.
+– For discrete W2, one can write
+m(W2) =
+X
+w2
+1{W2=w2}m(w2).
+An indicator (also called a dummy) is 1 when its condition holds and 0 otherwise. This sum
+is a discrete representation, not a formula for continuous W2.
+1.4
+Information, factorisation and the tower property
+• A deterministic function h(W) cannot contain more information than W.
+– Knowing W determines h(W), but knowing h(W) need not determine W. Non-injective
+transformations lose distinctions: if h(w) = w2 and h(W) = 1, W might be 1 or −1.
+– An injective transformation preserves the recoverable information on its image. For financial
+information, keeping only the last year, or the last two days, discards the rest of the observed
+history.
+• Factorisation: take out what is known. With the required integrability,
+E[h(W)Z | W] = h(W)E[Z | W].
+Given W, the factor h(W) is known. This does not permit pulling a random function of W
+outside an unconditional expectation.
+• Law of iterated expectations (tower property):
+E[E[W | V, U] | U] = E[W | U].
+If U is constant, this reduces to E[E(W | V )] = E[W].
+– Let W be a stock price in two years, U today’s information, and V next year’s additional
+information. E[W | V, U] is next year’s forecast, still random from today’s perspective.
+2
+
+Machine Learning
+Study notes
+– Actually observing V may improve a forecast. Merely averaging today over possible future
+information does not create that information: today’s expectation of next year’s expectation
+equals today’s expectation.
+– The outer conditioning set is U on both sides. The inner expression has more information,
+but the outer expectation averages over the V that is not yet known. It does not assert that
+future information is useless once observed.
+1.5
+Worked joint-distribution exercise
+• Question.
+The following table gives the joint distribution, with its marginals.
+Compute
+P(W1 = 0 | W2 = 4), P(W1 = 1 | W2 = 4), P(W1 = 2 | W2 = 4) and E[W1 | W2 = 4].
+W2 = 4
+W2 = 5
+W2 = 6
+P(W1 = w1)
+W1 = 0
+0.10
+0.20
+0.10
+0.40
+W1 = 1
+0.15
+0.20
+0.10
+0.45
+W1 = 2
+0.05
+0.05
+0.05
+0.15
+P(W2 = w2)
+0.30
+0.45
+0.25
+1.00
+Each interior cell is a joint probability. Row sums and column sums give marginals; all interior
+cells together sum to 1.
+• Official supplied solution. Condition on column W2 = 4 and divide each entry by 0.30:
+P(W1 = 0 | W2 = 4) = 0.10/0.30 = 1/3,
+P(W1 = 1 | W2 = 4) = 0.15/0.30 = 1/2,
+P(W1 = 2 | W2 = 4) = 0.05/0.30 = 1/6,
+E[W1 | W2 = 4] = 0 · 1
+3 + 1 · 1
+2 + 2 · 1
+6 = 5
+6.
+The weights sum to 1. The expectation is not an unweighted average of 0, 1, 2. The answer
+5/6 is also the optimal squared-loss prediction of W1 when W2 = 4, by the theorem below.
+1.6
+Choosing predictors: the flight case study
+• Lighter-than-air versus heavier-than-air flight.
+– The slides attribute the hot-air balloon (“globe aérostatique”) to Joseph and Étienne Mont-
+golfier and date the first confirmed human-piloted flight to 1783. Heating lowers the density
+of the air inside the balloon; buoyancy can support the balloon and its passengers.
+– The legend of Daedalus and Icarus imagines heavier-than-air flight: feathers attached to a
+leather harness with beeswax, escape from captivity on Crete, a warning not to approach
+the sun, and Icarus falling into the sea when the wax melts. The first delivery also mentions
+avoiding the sea because water wets the wings.
+– This is a legend, not evidence that human flight was possible. The lecturer questions its
+heat story: climbing a mountain or flying higher normally brings colder conditions over the
+familiar altitude range, not hotter conditions merely from being closer to the sun.
+• Le Conte’s data and conclusion (1888). Joseph Le Conte, identified in the slides as a UC
+Berkeley professor and later AAAS president, used birds as evidence about heavier-than-air
+flight. The slide gives these approximate weights:
+3
+
+Machine Learning
+Study notes
+Bird
+Weight (kg)
+Flight
+Turkey cock
+5–11
+Yes
+Andean condor
+9–15
+Yes
+Great bustard
+8–18
+Yes
+Emu
+30–60
+No
+Ostrich
+90–160
+No
+Dinornis (male)
+34–85+
+No
+Dinornis (female)
+100–250+
+No
+Aepyornis
+300–500+
+No
+– Large flying birds appeared close to a weight limit because they rose with difficulty, whereas
+larger birds were flightless. The deliveries describe a boundary between the roughly 18 kg
+flying examples and the roughly 30 kg lower end for larger flightless birds, and mention
+arguments about quadratic versus cubic growth.
+– This made weight-based prediction within those data reasonable, but did not establish
+impossibility for engineered aircraft. The lecture’s conclusion is that the selected variables
+did not capture what was needed to solve the human-flight problem.
+• Collect data that answer the engineering question.
+– Otto Lilienthal collected bird and wing-design lift data. The slides show a flight photograph
+dated 1891 and say that he crashed in 1896 after about 2,000 flights.
+– The slides place the Wright brothers’ powered human flight on 17 December 1903 at Kitty
+Hawk, North Carolina. They built on John Smeaton and George Cayley’s work and used
+wind-tunnel lift measurements to correct a Smeaton coefficient.
+– Both deliveries describe the Wright brothers as bicycle mechanics and stress painstaking
+measurement rather than a clever algorithm alone. Relevant predictors include engine power,
+wing angle, length, shape and curvature, and the weight to be lifted. The second delivery
+also describes the windy, sandy launch setting: the circumstances of a test matter.
+Figure 1: Original wind-tunnel and measurement-record slide. The explanatory point is controlled
+data collection across designs; individual entries in the photographed handwritten record are not
+reliably legible.
+4
+
+Machine Learning
+Study notes
+• Prediction lesson: define the information set before fitting a model.
+– With X = weight and Y = flight yes/no, even good analysis may miss the human-flight
+problem. A neural network cannot recover information that was never collected.
+– Collect plausible relevant predictors accurately; consult domain experts or experienced col-
+leagues when choosing them. Aircraft colour is the lecture’s example of an irrelevant pre-
+dictor.
+– Extra irrelevant variables are not literally costless with finite data, storage or computation.
+The second delivery explicitly acknowledges some cost; the emphasis is that omitted neces-
+sary information is a more fundamental limitation. Techniques for handling extra variables
+are deferred.
+– The slides also say that Y may be measured with error. This is not a claim that arbitrary
+label errors are harmless: the risk written below targets the recorded (X, Y ) distribution.
+Recovering a latent, correctly measured outcome needs additional assumptions.
+1.7
+Predictors, loss and population risk
+• A predictor is a function f : X →Y, chosen from a function class F.
+– X ∈X ⊆Rp: features, predictors, independent or explanatory variables.
+– Y ∈Y ⊆R: label, outcome, dependent or explained variable. The lecture uses a scalar
+outcome; X may be high-dimensional.
+– Classification has finitely many labels; regression has an infinite or continuous outcome
+space in the lecture’s convention. The finite-support examples are not a definition excluding
+countably infinite discrete distributions in probability theory.
+– Optimising over functions is different from optimising a single number. Restricting to a
+parametric class makes the search smaller, but may exclude the unrestricted optimum.
+• Linear-regression example. With X = (1, X1)′ and Y = R,
+F = {x 7→x′β = β0 + β1x1 : β ∈R2}.
+The intercept moves the line vertically; the slope changes its gradient. Different deliveries give
+illustrative lines 3 + x1/2 and 1.5 −x1: neither is an estimated result. Econometrics chooses
+the best predictor within this linear class.
+• For observed features x, predict by = f(x). Choose a non-negative loss l(y, by) representing the
+cost of that prediction when the outcome is y.
+– This is a contextual choice, not something the data alone determine. Predicting that an
+aircraft flies when it does not may cost a life; wrongly rejecting a workable design may
+sacrifice an opportunity. Symmetric error counts need not represent these costs.
+– Loss concerns one outcome–prediction pair.
+Risk averages it over PX,Y , the joint data-
+generating distribution:
+R(f) = EX,Y [l(Y, f(X))].
+Some (x, y) pairs occur more often than others, so an unweighted catalogue of possible
+mistakes is not population risk.
+– In practice PX,Y is unknown. We observe (Xi, Yi)n
+i=1 and want low expected loss on new
+data, not just low loss on those observations. This lecture first treats the distribution as
+known to identify the benchmark; estimation comes later.
+1.8
+Four loss functions and their risks
+• Squared loss (regression):
+l(y, by) = (y −by)2,
+R(f) = E[(Y −f(X))2]
+(MSE).
+5
+
+Machine Learning
+Study notes
+– In OLS, byi = X′
+i bβ and yi −byi is a residual. Minimising its sum of squares is minimising
+empirical squared loss; division by n does not change the minimiser.
+– Signed residuals can cancel.
+Squaring prevents cancellation and penalises large errors
+strongly: errors 1/2, 2 and 3 give losses 1/4, 4 and 9.
+It can therefore make a fitted
+line sensitive to extreme observations.
+– Squared loss is differentiable. With a linear predictor, differentiation gives linear normal
+equations, which explains its computational convenience. MSE is the conventional name
+even though it is an expected loss, hence a risk.
+• Absolute loss (regression):
+l(y, by) = |y −by|,
+R(f) = E[|Y −f(X)|]
+(MAE).
+Errors 1 and 2 cost 1 and 2, rather than 1 and 4. Extreme errors are less heavily penalised
+than under squared loss. The graph is V-shaped, with slopes −1 and 1 and no derivative at
+zero. Ordinary smooth first-order-condition arguments are therefore not directly applicable
+there; this does not make optimisation impossible.
+• Zero–one loss (classification):
+l(y, by) = 1{y̸=by},
+R(f) = P(Y̸ = f(X)).
+A correct classification costs 0; every incorrect classification costs 1. The identity E[1A] =
+P(A) converts expected indicator loss to misclassification probability.
+Equal penalties are
+appropriate only when the application treats mistakes equally.
+• Weighted loss (classification). For classes 1, . . . , C, let wct,cp ≥0 be the cost when truth
+is ct and prediction is cp:
+l(Y, f(X)) =
+C
+X
+ct=1
+C
+X
+cp=1
+wct,cp1{Y =ct, f(X)=cp},
+R(f) =
+C
+X
+ct=1
+C
+X
+cp=1
+wct,cpP(Y = ct, f(X) = cp).
+– The indicators select exactly one cell for each realised truth–prediction pair. They do not
+add the costs of all possible mistakes to every observation. Typically diagonal costs are zero,
+but the general formula permits non-negative diagonal costs too.
+– The weights are chosen costs, not probabilities. The probabilities enter when taking expect-
+ations. Multiplying all costs by the same strictly positive constant preserves the minimisers;
+multiplying by zero makes every predictor tie.
+– A question about negative log-likelihood in the first delivery is deferred to the later
+parametric/neural-network discussion.
+Differentiable surrogate objectives can be compu-
+tationally useful; they are not a reason to ignore the application’s actual decision cost.
+Precision and recall are mentioned in the second delivery as further reading, not developed
+here.
+1.9
+Loan decisions: choosing an appropriate loss
+• Question. Predict whether a customer repays a loan with principal £100,000. Repayment
+produces net present value profit of £4,000; non-repayment loses the principal. What is an
+appropriate loss function?
+• Lecturer’s spoken answer, not a supplied written solution. This is classification with
+two possible outcomes. Interpret prediction “repay” as lending and prediction “default” as
+refusing the loan. In thousands of pounds, use:
+6
+
+Machine Learning
+Study notes
+True outcome
+Predict repay: lend
+Predict default: refuse
+Repay
+0
+4
+Default
+100
+0
+– A correct decision has zero loss. Lending to a defaulter loses 100; refusing a repayer misses
+profit of 4. The expensive error is 25 times as costly.
+– Zero–one loss incorrectly treats the two errors equally. Scaling the whole table to pounds,
+or dividing all cells by a common positive number, leaves the decision unchanged.
+– These entries are decision regret relative to the best action for each realised outcome, not
+raw negative profit. This explains why a profitable correct loan has loss zero rather than a
+negative loss.
+• Explanatory derivation (not an official slide answer). Let p(x) = P(repay | X = x).
+Expected conditional regret is
+L(lend | x) = 100(1 −p(x)),
+L(refuse | x) = 4p(x).
+Lend when
+100(1 −p(x)) ≤4p(x)
+⇐⇒
+p(x) ≥100
+104 = 25
+26 ≈0.96154.
+Either decision ties at equality. At repayment probability 0.51, zero–one loss favours lending,
+but weighted loss gives 49 versus 2.04 (thousands) and favours refusal. Equivalently, expected
+lending profit is 4p −100(1 −p), with refusal profit zero: the same threshold maximises profit.
+• Why not try many losses and choose the most accurate? A test set can compare
+predictors under a chosen criterion, but it cannot decide what the business should value. Fit
+and evaluate against the actual costs; model training also consumes data, time and computa-
+tion. Under the true distribution, minimising the correctly specified cost gives the best risk
+for that objective; it does not guarantee that every finite-sample weighted-loss fit beats every
+alternative fit.
+1.10
+Identification, estimation and inference
+• Identification: what would we like to do? Suppose the joint distribution PX,Y is known
+and data and computation are unlimited. Characterise the ideal solution. This avoids choos-
+ing methods only because a team member prefers neural networks, random forests or linear
+regression.
+• Estimation: what can we do? With a finite sample (Xi, Yi)n
+i=1 and limited computation,
+approximate the identified solution. Deadlines, computing budgets and the available observa-
+tions constrain the implementation.
+• Inference: how uncertain is the estimated result? Quantify statistical noise in estimates,
+usually reduced by more data under suitable conditions.
+– Safety decisions require more than a plausible point prediction: the first delivery uses a
+nuclear plant that is safe on only 99% of days to show why a superficially high success rate
+can still be unacceptable.
+– The second delivery asks whether a new predictor improves sufficiently reliably on existing
+business practice to justify implementation. It need not attain the population optimum to
+be useful; it must improve on the relevant baseline.
+– Sampling uncertainty about an estimate is distinct from the outcome’s inherent unpredict-
+ability. A default probability or accuracy percentage alone is not a standard error or a
+confidence interval.
+7
+
+Machine Learning
+Study notes
+• This lecture solves identification for squared-loss regression and zero–one classification. Estim-
+ation is the next topic; the course plan assigns a later session to inference. This is a description
+of the supplied plan, not work on later weeks.
+1.11
+Squared-loss regression: the conditional mean is optimal
+• Theorem. For unrestricted measurable predictors with the required second moments, define
+m(x) = E[Y | X = x]. Then
+min
+f
+E[(Y −f(X))2]
+is attained by
+f∗(x) = m(x).
+The optimality is specific to squared loss and to the information contained in X. Predictors
+equal to m(X) almost surely have the same risk; changing values at probability-zero inputs
+cannot worsen risk.
+• Supplied proof, with intermediate steps explained. Add and subtract m(X), group the
+terms and expand the square:
+Y −f(X) = (Y −m(X)) + (m(X) −f(X)),
+R(f) = E[(Y −m(X))2] + E[(m(X) −f(X))2]
++ 2E[(Y −m(X))(m(X) −f(X))].
+The cross-term is zero. Set A = Y −m(X) and B = m(X) −f(X) to keep the conditioning
+steps clear:
+E[AB] = E[E[AB | X]]
+(tower property)
+= E[BE[A | X]]
+(factorisation)
+E[A | X] = E[Y | X] −E[m(X) | X]
+= m(X) −m(X) = 0.
+(linearity; known function)
+– B is known given X, whereas Y is not generally known given X. Factorisation removes B
+from the inner conditional expectation, not from the outer unconditional one.
+– Linearity permits the expectation of the expanded sum to be split into a sum of expectations;
+it does not require independence.
+• Therefore
+R(f) =
+E[(Y −m(X))2]
+|
+{z
+}
+unchanged when f changes
++ E[(m(X) −f(X))2]
+|
+{z
+}
+non-negative; zero for f=m
+.
+The first term is the unavoidable squared-loss risk given the selected information. The second
+is the additional risk from departing from the conditional mean. No other method can beat
+the true conditional mean under this objective, although methods can differ greatly in how
+well they estimate it.
+• The lecturer says that the formal optimality proof is not examined; understanding why condi-
+tional expectations matter remains the central lesson.
+1.12
+Zero–one classification: the Bayes classifier
+• Theorem. With finitely many labels and unrestricted classifiers,
+f∗(x) ∈arg max
+c∈{1,...,C}
+P(Y = c | X = x)
+minimises P(Y̸ = f(X)). Its misclassification risk is the Bayes risk or Bayes error. If several
+classes tie, any maximising class is optimal.
+8
+
+Machine Learning
+Study notes
+• Supplied proof, with an equivalent final simplification. Write pc(x) = P(Y = c | X =
+x). Convert probability to expectation and use the tower property:
+R(f) = E[1{Y̸ =f(X)}]
+= E
+h
+E[1{Y̸ =f(X)} | X]
+i
+,
+E[1{Y̸ =f(X)} | X = x] =
+C
+X
+c=1
+1{f(x)̸=c}pc(x)
+= 1 −pf(x)(x).
+– For unrestricted functions, choose the prediction separately at each x; the outer expecta-
+tion then averages these conditional losses. A restrictive parametric class need not permit
+independent choices at every x.
+– Predicting a class removes its probability from the sum of all class probabilities. Remove
+the largest term to minimise the remaining sum: choose the most probable class.
+– The first delivery illustrates probabilities 1/3, 1/2, 1/6. Predict the second class; conditional
+error is 1/3 + 1/6 = 1/2. Consequently the overall Bayes risk can also be written E[1 −
+maxc pc(X)].
+• Other losses change the target. The first delivery states, without proving it, that absolute
+loss is minimised by a conditional median (not generally the conditional mean). For weighted
+classification, the same conditioning argument gives the explanatory extension
+f∗
+w(x) ∈arg min
+a∈{1,...,C}
+C
+X
+c=1
+wc,apc(x).
+The most probable class need not minimise financial cost.
+The lecture defers a weighted-
+loss exercise to a problem set; this formula and the loan threshold above are transparent
+explanatory derivations, not a claim to reproduce a missing problem-set answer.
+1.13
+What machine-learning methods must approximate
+• The benchmarks identify the target, not a universal winning algorithm: approximate condi-
+tional means for squared-loss regression and conditional class probabilities for classification
+decisions. A more complicated method is worthwhile only if its approximation and practical
+performance justify its extra cost.
+– Inspect and plot data first, check for obvious problems, and use linear regression as a fast
+initial baseline rather than assuming that complexity is necessary.
+– An unrestricted squared-loss optimum can be achieved by a linear predictor only when the
+conditional mean belongs to the chosen linear class (on the relevant support). Non-linear
+conditional means motivate richer classes.
+• Saturated regression. For finitely many covariate combinations, include an indicator for
+every combination. The deliveries use two gender categories and three age groups (young,
+middle-aged, old), giving six cells: male–young, male–middle-aged, male–old, female–young,
+female–middle-aged and female–old.
+– A separate coefficient for each cell can represent an arbitrary conditional mean on those six
+cells. With no intercept, all six indicators can be used; with an intercept, omit one to avoid
+exact collinearity.
+– Population coefficients equal the cell conditional means. A fitted OLS coefficient is a sample
+cell mean when that cell is observed, not the true conditional mean known without er-
+ror. Empty or small cells cause estimation problems. Population representability does not
+guarantee finite-sample superiority over every regularised alternative.
+9
+
+Machine Learning
+Study notes
+1.14
+Optional source appendix material: conditional-expectation proofs
+• The supplied appendix is explicitly optional and non-examinable. It gives discrete proofs and
+suggests reproducing them in the continuous case. The proofs below retain its reasoning rather
+than replacing it with a reference to the original-page appendix.
+• Factorisation proof. For a conditioning value with positive probability,
+E[h(W)Z | W = w] = E[h(w)Z | W = w]
+=
+X
+z
+h(w)zP(Z = z | W = w)
+= h(w)
+X
+z
+zP(Z = z | W = w)
+= h(w)E[Z | W = w].
+The essential step is that h(w) is constant within the conditional sum.
+• Tower-property proof. Condition first on U = u, insert the conditional law of total prob-
+ability, then exchange the summations:
+E[W | U = u] =
+X
+w
+wP(W = w | U = u)
+=
+X
+w
+X
+v
+wP(W = w | V = v, U = u)
+· P(V = v | U = u)
+=
+X
+v
+"X
+w
+wP(W = w | V = v, U = u)
+#
+· P(V = v | U = u)
+=
+X
+v
+E[W | V = v, U = u]P(V = v | U = u)
+= E[E[W | V, U] | U = u].
+For finite supports, exchanging the sums is immediate; extensions require the appropriate ex-
+istence/integrability conditions. This is the algebra behind the financial-information intuition.
+• Independence property. If W and V are independent, conditioning on V does not change
+the expectation:
+E[W | V = v] =
+X
+w
+wP(W = w, V = v)
+P(V = v)
+=
+X
+w
+wP(W = w)P(V = v)
+P(V = v)
+=
+X
+w
+wP(W = w) = E[W].
+This property appears in the appendix even though it is absent from the three bullets on
+the main properties slide. Independence implies the equality; the equality of conditional and
+unconditional means alone does not establish independence.
+1.15
+Optional source appendix material: the three steps for OLS
+• Identification.
+Suppose Y = X′β + U, Q = E[XX′] is invertible (rank condition), and
+E[XU] = 0 (the slide’s exogeneity condition), with the required moments:
+0 = E[XU] = E[X(Y −X′β)]
+= E[XY ] −E[XX′]β,
+E[XY ] = Qβ,
+β = Q−1E[XY ].
+10
+
+Machine Learning
+Study notes
+This identifies the population parameter from population moments. Orthogonality E[XU] = 0
+alone is weaker than E[U | X] = 0: it does not ensure that X′β is the unrestricted conditional-
+mean predictor or identify a causal effect without further assumptions.
+• Estimation by sample analogues. Replace expectations by averages, motivated by the law
+of large numbers:
+bQn = 1
+n
+n
+X
+i=1
+XiX′
+i,
+bβ = bQ−1
+n
+ 
+1
+n
+n
+X
+i=1
+XiYi
+!
+.
+This is the OLS estimator obtained from minimising squared residuals, provided the sample
+design has full rank. Under the relevant sampling and moment conditions, bQn →Q and sample
+moments approach their population counterparts.
+• Inference. Substitute Yi = X′
+iβ + Ui and cancel the population-parameter term:
+bβ = bQ−1
+n
+ 
+bQnβ + 1
+n
+n
+X
+i=1
+XiUi
+!
+,
+√n( bβ −β) = bQ−1
+n
+1
+√n
+n
+X
+i=1
+XiUi.
+With independent identically distributed observations, Q finite and invertible, E[XU] = 0, and
+finite covariance Ω= Var(XU), the multivariate central limit theorem and Slutsky’s lemma
+give
+bQ−1
+n
+p−→Q−1,
+1
+√n
+n
+X
+i=1
+XiUi
+d−→N(0, Ω),
+√n( bβ −β) d−→N(0, Q−1ΩQ−1).
+The inverse needs no distinct transpose here because Q = E[XX′] is symmetric. These are
+limits, not assertions that finite-sample distributions are exactly normal.
+• Homoscedastic conditional-mean-zero special case. Add the slide’s assumptions
+E[U | X] = 0,
+E[U2 | X] = σ2
+U.
+The first is a conditional-mean restriction; the second is a constant conditional second moment,
+which is conditional variance under the first. Then
+Ω= E[(XU)(XU)′] −E[XU]E[XU]′
+= E[XX′U2]
+(E[XU] = 0)
+= E[E[XX′U2 | X]]
+= E[XX′E[U2 | X]]
+= σ2
+UQ,
+Q−1ΩQ−1 = σ2
+UQ−1.
+For bβ itself, the large-sample covariance is approximately σ2
+UQ−1/n, not σ2
+UQ−1: the lat-
+ter is the covariance of the limiting distribution of √n( bβ −β). Replacing Q by bQn yields
+bσ2
+U(P
+i XiX′
+i)−1, whose diagonal square roots give the familiar estimated standard errors.
+11
+
+Machine Learning
+Study notes
+1.16
+Source limits and further reading mentioned in the lecture
+• The lecture’s historical reference is Joseph Le Conte (1888), “The Problem of a Flying-
+Machine”, Popular Science Monthly, volume 34. The supplied slides link to the article. Its
+contents have not been treated as independently inspected evidence beyond the quotations
+and discussion already present in the lecture.
+• The textbook pointers for loss functions, precision/recall and the conditional-median result
+are further-reading pointers only. This corpus supplies no corresponding textbook extracts.
+The optional appendix’s invitation to prove continuous analogues is retained as an invitation,
+not mislabelled as a supplied solution.
+12
+
+Machine Learning
+Study notes
+1.17
+Supplied lecture slides with solutions: original reference
+Supplied lecture solution slides: original PDF page 1.
+13
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 2.
+14
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 3.
+15
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 4.
+16
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 5.
+17
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 6.
+18
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 7.
+19
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 8.
+20
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 9.
+21
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 10.
+22
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 11.
+23
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 12.
+24
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 13.
+25
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 14.
+26
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 15.
+27
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 16.
+28
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 17.
+29
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 18.
+30
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 19.
+31
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 20.
+32
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 21.
+33
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 22.
+34
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 23.
+35
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 24.
+36
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 25.
+37
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 26.
+38
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 27.
+39
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 28.
+40
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 29.
+41
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 30.
+42
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 31.
+43
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 32.
+44
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 33.
+45
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 34.
+46
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 35.
+47
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 36.
+48
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 37.
+49
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 38.
+50
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 39.
+51
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 40.
+52
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 41.
+53
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 42.
+54
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 43.
+55
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 44.
+56
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 45.
+57
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 46.
+58
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 47.
+59
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 48.
+60
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 49.
+61
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 50.
+62
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 51.
+63
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 52.
+64
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 53.
+65
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 54.
+66
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 55.
+67
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 56.
+68
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 57.
+69
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 58.
+70
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 59.
+71
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 60.
+72
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 61.
+73
+
+Machine Learning
+Study notes
+Supplied lecture solution slides: original PDF page 62.
+74

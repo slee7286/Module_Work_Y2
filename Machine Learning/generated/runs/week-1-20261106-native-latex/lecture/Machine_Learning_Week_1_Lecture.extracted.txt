@@ -1,0 +1,549 @@
+Machine Learning — Week 1 Lecture
+Machine Learning
+2026–27
+CITATION-FREE STUDY NOTES: content not independently fact-checked
+
+Machine Learning
+Study notes
+Contents
+1
+Lecture 1: Module introduction and the three paradigms of machine learning
+(5 October 2026)
+1
+1.1
+Module organisation and expectations . . . . . . . . . . . . . . . . . . . . . . . . .
+1
+1.2
+What is machine learning? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4
+1.3
+The three paradigms of machine learning . . . . . . . . . . . . . . . . . . . . . . . .
+6
+1.4
+AI, deep learning, generative AI and intelligence
+. . . . . . . . . . . . . . . . . . .
+10
+1.5
+Preparation for the next lecture . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+12
+i
+
+Machine Learning
+Study notes
+1
+Lecture 1: Module introduction and the three paradigms of
+machine learning (5 October 2026)
+1.1
+Module organisation and expectations
+• Machine Learning EFDS 2026, Lecture 1 — Jonas Lieber. The lecture introduces the
+module, defines machine learning (ML), distinguishes its three paradigms and relates ML to
+adjacent fields.
+• Teaching date: 5 October 2026. This is the date supplied by the staged lecture folder.
+PDF creation metadata also records 5 October 2026, but creation is not itself proof of the
+teaching date.
+1.1.1
+Lecture plan and optional reading
+• Indicative ten-week plan.
+– Week 1: introduction to the module and ML; weeks 2–3: supervised learning I and II.
+– Week 4: optimisation; week 5: regularised regression; week 6: post-selection inference and
+double machine learning.
+– Weeks 7–8: neural networks I and II; week 9: unsupervised learning and reinforcement
+learning; week 10: revision and mock exam.
+– Timing may move with progress and discussion: revision and the mock exam may become
+an eleventh session. The second delivery also mentions that revision may move online.
+– The first supervised-learning ideas need little optimisation; more advanced methods require
+it. Post-selection inference concerns uncertainty in estimates after using ML.
+• No textbook is required.
+There is no single recommended book covering the module
+suitably; optional references cover more material, particularly theory, than the lectures. A box
+in a slide’s top-right corner gives the book abbreviation and chapter/section.
+– ACI: Victor Chernozhukov, Christian Hansen, Nathan Kallus, Martin Spindler and
+Vasilis Syrgkanis, Applied Causal Inference Powered by ML and AI (2025), https:
+//causalml-book.org/. More technical; relevant to economics and finance.
+– ISL: Gareth James, Daniela Witten, Trevor Hastie, Robert Tibshirani and Jonathan Taylor,
+An Introduction to Statistical Learning with Applications in Python (2023), https://www.
+statlearning.com/. Gentler treatment, with Python examples.
+– DL: Ian Goodfellow, Yoshua Bengio and Aaron Courville, Deep Learning (2016), https:
+//www.deeplearningbook.org/. A more advanced specialist reference; only a small part is
+covered here. All three books are freely available online.
+– Reading entire books is not a prerequisite: use the sections indicated when relevant. The
+post-lecture question about reading all three did not introduce a compulsory reading re-
+quirement.
+1.1.2
+A typical week and access to help
+• Weekly cycle.
+– Monday: lecture 09:00–11:00 or 13:00–15:00 in ASL 402; the two deliveries aim to cover the
+same material, but examples and questions vary. A voluntary problem set is uploaded to
+Canvas at 16:00.
+– Wednesday of the following week: optional solution upload by 15:00, before discussion in
+the tutorial. This allows roughly nine days, not two.
+– Thursday/Friday: small-group tutorials with Harish Uthayakumar. Friday by 16:00: solu-
+tions to the previous week’s set are uploaded after the tutorials.
+1
+
+Machine Learning
+Study notes
+– First-week exception: coding setup and an introduction to NumPy, then selected Problem
+Set 0 questions if time permits. Not every question can be discussed: request particular
+questions on EdStem, identify your tutorial group and support classmates’ requests. Written
+solutions cover the remainder.
+• Ask questions during lectures, the break or afterwards. The break is around the hour
+mark, not a promise of an exact clock time; explaining to a few people is often easier than
+addressing the whole class.
+• Oﬀice hours: in person, CAGB 487. Book using the link/QR code on the original slide;
+there is no single fixed weekly time. Slots are ten minutes and may be attended with peers.
+– Book at least two days and at most fourteen days ahead; at most one meeting per week.
+– If you attended the previous week, book again only within three days of the new slot,
+giving others the first opportunity. The slide gives the clearest version of this rule; the first
+transcript’s spoken wording is muddled.
+– Use help early, particularly if struggling; the lecturer reports that demand tends to rise near
+assessments.
+1.1.3
+Communication
+• Use EdStem wherever possible. Search existing discussions, then post if needed: others
+can learn from the answer too. Threads may contain runnable, computationally light code,
+chatbot conversations or private questions visible only to Jonas and Harish. Anonymous means
+anonymous to peers, not to teaching staff.
+• Choose the appropriate channel.
+– Urgent announcements that must not be missed: Canvas notifications. Other announce-
+ments/discussions: EdStem.
+– Material questions: ask in class/tutorial, during the break, afterwards, in oﬀice hours or on
+EdStem; do not email either teacher about these.
+– Module-wide comments/concerns: academic representatives; the lecturer checks in with
+them at the end of each week.
+– Personal module-related requests, e.g. a reference letter: email the lecturer.
+– Other personal matters, attendance problems, health-related absence, internship interviews
+or late submission issues: programme team, not an apology email to the lecturer.
+1.1.4
+Prerequisites and coding
+• Mathematical prerequisites: expectation, variance, covariance, conditional expectation,
+partial derivatives, matrix/vector notation, matrix–vector and matrix multiplication. Joint
+distributions also matter. Brief in-lecture refreshers are not a substitute for revising weak
+topics beforehand.
+– The lecturer will normally warn students before material is particularly needed and point
+to the relevant earlier module/slides.
+– From week 4, know the first three lectures of Simon Quinn’s Econometrics module: ordinary
+least squares (OLS). Further overlap with Econometrics lectures 8–10 concerns maximum
+likelihood and neural networks.
+• Python throughout: lectures, tutorials, problem sets and both exams.
+Problem Set 0
+refreshes loops, conditional blocks and basic numerical work; extra practice is available on
+request.
+– Bring a laptop to the tutorial. Setup topics listed on the slide are Python 3.13, VS Code,
+virtual environments and Anaconda; the tutorial checks environments, libraries and com-
+patible versions. The lecturer does not require a laptop in the lecture and says he would
+2
+
+Machine Learning
+Study notes
+prefer students not to bring one.
+– NumPy is central for numerical operations and linear algebra, underlying regression and
+neural networks. Work through the supplied cheat sheet and practise reading its commands;
+the lecture cannot teach every command individually.
+– PyTorch comes later, with neural networks; a similar command reference will be shared. The
+expectation is familiarity with the specified libraries/commands, not every obscure Python
+function.
+1.1.5
+Generative AI, independent practice and assessment rules
+• Understanding a tool and using it well are different skills. Knowing an engine’s four-
+stroke principle is not the same as driving using steering, brake and accelerator. The module
+mainly explains how ML works, but using generative AI (GenAI) critically is also important.
+• Critical thinking, not blind trust.
+– Checking work: ask for suggestions with reasons; decide which to apply and double-check
+the result. Do not accept unrestricted edits uncritically.
+– Solving problems: copying a question into a chatbot and copying its answer back develops
+little judgement. Refine the prompt, assess whether the result meets the actual objective
+and verify it.
+– Studying: ask for examples, illustrations, further detail, simpler explanations or explana-
+tions in your own language; ask and answer practice questions and reason through them.
+Post doubtful AI explanations on EdStem for checking.
+– Merely rereading slides mainly practises recognition.
+Exams require applying ideas and
+solving questions. An always-available AI study partner can support that practice, but can
+also be wrong.
+– Workplace value comes from framing the problem and checking the solution, not acting as a
+copy-and-paste intermediary. The lecturer links increased AI productivity to a more diﬀicult
+entry-level labour market; this is his motivation for practising judgement, not a quantified
+labour-market result established here.
+• Prompt-refinement example: the lecturer wanted an obvious picture of a good tool used
+badly. Generic generated images contained unrecognisable tools; specifying a goofy cartoon
+character, then a hammer, then a fly on a vase made the request more concrete, but outputs
+still needed judgement and editing. Deliver the intended message, not simply the first plausible-
+looking image. The hammer/vase image described in both transcripts is not visible on static
+PDF p.17.
+• High-stakes verification example: the slide reproduces a CNN headline, “Exclusive: US
+military had close call after using AI for false intelligence report, sources say”. The lecturer
+describes a report about a Chinese commercial ship and alleged nuclear-related cargo lead-
+ing towards planned military action before someone questioned the AI-generated intelligence.
+Treat this as a lecture-reported news anecdote: the supplied materials do not independently
+establish all operational details or the counterfactual escalation. Its teaching point is that
+unchecked plausible output can cause serious harm.
+• Do the work yourself.
+Watching an expert ride a unicycle does not teach you to ride;
+watching a person or chatbot solve a problem can similarly create false confidence. Try, make
+mistakes, understand the error and try again.
+– Voluntary, ungraded problem sets and in-class exercises provide practice. A recurring uni-
+cycle marker signals time to apply the preceding concepts; ask for help while trying the
+exercise.
+– Problem-set material is examinable. Strong voluntary submissions and lecture engagement
+also give the lecturer evidence to draw on for reference letters.
+3
+
+Machine Learning
+Study notes
+• Assessment: in-person, pen-and-paper exams; no books and no internet. Advice to use AI
+for studying or ungraded practice is not permission to use it in these exams.
+– Midterm: 30%, Friday 6 November 2026; material up to and including optimisation. The
+slide schedules a study guide for Monday in week 4; both deliveries tie its release to finishing
+optimisation, which might extend into week 5.
+– Final: 70%, exam week 4–8 January 2027; exact scheduling is handled elsewhere, not by
+the lecturer. The slide places its study guide in week 8 or 9.
+– Code questions test reading and understanding, not handwritten implementations or mem-
+orising punctuation. Expect supplied, runnable code whose conceptual error may violate
+the intended method: identify whether it actually performs the requested task.
+– A numerical answer is insuﬀicient if the method is wrong: the lecturer compares this with
+checking a net-present-value calculation before investing. Practise with AI-generated code
+on voluntary sets, verify each operation against the intended idea and use the specified
+command sheets.
+1.2
+What is machine learning?
+1.2.1
+Samuel’s definition and Mitchell’s learning criterion
+• Machine learning (Samuel, 1959): the field of study that gives computers the ability
+to learn without being explicitly programmed. The two key ideas are learning and explicit
+programming; each needs clarification.
+• Learning (Mitchell, 1997): a computer program learns from experience E, with respect to
+a class of tasks T and a performance measure P, if its performance on tasks in T, measured
+by P, improves with E. State all three components rather than calling any exposure to data
+“learning”.
+– E: the experience/data available to learn from; T: what the program must do; P: how
+success is assessed.
+– Face detection: E consists of images represented by matrices of pixel values, with labels
+“contains face”/“contains no face”; T is predicting the label from the image alone; one
+possible P is the share of correct predictions.
+– Exam analogy: studying or repeated practice supplies experience; the task is writing
+the exam; the score is a performance measure. More effective experience should improve
+performance.
+• Separate improvement from luck. Specify which cases are evaluated and how they are
+sampled.
+Different test questions/images can change the observed score without changing
+underlying ability.
+– The lecturer’s driving-theory-test example uses a public bank of roughly 1,400 questions,
+with ten drawn randomly. A better result on a retake might reflect learning, an easier draw
+or both; memorising the bank is also different from understanding the subject.
+– Choosing a useful task and performance measure is a substantive contribution when apply-
+ing ML in economics/finance. The first problem set asks students to identify E, T, P for
+particular applications. The first transcript briefly misnames the set as Problem Set 0; the
+surrounding explanation identifies the newly posted set.
+1.2.2
+Explicit programming: examples and limitations
+• Explicit programming specifies in advance what to do in each case or a fixed
+sequence of steps. The lecture develops the distinction through examples rather than a
+separate formal definition.
+4
+
+Machine Learning
+Study notes
+– A child: not explicitly programmed; instructions from parents do not determine every
+action, and children do things their parents did not intend.
+– Command-type military tactics: an exact sequence decided by a commander; the unit
+follows predefined steps.
+– Mission-type tactics: a unit receives an objective and resources but chooses/adapts its
+method.
+Local information, such as an unexpected obstacle, can justify changing route
+without a new complete plan from above.
+– ELIZA (Weizenbaum, 1966): explicitly programmed; essentially a collection of condi-
+tional rules matching input patterns to responses.
+– ChatGPT: not explicitly programmed in this sense; it can produce outputs/use cases its
+creators did not individually prescribe. This is a distinction about prescribing behaviour,
+not a claim that no software was written.
+• ELIZA demonstration: a therapist-style chatbot can respond to patterns without under-
+standing the topic. A rule can turn “I feel anxious about x” into “What do you think causes
+you to feel anxious about x?”, retaining the user’s words even if that particular topic was never
+hard-coded. Unmatched queries trigger a default response; misspelling a keyword can stop a
+rule matching.
+– First delivery: “What day is it today?”
+illustrates an unmatched input and a generic
+feelings-oriented reply. Second delivery: anxiety about failing the class illustrates copying
+a topic into a response.
+– A problem-set task asks students to build a simple chatbot with their own persona/rules,
+not to reproduce all of ELIZA’s linguistic sophistication. The second transcript identifies
+this as Problem Set 1, problem 4.
+– ELIZA effect: attributing human personality, feelings or understanding to a program’s
+responses. The lecturer recounts Weizenbaum’s secretary wanting privacy with her “therap-
+ist”, despite its simple rules, and compares this with emotional relationships with modern
+chatbots. Treat the historical story as the lecturer’s illustration, not independently verified
+history.
+• Capabilities need not stay within intended boundaries.
+The lecturer contrasts re-
+fusals with differently framed requests in live chatbot demonstrations, including exam-related
+requests. Outputs can change when the framing changes; a safeguard is not an exhaustive hard-
+coded guarantee. This illustrates loss of control, not authorisation to evade academic-integrity
+rules. No actual model responses beyond those reported in the transcripts are assumed here.
+1.2.3
+Trade-offs from avoiding explicit programming
+• Advantages: portability across problems, reduced reliance on expensive experts and poten-
+tially better performance than imperfect human experts. Similar code can address uses not
+separately anticipated by its authors.
+– Examples include using one chatbot for historical questions and current coursework; the
+first delivery also contrasts quick symptom-related information with waiting for an ex-
+pert, and game-playing systems with the best human players.
+These illustrate accessib-
+ility/performance possibilities, not a guarantee that AI advice is correct or a substitute for
+clinical care.
+• Disadvantages: less control, no automatic fairness guarantee and reduced explainability.
+Even creators may struggle to predict or explain complex outputs, unlike tracing a particular
+ELIZA rule.
+– Justice example: a system could take prosecution/defence evidence and output a verdict,
+potentially faster/cheaper than existing processes. But it might use protected characteristics
+or proxies in ways decision-makers do not intend.
+5
+
+Machine Learning
+Study notes
+– Removing an explicit field for religion, gender, race or sexual identity is insuﬀicient if other
+evidence reveals it. Names, speech, images and contextual clues can act as proxies. In
+the second delivery’s deliberately hypothetical example, a shop type and time of day might
+correlate with gender; the bagel-shop association is invented for the illustration, not an
+empirical claim.
+– Human judges can also be biased: evaluating AI requires comparison with actual human per-
+formance, not assuming humans are perfectly fair. Diagnosing/reducing bias is possible but
+diﬀicult and involves trade-offs; the lecture does not establish a general fairness guarantee.
+– Explainability: asking a model why it produced an answer does not establish that the
+explanation identifies its actual mechanism. ELIZA’s conditional rule can be inspected; a
+modern model’s numerical parameters are much harder to interpret. The lecturer compares
+this with how raw pixel matrices are hard for people to read even when the corresponding
+image is easy to recognise.
+– Human explanations are not automatically reliable either. The second delivery recounts
+people choosing among supposedly identical socks and then giving quality-based reasons: a
+post-hoc reason need not identify the cause. The anecdote’s exact experimental details are
+not verified in the supplied sources.
+1.3
+The three paradigms of machine learning
+• Supervised, unsupervised and reinforcement learning are the three paradigms (inform-
+ally, pillars). ML is not synonymous with supervised learning, even though this module spends
+most time on it. The lecturer presents modern GenAI’s success as drawing on combinations
+of all three. The year-three advanced elective puts more emphasis on reinforcement learning.
+1.3.1
+Supervised learning: predict an outcome from features
+• Goal: predict Y given X. Training examples contain both the input and its target label.
+Recognise the terminology used across disciplines:
+– X: features, predictors, covariates or independent variables; finance may also use indicators.
+– Y :
+label, outcome or dependent variable.
+Different terms often refer to the same in-
+put/target roles, not different learning problems.
+• Examples and input/target choices.
+– Email text X →spam/not-spam Y .
+– Financial information X →loan repayment Y . Possible inputs discussed include income,
+age, credit score, existing debt, revenue, industry prospects and macroeconomic conditions.
+The business decision is whether to lend/invest; choosing suitable predictive information
+matters.
+– Indicators X →a future stock price Y . Naming a prediction goal does not establish that it
+can be predicted profitably.
+– Handwritten digit image X →digit label Y ∈{0, 1, . . . , 9}: ten possible labels, not a label
+“10” for a single digit.
+– Image X →presence of a cat, human or other object, a face or identity.
+Uses include
+CAPTCHA images, doorbells, surveillance/security and detecting a sleeping driver. Purpose
+and privacy matter: the lecturer reports that a proposed face-recognition attendance project
+was not permitted on privacy grounds.
+• MNIST and postal sorting: digit recognition is a classic industrial application. Sorting
+a large mixed pile of letters by successive postcode digits routes mail towards smaller areas
+instead of sending one delivery vehicle between arbitrary distant addresses. Automating the
+repeated manual recognition work can save substantial labour. The lecture motivates MNIST
+through this postal-sorting problem; it does not supply a separate dataset-history account.
+6
+
+Machine Learning
+Study notes
+– Handwriting varies: a seven may have a crossbar or not; digits can tilt or be ambiguous
+(the lecturer says one displayed five could resemble a six). A complete hand-coded case list
+over pixel values is impractical.
+– Cameras/scanning create X; human readers supply digit labels Y . Acquiring and annotating
+appropriate data is part of the task, not something a prediction algorithm can assume away.
+– Standardise the representation as far as practical: different ink/envelope colours should not
+require wholly separate learning problems and large separate datasets. Choosing X, Y and
+data collection that make the task feasible is a central business/engineering decision.
+Introduction to Machine Learning — The Three Paradigms of ML
+Example: Digit Recognition (MNIST dataset)
+24 / 34
+1.3.2
+Unsupervised learning: structure without supplied target labels
+• Goal: understand the distribution of X. We have inputs but not supplied Y -labels: there
+is no “supervisor” giving the target for each example. The useful output therefore need not
+be a prediction of a pre-labelled outcome.
+– Grouping/clustering: discover similar-looking digit images without paying people to an-
+notate every image. A proof of concept may justify later funding for labels; recognising
+similarity does not require being told each digit’s name. The original slide attributes its
+grouping illustration to LeCun et al. (1989).
+– Dimensionality reduction/compression: represent a dataset or image more compactly
+while preserving useful information. Reduced storage/transmission costs must be balanced
+against distortion.
+– Outlier detection: flag unusual observations without knowing in advance that they are
+fraudulent. The second delivery contrasts ordinary London card transactions of roughly
+£5–£20 with a sudden £500 transaction elsewhere in Europe: investigate or request extra
+authentication rather than treating an anomaly as proof of fraud.
+7
+
+Machine Learning
+Study notes
+Introduction to Machine Learning — The Three Paradigms of ML
+Example: Digit Grouping without Labels
+Taken from (LeCun et al., 1989).
+26 / 34
+• Queen’s Tower compression example: the right-hand image has 13% of the original
+file size, at some cost to image quality. Lower quality may be less noticeable on a small phone
+than on a large display; the application determines how much degradation is acceptable. The
+lecture promises the implementation later in the module.
+– Business reasoning: a messaging service may first attract users with high quality and
+later lower delivery costs. Network effects make switching costly when friends remain on
+the same platform. A full-quality option may retain the users who notice; default settings
+matter. These are the lecturer’s illustrative business arguments, not verified histories or
+cost estimates for named companies.
+– Compression can corrupt meaning, not just appearance. The second delivery de-
+scribes a scanner/compression anecdote in which numbers on a scanned floor plan differed
+from the paper original, then relates repeated-looking characters in a scanned birth certi-
+ficate to compression artefacts. Do not assume an apparently legible scan preserves every
+digit; the external talk/article itself is not supplied here.
+– The first delivery’s tentative “probably 97%” reduction is inconsistent with the slide’s 13%
+remaining file size and confuses file size with dimensionality. The figure’s stated file-size
+comparison is retained; no unsupported pixel dimensions or reduction percentage is substi-
+tuted.
+8
+
+Machine Learning
+Study notes
+Introduction to Machine Learning — The Three Paradigms of ML
+Example: Image Reduction
+The left image is a black-white version of a photograph of the Queen”s Tower
+taken by Chris Sampson Wikimedia Commons, CC BY-SA 2.0.
+The right image is a reduction of the left image to 13% of the file size.
+This makes storage and file sharing cheaper at the cost of some image quality.
+What could possibly go wrong?
+27 / 34
+1.3.3
+Creating prediction targets from unlabelled text
+• First-delivery example: internet text supplies sentences but no separate human-written
+target for each one. Create a prediction problem from the text itself by withholding a word.
+– From “Today I had a lecture in machine learning”, hide “lecture”: the remaining context is
+X, and the original hidden word is Y . Alternatively use the first n −1 words to predict the
+next word, or withhold “learning” after “machine”.
+– The original sentence provides the answer, so no annotator must read and label the entire
+internet. The important step is making the learning task explicit in terms of X and Y ,
+rather than merely saying the program finds correlations.
+– The lecturer calls this combining supervised/unsupervised ideas and uses the label “semi-
+supervised learning”. Retain that as the lecture’s terminology; the supplied materials do not
+distinguish related terminology formally. He then says reinforcement learning was important
+to making later chatbots more successful.
+1.3.4
+Reinforcement learning: actions with dynamic consequences
+• Goal: improve decisions whose consequences unfold over time. The slide describes getting
+better at a game; the transcripts explain the broader aim as optimal dynamic decision-making.
+Actions today affect the situation and feasible/effective actions tomorrow.
+– Delayed consequences/credit assignment: a chess blunder in move ten may only pro-
+duce defeat several moves later. Which earlier decision deserves credit or blame for the final
+result? The same issue arises after a long sequence ending in a win or draw.
+– Personal examples: studying today affects understanding tomorrow and the workload
+before an exam; leaving everything late is vulnerable to illness or another disruption. Exer-
+cise, sleep and habits also have cumulative consequences. These motivate dynamics, not a
+prescribed health regimen.
+9
+
+Machine Learning
+Study notes
+– Business example: investment in a product now changes its future competitive position;
+waiting may permit copying a competitor. Today’s choice changes tomorrow’s opportunity
+set.
+• Games are well-defined test beds/benchmarks, not the only useful application. Slide
+examples: checkers (Samuel, 1959), chess (Campbell et al., 2002), Go (Silver et al., 2016),
+Atari (Mnih et al., 2015) and StarCraft II (Vinyals et al., 2019). The cited chess system is
+an example on the slide; the lecture does not analyse whether each historical system used
+identical methods.
+• Atari Breakout demonstration. The player moves a paddle left/right to bounce a ball and
+remove bricks; letting the ball pass loses the game. The agent receives screen pixel data rather
+than a human explanation of balls and paddles. It must learn what its available controls do.
+– In Mitchell’s terms, T is playing the game, P is the score and E is repeated interaction/play
+with sensory input and resulting outcomes. The second delivery describes controls for left,
+right and staying still.
+– Early play misses the ball often; after training, the agent keeps it in play. Where/how the
+paddle hits the ball changes its future trajectory, so current actions affect future diﬀiculty.
+– Continued training discovers a tunnel at the side so the ball bounces among bricks above
+them, scoring quickly with less risk of losing.
+More experience can discover a strategy
+beyond simply reproducing typical human play.
+– The first delivery asks whether a human-level result is already suﬀicient to ship a product;
+further training may improve it. Good benchmark results do not themselves prove suitability
+for an arbitrary real-world deployment.
+• Novel strategy is not necessarily rule-breaking. In the second delivery, the lecturer
+corrects a student’s interpretation: the Breakout tunnel obeys the game’s rules. Unexpected
+behaviour is still possible when explicit control is relaxed. A safe game environment differs
+from deploying untested decisions in a hospital or another high-stakes setting; reliability and
+uncertainty must be checked.
+– The lecturer mentions driving, more successful chatbots and later fine-tuning as broader
+applications, specifically attributing a step from GPT-3 to GPT-3.5 to adding reinforcement
+learning. This is his high-level account; the actual training systems are not documented in
+the supplied files.
+– A further second-delivery example treats security challenges in virtual machines as game-like
+training scenarios: interact, try actions, observe success and fine-tune for a task. The exact
+named platform is unclear in the automatic transcript; no attack instructions or external
+platform assumptions are needed for the conceptual example.
+1.4
+AI, deep learning, generative AI and intelligence
+1.4.1
+Relationships between fields
+• Artificial intelligence is broader than machine learning. ELIZA is symbolic AI based
+on hard-coded linguistic rules, but not ML under the lecture’s learning-without-explicit-
+programming definition.
+Statistics and econometrics also overlap with ML; they are not
+placed as additional nested circles in the supplied diagram.
+• Generative AI and deep learning are subfields within ML in the lecture’s orienta-
+tion diagram. Their circles overlap but neither is drawn as identical to, or wholly containing,
+the other. Do not use AI, ML, deep learning and GenAI as interchangeable terms. No further
+formal definition of deep learning is developed in this lecture.
+10
+
+Machine Learning
+Study notes
+Introduction to Machine Learning — Relation to Adjacent Fields
+Basic Orientation
+29 / 34
+1.4.2
+Turing’s imitation game and the limits of human tests
+• Defining intelligence is diﬀicult. The lecture avoids a full philosophical definition and
+presents Turing’s imitation game as a classical operational test of apparently intelligent beha-
+viour.
+– An interrogator, C, exchanges written messages with a computer and a human, A and B,
+without knowing which is which. C’s task is to distinguish them; the computer attempts
+to appear human. In the original illustration, A is drawn as the computer and B as the
+human.
+– If the computer cannot be distinguished from a human through this interaction, the test
+treats that as evidence of intelligent behaviour. The motivation is that humans are regarded
+as intelligent; indistinguishable conversational behaviour supplies a practical criterion, not
+a complete account of intelligence.
+– The second delivery notes that presentation/timing must not trivially reveal the machine.
+Its brief claim about whether present systems have passed is reported as a debated view,
+not adopted as an independently established result.
+• Post-lecture CAPTCHA question (first delivery): if machines can recognise objects,
+how can selecting bicycle images prove a user is human? The lecturer answers that these tests
+become harder to maintain as machine recognition improves; they raise the cost of automa-
+tion but also inconvenience humans. Other identification methods, such as fingerprints, are
+mentioned as possibilities rather than a specified future solution.
+11
+
+Machine Learning
+Study notes
+Introduction to Machine Learning — Relation to Adjacent Fields
+Artificial Intelligence: Turing Test “The Imitation Game”
+An illustration of the turing test in which player C tries to distinguish whether A or B is a human.
+Illustration by Juan Alberto Sánchez Margallo, CC BY 2.5
+31 / 34
+1.5
+Preparation for the next lecture
+• Next:
+supervised learning.
+Review Probability and Statistics: conditional probability
+(slide deck 2), expectations (deck 5), joint distribution of two variables (deck 6) and conditional
+expectations (deck 7). The second delivery warns that deck numbers may have changed; use
+the topic names if necessary and ask if the references cannot be located.
+12

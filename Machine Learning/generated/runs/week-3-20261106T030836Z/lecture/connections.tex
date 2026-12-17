@@ -1,0 +1,120 @@
+\subsection{Connections: econometrics, finance and deep learning}\label{lec:connections}
+\subsubsection{Fixed-dimensional econometrics versus flexible prediction}
+\begin{itemize}
+\item Classical fixed-dimensional regression often treats the specification as given: the number of regressors $p$ stays small as $n$ grows. Estimating coefficients within that specification is different from choosing its complexity. Training and test errors are then often much closer than with highly flexible models.
+\item Degrees-of-freedom adjustments already recognise the cost of fitting. For scalar observations $w_i$ and $\overline w=n^{-1}\sum_{i=1}^nw_i$, compare
+\[\frac1{n-1}\sum_{i=1}^{n}(w_i-\overline w)^2
+\quad\text{with}\quad\frac1n\sum_{i=1}^{n}(w_i-\overline w)^2.\]
+The residual-variance estimator in a full-rank regression uses $n-p$, not $n$, in the denominator. With fixed $p$, these denominator differences vanish proportionately as $n\to\infty$; they need not be negligible when $p/n$ is substantial. Check a software library's denominator convention.
+\item \textbf{Supplementary clarification.} Unbiasedness of the $n-1$ sample-variance estimator requires i.i.d. observations with finite variance, not normality. Normality gives additional distributional results, but is not needed for this expectation calculation.
+\item When model dimension/complexity is selected from data, cross-validation can guide it. If $p$ is not small relative to $n$, familiar fixed-$p$ asymptotics cannot simply be imported unchanged.
+\end{itemize}
+\sourceinfo{The transcript's suggestion that the $n-1$ adjustment is unbiased only for normal data is too restrictive; its valid finite-variance i.i.d. form is stated above. The slide's ``infinity minus one'' shorthand is replaced by a ratio limit, not literal arithmetic with infinity.}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture2b.pdf}}{physical PDF p.44}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture_transcript_1.txt}}{transcript lines 1266--1358}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture_transcript_2.txt}}{transcript lines 1442--1460}
+
+\subsubsection{Finance: leakage, survivorship and changing environments}
+\begin{itemize}
+\item Stock-price prediction is supervised learning; adaptive trading can be a reinforcement-learning problem. A usable prediction must depend only on information available when the decision is made.
+  \begin{itemize}
+  \item \textbf{Lookahead bias/data leakage:} using a day's closing price to predict a movement earlier that day gives unavailable future information.
+  \item \textbf{Revised-data leakage:} an economic series dated September may contain revisions made in October or November. A later download can therefore include future information even though its observation-date column looks historical. Backtests need the versions actually available at the prediction time.
+  \item \textbf{Survivorship bias:} backtesting only today's S\&P 500 members omits firms that failed or left the index. Selecting survivors makes a rising-price strategy look better than it would have been using the contemporaneous investable universe. Asking only living soldiers whether they survived has the same selection problem.
+  \item \textbf{Overfitting:} an excellent in-sample trading result may merely memorise historical noise. Require genuinely out-of-sample evaluation before treating it as a useful strategy.
+  \end{itemize}
+\item \textbf{Distribution change and feedback.} An unfamiliar adverse event can invalidate historically successful predictions. Trading itself changes prices; competitors can imitate a strategy, shrinking its informational advantage. Performance measured under a fixed historical environment need not persist after deployment.
+\end{itemize}
+\begin{center}\includegraphics[width=.58\linewidth]{lecture/figures/ltcm.png}\end{center}
+\begin{itemize}
+\item \textbf{LTCM illustration:} the plotted investment grows strongly and then collapses, unlike the smoother benchmarks. It illustrates that previous success does not guarantee robustness to a new shock; the plot alone does not identify the historical cause.
+\item \textbf{Selection plus overfitting example:} copying a lottery winner's numbers from a success story selects an unusually lucky outcome and mistakes it for a general strategy. Lottery participation has negative expected monetary payoff in the example; choosing popular numbers also means sharing the prize if they win. Neither copying the numbers nor hearing only winners establishes a profitable rule.
+\end{itemize}
+\sourceinfo{The dated news screenshot is an incidental example of revisions, not additional econometric evidence. The two recordings give tentative/incomplete accounts of LTCM's crisis and advisers; these historical details are not used to establish a causal explanation. The shared teaching principles are retained without treating the anecdotes as verified financial history.}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture2b.pdf}}{physical PDF pp.46--48}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture_transcript_1.txt}}{transcript lines 1360--1572}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture_transcript_2.txt}}{transcript lines 1462--1634}
+
+\subsubsection{AlexNet: the same ideas at a larger scale}
+\begin{itemize}
+\item \textbf{Dataset versus competition subset.} ImageNet contains about 15 million labelled high-resolution images across roughly 22,000 categories. Images were collected from the web and human-labelled through Mechanical Turk. The ILSVRC subset uses 1,000 classes with roughly 1,000 images per class, comprising approximately 1.2 million training images, 50,000 validation images and 150,000 test images.
+\item \textbf{Capacity.} The network in the reproduced paper by Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton has 60 million parameters and 650,000 neurons. It uses five convolutional layers, some followed by max pooling, and three fully connected layers ending in a 1,000-way softmax.
+  \begin{itemize}
+  \item The number of learned parameters measures architecture capacity; it is not the same as the dimension of one input image or the number of observations.
+  \item Non-saturating neurons and efficient GPU computation make training more practical. Dropout regularisation in the fully connected layers reduces overfitting; regularisation is not itself another name for validation.
+  \end{itemize}
+\item \textbf{Evaluation.} The reproduced abstract reports top-1 and top-5 test error rates of 37.5\% and 17.0\% on ILSVRC-2010. Its ILSVRC-2012 variant reports top-5 test error 15.3\%, compared with 26.2\% for the second-best entry. These are different reported experiments, not interchangeable measurements.
+  \begin{itemize}
+  \item \textbf{Supplementary definition:} top-1 error counts a mistake when the highest-scored class is wrong; top-5 error counts one when the true class is absent from the five highest-scored classes.
+  \item Hidden test labels stop the participant from fitting directly to the competition's final evaluation data.
+  \end{itemize}
+\item \textbf{Computation and architecture selection.} A GTX 580 GPU has 3 GB of memory; this constrained the network that could be trained on one device. The paper spreads the network across two GPUs, placing half the kernels/neurons on each and allowing communication only in selected layers. For example, layer 3 takes all layer-2 kernel maps, whereas layer 4 takes only layer-3 maps on the same GPU.
+  \begin{itemize}
+  \item Choosing the connectivity pattern is described as a cross-validation problem: tune communication to an acceptable fraction of computation. This is an application of validation to architecture choice, not evidence that every reported experiment used the classroom fold algorithm literally.
+  \item GPUs originally serve graphics workloads; efficient parallel matrix operations also make them useful for training neural networks.
+  \end{itemize}
+\end{itemize}
+\sourceinfo{These paper excerpts are supplied as images inside the lecture slides; they were read visually, not fetched externally. The 50-million phrase in transcript 2 is followed by 15 million and conflicts with the embedded paper's 15 million. The paper's counts are retained.}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture2b_sol.pdf}}{physical PDF pp.53--55, embedded paper excerpts}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture_transcript_1.txt}}{transcript lines 1574--1682}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture_transcript_2.txt}}{transcript lines 1636--1710}
+
+\subsection{Asymptotic properties of nearest-neighbour classification}\label{lec:asymptotics}
+\subsubsection{Increasing k: Stone's consistency result}
+\begin{itemize}
+\item \textbf{Theorem (Stone, 1977, as stated).} If $k\to\infty$ and $k/n\to0$, then for all distributions the probability of error of the $k$-nearest-neighbour classifier converges to the Bayes risk.
+\item In the usual finite-dimensional Euclidean i.i.d. setting, with an appropriate nearest-neighbour/tie convention, this is universal risk consistency under 0-1 loss:
+\[R(\widehat f_{n,k})\longrightarrow B^*,\qquad
+B^*:=\min_{f:\mathbb R^d\to\{1,\ldots,K\}}\mathbb E_{X,Y}[\mathbf1_{\{Y\ne f(X)\}}].\]
+  \begin{itemize}
+  \item $k\to\infty$ gives more votes and averages out label noise. $k/n\to0$ keeps the neighbourhood local instead of using a fixed positive share of the entire population.
+  \item Examples after rounding to feasible integers: $k=\lfloor\sqrt n\rfloor$, $\max(1,\lfloor\log n\rfloor)$, or $\lfloor n^{1/3}\rfloor$. A fixed $k$ fails the first condition; $k=n$ fails the second; $k=n^2$ is infeasible.
+  \item This is convergence of \emph{risk}, not necessarily convergence to one uniquely defined classification function at every feature value.
+  \end{itemize}
+\item \textbf{Finite-sample limitation.} In an application, $n$ is fixed. The asymptotic conditions do not tell us which feasible $k$ minimises error now, nor how quickly the risk approaches $B^*$.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture2b.pdf}}{physical PDF p.55}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture_transcript_1.txt}}{transcript lines 1684--1732}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture_transcript_2.txt}}{transcript lines 1712--1736}
+
+\subsubsection{1-NN: an asymptotic benchmark, not a finite-sample guarantee}
+Let $(X_1,Y_1),\ldots,(X_n,Y_n)$ be i.i.d. from $P_{X,Y}$, with features $X$, label $Y$, and fitted 1-NN classifier $\widehat f_n^1$. Let $B^*$ denote the Bayes risk. The displayed bound is
+\begin{align*}
+\limsup_{n\to\infty}\mathbb E_{X,Y}[\ell(Y,\widehat f_n^1(X))]
+&=\limsup_{n\to\infty}\mathbb P_{X,Y}[Y\ne\widehat f_n^1(X)]\\
+&\leq2B^*(1-B^*)\leq2B^*\qquad\text{(0-1 loss)}.
+\end{align*}
+\textbf{Important scope qualification.} The sharper $2B^*(1-B^*)$ expression is the binary-class version in the usual nearest-neighbour setting. It is not valid for arbitrary multiclass distributions; the displayed slide omits that restriction. Its broad ``any joint distribution'' wording must not be applied without the relevant nearest-neighbour regularity/metric conditions either.
+\begin{itemize}
+\item The coarse factor-two interpretation says that asymptotically, a best classifier can at most halve the 1-NN error (with the limiting/risk interpretation used by the theorem). It does not guarantee that 1-NN is close to optimal on today's finite sample.
+\item No convergence rate is supplied. In contrast, a standard fixed-dimensional sample mean/OLS estimate has errors of order $n^{-1/2}$ under its usual assumptions: quadrupling $n$ roughly halves standard error and quarters variance. This is an order comparison, not a deterministic guarantee for every realised dataset.
+\item \textbf{Supplementary check of the missing binary restriction.} With three equally likely classes independent of $X$, $B^*=2/3$ and 1-NN error is $2/3$, whereas $2B^*(1-B^*)=4/9$. Thus the sharper bound cannot be a distribution-free three-class assertion.
+\end{itemize}
+\sourceinfo{The slide attribution spells the second author ``Heart''; the standard name is Cover--Hart. No outside source was used to supply a missing proof. The original displayed formula is preserved above, with its consequential restriction stated explicitly.}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture2b.pdf}}{physical PDF p.56}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture_transcript_1.txt}}{transcript lines 1734--1750}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture_transcript_2.txt}}{transcript lines 1738--1754}
+
+\subsection{The curse of dimensionality}\label{lec:dimension}
+\begin{itemize}
+\item Nearest-neighbour prediction needs genuinely close examples. In high-dimensional feature space, even a large dataset may contain few points close on \emph{every} coordinate. This weakens local averaging and voting.
+\item The preceding asymptotic results keep feature dimension $p$ fixed while $n$ grows. They do not show that sample sizes practical for a small $p$ remain adequate as $p$ increases.
+\item An RGB image with $200\times200$ pixels has $p=200\cdot200\cdot3=120000$ raw features. Many applications have $n<p$, the high-dimensional regime. Text prompts likewise have many possible combinations, so a new prompt may have no genuinely close example in the training set.
+\end{itemize}
+\begin{center}\includegraphics[width=.7\linewidth]{lecture/figures/close-neighbours.png}\end{center}
+For a uniform draw from $[0,1]^d$, the slide calls two points close if
+\[\max_{j=1,\ldots,d}|x^1_j-x^2_j|<0.3,\]
+and fixes the test point at $(0.5,0.5,\ldots)$. The figure counts close points among 100,000 draws as $d$ increases.
+\begin{itemize}
+\item \textbf{Supplementary calculation.} Each independent coordinate must lie in $(0.2,0.8)$, an interval of length $0.6$. Thus the close-point probability is $0.6^d$, and expected close-point count is $100000(0.6)^d$.
+\item Exponential decay appears approximately linear on a logarithmic vertical scale; simulation counts fluctuate and may be zero. At $d=20$ the expected count is only about $3.66$, despite starting with 100,000 observations.
+\end{itemize}
+\begin{center}\includegraphics[width=.72\linewidth]{lecture/figures/dimension-grid.png}\end{center}
+\begin{itemize}
+\item To divide each coordinate into ten intervals of width $0.1$ requires $10$ cells in one dimension, $10^2=100$ in two and $10^3=1000$ in three: in general $10^d$ cells for the same coordinate-wise resolution.
+\item A matching problem has the same logic: a large candidate pool can shrink rapidly when similarity is required simultaneously on age, location and several other characteristics. The product calculation needs independent restrictions, or conditional probabilities; it cannot generally multiply unrelated marginal percentages.
+\item Nearest-neighbour classification is therefore a useful conceptual baseline, but its asymptotic appeal does not remove the need for methods suited to high-dimensional, structured data.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture2b.pdf}}{physical PDF pp.59--61; second figure attributed there to Deep Learning, Figure 5.9}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture_transcript_1.txt}}{transcript lines 1752--1882}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture_transcript_2.txt}}{transcript lines 1756--1797}

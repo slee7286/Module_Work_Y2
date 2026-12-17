@@ -1,0 +1,529 @@
+=== PDF PAGE 1 ===
+Machine Learning EFDS 2026
+Jonas Lieber
+Lecture 1
+
+
+=== PDF PAGE 2 ===
+–
+Welcome to Machine Learning!
+Today, we
+1. introduce the module
+a. What will we cover?
+b. What will a typical week look like?
+c. How will we communicate?
+d. What should you know coming in?
+e. How do we deal with Generative AI?
+f. What will you do?
+2. get an overview of Machine Learning (ML)
+a. What is ML?
+b. What are the three paradigms of ML?
+c. How does ML relate to adjacent fields?
+2 / 34
+
+
+=== PDF PAGE 3 ===
+The ML Module – Content
+Lecture Plan
+Week
+Topic
+Week 1
+Introduction to module & ML
+Week 2
+Supervised Learning I
+Week 3
+Supervised Learning II
+Week 4
+Optimization
+Week 5
+Regularized Regression
+Week 6
+Post-Selection Inference & Double Machine Learning
+Week 7
+Neural Networks I
+Week 8
+Neural Networks II
+Week 9
+Unsupervised Learning & Reinforcement Learning
+Week 10
+Revision & Mock exam
+The revision & mock exam session may be scheduled as an 11th session if the lecture is slower than
+expected.
+3 / 34
+
+
+=== PDF PAGE 4 ===
+The ML Module – Content
+Textbooks
+ISL 2.12
+G No textbook is required.
+G In my opinion, no good single textbook is available.
+G I will sometimes provide references to textbook chapters of the following books for interested
+students. You may find any of these useful. They cover more material and, in particular, theory
+than we can cover.
+G “Applied Causal Inference Powered by ML and AI” by Victor Chernozhukov Christian Hansen Nathan
+Kallus Martin Spindler Vasilis Syrgkanis; 2025. Abbreviated as ACI. Available online for free here
+https://causalml-book.org/
+G “An Introduction to Statistical Learning with Applications in Python” by Gareth James, Daniela Witten,
+Trevor Hastie, Robert Tibshirani, Jonathan Taylor; 2023. Abbreviated as ISL. Available online for free
+here https://www.statlearning.com/
+G “Deep Learning” by Ian Goodfellow, Yoshua Bengio, and Aaron Courville; 2016. Abbreviated as DL.
+Available online for free here https://www.deeplearningbook.org/
+G I use references to textbooks in the topright corner as on this slide.
+4 / 34
+
+
+=== PDF PAGE 5 ===
+Notes
+
+
+=== PDF PAGE 6 ===
+The ML Module – A Typical Week
+A Typical Week
+G Monday
+G lecture 9-11, 1-3 in ASL 402
+G voluntary problem set uploaded to canvas at 4
+G Wednesday
+G voluntary: upload solutions to voluntary problem set posted the week before by 3
+G Thursday/Friday
+G Tutorial with Harish Uthayakumar in small groups.
+G Friday
+G Solutions to the problem set posted the week before are uploaded by 4.
+5 / 34
+
+
+=== PDF PAGE 7 ===
+The ML Module – A Typical Week
+Interactions with Me
+G lectures
+G Please ask questions!
+G Break around the hourmark. You can use it to ask me something!
+G my oﬀice hour
+G in-person in CAGB 487
+G easier to explain to a handful than to a hundred
+G no fixed time, slots are available on this link or the QR code below
+G You have to book at least 2 days in advance. You can book at most 14 days in advance.
+G Book only one meeting per week. If you booked a meeting in the week before, then book another meeting only
+3 days before the slot. This gives your classmates the time to book a slot themselves.
+6 / 34
+
+
+=== PDF PAGE 8 ===
+Notes
+
+
+=== PDF PAGE 9 ===
+The ML Module – Communication
+Communication I
+G We will use EdStem as much as possible.
+G It is a discussion platform.
+G You can post threads anonymously (to your peers, we can see the name).
+G You can post code. If it is computationally not too intensive, anyone can run it by pressing a play button.
+G You can post a (snippet of) your conversation with any chatbot on ML and you’d like to share/discuss.
+G You can post private threads only visible to me and Harish.
+7 / 34
+
+
+=== PDF PAGE 10 ===
+The ML Module – Communication
+Communication II
+G Harish and I will use
+G Canvas notifications if something is urgent/must not be missed.
+G EdStem in all other cases.
+G If you
+G have questions about the material,
+G please ask in class or tutorial if you immediately have a question.
+G ask questions on the material on EdStem, in oﬀice hours, during the lecture break or after class.
+G do not send emails to Harish or me.
+G have comments or concerns about the module as a whole
+G please contact your academic representative(s). I will check in with them at the end of every week.
+G have personal issues related to the module (e.g. you need a recommendation letter),
+G send me an email.
+G have personal issues unrelated to the module,
+G please contact the program team.
+G cannot attend lecture or submit the problem set on time for health reasons or internship interviews,
+G please contact the program team.
+8 / 34
+
+
+=== PDF PAGE 11 ===
+Notes
+
+
+=== PDF PAGE 12 ===
+The ML Module – Prerequisites
+Theory
+G Some of the most commonly used mathematical concepts
+G Expectation
+G Variance
+G Covariance
+G Conditional Expectation
+G (Partial) Derivatives
+G Matrix-Vector notation
+G Matrix multiplication
+G I will give you a warning the weekend before the lecture to revise something if particularly needed.
+I’ll also point you to the module which covered the material.
+G In week 4, I will assume that you know the material of the first 3 lectures of Prof. Simon Quinn’s
+Econometrics class (OLS). There will be overlap again with Econometrics lecture 8-10 (maximum
+likelihood and neural nets).
+9 / 34
+
+
+=== PDF PAGE 13 ===
+The ML Module – Prerequisites
+Coding
+G We will use python in the entire module: lecture, tutorial, problem sets, exam.
+G Python is the industry-standard for ML.
+G This is a great time to brush up, e.g. with problem set 0.
+G We have additional practice problems if you are interested.
+G In this week’s tutorial, Harish will make sure that you guys are set up for coding.
+G python 3.13, VS Code, virtual environments, anaconda
+G Please bring your laptop to the tutorial.
+Afterwards, you will discuss problems on problem set 0.
+10 / 34
+
+
+=== PDF PAGE 14 ===
+Notes
+
+
+=== PDF PAGE 15 ===
+The ML Module – Generative AI
+ChatGPT and Friends
+In this class, you will learn some of the basics underlying Generative AI (GenAI).
+A Diesel Engine
+Adapted from: Luc Viatour, Wikimedia Commons, CC BY-SA 3.0
+Principle of a 4-Stroke Engine
+Public Domain
+11 / 34
+
+
+=== PDF PAGE 16 ===
+The ML Module – Generative AI
+ChatGPT and Friends
+In this class, you will learn some of the basics underlying Generative AI (GenAI). It is even more
+important for you to learn how to use it well.
+What You Need to Know to Move a Car
+12 / 34
+
+
+=== PDF PAGE 17 ===
+The ML Module – Generative AI
+ChatGPT and Friends
+In this class, you will learn some of the basics underlying Generative AI (GenAI). It is even more
+important for you to learn how to use it well. As with any tool, there are more and less smart ways to
+use it.
+13 / 34
+
+
+=== PDF PAGE 18 ===
+The ML Module – Generative AI
+Smart & Less Smart Uses of GenAI
+Task
+Less Smart
+Smart
+Check your work
+Let it rip. Don’t double-check.
+Get suggestions with reasons, choose wisely.
+Problem Solving
+CTRL C+V, pray, CTRL C+V.
+Refine prompt until satisfied.
+Studying
+Study?
+Use it to interact with material. Ask for exam-
+ples, illustrations, more detail.
+Ask questions,
+make it ask you practice questions.
+Reason
+through. If you think it may make a mistake,
+post on EdStem.
+General
+Blind Trust
+Critical Thinking
+14 / 34
+
+
+=== PDF PAGE 19 ===
+The ML Module – Generative AI
+How not to do it
+15 / 34
+
+
+=== PDF PAGE 20 ===
+Notes
+
+
+=== PDF PAGE 21 ===
+The ML Module – Your Work
+Ungraded Problem Sets
+G Doing it yourself is essential for understanding
+the material.
+G It’s easy to fool yourself into thinking you can
+do it if you watch others (or GenAI) do it.
+G Fair game for the exam.
+G If want me to write you a reference letter, I
+need something to write a about. You can
+give me something to write about by doing
+the ungraded problem sets well. Other
+opportunity: engage in the lecture!
+G Upload solutions by Wednesday 15:00 the
+week after they were posted. This is the day
+before they are discussed in the tutorial.
+A man on a unicycle.
+If the unicycle performer is good,
+it will look easy.
+Still, the overwhelming majority
+will fall in their first attempt,
+even if they watched someone else do it first.
+Image in Public Domain.
+16 / 34
+
+
+=== PDF PAGE 22 ===
+The ML Module – Your Work
+Assessments
+G in-person pen and paper exams, no books, no internet
+G midterm exam
+G 30% of the grade
+G Friday November 6, 2026
+G material up to and including optimization
+G study guide in lecture of Monday in week 4
+G final exam
+G 70% of the grade
+G exam week: January 4-8, 2027
+G study guide in lecture of Monday in week 8 or 9
+17 / 34
+
+
+=== PDF PAGE 23 ===
+Notes
+
+
+=== PDF PAGE 24 ===
+Introduction to Machine Learning – What is Machine Learning?
+Machine Learning
+Definition (Samuel, 1959)
+Machine Learning is the field of study that gives computers the ability to learn without being explicitly
+programmed.
+The key terms in this definition are
+G to learn, and
+G explicitly programmed.
+We’ll now discuss each of these terms in detail.
+18 / 34
+
+
+=== PDF PAGE 25 ===
+Introduction to Machine Learning – What is Machine Learning?
+Learning
+Definition (Mitchell, 1997)
+A computer program
+is said to learn from experience E
+with respect to some class of tasks T
+and performance measure P
+if its performance at tasks in T,
+as measured by P,
+improves with experience E.
+G An example: detecting faces in images
+G experience E (data): images (matrices of pixel values) with labels (“contains face” or “contains no face”)
+G task T: Predict the label only based on the image.
+G performance measure P: e.g. share of correct predictions
+19 / 34
+
+
+=== PDF PAGE 26 ===
+Introduction to Machine Learning – What is Machine Learning?
+Explicit Programming: Examples
+1. A child
+G Not explicitly programmed. Often does things not intended by the parents.
+2. An army unit with command-type tactics
+G The unit is supposed to perform an exact sequence of steps decided in advance by a commander. This
+would be an example of explicit programming.
+3. An army unit with mission-type tactics
+G The unit is asked to accomplish a mission and can choose its own method of achieving it - and vary the
+approach if the situation changes. This would be an example of no explicit programming.
+4. ELIZA (Weizenbaum, 1966)
+G A classical example of explicit programming. ELIZA is essentially a long if-else block designed by
+Weizenbaum.
+5. ChatGPT (Brown, 2020)
+G Not explicitly programmed. One can extract information or statements which were not intended by the
+authors.
+20 / 34
+
+
+=== PDF PAGE 27 ===
+Introduction to Machine Learning – What is Machine Learning?
+Explicit Programming: Discussion
+G advantages of avoiding explicit programming
+G portability (Can use the similar code for very different problems.)
+G reduced reliance on experts
+G cost: Experts are expensive!
+G performance: Experts may be better than the average, but are often not perfect.
+G disadvantages of avoiding explicit programming
+G control may be lost
+G fairness cannot be guaranteed (e.g. discrimination based on protected characteristics)
+G explainability may suffer (while it is simple to explain the output of ELIZA, it is very diﬀicult to
+predict/explain the output of ChatGPT - even for the creators of ChatGPT).
+21 / 34
+
+
+=== PDF PAGE 28 ===
+Notes
+
+
+=== PDF PAGE 29 ===
+Introduction to Machine Learning – The Three Paradigms of ML
+“Paradigms” of ML
+1. Supervised Learning
+2. Unsupervised Learning
+3. Reinforcement Learning
+22 / 34
+
+
+=== PDF PAGE 30 ===
+Introduction to Machine Learning – The Three Paradigms of ML
+Supervised Learning
+G goal:
+predict Y (label / outcome / dependent variable)
+given X (feature / predictors / covariates / independent variables)
+G examples
+G classify whether an email is spam given email text
+G predict whether someone will repay a loan given financial info
+G predict stock prices given indicators
+G classify handwritten digits given images
+G classify whether a human/cat/object is in an image
+G recognize faces
+23 / 34
+
+
+=== PDF PAGE 31 ===
+Introduction to Machine Learning – The Three Paradigms of ML
+Example: Digit Recognition (MNIST dataset)
+24 / 34
+
+
+=== PDF PAGE 32 ===
+Introduction to Machine Learning – The Three Paradigms of ML
+Unsupervised Learning
+G goal: understand the distribution of X
+G examples
+G recognize which images are similar without being given labels (by the “supervisor”)
+G reduce the size (dimensionality) of a dataset while preserving information
+G detect outliers
+25 / 34
+
+
+=== PDF PAGE 33 ===
+Introduction to Machine Learning – The Three Paradigms of ML
+Example: Digit Grouping without Labels
+Taken from (LeCun et al., 1989).
+26 / 34
+
+
+=== PDF PAGE 34 ===
+Introduction to Machine Learning – The Three Paradigms of ML
+Example: Image Reduction
+The left image is a black-white version of a photograph of the Queen’s Tower
+taken by Chris Sampson Wikimedia Commons, CC BY-SA 2.0.
+The right image is a reduction of the left image to 13% of the file size.
+This makes storage and file sharing cheaper at the cost of some image quality.
+What could possibly go wrong?
+27 / 34
+
+
+=== PDF PAGE 35 ===
+Introduction to Machine Learning – The Three Paradigms of ML
+Reinforcement Learning
+G goal: get better at playing a game
+G examples
+G Checkers (Samuel, 1959)
+G Chess (Campbell et al., 2002)
+G Go (Silver et al., 2016)
+G Atari (Mnih et al., 2015) Video
+G Starcraft II (Vinyals et al., 2019)
+28 / 34
+
+
+=== PDF PAGE 36 ===
+Notes
+
+
+=== PDF PAGE 37 ===
+Introduction to Machine Learning – Relation to Adjacent Fields
+Basic Orientation
+29 / 34
+
+
+=== PDF PAGE 38 ===
+Introduction to Machine Learning – Relation to Adjacent Fields
+Defining Intelligence
+Going down the rabbit hole... Image in Public Domain.
+30 / 34
+
+
+=== PDF PAGE 39 ===
+Introduction to Machine Learning – Relation to Adjacent Fields
+Artificial Intelligence: Turing Test “The Imitation Game”
+An illustration of the turing test in which player C tries to distinguish whether A or B is a human.
+Illustration by Juan Alberto Sánchez Margallo, CC BY 2.5
+31 / 34
+
+
+=== PDF PAGE 40 ===
+Notes
+
+
+=== PDF PAGE 41 ===
+Introduction to Machine Learning – Conclusion
+Welcome to Machine Learning!
+Today, we
+1. introduced the module
+a. What will we cover?
+b. What will a typical week look like?
+c. How will we communicate?
+d. What should you know coming in?
+e. How do we deal with Generative AI?
+f. What will you do?
+2. got an overview of Machine Learning (ML)
+a. What is ML?
+b. What are the three paradigms of ML?
+c. How does ML relate to adjacent fields?
+Next week, we’ll start discussing Supervised Learning! Review “Probability and Statistics”:
+conditional probability (slidedeck 2), expectations (slidedeck 5) & joint distribution of two
+variables (slidedeck 6), conditional expectations (slidedeck 7)!
+32 / 34
+
+
+=== PDF PAGE 42 ===
+Introduction to Machine Learning – Conclusion
+References I
+Brown, T. B. (2020): “Language models are few-shot learners,” arXiv preprint arXiv:2005.14165.
+Campbell, M., A. J. Hoane Jr, and F.-h. Hsu (2002): “Deep blue,” Artificial intelligence, 134,
+57–83.
+LeCun, Y., B. Boser, J. Denker, D. Henderson, R. Howard, W. Hubbard, and
+L. Jackel (1989): “Handwritten digit recognition with a back-propagation network,” Advances in
+neural information processing systems, 2.
+Mitchell, T. M. (1997): Machine learning, vol. 1, McGraw-hill New York.
+Mnih, V., K. Kavukcuoglu, D. Silver, A. A. Rusu, J. Veness, M. G. Bellemare,
+A. Graves, M. Riedmiller, A. K. Fidjeland, G. Ostrovski, et al. (2015): “Human-level
+control through deep reinforcement learning,” nature, 518, 529–533.
+Samuel, A. L. (1959): “Some studies in machine learning using the game of checkers,” IBM Journal
+of research and development, 3, 210–229.
+33 / 34
+
+
+=== PDF PAGE 43 ===
+Introduction to Machine Learning – Conclusion
+References II
+Silver, D., A. Huang, C. J. Maddison, A. Guez, L. Sifre, G. Van Den Driessche,
+J. Schrittwieser, I. Antonoglou, V. Panneershelvam, M. Lanctot, et al. (2016):
+“Mastering the game of Go with deep neural networks and tree search,” nature, 529, 484–489.
+Vinyals, O., I. Babuschkin, W. M. Czarnecki, M. Mathieu, A. Dudzik, J. Chung,
+D. H. Choi, R. Powell, T. Ewalds, P. Georgiev, et al. (2019): “Grandmaster level in
+StarCraft II using multi-agent reinforcement learning,” nature, 575, 350–354.
+Weizenbaum, J. (1966): “ELIZA—a computer program for the study of natural language
+communication between man and machine,” Communications of the ACM, 9, 36–45.
+34 / 34
+
+
+=== PDF PAGE 44 ===
+Notes

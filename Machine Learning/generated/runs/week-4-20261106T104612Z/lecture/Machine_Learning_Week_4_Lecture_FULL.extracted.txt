@@ -1,0 +1,1239 @@
+Machine Learning — Week 4 Lecture
+Machine Learning
+2026–27
+FULL VERSION: source citations and review information included
+
+Machine Learning
+Study notes
+Contents
+1
+Lecture 4: Optimization (26 October 2026)
+1
+1.1
+Lecture 4: Optimisation — 26 October 2026 (provisional) . . . . . . . . . . . . . .
+1
+i
+
+Machine Learning
+Study notes
+1
+Lecture 4: Optimization (26 October 2026)
+• [REVIEW: Teaching date follows the staged event folder;
+no independent
+timetable was supplied.]
+1.1
+Lecture 4: Optimisation — 26 October 2026 (provisional)
+The title slide identifies “Optimization”, Lecture 4, Machine Learning EFDS 2026. The date is the event-folder
+date, not a verified timetable date. Both complete transcript streams and both PDF editions are synthesised here.
+Page citations are physical PDF pages, not the slides’ printed page labels.
+1.1.1
+Why machine learning needs optimisation
+• k-nearest neighbours requires distances, sorting and then an average (regression) or vote (classi-
+fication). Its simplicity exposes underfitting, overfitting and the bias–variance trade-off without
+a substantial parameter-optimisation problem.
+• Most other methods choose parameters by optimising a loss. For observations xi ∈Rd, yi ∈R,
+ordinary least squares solves
+min
+β∈Rd
+1
+n
+n
+X
+i=1
+(yi −xT
+i β)2.
+Its first-order conditions are linear equations and admit a hand-derived solution; neural-
+network fitting and general lasso problems instead require numerical algorithms rather than a
+general closed-form formula.
+• The main tools are canonical formulation; global and local solutions; grid search, gradient
+descent and Newton–Raphson; convexity; Lagrangian duality and the Karush–Kuhn–Tucker
+(KKT) conditions.
+[source/lectures/2026-10-26_04/lecture4_sol.pdf, physical PDF pp.1–4]
+[source/lectures/2026-10-26_04/lecture_transcript_1.txt, transcript lines 1–54]
+[source/lectures/2026-10-26_04/lecture_transcript_2.txt, transcript lines 1–36]
+1.1.2
+Canonical form and feasible choices
+• With dimension d ∈N, d ≥1, and m inequality constraints, write
+inf
+x∈Rd f0(x)
+subject to fj(x) ≤0,
+j = 1, . . . , m, (1)
+F = {x ∈Rd : fj(x) ≤0 for every j = 1, . . . , m},
+inf
+x∈F f0(x).
+Here f0 : Rd →R is the objective and fj : Rd →R are constraint functions. A point is feasible
+precisely when it satisfies all the constraints simultaneously. With no constraints, m = 0 and
+F = Rd.
+• Maximising u is equivalent to minimising −u; the optimisers agree and the optimal values
+have opposite signs. Rewrite inequalities so that zero is on the right and the direction is ≤.
+An equality can be represented by two opposite inequalities, though this representation need
+not admit a strictly feasible point.
+• An intrinsic function domain must also be respected. A real-valued square root or logarithm
+is not defined on all of Rd. One can explicitly restrict the domain, or use an extended-valued
+objective equal to +∞outside it; do not evaluate an undefined expression at an infeasible trial
+point.
+1
+
+Machine Learning
+Study notes
+• For f0(x) = 1
+4(x−4)2 and F = [1, 2], choose f1(x) = 1−x and f2(x) = x−2. The unconstrained
+minimum is at 4; feasibility prevents reaching it. On [1, 2], f′
+0(x) = (x −4)/2 < 0, so the
+constrained minimiser is x∗= 2, with value 1.
+[source/lectures/2026-10-26_04/lecture4_sol.pdf, physical PDF pp.7–8]
+[source/lectures/2026-10-26_04/lecture_transcript_1.txt, transcript lines 55–100]
+[source/lectures/2026-10-26_04/lecture_transcript_2.txt, transcript lines 37–68]
+Practice:
+canonical optimisation problem.
+Consider a consumer’s utility optimisation
+problem. There are two goods, x1 and x2. The consumer’s utility function is u(x1, x2) = √x1x2.
+The prices are p1 and p2, respectively. Suppose the consumer has a budget B which can be used
+to buy, but not sell products.
+1. Formulate the consumer’s utility maximisation problem.
+2. Bring the consumer’s utility maximisation problem into canonical form.
+Supplied written answer, with explicit domain qualification.
+1. The problem is
+max
+x1,x2≥0
+√x1x2
+subject to p1x1 + p2x2 ≤B.
+The non-negativity restrictions encode buying but not selling. In the usual economic inter-
+pretation, p1, p2 > 0 and B ≥0; the requested rewriting itself does not require solving for the
+optimum.
+2. Set x = (x1, x2)T, d = 2, m = 3 and
+f0(x) = −√x1x2,
+f1(x) = p1x1 + p2x2 −B,
+f2(x) = −x1,
+f3(x) = −x2.
+Then minimise f0(x) subject to fj(x) ≤0 for j = 1, 2, 3. Interpret the displayed square root on
+R2
++ (or extend f0 by +∞elsewhere). The canonical optimum f∗is the negative of maximum
+utility, not maximum utility itself.
+Recap. Reverse the objective’s sign, move the budget to the left, and turn each non-negativity
+restriction into a negative quantity bounded above by zero.
+[source/lectures/2026-10-26_04/lecture4_sol.pdf, physical PDF pp.10–11]
+[source/lectures/2026-10-26_04/lecture_transcript_1.txt, transcript lines 101–173]
+[source/lectures/2026-10-26_04/lecture_transcript_2.txt, transcript lines 69–126]
+2
+
+Machine Learning
+Study notes
+1.1.3
+Global versus local minimisers and minimum values
+• The optimal value is f∗:= inf{f0(x) : x ∈F}. A global minimiser is a point x∗∈F such that
+f0(x∗) = f∗. The optimal set is
+X∗= {x ∈Rd : x ∈F, f0(x) = f∗};
+x∗∈X∗.
+The minimiser is an input; the minimum is its objective value. An infimum is the greatest
+lower bound and need not be attained: infx∈R ex = 0, but no finite x attains zero.
+An
+unbounded-below problem has f∗= −∞and no finite-valued minimiser. An empty feasible
+set has infimum +∞under the usual extended-real convention.
+• A feasible ex is a local minimiser if some ε > 0 makes it optimal for
+inf
+x∈F f0(x)
+subject to ∥x −ex∥2
+2 =
+d
+X
+k=1
+(xk −exk)2 ≤ε.
+This preserves the slides’ squared-distance convention: the ball’s radius is √ε. Equivalently,
+require f0(ex) ≤f0(x) for every suﬀiciently close feasible x.
+• Every global minimiser is local, but the reverse need not hold. In a non-convex problem, an
+iterative method can enter a local basin rather than find the best feasible point. Neural-network
+optimisation typically cannot promise a global solution.
+• At a differentiable interior unconstrained local optimum, ∇f0(ex) = 0 ∈Rd. Proof: for each
+coordinate direction ek, t 7→f0(ex + tek) has a local minimum at zero, so its derivative there is
+zero. This holds for every k.
+– Stationarity is necessary, not suﬀicient: −x2 has a stationary maximum at zero, while x3
+has a stationary point that is neither a minimum nor maximum. A saddle point rises in
+some directions and falls in others, e.g. x2
+1 −x2
+2 at (0, 0).
+– Boundary optima need not have zero gradient: the preceding constrained parabola is min-
+imised at 2, where f′
+0(2) = −1.
+Recap. A local test compares nearby feasible inputs only. A global test compares all feasible
+inputs; a zero derivative alone supplies neither comparison.
+[source/lectures/2026-10-26_04/lecture4_sol.pdf, physical PDF pp.14–15, 27, 38]
+[source/lectures/2026-10-26_04/lecture_transcript_1.txt, transcript lines 174–244]
+[source/lectures/2026-10-26_04/lecture_transcript_2.txt, transcript lines 127–174, 728–740]
+1.1.4
+Derivative information and computational cost
+• Zeroth order: function evaluation only, e.g. grid search. First order: function and gradient,
+e.g. gradient descent. Second order: function, gradient and Hessian, e.g. Newton–Raphson.
+3
+
+Machine Learning
+Study notes
+• For a differentiable scalar objective f0 : Rd →R,
+∇f0(x) =
+
+
+
+∂f0/∂x1
+...
+∂f0/∂xd
+
+
+∈Rd×1,
+H(x) = ∇2f0(x) =
+∂2f0(x)
+∂xk∂xℓ
+d
+k,ℓ=1
+∈Rd×d.
+If second partial derivatives are continuous, equality of mixed partials (Schwarz’s theorem)
+makes H symmetric. It then has d(d+1)/2 distinct entries, approximately d2/2; the complete
+matrix still has d2 positions.
+• More derivative information can reduce iteration counts, but derivatives may not exist and each
+step can become much more expensive. Counting scalar entries gives 1, d, and approximately
+d2/2 for function, gradient and symmetric Hessian. These are information/storage counts, not
+a universal number of independent full objective evaluations: automatic differentiation can
+reuse computations.
+• At d = 106, the gradient has 106 entries; the symmetric Hessian has 500,000,500,000 distinct
+entries, approximately 500-thousand million.
+Forming, storing and solving with it can be
+prohibitive for a single update.
+This motivates first-order methods and cheaper curvature
+approximations rather than full dense Newton steps.
+• Momentum, Nesterov momentum, AdaGrad, RMSProp and Adam are mentioned as further
+methods, not examinable here. Their detailed algorithms are not part of the supplied lecture.
+Some use accumulated first-order information to improve updates; they are not all literal
+Hessian approximations.
+[source/lectures/2026-10-26_04/lecture4_sol.pdf, physical PDF p.18]
+[source/lectures/2026-10-26_04/lecture_transcript_1.txt, transcript lines 245–352]
+[source/lectures/2026-10-26_04/lecture_transcript_2.txt, transcript lines 175–238]
+1.1.5
+Grid search: evaluate candidates and retain the best
+• Choose feasible candidates xG
+1 , . . . , xG
+nG ∈F, on a regular/adaptive grid or by random sampling,
+then choose
+g∗∈arg min
+g∈{1,...,nG}
+f0(xG
+g ),
+xG
+g∗as the numerical solution.
+In the illustration, the second grid point has the lowest sampled objective; it is close to, but
+not necessarily exactly at, the global minimiser.
+• A finer covering can improve accuracy for a suﬀiciently regular objective, but increases evalu-
+ations. A grid with q coordinates on each of d axes has qd points: q = 10 gives 10, 100, 1000
+points in one, two and three dimensions. This is the curse of dimensionality.
+4
+
+Machine Learning
+Study notes
+• Grid search is practical mainly for low-dimensional problems (often one to three, sometimes
+four dimensions), especially where derivatives are unavailable. It is not a viable general way of
+training a million-parameter model. Adaptive candidate placement and simulated annealing
+are mentioned but not developed; theoretical global convergence of some annealing schemes
+does not make them fast in practice.
+The slides also show a dimensionality illustration attributed to Figure 5.9 of the Deep Learning book. Its counting
+principle is preserved natively above; the plot of candidate choices is retained. The spoken percentage for the
+prevalence of grid search is an informal estimate, not an empirical guarantee.
+[source/lectures/2026-10-26_04/lecture4_sol.pdf, physical PDF pp.20–21]
+[source/lectures/2026-10-26_04/lecture_transcript_1.txt, transcript lines 353–418]
+[source/lectures/2026-10-26_04/lecture_transcript_2.txt, transcript lines 239–282]
+Practice: grid search.
+Consider the objective function f0(x) = x3 −4x2 + x.
+• Consider the grid −2, −1, 0, 1, 2.
+• Evaluate f0 on these grid points.
+• Which grid point minimises f0?
+Supplied written and spoken answer.
+x
+−2
+−1
+0
+1
+2
+f0(x)
+−8 −16 −2
+−1 −4 −1
+0
+1 −4 + 1
+8 −16 + 2
+−26
+−6
+0
+−2
+−6
+The best grid point is x = −2, with value −26. It is also the true minimiser on [−2, 2], but not on
+R: the cubic is unbounded below as x →−∞. Thus the global-minimum statement requires the
+interval restriction. This example happens to have zero grid error; a finite grid does not generally
+locate an exact continuous optimum.
+[source/lectures/2026-10-26_04/lecture4_sol.pdf, physical PDF pp.23–24]
+[source/lectures/2026-10-26_04/lecture_transcript_1.txt, transcript lines 419–460]
+[source/lectures/2026-10-26_04/lecture_transcript_2.txt, transcript lines 283–326]
+1.1.6
+Gradient descent: follow a local linear approximation
+• Differentiability at x0 gives the first-order Taylor expansion
+f0(x) = f0(x0) + ∇f0(x0)T(x −x0) + r(x −x0),
+lim
+x→x0
+r(x −x0)
+∥x −x0∥2
+= 0.
+For f0(x) = log x, x > 0, at x0 = 1, f0(1) = 0, f′
+0(1) = 1, so the tangent is x −1. The
+remainder is log x −(x −1); it is small relative to |x −1| nearby, not uniformly small far from
+1.
+5
+
+Machine Learning
+Study notes
+• Write v = ∇f0(x0)̸ = 0.
+Under the Euclidean displacement restriction ∥h∥2 ≤δ, δ > 0,
+Cauchy–Schwarz gives
+−δ∥v∥2 ≤vTh ≤δ∥v∥2.
+The extrema are attained by h = ∓δv/∥v∥2. Consequently
+xtangent,max = x0 +
+δ
+∥∇f0(x0)∥2
+∇f0(x0),
+xtangent,min = x0 −
+δ
+∥∇f0(x0)∥2
+∇f0(x0).
+The gradient points towards steepest ascent; its negative points towards steepest descent.
+These formulae optimise the tangent, not necessarily the actual nonlinear objective. If v = 0,
+every allowed displacement has the same linearised value; normalisation is undefined. Other
+displacement norms generally give other steepest directions.
+Recap. Among equally short Euclidean moves, moving opposite the gradient reduces the linear
+approximation most. Small steps make that approximation trustworthy for the real function.
+• Choose a starting point x0 ∈Rd and non-negative learning rates (αi)i≥0; recursively compute
+xi+1 = xi −αi∇f0(xi),
+i = 0, 1, 2, . . . .
+The gradient is normal to regular level sets: if a curve c(t) lies in a level set, differentiating
+f0(c(t)) gives ∇f0(c(t))Tc′(t) = 0. Hence the contour illustration crosses contours orthogonally
+at each starting point; finite update segments need not be normal to every contour they cross.
+• Initialisation, computing the gradient and choosing the learning-rate schedule are the three
+practical decisions.
+A small rate tends to keep the Taylor remainder small but can make
+progress slow; a large rate can overshoot, increase loss or diverge.
+[source/lectures/2026-10-26_04/lecture4_sol.pdf, physical PDF pp.27–30]
+[source/lectures/2026-10-26_04/lecture_transcript_1.txt, transcript lines 461–594]
+[source/lectures/2026-10-26_04/lecture_transcript_2.txt, transcript lines 327–428]
+6
+
+Machine Learning
+Study notes
+Learning-rate rules, normalisation and monitoring.
+• Constant: αi = α, with 0.01 a common illustrative starting choice, not a universally safe
+value. Units, curvature and gradient scale matter.
+• Diminishing: use positive rates satisfying
+∞
+X
+i=1
+αi = ∞,
+∞
+X
+i=1
+α2
+i < ∞.
+For example αi = 1/i, i ≥1 (or 1/(i + 1) when indexing from zero): the harmonic series
+diverges but P∞
+i=1 i−2 = π2/6.
+More generally c/(i + 1)p works for c > 0, 1/2 < p ≤1.
+The first condition prevents finite total travel; the second controls accumulated squared steps.
+Convergence also requires objective/gradient and, for stochastic methods, noise assumptions;
+these two sums alone do not guarantee a minimiser.
+• Exact line search:
+αi ∈arg min
+α≥0
+f0
+ xi −α∇f0(xi)
+
+.
+It is a one-dimensional optimisation even for high-dimensional x. A grid in α can approximate
+it, but repeated function evaluations can be too costly. The argmin may be empty if the
+infimum along the ray is not attained.
+• Backtracking: start with a large trial rate and reduce until the objective declines. Suﬀicient-
+decrease rules such as Armijo–Goldstein are mentioned as not examinable. At a non-stationary
+differentiable point, a suﬀiciently small positive step along −∇f0 decreases the objective be-
+cause its directional derivative is −∥∇f0∥2
+2 < 0.
+• Normalised gradient: for nonzero gradient use
+xi+1 = xi −αi
+∇f0(xi)
+∥∇f0(xi)∥2
+.
+It preserves direction and sets the Euclidean step length to αi, rather than αi∥∇f0(xi)∥2. It
+can prevent large-gradient leaps, but does not prevent all overshooting or ensure convergence;
+stop or define an explicit zero-gradient rule. Common practice combines constant-rate phases
+with later reductions.
+• Monitor progress: periodically log objective values, iterates and gradient norms. Function
+values are not required to compute the basic GD update, but are essential diagnostics for an
+expensive run. Compare successive values rather than judging an isolated loss as large or small;
+an increasing deterministic loss can indicate excessive steps, while a flat trace can indicate slow
+progress or stationarity. Decreasing loss alone does not prove proximity to a global optimum.
+Supplementary intuition: the “devil’s swing”.
+For f(x) = a
+2x2 with a > 0, constant-rate
+GD gives xi+1 = (1 −aα)xi. It converges to zero exactly when |1 −aα| < 1, i.e. 0 < α < 2/a.
+If 1 < aα < 2, signs alternate but magnitudes shrink; if aα > 2, both signs and magnitudes
+alternate with growing amplitude. The controlling quantity is rate times curvature, not distance
+from the minimum alone. For diminishing rates on this quadratic, eventually small rates can
+recover from a large finite transient; one must not infer permanent divergence merely from a few
+initial swings.
+[source/lectures/2026-10-26_04/lecture4_sol.pdf, physical PDF p.30]
+[source/lectures/2026-10-26_04/lecture_transcript_1.txt, transcript lines 595–666, 698–726]
+[source/lectures/2026-10-26_04/lecture_transcript_2.txt, transcript lines 429–500, 622–692]
+Practice: gradient descent.
+Consider f0(x) = x3 −4x2 + x.
+• Start at x0 = 1.
+• Use decreasing step size si = 1/(6i + 2).
+7
+
+Machine Learning
+Study notes
+• Evaluate the function at x0.
+• Evaluate the derivative at x0.
+• Take a GD step to compute x1.
+• Evaluate the function at x1.
+• Evaluate the derivative at x1.
+• Take a GD step to compute x2.
+• Evaluate the function at x2.
+Supplied written and spoken answer.
+The derivative is f′
+0(x) = 3x2 −8x+1, and s0 = 1/2,
+s1 = 1/8. Thus
+f0(x0) = f0(1) = 1 −4 + 1 = −2,
+f′
+0(x0) = 3 −8 + 1 = −4,
+x1 = 1 −1
+2(−4) = 3,
+f0(x1) = 27 −36 + 3 = −6,
+f′
+0(x1) = 27 −24 + 1 = 4,
+x2 = 3 −1
+8(4) = 5
+2,
+f0(x2) = 125
+8 −4 25
+4 + 5
+2 = −55
+8 = −6.875.
+The objective decreases in both steps. The first step crosses the local minimiser: the derivative
+changes from negative to positive, so the second move reverses direction. The second step crosses
+back slightly. Neither crossing prevents a decrease. In higher dimensions, overshooting can differ
+by direction; recomputing the full gradient handles the next direction automatically.
+f′
+0(x) = 0 ⇐⇒x = 8 ± √64 −12
+6
+= 8 ±
+√
+52
+6
+,
+f′′
+0 (x) = 6x −8.
+The larger root, approximately 2.5352, is a local minimiser (f′′
+0 > 0); the smaller, approximately
+0.1315, is a local maximiser (f′′
+0 < 0). This is an unconstrained calculation: x1 = 3 is allowed,
+unlike the earlier grid’s interval.
+8
+
+Machine Learning
+Study notes
+The cubic tends to −∞as x →−∞, so it has no global minimiser on R. Starting suﬀiciently far
+to the left sends descent leftwards rather than towards the positive local minimum. Starting point
+and learning-rate choices therefore matter. Two favourable updates are not a proof of convergence
+of the infinite sequence. Recap. The verified values −2, −6, −6.875 show progress towards a local
+valley, not a global optimum; in this example no global optimum exists.
+[source/lectures/2026-10-26_04/lecture4_sol.pdf, physical PDF pp.32–35]
+[source/lectures/2026-10-26_04/lecture_transcript_1.txt, transcript lines 667–816]
+[source/lectures/2026-10-26_04/lecture_transcript_2.txt, transcript lines 501–621, 693–727]
+1.1.7
+Newton–Raphson: linearise the gradient
+• Seek a root of ∇f0, rather than a root of f0. With twice differentiable f0, the first-order
+expansion of its gradient is
+∇f0(x) = ∇f0(xi) + H(xi)(x −xi) + ri(x −xi),
+∥ri(h)∥2
+∥h∥2
+−→0.
+There is no factor 1/2 here: that factor belongs to the quadratic term in the scalar function’s
+second-order Taylor expansion. Set the approximate gradient to zero:
+0 = ∇f0(xi) + H(xi)(xi+1 −xi),
+xi+1 = xi −H(xi)−1∇f0(xi),
+i = 0, 1, 2, . . . .
+The inverse requires a non-singular d×d Hessian. In implementation, solve H(xi)pi = −∇f0(xi)
+and set xi+1 = xi + pi rather than explicitly forming the inverse.
+• Newton uses a matrix-valued curvature adjustment in place of GD’s αiId.
+This accounts
+for different curvature in different directions; it is a local quadratic-model benchmark, not a
+universally optimal step for arbitrary objectives. An indefinite Hessian can yield a non-descent
+direction; singular Hessians make the formula undefined. Newton can converge to a maximum
+or saddle.
+9
+
+Machine Learning
+Study notes
+• In the illustration, regard the blue curve as a one-dimensional derivative. A tangent’s root
+supplies the next point; successive tangents put the third point very close to the true root.
+This illustrates root finding, not a universal three-step guarantee.
+Original Newton illustration: Wikimedia user Hastati, CC-BY-SA-3.0, as attributed on the supplied slide; cropped
+without altering the plot.
+Supplementary precision: local quadratic convergence.
+Let x∗be a stationary point, and
+suppose the Hessian is Lipschitz with constant K near x∗, non-singular there, and ∥H(x)−1∥op ≤
+M in a suﬀiciently small neighbourhood. For ei = xi −x∗, the fundamental theorem of calculus
+gives
+∇f0(xi) =
+Z 1
+0
+H(x∗+ tei)ei dt,
+ei+1 = H(xi)−1
+Z 1
+0
+[H(xi) −H(x∗+ tei)]ei dt,
+∥ei+1∥2 ≤MK
+Z 1
+0
+(1 −t)∥ei∥2
+2 dt = MK
+2
+∥ei∥2
+2.
+Choose x0 suﬀiciently close that the bound keeps subsequent iterates in that neighbourhood
+and contracts the error. This proves local quadratic convergence under the stated assumptions.
+An error 0.01 can become of order (0.01)2 = 0.0001, up to the problem-dependent constant;
+quadratic is not merely “twice as fast”. Linear convergence means ∥ei+1∥≤q∥ei∥eventually
+for some 0 < q < 1. GD has that behaviour for, for example, suitable smooth strongly convex
+objectives and rates, not every differentiable objective. Recap. Newton cancels the linear part
+of the gradient error, leaving a second-order error nearby. This speed is local and depends on a
+well-behaved, invertible Hessian.
+[source/lectures/2026-10-26_04/lecture4_sol.pdf, physical PDF pp.38–39]
+[source/lectures/2026-10-26_04/lecture_transcript_1.txt, transcript lines 817–866]
+[source/lectures/2026-10-26_04/lecture_transcript_2.txt, transcript lines 728–784]
+Practice: Newton–Raphson.
+Consider f0(x) = 3(x −4)2 + 2.
+10
+
+Machine Learning
+Study notes
+• Start at x0 = 2.
+• Evaluate the function at x0.
+• Evaluate the derivative at x0.
+• Evaluate the second derivative at x0.
+• Take a NR step to compute x1.
+Supplied written and spoken answer.
+f0(2) = 3(2 −4)2 + 2 = 14,
+f′
+0(x) = 6(x −4),
+f′
+0(2) = −12,
+f′′
+0 (x) = 6,
+f′′
+0 (2) = 6,
+x1 = 2 −−12
+6
+= 4,
+f0(4) = 2,
+f ′
+0(4) = 0.
+The positive second derivative and quadratic form show that 4 is the unique global minimiser.
+From any starting point z, z −6(z −4)/6 = 4; the alternative-starting-point extension gives the
+same answer.
+Supplementary generalisation and necessary restriction.
+For f(x) = 1
+2xTAx + bTx + c,
+A = AT ≻0, Newton gives
+x1 = x0 −A−1(Ax0 + b) = −A−1b.
+The gradient is aﬀine, so its linear approximation is exact. Positive definiteness makes the station-
+ary point the unique minimiser. An invertible indefinite quadratic also reaches its stationary point
+in one step, but that point need not be a minimum. A singular quadratic has no inverse-Hessian
+update. For OLS, the one-step statement therefore requires full column rank (or a separately
+specified singular-system method). Recap. One-step success is exactness of the quadratic model,
+not a guarantee for every nonlinear function or every quadratic Hessian.
+[source/lectures/2026-10-26_04/lecture4_sol.pdf, physical PDF pp.41–42]
+[source/lectures/2026-10-26_04/lecture_transcript_1.txt, transcript lines 867–947]
+[source/lectures/2026-10-26_04/lecture_transcript_2.txt, transcript lines 785–906]
+During the second transcript’s break, lines 890–900 clarify a previous supervised-learning point: even at a fixed
+test input x∗, a fitted predictor bf(x∗) remains random through the random training data. Conditioning on the
+test input alone does not remove training-sample variation. The surrounding break conversation is not additional
+optimisation theory.
+1.1.8
+Convex sets and convex functions
+• S ⊆Rd is convex when
+λx + (1 −λ)y ∈S
+for all x, y ∈S,
+λ ∈[0, 1].
+The entire segment joining any two points must lie in the set.
+A filled disc is convex; a
+doughnut-shaped region with a hole is not. Some pairs inside the doughnut have admissible
+segments, but one counterexample disproves the universal requirement.
+11
+
+Machine Learning
+Study notes
+• On a convex domain S ⊆Rd, f : S →R is convex if
+f(λx + (1 −λ)y) ≤λf(x) + (1 −λ)f(y)
+for all x, y ∈S,
+λ ∈[0, 1].
+The graph is below its chords. It is concave if −f is convex, equivalently
+f(λx + (1 −λ)y) ≥λf(x) + (1 −λ)f(y)
+(x, y ∈S, λ ∈[0, 1]).
+A single chord lying below a purportedly convex graph refutes convexity. Convexity on one
+small part of the domain is not enough.
+• On an interval, a twice differentiable function is convex iff f′′ ≥0 throughout its interior;
+concavity corresponds to f′′ ≤0. At included endpoints, take continuous extension where
+appropriate. In multiple dimensions, replace f′′ ≥0 by positive semidefiniteness of H(x) on
+an open convex domain: vTH(x)v ≥0 for every v ∈Rd. It is not enough for each matrix entry
+to be non-negative.
+Supplementary justification of the derivative test.
+For a twice differentiable f on an inter-
+val, convexity implies non-negative central second differences and, on taking the limit, f′′(x) ≥0.
+Conversely, f′′ ≥0 makes f′ non-decreasing by the mean value theorem. For a < z < b, the
+mean value theorem on [a, z] and [z, b] then gives
+f(z) −f(a)
+z −a
+≤f(b) −f(z)
+b −z
+,
+f(z) ≤b −z
+b −af(a) + z −a
+b −a f(b).
+This is the convexity inequality. Along any line in Rd, the second derivative is vTH(x)v, giving
+the multidimensional version under the stated smoothness/domain assumptions. Apply the same
+argument to −f for concavity. Recap. Non-negative curvature makes slopes increase, so no chord
+can fall below the graph.
+[source/lectures/2026-10-26_04/lecture4_sol.pdf, physical PDF pp.47–50]
+[source/lectures/2026-10-26_04/lecture_transcript_1.txt, transcript lines 948–1012]
+[source/lectures/2026-10-26_04/lecture_transcript_2.txt, transcript lines 907–988]
+Practice: convex sets and functions.
+• Are the following sets convex?
+1. [−1, 3];
+2. [−1, 0] ∪[1, 2];
+3. {(x, y) ∈R2 : x2 + y2 ≤1}.
+• Are the following functions convex/concave?
+1. f(x) = 3x −4 on R;
+2. f(x) = x2 on R;
+3. f(x) = sin x on R;
+4. f(x) = exp x on R;
+5. f(x) = √x on [0, ∞).
+A twice differentiable function on an interval is convex iff its second derivative is non-negative,
+and concave iff its second derivative is non-positive.
+12
+
+Machine Learning
+Study notes
+Supplied written and spoken answer.
+• Sets:
+1. The interval is convex: a weighted average of two numbers in [−1, 3] stays between them.
+2. The disconnected union is not convex: 0, 1 belong, but 1
+2(0) + 1
+2(1) = 1
+2 does not.
+3. The unit disc is convex. For a, b ∈R2 with ∥a∥2, ∥b∥2 ≤1 and λ ∈[0, 1],
+∥λa + (1 −λ)b∥2 ≤λ∥a∥2 + (1 −λ)∥b∥2 ≤1.
+The triangle inequality therefore keeps every convex combination inside the disc.
+• Functions:
+1. 3x −4 is both convex and concave: f′′ = 0. More precisely, these are aﬀine functions
+(ax + b), not only linear maps through the origin.
+2. x2 is convex, not concave on R, since f′′ = 2 > 0.
+3. sin x is neither on R: f′′ = −sin x changes sign.
+4. ex is convex, not concave, since f′′ = ex > 0.
+5. √x is concave, not convex: for x > 0, f′′(x) = −1
+4x−3/2 < 0. Continuity at zero extends
+the concavity inequality to [0, ∞) even though the derivative there is not finite.
+Recap. Use one missing midpoint to disprove set convexity; use curvature over the whole specified
+domain to classify a smooth function.
+[source/lectures/2026-10-26_04/lecture4_sol.pdf, physical PDF pp.50–51]
+[source/lectures/2026-10-26_04/lecture_transcript_1.txt, transcript lines 1013–1070]
+[source/lectures/2026-10-26_04/lecture_transcript_2.txt, transcript lines 989–1054]
+1.1.9
+Why convex optimisation is special
+• The canonical problem (1) is a convex problem if f0, f1, . . . , fm are convex (on their common
+convex domain). Two consequences are:
+1. the feasible set is convex;
+2. every local minimiser is a global minimiser, so every attained local minimum value equals
+the global minimum value.
+• Proof of the first claim: for feasible x, y and λ ∈[0, 1], each constraint satisfies
+fj(λx + (1 −λ)y) ≤λfj(x) + (1 −λ)fj(y) ≤0,
+j = 1, . . . , m.
+Thus the segment is feasible. The second claim’s complete proof is in the optional appendix
+below.
+• Convexity does not itself guarantee that a minimiser exists or that an arbitrary algorithm/rate
+converges. A linear objective can be unbounded below, while ex has an unattained infimum.
+Rather, if an appropriate algorithm reaches a local minimiser of a convex problem, that
+minimiser is global.
+Strict convexity means f0(tx + (1 −t)y) < tf0(x) + (1 −t)f0(y) for
+distinct x, y and 0 < t < 1. It gives at most one minimiser: two distinct minimisers would
+have a feasible midpoint with strictly smaller value, a contradiction. It still does not establish
+existence.
+13
+
+Machine Learning
+Study notes
+• The two-input bowl f : R2 →R, f(x, y) = x2 + y2, has
+∇f(x, y) =
+2x
+2y
+
+,
+H(x, y) =
+2
+0
+0
+2
+
+= 2I2 ≻0.
+The gradient is a two-component vector, not the scalar 2x + 2y. The graph needs two input
+axes plus an output height (also encoded by colour). Its unique local/global minimiser is (0, 0),
+value zero.
+• The contrasting surface f(x, y) = sin x cos y + 0.1(x2 + y2) is non-convex and has multiple
+valleys; a chord between valleys can lie below the intervening graph. Supplementary derivatives
+make the curvature check explicit:
+∇f =
+ cos x cos y + 0.2x
+−sin x sin y + 0.2y
+
+,
+H =
+0.2 −sin x cos y
+−cos x sin y
+−cos x sin y
+0.2 −sin x cos y
+
+.
+At (π/2, 0), H = −0.8I2, so it cannot be convex on R2. The illustration is not an exhaustive
+catalogue of its stationary points.
+[source/lectures/2026-10-26_04/lecture4_sol.pdf, physical PDF pp.53–56]
+[source/lectures/2026-10-26_04/lecture_transcript_1.txt, transcript lines 1071–1106]
+[source/lectures/2026-10-26_04/lecture_transcript_2.txt, transcript lines 1055–1156]
+14
+
+Machine Learning
+Study notes
+1.1.10
+Lagrangians, primal and dual problems
+• An unconstrained GD step from a feasible point can violate constraints.
+The Lagrangian
+provides a systematic bridge between the constrained primal problem and optimisation over
+multipliers:
+L(x, λ) = f0(x) +
+m
+X
+j=1
+λjfj(x),
+(x, λ) ∈Rd × Rm
++,
+Rm
++ = {λ ∈Rm : λj ≥0 ∀j}.
+The multipliers are unknowns to determine, not given coeﬀicients; hold them fixed when
+minimising in x.
+• For each fixed x, maximise over non-negative multipliers:
+sup
+λ∈Rm
++
+L(x, λ) =
+(
+f0(x),
+x ∈F,
++∞,
+x /∈F.
+Proof: if all constraints are non-positive, every penalty is non-positive and λ = 0 attains f0(x)
+(other multipliers can tie on binding constraints). If some fk(x) > 0, taking λk →∞, with
+the others zero, makes L →+∞. Infinity is a limiting supremum, not an admissible finite
+multiplier.
+• Hence the primal optimal value and the dual problem are
+f∗= inf
+x∈Rd sup
+λ∈Rm
++
+L(x, λ),
+g(λ) := inf
+x∈Rd L(x, λ),
+g : Rm
++ →R ∪{−∞},
+g∗:= sup
+λ∈Rm
++
+g(λ) = sup
+λ∈Rm
++
+inf
+x∈Rd L(x, λ).
+The dual reverses the infimum and supremum. The two orders are not generally interchange-
+able. Solving the inner problem for g removes x; the outer maximisation then chooses the best
+fixed multiplier.
+Recap. In the primal min–max formulation the multiplier can respond to each infeasible input
+with an arbitrarily large penalty. The dual fixes the multiplier first, so it may provide only a
+lower bound rather than an identical optimum.
+[source/lectures/2026-10-26_04/lecture4_sol.pdf, physical PDF p.58]
+[source/lectures/2026-10-26_04/lecture_transcript_1.txt, transcript lines 1107–1208]
+[source/lectures/2026-10-26_04/lecture_transcript_2.txt, transcript lines 1157–1296]
+Practice: dual function.
+Consider the primal problem
+min
+x∈R x2
+subject to 1 −x ≤0.
+1. Solve the primal problem.
+2. Compute the dual function.
+3. Solve the dual problem.
+Supplied written and spoken answer.
+1. The feasible set is [1, ∞). Since x2 increases on this interval, x∗= 1, f∗= 1.
+2. For fixed λ ≥0,
+L(x, λ) = x2 + λ(1 −x) = (x −λ/2)2 + λ −λ2/4,
+∂xL = 2x −λ = 0 ⇐⇒x(λ) = λ/2,
+g(λ) = inf
+x∈R L(x, λ) = λ2/4 + λ(1 −λ/2) = λ −λ2/4.
+The infimum is over all real x, not over primal-feasible x ≥1.
+15
+
+Machine Learning
+Study notes
+3. Solve supλ≥0{λ−λ2/4}. Its derivative is 1−λ/2 and second derivative −1/2, so the maximiser
+is λ∗= 2 ≥0, with g∗= 1 = f∗. Alternatively, g(λ) = λ(1−λ/4) has roots 0 and 4; symmetry
+puts its downward-opening parabola’s apex at 2. Recover x(2) = 1.
+Recap. Minimise in x keeping λ fixed, substitute the resulting x(λ), then maximise in non-negative
+λ. In this example the two optimal values agree.
+[source/lectures/2026-10-26_04/lecture4_sol.pdf, physical PDF pp.60–61]
+[source/lectures/2026-10-26_04/lecture_transcript_1.txt, transcript lines 1209–1272]
+[source/lectures/2026-10-26_04/lecture_transcript_2.txt, transcript lines 1297–1422]
+Dual concavity, weak duality and the gap.
+• Concavity, even for a non-convex primal. For λ, µ ∈Rm
++ and t ∈[0, 1], linearity in the
+multipliers gives
+g(tλ + (1 −t)µ) = inf
+x∈Rd{tL(x, λ) + (1 −t)L(x, µ)}
+≥t inf
+x∈Rd L(x, λ) + (1 −t) inf
+x∈Rd L(x, µ)
+= tg(λ) + (1 −t)g(µ).
+Use the extended-real interpretation where necessary; on the effective domain g > −∞this is
+the ordinary concavity inequality. The infimum of aﬀine functions of λ is concave.
+• Weak duality. For feasible x and λ ≥0,
+g(λ) = inf
+z∈Rd L(z, λ) ≤L(x, λ) ≤f0(x).
+Taking the infimum over feasible x and then supremum over λ ≥0 gives g(λ) ≤f∗and g∗≤f∗.
+For finite values, the non-negative number f∗−g∗is the duality gap; zero gap is strong duality.
+Avoid subtracting infinities.
+• For any computed feasible ¯x and dual-feasible ¯λ with finite g(¯λ),
+g(¯λ) ≤g∗≤f∗≤f0(¯x),
+0 ≤f0(¯x) −f∗≤f0(¯x) −g(¯λ).
+A small computable primal–dual gap certifies near-optimality, unlike a decreasing loss trace
+alone.
+• The dual retains a sign restriction λ ≥0; it is not fully unconstrained. Concavity does not
+imply differentiability, attainment or automatic convergence of unconstrained GD/Newton. A
+method must respect the non-negative orthant, the effective domain and the available deriv-
+atives (for example by projection or a justified constrained method).
+Recap. Every feasible multiplier gives a lower bound. Maximising this bound is always a concave
+optimisation problem, but it equals the primal optimum only under additional conditions or direct
+verification.
+[source/lectures/2026-10-26_04/lecture4_sol.pdf, physical PDF p.63]
+[source/lectures/2026-10-26_04/lecture_transcript_1.txt, transcript lines 1273–1302]
+[source/lectures/2026-10-26_04/lecture_transcript_2.txt, transcript lines 1423–1446]
+1.1.11
+Slater’s condition and strong duality
+• For the convex, finite-valued canonical problem on Rd, Slater’s condition is the existence of a
+single ¯x ∈Rd such that
+fj(¯x) < 0
+for every j = 1, . . . , m.
+All inequalities must be strict at the same point. A boundary feasible point is not enough;
+“strictly less than or equal” is not the condition.
+With a nontrivial intrinsic domain, the
+appropriate relative-interior qualification is also needed.
+16
+
+Machine Learning
+Study notes
+• Theorem. Convexity plus Slater’s condition implies strong duality. With finite primal op-
+timum, these standard finite-dimensional assumptions also ensure existence of a dual optimal
+multiplier; a primal minimiser still needs to exist before there is an optimal input to recover.
+Slater is suﬀicient, not necessary.
+Supplementary proof for the stated finite-valued setting.
+Assume f∗∈R and all fj are
+finite convex functions on Rd. Define the open convex upper set
+C = {(u, t) ∈Rm × R : ∃x ∈Rd, fj(x) < uj (j = 1, . . . , m), f0(x) < t}.
+Convexity follows by mixing witnessing inputs and using convexity of each function; openness
+follows from the strict inequalities. The point (0, f ∗) is not in C, since a witness would be feasible
+with objective below its infimum. The separating-hyperplane theorem supplies a nonzero (a, b)
+such that
+aTu + bt ≥bf∗
+for every (u, t) ∈C.
+Here a ≥0, b ≥0: otherwise increasing the corresponding coordinate of the upper set without
+bound violates separation. Taking uj ↓fj(x) and t ↓f0(x) yields
+m
+X
+j=1
+ajfj(x) + bf0(x) ≥bf∗
+for all x.
+If b = 0, then a̸ = 0, and at a Slater point ¯x the left side is strictly negative, a contradiction.
+Thus b > 0. Set λ∗= a/b ≥0 to obtain L(x, λ∗) ≥f∗for every x, hence g(λ∗) ≥f∗. Weak
+duality forces g(λ∗) = g∗= f∗.
+Supplementary intuition.
+A separating hyperplane is a flat
+boundary that places a convex set on one side and an excluded point on the other. Its coeﬀicients
+become non-negative constraint prices. Strict feasibility prevents the objective’s coeﬀicient from
+vanishing, so these prices are finite after normalisation. Recap. Separation creates a weighted
+objective bounded below by the primal optimum; strict feasibility makes the weights usable as
+Lagrange multipliers. Weak duality then forces equality.
+[source/lectures/2026-10-26_04/lecture4_sol.pdf, physical PDF p.64]
+[source/lectures/2026-10-26_04/lecture_transcript_1.txt, transcript lines 1303–1318]
+[source/lectures/2026-10-26_04/lecture_transcript_2.txt, transcript lines 1447–1460]
+Practice: Slater’s condition.
+Consider the primal problem
+min
+x∈R x2
+subject to 1 −x ≤0.
+1. Does Slater’s condition hold?
+2. Does strong duality hold?
+Supplied written and spoken answer.
+1. Yes: x = 2 gives 1 −2 = −1 < 0. Any x > 1 works, including the spoken choices 3 and 5. By
+contrast x = 0 is infeasible (1 −0 = 1 > 0), while x = 1 is feasible but not strictly feasible
+(1 −1 = 0).
+2. Yes: f0(x) = x2 and the aﬀine f1(x) = 1 −x are convex. Slater’s condition therefore implies
+strong duality. Direct calculation already gave f∗= g∗= 1.
+[source/lectures/2026-10-26_04/lecture4_sol.pdf, physical PDF pp.66–67]
+[source/lectures/2026-10-26_04/lecture_transcript_1.txt, transcript lines 1319–1354]
+[source/lectures/2026-10-26_04/lecture_transcript_2.txt, transcript lines 1461–1490]
+17
+
+Machine Learning
+Study notes
+1.1.12
+KKT conditions: a certificate of optimality
+• For differentiable functions, a pair (x, λ) ∈Rd × Rm satisfies KKT if
+stationarity:
+0 = ∇xL(x, λ) = ∇f0(x) +
+m
+X
+j=1
+λj∇fj(x),
+primal feasibility:
+x ∈F,
+dual feasibility:
+λj ≥0,
+j = 1, . . . , m,
+complementary slackness:
+λjfj(x) = 0,
+j = 1, . . . , m.
+There are d stationarity equalities and m complementary-slackness equalities for d + m scalar
+unknowns. Counting is a solving aid, not a guarantee of independence, uniqueness or solvab-
+ility.
+• For each constraint:
+– fj(x) < 0 forces λj = 0;
+– λj > 0 forces fj(x) = 0;
+– fj(x) = 0 does not force λj > 0: both may be zero.
+To solve, enumerate possible active constraints/zero multipliers, solve the resulting equations,
+then check all feasibility and sign requirements. Reject negative multipliers even if the other
+equations hold.
+• Suﬀiciency for convex differentiable problems. Any KKT pair (x∗, λ∗) is primal and
+dual optimal and establishes strong duality.
+• Necessity with attainment. If strong duality holds and the dual optimum is attained, any
+primal minimiser x∗can be paired with a dual optimiser λ∗to satisfy KKT. Convexity plus
+Slater and a finite attained primal optimum are suﬀicient conditions.
+Equality of optimal
+values alone is not suﬀicient to guarantee an optimal multiplier.
+Proof of suﬀiciency.
+A differentiable convex function h obeys h(y) ≥h(x) + ∇h(x)T(y −x):
+apply convexity to x + t(y −x), rearrange, divide by t > 0 and let t ↓0. Since λ∗≥0, L(·, λ∗)
+is convex; stationarity therefore gives L(z, λ∗) ≥L(x∗, λ∗) for every z. Complementary slackness
+gives L(x∗, λ∗) = f0(x∗). Thus
+g(λ∗) = L(x∗, λ∗) = f0(x∗),
+g(λ∗) ≤g∗≤f∗≤f0(x∗).
+All quantities are equal: both optima are attained and there is no gap.
+Proof of necessity under dual attainment.
+For primal and dual optimisers with finite
+common value,
+f∗= g(λ∗) ≤L(x∗, λ∗) ≤f0(x∗) = f∗.
+Equality means x∗minimises the differentiable Lagrangian over Rd, hence ∇xL = 0. It also
+means Pm
+j=1 λ∗
+jfj(x∗) = 0. Each summand is non-positive, so every summand is zero. Primal and
+dual feasibility already hold, giving all four conditions. Recap. Stationarity minimises a convex
+Lagrangian; complementary slackness removes the penalty at the candidate solution. Matching
+the lower bound and feasible objective certifies global optimality.
+Supplementary counterexample: why the attainment qualification matters.
+Consider
+minx∈R x subject to x2 ≤0. The only feasible point is x∗= 0, with f∗= 0. For λ > 0,
+g(λ) = inf
+x∈R(x + λx2) = −1
+4λ,
+g(0) = −∞.
+18
+
+Machine Learning
+Study notes
+Thus g∗= 0 = f∗as λ →∞, but no finite multiplier attains it. Stationarity at x∗= 0 would
+require 1 + 2λ · 0 = 0, which is impossible. The functions are convex and differentiable; strict
+feasibility fails. This directly repairs the unqualified necessity statement without weakening the
+valid suﬀiciency result.
+The slides’ KKT necessity statement omits dual attainment (or a constraint qualification such as Slater). That
+omission is consequential, so the corrected scope and counterexample remain in both editions.
+[source/lectures/2026-10-26_04/lecture4_sol.pdf, physical PDF pp.69–70]
+[source/lectures/2026-10-26_04/lecture_transcript_1.txt, transcript lines 1355–1424]
+[source/lectures/2026-10-26_04/lecture_transcript_2.txt, transcript lines 1491–1588]
+1.1.13
+Interpreting Lagrange multipliers
+• Relax the constraints to fj(x) ≤bj and define the optimal-value function
+v(b) = inf
+x∈Rd{f0(x) : fj(x) ≤bj, j = 1, . . . , m}.
+A positive bj relaxes constraint j.
+Under the regularity needed for a differentiable value
+function and valid optimal multipliers,
+∂v
+∂bj
+(0) = −λ∗
+j.
+Thus λ∗
+j measures the marginal decrease in the minimum objective per unit relaxation of
+constraint j, in objective units per constraint unit. This is a local derivative, not generally an
+exact finite one-unit saving.
+• Supplementary derivation and non-smooth qualification. If g(λ∗) = v(0), then for
+every b,
+v(b) ≥g(λ∗) −(λ∗)Tb = v(0) −(λ∗)Tb.
+Indeed every b-feasible x satisfies f0(x) ≥L(x, λ∗) −(λ∗)Tb ≥g(λ∗) −(λ∗)Tb. This supporting
+inequality says −λ∗is a subgradient of the convex value function. A subgradient is the slope
+of a supporting aﬀine lower bound; if v is differentiable it must equal the gradient. Otherwise
+it gives sensitivity bounds, not a uniquely defined ordinary derivative.
+• A slack constraint has zero multiplier at a KKT point. A binding constraint can also have
+zero multiplier: binding and positive marginal value are different statements.
+Recap. Multipliers are shadow prices of relaxing constraints. The sign is negative for the derivative
+of a minimised value, because relaxation cannot make the best attainable objective worse.
+[source/lectures/2026-10-26_04/lecture4_sol.pdf, physical PDF p.71]
+Practice: KKT conditions.
+Consider the primal problem
+min
+x1,x2∈R(x1 −1)2 + (x2 −3)2
+subject to
+(
+−x1 ≤0,
+x1 + x2 −3 ≤0.
+1. Is the problem convex?
+2. Does strong duality hold?
+3. Write down the Lagrangian.
+4. Write down the KKT conditions.
+5. Can you find a KKT pair with λ1 = 0 and λ2 < 0?
+6. Can you find a KKT pair with λ1 > 0 and λ2 > 0?
+7. Can you find a KKT pair with λ1 = 0 and λ2 > 0?
+8. Interpret the Lagrange multipliers for the KKT point you found.
+19
+
+Machine Learning
+Study notes
+Supplied written answer, corroborated by the available spoken working.
+1. Yes. The objective is a sum of convex quadratics, with Hessian 2I2 ≻0; both constraints are
+aﬀine and hence convex.
+2. Yes. At (1, 1) both constraints equal −1 < 0. Slater’s condition and convexity imply strong
+duality.
+3. The Lagrangian is
+L(x, λ) = (x1 −1)2 + (x2 −3)2 −λ1x1 + λ2(x1 + x2 −3).
+4. All four conditions are
+2(x1 −1) −λ1 + λ2 = 0,
+2(x2 −3) + λ2 = 0,
+x1 ≥0,
+x1 + x2 ≤3,
+λ1 ≥0,
+λ2 ≥0,
+λ1x1 = 0,
+λ2(x1 + x2 −3) = 0.
+The first complementary product can be written −λ1x1 = 0 equivalently.
+5. No. λ2 < 0 violates dual feasibility immediately; there is no need to solve any equations.
+6. No. Positive λ1 forces x1 = 0; positive λ2 forces x1+x2 = 3, so x2 = 3. The second stationarity
+equation then yields λ2 = 0, contradicting λ2 > 0.
+7. Yes. Positive λ2 forces x1 + x2 = 3. With λ1 = 0, stationarity gives
+2(x1 −1) = −λ2 = 2(x2 −3),
+x2 = x1 + 2,
+2x1 + 2 = 3,
+x∗= (1/2, 5/2),
+λ∗= (0, 1).
+Verification: the constraint values are −1/2 and 0, both multipliers are non-negative, both
+complementary products vanish, and both stationarity equations equal zero. KKT suﬀiciency
+gives the global optimum
+f∗= (1/2 −1)2 + (5/2 −3)2 = 1/4 + 1/4 = 1/2.
+Strict convexity makes the primal minimiser unique. Geometrically, the unconstrained min-
+imiser (1, 3) violates the sum constraint; (1/2, 5/2) is its nearest feasible point on the line
+x1 + x2 = 3.
+8. λ∗
+1 = 0: marginally relaxing the first constraint has zero objective benefit. λ∗
+2 = 1: a mar-
+ginal relaxation of the sum constraint decreases the minimum objective at rate one per unit
+relaxation. It is not an exact one-unit finite decrease.
+Supplementary finite-change check.
+Relax only the second constraint to x1 + x2 ≤3 + b.
+For −1 < b < 1, the first constraint stays slack and the second binds; projection gives
+x∗(b) =
+1 + b
+2
+, 5 + b
+2
+
+,
+v(b) = (1 −b)2
+2
+,
+v′(0) = −1 = −λ∗
+2.
+A full unit relaxation reaches (1, 3) and reduces the value by 1/2, not 1. This separates the
+derivative interpretation from an incorrect finite-change interpretation.
+Recap.
+Complement-
+ary slackness supplies candidate active constraints; solving stationarity is only part of the job.
+Checking every sign and feasibility condition turns a candidate into a valid global certificate.
+The negative-multiplier case in question 5 is intentional, not a typographical error. The first delivery initially
+changes it verbally, then recognises the intended dual-feasibility check (lines 1470–1490 and 1542–1552). Its tran-
+script ends during the final feasibility check; the complete supplied written solution supplies the remaining verified
+details, including question 8. Both deliveries postpone multiplier interpretation to a later meeting, but the supplied
+slide and written answer are included here without claiming they were already explained aloud.
+[source/lectures/2026-10-26_04/lecture4_sol.pdf, physical PDF pp.73–75]
+[source/lectures/2026-10-26_04/lecture_transcript_1.txt, transcript lines 1425–1583]
+[source/lectures/2026-10-26_04/lecture_transcript_2.txt, transcript lines 1589–1758]
+20
+
+Machine Learning
+Study notes
+1.1.14
+Optional, non-examinable appendix: grid accuracy and convexity proof
+The following two topics are explicitly non-examinable appendix material. They explain why the
+methods work; they are distinct from the core practice requirements.
+Lipschitz continuity and an ε-covering grid.
+• A function f0 : F →R is Lipschitz with constant L ≥0 if
+|f0(x) −f0(y)| ≤L∥x −y∥
+for all x, y ∈F.
+This bounds how steeply objective values can change. The norm used must be the same in
+the grid’s distance bound.
+• Choose feasible grid points xG
+1 , . . . , xG
+nG satisfying
+min
+g∈{1,...,nG} ∥x −xG
+g ∥≤ε
+for every x ∈F,
+g∗∈arg min
+g∈{1,...,nG}
+f0(xG
+g ).
+For every attained minimiser x∗,
+0 ≤f0(xG
+g∗) −f0(x∗) = |f0(x∗) −f0(xG
+g∗)| ≤Lε.
+Complete proof.
+By the covering property, choose ¯g such that ∥x∗−xG
+¯g ∥≤ε. Feasibility of
+the grid, optimality of x∗and the best-grid definition give
+f0(x∗) ≤f0(xG
+g∗) ≤f0(xG
+¯g ) ≤f0(x∗) + L∥xG
+¯g −x∗∥≤f0(x∗) + Lε.
+Subtract f0(x∗) to obtain the bound. For fixed dimension and norm, covering [0, 1]d to distance ε
+requires on the order of ε−d points. For a Euclidean rectangular grid, coordinate spacing of order
+ε/
+√
+d suﬀices; dimension-dependent constants are suppressed in the order notation. Recap. The
+optimum has a nearby grid neighbour; Lipschitz continuity bounds that neighbour’s loss, and the
+best grid point cannot be worse than the neighbour. Smaller grid radius and flatter objectives
+give a tighter bound, at an exponential-in-dimension sampling cost.
+[source/lectures/2026-10-26_04/lecture4_sol.pdf, physical PDF pp.79–80]
+Practice: grid search and Lipschitz constants.
+Consider again f0(x) = x3 −4x2 + x and
+the grid −2, −1, 0, 1, 2.
+• Is f0 Lipschitz continuous on [−2, 2]?
+• If so, what is the best Lipschitz constant you can find?
+• How far can f0(xG
+g∗) be at most from f0(x∗) if x∗is in [−2, 2]?
+Supplied written answer, with the sharpness argument made explicit.
+The continuous
+derivative f′
+0(x) = 3x2 −8x + 1 is bounded on the compact interval. By the mean value theorem,
+|f0(x) −f0(y)| ≤
+max
+z∈[−2,2] |f′
+0(z)| |x −y|
+(x, y ∈[−2, 2]).
+The derivative is a convex parabola with its minimum at z = 4/3; its endpoint values and
+minimum are
+f′
+0(−2) = 29,
+f ′
+0(4/3) = −13/3,
+f ′
+0(2) = −3.
+Thus L = 29 works and is the best constant: right-hand secant slopes approaching −2 approach
+f′
+0(−2) = 29, so no smaller global Lipschitz constant can bound every pair. Every interval point
+is within ε = 1/2 of the grid, giving
+|f0(xG
+g∗) −f0(x∗)| ≤Lε = 29/2 = 14.5.
+21
+
+Machine Learning
+Study notes
+The two stationary points are approximately 0.1315 (local maximum) and 2.5352 (local minimum
+outside this interval). Comparing the endpoints and the interior stationary point shows that the
+interval minimiser is −2, which is itself on the grid. The actual error is therefore zero. The bound
+is conservative because it uses only a uniform slope limit and covering radius, not this cubic’s full
+shape.
+[source/lectures/2026-10-26_04/lecture4_sol.pdf, physical PDF pp.82–83]
+Complete proof: a local minimiser of a convex problem is global.
+Let F ⊆Rd be
+convex and f0 : F →R convex. Suppose x∗∈F is a local minimiser. Take arbitrary x ∈F. If
+x = x∗there is nothing to prove. Otherwise choose 0 < λ ≤1 suﬀiciently small that
+zλ = λx + (1 −λ)x∗,
+∥zλ −x∗∥2 = λ∥x −x∗∥2
+is within the local-minimum neighbourhood. Feasible-set convexity gives zλ ∈F; local optimality
+and objective convexity give
+f0(x∗) ≤f0(zλ) ≤λf0(x) + (1 −λ)f0(x∗),
+λf0(x∗) ≤λf0(x),
+f0(x∗) ≤f0(x).
+The final step divides by the strictly positive λ. Since x was arbitrary, x∗is a global minimiser.
+This proof needs no differentiability and permits boundary and non-unique minimisers. Recap. If
+a better feasible point existed anywhere, convexity would produce better points arbitrarily close
+to the purported local minimum. Local optimality rules that out.
+[source/lectures/2026-10-26_04/lecture4_sol.pdf, physical PDF p.85]
+The appendix also points to Deep Learning, sections 8.3 and 8.5, for Momentum, Nesterov momentum, AdaGrad,
+RMSProp, Adam and refinements of GD/SGD. These are reading references, not additional supplied algorithm
+derivations. The slide’s claim about a particular commercial model’s optimiser is not independently documented
+by these materials and is not needed for study. Repeated outlines, course plans, decorative “How do you know you
+know?”/“Now you know!” images and blank Notes sheets are accounted for in coverage.json rather than appended
+as slides. The course plan allows revision/mock examination to become an eleventh session if delivery is slower
+than expected; this is a planning caveat, not confirmation of a particular timetable.
+1.1.15
+Midterm preparation guidance retained from the recording
+• The spoken format is a 90-minute examination worth 30% of the module grade: closed book,
+no internet, no calculators; answer all three questions. Points are printed beside questions.
+Relative expressions such as “next Friday” are not converted into a verified calendar date
+here.
+• The first topic group is supervised learning: losses and risks, Bayes rules, k-nearest neigh-
+bours, training/test errors, sample splitting, cross-validation, bias/variance, underfitting and
+overfitting. The second is optimisation: convexity, strong duality, Lagrangians, KKT and in-
+terpreting multipliers. Mock exams are not an exhaustive list of examinable material; lectures
+and problem sets determine the wider scope.
+• The coding question is described as 20 points and short basic Python code to read and interpret
+(roughly 10–15 lines, possibly 20), using basic constructs such as loops, conditional blocks,
+powers/addition and operations on the NumPy cheat sheet. The cheat sheet is a study resource,
+not permission to bring it into the closed-book exam. The stated purpose of the code will be
+supplied to orient the midterm question; the transcript ends during examples of such purposes.
+• Read later subparts even if an earlier one is diﬀicult. Within a nested group, one subpart may
+depend on another; a different Roman-numbered group may still be independently answerable.
+State an assumed intermediate answer and continue where appropriate.
+Allocate time by
+marks and reserve about five minutes to check that nothing was missed.
+Correct answers
+receive their allocated marks without grading on a curve.
+22
+
+Machine Learning
+Study notes
+• Expect questions somewhat harder than the in-class practice but easier than problem sets.
+Use one mock to learn the format; reserve at least one for a full 90-minute attempt without
+consulting solutions. Recognising a worked solution is not the same as producing it independ-
+ently.
+Delayed release of solutions is intended to encourage genuine attempts rather than
+memorisation or overfitting to the mocks.
+The automatic transcript’s marks passage is internally inconsistent: it says 45 points for the first question and
+later “45 plus 45 gives you 80 points”, then 20 for coding. This cannot be accepted as an authoritative marks
+allocation. No exact division of the two non-coding questions or time-per-question table is inferred. The same
+passage calls the previous two weeks “unsupervised” despite listing supervised-learning topics. These discrepancies
+and the truncation are preserved in review-gaps.json.
+The recording mentions two mocks and a Friday 3 p.m.
+solution release; those resources and their actual availability are not part of this lecture corpus.
+[source/lectures/2026-10-26_04/lecture_transcript_2.txt, transcript lines 1759–1917]
+23

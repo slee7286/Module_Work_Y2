@@ -1,0 +1,3213 @@
+Machine Learning — Master Notes
+Machine Learning
+2026–27
+CITATION-FREE STUDY NOTES: content not independently fact-checked
+
+Machine Learning
+Study notes
+Contents
+1
+Lecture 1: Module introduction and the three paradigms of machine learning
+(5 October 2026)
+1
+1.1
+Module organisation and expectations . . . . . . . . . . . . . . . . . . . . . . . . .
+1
+1.2
+What is machine learning? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4
+1.3
+The three paradigms of machine learning . . . . . . . . . . . . . . . . . . . . . . . .
+5
+1.4
+AI, deep learning, generative AI and intelligence
+. . . . . . . . . . . . . . . . . . .
+10
+1.5
+Preparation for the next lecture . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+11
+2
+Tutorial 1: Python, NumPy, probability and statistics refresher — Problem
+Set 0 (8 October 2026)
+12
+2.1
+How to use these practice notes . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+12
+2.2
+Python and NumPy: a working mental model . . . . . . . . . . . . . . . . . . . . .
+12
+2.3
+Tutorial application: OLS, loss and covariance . . . . . . . . . . . . . . . . . . . . .
+13
+2.4
+Problem Set 0: questions and worked answers . . . . . . . . . . . . . . . . . . . . .
+15
+2.5
+Tutorial 1 polls: questions and worked answers
+. . . . . . . . . . . . . . . . . . . .
+38
+i
+
+Machine Learning
+Study notes
+1
+Lecture 1: Module introduction and the three paradigms of
+machine learning (5 October 2026)
+1.1
+Module organisation and expectations
+• Machine Learning EFDS 2026, Lecture 1 — Jonas Lieber. The lecture introduces the
+module, defines machine learning (ML), distinguishes its three paradigms and relates ML to
+adjacent fields.
+• Teaching date: 5 October 2026.
+1.1.1
+Lecture plan and optional reading
+• Indicative ten-week plan.
+– Week 1: introduction to the module and ML; weeks 2–3: supervised learning I and II.
+– Week 4: optimisation; week 5: regularised regression; week 6: post-selection inference and
+double machine learning.
+– Weeks 7–8: neural networks I and II; week 9: unsupervised learning and reinforcement
+learning; week 10: revision and mock exam.
+– Timing may move with progress and discussion: revision and the mock exam may become
+an eleventh session. Revision may move online.
+– The first supervised-learning ideas need little optimisation; more advanced methods require
+it. Post-selection inference concerns uncertainty in estimates after using ML.
+• No textbook is required.
+There is no single recommended book covering the module
+suitably; optional references cover more material, particularly theory, than the lectures. A box
+in a slide’s top-right corner gives the book abbreviation and chapter/section.
+– ACI: Victor Chernozhukov, Christian Hansen, Nathan Kallus, Martin Spindler and
+Vasilis Syrgkanis, Applied Causal Inference Powered by ML and AI (2025), https:
+//causalml-book.org/. More technical; relevant to economics and finance.
+– ISL: Gareth James, Daniela Witten, Trevor Hastie, Robert Tibshirani and Jonathan Taylor,
+An Introduction to Statistical Learning with Applications in Python (2023), https://www.
+statlearning.com/. Gentler treatment, with Python examples.
+– DL: Ian Goodfellow, Yoshua Bengio and Aaron Courville, Deep Learning (2016), https:
+//www.deeplearningbook.org/. A more advanced specialist reference; only a small part is
+covered here. All three books are freely available online.
+– Reading entire books is not a prerequisite: use the sections indicated when relevant. The
+post-lecture question about reading all three did not introduce a compulsory reading re-
+quirement.
+1.1.2
+A typical week and access to help
+• Weekly cycle.
+– Monday: lecture 09:00–11:00 or 13:00–15:00 in ASL 402; the two deliveries aim to cover the
+same material, but examples and questions vary. A voluntary problem set is uploaded to
+Canvas at 16:00.
+– Wednesday of the following week: optional solution upload by 15:00, before discussion in
+the tutorial. This allows roughly nine days, not two.
+– Thursday/Friday: small-group tutorials with Harish Uthayakumar. Friday by 16:00: solu-
+tions to the previous week’s set are uploaded after the tutorials.
+– First-week exception: coding setup and an introduction to NumPy, then selected Problem
+Set 0 questions if time permits. Not every question can be discussed: request particular
+1
+
+Machine Learning
+Study notes
+questions on EdStem, identify your tutorial group and support classmates’ requests. Written
+solutions cover the remainder.
+• Ask questions during lectures, the break or afterwards. The break is around the hour
+mark, not a promise of an exact clock time; explaining to a few people is often easier than
+addressing the whole class.
+• Oﬀice hours: in person, CAGB 487. Book using the link/QR code on the original slide;
+there is no single fixed weekly time. Slots are ten minutes and may be attended with peers.
+– Book at least two days and at most fourteen days ahead; at most one meeting per week.
+– If you attended the previous week, book again only within three days of the new slot, giving
+others the first opportunity.
+– Use help early, particularly if struggling; the lecturer reports that demand tends to rise near
+assessments.
+1.1.3
+Communication
+• Use EdStem wherever possible. Search existing discussions, then post if needed: others
+can learn from the answer too. Threads may contain runnable, computationally light code,
+chatbot conversations or private questions visible only to Jonas and Harish. Anonymous means
+anonymous to peers, not to teaching staff.
+• Choose the appropriate channel.
+– Urgent announcements that must not be missed: Canvas notifications. Other announce-
+ments/discussions: EdStem.
+– Material questions: ask in class/tutorial, during the break, afterwards, in oﬀice hours or on
+EdStem; do not email either teacher about these.
+– Module-wide comments/concerns: academic representatives; the lecturer checks in with
+them at the end of each week.
+– Personal module-related requests, e.g. a reference letter: email the lecturer.
+– Other personal matters, attendance problems, health-related absence, internship interviews
+or late submission issues: programme team, not an apology email to the lecturer.
+1.1.4
+Prerequisites and coding
+• Mathematical prerequisites: expectation, variance, covariance, conditional expectation,
+partial derivatives, matrix/vector notation, matrix–vector and matrix multiplication. Joint
+distributions also matter. Brief in-lecture refreshers are not a substitute for revising weak
+topics beforehand.
+– The lecturer will normally warn students before material is particularly needed and point
+to the relevant earlier module/slides.
+– From week 4, know the first three lectures of Simon Quinn’s Econometrics module: ordinary
+least squares (OLS). Further overlap with Econometrics lectures 8–10 concerns maximum
+likelihood and neural networks.
+• Python throughout: lectures, tutorials, problem sets and both exams.
+Problem Set 0
+refreshes loops, conditional blocks and basic numerical work; extra practice is available on
+request.
+– Bring a laptop to the tutorial. Setup topics listed on the slide are Python 3.13, VS Code,
+virtual environments and Anaconda; the tutorial checks environments, libraries and com-
+patible versions. The lecturer does not require a laptop in the lecture and says he would
+prefer students not to bring one.
+– NumPy is central for numerical operations and linear algebra, underlying regression and
+neural networks. Work through the supplied cheat sheet and practise reading its commands;
+2
+
+Machine Learning
+Study notes
+the lecture cannot teach every command individually.
+– PyTorch comes later, with neural networks; a similar command reference will be shared. The
+expectation is familiarity with the specified libraries/commands, not every obscure Python
+function.
+1.1.5
+Generative AI, independent practice and assessment rules
+• Understanding a tool and using it well are different skills. Knowing an engine’s four-
+stroke principle is not the same as driving using steering, brake and accelerator. The module
+mainly explains how ML works, but using generative AI (GenAI) critically is also important.
+• Critical thinking, not blind trust.
+– Checking work: ask for suggestions with reasons; decide which to apply and double-check
+the result. Do not accept unrestricted edits uncritically.
+– Solving problems: copying a question into a chatbot and copying its answer back develops
+little judgement. Refine the prompt, assess whether the result meets the actual objective
+and verify it.
+– Studying: ask for examples, illustrations, further detail, simpler explanations or explana-
+tions in your own language; ask and answer practice questions and reason through them.
+Post doubtful AI explanations on EdStem for checking.
+– Merely rereading slides mainly practises recognition.
+Exams require applying ideas and
+solving questions. An always-available AI study partner can support that practice, but can
+also be wrong.
+– Workplace value comes from framing the problem and checking the solution, not acting as
+a copy-and-paste intermediary.
+• Use your intelligence to guide AI. AI can produce plausible but misleading answers. Frame
+the problem, assess whether the output serves the intended purpose and do due diligence before
+relying on it; unchecked errors can have serious consequences.
+• Do the work yourself.
+Watching an expert ride a unicycle does not teach you to ride;
+watching a person or chatbot solve a problem can similarly create false confidence. Try, make
+mistakes, understand the error and try again.
+– Voluntary, ungraded problem sets and in-class exercises provide practice. A recurring uni-
+cycle marker signals time to apply the preceding concepts; ask for help while trying the
+exercise.
+– Problem-set material is examinable. Strong voluntary submissions and lecture engagement
+also give the lecturer evidence to draw on for reference letters.
+• Assessment: in-person, pen-and-paper exams; no books and no internet. Advice to use AI
+for studying or ungraded practice is not permission to use it in these exams.
+– Midterm: 30%, Friday 6 November 2026; material up to and including optimisation. The
+slide schedules a study guide for Monday in week 4; both deliveries tie its release to finishing
+optimisation, which might extend into week 5.
+– Final: 70%, exam week 4–8 January 2027; exact scheduling is handled elsewhere, not by
+the lecturer. The slide places its study guide in week 8 or 9.
+– Code questions test reading and understanding, not handwritten implementations or mem-
+orising punctuation. Expect supplied, runnable code whose conceptual error may violate
+the intended method: identify whether it actually performs the requested task.
+– A numerical answer is insuﬀicient if the method is wrong: the lecturer compares this with
+checking a net-present-value calculation before investing. Practise with AI-generated code
+on voluntary sets, verify each operation against the intended idea and use the specified
+command sheets.
+3
+
+Machine Learning
+Study notes
+1.2
+What is machine learning?
+1.2.1
+Samuel’s definition and Mitchell’s learning criterion
+• Machine learning (Samuel, 1959): the field of study that gives computers the ability
+to learn without being explicitly programmed. The two key ideas are learning and explicit
+programming; each needs clarification.
+• Learning (Mitchell, 1997): a computer program learns from experience E, with respect to
+a class of tasks T and a performance measure P, if its performance on tasks in T, measured
+by P, improves with E. State all three components rather than calling any exposure to data
+“learning”.
+– E: the experience/data available to learn from; T: what the program must do; P: how
+success is assessed.
+– Face detection: E consists of images represented by matrices of pixel values, with labels
+“contains face”/“contains no face”; T is predicting the label from the image alone; one
+possible P is the share of correct predictions.
+– Exam analogy: studying or repeated practice supplies experience; the task is writing
+the exam; the score is a performance measure. More effective experience should improve
+performance.
+• Separate improvement from luck. Specify which cases are evaluated and how they are
+sampled.
+Different test questions/images can change the observed score without changing
+underlying ability.
+– The lecturer’s driving-theory-test example uses a public bank of roughly 1,400 questions,
+with ten drawn randomly. A better result on a retake might reflect learning, an easier draw
+or both; memorising the bank is also different from understanding the subject.
+– Choosing a useful task and performance measure is a substantive contribution when apply-
+ing ML in economics/finance. The first problem set asks students to identify E, T, P for
+particular applications.
+1.2.2
+Explicit programming: examples and limitations
+• Explicit programming specifies in advance what to do in each case or a fixed
+sequence of steps.
+– A child: not explicitly programmed; instructions from parents do not determine every
+action, and children do things their parents did not intend.
+– Command-type military tactics: explicitly programmed in this analogy; an exact se-
+quence decided by a commander; the unit follows predefined steps.
+– Mission-type tactics: not explicitly programmed in this analogy; a unit receives an object-
+ive and resources but chooses/adapts its method. Local information, such as an unexpected
+obstacle, can justify changing route without a new complete plan from above.
+– ELIZA (Weizenbaum, 1966): explicitly programmed; essentially a collection of condi-
+tional rules matching input patterns to responses.
+– ChatGPT: not explicitly programmed in this sense; it can produce outputs/use cases its
+creators did not individually prescribe. This is a distinction about prescribing behaviour,
+not a claim that no software was written.
+• ELIZA demonstration: a therapist-style chatbot can respond to patterns without under-
+standing the topic. A rule can turn “I feel anxious about x” into “What do you think causes
+you to feel anxious about x?”, retaining the user’s words even if that particular topic was never
+hard-coded. Unmatched queries trigger a default response; misspelling a keyword can stop a
+rule matching.
+– “What day is it today?” illustrates an unmatched input and a generic feelings-oriented reply;
+4
+
+Machine Learning
+Study notes
+anxiety about failing the class illustrates copying a topic into a response.
+– A problem-set task asks students to build a simple chatbot with their own persona/rules,
+not to reproduce all of ELIZA’s linguistic sophistication.
+– ELIZA effect: attributing human personality, feelings or understanding to a program’s
+responses. The lecturer recounts Weizenbaum’s secretary wanting privacy with her “therap-
+ist”, despite its simple rules, and compares this with emotional relationships with modern
+chatbots.
+• Capabilities need not stay within intended boundaries. The lecturer contrasts refus-
+als with differently framed requests in live chatbot demonstrations, including exam-related
+requests. Outputs can change when the framing changes; a safeguard is not an exhaustive
+hard-coded guarantee. This illustrates loss of control, not authorisation to evade academic-
+integrity rules.
+1.2.3
+Trade-offs from avoiding explicit programming
+• Advantages: portability across problems, reduced reliance on expensive experts and poten-
+tially better performance than imperfect human experts. Similar code can address uses not
+separately anticipated by its authors.
+– Examples include using a chatbot for historical questions and current coursework, obtaining
+quick symptom-related information rather than waiting for an expert, and comparing game-
+playing systems with the best human players. These illustrate accessibility/performance
+possibilities, not a guarantee that AI advice is correct or a substitute for clinical care.
+• Disadvantages: less control, no automatic fairness guarantee and reduced explainability.
+Even creators may struggle to predict or explain complex outputs, unlike tracing a particular
+ELIZA rule.
+– Justice example: a system could take prosecution/defence evidence and output a verdict,
+potentially faster/cheaper than existing processes. But it might use protected characteristics
+or proxies in ways decision-makers do not intend.
+– Removing an explicit field for religion, gender, race or sexual identity is insuﬀicient if other
+evidence reveals it. Names, speech, images and contextual clues can act as proxies. In a
+deliberately hypothetical example, a shop type and time of day might correlate with gender;
+the bagel-shop association is invented for the illustration, not an empirical claim.
+– Human judges can also be biased: evaluating AI requires comparison with actual human per-
+formance, not assuming humans are perfectly fair. Diagnosing/reducing bias is possible but
+diﬀicult and involves trade-offs; the lecture does not establish a general fairness guarantee.
+– Explainability: asking a model why it produced an answer does not establish that the
+explanation identifies its actual mechanism. ELIZA’s conditional rule can be inspected; a
+modern model’s numerical parameters are much harder to interpret. The lecturer compares
+this with how raw pixel matrices are hard for people to read even when the corresponding
+image is easy to recognise.
+– Human explanations are not automatically reliable either. For example, people may choose
+among supposedly identical socks and then give quality-based reasons: a post-hoc reason
+need not identify the cause.
+1.3
+The three paradigms of machine learning
+• Supervised, unsupervised and reinforcement learning are the three paradigms (inform-
+ally, pillars). ML is not synonymous with supervised learning, even though this module spends
+most time on it. The lecturer presents modern GenAI’s success as drawing on combinations
+of all three. The year-three advanced elective puts more emphasis on reinforcement learning.
+5
+
+Machine Learning
+Study notes
+1.3.1
+Supervised learning: predict an outcome from features
+• Goal: predict Y given X. Training examples contain both the input and its target label.
+Recognise the terminology used across disciplines:
+– X: features, predictors, covariates or independent variables; finance may also use indicators.
+– Y :
+label, outcome or dependent variable.
+Different terms often refer to the same in-
+put/target roles, not different learning problems.
+• Examples and input/target choices.
+– Email text X →spam/not-spam Y .
+– Financial information X →loan repayment Y . Possible inputs discussed include income,
+age, credit score, existing debt, revenue, industry prospects and macroeconomic conditions.
+The business decision is whether to lend/invest; choosing suitable predictive information
+matters.
+– Indicators X →a future stock price Y . Naming a prediction goal does not establish that it
+can be predicted profitably.
+– Handwritten digit image X →digit label Y ∈{0, 1, . . . , 9}: ten possible labels, not a label
+“10” for a single digit.
+– Image X →presence of a cat, human or other object, a face or identity.
+Uses include
+CAPTCHA images, doorbells, surveillance/security and detecting a sleeping driver. Purpose
+and privacy matter: the lecturer reports that a proposed face-recognition attendance project
+was not permitted on privacy grounds.
+• MNIST and postal sorting: digit recognition is a classic industrial application. Sorting
+a large mixed pile of letters by successive postcode digits routes mail towards smaller areas
+instead of sending one delivery vehicle between arbitrary distant addresses. Automating the
+repeated manual recognition work can save substantial labour.
+– Handwriting varies: a seven may have a crossbar or not; digits can tilt or be ambiguous
+(the lecturer says one displayed five could resemble a six). A complete hand-coded case list
+over pixel values is impractical.
+– Cameras/scanning create X; human readers supply digit labels Y . Acquiring and annotating
+appropriate data is part of the task, not something a prediction algorithm can assume away.
+– Standardise the representation as far as practical: different ink/envelope colours should not
+require wholly separate learning problems and large separate datasets. Choosing X, Y and
+data collection that make the task feasible is a central business/engineering decision.
+6
+
+Machine Learning
+Study notes
+Introduction to Machine Learning — The Three Paradigms of ML
+Example: Digit Recognition (MNIST dataset)
+24 / 34
+1.3.2
+Unsupervised learning: structure without supplied target labels
+• Goal: understand the distribution of X. We have inputs but not supplied Y -labels: there
+is no “supervisor” giving the target for each example. The useful output therefore need not
+be a prediction of a pre-labelled outcome.
+– Grouping/clustering: discover similar-looking digit images without paying people to an-
+notate every image. A proof of concept may justify later funding for labels; recognising
+similarity does not require being told each digit’s name.
+– Dimensionality reduction/compression: represent a dataset or image more compactly
+while preserving useful information. Reduced storage/transmission costs must be balanced
+against distortion.
+– Outlier detection: flag unusual observations without knowing in advance that they are
+fraudulent. An example contrasts ordinary London card transactions of roughly £5–£20
+with a sudden £500 transaction elsewhere in Europe: investigate or request extra authen-
+tication rather than treating an anomaly as proof of fraud.
+7
+
+Machine Learning
+Study notes
+Introduction to Machine Learning — The Three Paradigms of ML
+Example: Digit Grouping without Labels
+Taken from (LeCun et al., 1989).
+26 / 34
+Introduction to Machine Learning — The Three Paradigms of ML
+Example: Image Reduction
+The left image is a black-white version of a photograph of the Queen”s Tower
+taken by Chris Sampson Wikimedia Commons, CC BY-SA 2.0.
+The right image is a reduction of the left image to 13% of the file size.
+This makes storage and file sharing cheaper at the cost of some image quality.
+What could possibly go wrong?
+27 / 34
+• Queen’s Tower compression example: the right-hand image has 13% of the original
+file size, at some cost to image quality. Lower quality may be less noticeable on a small phone
+than on a large display; the application determines how much degradation is acceptable. The
+lecture promises the implementation later in the module.
+8
+
+Machine Learning
+Study notes
+– Business reasoning — enshittification: a messaging service may first attract users with
+high quality and later reduce quality to lower delivery costs. Network effects make switching
+costly when friends remain on the same platform. A full-quality option may retain the users
+who notice; default settings matter.
+– Compression can corrupt meaning, not just appearance. A scanner/compression
+example describes a case in which numbers on a scanned floor plan differed from the paper
+original, then relates repeated-looking characters in a scanned birth certificate to compres-
+sion artefacts. Do not assume an apparently legible scan preserves every digit.
+1.3.3
+Creating prediction targets from unlabelled text
+• Text prediction example: internet text supplies sentences but no separate human-written
+target for each one. Create a prediction problem from the text itself by withholding a word.
+– From “Today I had a lecture in machine learning”, hide “lecture”: the remaining context is
+X, and the original hidden word is Y . Alternatively use the first n −1 words to predict the
+next word, or withhold “learning” after “machine”.
+– The original sentence provides the answer, so no annotator must read and label the entire
+internet. The important step is making the learning task explicit in terms of X and Y ,
+rather than merely saying the program finds correlations.
+– The lecturer calls this combining supervised/unsupervised ideas and uses the label “semi-
+supervised learning”. Retain that as the lecture’s terminology. He then says reinforcement
+learning was important to making later chatbots more successful.
+1.3.4
+Reinforcement learning: actions with dynamic consequences
+• Goal: improve decisions whose consequences unfold over time. The aim is optimal dynamic
+decision-making; getting better at a game is one example. Actions today affect the situation
+and feasible/effective actions tomorrow.
+– Delayed consequences/credit assignment: a chess blunder in move ten may only pro-
+duce defeat several moves later. Which earlier decision deserves credit or blame for the final
+result? The same issue arises after a long sequence ending in a win or draw.
+– Personal examples: studying today affects understanding tomorrow and the workload
+before an exam; leaving everything late is vulnerable to illness or another disruption. Exer-
+cise, sleep and habits also have cumulative consequences. These motivate dynamics, not a
+prescribed health regimen.
+– Business example: investment in a product now changes its future competitive position;
+waiting may permit copying a competitor. Today’s choice changes tomorrow’s opportunity
+set.
+• Games are well-defined test beds/benchmarks, not the only useful application. Slide
+examples: checkers (Samuel, 1959), chess (Campbell et al., 2002), Go (Silver et al., 2016),
+Atari (Mnih et al., 2015) and StarCraft II (Vinyals et al., 2019). The cited chess system is
+an example on the slide; the lecture does not analyse whether each historical system used
+identical methods.
+• Atari Breakout demonstration. The player moves a paddle left/right to bounce a ball and
+remove bricks; letting the ball pass loses the game. The agent receives screen pixel data rather
+than a human explanation of balls and paddles. It must learn what its available controls do.
+– In Mitchell’s terms, T is playing the game, P is the score and E is repeated interaction/play
+with sensory input and resulting outcomes. The controls are left, right and staying still.
+– Early play misses the ball often; after training, the agent keeps it in play. Where/how the
+paddle hits the ball changes its future trajectory, so current actions affect future diﬀiculty.
+9
+
+Machine Learning
+Study notes
+– Continued training discovers a tunnel at the side so the ball bounces among bricks above
+them, scoring quickly with less risk of losing.
+More experience can discover a strategy
+beyond simply reproducing typical human play.
+– Ask whether a human-level result is already suﬀicient to ship a product; further training may
+improve it. Good benchmark results do not themselves prove suitability for an arbitrary
+real-world deployment.
+• Novel strategy is not necessarily rule-breaking. The Breakout tunnel obeys the game’s
+rules. Unexpected behaviour is still possible when explicit control is relaxed. A safe game
+environment differs from deploying untested decisions in a hospital or another high-stakes
+setting; reliability and uncertainty must be checked.
+– The lecturer mentions driving, more successful chatbots and later fine-tuning as broader
+applications, specifically attributing a step from GPT-3 to GPT-3.5 to adding reinforcement
+learning.
+– A further second-delivery example treats security challenges in virtual machines as game-like
+training scenarios: interact, try actions, observe success and fine-tune for a task.
+1.4
+AI, deep learning, generative AI and intelligence
+1.4.1
+Relationships between fields
+• Artificial intelligence is broader than machine learning. ELIZA is symbolic AI based
+on hard-coded linguistic rules, but not ML under the lecture’s learning-without-explicit-
+programming definition.
+Statistics and econometrics also overlap with ML; they are not
+placed as additional nested circles in the supplied diagram.
+• Generative AI and deep learning are subfields within ML in the lecture’s orienta-
+tion diagram. Their circles overlap but neither is drawn as identical to, or wholly containing,
+the other. Do not use AI, ML, deep learning and GenAI as interchangeable terms.
+Introduction to Machine Learning — Relation to Adjacent Fields
+Basic Orientation
+29 / 34
+10
+
+Machine Learning
+Study notes
+1.4.2
+Turing’s imitation game and the limits of human tests
+• Defining intelligence is diﬀicult. The lecture avoids a full philosophical definition and
+presents Turing’s imitation game as a classical operational test of apparently intelligent beha-
+viour.
+– An interrogator, C, exchanges written messages with a computer and a human, A and B,
+without knowing which is which. C’s task is to distinguish them; the computer attempts
+to appear human. In the original illustration, A is drawn as the computer and B as the
+human.
+– If the computer cannot be distinguished from a human through this interaction, the test
+treats that as evidence of intelligent behaviour. The motivation is that humans are regarded
+as intelligent; indistinguishable conversational behaviour supplies a practical criterion, not
+a complete account of intelligence.
+– Presentation/timing must not trivially reveal the machine.
+• Post-lecture CAPTCHA question: if machines can recognise objects, how can selecting
+bicycle images prove a user is human? The lecturer answers that these tests become harder
+to maintain as machine recognition improves; they raise the cost of automation but also
+inconvenience humans. Other identification methods, such as fingerprints, are mentioned as
+possibilities rather than a specified future solution.
+Introduction to Machine Learning — Relation to Adjacent Fields
+Artificial Intelligence: Turing Test “The Imitation Game”
+An illustration of the turing test in which player C tries to distinguish whether A or B is a human.
+Illustration by Juan Alberto Sánchez Margallo, CC BY 2.5
+31 / 34
+1.5
+Preparation for the next lecture
+• Next:
+supervised learning.
+Review Probability and Statistics: conditional probability
+(deck 2), expectations (deck 5), joint distributions of two variables (deck 6) and conditional
+expectations (deck 7). Use topic names if deck numbers differ; ask if unclear.
+11
+
+Machine Learning
+Study notes
+2
+Tutorial 1:
+Python, NumPy, probability and statistics re-
+fresher — Problem Set 0 (8 October 2026)
+2.1
+How to use these practice notes
+• Tutorial 1, 8 October 2026: PS0 is the preparatory refresher, not PS1.
+– Try each question before reading the worked answer immediately below it.
+All original
+PS0 and poll questions are reconstructed as editable text, equations, tables and code; ori-
+ginal scatter plots are retained. Source-page labels identify the original material, not this
+document’s page numbers.
+– Every answer below is a Worked practice answer — not an oﬀicial solution. No
+oﬀicial PS0 solution file was supplied. All poll scores are zero: they are response displays,
+not an answer key.
+– GenAI is permitted for course practice but not the final exam; PS0 recommends trying the
+task before comparing answers and checking generated reasoning.
+• Random outputs below are one seeded run, not target answers to memorise.
+2.2
+Python and NumPy: a working mental model
+• Loops and state.
+Initialise an accumulator outside a loop; update it once per relevant
+element; return after the loop unless a match permits early exit. Python indices start at zero
+and range(n) excludes n. A function’s inputs should determine its loop bounds, not a global
+list.
+– A list is an ordered mutable sequence; a dictionary maps hashable keys to values. Test empty
+inputs explicitly. Distinguish returning a sentinel (None, -1) from raising an exception.
+– sorted(xs) returns a new list; an in-place sort mutates xs. Do not accidentally compare
+timings after one method has already sorted the shared input.
+• Array construction and inspection. array, zeros, ones, full, eye, arange and linspace
+create arrays. arange excludes its stop; linspace includes both endpoints by default. Inspect
+shape, ndim, size, dtype, itemsize; len reads the first dimension only. astype converts
+dtype. empty allocates uninitialised values, not guaranteed zeros.
+• Indexing and shape. M[1,2] selects one entry; M[:,1] selects a one-dimensional column;
+M[:,1:2] retains a column axis. Slices exclude the endpoint; negative indices count from the
+end. Boolean masks filter entries; combine comparisons with parenthesised &, |, ~ rather than
+Python scalar and/or. Integer arrays select chosen positions.
+– Reshape preserves element count; one -1 infers a dimension. (p,) is a one-dimensional
+vector, not an explicit row matrix.
+v[:,None] has shape (p,1); v[None,:] has shape
+(1,p). Transposing a one-dimensional array does not turn it into a column.
+– flatten() returns a copy; ravel() returns a view when possible. Slices and reshapes may
+share data, so take a copy when independent mutation matters. squeeze removes singleton
+axes.
+• Joining and reducing. concatenate joins an existing axis; stack adds an axis. For one-
+dimensional inputs, hstack joins end-to-end and column_stack makes columns; split/hsplit
+separate equal parts when requested. Reducing axis=0 collapses rows, leaving a statistic per
+column; axis=1 collapses columns, leaving one per row.
+keepdims=True retains singleton
+dimensions for later broadcasting.
+• Elementwise versus matrix operations. *, powers and ufuncs such as exp, log, log1p,
+sqrt, abs, sign, rounding, floor and ceiling act elementwise.
+@ multiplies matrices.
+dot,
+inner and matmul agree on vector inner products, but their higher-dimensional contraction
+rules differ.
+12
+
+Machine Learning
+Study notes
+– Broadcasting compares trailing dimensions: each pair must match or have length one. Thus
+(n,) plus (n,1) gives (n,n), not (n,1). Check shapes before trusting a numerical result.
+– where, clip, nonzero, unique(return_counts=True), isnan, isinf and nan_to_num sup-
+port selection and diagnostics. Replacing missing or infinite data is a modelling decision,
+not automatic statistical repair. sort returns ordered values; argsort returns their indices.
+• Linear algebra and randomness. solve(A,b) solves a square nonsingular system; prefer it
+to explicitly forming an inverse. pinv handles rank-deficient cases; lstsq directly solves least
+squares. Norm, rank, trace, diagonal, determinant, eigenvalues/eigenvectors and SVD describe
+different matrix properties. For reproducibility use a local default_rng(seed) and record the
+NumPy version and call order; its sequence differs from the legacy global seed interface.
+2.3
+Tutorial application: OLS, loss and covariance
+• OLS shapes and derivation. Let X ∈Rn×p, β ∈Rp, and y = Xβ +ϵ ∈Rn. In the supplied
+example n = 2000, p = 5, and β = (0, 1, 2, 3, 4)⊤; there is no intercept column unless one is
+explicitly added.
+– Minimise ∥y −Xb∥2
+2. Differentiating gives −2X⊤(y −Xb) = 0, hence (X⊤X)ˆβ = X⊤y. If
+X has full column rank, the unique solution is (X⊤X)−1X⊤y.
+– Dimensions: X⊤: (p, n), X⊤X : (p, p), X⊤y : (p, ).
+solve computes a linear-system
+solution, not an exact interpolation X ˆβ = y.
+The fitted residual is orthogonal to each
+column of X.
+– In numerical work prefer direct lstsq(X,y,rcond=None) for stability: forming the nor-
+mal equations squares the two-norm condition number. Singular designs do not have the
+unique inverse-form answer. Our run has rank 5 and ˆβ ≈(0.01956, 1.03668, 2.00078, 2.97508,
+4.02303)⊤, not exactly the generating coeﬀicients because of noise.
+• Empirical versus expected loss. For squared loss,
+bRn(f) = 1
+n
+n
+X
+i=1
+(f(xi) −yi)2,
+R(f) = E(X,Y )∼P [(f(X) −Y )2].
+– Empirical loss averages observed examples; when these are the training examples, it is
+training loss. Expected loss evaluates a fresh draw from the deployment distribution. An
+empirical average can also be computed on held-out data: “empirical” does not intrinsically
+mean “training”.
+– For a fixed f under IID sampling the empirical average is an unbiased estimate of risk (when
+integrable). After choosing f to fit the same sample, its training error is typically optimistic;
+memorising noise can lower training error without improving fresh-data performance. There
+is no universal inequality ordering training and expected loss for every sample/model.
+– Expected loss is the target generalisation metric under the specified distribution and loss;
+independent validation/test loss estimates it. The finite-sample estimate is the proxy for
+population risk. Distribution shift changes which population is relevant.
+• Multivariate Gaussian geometry. The tutorial uses µ = (0, 0)⊤and
+Σ1 =
+2
+0
+0
+1
+
+,
+Σ2 =
+ 2
+0.9
+0.9
+1
+
+.
+– A covariance matrix is symmetric positive semidefinite; its diagonal entries are variances,
+off-diagonals covariances. For any unit direction u, Var(u⊤Z) = u⊤Σu. An eigenvector
+direction has variance equal to its eigenvalue, so ellipse semiaxis lengths scale as square
+roots of eigenvalues.
+– Σ1 has eigenvalues 2 along x and 1 along y: an axis-aligned ellipse, wider horizontally. Zero
+covariance implies independent coordinates here because the joint distribution is Gaussian,
+not for arbitrary distributions.
+13
+
+Machine Learning
+Study notes
+– det Σ2 = 2 −0.92 = 1.19 > 0; its characteristic equation is λ2 −3λ + 1.19 = 0. Thus
+eigenvalues are (3 ±
+√
+4.24)/2 ≈2.52956, 0.47044, both positive. Its positive covariance tilts
+the major axis toward the positive diagonal.
+– Important correction: covariance 0.9 is not correlation 0.9. The correlation is 0.9/
+√
+2 · 1 ≈
+0.63640. A verbal label such as “strong” is context-dependent; the verified conclusion is
+positive association of this size.
+– Each row of a size=1000 draw is a two-dimensional observation: shape (1000,2).
+Es-
+timate covariance with np.cov(samples,rowvar=False). Our sample gives approximately
+( 1.92417 0.87547
+0.87547 1.02629 ), not exactly Σ2.
+Useful NumPy corrections.
+Cheatsheet comments. np.eye(5) creates a 5×5, not a 2×2,
+identity (line 21). A (3,) array is one-dimensional, not a row matrix (line 88’s “turn a row into
+a column” is informal). np.empty is uninitialised, not an all-zero array (line 23). inv(A) * A is
+elementwise and generally does not give identity, unlike matrix multiplication. These corrections
+are independently checked or follow directly from operation definitions.
+14
+
+Machine Learning
+Study notes
+2.4
+Problem Set 0: questions and worked answers
+Problem Set 0, original PDF page 1.
+Problem Set 0: Python, Probability and Statistics
+Refresher
+Machine Learning
+This problem set is designed to refresh your understanding of basic Python programming and
+essential concepts in probability and statistics which were covered in the first year. Ideally, you
+should work through this problem set before the first Machine Learning lecture so that you have
+time to cover any gaps in your knowledge, if necessary.
+The python examples seem arbitrary (search algorithms for example) but practice the essential
+skills (for loop, if-else, numpy etc.). The probability and stats concepts have been introduced in
+the first year. Practicing them with Python will deepen your understanding.
+This problem set is much longer than all other problem sets for machine learning. For this
+problem set, you do not have to work through every question.
+Rather, every question is an
+invitation to refresh a certain bit of material. Feel free to skip something of which you are certain
+that you are able to do without help. Solutions to this problem set will be posted on the Monday
+of the week of the first lecture. Use them only after you have given the problem a fair shot. It is
+deceivingly easy to think something is understood once one reads the solutions. This also applies
+to using generative AI.
+You are allowed and welcome to use generative AI (ChatGPT and friends) at any point
+of the course, including for problem sets, but not for the final exam. There are more and less
+smart ways of using it. A less smart way would be to copy & paste a problem into generative AI,
+wait for it to give an answer, and then copy & paste that answer into your submission file. While
+this often leads to reasonable submissions and grades, little intellectual growth materializes. It is
+analogous to using a robot to move weights at the gym - your muscles will not grow. The smart
+way of using it is to try a question yourself. If you can solve it yourself, comparing the answer
+to genAI is often insightful. If you cannot solve it yourself, you can start a conversation with it,
+asking it to re-explain the concepts involved, describe what you are confused by - much as if it
+were your study partner. Remember that it can make mistakes, too. So always try to understand
+its output and reasoning before submitting anything. This is exactly how you will be expected
+to use genAI in the workplace.
+An exceptional resource to this course is EdStem. It is a discussion forum in which you can
+ask and answer questions, post and even run code, all anonymously to your peers. You can start
+using it as soon as you have access to it. The module and tutorial lead will answer questions
+there. You can even post your genAI conversations there if there’s something you’re confused by
+or find worth sharing for whichever reason.
+15
+
+Machine Learning
+Study notes
+Problem Set 0, original PDF page 2.
+Contents
+1
+Python Refresher
+3
+1.1
+Compute the Average . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+1.2
+Count Above Average . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+1.3
+Linear Search . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+1.4
+Binary Search (Optional) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+1.5
+Implement Bubble Sort . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+1.6
+Trace Merge sort. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .9
+1.7
+Modify Merge Sort. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .11
+1.8
+Implement max() (Without Built-in Function) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+1.9
+Frequency Counter (Using a Dictionary) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+2
+Probability and Statistics Refresher
+14
+2.1
+Simulate a Coin Flip (Using NumPy) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+2.2
+Estimate Probability from Data (Empirical Probability). . . . . . . . . . . . . . . . . . . . . . . . . . . . . .15
+2.3
+Dice Roll Simulation (Using NumPy and Matplotlib). . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .16
+2.4
+Compute Mean, Variance, and Standard Deviation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+2.5
+Correlation (Visualization and Interpretation). . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .18
+2.6
+Gaussian Distribution (Normal Distribution) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+2.7
+Independence of Events . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+2.8
+Conditional Probability (Diagnostic Testing) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+2.9
+Joint Distributions and Independence . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+16
+
+Machine Learning
+Study notes
+Problem Set 0, original PDF page 3.
+1
+Python Refresher
+1.1
+Compute the Average
+Write a Python function that takes a list of numbers and returns the average (arithmetic mean)
+using a for loop.
+Example input: [4, 5, 6, 7]
+Expected output: 5.5
+Steps to Follow:
+1. Define a function called compute_average that accepts a list as input.
+2. Initialize a variable total to 0.
+3. Use a for loop to iterate through the list and add each number to total.
+4. After the loop, divide total by the number of elements in the list to get the average.
+5. Use an if statement to check if the list is empty before dividing, and return an appropriate
+message or None.
+Hint: Use len() to get the number of elements in the list. Consider how your function should
+behave if the list is empty.
+Bonus Questions:
+• What should your function return if the list is empty?
+• How does this implementation compare with using Python’s built-in sum() and len() for large
+lists? Which is more eﬀicient or readable?
+Worked practice answer — not an oﬀicial solution.
+• Accumulate T = Pn
+i=1 xi, then return T/n. For [4, 5, 6, 7], T = 22, n = 4, so the mean is 5.5.
+• Empty-list bonus: return None before dividing; there is no arithmetic mean of an empty list.
+Raising ValueError is another defensible contract, but do not silently call the mean zero.
+• Eﬀiciency bonus: loop and sum(xs)/len(xs) both take O(n) time and O(1) auxiliary space
+for a list. The built-in is shorter and normally faster through lower interpreter overhead, not
+a better asymptotic complexity. The companion’s compute_average uses the requested loop.
+def compute_average(xs):
+if not xs:
+return None
+total = 0
+for x in xs:
+total += x
+return total / len(xs)
+17
+
+Machine Learning
+Study notes
+Problem Set 0, original PDF page 4.
+1.2
+Count Above Average
+Write a Python function that takes a list of numbers and returns how many elements are greater
+than the average of the list.
+Example input: [4, 5, 6, 7]
+Expected output: 2
+(since 6 and 7 are greater than the average, which is 5.5)
+Steps to Follow:
+1. First, use your function from Q1 (compute_average) to calculate the average of the list.
+2. Create a new function called count_above_average.
+3. Initialize a variable, such as count, to 0.
+4. Use a for loop to go through each number in the list.
+5. Inside the loop, use an if statement to check if the current number is greater than the average.
+6. If it is, increase your count by 1.
+7. After the loop, return the value of count.
+Hint: This is a two-pass algorithm: you first compute the average, then loop again to compare
+values.
+Bonus Questions:
+• What should your function return if the list is empty? Can you reuse logic from your
+compute_average function to handle that case?
+• Could you write this more concisely using Python’s built-in sum() and a list comprehension?
+Try rewriting it using:
+sum(1 for x in lst if x > average)
+• Which version is more readable or eﬀicient? When might you prefer one over the other?
+Worked practice answer — not an oﬀicial solution.
+• Compute the mean once, then increment a counter whenever xi > ¯x. Only 6 and 7 exceed 5.5,
+so return 2. Two passes still take O(n), not O(n2).
+• Empty-list bonus: reuse the None check from 1.1 and return zero qualifying elements. This is
+a count convention, not a claim that the empty list has mean zero.
+• Concise bonus: after checking the mean is defined, sum(1 for x in xs if x > avg) counts
+matches. This is a generator expression, despite the question’s list-comprehension wording;
+brackets would allocate a list. Both are O(n); the generator keeps O(1) auxiliary space. Prefer
+an explicit loop when learning or debugging the update.
+18
+
+Machine Learning
+Study notes
+Problem Set 0, original PDF page 5.
+1.3
+Linear Search
+Write a Python function that implements a linear search algorithm.
+• Input: a list arr and a target element target
+• Output: the index of target in arr, or -1 if it is not found
+Example input/output:
+arr = [10, 22, 35, 47]
+target = 35
+Expected output: 2
+Steps to Follow:
+1. Define a function called linear_search with parameters arr and target.
+2. Use a for loop with range(len(arr)) to iterate over indices of the list.
+3. Inside the loop, check if the current element is equal to the target using an if statement.
+4. If it matches, return the current index.
+5. If the loop finishes without finding the target, return -1.
+Hint: You can also loop with for item in arr and use an index counter, but using index access
+is easier for this task.
+Bonus:
+• Test your function with a value that does not appear in the list.
+• Try searching in an empty list. What happens?
+• Python already provides a built-in function: arr.index(target). How does your implement-
+ation compare to it?
+– What happens if the value is not present in the list?
+– Which version is more robust?
+Complexity Analysis (Aside):
+• Time complexity: O(n), where n is the number of elements in the list.
+– In the worst case, the function examines every element.
+• Space complexity: O(1)
+– The algorithm uses a constant amount of memory, regardless of the input size.
+Worked practice answer — not an oﬀicial solution.
+• Scan indices from zero; on the first equality return the index; return -1 after the loop. Search-
+ing [10, 22, 35, 47] for 35 returns 2; a missing target and an empty list both return -1. Duplicate
+targets return the first occurrence.
+• Built-in bonus: arr.index(target) also returns the first match but raises ValueError when
+absent. Neither contract is inherently more robust: a sentinel is convenient but arr[-1] is
+a valid last-element access, so always check it. Catch a documented exception when using
+index.
+• Worst-case time O(n), best case O(1); auxiliary space O(1). The companion includes found,
+absent, empty and duplicate tests.
+19
+
+Machine Learning
+Study notes
+Problem Set 0, original PDF page 6.
+1.4
+Binary Search (Optional)
+Write a Python function that implements a binary search algorithm. This algorithm assumes
+that the list is already sorted in ascending order.
+Input:
+• A sorted list arr
+• A target value target
+Output: The index of the target value in the list, or -1 if it is not found.
+Example input/output:
+arr = [3, 5, 7, 9, 11]
+target = 7
+Expected output: 2
+Steps to Follow:
+1. Define a function binary_search(arr, target).
+2. Create two pointers: low = 0 and high = len(arr) - 1.
+3. Use a while loop that runs as long as low <= high.
+4. Inside the loop, calculate the middle index: mid = (low + high) // 2.
+5. Check if arr[mid] is equal to target. If yes, return mid.
+6. If arr[mid] is less than the target, search the right half (low = mid + 1).
+7. If arr[mid] is greater than the target, search the left half (high = mid - 1).
+8. If the loop ends without finding the target, return -1.
+Q1: What happens if the list is not sorted?
+• Try running your binary search function on an unsorted list like [9, 3, 7, 1]. What result
+do you get?
+• Explain why this behavior occurs.
+• Why is it important that binary search assumes a sorted list?
+Q2: Complexity Analysis
+Answer the following questions:
+1. What is the time complexity of binary search when the input is sorted?
+20
+
+Machine Learning
+Study notes
+Problem Set 0, original PDF page 7.
+2. How does this compare to linear search?
+3. What is the space complexity of your implementation?
+4. If you implemented binary search recursively, how would the space complexity change?
+Hints:
+• In each step of binary search, you cut the search space in half.
+• Iterative binary search uses constant space.
+• Recursive binary search adds a new frame to the call stack each time.
+Worked practice answer — not an oﬀicial solution.
+• Maintain the inclusive candidate interval [low, high]. Compare the middle element; move to
+mid + 1 or mid −1, thereby discarding the middle too. Stop when low exceeds high. For [3,
+5, 7, 9, 11], target 7 is initially at midpoint 2.
+• Q1: sortedness justifies discarding a whole half. On [9, 3, 7, 1], the implemented search finds
+targets 3 and 7 at indices 1 and 2 but misses the present targets 9 and 1 (returns -1). An
+unsorted search can succeed by accident; it has no correctness guarantee.
+• Q2: after k eliminations the candidate count is at most roughly n/2k; hence worst-case O(log n)
+time versus linear search’s O(n). Iterative auxiliary space is O(1); recursive search using index
+bounds has O(log n) stack space. Recursive list slicing adds copying overhead; that is a different
+implementation. Sorting first costs time and changes original indices unless tracked.
+# Assumes xs is already sorted ascending.
+lo, hi = 0, len(xs) - 1
+while lo <= hi:
+mid = (lo + hi) // 2
+if xs[mid] == target:
+return mid
+if xs[mid] < target:
+lo = mid + 1
+else:
+hi = mid - 1
+return -1
+21
+
+Machine Learning
+Study notes
+Problem Set 0, original PDF page 8.
+1.5
+Implement Bubble Sort
+Write a Python function to implement the bubble sort algorithm.
+Bubble sort is a simple comparison-based sorting algorithm. It repeatedly steps through the
+list, compares adjacent elements, and swaps them if they are in the wrong order.
+Example input/output:
+Input: [5, 1, 4, 2, 8]
+Expected output: [1, 2, 4, 5, 8]
+Steps to Follow:
+1. Define a function called bubble_sort that takes a list as input.
+2. Use two for loops:
+• Outer loop runs n times (where n is the length of the list).
+• Inner loop compares adjacent elements and swaps them if needed.
+3. After each full pass of the inner loop, the largest unsorted element should be at the end.
+4. Continue until the list is fully sorted.
+Bonus:
+• Modify your implementation to exit early if no swaps were made during a pass.
+• Compare the performance of bubble sort with Python’s built-in sorted() function on long
+lists.
+• Visualize each pass of the bubble sort algorithm (optional).
+Hint: Use a flag variable (like swapped) to check whether any swaps occurred during a pass.
+Reminder:
+• Time complexity: Worst-case and average-case: O(n2)
+• Space complexity: O(1)
+• Bubble sort is not eﬀicient for large datasets, but useful for educational purposes.
+Worked practice answer — not an oﬀicial solution.
+• During pass i, compare indices j, j +1 for j = 0, . . . , n−2−i; swap if out of order. The largest
+remaining value moves to the rightmost unsorted position, which later passes need not revisit.
+• Trace/visualisation bonus: [5, 1, 4, 2, 8] becomes [1, 4, 2, 5, 8] after pass 1, then [1, 2, 4, 5, 8] after
+pass 2. A third pass makes no swaps and the early-exit variant stops.
+• Early-exit bonus: reset changed=False each pass, set it on a swap, and break after a swap-free
+pass. Worst/average time is O(n2), but a pre-sorted input then takes O(n). The unoptimised
+loop still makes n(n −1)/2 comparisons on sorted inputs.
+• Performance bonus: use fresh copies of identical random inputs and time each method; the
+companion compares bubble, merge and built-in sorting at sizes 100, 500 and 1500. sorted
+uses a production adaptive sort, generally much faster. In-place bubble sort uses O(1) auxiliary
+space; saving every pass for a trace adds O(n2) storage, so tracing is optional and off during
+benchmarks.
+for i in range(len(xs)):
+changed = False
+for j in range(len(xs) - 1 - i):
+if xs[j] > xs[j + 1]:
+xs[j], xs[j + 1] = xs[j + 1], xs[j]
+22
+
+Machine Learning
+Study notes
+changed = True
+if not changed:
+break
+23
+
+Machine Learning
+Study notes
+Problem Set 0, original PDF page 9.
+1.6
+Trace Merge sort
+Below is a Python implementation of merge sort. Use the array [5, 2, 9, 1, 6] to trace the steps of
+how this function works.
+Merge sort is a divide-and-conquer algorithm:
+• It splits the array into smaller subarrays
+• Sorts the subarrays recursively
+• Merges them back together in sorted order
+Your Tasks:
+(a) Write out how the list [5, 2, 9, 1, 6] is split at each recursive level.
+(b) Show what happens during the merge() steps — which two lists are being merged at each step, and
+what the result is.
+(c) In your own words:
+• What is the base case in this recursion?
+• What does the merge() function do?
+• Why does merge sort always produce a sorted result?
+Code for Reference:
+def merge_sort(arr):
+if len(arr) <= 1:
+return arr
+mid = len(arr) // 2
+left = merge_sort(arr[:mid])
+right = merge_sort(arr[mid:])
+return merge(left, right)
+def merge(left, right):
+result = []
+i = j = 0
+while i < len(left) and j < len(right):
+if left[i] < right[j]:
+result.append(left[i])
+i += 1
+else:
+result.append(right[j])
+j += 1
+result.extend(left[i:])
+result.extend(right[j:])
+return result
+24
+
+Machine Learning
+Study notes
+Problem Set 0, original PDF page 10.
+Bonus:
+• What is the time complexity of merge sort in the best and worst case? What about space
+complexity?
+• Use the time module in Python to compare the runtime of merge sort and bubble sort on lists
+of different lengths. For example, create a list of 1 million random numbers using NumPy or
+the random module, and measure the time it takes to sort it.
+• How does the observed runtime scale with the size of the input? Does it match your expectation
+from the theoretical complexity?
+Worked practice answer — not an oﬀicial solution.
+• (a) Split tree, using floor division at each midpoint:
+[5, 2, 9, 1, 6] −→[5, 2] | [9, 1, 6] −→([5] | [2]) | ([9] | [1, 6]),
+[1, 6] −→[1] | [6].
+• (b) Merge operations in recursive return order:
+[5] + [2] →[2, 5],
+[1] + [6] →[1, 6],
+[9] + [1, 6] →[1, 6, 9],
+[2, 5] + [1, 6, 9] →[1, 2, 5, 6, 9].
+• (c) A list of length zero or one is the base case. To merge two sorted lists, repeatedly append
+the smaller front element and advance only its pointer; when one side is exhausted append
+the other remainder. Induction: singleton outputs are sorted; each merge preserves sortedness
+and every element, so the final output is a sorted permutation.
+• Complexity bonus: T(n) = 2T(n/2)+O(n) gives Θ(n log n) best and worst time for this version.
+Peak auxiliary storage is O(n) for output/slices, plus an O(log n) stack; do not confuse total
+allocations over the whole run with peak live memory.
+• Timing bonus: the executed companion checks increasing sizes against bubble and sorted;
+it also sorts one million generated values with merge sort and verifies equality with sorted.
+The optional million-element bubble run is deliberately not attempted: its worst case entails
+499,999,500,000 comparisons. Small-input timing is evidence, not a formal proof of asymptotic
+rates.
+• Stability caveat: the supplied reference chooses the right side on ties (strict <), so it is not a
+stable merge for labelled equal keys. Choosing the left side on equality preserves original tie
+order; our companion does this.
+n
+Bubble (ms)
+Merge (ms)
+Built-in (ms)
+100
+0.3989
+0.1470
+0.0044
+500
+11.3149
+0.8116
+0.0316
+1500
+95.7299
+1.7724
+0.0894
+Observed results from the executed practice run (not course-provided answers): bubble time
+grows more steeply than merge time as n increases, consistent with quadratic versus n-log-n work.
+Built-in sorting is fastest at these tested sizes. Million-element merge time was 2.119 seconds; see
+the JSON for exact host-dependent timings.
+25
+
+Machine Learning
+Study notes
+Problem Set 0, original PDF page 11.
+1.7
+Modify Merge Sort
+Modify the merge() function so that it sorts the list in descending order.
+Worked practice answer — not an oﬀicial solution.
+• Make both recursive halves descending and choose the larger front element in the merge.
+Replace the comparison by left[i] >= right[j] to prefer the left side on ties.
+For the
+preceding example the result is [9, 6, 5, 2, 1].
+• Changing only the outermost merge while leaving recursively sorted halves ascending is wrong:
+the merger assumes its inputs already have the desired ordering.
+The companion passes
+descending=True into every recursive call. Complexity is unchanged.
+26
+
+Machine Learning
+Study notes
+Problem Set 0, original PDF page 12.
+1.8
+Implement max() (Without Built-in Function)
+Write your own function to find the maximum value in a list without using Python’s built-in
+max() function.
+Example input/output:
+Input: [4, 7, 2, 9, 1]
+Expected output: 9
+Steps to Follow:
+1. Define a function called my_max that takes a list as input.
+2. Assume the first element is the largest so far: assign it to a variable max_value.
+3. Loop through the rest of the list using a for loop.
+4. In each iteration, compare the current number to max_value.
+5. If the current number is larger, update max_value.
+6. After the loop finishes, return max_value.
+Hint: Use for number in arr[1:]: if you start with max_value = arr[0].
+Bonus:
+• What should your function do if the list is empty? (Should it return None? Raise an error?)
+• Try modifying your function to return the index of the maximum value instead.
+• Can you think of a divide-and-conquer algorithm to compute the maximum?
+Worked practice answer — not an oﬀicial solution.
+• Start with the first element and compare every later element to the current maximum; update
+only when strictly greater. For [4, 7, 2, 9, 1], successive records are 4, 7, 9, so return 9.
+• Empty-input bonus: our my_max raises ValueError, matching the undefined maximum; re-
+turning None would require a different documented contract.
+• Index bonus: keep the index of the record rather than its value. Return index 3 here; using
+strict comparison returns the first occurrence of a tied maximum. Iterate over indices rather
+than arr[1:] to avoid a copied slice.
+• Divide-and-conquer bonus: recursively find each half’s maximum, then compare the two. A
+singleton is the base case; with index bounds T(n) = 2T(n/2) + 1 = O(n), using O(log n)
+stack space versus O(1) for the loop. Exactly n −1 comparisons suﬀice for nonempty input.
+Companion functions cover both methods.
+27
+
+Machine Learning
+Study notes
+Problem Set 0, original PDF page 13.
+1.9
+Frequency Counter (Using a Dictionary)
+Write a function that counts how many times each element appears in a list. Your function should
+return a dictionary where:
+• The keys are the unique elements in the list
+• The values are the number of times each element appears
+Example input/output:
+Input: [‘cat’, ‘dog’, ‘cat’, ‘bird’]
+Expected output: {‘cat’: 2, ‘dog’: 1, ‘bird’: 1}
+Steps to Follow:
+1. Define a function called count_frequencies that takes a list as input.
+2. Create an empty dictionary called freq_dict.
+3. Loop through each element in the list.
+4. For each element:
+• If it is already in the dictionary, increment its count.
+• If it is not in the dictionary, add it with a count of 1.
+5. After the loop, return the dictionary.
+Hints:
+• Use syntax like if item in freq_dict: and freq_dict[item] += 1
+• Otherwise use freq_dict[item] = 1
+Bonus:
+• Modify your function to return a list of elements sorted by frequency in descending order.
+• What happens if the list is empty?
+Worked practice answer — not an oﬀicial solution.
+• For each value x,
+assign counts[x] = counts.get(x,0) + 1.
+The example returns
+{'cat':2,'dog':1,'bird':1}.
+Empty input returns {}.
+Keys must be hashable (a nes-
+ted list is not).
+• Descending-frequency bonus:
+sorted(counts, key=counts.get, reverse=True) returns
+elements, here ['cat','dog','bird'].
+Sorting is stable, so tied counts retain dictionary
+insertion order; state another tie rule if required. sorted(counts.items(), ...) instead
+returns value–count pairs.
+• Expected counting time is O(n) with dictionary operations, storage O(k) for k distinct values;
+ranking costs O(k log k).
+28
+
+Machine Learning
+Study notes
+Problem Set 0, original PDF page 14.
+2
+Probability and Statistics Refresher
+Note: To ensure reproducibility of your simulation results, always set a random seed using
+np.random.seed(...), e.g., np.random.seed(42). Without setting a seed, each run may yield
+different outputs, which can make debugging or comparing results more diﬀicult.
+2.1
+Simulate a Coin Flip (Using NumPy)
+Simulate flipping a fair coin 1000 times using NumPy and estimate the proportion of heads. Then
+repeat the simulation with 100 flips and compare the results.
+Instructions:
+1. Import NumPy: import numpy as np
+2. Use np.random.choice([0, 1], size=n) to simulate coin flips, where 1 = heads and 0 =
+tails.
+3. Use np.mean() to compute the proportion of heads.
+4. Repeat for both 1000 flips and 100 flips.
+Discussion:
+• Are the proportions the same for 1000 vs. 100 flips?
+• Why might a smaller sample show more variation?
+Bonus: Run the simulation multiple times. How does increasing the number of flips affect the
+stability of your estimate?
+Worked practice answer — not an oﬀicial solution.
+• Generate 0/1 outcomes and average them: the sample mean is the heads fraction. Our seeded
+run gives 509/1000 = 0.509 and 57/100 = 0.57.
+Different random APIs/call orders yield
+different valid counts.
+• For independent Bernoulli(p) trials, Eˆp = p, Var(ˆp) = p(1−p)/n. For a fair coin the standard
+errors are 0.01581 and 0.05. A larger sample is typically closer to one half, not guaranteed
+closer in every pair of runs.
+• Bonus: across 5000 repeated samples the observed standard deviations were 0.01591 and
+0.05047. This tests stability across repetitions, rather than mistaking one run for a law of
+probability.
+rng = np.random.default_rng(42)
+flips = rng.choice([0, 1], size=1000)
+heads_fraction = flips.mean()
+29
+
+Machine Learning
+Study notes
+Problem Set 0, original PDF page 15.
+2.2
+Estimate Probability from Data (Empirical Probability)
+Given the list of outcomes:
+[‘pass’, ‘fail’, ‘pass’, ‘pass’, ‘fail’, ‘pass’]
+Estimate the probability of a student passing based on this data.
+Steps to Follow:
+1. Define a list called results with the values above.
+2. Use Python to count how many times ‘pass’ occurs.
+3. Count the total number of entries in the list.
+4. Compute the empirical probability using:
+Probability(pass) =
+Number of ‘pass’
+Total number of trials
+Hint: You can use:
+• results.count(‘pass’) to count how many times ‘pass’ appears
+• len(results) to get the total number of outcomes
+Bonus Questions:
+• What assumptions are you making when you calculate this probability?
+• Is each trial (pass/fail outcome) assumed to be independent?
+• Try changing the list and observe how the estimated probability changes. What happens if all
+values are ‘pass’ or ‘fail’?
+Worked practice answer — not an oﬀicial solution.
+• Four of the six outcomes are passes: ˆP(pass) = 4/6 = 2/3. Changing the observations changes
+the estimated proportion; all-pass data give 1 and all-fail data give 0. These finite-sample
+estimates do not prove the population probability is exactly 1 or 0.
+• Assumptions bonus: the empirical fraction itself is just a description and does not require
+independence. To use it as a reliable estimate for future students, ask whether observations
+represent the target population and are drawn under comparable conditions. IID sampling sup-
+ports the usual consistency and binomial uncertainty formula; dependence can reduce effective
+sample size. Empty data give an undefined proportion, not zero.
+30
+
+Machine Learning
+Study notes
+Problem Set 0, original PDF page 16.
+2.3
+Dice Roll Simulation (Using NumPy and Matplotlib)
+Simulate rolling a fair 6-sided die 5000 times. Then plot a bar chart to visualize how frequently
+each outcome (1–6) appears. Is the distribution approximately uniform?
+Steps to Follow:
+1. Import the libraries:
+import numpy as np
+import matplotlib.pyplot as plt
+2. Generate the outcomes:
+rolls = np.random.randint(1, 7, size=5000)
+3. Count how often each number appears using:
+counts = np.bincount(rolls - 1)
+4. Plot a bar chart of the frequencies using plt.bar().
+5. Label the axes and display the plot.
+Discussion:
+• Are all outcomes roughly equally likely?
+• How much variation is there?
+• Would you expect better uniformity with 100 rolls? 10000? Why?
+Bonus:
+• Repeat the simulation with 100 and 10000 rolls and compare.
+• Plot relative frequencies (percentages) instead of counts.
+• Add a horizontal line at the expected frequency size
+6 .
+Worked practice answer — not an oﬀicial solution.
+• Draw integers in [1, 7) and use bincount(rolls-1,minlength=6). The executed 5000-roll
+counts for faces 1–6 were [819, 815, 866, 850, 778, 872]; they sum to 5000 and fluctuate around
+5000/6 = 833.33.
+• Relative-frequency/line bonuses: divide counts by n; the resulting values are [0.1638, 0.1630,
+0.1732, 0.1700, 0.1556, 0.1744].
+A count chart uses a horizontal reference n/6; a relative-
+frequency chart uses 1/6, or 100/6 when the vertical axis is percent. Label horizontal axis
+“die face” and vertical axis “count” or “relative frequency”.
+• Repeat bonus: at 100 rolls counts were [11, 23, 16, 24, 15, 11]; at 10,000 rolls [1682, 1692, 1642,
+1655, 1703, 1626]. Relative-frequency root-mean-square errors from uniformity were 0.05185,
+0.00655 and 0.00277 for n = 100, 5000, 10000. A single face’s standard error is
+p
+(1/6)(5/6)/n;
+absolute count fluctuations can grow with n even as relative errors shrink.
+• Plotting is specified here, but numerical counts and their uniformity diagnostics, not newly
+generated charts, were executed. The original question is retained unchanged.
+31
+
+Machine Learning
+Study notes
+Problem Set 0, original PDF page 17.
+2.4
+Compute Mean, Variance, and Standard Deviation
+Given the list:
+[4, 7, 6, 3, 9, 5, 8]
+Compute the following:
+• Mean
+• Variance
+• Standard deviation
+Part 1: Manual Calculation
+• Let the list be called data.
+• Compute the total sum and divide by the number of elements to get the mean.
+• Subtract the mean from each element and square the result.
+• Compute the average of these squared differences for the variance.
+• Take the square root of the variance to get the standard deviation.
+Show your intermediate steps: include the sum, squared deviations, and averages.
+Part 2: Using NumPy
+1. Import NumPy: import numpy as np
+2. Define the list: data = [4, 7, 6, 3, 9, 5, 8]
+3. Use the following functions:
+np.mean(data)
+np.var(data)
+np.std(data)
+4. Compare your results with your manual calculations.
+Bonus:
+• Try using ddof=1 in np.var() and np.std(). What difference do you observe?
+• Look up the difference between population and sample statistics!
+Worked practice answer — not an oﬀicial solution.
+X
+xi = 42,
+n = 7,
+¯x = 6,
+(xi −¯x)2 = [4, 1, 0, 9, 9, 1, 4],
+X
+(xi −¯x)2 = 28.
+• Population/descriptive variance v = 28/7 = 4; standard deviation √v = 2. These match
+np.mean, np.var and np.std with their default ddof=0.
+• Bonus: ddof=1 divides by 7 −1, giving s2 = 28/6 = 14/3 ≈4.66667 and s ≈2.16025. For
+IID samples with finite variance, the divisor n −1 corrects the variance estimator’s downward
+bias from estimating the mean.
+Its square root is not generally an unbiased estimator of
+the population standard deviation.
+Treating all observed values as the population versus
+estimating a larger population are different goals.
+32
+
+Machine Learning
+Study notes
+Problem Set 0, original PDF page 18.
+2.5
+Correlation (Visualization and Interpretation)
+Generate two arrays using NumPy:
+import numpy as np
+x = np.arange(10)
+y = x + np.random.normal(0, 1, 10)
+Tasks:
+1. Plot the values of x and y using a scatter plot. Use plt.scatter, add an x label and a ylabel
+along with a title.
+2. Compute the Pearson correlation coeﬀicient between x and y. Use np.corrcoef, what
+does it return? and read the documentation to figure out the correlation coeﬀicient.
+3. Interpret what the correlation tells you about their relationship.
+Discussion:
+• Is the correlation coeﬀicient close to 1? Why or why not?
+• What kind of relationship does this suggest between x and y?
+• What would a correlation of 0 or -1 indicate?
+Bonus:
+• Change the standard deviation in np.random.normal(0, 1, 10) and observe the effect.
+• Try replacing y with np.random.normal(0, 1, 10). What happens to the correlation?
+Worked practice answer — not an oﬀicial solution.
+r =
+P
+i(xi −¯x)(yi −¯y)
+pP
+i(xi −¯x)2 P
+i(yi −¯y)2 .
+• For x = 0, . . . , 9 and y = x+ϵ, a scatter plot (horizontal x, vertical y, title “signal plus Gaussian
+noise”) should show an upward, approximately linear cloud. np.corrcoef(x,y) returns the
+2 × 2 correlation matrix; entry [0,1] is the cross-correlation, not the whole array. Our seeded
+example gives r ≈0.97238.
+• r = 0 means no linear sample association, not necessarily independence; r = −1 means a
+perfect decreasing aﬀine relation for nonconstant variables. Zero variance makes correlation
+undefined. Correlation is not evidence of causation.
+• Noise bonus: keeping the same underlying noise draw and changing its scale from 0 to 1 to 5
+gives correlations approximately 1, 0.97238 and 0.77746. Larger independent noise generally
+weakens the signal relative to noise, but individual sample correlations need not decrease
+monotonically for every realisation.
+• Independent-noise bonus: replacing y by an independent Gaussian draw gives r ≈0.04191 in
+this run; a sample of ten need not have exactly zero correlation. Plot instructions are explained,
+numerical correlations were executed without a plotting dependency.
+33
+
+Machine Learning
+Study notes
+Problem Set 0, original PDF page 19.
+2.6
+Gaussian Distribution (Normal Distribution)
+Let X ∼N(5, 4), meaning X is a normal distribution.
+Tasks:
+1. State the values of the mean, variance, and standard deviation.
+2. Use Python to estimate the probability that X lies between 3 and 7.
+Hint: Use the cumulative distribution function (CDF) from scipy.stats.norm.
+from scipy.stats import norm
+mu = 5
+sigma = 2
+p_3 = norm.cdf(3, loc=mu, scale=sigma)
+p_7 = norm.cdf(7, loc=mu, scale=sigma)
+prob = p_7 - p_3
+print("P(3 <= X <= 7):", prob)
+Bonus:
+• What is the probability that X > 7?
+• What proportion of values fall within one standard deviation of the mean?
+Worked practice answer — not an oﬀicial solution.
+• In the stated variance parameterisation X ∼N(5, 4), µ = 5, σ2 = 4, σ = 2. Standardise:
+Z = (X −5)/2 ∼N(0, 1).
+P(3 ≤X ≤7) = P(−1 ≤Z ≤1) = Φ(1) −Φ(−1)
+= 0.6826894921,
+P(X > 7) = 1 −Φ(1) = 0.1586552539.
+• The interval is exactly one standard deviation either side of the mean, so the last bonus has
+the same 68.27% answer. Continuous distributions assign zero probability to endpoints. The
+supplied SciPy expression is a CDF calculation, not a Monte Carlo estimate; our verifier
+independently obtains the same values with math.erf/erfc, avoiding an unnecessary SciPy
+dependency.
+34
+
+Machine Learning
+Study notes
+Problem Set 0, original PDF page 20.
+2.7
+Independence of Events
+You are given:
+P(A) = 0.3,
+P(B) = 0.5,
+P(A ∩B) = 0.15
+Question: Are events A and B independent? Justify your answer.
+Reminder: Two events A and B are independent if:
+P(A ∩B) = P(A) · P(B)
+Instructions:
+1. Compute P(A) · P(B)
+2. Compare it with P(A ∩B)
+3. Conclude whether the events are independent or dependent
+Bonus:
+• What does it mean in practice if A and B are not independent?
+• Give an example of two real-world events that are clearly dependent.
+Worked practice answer — not an oﬀicial solution.
+• P(A)P(B) = 0.3 × 0.5 = 0.15 = P(A ∩B), so these events are independent. Equivalently
+P(A | B) = 0.15/0.5 = 0.3 = P(A).
+• Bonus: dependence means information about one event changes the other’s probability (when
+conditioning is defined). Example: let A be “a fair die shows 6” and B “it shows an even
+number”. Then P(A | B) = 1/3̸ = 1/6. Unlike disjoint non-null events, independent events
+can occur together.
+35
+
+Machine Learning
+Study notes
+Problem Set 0, original PDF page 21.
+2.8
+Conditional Probability (Diagnostic Testing)
+A medical test for a rare disease is 99% accurate. The disease affects only 0.1% of the population.
+You are given:
+• P(Positive | Has Disease) = 0.99 (Sensitivity)
+• P(Negative | No Disease) = 0.99 (Specificity)
+• P(Has Disease) = 0.001
+Question: If someone tests positive, what is the probability they actually have the disease?
+Reminder: Conditional probability is calculated using:
+P(A | B) = P(A ∩B)
+P(B)
+Steps to Follow:
+1. Let:
+• Has Disease: the event that a person has the disease
+• Positive: the event that they test positive
+2. You are asked to compute P(Has Disease | Positive)
+3. Think through:
+• What is P(Has Disease ∩Positive)?
+• Use the law of total probability to calculate P(Positive)?
+• Is the result close to 0.99, 0.5, or much lower?
+Bonus:
+• Why might this result be surprising despite the test being 99% accurate?
+• What does this teach us about interpreting results for rare events?
+Worked practice answer — not an oﬀicial solution.
+• Let D denote disease and + a positive result.
+The explicit sensitivity and specificity, not
+the informal word “accurate”, determine the conditionals. P(D) = 0.001, P(+ | D) = 0.99,
+P(+ | Dc) = 0.01.
+P(D ∩+) = 0.99(0.001) = 0.00099,
+P(+) = 0.99(0.001) + 0.01(0.999) = 0.01098,
+P(D | +) = 0.00099
+0.01098 = 11
+122 ≈0.0901639344 = 9.0164%.
+• Count interpretation/bonuses: among 100,000 people, expect 100 with disease and 99,900
+without. Expect 99 true positives and 999 false positives, hence only 99/(99+999) of positives
+are genuine. These are expected counts, not exact guarantees in a random sample.
+• Most people begin without the disease, so even a small false-positive rate produces many false
+alarms. Sensitivity P(+ | D) is not the reversed conditional P(D | +); prevalence must enter
+the calculation. Do not use this pedagogical calculation as individual medical advice.
+36
+
+Machine Learning
+Study notes
+Problem Set 0, original PDF page 22.
+2.9
+Joint Distributions and Independence
+Let X and Y be two discrete random variables with the following joint distribution:
+Y = 0
+Y = 1
+X = 0
+0.1
+0.2
+X = 1
+0.3
+0.4
+Tasks:
+1. Verify that this is a valid joint distribution (i.e., all values are non-negative and sum to 1).
+2. Compute the marginal probabilities:
+• P(X = 1)
+• P(Y = 1)
+3. Compute the conditional probability P(X = 1 | Y = 1).
+4. Determine whether X and Y are independent. Justify using the definition.
+5. Bonus: Draw 1000 samples from this joint distribution using Python.
+Bonus Discussion:
+• Try sketching a probability tree to help visualize joint outcomes.
+• Does your sample appear to match the theoretical probabilities?
+Worked practice answer — not an oﬀicial solution.
+• All four entries are nonnegative and 0.1 + 0.2 + 0.3 + 0.4 = 1, so the table is a valid joint
+distribution. Marginals: P(X = 1) = 0.3 + 0.4 = 0.7, P(Y = 1) = 0.2 + 0.4 = 0.6.
+• P(X = 1 | Y = 1) = 0.4/0.6 = 2/3.
+Independence would require P(X = 1, Y = 1) =
+0.7(0.6) = 0.42, but the actual entry is 0.4. One counterexample suﬀices to establish depend-
+ence.
+• Sampling bonus: sample a categorical index k ∈{0, 1, 2, 3} with probabilities [0.1, 0.2, 0.3,
+0.4], then decode X = k // 2, Y = k mod 2. The 1000-sample frequencies in table order were
+[0.114, 0.192, 0.292, 0.402], close but not equal to the specified probabilities. Sampling X and
+Y independently from their marginals would incorrectly replace the joint distribution.
+• Tree bonus: first branch on X = 0 with probability 0.3 or X = 1 with 0.7. Given X = 0,
+branch to Y = 0, 1 with 1/3, 2/3; given X = 1, use 3/7, 4/7. Multiplying along the four paths
+recovers 0.1, 0.2, 0.3, 0.4.
+37
+
+Machine Learning
+Study notes
+2.5
+Tutorial 1 polls: questions and worked answers
+38
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 1.
+Mentimeter (Menti)
+What is the shape of X, and what does each dimension represent?
+import numpy as np
+n = 2000
+p = 5
+X = np.random.normal(
+loc=0,
+scale=1,
+size=(n, p)
+)
+a = np.ones((n, 1))
+b = np.zeros((n, 1))
+Results
+Options (original left-to-right order).
+1. (5, 2000) — 5 observations and
+2000 features
+Score: 0
+2. (2000, 5) — 2000 observations
+and 5 features
+Score: 0
+3. (2000, 5) — 2000 features and 5
+observations
+Score: 0
+4. (2000,) — 2000 observations, with
+5 generated values per
+observation
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 2: X : (2000, 5), with 2000
+observation rows and 5 feature columns; size=(n,p) fixes that order.
+39
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 2.
+Mentimeter (Menti)
+Which statement correctly describes a?
+import numpy as np
+n = 2000
+p = 5
+X = np.random.normal(
+loc=0,
+scale=1,
+size=(n, p)
+)
+a = np.ones((n, 1))
+b = np.zeros((n, 1))
+Results
+Options (original left-to-right order).
+1. It creates a vector with shape (n,)
+containing 2000 ones
+Score: 0
+2. It creates a matrix with shape
+(1,n) containing 2000 ones
+Score: 0
+3. It creates a column vector with
+shape (n,1) containing 2000 ones
+Score: 0
+4. It creates a 2000 × 2000 matrix
+of ones
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 3: np.ones((n,1)) gives a
+2000 × 1 column, not a one-dimensional vector.
+40
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 3.
+Mentimeter (Menti)
+Suppose we want to add an intercept column to X. Which expression produces
+the correct shape?
+import numpy as np
+n = 2000
+p = 5
+X = np.random.normal(
+loc=0,
+scale=1,
+size=(n, p)
+)
+a = np.ones((n, 1))
+b = np.zeros((n, 1))
+Results
+Options (original left-to-right order).
+1. np.ones(n)
+Score: 0
+2. np.ones((n, 1))
+Score: 0
+3. np.ones((1, n))
+Score: 0
+4. np.ones((p, 1))
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 2: np.ones((n,1)). Concat-
+enate with X along axis 1, giving (2000,6) if the original five columns are retained.
+41
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 4.
+Mentimeter (Menti)
+Which pair of shapes is produced
+import numpy as np
+beta = np.linspace(0, p-1, p)
+beta_col = beta.reshape(p, 1)
+print(beta.shape)
+print(beta_col.shape)
+Results
+Options (original left-to-right order).
+1. beta.shape = (5,1),
+beta_col.shape = (5,)
+Score: 0
+2. beta.shape = (5,),
+beta_col.shape = (5,1)
+Score: 0
+3. beta.shape = (1,5),
+beta_col.shape = (5,1)
+Score: 0
+4. beta.shape = (5,),
+beta_col.shape = (1,5)
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 2: beta has shape (5,) and
+beta_col has shape (5,1). Reshaping does not add a sixth value.
+42
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 5.
+Mentimeter (Menti)
+Which statement about the following is correct?
+import numpy as np
+beta = np.linspace(0, p-1, p)
+beta_col = beta.reshape(p, 1)
+print(beta.shape)
+print(beta_col.shape)
+Results
+Options (original left-to-right order).
+1. beta_col contains different
+values from beta because
+reshape recalculates the
+sequence
+Score: 0
+2. beta_col has one more
+observation than beta
+Score: 0
+3. beta_col contains the same
+values but changes their
+arrangement to a column vector
+Score: 0
+4. reshape(-1,1) changes the number
+of elements from 5 to 6
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 3: same five coeﬀicients,
+rearranged into a column; no values are recalculated or observations created.
+43
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 6.
+Mentimeter (Menti)
+What is the shape of y?
+n = 2000
+error = np.random.normal(
+loc=0,
+scale=1,
+size=(n, 1)
+).flatten()
+y = np.matmul(X, beta) + error
+Results
+Options (original left-to-right order).
+1. (2000, 1)
+Score: 0
+2. (5,)
+Score: 0
+3. (2000,)
+Score: 0
+4. (2000, 2000)
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 3: Xβ, flattened error and y
+each have shape (2000,).
+44
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 7.
+Mentimeter (Menti)
+Now remove .flatten(),What is the most likely shape of y?
+n = 2000
+error = np.random.normal(
+loc=0,
+scale=1,
+size=(n, 1)
+).flatten()
+y = np.matmul(X, beta) + error
+Results
+Options (original left-to-right order).
+1. (2000,1)
+Score: 0
+2. (2000,)
+Score: 0
+3. (5,2000)
+Score: 0
+4. (2000,2000)
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 4: error is (2000,1), while
+Xβ is (2000,). Broadcasting makes y (2000,2000); entry yij = ϵi + (Xβ)j. This is a bug, not
+2000 intended targets.
+45
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 8.
+Mentimeter (Menti)
+What is the value of all three variables? dot_ab, inner_ab, matmul_ab respectively
+a = np.arange(1, 4)
+b = np.arange(4, 7)
+dot_ab = np.dot(a, b)
+inner_ab = np.inner(a, b)
+matmul_ab = np.matmul(a, b)
+Results
+Options (original left-to-right order).
+1. [4,10,18], [4,10,18],
+[4,10,18]
+Score: 0
+2. 32,32,32
+Score: 0
+3. 21,15,32
+Score: 0
+4. 32, [4,10,18], 32
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 2: all three give 1(4) + 2(5) +
+3(6) = 32. Elementwise multiplication would instead give [4, 10, 18]. The poll uses arange(1,4)
+and arange(4,7); the supplied cheatsheet has a different vector example.
+46
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 9.
+Mentimeter (Menti)
+Now consider X.shape = (2000,5) and beta.shape=(5,)
+a = np.arange(1, 4)
+b = np.arange(4, 7)
+dot_ab = np.dot(a, b)
+inner_ab = np.inner(a, b)
+matmul_ab = np.matmul(a, b)
+Results
+Options (original left-to-right order).
+1. np.dot(X, beta) and
+np.inner(X,beta) must always
+produce identical results
+Score: 0
+2. np.matmul(x,beta) is invalid
+because beta in 1-dimensional
+Score: 0
+3. np.dot(X,beta) and
+np.matmul(X,beta) produce a
+result with shape (2000,)
+Score: 0
+4. np.matmul(X,beta) produces a
+shape (5,2000) because NumPy
+automatically transposes X.
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Options 1 and 3 are both correct
+for the stated shapes: dot equals inner, and dot/matmul give shape (2000,). No automatic
+transpose occurs. The lowercase x in one distractor is also not the specified X. See the discrepancy
+derivation.
+Poll 9 has multiple correct assertions. For X : (2000, 5), β : (5, ), both dot and inner
+compute P
+j Xijβj. Both match matmul and have shape (2000,). Options 1 and 3 are true in
+the stated setting; the word “always” must stay restricted to these dimensions. This is not an
+oﬀicial key.
+47
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 10.
+Mentimeter (Menti)
+Which option gives the correct shapes? X.T, A, b
+X.shape
+# (2000,5)
+y.shape
+# (2000,)
+Xt = X.T
+A = Xt @ X
+b = Xt @ y
+Results
+Options (original left-to-right order).
+1. (5,2000), (5,5), (5,)
+Score: 0
+2. (2000,5),
+(2000,2000), (2000,)
+Score: 0
+3. (5,2000), (2000,2000),
+(5,)
+Score: 0
+4. (5,2000), (5,2000),
+(2000,)
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 1: X⊤: (5, 2000), A = X⊤X :
+(5, 5), b = X⊤y : (5, ). Contract matching inner dimensions.
+48
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 11.
+Mentimeter (Menti)
+A student changes, A = X.T@X to A = X@X.T, what happens?
+X.shape
+# (2000,5)
+y.shape
+# (2000,)
+Xt = X.T
+A = Xt @ X
+b = Xt @ y
+Results
+Options (original left-to-right order).
+1. The result remains (5,5) because
+multiplication is commutative
+Score: 0
+2. The result becomes (2000,2000)
+Score: 0
+3. The operation becomes invalid
+because X must be square
+Score: 0
+4. The result becomes (5,) because
+X.T reduces one dimension
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 2: XX⊤: (2000, 2000), not
+X⊤X : (5, 5). Matrix multiplication is not commutative.
+49
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 12.
+Mentimeter (Menti)
+What mathematical problem is np.linalg.solve solving here?
+betahat = np.linalg.solve(
+X.T @ X,
+X.T @ y
+)
+Results
+Options (original left-to-right order).
+1. Xbetahat = y
+Score: 0
+2. (X.TX)betahat = X.Ty
+Score: 0
+3. X.TX = X.Tybetahat
+Score: 0
+4. betahat =
+(X.TX)^-1X.Ty
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 2 states the actual system
+(X⊤X)ˆβ = X⊤y. Option 4 is an equivalent algebraic solution formula only when invertible; it is
+not a description of forming an inverse inside solve. With noise, generally X ˆβ̸ = y.
+50
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 13.
+Mentimeter (Menti)
+Which change would make the following code mathematically equivalent to the
+original OLS calculation, assuming the matrix is invertible?
+betahat = np.linalg.solve(
+X.T @ X,
+X.T @ y
+)
+Results
+Options (original left-to-right order).
+1. betahat = np.linalg.inv(X
+@ X.T) @ X.T @ y
+Score: 0
+2. betahat = np.linalg.inv(X
+@ X.T) @ X.T @ y
+Score: 0
+3. betahat =
+np.linalg.inv(X.T) @ X @ y
+Score: 0
+4. betahat = X.T @
+np.linalg.inv(X) @ y
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+No offered expression is correct for the
+supplied rectangular design. Both first expressions use XX⊤; the other two invert a rectangular
+matrix. The corrected comparison is inv(X.T @ X) @ X.T @ y, conditional on full column rank,
+not a replacement oﬀicial option.
+Poll 13 has no correct offered formula.
+Render inspection confirms that the first
+two expressions use XX⊤, not X⊤X; the latter options invert rectangular X or X⊤.
+Since
+rank(XX⊤) ≤5 < 2000, XX⊤is singular here regardless of the question’s invertibility proviso.
+Even a hypothetical 2000 × 2000 inverse followed by X⊤: (5, 2000) has incompatible dimensions.
+The correct comparison, not a replacement option, is ˆβ = (X⊤X)−1X⊤y when X has full column
+rank.
+51
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 14.
+Mentimeter (Menti)
+What are the shapes of X @ beta, error, and y?
+X = np.random.normal(0, 1, size=(n,p))
+beta = np.linspace(0, p-1, p).reshape(p,1)
+error = np.random.normal(
+0, 1, size=(n,1)
+)
+y = X @ beta + error
+Results
+Options (original left-to-right order).
+1. (2000,), (2000,),
+(2000,)
+Score: 0
+2. (2000,1), (2000,1),
+(2000,1)
+Score: 0
+3. (5,1), (2000,1), (5,2000)
+Score: 0
+4. (2000,1), (2000,1),
+(2000,2000)
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 2: Xβ : (2000, 1), error
+(2000,1), and y (2000,1) because this screenshot explicitly reshapes beta to (p,1). No un-
+wanted broadcast occurs.
+52
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 15.
+Mentimeter (Menti)
+Which statement gives the best overall interpretation of the code?
+n = 2000
+p = 5
+X = np.random.normal(
+0, 1, size=(n,p)
+)
+beta = np.linspace(
+0, p-1, p
+)
+error = np.random.normal(
+0, 1, size=(n,1)
+).flatten()
+y = X @ beta + error
+betahat = np.linalg.solve(
+X.T @ X,
+X.T @ y
+)
+Results
+Options (original left-to-right order).
+1. The code estimates the mean of y using a
+randomly generated design matrix and
+then normalises the coeﬀicients.
+Score: 0
+2. The code generates synthetic observations
+from a linear model with known coeﬀicients
+and random noise, then estimates the
+coeﬀicients using OLS.
+Score: 0
+3. The code generates random coeﬀicients
+and uses OLS to determine which
+observations belong to each feature.
+Score: 0
+4. The code performs a matrix decomposition
+of X, uses the resulting eigenvectors to
+predict y, and stores them in betahat
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 2: simulate a linear model
+with known coeﬀicients plus noise, then estimate its coeﬀicients with OLS. The coeﬀicients here
+are a fixed sequence, not a random clustering assignment.
+53
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 16.
+Mentimeter (Menti)
+Suppose lst = [4,1,3,2], what happens when j= 0, and what is he list after this pass?
+def function(lst):
+for i in range(len(lst)):
+for j in range(len(lst)-1-i):
+if lst[j] > lst[j+1]:
+lst[j], lst[j+1] = lst[j+1], lst[j]
+else:
+pass
+return lst
+Options (original left-to-right order).
+1. [4,1,3,2]
+Score: 0
+2. [1,4,3,2]
+Score: 0
+3. [1,3,4,2]
+Score: 0
+4. ([2,3,1,4])
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+At j = 0, swap 4 and 1: [1, 4,
+3, 2], matching option 2.
+Continuing that pass gives [1, 3, 4, 2], then [1, 3, 2, 4].
+The wording
+conflates a comparison with a pass and none of the displayed lists is the completed pass; keep
+both interpretations.
+Poll 16 conflates a comparison with a pass. At j = 0, the first swap gives [1, 4, 3, 2]. The
+complete first pass gives [1, 3, 2, 4], which is not the displayed final alternative [2, 3, 1, 4]. Both
+interpretations are retained.
+54
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 17.
+Mentimeter (Menti)
+Suppose we have a sorted list = [1,2,3,4], what would happen if we run the
+algorithm with this
+def function(lst):
+for i in range(len(lst)):
+for j in range(len(lst)-1-i):
+if lst[j] > lst[j+1]:
+lst[j], lst[j+1] = lst[j+1], lst[j]
+else:
+pass
+return lst
+Results
+Options (original left-to-right order).
+1. The algorithm immediately stops
+Score: 0
+2. Every pair is swapped
+Score: 0
+3. No swaps occur, but the
+algorithm still performs its loops
+Score: 0
+4. The list becomes reversed
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 3 for the displayed unop-
+timised algorithm: no swaps, but both loops still run. Immediate termination would require an
+added swap-free-pass check.
+55
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 18.
+Mentimeter (Menti)
+Note that the second loop is indexed as len(lst)-1-i. After the first pass, why do we
+not need to consider the final element?
+def function(lst):
+for i in range(len(lst)):
+for j in range(len(lst)-1-i):
+if lst[j] > lst[j+1]:
+lst[j], lst[j+1] = lst[j+1], lst[j]
+else:
+pass
+return lst
+Results
+Displayed response score: 0. The original option field is blank; this is not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Each first pass pushes the maximum
+to the last position; after i passes the last i positions are already final. The invariant justifies
+shrinking the next inner loop.
+56
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 19.
+Mentimeter (Menti)
+For a list containing n elements, approximately how many comparisons take
+place? Hence, deduce the time complexity of the algorithm.
+def function(lst):
+for i in range(len(lst)):
+for j in range(len(lst)-1-i):
+if lst[j] > lst[j+1]:
+lst[j], lst[j+1] = lst[j+1], lst[j]
+else:
+pass
+return lst
+Results
+Options (original left-to-right order).
+1. O(n)
+Score: 0
+2. O(log n)
+Score: 0
+3. O(n log n)
+Score: 0
+4. O(n^2)
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 4: (n−1)+(n−2)+· · ·+1 =
+n(n −1)/2, hence Θ(n2) comparisons for the shown unoptimised version.
+57
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 20.
+Mentimeter (Menti)
+What would happen if the second loop was indexed as range(len(lst)-2) instead?
+Would the time complexity change?
+def function(lst):
+for i in range(len(lst)):
+for j in range(len(lst)-1-i):
+if lst[j] > lst[j+1]:
+lst[j], lst[j+1] = lst[j+1], lst[j]
+else:
+pass
+return lst
+Results
+Displayed response score: 0. The original option field is blank; this is not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Using the constant range(n-2) never
+compares the last pair, so it need not sort: [2, 1] receives no comparisons and stays unsorted. For
+n at least 2 the loop performs n(n −2) comparisons and is still Θ(n2) for growing n; unchanged
+complexity does not imply correctness.
+58
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 21.
+Mentimeter (Menti)
+The function average_squared_loss uses range(len(data)) but divides by
+len(targets). If len(data) != len(targets), what is the consqeuence
+predictions = [210, 180, 250]
+data = [200, 200, 240]
+def loss_function(predictions,data):
+loss_fun = 0
+for i in range(len(data)):
+loss_fun += (predictions[i]-data[i])**2/len(data)
+return loss_fun
+# print(loss_function(predictions,data))
+def average_squared_loss(predictions,targets):
+loss = 0
+for i in range(len(data)):
+loss += (predictions[i]-targets[i])**2/len(targets)
+return loss
+Results
+Options (original left-to-right order).
+1. The function will raise an IndexError
+Score: 0
+2. The function will compute a weighted
+average.
+Score: 0
+3. The function will silently produce an
+incorrect loss because the loop and the
+normalisation use different lengths.
+Score: 0
+4. The function will automatically truncate the
+longer list.
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+No single option covers all mis-
+matches. Targets shorter than the global data loop may cause IndexError; longer targets silently
+omit entries and divide by the wrong length. Both options 1 and 3 describe possible outcomes.
+Validate predictions/targets and remove the global data dependency. For the equal-length ex-
+ample, squared errors are [100, 400, 100], MSE 200.
+Poll 21 is not a single universal error case. The shown function loops over a global data,
+indexes predictions and targets, but divides by len(targets). Too-short inputs can raise
+IndexError; longer targets silently omit observations and misnormalise. An empty denominator
+with a nonempty loop can raise ZeroDivisionError; an empty loop can return zero without
+performing a division.
+Validate equal, nonzero input lengths and iterate over the function’s
+arguments.
+59
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 22.
+Mentimeter (Menti)
+The questions concerns empirical loss and expected loss. Which statement is
+correct?
+predictions = [210, 180, 250]
+data = [200, 200, 240]
+def loss_function(predictions,data):
+loss_fun = 0
+for i in range(len(data)):
+loss_fun += (predictions[i]-data[i])**2/len(data)
+return loss_fun
+# print(loss_function(predictions,data))
+def average_squared_loss(predictions,targets):
+loss = 0
+for i in range(len(data)):
+loss += (predictions[i]-targets[i])**2/len(targets)
+return loss
+Results
+Options (original left-to-right order).
+1. Empirical loss is the loss on unseen data;
+expected loss is the loss on training data.
+Score: 0
+2. Empirical loss is the average loss on the
+observed training data; expected loss is the
+average loss over the true data-generating
+distribution.
+Score: 0
+3. Empirical loss and expected loss are
+always equal when the model is correctly
+specified.
+Score: 0
+4. Expected loss can be computed exactly
+from a finite training set without any
+assumptions.
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 2 in this training context:
+observed-data mean loss versus an expectation over the true data-generating distribution. See
+the risk formulas; expected risk is not exactly known from a finite sample without assumptions.
+60
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 23.
+Mentimeter (Menti)
+Why is minimising the expected loss (rather than the empirical loss) the
+fundamental goal of supervised learning?
+predictions = [210, 180, 250]
+data = [200, 200, 240]
+def loss_function(predictions,data):
+loss_fun = 0
+for i in range(len(data)):
+loss_fun += (predictions[i]-data[i])**2/len(data)
+return loss_fun
+# print(loss_function(predictions,data))
+def average_squared_loss(predictions,targets):
+loss = 0
+for i in range(len(data)):
+loss += (predictions[i]-targets[i])**2/len(targets)
+return loss
+Results
+Options (original left-to-right order).
+1. Because the expected loss is always
+smaller than the empirical loss.
+Score: 0
+2. Because minimising the empirical loss can
+lead to memorisation of noise, whereas the
+expected loss measures true
+generalisation to unseen data.
+Score: 0
+3. Because the expected loss can be
+computed in closed form for all models.
+Score: 0
+4. Because the empirical loss is not
+differentiable, so gradient descent cannot
+be used.
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 2: memorisation can reduce
+training loss while expected loss measures new-data performance. Neither universal closed forms
+nor nondifferentiability justify the distinction.
+61
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 24.
+Mentimeter (Menti)
+Which of the following best describes the relationship between empirical loss
+and expected loss in a typical overfitting scenario?
+predictions = [210, 180, 250]
+data = [200, 200, 240]
+def loss_function(predictions,data):
+loss_fun = 0
+for i in range(len(data)):
+loss_fun += (predictions[i]-data[i])**2/len(data)
+return loss_fun
+# print(loss_function(predictions,data))
+def average_squared_loss(predictions,targets):
+loss = 0
+for i in range(len(data)):
+loss += (predictions[i]-targets[i])**2/len(targets)
+return loss
+Results
+Options (original left-to-right order).
+1. Both are high;
+Score: 0
+2. Empirical loss is low but
+expected loss is high;.
+Score: 0
+3. Both are low
+Score: 0
+4. Empirical loss is high but
+expected loss is low
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 2: low training empirical loss
+but substantially higher population risk. This is a typical pattern, not an algebraic identity for
+every realised dataset.
+62
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 25.
+Mentimeter (Menti)
+The question states that the expected loss ”serves as a proxy for the model’s
+ability to generalise.” What does this mean?
+predictions = [210, 180, 250]
+data = [200, 200, 240]
+def loss_function(predictions,data):
+loss_fun = 0
+for i in range(len(data)):
+loss_fun += (predictions[i]-data[i])**2/len(data)
+return loss_fun
+# print(loss_function(predictions,data))
+def average_squared_loss(predictions,targets):
+loss = 0
+for i in range(len(data)):
+loss += (predictions[i]-targets[i])**2/len(targets)
+return loss
+Results
+Options (original left-to-right order).
+1. The expected loss is a theoretical quantity
+that we cannot estimate in practice, so it is
+useless.
+Score: 0
+2. Minimising the expected loss encourages
+the model to capture the underlying
+pattern rather than memorise the training
+sample, leading to better perfor
+Score: 0
+3. The expected loss and the training loss are
+identical when the model is linear.
+Score: 0
+4. The expected loss can only be minimised
+by using a neural network.
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 2 is the closest: target popu-
+lation patterns rather than sample noise. Its final word is truncated in the source, so no missing
+wording is invented. Strictly, population risk defines the objective; independent test loss is a
+finite-sample proxy for it.
+63
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 26.
+Mentimeter (Menti)
+Why is minimizing expected loss important in machine learning? How does it
+relate to performance on new (unseen) data?
+predictions = [210, 180, 250]
+data = [200, 200, 240]
+def loss_function(predictions,data):
+loss_fun = 0
+for i in range(len(data)):
+loss_fun += (predictions[i]-data[i])**2/len(data)
+return loss_fun
+# print(loss_function(predictions,data))
+def average_squared_loss(predictions,targets):
+loss = 0
+for i in range(len(data)):
+loss += (predictions[i]-targets[i])**2/len(targets)
+return loss
+Worked practice answer — not an oﬀicial solution.
+Minimise E(X,Y )∼P ℓ(f(X), Y ) to
+improve performance on fresh observations from P, rather than just the fitted sample.
+Use
+separate validation for model choice and independent test data for evaluation; population shift
+limits the interpretation.
+64
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 27.
+Mentimeter (Menti)
+What does np.random.multivariate_normal(mu, sigma_1, 1000) return?
+mu = np.array([0, 0])
+sigma_1 = np.array([[2, 0],
+[0, 1]])
+sigma_2 = np.array([[2, 0.9],
+[0.9, 1]])
+eigenvalues_1, eigenvectors_1 = np.linalg.eigh(sigma_1)
+eigenvalues_2, eigenvectors_2 = np.linalg.eigh(sigma_2)
+sample_mult_1 = np.random.multivariate_normal(mu, sigma_1, 1000)
+sample_mult_2 = np.random.multivariate_normal(mu, sigma_2, 1000)
+x1, y1 = sample_mult_1[:, 0], sample_mult_1[:, 1]
+x2, y2 = sample_mult_2[:, 0], sample_mult_2[:, 1]
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
+ax1.scatter(x1, y1, alpha=0.5)
+ax1.set_aspect('equal')
+ax2.scatter(x2, y2, alpha=0.5)
+ax2.set_aspect('equal')
+plt.show()
+Results
+Options (original left-to-right order).
+1. A single 2-dimensional vector
+drawn from a Gaussian with
+mean mu and covariance sigma_1
+Score: 0
+2. A 1000×21000×2 array where
+each row is an independent draw
+from N(µ,Σ1)N(µ,Σ1
+Score: 0
+3. A 2×10002×1000 array of
+standard normal samples.
+Score: 0
+4. The eigenvalues and
+eigenvectors of sigma_1.
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 2, despite duplicated math-
+ematical text in the rendered option: a 1000 × 2 array, each row an independent N(µ, Σ1) draw.
+Coordinates within a row need not generally be independent; here the diagonal Gaussian covari-
+ance does make them independent.
+65
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 28.
+Mentimeter (Menti)
+What are the eigenvalues of sigma_1
+mu = np.array([0, 0])
+sigma_1 = np.array([[2, 0],
+[0, 1]])
+sigma_2 = np.array([[2, 0.9],
+[0.9, 1]])
+eigenvalues_1, eigenvectors_1 = np.linalg.eigh(sigma_1)
+eigenvalues_2, eigenvectors_2 = np.linalg.eigh(sigma_2)
+sample_mult_1 = np.random.multivariate_normal(mu, sigma_1, 1000)
+sample_mult_2 = np.random.multivariate_normal(mu, sigma_2, 1000)
+x1, y1 = sample_mult_1[:, 0], sample_mult_1[:, 1]
+x2, y2 = sample_mult_2[:, 0], sample_mult_2[:, 1]
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
+ax1.scatter(x1, y1, alpha=0.5)
+ax1.set_aspect('equal')
+ax2.scatter(x2, y2, alpha=0.5)
+ax2.set_aspect('equal')
+plt.show()
+Results
+Options (original left-to-right order).
+1. 1 and 2
+Score: 0
+2. 0.5 and 1
+Score: 0
+3. 2 and 0.9
+Score: 0
+4. 0 and 1
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 1: 1 and 2 (order is imma-
+terial). eigh returns them in ascending order with the corresponding eigenvectors in columns.
+66
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 29.
+Mentimeter (Menti)
+The eigenvalues of sigma_1 are 2 and 1. What does the eigenvalue 2 represent?
+mu = np.array([0, 0])
+sigma_1 = np.array([[2, 0],
+[0, 1]])
+sigma_2 = np.array([[2, 0.9],
+[0.9, 1]])
+eigenvalues_1, eigenvectors_1 = np.linalg.eigh(sigma_1)
+eigenvalues_2, eigenvectors_2 = np.linalg.eigh(sigma_2)
+sample_mult_1 = np.random.multivariate_normal(mu, sigma_1, 1000)
+sample_mult_2 = np.random.multivariate_normal(mu, sigma_2, 1000)
+x1, y1 = sample_mult_1[:, 0], sample_mult_1[:, 1]
+x2, y2 = sample_mult_2[:, 0], sample_mult_2[:, 1]
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
+ax1.scatter(x1, y1, alpha=0.5)
+ax1.set_aspect('equal')
+ax2.scatter(x2, y2, alpha=0.5)
+ax2.set_aspect('equal')
+plt.show()
+Results
+Options (original left-to-right order).
+1. The data is tightly clustered
+along the corresponding
+eigenvector direction.
+Score: 0
+2. The data has high variance
+(spread) along the corresponding
+eigenvector direction.
+Score: 0
+3. The mean of the distribution is 2
+Score: 0
+4. The correlation between the two
+variables is 2.
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 2: variance 2 along the
+corresponding eigenvector, not mean 2 or correlation 2. The directional standard deviation is
+√
+2.
+67
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 30.
+Mentimeter (Menti)
+In sigma_2, the off-diagonal entry is 0.9. What does this indicate?
+mu = np.array([0, 0])
+sigma_1 = np.array([[2, 0],
+[0, 1]])
+sigma_2 = np.array([[2, 0.9],
+[0.9, 1]])
+eigenvalues_1, eigenvectors_1 = np.linalg.eigh(sigma_1)
+eigenvalues_2, eigenvectors_2 = np.linalg.eigh(sigma_2)
+sample_mult_1 = np.random.multivariate_normal(mu, sigma_1, 1000)
+sample_mult_2 = np.random.multivariate_normal(mu, sigma_2, 1000)
+x1, y1 = sample_mult_1[:, 0], sample_mult_1[:, 1]
+x2, y2 = sample_mult_2[:, 0], sample_mult_2[:, 1]
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
+ax1.scatter(x1, y1, alpha=0.5)
+ax1.set_aspect('equal')
+ax2.scatter(x2, y2, alpha=0.5)
+ax2.set_aspect('equal')
+plt.show()
+Results
+Options (original left-to-right order).
+1. The two variables are
+uncorrelated.
+Score: 0
+2. There is a strong positive
+correlation between the two
+variables.
+Score: 0
+3. The variance of the second
+variable is 0.9.
+Score: 0
+4. The mean of the distribution is 0.9.
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 2 is the closest qualitative
+choice: positive dependence. Precisely, the covariance is 0.9 and the correlation is 0.9/
+√
+2 ≈
+0.63640, not 0.9. “Strong has no universal numerical threshold.
+68
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 31.
+Mentimeter (Menti)
+Which of the following best describes the difference between the two scatter
+plots?
+Results
+Options (original left-to-right order).
+1. Both plots show circular clouds with
+no orientation.
+Score: 0
+2. The first plot shows an axis-aligned
+ellipse; the second shows a tilted
+ellipse due to the positive covariance.
+Score: 0
+3. Both plots show tilted ellipses.
+Score: 0
+4. The second plot shows a circular
+cloud because the off-diagonal is
+large.
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 2: first cloud axis-aligned,
+second tilted upward by positive covariance. The preserved plots use equal aspect ratios, which
+makes the spread comparison meaningful.
+69
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 32.
+Mentimeter (Menti)
+In the first plot, the ellipse is wider along the x-axis than the y-axis. Why?
+Results
+Options (original left-to-right order).
+1. Because the mean of X1X1 is
+greater than the mean of X2X2.
+Score: 0
+2. Because the variance of X1X1 (2)
+is larger than the variance of
+X2X2 (1).
+Score: 0
+3. Because the covariance
+between X1X1 and X2X2 is zero.
+Score: 0
+4. Because the sample size is 1000.
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 2: Var(X1) = 2 > 1 =
+Var(X2). Zero covariance explains axis alignment, not which direction is wider; different means
+would shift rather than widen the cloud.
+70
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 33.
+Mentimeter (Menti)
+If you computed the empirical covariance matrix of sample_mult_2, which of
+the following would you expect?
+mu = np.array([0, 0])
+sigma_1 = np.array([[2, 0],
+[0, 1]])
+sigma_2 = np.array([[2, 0.9],
+[0.9, 1]])
+eigenvalues_1, eigenvectors_1 = np.linalg.eigh(sigma_1)
+eigenvalues_2, eigenvectors_2 = np.linalg.eigh(sigma_2)
+sample_mult_1 = np.random.multivariate_normal(mu, sigma_1, 1000)
+sample_mult_2 = np.random.multivariate_normal(mu, sigma_2, 1000)
+x1, y1 = sample_mult_1[:, 0], sample_mult_1[:, 1]
+x2, y2 = sample_mult_2[:, 0], sample_mult_2[:, 1]
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
+ax1.scatter(x1, y1, alpha=0.5)
+ax1.set_aspect('equal')
+ax2.scatter(x2, y2, alpha=0.5)
+ax2.set_aspect('equal')
+plt.show()
+Results
+Options (original left-to-right order).
+1. The diagonal entries would be near 0,
+and the off-diagonal near 1
+Score: 0
+2. The empirical covariance would be
+close to sigma_2, with diagonal
+entries near 2 and 1 and off-diagonal
+near 0.9.
+Score: 0
+3. The empirical covariance would be
+exactly equal to sigma_1.
+Score: 0
+4. The empirical covariance would be
+the identity matrix.
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 2: diagonal entries fluctuate
+around 2 and 1 and the off-diagonal around 0.9. Use rowvar=False for sample rows; a finite
+sample is not required to reproduce the exact matrix.
+71
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 34.
+Mentimeter (Menti)
+Which probability is the question asking you to calculate?
+2.8
+Conditional Probability (Diagnostic Testing)
+A medical test for a rare disease is 99% accurate. The disease affects only 0.1% of the population.
+You are given:
+• P(Positive | Has Disease) = 0.99 (Sensitivity)
+• P(Negative | No Disease) = 0.99 (Specificity)
+• P(Has Disease) = 0.001
+Question: If someone tests positive, what is the probability they actually have the disease?
+Reminder: Conditional probability is calculated using:
+P(A | B) = P(A ∩B)
+P(B)
+Steps to Follow:
+1. Let:
+• Has Disease: the event that a person has the disease
+• Positive: the event that they test positive
+2. You are asked to compute P(Has Disease | Positive)
+3. Think through:
+• What is P(Has Disease ∩Positive)?
+• Use the law of total probability to calculate P(Positive)?
+• Is the result close to 0.99, 0.5, or much lower?
+Bonus:
+• Why might this result be surprising despite the test being 99% accurate?
+• What does this teach us about interpreting results for rare events?
+Results
+Options (original left-to-right order).
+1. P(Positive|Disease)
+Score: 0
+2. P(Disease|Positive)
+Score: 0
+3. P(Disease|Negative)
+Score: 0
+4. P(Positive|No Disease
+)
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 2: P(D | +), disease given a
+positive test. Sensitivity is the reverse conditional.
+72
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 35.
+Mentimeter (Menti)
+What does the 99% specificity tell us?
+2.8
+Conditional Probability (Diagnostic Testing)
+A medical test for a rare disease is 99% accurate. The disease affects only 0.1% of the population.
+You are given:
+• P(Positive | Has Disease) = 0.99 (Sensitivity)
+• P(Negative | No Disease) = 0.99 (Specificity)
+• P(Has Disease) = 0.001
+Question: If someone tests positive, what is the probability they actually have the disease?
+Reminder: Conditional probability is calculated using:
+P(A | B) = P(A ∩B)
+P(B)
+Steps to Follow:
+1. Let:
+• Has Disease: the event that a person has the disease
+• Positive: the event that they test positive
+2. You are asked to compute P(Has Disease | Positive)
+3. Think through:
+• What is P(Has Disease ∩Positive)?
+• Use the law of total probability to calculate P(Positive)?
+• Is the result close to 0.99, 0.5, or much lower?
+Bonus:
+• Why might this result be surprising despite the test being 99% accurate?
+• What does this teach us about interpreting results for rare events?
+Results
+Options (original left-to-right order).
+1. P(Disease|Positive)=0
+.99
+Score: 0
+2. P(Positive|Disease)=0
+.99
+Score: 0
+3. P(Negative|No Diseas
+e)=0.99
+Score: 0
+4. P(No Disease|Negativ
+e)=0.99
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 3: P(−| Dc) = 0.99. Its
+complement is the false-positive rate P(+ | Dc) = 0.01, not the probability of disease after a
+positive result.
+73
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 36.
+Mentimeter (Menti)
+Which group can generate false-positive results?
+2.8
+Conditional Probability (Diagnostic Testing)
+A medical test for a rare disease is 99% accurate. The disease affects only 0.1% of the population.
+You are given:
+• P(Positive | Has Disease) = 0.99 (Sensitivity)
+• P(Negative | No Disease) = 0.99 (Specificity)
+• P(Has Disease) = 0.001
+Question: If someone tests positive, what is the probability they actually have the disease?
+Reminder: Conditional probability is calculated using:
+P(A | B) = P(A ∩B)
+P(B)
+Steps to Follow:
+1. Let:
+• Has Disease: the event that a person has the disease
+• Positive: the event that they test positive
+2. You are asked to compute P(Has Disease | Positive)
+3. Think through:
+• What is P(Has Disease ∩Positive)?
+• Use the law of total probability to calculate P(Positive)?
+• Is the result close to 0.99, 0.5, or much lower?
+Bonus:
+• Why might this result be surprising despite the test being 99% accurate?
+• What does this teach us about interpreting results for rare events?
+Results
+Options (original left-to-right order).
+1. Only people who
+have the disease
+Score: 0
+2. Only people who test
+negative
+Score: 0
+3. People who do not
+have the disease
+Score: 0
+4. Nobody, because the
+test is 99% accurate
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 3: people without disease
+who test positive. A diseased person testing positive is a true positive.
+74
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 37.
+Mentimeter (Menti)
+Why does the disease prevalence of 0.1% matter?
+2.8
+Conditional Probability (Diagnostic Testing)
+A medical test for a rare disease is 99% accurate. The disease affects only 0.1% of the population.
+You are given:
+• P(Positive | Has Disease) = 0.99 (Sensitivity)
+• P(Negative | No Disease) = 0.99 (Specificity)
+• P(Has Disease) = 0.001
+Question: If someone tests positive, what is the probability they actually have the disease?
+Reminder: Conditional probability is calculated using:
+P(A | B) = P(A ∩B)
+P(B)
+Steps to Follow:
+1. Let:
+• Has Disease: the event that a person has the disease
+• Positive: the event that they test positive
+2. You are asked to compute P(Has Disease | Positive)
+3. Think through:
+• What is P(Has Disease ∩Positive)?
+• Use the law of total probability to calculate P(Positive)?
+• Is the result close to 0.99, 0.5, or much lower?
+Bonus:
+• Why might this result be surprising despite the test being 99% accurate?
+• What does this teach us about interpreting results for rare events?
+Results
+Options (original left-to-right order).
+1. It determines the sensitivity of the
+test
+Score: 0
+2. It determines the specificity of
+the test
+Score: 0
+3. It tells us how common the
+disease is before seeing the test
+result
+Score: 0
+4. It tells us the probability that a
+positive test is correct
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 3: the prior probability of
+disease before seeing the result, P(D) = 0.001; it does not determine sensitivity or specificity.
+75
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 38.
+Mentimeter (Menti)
+Suppose we test 100,000 people. Approximately how many actually have the
+disease?
+2.8
+Conditional Probability (Diagnostic Testing)
+A medical test for a rare disease is 99% accurate. The disease affects only 0.1% of the population.
+You are given:
+• P(Positive | Has Disease) = 0.99 (Sensitivity)
+• P(Negative | No Disease) = 0.99 (Specificity)
+• P(Has Disease) = 0.001
+Question: If someone tests positive, what is the probability they actually have the disease?
+Reminder: Conditional probability is calculated using:
+P(A | B) = P(A ∩B)
+P(B)
+Steps to Follow:
+1. Let:
+• Has Disease: the event that a person has the disease
+• Positive: the event that they test positive
+2. You are asked to compute P(Has Disease | Positive)
+3. Think through:
+• What is P(Has Disease ∩Positive)?
+• Use the law of total probability to calculate P(Positive)?
+• Is the result close to 0.99, 0.5, or much lower?
+Bonus:
+• Why might this result be surprising despite the test being 99% accurate?
+• What does this teach us about interpreting results for rare events?
+Results
+Options (original left-to-right order).
+1. 10
+Score: 0
+2. 100
+Score: 0
+3. 1000
+Score: 0
+4. 10000
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 2: expect 100000(0.001) = 100
+people with disease, leaving 99,900 without. Counts are expectations under the stated prevalence.
+76
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 39.
+Mentimeter (Menti)
+Of the 99,900 people without the disease, approximately how many will test
+positive if specificity is 99%?
+2.8
+Conditional Probability (Diagnostic Testing)
+A medical test for a rare disease is 99% accurate. The disease affects only 0.1% of the population.
+You are given:
+• P(Positive | Has Disease) = 0.99 (Sensitivity)
+• P(Negative | No Disease) = 0.99 (Specificity)
+• P(Has Disease) = 0.001
+Question: If someone tests positive, what is the probability they actually have the disease?
+Reminder: Conditional probability is calculated using:
+P(A | B) = P(A ∩B)
+P(B)
+Steps to Follow:
+1. Let:
+• Has Disease: the event that a person has the disease
+• Positive: the event that they test positive
+2. You are asked to compute P(Has Disease | Positive)
+3. Think through:
+• What is P(Has Disease ∩Positive)?
+• Use the law of total probability to calculate P(Positive)?
+• Is the result close to 0.99, 0.5, or much lower?
+Bonus:
+• Why might this result be surprising despite the test being 99% accurate?
+• What does this teach us about interpreting results for rare events?
+Results
+Options (original left-to-right order).
+1. 9990
+Score: 0
+2. 999
+Score: 0
+3. 99
+Score: 0
+4. 99.9
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 2: expect 99900(1 −0.99) =
+999 false positives.
+77
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 40.
+Mentimeter (Menti)
+Based on the previous questions, which statement is correct?
+2.8
+Conditional Probability (Diagnostic Testing)
+A medical test for a rare disease is 99% accurate. The disease affects only 0.1% of the population.
+You are given:
+• P(Positive | Has Disease) = 0.99 (Sensitivity)
+• P(Negative | No Disease) = 0.99 (Specificity)
+• P(Has Disease) = 0.001
+Question: If someone tests positive, what is the probability they actually have the disease?
+Reminder: Conditional probability is calculated using:
+P(A | B) = P(A ∩B)
+P(B)
+Steps to Follow:
+1. Let:
+• Has Disease: the event that a person has the disease
+• Positive: the event that they test positive
+2. You are asked to compute P(Has Disease | Positive)
+3. Think through:
+• What is P(Has Disease ∩Positive)?
+• Use the law of total probability to calculate P(Positive)?
+• Is the result close to 0.99, 0.5, or much lower?
+Bonus:
+• Why might this result be surprising despite the test being 99% accurate?
+• What does this teach us about interpreting results for rare events?
+Results
+Options (original left-to-right order).
+1. There will be more true positives
+than false positives
+Score: 0
+2. There will be roughly 99 true
+positives and 999 false positives
+Score: 0
+3. Almost everyone who tests
+positive will have the disease
+Score: 0
+4. Because sensitivity is 99%,
+approximately 99% of positive
+tests indicate disease
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 2: expect 99 true positives
+and 999 false positives, so positive predictive probability is 99/1098 ≈9.0164%, not 99%.
+78
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 41.
+Mentimeter (Menti)
+Which piece of information is most responsible for making the probability of
+disease given a positive test much lower than 99%?
+2.8
+Conditional Probability (Diagnostic Testing)
+A medical test for a rare disease is 99% accurate. The disease affects only 0.1% of the population.
+You are given:
+• P(Positive | Has Disease) = 0.99 (Sensitivity)
+• P(Negative | No Disease) = 0.99 (Specificity)
+• P(Has Disease) = 0.001
+Question: If someone tests positive, what is the probability they actually have the disease?
+Reminder: Conditional probability is calculated using:
+P(A | B) = P(A ∩B)
+P(B)
+Steps to Follow:
+1. Let:
+• Has Disease: the event that a person has the disease
+• Positive: the event that they test positive
+2. You are asked to compute P(Has Disease | Positive)
+3. Think through:
+• What is P(Has Disease ∩Positive)?
+• Use the law of total probability to calculate P(Positive)?
+• Is the result close to 0.99, 0.5, or much lower?
+Bonus:
+• Why might this result be surprising despite the test being 99% accurate?
+• What does this teach us about interpreting results for rare events?
+Results
+Options (original left-to-right order).
+1. The sensitivity being
+99%
+Score: 0
+2. The specificity being
+99%
+Score: 0
+3. The disease being
+rare
+Score: 0
+4. The fact that the test
+result is positive
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 3 is the intended comparative
+explanation: rarity creates many more disease-free people. A nonzero false-positive rate is also
+essential; at perfect specificity the base-rate effect would not generate false positives.
+79
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 42.
+Mentimeter (Menti)
+Two diseases have the same test sensitivity and specificity. Disease A affects
+0.1% of the population; Disease B affects 10%. Which statement is corre
+2.8
+Conditional Probability (Diagnostic Testing)
+A medical test for a rare disease is 99% accurate. The disease affects only 0.1% of the population.
+You are given:
+• P(Positive | Has Disease) = 0.99 (Sensitivity)
+• P(Negative | No Disease) = 0.99 (Specificity)
+• P(Has Disease) = 0.001
+Question: If someone tests positive, what is the probability they actually have the disease?
+Reminder: Conditional probability is calculated using:
+P(A | B) = P(A ∩B)
+P(B)
+Steps to Follow:
+1. Let:
+• Has Disease: the event that a person has the disease
+• Positive: the event that they test positive
+2. You are asked to compute P(Has Disease | Positive)
+3. Think through:
+• What is P(Has Disease ∩Positive)?
+• Use the law of total probability to calculate P(Positive)?
+• Is the result close to 0.99, 0.5, or much lower?
+Bonus:
+• Why might this result be surprising despite the test being 99% accurate?
+• What does this teach us about interpreting results for rare events?
+Results
+Options (original left-to-right order).
+1. The positive predictive
+probability must be the same for
+both diseases
+Score: 0
+2. The rarer disease will generally
+have a lower P(Disease|Positive)
+Score: 0
+3. The rarer disease will have higher
+sensitivity
+Score: 0
+4. Prevalence has no effect on
+conditional probability
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 2: with the same nondegen-
+erate test, the rarer disease has lower positive predictive probability. At prevalence 0.001 it is
+0.09016; at prevalence 0.1, 0.099/(0.099 + 0.009) = 0.91667. Sensitivity and specificity remain
+unchanged.
+80
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 43.
+Mentimeter (Menti)
+Suppose the prevalence of the disease increases while sensitivity and specificity
+remain unchanged. What generally happens to P(Disease|Positive)?
+2.8
+Conditional Probability (Diagnostic Testing)
+A medical test for a rare disease is 99% accurate. The disease affects only 0.1% of the population.
+You are given:
+• P(Positive | Has Disease) = 0.99 (Sensitivity)
+• P(Negative | No Disease) = 0.99 (Specificity)
+• P(Has Disease) = 0.001
+Question: If someone tests positive, what is the probability they actually have the disease?
+Reminder: Conditional probability is calculated using:
+P(A | B) = P(A ∩B)
+P(B)
+Steps to Follow:
+1. Let:
+• Has Disease: the event that a person has the disease
+• Positive: the event that they test positive
+2. You are asked to compute P(Has Disease | Positive)
+3. Think through:
+• What is P(Has Disease ∩Positive)?
+• Use the law of total probability to calculate P(Positive)?
+• Is the result close to 0.99, 0.5, or much lower?
+Bonus:
+• Why might this result be surprising despite the test being 99% accurate?
+• What does this teach us about interpreting results for rare events?
+Results
+Options (original left-to-right order).
+1. It decreases
+Score: 0
+2. It stays exactly the
+same
+Score: 0
+3. It increases
+Score: 0
+4. It becomes equal to
+sensitivity
+Score: 0
+Scores reproduce the displayed poll results; they are not an answer key.
+Worked practice answer — not an oﬀicial solution.
+Option 3: positive predictive probabil-
+ity increases for fixed positive sensitivity s and false-positive rate q. With g(π) = sπ/[sπ+q(1−π)],
+g′(π) = sq/[q + (s −q)π]2 > 0 when s, q > 0. Perfect specificity is a boundary case where defined
+PPV is already 1.
+81

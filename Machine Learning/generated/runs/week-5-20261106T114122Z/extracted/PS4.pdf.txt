@@ -1,0 +1,97 @@
+=== PHYSICAL PDF PAGE 1 ===
+Unassessed Problem Set 4
+Machine Learning
+EFDS 2025
+Jonas Lieber∗& Rishindra Melanathuru
+Discussed in week 5
+Problem 1. Gradient Descent on a Simple Function
+Consider the function f : R →R defined by:
+f(x) = 0.5(x −2)2 + 3.
+(a) Compute the derivative f ′(x) of this function by hand.
+(b) Plot the function f(x) for x ∈[0, 4]. Overlay the derivative f ′(x) on the same plot.
+(c) Does this function have a global minimum f ∗? Explain your reasoning.
+(d) Is there an optimal x that minimizes f(x)? Justify your answer.
+(e) Starting at x0 = 3, perform two steps of gradient descent by hand using a constant step size
+α = 0.1.
+(f) Starting at x0 = 1, perform two steps of gradient descent by hand using a constant step size
+α = 0.1.
+(g) Describe how the sign of the derivative f ′(x) affects the direction in which gradient descent
+updates the parameter.
+(h) Implement gradient descent for this function in code. Use it to run gradient descent for
+10,000 steps with constant step size α = 0.01.
+• Does the algorithm converge to the global minimum?
+• Report and interpret your result.
+∗Department of Economics & Public Policy, Imperial College London. j.lieber@imperial.ac.uk
+1
+
+
+=== PHYSICAL PDF PAGE 2 ===
+Problem 2. Solving OLS: Gradient Descent vs Normal Equation
+1. Write a function to compute the OLS estimate using the closed-form matrix formula.
+2. Derive the gradient of the OLS objective w.r.t. β.
+3. Write a function to compute the gradient given X, Y, β.
+4. Derive the Hessian of the OLS objective.
+5. Write a function to compute the Hessian given X, Y, β.
+6. Let n = 50, p = 5.
+Generate X with i.i.d.
+Uniform[0,1] entries.
+Let β = (1, 2, 3, 4, 5),
+Y = Xβ + U, where U ∼N(0, I).
+7. Implement gradient descent until within ℓ2 distance 0.01 of the true solution.
+Plot the
+objective value vs iterations.
+8. Implement Newton-Raphson method (without matrix inversion). Plot objective value vs
+iterations.
+9. Compare iteration count and runtime for gradient descent and Newton-Raphson.
+10. Bonus: Try different n, p. How do results change?
+2
+
+
+=== PHYSICAL PDF PAGE 3 ===
+Problem 3. Convexity of OLS
+1. For fixed x ∈Rp and y ∈R, define gx,y(β) = y −Pp
+j=1 xjβj. Show that:
+gx,y(λβ1 + (1 −λ)β2) = λgx,y(β1) + (1 −λ)gx,y(β2)
+for λ ∈[0, 1]. Is gx,y convex?
+2. Show that h(z) = z2 is convex.
+3. Let qx,y(β) = h(gx,y(β)). Show that qx,y is convex.
+4. Show that the sum t(w) = r(w) + s(w) is convex if r, s are convex.
+5. Use induction to show that v(z) = Pn
+i=1 vi(z) is convex for convex vi.
+6. Conclude that the OLS objective
+f(β) =
+n
+X
+i=1
+ 
+yi −
+p
+X
+j=1
+xijβj
+!2
+is convex.
+7. Why is convexity useful for optimization?
+3
+
+
+=== PHYSICAL PDF PAGE 4 ===
+Problem 4. Bonus: Convexity of Norms
+A norm is a function f : Rp →R such that:
+1. f(x) ≥0 for all x ∈Rp,
+2. f(x) = 0 if and only if x = 0 ∈Rp,
+3. For all x ∈Rp and a ∈R, f(ax) = |a|f(x),
+4. For all x, y ∈Rp, f(x + y) ≤f(x) + f(y).
+a) Show that any norm is convex using the definition from class. Which properties of a norm
+did you use?
+b) It is common to define the distance between two points x, y ∈Rp as d(x, y) = ∥x −y∥for
+some norm.
+(i) Interpret the properties of a norm in this context.
+(ii) What distance does ∥x∥measure?
+(iii) Find a point that:
+• is within distance 1 from the origin with respect to the ℓ2 norm,
+• is not within distance 1 from the origin with respect to the ℓ1 norm.
+(iv) For any p, q with q > p, find a point that:
+• is within distance 1 from the origin with respect to the ℓp norm,
+• is not within distance 1 from the origin with respect to the ℓq norm.
+4

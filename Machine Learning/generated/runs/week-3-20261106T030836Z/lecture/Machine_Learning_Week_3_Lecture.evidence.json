@@ -1,0 +1,627 @@
+{
+  "format": "latex",
+  "module": "Machine Learning",
+  "title": "Machine Learning — Week 3 Lecture",
+  "slice": null,
+  "model": null,
+  "template": "/home/siheon/projects/module-knowledge/src/module_knowledge/templates/module-notes.tex",
+  "template_sha256": "1b38adb82294213ee4f2696da1a1bc099d997560cda4250d8e340e3ceb4e5e6a",
+  "inputs": [
+    {
+      "kind": "body_fragment",
+      "path": "assembled-body.tex",
+      "sha256": "7000d66ba52c407c2d683b1aa942f45596455c738a062ab281eca29792e892ca"
+    },
+    {
+      "kind": "source_file",
+      "path": "source/lectures/2026-10-19_03/lecture2b.pdf",
+      "sha256": "cdc58cf6e9568f61d06f26f66cbd03808142de541ac99dfbfa069996c853e303",
+      "id": null,
+      "role": "lecture_slides"
+    },
+    {
+      "kind": "source_file",
+      "path": "source/lectures/2026-10-19_03/lecture2b_sol.pdf",
+      "sha256": "018ff5da9e29c63e9e02271f625f557975397c5a553a3877f505fdc99b73b497",
+      "id": null,
+      "role": "lecture_solution_slides"
+    },
+    {
+      "kind": "source_file",
+      "path": "source/lectures/2026-10-19_03/lecture_transcript_1.txt",
+      "sha256": "d6da28b2c518a704e6727f24c9d133edf0bfb5b25c585eba0ddd4e7dd115be82",
+      "id": null,
+      "role": "lecture_transcript"
+    },
+    {
+      "kind": "source_file",
+      "path": "source/lectures/2026-10-19_03/lecture_transcript_2.txt",
+      "sha256": "3fcdc7a1b64901ffcc0f09ef54d9f3a44dbd80e9f02a8cff4c563b70979e0240",
+      "id": null,
+      "role": "lecture_transcript"
+    }
+  ],
+  "assets": [
+    {
+      "kind": "figure_asset",
+      "path": "figures/housing.png",
+      "sha256": "f85903232807abfd324ac15b32b50eca8ed48d0ce4e7d64538f57b855efe854e"
+    },
+    {
+      "kind": "figure_asset",
+      "path": "figures/answer-1nn.png",
+      "sha256": "1b63fe047df39016bde4bb6a70c54a8ec6aca67a74b5863e6f27be81f2fb5e6e"
+    },
+    {
+      "kind": "figure_asset",
+      "path": "figures/answer-2nn.png",
+      "sha256": "603b7b834d779050cd70acb13952e4afa031daf9ccbb6cb41fb01f0d1622bb19"
+    },
+    {
+      "kind": "figure_asset",
+      "path": "figures/answer-5nn.png",
+      "sha256": "6d8e879ade88cefe61eb3a4dd5ebdeb416cb93e8b2443a06a1e9f3ddb9975b81"
+    },
+    {
+      "kind": "figure_asset",
+      "path": "figures/under-overfit.png",
+      "sha256": "9d665ba3c181ac770d05e724ff8625ebd66ecb9aaafb8dfb96a9fe4202c35112"
+    },
+    {
+      "kind": "figure_asset",
+      "path": "figures/cross-validation.png",
+      "sha256": "3296c5b41e6eb64a6f5f1a70c3fa53b1b16e0e33a8d1cbd3ec6793420fd6f87a"
+    },
+    {
+      "kind": "figure_asset",
+      "path": "figures/bias-variance.png",
+      "sha256": "ae042d0e1a5ce02f36bc144fe5b381dd366df8012c0fcc9452d9da9ceb1c14bc"
+    },
+    {
+      "kind": "figure_asset",
+      "path": "figures/dartboards.png",
+      "sha256": "ad93370254e1561d9aca08ec71c18dca85adcf2cefb12e3c262030d0c4fa0603"
+    },
+    {
+      "kind": "figure_asset",
+      "path": "figures/ltcm.png",
+      "sha256": "e4f16a1df72edd1f0a55b2f8b66de8c6af558adadd4ad5d74bfcb2b9ff33aa9c"
+    },
+    {
+      "kind": "figure_asset",
+      "path": "figures/close-neighbours.png",
+      "sha256": "b2795810e16e98f6ad33ab539650a7cf857cdd04ae1c8cc9ec894f40fcfdb55c"
+    },
+    {
+      "kind": "figure_asset",
+      "path": "figures/dimension-grid.png",
+      "sha256": "ab0800813d799d6704fde0966bcc7a6f9805f7ce6971aa808459808a3b588c03"
+    },
+    {
+      "kind": "figure_asset",
+      "path": "figures/james-stein-mc.png",
+      "sha256": "8468ca027227557a28d0bcc8e2117d11fcc44c8f776c3351bd0bcf3a50cdff04"
+    }
+  ],
+  "sources": [
+    {
+      "lectures": 3,
+      "path": "source/lectures/2026-10-19_03/lecture2b.pdf",
+      "locator": "physical PDF pp.1--85"
+    },
+    {
+      "lectures": 3,
+      "path": "source/lectures/2026-10-19_03/lecture2b_sol.pdf",
+      "locator": "physical PDF pp.1--88"
+    },
+    {
+      "lectures": 3,
+      "path": "source/lectures/2026-10-19_03/lecture_transcript_1.txt",
+      "locator": "lines 1--1907"
+    },
+    {
+      "lectures": 3,
+      "path": "source/lectures/2026-10-19_03/lecture_transcript_2.txt",
+      "locator": "lines 1--1797"
+    }
+  ],
+  "processing": {
+    "mode": "Source-grounded native-LaTeX authoring with frozen reviewed preferences",
+    "scope": "Week 3 only; week 4 requires fresh permission",
+    "builder_sha256": "87107b8e7b7ce93dfd891f9f8ff00d223e9be91f5cbb7594c1643380a5124e87",
+    "body_sha256": "e18611cdca9307d18d63962fa797755089066b60528267c293e6e0f0104743cf",
+    "preferences": {
+      "draft": {
+        "path": "/home/siheon/projects/module-knowledge/config/note-preferences.json",
+        "rules": [
+          {
+            "id": "complete-but-concise",
+            "status": "active",
+            "scope": "all",
+            "stages": [
+              "draft",
+              "outline"
+            ],
+            "instruction": "Compress phrasing and consolidate repetition, not useful information. Retain definitions, assumptions, derivations, examples, exceptions and useful figures; do not turn complete notes into a short synopsis.",
+            "feedback_ids": [],
+            "origin": "Existing standing note-style contract in software-development/module-knowledge-note-style; not inferred from a new page correction."
+          },
+          {
+            "id": "study-first-clean-edition",
+            "status": "active",
+            "scope": "all",
+            "stages": [
+              "draft",
+              "outline",
+              "review"
+            ],
+            "instruction": "Write the clean edition as direct study notes, not commentary about the evidence collection. Keep transcript/delivery comparisons, source-identification remarks, unavailable-source disclaimers and nonessential uncertainty audits in full-edition provenance or review metadata, not visible study prose. Preserve mathematical assumptions, consequential ambiguity, safety qualifications and the distinction between supplied official and independently worked answers in both editions. Retain structured source IDs and citations for auditing; never erase evidence or silently resolve a substantive conflict. For LaTeX body fragments, mark optional source commentary with \\sourceinfo{...} so the clean renderer can remove it explicitly. State necessary limitations directly instead of prefacing them with meta-language such as this is not a claim or the source says; preserve the substantive qualification.",
+            "feedback_ids": [
+              "week-1-human-feedback-3",
+              "week-1-human-feedback-4",
+              "week-1-human-feedback-7",
+              "week-1-human-feedback-8",
+              "week-1-human-feedback-9",
+              "week-2-human-feedback-1"
+            ]
+          },
+          {
+            "id": "principle-over-incidental-illustration",
+            "status": "active",
+            "scope": "all",
+            "stages": [
+              "draft",
+              "outline",
+              "review"
+            ],
+            "instruction": "For a rhetorical live visual, prompt demonstration or incidental news anecdote that adds no distinct examinable reasoning, state its teaching principle directly instead of narrating the demonstration or reproducing decorative imagery. Retain examples that are needed to understand a concept, equation, method or application; brevity is not permission to omit useful course content.",
+            "feedback_ids": [
+              "week-1-human-feedback-1"
+            ]
+          },
+          {
+            "id": "figures-before-dependent-explanation",
+            "status": "active",
+            "scope": "all",
+            "stages": [
+              "draft",
+              "outline",
+              "review"
+            ],
+            "instruction": "When an explanation depends on seeing an original image, diagram or plot, place that figure immediately above its first dependent explanation, keeping the figure and explanation together where practical. Do not describe an unseen visual first and put the image on a later page. Keep original figure attribution separate from unnecessary source narration.",
+            "feedback_ids": [
+              "week-1-human-feedback-5"
+            ]
+          },
+          {
+            "id": "explicit-example-classifications",
+            "status": "active",
+            "scope": "all",
+            "stages": [
+              "draft",
+              "outline",
+              "review"
+            ],
+            "instruction": "When examples teach a contrast or classification, state the relevant category explicitly for each example rather than making the reader infer it from the story. In explicit-programming examples, label each as explicitly programmed or not explicitly programmed in the stated sense and give the brief reason. Do not apply software classifications literally to human analogies outside that teaching context.",
+            "feedback_ids": [
+              "week-1-human-feedback-2"
+            ]
+          },
+          {
+            "id": "question-then-worked-answer",
+            "status": "active",
+            "scope": "all",
+            "stages": [
+              "draft",
+              "outline",
+              "review"
+            ],
+            "instruction": "Keep each complete practice question immediately followed by its corresponding worked answer before moving to the next question. Do not put all worked answers in an earlier section and the reconstructed questions in a distant appendix. Keep multi-page questions and all their subparts together before the answer. Preserve original question/code wording and clearly label supplied official solutions versus independently worked answers; do not invent an answer for introductory pages that contain no question.",
+            "feedback_ids": [
+              "week-1-human-feedback-10"
+            ]
+          },
+          {
+            "id": "preserve-complete-mathematical-notation",
+            "status": "active",
+            "scope": "all",
+            "stages": [
+              "draft",
+              "outline",
+              "review"
+            ],
+            "instruction": "Preserve complete mathematical statements from the supplied materials, including domains/codomains, optimisation restrictions beneath min/max, conditioning events, indices, bounds, function classes and parameter spaces. Define functions and symbols at their point of use. Add equivalent forms and explanations, but do not replace a complete expression with an abridged one. Flag genuine source errors separately rather than silently treating them as correct or deleting notation.",
+            "feedback_ids": [
+              "week-2-human-feedback-2",
+              "week-2-human-feedback-4",
+              "week-2-human-feedback-5"
+            ]
+          },
+          {
+            "id": "plain-language-proof-recaps",
+            "status": "active",
+            "scope": "all",
+            "stages": [
+              "draft",
+              "outline",
+              "review"
+            ],
+            "instruction": "End complex proofs and derivations with a short plain-language recap: what was shown, why the key step works and what the result means. The recap supplements rather than replaces formal steps and assumptions.",
+            "feedback_ids": [
+              "week-2-human-feedback-7"
+            ]
+          },
+          {
+            "id": "explain-brief-advanced-concepts",
+            "status": "active",
+            "scope": "all",
+            "stages": [
+              "draft",
+              "outline",
+              "review"
+            ],
+            "instruction": "When a lecturer briefly mentions a difficult concept needed for understanding, add a clear definition, intuition and a small example or derivation. Identify supplementary explanations as such, retain their assumptions, and do not present them as supplied official solutions or additional lecture content.",
+            "feedback_ids": [
+              "week-2-human-feedback-8"
+            ]
+          },
+          {
+            "id": "law-of-iterated-expectations-name",
+            "status": "active",
+            "scope": "all",
+            "stages": [
+              "draft",
+              "outline",
+              "review"
+            ],
+            "instruction": "Use the name Law of Iterated Expectations consistently in explanatory prose, headings and proof annotations instead of tower property. Preserve wording inside verbatim source reproductions and keep conditioning information sets explicit.",
+            "feedback_ids": [
+              "week-2-human-feedback-6"
+            ]
+          }
+        ],
+        "sha256": "0bff7ff5c166ca5a43b314d7722758df9ce58550b3e26e97a6b0b6d70db8f00e",
+        "prompt_suffix": "\n\nApproved note preferences (presentation only; preserve the evidence, coverage, academic-integrity and output-schema requirements above):\n- Compress phrasing and consolidate repetition, not useful information. Retain definitions, assumptions, derivations, examples, exceptions and useful figures; do not turn complete notes into a short synopsis.\n- Write the clean edition as direct study notes, not commentary about the evidence collection. Keep transcript/delivery comparisons, source-identification remarks, unavailable-source disclaimers and nonessential uncertainty audits in full-edition provenance or review metadata, not visible study prose. Preserve mathematical assumptions, consequential ambiguity, safety qualifications and the distinction between supplied official and independently worked answers in both editions. Retain structured source IDs and citations for auditing; never erase evidence or silently resolve a substantive conflict. For LaTeX body fragments, mark optional source commentary with \\sourceinfo{...} so the clean renderer can remove it explicitly. State necessary limitations directly instead of prefacing them with meta-language such as this is not a claim or the source says; preserve the substantive qualification.\n- For a rhetorical live visual, prompt demonstration or incidental news anecdote that adds no distinct examinable reasoning, state its teaching principle directly instead of narrating the demonstration or reproducing decorative imagery. Retain examples that are needed to understand a concept, equation, method or application; brevity is not permission to omit useful course content.\n- When an explanation depends on seeing an original image, diagram or plot, place that figure immediately above its first dependent explanation, keeping the figure and explanation together where practical. Do not describe an unseen visual first and put the image on a later page. Keep original figure attribution separate from unnecessary source narration.\n- When examples teach a contrast or classification, state the relevant category explicitly for each example rather than making the reader infer it from the story. In explicit-programming examples, label each as explicitly programmed or not explicitly programmed in the stated sense and give the brief reason. Do not apply software classifications literally to human analogies outside that teaching context.\n- Keep each complete practice question immediately followed by its corresponding worked answer before moving to the next question. Do not put all worked answers in an earlier section and the reconstructed questions in a distant appendix. Keep multi-page questions and all their subparts together before the answer. Preserve original question/code wording and clearly label supplied official solutions versus independently worked answers; do not invent an answer for introductory pages that contain no question.\n- Preserve complete mathematical statements from the supplied materials, including domains/codomains, optimisation restrictions beneath min/max, conditioning events, indices, bounds, function classes and parameter spaces. Define functions and symbols at their point of use. Add equivalent forms and explanations, but do not replace a complete expression with an abridged one. Flag genuine source errors separately rather than silently treating them as correct or deleting notation.\n- End complex proofs and derivations with a short plain-language recap: what was shown, why the key step works and what the result means. The recap supplements rather than replaces formal steps and assumptions.\n- When a lecturer briefly mentions a difficult concept needed for understanding, add a clear definition, intuition and a small example or derivation. Identify supplementary explanations as such, retain their assumptions, and do not present them as supplied official solutions or additional lecture content.\n- Use the name Law of Iterated Expectations consistently in explanatory prose, headings and proof annotations instead of tower property. Preserve wording inside verbatim source reproductions and keep conditioning information sets explicit."
+      },
+      "outline": {
+        "path": "/home/siheon/projects/module-knowledge/config/note-preferences.json",
+        "rules": [
+          {
+            "id": "complete-but-concise",
+            "status": "active",
+            "scope": "all",
+            "stages": [
+              "draft",
+              "outline"
+            ],
+            "instruction": "Compress phrasing and consolidate repetition, not useful information. Retain definitions, assumptions, derivations, examples, exceptions and useful figures; do not turn complete notes into a short synopsis.",
+            "feedback_ids": [],
+            "origin": "Existing standing note-style contract in software-development/module-knowledge-note-style; not inferred from a new page correction."
+          },
+          {
+            "id": "topic-and-nested-bullets",
+            "status": "active",
+            "scope": "all",
+            "stages": [
+              "outline"
+            ],
+            "instruction": "Use specific topic subheadings and concise nested bullets: place definitions, assumptions, reasoning and examples beneath the relevant parent concept, rather than one flat list.",
+            "feedback_ids": [],
+            "origin": "Existing standing note-style contract in software-development/module-knowledge-note-style."
+          },
+          {
+            "id": "study-first-clean-edition",
+            "status": "active",
+            "scope": "all",
+            "stages": [
+              "draft",
+              "outline",
+              "review"
+            ],
+            "instruction": "Write the clean edition as direct study notes, not commentary about the evidence collection. Keep transcript/delivery comparisons, source-identification remarks, unavailable-source disclaimers and nonessential uncertainty audits in full-edition provenance or review metadata, not visible study prose. Preserve mathematical assumptions, consequential ambiguity, safety qualifications and the distinction between supplied official and independently worked answers in both editions. Retain structured source IDs and citations for auditing; never erase evidence or silently resolve a substantive conflict. For LaTeX body fragments, mark optional source commentary with \\sourceinfo{...} so the clean renderer can remove it explicitly. State necessary limitations directly instead of prefacing them with meta-language such as this is not a claim or the source says; preserve the substantive qualification.",
+            "feedback_ids": [
+              "week-1-human-feedback-3",
+              "week-1-human-feedback-4",
+              "week-1-human-feedback-7",
+              "week-1-human-feedback-8",
+              "week-1-human-feedback-9",
+              "week-2-human-feedback-1"
+            ]
+          },
+          {
+            "id": "principle-over-incidental-illustration",
+            "status": "active",
+            "scope": "all",
+            "stages": [
+              "draft",
+              "outline",
+              "review"
+            ],
+            "instruction": "For a rhetorical live visual, prompt demonstration or incidental news anecdote that adds no distinct examinable reasoning, state its teaching principle directly instead of narrating the demonstration or reproducing decorative imagery. Retain examples that are needed to understand a concept, equation, method or application; brevity is not permission to omit useful course content.",
+            "feedback_ids": [
+              "week-1-human-feedback-1"
+            ]
+          },
+          {
+            "id": "figures-before-dependent-explanation",
+            "status": "active",
+            "scope": "all",
+            "stages": [
+              "draft",
+              "outline",
+              "review"
+            ],
+            "instruction": "When an explanation depends on seeing an original image, diagram or plot, place that figure immediately above its first dependent explanation, keeping the figure and explanation together where practical. Do not describe an unseen visual first and put the image on a later page. Keep original figure attribution separate from unnecessary source narration.",
+            "feedback_ids": [
+              "week-1-human-feedback-5"
+            ]
+          },
+          {
+            "id": "explicit-example-classifications",
+            "status": "active",
+            "scope": "all",
+            "stages": [
+              "draft",
+              "outline",
+              "review"
+            ],
+            "instruction": "When examples teach a contrast or classification, state the relevant category explicitly for each example rather than making the reader infer it from the story. In explicit-programming examples, label each as explicitly programmed or not explicitly programmed in the stated sense and give the brief reason. Do not apply software classifications literally to human analogies outside that teaching context.",
+            "feedback_ids": [
+              "week-1-human-feedback-2"
+            ]
+          },
+          {
+            "id": "question-then-worked-answer",
+            "status": "active",
+            "scope": "all",
+            "stages": [
+              "draft",
+              "outline",
+              "review"
+            ],
+            "instruction": "Keep each complete practice question immediately followed by its corresponding worked answer before moving to the next question. Do not put all worked answers in an earlier section and the reconstructed questions in a distant appendix. Keep multi-page questions and all their subparts together before the answer. Preserve original question/code wording and clearly label supplied official solutions versus independently worked answers; do not invent an answer for introductory pages that contain no question.",
+            "feedback_ids": [
+              "week-1-human-feedback-10"
+            ]
+          },
+          {
+            "id": "preserve-complete-mathematical-notation",
+            "status": "active",
+            "scope": "all",
+            "stages": [
+              "draft",
+              "outline",
+              "review"
+            ],
+            "instruction": "Preserve complete mathematical statements from the supplied materials, including domains/codomains, optimisation restrictions beneath min/max, conditioning events, indices, bounds, function classes and parameter spaces. Define functions and symbols at their point of use. Add equivalent forms and explanations, but do not replace a complete expression with an abridged one. Flag genuine source errors separately rather than silently treating them as correct or deleting notation.",
+            "feedback_ids": [
+              "week-2-human-feedback-2",
+              "week-2-human-feedback-4",
+              "week-2-human-feedback-5"
+            ]
+          },
+          {
+            "id": "plain-language-proof-recaps",
+            "status": "active",
+            "scope": "all",
+            "stages": [
+              "draft",
+              "outline",
+              "review"
+            ],
+            "instruction": "End complex proofs and derivations with a short plain-language recap: what was shown, why the key step works and what the result means. The recap supplements rather than replaces formal steps and assumptions.",
+            "feedback_ids": [
+              "week-2-human-feedback-7"
+            ]
+          },
+          {
+            "id": "explain-brief-advanced-concepts",
+            "status": "active",
+            "scope": "all",
+            "stages": [
+              "draft",
+              "outline",
+              "review"
+            ],
+            "instruction": "When a lecturer briefly mentions a difficult concept needed for understanding, add a clear definition, intuition and a small example or derivation. Identify supplementary explanations as such, retain their assumptions, and do not present them as supplied official solutions or additional lecture content.",
+            "feedback_ids": [
+              "week-2-human-feedback-8"
+            ]
+          },
+          {
+            "id": "law-of-iterated-expectations-name",
+            "status": "active",
+            "scope": "all",
+            "stages": [
+              "draft",
+              "outline",
+              "review"
+            ],
+            "instruction": "Use the name Law of Iterated Expectations consistently in explanatory prose, headings and proof annotations instead of tower property. Preserve wording inside verbatim source reproductions and keep conditioning information sets explicit.",
+            "feedback_ids": [
+              "week-2-human-feedback-6"
+            ]
+          }
+        ],
+        "sha256": "0ea2c50ff3b60498f741ba50b4346582b8a531b535ea08e211cbd1cded02c3bf",
+        "prompt_suffix": "\n\nApproved note preferences (presentation only; preserve the evidence, coverage, academic-integrity and output-schema requirements above):\n- Compress phrasing and consolidate repetition, not useful information. Retain definitions, assumptions, derivations, examples, exceptions and useful figures; do not turn complete notes into a short synopsis.\n- Use specific topic subheadings and concise nested bullets: place definitions, assumptions, reasoning and examples beneath the relevant parent concept, rather than one flat list.\n- Write the clean edition as direct study notes, not commentary about the evidence collection. Keep transcript/delivery comparisons, source-identification remarks, unavailable-source disclaimers and nonessential uncertainty audits in full-edition provenance or review metadata, not visible study prose. Preserve mathematical assumptions, consequential ambiguity, safety qualifications and the distinction between supplied official and independently worked answers in both editions. Retain structured source IDs and citations for auditing; never erase evidence or silently resolve a substantive conflict. For LaTeX body fragments, mark optional source commentary with \\sourceinfo{...} so the clean renderer can remove it explicitly. State necessary limitations directly instead of prefacing them with meta-language such as this is not a claim or the source says; preserve the substantive qualification.\n- For a rhetorical live visual, prompt demonstration or incidental news anecdote that adds no distinct examinable reasoning, state its teaching principle directly instead of narrating the demonstration or reproducing decorative imagery. Retain examples that are needed to understand a concept, equation, method or application; brevity is not permission to omit useful course content.\n- When an explanation depends on seeing an original image, diagram or plot, place that figure immediately above its first dependent explanation, keeping the figure and explanation together where practical. Do not describe an unseen visual first and put the image on a later page. Keep original figure attribution separate from unnecessary source narration.\n- When examples teach a contrast or classification, state the relevant category explicitly for each example rather than making the reader infer it from the story. In explicit-programming examples, label each as explicitly programmed or not explicitly programmed in the stated sense and give the brief reason. Do not apply software classifications literally to human analogies outside that teaching context.\n- Keep each complete practice question immediately followed by its corresponding worked answer before moving to the next question. Do not put all worked answers in an earlier section and the reconstructed questions in a distant appendix. Keep multi-page questions and all their subparts together before the answer. Preserve original question/code wording and clearly label supplied official solutions versus independently worked answers; do not invent an answer for introductory pages that contain no question.\n- Preserve complete mathematical statements from the supplied materials, including domains/codomains, optimisation restrictions beneath min/max, conditioning events, indices, bounds, function classes and parameter spaces. Define functions and symbols at their point of use. Add equivalent forms and explanations, but do not replace a complete expression with an abridged one. Flag genuine source errors separately rather than silently treating them as correct or deleting notation.\n- End complex proofs and derivations with a short plain-language recap: what was shown, why the key step works and what the result means. The recap supplements rather than replaces formal steps and assumptions.\n- When a lecturer briefly mentions a difficult concept needed for understanding, add a clear definition, intuition and a small example or derivation. Identify supplementary explanations as such, retain their assumptions, and do not present them as supplied official solutions or additional lecture content.\n- Use the name Law of Iterated Expectations consistently in explanatory prose, headings and proof annotations instead of tower property. Preserve wording inside verbatim source reproductions and keep conditioning information sets explicit."
+      },
+      "review": {
+        "path": "/home/siheon/projects/module-knowledge/config/note-preferences.json",
+        "rules": [
+          {
+            "id": "three-field-review",
+            "status": "active",
+            "scope": "all",
+            "stages": [
+              "review"
+            ],
+            "instruction": "Accept only File, Page and Suggested change in ordinary human sentences. Treat physical PDF pages as the default and allow Page: all. Locate the source yourself; do not require quotes, headings, citations, reasons or technical replacement wording.",
+            "feedback_ids": [
+              "simple-review-format"
+            ]
+          },
+          {
+            "id": "persistent-feedback-learning",
+            "status": "active",
+            "scope": "all",
+            "stages": [
+              "review"
+            ],
+            "instruction": "Preserve each original suggestion and its disposition in the durable edit history. Distinguish one-off content corrections from reusable presentation preferences. Promote explicit general preferences into this register; keep uncertain inferred patterns as candidates. Reuse active preferences in future notes and preserve superseded rules and their reasons.",
+            "feedback_ids": [
+              "durable-preference-learning"
+            ]
+          },
+          {
+            "id": "study-first-clean-edition",
+            "status": "active",
+            "scope": "all",
+            "stages": [
+              "draft",
+              "outline",
+              "review"
+            ],
+            "instruction": "Write the clean edition as direct study notes, not commentary about the evidence collection. Keep transcript/delivery comparisons, source-identification remarks, unavailable-source disclaimers and nonessential uncertainty audits in full-edition provenance or review metadata, not visible study prose. Preserve mathematical assumptions, consequential ambiguity, safety qualifications and the distinction between supplied official and independently worked answers in both editions. Retain structured source IDs and citations for auditing; never erase evidence or silently resolve a substantive conflict. For LaTeX body fragments, mark optional source commentary with \\sourceinfo{...} so the clean renderer can remove it explicitly. State necessary limitations directly instead of prefacing them with meta-language such as this is not a claim or the source says; preserve the substantive qualification.",
+            "feedback_ids": [
+              "week-1-human-feedback-3",
+              "week-1-human-feedback-4",
+              "week-1-human-feedback-7",
+              "week-1-human-feedback-8",
+              "week-1-human-feedback-9",
+              "week-2-human-feedback-1"
+            ]
+          },
+          {
+            "id": "principle-over-incidental-illustration",
+            "status": "active",
+            "scope": "all",
+            "stages": [
+              "draft",
+              "outline",
+              "review"
+            ],
+            "instruction": "For a rhetorical live visual, prompt demonstration or incidental news anecdote that adds no distinct examinable reasoning, state its teaching principle directly instead of narrating the demonstration or reproducing decorative imagery. Retain examples that are needed to understand a concept, equation, method or application; brevity is not permission to omit useful course content.",
+            "feedback_ids": [
+              "week-1-human-feedback-1"
+            ]
+          },
+          {
+            "id": "figures-before-dependent-explanation",
+            "status": "active",
+            "scope": "all",
+            "stages": [
+              "draft",
+              "outline",
+              "review"
+            ],
+            "instruction": "When an explanation depends on seeing an original image, diagram or plot, place that figure immediately above its first dependent explanation, keeping the figure and explanation together where practical. Do not describe an unseen visual first and put the image on a later page. Keep original figure attribution separate from unnecessary source narration.",
+            "feedback_ids": [
+              "week-1-human-feedback-5"
+            ]
+          },
+          {
+            "id": "explicit-example-classifications",
+            "status": "active",
+            "scope": "all",
+            "stages": [
+              "draft",
+              "outline",
+              "review"
+            ],
+            "instruction": "When examples teach a contrast or classification, state the relevant category explicitly for each example rather than making the reader infer it from the story. In explicit-programming examples, label each as explicitly programmed or not explicitly programmed in the stated sense and give the brief reason. Do not apply software classifications literally to human analogies outside that teaching context.",
+            "feedback_ids": [
+              "week-1-human-feedback-2"
+            ]
+          },
+          {
+            "id": "question-then-worked-answer",
+            "status": "active",
+            "scope": "all",
+            "stages": [
+              "draft",
+              "outline",
+              "review"
+            ],
+            "instruction": "Keep each complete practice question immediately followed by its corresponding worked answer before moving to the next question. Do not put all worked answers in an earlier section and the reconstructed questions in a distant appendix. Keep multi-page questions and all their subparts together before the answer. Preserve original question/code wording and clearly label supplied official solutions versus independently worked answers; do not invent an answer for introductory pages that contain no question.",
+            "feedback_ids": [
+              "week-1-human-feedback-10"
+            ]
+          },
+          {
+            "id": "preserve-complete-mathematical-notation",
+            "status": "active",
+            "scope": "all",
+            "stages": [
+              "draft",
+              "outline",
+              "review"
+            ],
+            "instruction": "Preserve complete mathematical statements from the supplied materials, including domains/codomains, optimisation restrictions beneath min/max, conditioning events, indices, bounds, function classes and parameter spaces. Define functions and symbols at their point of use. Add equivalent forms and explanations, but do not replace a complete expression with an abridged one. Flag genuine source errors separately rather than silently treating them as correct or deleting notation.",
+            "feedback_ids": [
+              "week-2-human-feedback-2",
+              "week-2-human-feedback-4",
+              "week-2-human-feedback-5"
+            ]
+          },
+          {
+            "id": "plain-language-proof-recaps",
+            "status": "active",
+            "scope": "all",
+            "stages": [
+              "draft",
+              "outline",
+              "review"
+            ],
+            "instruction": "End complex proofs and derivations with a short plain-language recap: what was shown, why the key step works and what the result means. The recap supplements rather than replaces formal steps and assumptions.",
+            "feedback_ids": [
+              "week-2-human-feedback-7"
+            ]
+          },
+          {
+            "id": "explain-brief-advanced-concepts",
+            "status": "active",
+            "scope": "all",
+            "stages": [
+              "draft",
+              "outline",
+              "review"
+            ],
+            "instruction": "When a lecturer briefly mentions a difficult concept needed for understanding, add a clear definition, intuition and a small example or derivation. Identify supplementary explanations as such, retain their assumptions, and do not present them as supplied official solutions or additional lecture content.",
+            "feedback_ids": [
+              "week-2-human-feedback-8"
+            ]
+          },
+          {
+            "id": "law-of-iterated-expectations-name",
+            "status": "active",
+            "scope": "all",
+            "stages": [
+              "draft",
+              "outline",
+              "review"
+            ],
+            "instruction": "Use the name Law of Iterated Expectations consistently in explanatory prose, headings and proof annotations instead of tower property. Preserve wording inside verbatim source reproductions and keep conditioning information sets explicit.",
+            "feedback_ids": [
+              "week-2-human-feedback-6"
+            ]
+          }
+        ],
+        "sha256": "cf57f90dffe1f3135cde7ee57a0cd2f5948521a7ae3092d5f335a10a83728069",
+        "prompt_suffix": "\n\nApproved note preferences (presentation only; preserve the evidence, coverage, academic-integrity and output-schema requirements above):\n- Accept only File, Page and Suggested change in ordinary human sentences. Treat physical PDF pages as the default and allow Page: all. Locate the source yourself; do not require quotes, headings, citations, reasons or technical replacement wording.\n- Preserve each original suggestion and its disposition in the durable edit history. Distinguish one-off content corrections from reusable presentation preferences. Promote explicit general preferences into this register; keep uncertain inferred patterns as candidates. Reuse active preferences in future notes and preserve superseded rules and their reasons.\n- Write the clean edition as direct study notes, not commentary about the evidence collection. Keep transcript/delivery comparisons, source-identification remarks, unavailable-source disclaimers and nonessential uncertainty audits in full-edition provenance or review metadata, not visible study prose. Preserve mathematical assumptions, consequential ambiguity, safety qualifications and the distinction between supplied official and independently worked answers in both editions. Retain structured source IDs and citations for auditing; never erase evidence or silently resolve a substantive conflict. For LaTeX body fragments, mark optional source commentary with \\sourceinfo{...} so the clean renderer can remove it explicitly. State necessary limitations directly instead of prefacing them with meta-language such as this is not a claim or the source says; preserve the substantive qualification.\n- For a rhetorical live visual, prompt demonstration or incidental news anecdote that adds no distinct examinable reasoning, state its teaching principle directly instead of narrating the demonstration or reproducing decorative imagery. Retain examples that are needed to understand a concept, equation, method or application; brevity is not permission to omit useful course content.\n- When an explanation depends on seeing an original image, diagram or plot, place that figure immediately above its first dependent explanation, keeping the figure and explanation together where practical. Do not describe an unseen visual first and put the image on a later page. Keep original figure attribution separate from unnecessary source narration.\n- When examples teach a contrast or classification, state the relevant category explicitly for each example rather than making the reader infer it from the story. In explicit-programming examples, label each as explicitly programmed or not explicitly programmed in the stated sense and give the brief reason. Do not apply software classifications literally to human analogies outside that teaching context.\n- Keep each complete practice question immediately followed by its corresponding worked answer before moving to the next question. Do not put all worked answers in an earlier section and the reconstructed questions in a distant appendix. Keep multi-page questions and all their subparts together before the answer. Preserve original question/code wording and clearly label supplied official solutions versus independently worked answers; do not invent an answer for introductory pages that contain no question.\n- Preserve complete mathematical statements from the supplied materials, including domains/codomains, optimisation restrictions beneath min/max, conditioning events, indices, bounds, function classes and parameter spaces. Define functions and symbols at their point of use. Add equivalent forms and explanations, but do not replace a complete expression with an abridged one. Flag genuine source errors separately rather than silently treating them as correct or deleting notation.\n- End complex proofs and derivations with a short plain-language recap: what was shown, why the key step works and what the result means. The recap supplements rather than replaces formal steps and assumptions.\n- When a lecturer briefly mentions a difficult concept needed for understanding, add a clear definition, intuition and a small example or derivation. Identify supplementary explanations as such, retain their assumptions, and do not present them as supplied official solutions or additional lecture content.\n- Use the name Law of Iterated Expectations consistently in explanatory prose, headings and proof annotations instead of tower property. Preserve wording inside verbatim source reproductions and keep conditioning information sets explicit."
+      }
+    },
+    "preferences_sha256": "22e1d86bca065e45155b7d15cfb9da68770357ad504a4797950cea36496322c8",
+    "sources_read_only": true,
+    "raw_source_code_executed": false
+  },
+  "items": [],
+  "skipped": [],
+  "output_sha256": "9c82e43bf337723ad745c5f4c753ab1489ccda32cb7e32013802b1673ecb48fa",
+  "postprocessing": {
+    "builder": "/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-3-20261106T030836Z/build_week3.py",
+    "builder_sha256": "87107b8e7b7ce93dfd891f9f8ff00d223e9be91f5cbb7594c1643380a5124e87",
+    "citation_paragraphs": true,
+    "wrapping_verbatim_package": null
+  }
+}

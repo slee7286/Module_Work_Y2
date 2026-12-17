@@ -1,0 +1,615 @@
+=== PDF PAGE 1 ===
+Problem Set 0: Python, Probability and Statistics
+Refresher
+Machine Learning
+This problem set is designed to refresh your understanding of basic Python programming
+and essential concepts in probability and statistics which were covered in the first year. Ide-
+ally, you should work through this problem set before the first Machine Learning lecture so
+that you have time to cover any gaps in your knowledge, if necessary.
+The python examples seem arbitrary (search algorithms for example) but practice the es-
+sential skills (for loop, if-else, numpy etc.). The probability and stats concepts have been
+introduced in the first year. Practicing them with Python will deepen your understanding.
+This problem set is much longer than all other problem sets for machine learning.
+For
+this problem set, you do not have to work through every question. Rather, every question
+is an invitation to refresh a certain bit of material. Feel free to skip something of which
+you are certain that you are able to do without help. Solutions to this problem set will be
+posted on the Monday of the week of the first lecture. Use them only after you have given
+the problem a fair shot. It is deceivingly easy to think something is understood once one
+reads the solutions. This also applies to using generative AI.
+You are allowed and welcome to use generative AI (ChatGPT and friends) at any point
+of the course, including for problem sets, but not for the final exam. There are more and
+less smart ways of using it. A less smart way would be to copy & paste a problem into
+generative AI, wait for it to give an answer, and then copy & paste that answer into your
+submission file. While this often leads to reasonable submissions and grades, little intellec-
+tual growth materializes. It is analogous to using a robot to move weights at the gym - your
+muscles will not grow. The smart way of using it is to try a question yourself. If you can
+solve it yourself, comparing the answer to genAI is often insightful. If you cannot solve it
+yourself, you can start a conversation with it, asking it to re-explain the concepts involved,
+describe what you are confused by - much as if it were your study partner.
+Remember
+that it can make mistakes, too. So always try to understand its output and reasoning before
+submitting anything. This is exactly how you will be expected to use genAI in the workplace.
+An exceptional resource to this course is EdStem. It is a discussion forum in which you
+can ask and answer questions, post and even run code, all anonymously to your peers. You
+can start using it as soon as you have access to it. The module and tutorial lead will an-
+swer questions there. You can even post your genAI conversations there if there’s something
+you’re confused by or find worth sharing for whichever reason.
+1
+
+
+=== PDF PAGE 2 ===
+Contents
+1
+Python Refresher
+3
+1.1
+Compute the Average . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3
+1.2
+Count Above Average
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4
+1.3
+Linear Search . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5
+1.4
+Binary Search (Optional) . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6
+1.5
+Implement Bubble Sort . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+8
+1.6
+Trace Merge sort
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+9
+1.7
+Modify Merge Sort . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+11
+1.8
+Implement max() (Without Built-in Function) . . . . . . . . . . . . . . . . .
+12
+1.9
+Frequency Counter (Using a Dictionary)
+. . . . . . . . . . . . . . . . . . . .
+13
+2
+Probability and Statistics Refresher
+14
+2.1
+Simulate a Coin Flip (Using NumPy) . . . . . . . . . . . . . . . . . . . . . .
+14
+2.2
+Estimate Probability from Data (Empirical Probability) . . . . . . . . . . . .
+15
+2.3
+Dice Roll Simulation (Using NumPy and Matplotlib) . . . . . . . . . . . . .
+16
+2.4
+Compute Mean, Variance, and Standard Deviation
+. . . . . . . . . . . . . .
+17
+2.5
+Correlation (Visualization and Interpretation) . . . . . . . . . . . . . . . . .
+18
+2.6
+Gaussian Distribution (Normal Distribution) . . . . . . . . . . . . . . . . . .
+19
+2.7
+Independence of Events . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+20
+2.8
+Conditional Probability (Diagnostic Testing) . . . . . . . . . . . . . . . . . .
+21
+2.9
+Joint Distributions and Independence . . . . . . . . . . . . . . . . . . . . . .
+22
+2
+
+
+=== PDF PAGE 3 ===
+1
+Python Refresher
+1.1
+Compute the Average
+Write a Python function that takes a list of numbers and returns the average (arithmetic
+mean) using a for loop.
+Example input: [4, 5, 6, 7]
+Expected output: 5.5
+Steps to Follow:
+1. Define a function called compute_average that accepts a list as input.
+2. Initialize a variable total to 0.
+3. Use a for loop to iterate through the list and add each number to total.
+4. After the loop, divide total by the number of elements in the list to get the average.
+5. Use an if statement to check if the list is empty before dividing, and return an appro-
+priate message or None.
+Hint: Use len() to get the number of elements in the list. Consider how your function
+should behave if the list is empty.
+Bonus Questions:
+• What should your function return if the list is empty?
+• How does this implementation compare with using Python’s built-in sum() and len()
+for large lists? Which is more efficient or readable?
+3
+
+
+=== PDF PAGE 4 ===
+1.2
+Count Above Average
+Write a Python function that takes a list of numbers and returns how many elements are
+greater than the average of the list.
+Example input: [4, 5, 6, 7]
+Expected output: 2
+(since 6 and 7 are greater than the average, which is 5.5)
+Steps to Follow:
+1. First, use your function from Q1 (compute_average) to calculate the average of the
+list.
+2. Create a new function called count_above_average.
+3. Initialize a variable, such as count, to 0.
+4. Use a for loop to go through each number in the list.
+5. Inside the loop, use an if statement to check if the current number is greater than the
+average.
+6. If it is, increase your count by 1.
+7. After the loop, return the value of count.
+Hint: This is a two-pass algorithm: you first compute the average, then loop again to
+compare values.
+Bonus Questions:
+• What should your function return if the list is empty? Can you reuse logic from your
+compute_average function to handle that case?
+• Could you write this more concisely using Python’s built-in sum() and a list compre-
+hension? Try rewriting it using:
+sum(1 for x in lst if x > average)
+• Which version is more readable or efficient? When might you prefer one over the other?
+4
+
+
+=== PDF PAGE 5 ===
+1.3
+Linear Search
+Write a Python function that implements a linear search algorithm.
+• Input: a list arr and a target element target
+• Output: the index of target in arr, or -1 if it is not found
+Example input/output:
+arr = [10, 22, 35, 47]
+target = 35
+Expected output: 2
+Steps to Follow:
+1. Define a function called linear_search with parameters arr and target.
+2. Use a for loop with range(len(arr)) to iterate over indices of the list.
+3. Inside the loop, check if the current element is equal to the target using an if statement.
+4. If it matches, return the current index.
+5. If the loop finishes without finding the target, return -1.
+Hint: You can also loop with for item in arr and use an index counter, but using
+index access is easier for this task.
+Bonus:
+• Test your function with a value that does not appear in the list.
+• Try searching in an empty list. What happens?
+• Python already provides a built-in function: arr.index(target).
+How does your
+implementation compare to it?
+– What happens if the value is not present in the list?
+– Which version is more robust?
+Complexity Analysis (Aside):
+• Time complexity: O(n), where n is the number of elements in the list.
+– In the worst case, the function examines every element.
+• Space complexity: O(1)
+– The algorithm uses a constant amount of memory, regardless of the input size.
+5
+
+
+=== PDF PAGE 6 ===
+1.4
+Binary Search (Optional)
+Write a Python function that implements a binary search algorithm.
+This algorithm
+assumes that the list is already sorted in ascending order.
+Input:
+• A sorted list arr
+• A target value target
+Output: The index of the target value in the list, or -1 if it is not found.
+Example input/output:
+arr = [3, 5, 7, 9, 11]
+target = 7
+Expected output: 2
+Steps to Follow:
+1. Define a function binary_search(arr, target).
+2. Create two pointers: low = 0 and high = len(arr) - 1.
+3. Use a while loop that runs as long as low <= high.
+4. Inside the loop, calculate the middle index: mid = (low + high) // 2.
+5. Check if arr[mid] is equal to target. If yes, return mid.
+6. If arr[mid] is less than the target, search the right half (low = mid + 1).
+7. If arr[mid] is greater than the target, search the left half (high = mid - 1).
+8. If the loop ends without finding the target, return -1.
+Q1: What happens if the list is not sorted?
+• Try running your binary search function on an unsorted list like [9, 3, 7, 1]. What
+result do you get?
+• Explain why this behavior occurs.
+• Why is it important that binary search assumes a sorted list?
+Q2: Complexity Analysis
+Answer the following questions:
+1. What is the time complexity of binary search when the input is sorted?
+6
+
+
+=== PDF PAGE 7 ===
+2. How does this compare to linear search?
+3. What is the space complexity of your implementation?
+4. If you implemented binary search recursively, how would the space complexity change?
+Hints:
+• In each step of binary search, you cut the search space in half.
+• Iterative binary search uses constant space.
+• Recursive binary search adds a new frame to the call stack each time.
+7
+
+
+=== PDF PAGE 8 ===
+1.5
+Implement Bubble Sort
+Write a Python function to implement the bubble sort algorithm.
+Bubble sort is a simple comparison-based sorting algorithm. It repeatedly steps through
+the list, compares adjacent elements, and swaps them if they are in the wrong order.
+Example input/output:
+Input: [5, 1, 4, 2, 8]
+Expected output: [1, 2, 4, 5, 8]
+Steps to Follow:
+1. Define a function called bubble_sort that takes a list as input.
+2. Use two for loops:
+• Outer loop runs n times (where n is the length of the list).
+• Inner loop compares adjacent elements and swaps them if needed.
+3. After each full pass of the inner loop, the largest unsorted element should be at the
+end.
+4. Continue until the list is fully sorted.
+Bonus:
+• Modify your implementation to exit early if no swaps were made during a pass.
+• Compare the performance of bubble sort with Python’s built-in sorted() function on
+long lists.
+• Visualize each pass of the bubble sort algorithm (optional).
+Hint: Use a flag variable (like swapped) to check whether any swaps occurred during a
+pass.
+Reminder:
+• Time complexity: Worst-case and average-case: O(n2)
+• Space complexity: O(1)
+• Bubble sort is not efficient for large datasets, but useful for educational purposes.
+8
+
+
+=== PDF PAGE 9 ===
+1.6
+Trace Merge sort
+Below is a Python implementation of merge sort. Use the array [5, 2, 9, 1, 6] to trace
+the steps of how this function works.
+Merge sort is a divide-and-conquer algorithm:
+• It splits the array into smaller subarrays
+• Sorts the subarrays recursively
+• Merges them back together in sorted order
+Your Tasks:
+(a) Write out how the list [5, 2, 9, 1, 6] is split at each recursive level.
+(b) Show what happens during the merge() steps — which two lists are being merged at
+each step, and what the result is.
+(c) In your own words:
+• What is the base case in this recursion?
+• What does the merge() function do?
+• Why does merge sort always produce a sorted result?
+Code for Reference:
+def merge_sort(arr):
+if len(arr) <= 1:
+return arr
+mid = len(arr) // 2
+left = merge_sort(arr[:mid])
+right = merge_sort(arr[mid:])
+return merge(left, right)
+def merge(left, right):
+result = []
+i = j = 0
+while i < len(left) and j < len(right):
+if left[i] < right[j]:
+result.append(left[i])
+i += 1
+else:
+result.append(right[j])
+j += 1
+result.extend(left[i:])
+result.extend(right[j:])
+return result
+9
+
+
+=== PDF PAGE 10 ===
+Bonus:
+• What is the time complexity of merge sort in the best and worst case? What about
+space complexity?
+• Use the time module in Python to compare the runtime of merge sort and bubble sort
+on lists of different lengths. For example, create a list of 1 million random numbers
+using NumPy or the random module, and measure the time it takes to sort it.
+• How does the observed runtime scale with the size of the input? Does it match your
+expectation from the theoretical complexity?
+10
+
+
+=== PDF PAGE 11 ===
+1.7
+Modify Merge Sort
+Modify the merge() function so that it sorts the list in descending order.
+11
+
+
+=== PDF PAGE 12 ===
+1.8
+Implement max() (Without Built-in Function)
+Write your own function to find the maximum value in a list without using Python’s
+built-in max() function.
+Example input/output:
+Input: [4, 7, 2, 9, 1]
+Expected output: 9
+Steps to Follow:
+1. Define a function called my_max that takes a list as input.
+2. Assume the first element is the largest so far: assign it to a variable max_value.
+3. Loop through the rest of the list using a for loop.
+4. In each iteration, compare the current number to max_value.
+5. If the current number is larger, update max_value.
+6. After the loop finishes, return max_value.
+Hint: Use for number in arr[1:]: if you start with max_value = arr[0].
+Bonus:
+• What should your function do if the list is empty? (Should it return None? Raise an
+error?)
+• Try modifying your function to return the index of the maximum value instead.
+• Can you think of a divide-and-conquer algorithm to compute the maximum?
+12
+
+
+=== PDF PAGE 13 ===
+1.9
+Frequency Counter (Using a Dictionary)
+Write a function that counts how many times each element appears in a list. Your function
+should return a dictionary where:
+• The keys are the unique elements in the list
+• The values are the number of times each element appears
+Example input/output:
+Input: [‘cat’, ‘dog’, ‘cat’, ‘bird’]
+Expected output: {‘cat’: 2, ‘dog’: 1, ‘bird’: 1}
+Steps to Follow:
+1. Define a function called count_frequencies that takes a list as input.
+2. Create an empty dictionary called freq_dict.
+3. Loop through each element in the list.
+4. For each element:
+• If it is already in the dictionary, increment its count.
+• If it is not in the dictionary, add it with a count of 1.
+5. After the loop, return the dictionary.
+Hints:
+• Use syntax like if item in freq_dict: and freq_dict[item] += 1
+• Otherwise use freq_dict[item] = 1
+Bonus:
+• Modify your function to return a list of elements sorted by frequency in descending
+order.
+• What happens if the list is empty?
+13
+
+
+=== PDF PAGE 14 ===
+2
+Probability and Statistics Refresher
+Note: To ensure reproducibility of your simulation results, always set a random seed using
+np.random.seed(...), e.g., np.random.seed(42). Without setting a seed, each run may
+yield different outputs, which can make debugging or comparing results more difficult.
+2.1
+Simulate a Coin Flip (Using NumPy)
+Simulate flipping a fair coin 1000 times using NumPy and estimate the proportion of heads.
+Then repeat the simulation with 100 flips and compare the results.
+Instructions:
+1. Import NumPy: import numpy as np
+2. Use np.random.choice([0, 1], size=n) to simulate coin flips, where 1 = heads and
+0 = tails.
+3. Use np.mean() to compute the proportion of heads.
+4. Repeat for both 1000 flips and 100 flips.
+Discussion:
+• Are the proportions the same for 1000 vs. 100 flips?
+• Why might a smaller sample show more variation?
+Bonus: Run the simulation multiple times. How does increasing the number of flips
+affect the stability of your estimate?
+14
+
+
+=== PDF PAGE 15 ===
+2.2
+Estimate Probability from Data (Empirical Probability)
+Given the list of outcomes:
+[‘pass’, ‘fail’, ‘pass’, ‘pass’, ‘fail’, ‘pass’]
+Estimate the probability of a student passing based on this data.
+Steps to Follow:
+1. Define a list called results with the values above.
+2. Use Python to count how many times ‘pass’ occurs.
+3. Count the total number of entries in the list.
+4. Compute the empirical probability using:
+Probability(pass) =
+Number of ‘pass’
+Total number of trials
+Hint: You can use:
+• results.count(‘pass’) to count how many times ‘pass’ appears
+• len(results) to get the total number of outcomes
+Bonus Questions:
+• What assumptions are you making when you calculate this probability?
+• Is each trial (pass/fail outcome) assumed to be independent?
+• Try changing the list and observe how the estimated probability changes. What hap-
+pens if all values are ‘pass’ or ‘fail’?
+15
+
+
+=== PDF PAGE 16 ===
+2.3
+Dice Roll Simulation (Using NumPy and Matplotlib)
+Simulate rolling a fair 6-sided die 5000 times.
+Then plot a bar chart to visualize how
+frequently each outcome (1–6) appears. Is the distribution approximately uniform?
+Steps to Follow:
+1. Import the libraries:
+import numpy as np
+import matplotlib.pyplot as plt
+2. Generate the outcomes:
+rolls = np.random.randint(1, 7, size=5000)
+3. Count how often each number appears using:
+counts = np.bincount(rolls - 1)
+4. Plot a bar chart of the frequencies using plt.bar().
+5. Label the axes and display the plot.
+Discussion:
+• Are all outcomes roughly equally likely?
+• How much variation is there?
+• Would you expect better uniformity with 100 rolls? 10000? Why?
+Bonus:
+• Repeat the simulation with 100 and 10000 rolls and compare.
+• Plot relative frequencies (percentages) instead of counts.
+• Add a horizontal line at the expected frequency size
+6 .
+16
+
+
+=== PDF PAGE 17 ===
+2.4
+Compute Mean, Variance, and Standard Deviation
+Given the list:
+[4, 7, 6, 3, 9, 5, 8]
+Compute the following:
+• Mean
+• Variance
+• Standard deviation
+Part 1: Manual Calculation
+• Let the list be called data.
+• Compute the total sum and divide by the number of elements to get the mean.
+• Subtract the mean from each element and square the result.
+• Compute the average of these squared differences for the variance.
+• Take the square root of the variance to get the standard deviation.
+Show your intermediate steps: include the sum, squared deviations, and averages.
+Part 2: Using NumPy
+1. Import NumPy: import numpy as np
+2. Define the list: data = [4, 7, 6, 3, 9, 5, 8]
+3. Use the following functions:
+np.mean(data)
+np.var(data)
+np.std(data)
+4. Compare your results with your manual calculations.
+Bonus:
+• Try using ddof=1 in np.var() and np.std(). What difference do you observe?
+• Look up the difference between population and sample statistics!
+17
+
+
+=== PDF PAGE 18 ===
+2.5
+Correlation (Visualization and Interpretation)
+Generate two arrays using NumPy:
+import numpy as np
+x = np.arange(10)
+y = x + np.random.normal(0, 1, 10)
+Tasks:
+1. Plot the values of x and y using a scatter plot. Use plt.scatter, add an x label and
+a ylabel along with a title.
+2. Compute the Pearson correlation coefficient between x and y. Use np.corrcoef,
+what does it return? and read the documentation to figure out the correlation coeffi-
+cient.
+3. Interpret what the correlation tells you about their relationship.
+Discussion:
+• Is the correlation coefficient close to 1? Why or why not?
+• What kind of relationship does this suggest between x and y?
+• What would a correlation of 0 or -1 indicate?
+Bonus:
+• Change the standard deviation in np.random.normal(0, 1, 10) and observe the ef-
+fect.
+• Try replacing y with np.random.normal(0, 1, 10). What happens to the correla-
+tion?
+18
+
+
+=== PDF PAGE 19 ===
+2.6
+Gaussian Distribution (Normal Distribution)
+Let X ∼N(5, 4), meaning X is a normal distribution.
+Tasks:
+1. State the values of the mean, variance, and standard deviation.
+2. Use Python to estimate the probability that X lies between 3 and 7.
+Hint: Use the cumulative distribution function (CDF) from scipy.stats.norm.
+from scipy.stats import norm
+mu = 5
+sigma = 2
+p_3 = norm.cdf(3, loc=mu, scale=sigma)
+p_7 = norm.cdf(7, loc=mu, scale=sigma)
+prob = p_7 - p_3
+print("P(3 <= X <= 7):", prob)
+Bonus:
+• What is the probability that X > 7?
+• What proportion of values fall within one standard deviation of the mean?
+19
+
+
+=== PDF PAGE 20 ===
+2.7
+Independence of Events
+You are given:
+P(A) = 0.3,
+P(B) = 0.5,
+P(A ∩B) = 0.15
+Question: Are events A and B independent? Justify your answer.
+Reminder: Two events A and B are independent if:
+P(A ∩B) = P(A) · P(B)
+Instructions:
+1. Compute P(A) · P(B)
+2. Compare it with P(A ∩B)
+3. Conclude whether the events are independent or dependent
+Bonus:
+• What does it mean in practice if A and B are not independent?
+• Give an example of two real-world events that are clearly dependent.
+20
+
+
+=== PDF PAGE 21 ===
+2.8
+Conditional Probability (Diagnostic Testing)
+A medical test for a rare disease is 99% accurate.
+The disease affects only 0.1% of the
+population.
+You are given:
+• P(Positive | Has Disease) = 0.99 (Sensitivity)
+• P(Negative | No Disease) = 0.99 (Specificity)
+• P(Has Disease) = 0.001
+Question: If someone tests positive, what is the probability they actually have the
+disease?
+Reminder: Conditional probability is calculated using:
+P(A | B) = P(A ∩B)
+P(B)
+Steps to Follow:
+1. Let:
+• Has Disease: the event that a person has the disease
+• Positive: the event that they test positive
+2. You are asked to compute P(Has Disease | Positive)
+3. Think through:
+• What is P(Has Disease ∩Positive)?
+• Use the law of total probability to calculate P(Positive)?
+• Is the result close to 0.99, 0.5, or much lower?
+Bonus:
+• Why might this result be surprising despite the test being 99% accurate?
+• What does this teach us about interpreting results for rare events?
+21
+
+
+=== PDF PAGE 22 ===
+2.9
+Joint Distributions and Independence
+Let X and Y be two discrete random variables with the following joint distribution:
+Y = 0
+Y = 1
+X = 0
+0.1
+0.2
+X = 1
+0.3
+0.4
+Tasks:
+1. Verify that this is a valid joint distribution (i.e., all values are non-negative and sum
+to 1).
+2. Compute the marginal probabilities:
+• P(X = 1)
+• P(Y = 1)
+3. Compute the conditional probability P(X = 1 | Y = 1).
+4. Determine whether X and Y are independent. Justify using the definition.
+5. Bonus: Draw 1000 samples from this joint distribution using Python.
+Bonus Discussion:
+• Try sketching a probability tree to help visualize joint outcomes.
+• Does your sample appear to match the theoretical probabilities?
+22

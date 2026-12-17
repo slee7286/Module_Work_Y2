@@ -1,0 +1,353 @@
+{
+  "pair_count": 13,
+  "pairs": [
+    {
+      "id": "PS1",
+      "heading": "Problem 1. Gradient Descent on a Simple Function",
+      "complete_question": "Consider the function $f:\\mathbb R\\to\\mathbb R$ defined by:\n\\[f(x)=0.5(x-2)^2+3.\\]\n\\begin{enumerate}[label=(\\alph*)]\n\\item Compute the derivative $f'(x)$ of this function by hand.\n\\item Plot the function $f(x)$ for $x\\in[0,4]$. Overlay the derivative $f'(x)$ on the same plot.\n\\item Does this function have a global minimum $f^*$? Explain your reasoning.\n\\item Is there an optimal $x$ that minimizes $f(x)$? Justify your answer.\n\\item Starting at $x_0=3$, perform two steps of gradient descent by hand using a constant step size $\\alpha=0.1$.\n\\item Starting at $x_0=1$, perform two steps of gradient descent by hand using a constant step size $\\alpha=0.1$.\n\\item Describe how the sign of the derivative $f'(x)$ affects the direction in which gradient descent updates the parameter.\n\\item Implement gradient descent for this function in code. Use it to run gradient descent for 10,000 steps with constant step size $\\alpha=0.01$.\n\\begin{itemize}\\item Does the algorithm converge to the global minimum?\\item Report and interpret your result.\\end{itemize}\n\\end{enumerate}\n",
+      "complete_answer": "\\begin{enumerate}[label=(\\alph*)]\n\\item $f(x)=\\frac12(x-2)^2$ implies $f'(x)=x-2$.\n\\item Here is the plot. See below for the code to generate it.\n\\par\\noindent\\begin{minipage}{\\linewidth}\n\\textbf{Function and derivative}\\par\n\\sourcecite{source/tutorials/2026-11-05_05/PS4_sol.pdf}{physical PDF p. 1}\n\\centering\\includegraphics[width=.76\\linewidth]{tutorial/figures/official-function.png}\n\\par\\textit{Figure 1: Caption}\\end{minipage}\\par\n\n\\item The stationary point is the solution to $f'(x)=0$. This is $x=2$. The second derivative at this point is $f''(x)=1\\geq0$. Thus, we have a local minimum. Since $f(x)$ is convex (the second derivative is $1\\geq0$ everywhere, it has a unique global minimizer at $x=2$. The optimal value is\n\\[f^*=f(2)=\\tfrac12(2-2)^2+3=3.\\]\n\\item Yes, see above.\n\\item If $x_0=3$ and $\\alpha=0.1$, then\n\\[x_{k+1}=x_k-\\alpha f'(x_k)=x_k-0.1(x_k-2)=0.9x_k+0.2.\\]\nHence,\n\\[x_1=0.9*3+0.2=2.9,\\qquad x_2=0.9*2.9+0.2=2.81.\\]\n\\item Two steps from $x_0=1$, $\\alpha=0.1$:\n\\[x_1=0.9*1+0.2=1.1,\\qquad x_2=0.9*1.1+0.2=1.19.\\]\n\\item Effect of the derivative's sign: The update rule $x_{k+1}=x_k-\\alpha f'(x_k)$ moves opposite to the sign of the derivative:\n\\begin{itemize}\\item If $f'(x_k)>0$, then $x_{k+1}<x_k$ (move left).\\item If $f'(x_k)<0$, then $x_{k+1}>x_k$ (move right).\\end{itemize}\nHence gradient descent always moves downhill toward the minimum - as long as $\\alpha$ is small enough so that the tangent is a good approximation to the function.\n\\Needspace{6\\baselineskip}\n\\item Python implementation:\n\\paragraph{Supplied code PS4-S1-p2}\n\\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\\small]\nimport numpy as np\nimport matplotlib.pyplot as plt\n\n# Define function and derivative\ndef f(x): return 0.5*(x - 2)**2 + 3\ndef fp(x): return x - 2\n\n# Plot f and f’ on [0,4]\nxs = np.linspace(0, 4, 400)\nplt.figure(figsize=(7,4))\nplt.plot(xs, f(xs), label=’f(x)’)\nplt.plot(xs, fp(xs), label=\"f’(x)\")\nplt.scatter([2], [f(2)], color=’red’, marker=’o’)\nplt.legend(); plt.grid(alpha=0.3); plt.show()\n\n# Gradient descent setup\nalpha = 0.01\nn_steps = 10000\nx0 = 3.0\n\\end{Verbatim}\n\\sourcecite{source/tutorials/2026-11-05_05/PS4_sol.pdf}{physical PDF pp. 2}\n\\paragraph{Supplied code PS4-S1-p3}\n\\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\\small]\nxs_gd = np.empty(n_steps + 1)\nxs_gd[0] = x0\nfor k in range(n_steps):\n    xs_gd[k + 1] = xs_gd[k] - alpha * fp(xs_gd[k])\n\nx_final = xs_gd[-1]\nprint(f\"x_final = {x_final}\")\nprint(f\"f(x_final) = {f(x_final)}\")\n\n# Plot all iterates (hollow circles)\nplt.figure(figsize=(7,4))\nplt.plot(xs, f(xs), label=’f(x)’)\nplt.scatter(xs_gd, f(xs_gd),\n            facecolors=’none’, edgecolors=’blue’, s=30,\n            label=’gradient descent iterates’)\nplt.xlabel(’x’)\nplt.ylabel(’f(x)’)\nplt.title(’Gradient descent trajectory (all iterates)’)\nplt.legend(); plt.grid(alpha=0.3)\nplt.show()\n\\end{Verbatim}\n\\sourcecite{source/tutorials/2026-11-05_05/PS4_sol.pdf}{physical PDF pp. 3}\n\\par\\noindent\\begin{minipage}{\\linewidth}\n\\textbf{Supplied gradient-descent trajectory}\\par\n\\sourcecite{source/tutorials/2026-11-05_05/PS4_sol.pdf}{physical PDF p. 3}\n\\centering\\includegraphics[width=.76\\linewidth]{tutorial/figures/official-trajectory.png}\n\\par\\textit{Figure 2: Caption}\\end{minipage}\\par\n\n\\textbf{Result:}\n\\[x_{\\mathrm{final}}\\approx2.000000000000,\\qquad f(x_{\\mathrm{final}})=3.000000000000.\\]\nThe algorithm converges to the global minimum $x^*=2$, $f^*=3$.\n\\end{enumerate}\n",
+      "answer_authority": "Supplied official solution",
+      "question_source": "source/tutorials/2026-11-05_05/PS4.pdf",
+      "question_physical_pages": [
+        1
+      ],
+      "answer_source": "source/tutorials/2026-11-05_05/PS4_sol.pdf",
+      "answer_physical_pages": [
+        1,
+        2,
+        3
+      ],
+      "subpart_obligations": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "h: convergence",
+        "h: report and interpretation"
+      ],
+      "options": [],
+      "code_ids": [
+        "PS4-S1-p2",
+        "PS4-S1-p3"
+      ],
+      "supplement": "\\begin{itemize}\n\\item \\textbf{Independent correction.} The written derivative line omits $+3$; differentiation is unaffected. The actual objective and both plots include $+3$.\n\\item \\textbf{Independent convergence proof.} Since $x_{k+1}-2=(1-\\alpha)(x_k-2)$, induction gives\n\\[x_k=2+(1-\\alpha)^k(x_0-2).\\]\nFor any $x_0\\in\\mathbb R$, convergence to $2$ occurs for $0<\\alpha<2$ (also trivially for $x_0=2$). For a nonstationary start, $\\alpha=2$ oscillates and $\\alpha>2$ diverges. If $\\alpha=0$, the iterate does not move. Strict convexity ($f''=1>0$), not convexity alone, establishes uniqueness. Nonnegative second derivative only at a stationary point would not alone prove a local minimum; here it is positive.\n\\begin{itemize}\\item \\textbf{Plain recap.} Each step multiplies the distance to $2$ by a factor of magnitude below one. At $\\alpha=.01$, 10,000 independent scalar updates gave $x=2.000000000000022$ and $f(x)=3$; the remaining discrepancy is floating-point rounding.\\end{itemize}\n\\item \\textbf{Supplied-code caveat.} Curly quotation marks are reproduced literally, including those used as delimiters; these are not valid Python delimiters. A runnable adaptation must use straight delimiters, separately from this transcription. The second plot shows ``every 5th iterate'' and a colour bar, although the supplied code requests all iterates with fixed blue edges; both original artefacts are retained, not silently reconciled.\n\\end{itemize}\n"
+    },
+    {
+      "id": "PS2",
+      "heading": "Problem 2. Solving OLS: Gradient Descent vs Normal Equation",
+      "complete_question": "\\begin{enumerate}\n\\item Write a function to compute the OLS estimate using the closed-form matrix formula.\n\\item Derive the gradient of the OLS objective w.r.t. $\\beta$.\n\\item Write a function to compute the gradient given $X,Y,\\beta$.\n\\item Derive the Hessian of the OLS objective.\n\\item Write a function to compute the Hessian given $X,Y,\\beta$.\n\\item Let $n=50$, $p=5$. Generate $X$ with i.i.d. Uniform$[0,1]$ entries. Let $\\beta=(1,2,3,4,5)$, $Y=X\\beta+U$, where $U\\sim N(0,I)$.\n\\item Implement gradient descent until within $\\ell_2$ distance $0.01$ of the true solution. Plot the objective value vs iterations.\n\\item Implement Newton-Raphson method (without matrix inversion). Plot objective value vs iterations.\n\\item Compare iteration count and runtime for gradient descent and Newton-Raphson.\n\\item Bonus: Try different $n,p$. How do results change?\n\\end{enumerate}\n",
+      "complete_answer": "Let the objective be\n\\[f(\\beta)=\\|Y-X\\beta\\|_2^2=(Y-X\\beta)^\\top(Y-X\\beta).\\]\n\\begin{enumerate}\n\\item Closed form OLS estimate if $X^tX$ is invertible\n\\[\\hat\\beta_{\\mathrm{OLS}}=(X^tX)^{-1}X^tY.\\]\n\\item Gradient of the objective. Differentiate $f$ w.r.t. $\\beta$:\n\\[\\nabla_\\beta f(\\beta)=-2X^t(Y-X\\beta)=2X^t(X\\beta-Y).\\]\n\\item See code below.\n\\item The Hessian is\n\\[\\nabla_\\beta^2 f(\\beta)=2X^tX.\\]\nThis is a positive-semidefinite matrix so that $f$ is convex: for any $v\\in\\mathbb R^d$\n\\[v^t(X^tX)v=v^tX^tXv=(Xv)^tXv=\\|Xv\\|_2^2\\geq0.\\]\n\\item[5.--9.] See code below.\n\\end{enumerate}\n\\paragraph{Supplied code PS4-S2-p5}\n\\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\\small]\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport time\n\n\ndef ols_closed_form(X, Y):\n    return np.linalg.solve(X.T@X, X.T@Y)\n\n\ndef obj(X, Y, b):\n    r = Y - X@b\n    return float(r.T@r/X.shape[1])\n\n\ndef grad(X, Y, b):\n    return 2*(X.T@(X@b - Y))/X.shape[1]\n\n\ndef hess(X, Y=None, b=None):\n    return 2*(X.T@X)/X.shape[1]\n\n\ndef generate_data(n, p):\n    rng = np.random.default_rng(0)\n    X = rng.random((n, p))\n    beta_true = np.arange(1, p+1, dtype=float)\n    U = rng.normal(size=(n,))\n    Y = X@beta_true + U\n    return X, Y\n\\end{Verbatim}\n\\sourcecite{source/tutorials/2026-11-05_05/PS4_sol.pdf}{physical PDF pp. 5}\n\\paragraph{Supplied code PS4-S2-p6}\n\\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\\small]\ndef gradient_descent_OLS(X, Y, beta_0=None, alpha=0.01):\n    if beta_0 is None:\n        beta_0 = np.zeros(X.shape[1])\n\n    beta_star = ols_closed_form(X, Y)\n    b = beta_0\n    max_iters = 10000          # overallocate memory\n    objs_gd = np.zeros(max_iters + 1)\n    objs_gd[0] = obj(X, Y, b)\n    it_gd = 0\n    t0 = time.perf_counter()\n\n    while np.linalg.norm(b - beta_star) > 1e-2 and it_gd < max_iters:\n        g = grad(X, Y, b)\n        b = b - alpha * g\n        it_gd += 1\n        objs_gd[it_gd] = obj(X, Y, b)\n\n    t_gd = time.perf_counter() - t0\n    objs_gd = objs_gd[:it_gd+1] # trim unused space\n    return b, objs_gd, it_gd, t_gd\n\n\ndef Newton_Rhapson_OLS(X, Y, beta_0=None, alpha=0.01):\n    if beta_0 is None:\n        beta_0 = np.zeros(X.shape[1])\n    b = beta_0\n    H = hess(X)\n    max_iters = 10000          # overallocate memory\n    objs_newton = np.zeros(max_iters + 1)\n    objs_newton[0] = obj(X, Y, b)\n    beta_star = ols_closed_form(X, Y)\n    it_newton = 0\n    t0 = time.perf_counter()\n    while np.linalg.norm(b - beta_star) > 1e-2 and it_newton < 10:\n        g = grad(X, Y, b)\n        delta = np.linalg.solve(H, g)\n        b = b - delta\n        it_newton += 1\n        objs_newton[it_newton] = obj(X, Y, b)\n\n    t_newton = time.perf_counter() - t0\n    objs_newton = objs_newton[:it_newton+1] # trim unused space\n    return b, objs_newton, it_newton, t_newton\n\\end{Verbatim}\n\\sourcecite{source/tutorials/2026-11-05_05/PS4_sol.pdf}{physical PDF pp. 6}\n\\paragraph{Supplied code PS4-S2-p7}\n\\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\\small]\ndef main(n, p, make_plot=False):\n    X, Y = generate_data(n, p)\n    b_gd, objs_gd, it_gd, t_gd = gradient_descent_OLS(X, Y)\n    b_newton, objs_newton, it_newton, t_newton = Newton_Rhapson_OLS(X, Y)\n    beta_star = ols_closed_form(X, Y)\n    print(\"GD iterations:\", it_gd, \"time(s):\", t_gd)\n    print(\"Newton iterations:\", it_newton, \"time(s):\", t_newton)\n    print(\"||beta_gd - beta*||:\", np.linalg.norm(b_gd - beta_star))\n    print(\"||beta_newton - beta*||:\", np.linalg.norm(b_newton - beta_star))\n\n    if make_plot:\n        plt.figure()\n        plt.plot(objs_gd, label=’Gradient Descent’)\n        plt.plot(objs_newton, marker=’o’, label=’Newton’)\n        plt.yscale(’log’)\n        plt.xlabel(’Iteration’)\n        plt.ylabel(’Objective f(beta)’)\n        plt.legend()\n        plt.tight_layout()\n        plt.show()\n\n\n# main part of the question\nmain(50, 5, True)\n\n# trying some other parameters\npairs = [(100, 5), (50, 20), (200, 50)]\nfor (n, p) in pairs:\n    main(n, p)\n\\end{Verbatim}\n\\sourcecite{source/tutorials/2026-11-05_05/PS4_sol.pdf}{physical PDF pp. 7}\n\n\\textbf{Some comments}\n\\begin{itemize}\n\\item Gradient descent requires many iterations; using step size 0.01 guarantees monotone decrease because I divided objective (and hence gradient) by $n$ in the code. Iteration count increases with $p$ and $n$.\n\\item Newton-Raphson for this quadratic problem reaches the exact closed-form solution in one iteration (up to numerical precision) because the Hessian is constant: the Newton update is\n\\[\\beta\\leftarrow\\beta-(2X^\\top X)^{-1}2X^\\top(X\\beta-Y)=(X^\\top X)^{-1}X^\\top Y.\\]\n\\item Runtime trade-off: GD has cheap iterations but many; Newton has expensive iterations but just one. Newton is faster unless $p$ is very large. Note that the code for Newton does not invert the $H$ matrix. Instead, it solves the linear system $g=Hv$ for $v$. This is equivalent to solving the inverse because the solution is $v=H^{-1}g$ but computationally much more efficient.\n\\end{itemize}\n",
+      "answer_authority": "Supplied official solution",
+      "question_source": "source/tutorials/2026-11-05_05/PS4.pdf",
+      "question_physical_pages": [
+        2
+      ],
+      "answer_source": "source/tutorials/2026-11-05_05/PS4_sol.pdf",
+      "answer_physical_pages": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "subpart_obligations": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "options": [],
+      "code_ids": [
+        "PS4-S2-p5",
+        "PS4-S2-p6",
+        "PS4-S2-p7"
+      ],
+      "supplement": "\\begin{itemize}\n\\item \\textbf{Independent derivation and dimensions.} $X\\in\\mathbb R^{n\\times p}$, $Y\\in\\mathbb R^n$, $\\beta\\in\\mathbb R^p$; the official $v\\in\\mathbb R^d$ means $d=p$. Expand\n\\[f(\\beta)=Y^\\top Y-2\\beta^\\top X^\\top Y+\\beta^\\top X^\\top X\\beta.\\]\nDifferentiating gives the displayed gradient and Hessian. $X^\\top X$ is invertible iff $\\operatorname{rank}(X)=p$ (so necessarily $n\\geq p$). Only then is the minimiser unique and the undamped Newton linear system uniquely solvable. Rank-deficient OLS remains convex and has minimisers, but the inverse formula fails; use an appropriate least-squares/pseudoinverse method instead.\n\\item \\textbf{Independent correction: scaling and step size.} The supplied code divides by \\texttt{X.shape[1]}, namely $p$, not $n$. Thus it computes $F=f/p$, $\\nabla F=\\nabla f/p$, $\\nabla^2F=2X^\\top X/p$. Positive scaling preserves minimisers, but changes stable GD step sizes. If $L=2\\lambda_{\\max}(X^\\top X)/p>0$, $0<\\alpha<2/L$ gives contraction in full-rank OLS and monotone objective decrease; $\\alpha\\leq1/L$ is a common sufficient choice. $\\alpha=.01$ is not a universal guarantee. For example, an all-ones design has $L=2n$, so sufficiently large $n$ makes that step unstable. Iteration count depends on eigenvalues, conditioning, step size and initial error, not monotonically on dimensions alone.\n\\item \\textbf{Independent clarification: target.} The stopping target in the supplied code is $\\hat\\beta_{\\mathrm{OLS}}$, not the generating $\\beta_{\\mathrm{true}}$. With noise,\n\\[\\hat\\beta_{\\mathrm{OLS}}=\\beta_{\\mathrm{true}}+(X^\\top X)^{-1}X^\\top U,\\]\nwhich need not be within $.01$ of $\\beta_{\\mathrm{true}}$. Interpret ``true solution'' as the exact empirical minimiser when using this stopping rule; reaching it is optimisation accuracy, not statistical recovery. A practical algorithm normally cannot use the unknown optimum as a stopping oracle: use a gradient norm or relative objective/parameter change plus an iteration cap.\n\\item \\textbf{Independent Newton proof.} Solve $H\\Delta=g$ rather than forming $H^{-1}$. For full column rank, $H=2X^\\top X/p$, $g=2X^\\top(X\\beta-Y)/p$, hence $\\Delta=\\beta-\\hat\\beta_{\\mathrm{OLS}}$ and $\\beta-\\Delta=\\hat\\beta_{\\mathrm{OLS}}$. The scaling cancels. The unused \\texttt{alpha} argument in the supplied Newton function does not damp its update; its loop cap is 10 despite allocating 10,001 entries. If the start is already within tolerance, it performs zero updates.\n\\begin{itemize}\\item \\textbf{Plain recap.} A quadratic has constant curvature, so solving one full-rank Newton system removes the entire parameter error; GD only removes a fraction at each step.\\end{itemize}\n\\item \\textbf{Independent runtime interpretation.} An unprecomputed GD step costs $O(np)$, whereas forming $X^\\top X$ costs $O(np^2)$ and a dense solve $O(p^3)$. Actual runtimes depend on implementation and hardware. The supplied timing excludes the reference OLS solve and, for Newton, Hessian construction: it is not an end-to-end comparison.\n\\end{itemize}\n\\paragraph{Supplementary numerical experiment (independently authored, not official)}\nThe independent stdlib implementation uses Python \\texttt{Random(0)} rather than NumPy's generator, so these are new reproducible data, not claimed outputs of the supplied program. It minimises $F=f/p$ with $\\alpha=.01$ and tests distance to its full-rank OLS solution. Timings are measured loop/solve times, not universal benchmarks.\n\\begin{center}\\small\\begin{tabular}{rrrrrr}\\toprule $n$&$p$&GD steps&Newton steps&GD seconds&Newton seconds\\\\\\midrule\n50&5&474&1&0.01675&0.000026\\\\\n100&5&205&1&0.01332&0.000019\\\\\n50&20&8460&1&0.77200&0.000255\\\\\n200&50&3889&1&2.50022&0.002699\\\\\n\\bottomrule\\end{tabular}\\end{center}\n\\par\\noindent\\begin{minipage}{\\linewidth}\\textbf{Independent objective trace ($n=50,p=5$)}\\par\n\\centering\\includegraphics[width=.90\\linewidth]{tutorial/figures/independent-ols.pdf}\\end{minipage}\\par\nFor the first dataset, GD reached distance $0.00994946$ after 474 updates; one Newton solve reached approximately $1.04\\times10^{-14}$. The OLS estimate was $1.1530$ from the generating coefficient vector, demonstrating the target distinction. Doubling $n$ here reduced the GD iteration count, contradicting a universal dimension-monotonicity reading of the supplied comment. All four objectives decreased monotonically; finite-difference gradient checks passed.\n"
+    },
+    {
+      "id": "PS3",
+      "heading": "Problem 3. Convexity of OLS",
+      "complete_question": "\\begin{enumerate}\n\\item For fixed $x\\in\\mathbb R^p$ and $y\\in\\mathbb R$, define $g_{x,y}(\\beta)=y-\\sum_{j=1}^p x_j\\beta_j$. Show that:\n\\[g_{x,y}(\\lambda\\beta_1+(1-\\lambda)\\beta_2)=\\lambda g_{x,y}(\\beta_1)+(1-\\lambda)g_{x,y}(\\beta_2)\\]\nfor $\\lambda\\in[0,1]$. Is $g_{x,y}$ convex?\n\\item Show that $h(z)=z^2$ is convex.\n\\item Let $q_{x,y}(\\beta)=h(g_{x,y}(\\beta))$. Show that $q_{x,y}$ is convex.\n\\item Show that the sum $t(w)=r(w)+s(w)$ is convex if $r,s$ are convex.\n\\item Use induction to show that $v(z)=\\sum_{i=1}^n v_i(z)$ is convex for convex $v_i$.\n\\item Conclude that the OLS objective\n\\[f(\\beta)=\\sum_{i=1}^n\\left(y_i-\\sum_{j=1}^p x_{ij}\\beta_j\\right)^2\\]\nis convex.\n\\item Why is convexity useful for optimization?\n\\end{enumerate}\n",
+      "complete_answer": "This question is intended to show you the convexity of the OLS objective without using the positive semi-definite argument that you can find in the solution 2 part 4.\n\\begin{enumerate}\n\\item Let $g_{x,y}(\\beta)=y-\\sum_{j=1}^p x_j\\beta_j$. For $\\lambda\\in[0,1]$ and $\\beta_1,\\beta_2\\in\\mathbb R^p$:\n\\begin{align*}\ng_{x,y}(\\lambda\\beta_1+(1-\\lambda)\\beta_2)&=y-\\sum_{j=1}^p x_j(\\lambda\\beta_{1j}+(1-\\lambda)\\beta_{2j})\\\\\n&=\\lambda y+(1-\\lambda)y-\\sum_{j=1}^p x_j(\\lambda\\beta_{1j}+(1-\\lambda)\\beta_{2j})\\\\\n&=\\lambda\\Big(y-\\sum_{j=1}^p x_j\\beta_{1j}\\Big)+(1-\\lambda)\\Big(y-\\sum_{j=1}^p x_j\\beta_{2j}\\Big)\\\\\n&=\\lambda g_{x,y}(\\beta_1)+(1-\\lambda)g_{x,y}(\\beta_2).\n\\end{align*}\nThis implies convexity because equality implies weak inequality. (It also implies concavity. In general, linear functions are convex and concave. In fact, a function is linear if and only if it is convex and concave.)\n\\item Let $h(z)=z^2$. A simple argument for convexity is to show that the second derivative (which is 2) is non-negative. An argument without convexity uses Young's inequality: For $a,b\\in\\mathbb R$,\n\\[ab\\leq\\tfrac12(a^2+b^2).\\]\nFor any $\\lambda\\in[0,1]$ and $z_1,z_2\\in\\mathbb R$:\n\\begin{align*}\nh(\\lambda z_1+(1-\\lambda)z_2)&=(\\lambda z_1+(1-\\lambda)z_2)^2\\\\\n&\\leq\\tfrac12\\lambda^2z_1^2+\\tfrac12(1-\\lambda)^2z_2^2\\\\\n&\\leq\\lambda z_1^2+(1-\\lambda)z_2^2\\\\\n&=\\lambda h(z_1)+(1-\\lambda)h(z_2).\n\\end{align*}\n\\item Let $q_{x,y}(\\beta)=h(g_{x,y}(\\beta))=(g_{x,y}(\\beta))^2$. Since $h$ is convex and non-decreasing on $[0,\\infty)$ and $g_{x,y}$ is linear, $q_{x,y}$ is convex as the composition of a convex function with an affine function: For any $\\beta^1,\\beta^2$ and $\\lambda\\in[0,1]$,\n\\begin{align*}\nq_{x,y}(\\lambda\\beta^1+(1-\\lambda)\\beta^2)&=h(g_{x,y}(\\lambda\\beta^1+(1-\\lambda)\\beta^2))\\\\\n&=h(\\lambda g_{x,y}(\\beta^1)+(1-\\lambda)g(\\beta^2))\\\\\n&\\leq\\lambda h(g_{x,y}(\\beta^1))+(1-\\lambda)h(g_{x,y}(\\beta^2)).\n\\end{align*}\n\\item For $\\lambda\\in[0,1]$:\n\\begin{align*}\nt(\\lambda w_1+(1-\\lambda)w_2)&=r(\\lambda w_1+(1-\\lambda)w_2)+s(\\lambda w_1+(1-\\lambda)w_2)\\\\\n&\\leq\\lambda r(w_1)+(1-\\lambda)r(w_2)+\\lambda s(w_1)+(1-\\lambda)s(w_2)\\\\\n&\\leq\\lambda(r(w_1)+s(w_1))+(1-\\lambda)(r(w_2)+s(w_2))\\\\\n&=\\lambda t(w_1)+(1-\\lambda)t(w_2).\n\\end{align*}\nHence $t$ is convex.\n\\item To show something by induction, we first do a base-step. In this case, the base step could be $n=1$ (that would be trivial) or $n=2$ (that's the previous question). Now let's look at the inductive step. Suppose the statement is true for $n-1$. Then\n\\[v(z)=\\sum_{i=1}^{n-1}v_i(z)+v_n(z)\\]\nis convex as the sum of two convex functions. Hence by induction, the sum of $n$ convex functions is convex.\n\\item The OLS objective is\n\\[f(\\beta)=\\sum_{i=1}^n\\left(y_i-\\sum_{j=1}^p x_{ij}\\beta_j\\right)^2=\\sum_{i=1}^n q_{x_i,y_i}(\\beta),\\]\nwhere each $q_{x_i,y_i}(\\beta)=(y_i-x_i^\\top\\beta)^2$ is convex by question 3. By the previous step, the sum is convex. Hence $f(\\beta)$ is convex.\n\\item Convexity is useful for optimization because any local minimum is also a global minimum, and efficient algorithms (gradient descent, Newton, etc.) are guaranteed to converge to the global optimum under mild conditions.\n\\end{enumerate}\n",
+      "answer_authority": "Supplied official solution",
+      "question_source": "source/tutorials/2026-11-05_05/PS4.pdf",
+      "question_physical_pages": [
+        3
+      ],
+      "answer_source": "source/tutorials/2026-11-05_05/PS4_sol.pdf",
+      "answer_physical_pages": [
+        8,
+        9
+      ],
+      "subpart_obligations": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "options": [],
+      "code_ids": [],
+      "supplement": "\\begin{itemize}\n\\item \\textbf{Independent correction: affine, not necessarily linear.} $g_{x,y}:\\mathbb R^p\\to\\mathbb R$ is affine; it is linear only if $y=0$. On a convex domain, a real-valued function that is both convex and concave is affine, not necessarily linear. Convexity means $f(\\lambda u+(1-\\lambda)v)\\leq\\lambda f(u)+(1-\\lambda)f(v)$ for every pair in the domain and every $\\lambda\\in[0,1]$.\n\\item \\textbf{Independent correction: erroneous square inequality.} The first inequality in official part 2 is false: at $\\lambda=1/2$ and $z_1=z_2=1$, it asserts $1\\leq1/4$. The valid complete proof is\n\\[\\lambda z_1^2+(1-\\lambda)z_2^2-(\\lambda z_1+(1-\\lambda)z_2)^2=\\lambda(1-\\lambda)(z_1-z_2)^2\\geq0.\\]\n\\item \\textbf{Independent composition proof.} The residual $g_{x,y}$ can be negative, so non-decreasing behaviour of $z^2$ on $[0,\\infty)$ is irrelevant here. Convexity of $h:\\mathbb R\\to\\mathbb R$ and affinity of $g$ suffice: apply the preceding inequality to $z_i=g_{x,y}(\\beta^i)$. The official bare $g(\\beta^2)$ is the same residual function with omitted subscripts. Thus $q$ is convex on all of $\\mathbb R^p$, with no sign restriction on residuals.\n\\item \\textbf{Independent completion of scope.} The sum proofs require a common convex domain for all summands, e.g. $\\mathbb R^p$ for OLS, and finite $n\\geq1$. The inductive base and step cover every finite sample size. No rank assumption is needed for convexity; full column rank is needed for strict convexity and uniqueness.\n\\item \\textbf{Independent optimisation caveat.} Convexity alone does not give existence, uniqueness or convergence for arbitrary step sizes. For example, $e^x$ is convex on $\\mathbb R$ but does not attain its infimum. OLS does attain a minimum; stable GD and nonsingular Newton conditions are stated above.\n\\begin{itemize}\\item \\textbf{Plain recap.} An affine residual respects weighted averages exactly; squaring lies below its weighted average; adding those inequalities preserves them. Therefore moving between two parameter vectors cannot bend the OLS objective above their straight-line average, and any local optimum is global.\\end{itemize}\n\\end{itemize}\n"
+    },
+    {
+      "id": "PS4",
+      "heading": "Problem 4. Bonus: Convexity of Norms",
+      "complete_question": "A norm is a function $f:\\mathbb R^p\\to\\mathbb R$ such that:\n\\begin{enumerate}\n\\item $f(x)\\geq0$ for all $x\\in\\mathbb R^p$,\n\\item $f(x)=0$ if and only if $x=0\\in\\mathbb R^p$,\n\\item For all $x\\in\\mathbb R^p$ and $a\\in\\mathbb R$, $f(ax)=|a|f(x)$,\n\\item For all $x,y\\in\\mathbb R^p$, $f(x+y)\\leq f(x)+f(y)$.\n\\end{enumerate}\n\\begin{enumerate}[label=\\alph*)]\n\\item Show that any norm is convex using the definition from class. Which properties of a norm did you use?\n\\item It is common to define the distance between two points $x,y\\in\\mathbb R^p$ as $d(x,y)=\\|x-y\\|$ for some norm.\n\\begin{enumerate}[label=(\\roman*)]\n\\item Interpret the properties of a norm in this context.\n\\item What distance does $\\|x\\|$ measure?\n\\item Find a point that:\n\\begin{itemize}\\item is within distance 1 from the origin with respect to the $\\ell_2$ norm,\\item is not within distance 1 from the origin with respect to the $\\ell_1$ norm.\\end{itemize}\n\\item For any $p,q$ with $q>p$, find a point that:\n\\begin{itemize}\\item is within distance 1 from the origin with respect to the $\\ell_p$ norm,\\item is not within distance 1 from the origin with respect to the $\\ell_q$ norm.\\end{itemize}\n\\end{enumerate}\\end{enumerate}\n",
+      "complete_answer": "\\begin{enumerate}[label=\\alph*)]\n\\item Let $f$ be a norm. For $\\lambda\\in[0,1]$ and $x,y\\in\\mathbb R^p$:\n\\[f(\\lambda x+(1-\\lambda)y)\\leq f(\\lambda x)+f((1-\\lambda)y)=\\lambda f(x)+(1-\\lambda)f(y),\\]\nwhere we used $f(ax)=|a|f(x)$ and $f(x+y)\\leq f(x)+f(y)$. Hence any norm is convex.\n\\item Let $d(x,y)=\\|x-y\\|$ for a norm $\\|\\cdot\\|$.\n\\begin{enumerate}[label=(\\roman*)]\n\\item The norm properties imply for $d$:\n\\begin{itemize}\n\\item $d(x,y)\\geq0$ (The distance cannot be negative.)\n\\item $d(x,y)=0\\Longleftrightarrow x=y$ (The distance is zero if and only if the two points are the same.),\n\\item $d(ax,ay)=|a|d(x,y)$ (If we scale two vectors by a factor of 2, their distance also scales by 2.),\n\\item $d(x,z)\\leq d(x,y)+d(y,z)$ (Triangle inequality: The direct distance between $x$ and $y$ is at least as short as any detour from $x$ to $y$ over $z$).\n\\end{itemize}\n\\item $\\|x\\|$ measures the distance from $x$ to the origin.\n\\item Example: $x=(1/\\sqrt2,1/\\sqrt2)\\in\\mathbb R^2$\n\\begin{itemize}\n\\item $\\ell_2$ norm: $\\|x\\|_2=\\sqrt{(1/\\sqrt2)^2+(1/\\sqrt2)^2}=\\sqrt1=1$,\n\\item $\\ell_1$ norm: $\\|x\\|_1=|1/\\sqrt2|+|1/\\sqrt2|=2/\\sqrt2=\\sqrt2\\approx1.4>1$\n\\end{itemize}\nThe same argument works in any dimension by replacing $1/\\sqrt2$ with $1/\\sqrt d$.\n\\item Using the same idea as before, let\n\\[x=(1/\\sqrt[p]d,\\ldots,1/\\sqrt[p]d).\\]\nThen $\\|x\\|_p=1$ but\n\\begin{align*}\n\\|x\\|_q&=\\left(\\sum_{i=1}^d(1/\\sqrt[p]d)^q\\right)^{1/q}\n=\\left(\\sum_{i=1}^d1/d^{q/p}\\right)^{1/q}\\\\\n&=(d*1/d^{q/p})^{1/q}=(d^{1-q/p})^{1/q}=d^{1/q-1/p}.\n\\end{align*}\nIf $p\\ne q$, the exponent on $d$ is not 0 so that as long as $d>1$, the distance of $x$ to the origin is not 1. If $p<q$, it is less than 1 and if $p>q$, it is larger than 1.\n\\end{enumerate}\\end{enumerate}\n",
+      "answer_authority": "Supplied official solution",
+      "question_source": "source/tutorials/2026-11-05_05/PS4.pdf",
+      "question_physical_pages": [
+        4
+      ],
+      "answer_source": "source/tutorials/2026-11-05_05/PS4_sol.pdf",
+      "answer_physical_pages": [
+        10
+      ],
+      "subpart_obligations": [
+        "a",
+        "b(i)",
+        "b(ii)",
+        "b(iii)",
+        "b(iv)"
+      ],
+      "options": [],
+      "code_ids": [],
+      "supplement": "\\begin{itemize}\n\\item \\textbf{Independent clarification.} Only absolute homogeneity and the triangle inequality are used in part (a), since both $\\lambda$ and $1-\\lambda$ are nonnegative. For the distance, symmetry follows from $\\|x-y\\|=\\|-(y-x)\\|=\\|y-x\\|$; translation invariance follows from cancellation. The official triangle formula is correct, but its explanatory prose uses different endpoint labels: the displayed inequality describes a detour from $x$ to $z$ via $y$.\n\\item \\textbf{Independent dimensional restriction.} The part (iii) construction has $d$ coordinates and gives $\\|x\\|_2=1$, $\\|x\\|_1=\\sqrt d>1$ for $d>1$, not literally every dimension. In dimension one the two norms coincide.\n\\item \\textbf{Independent correction: part (b)(iv) is impossible as written.} Distinguish the dimension $d\\geq1$ from the norm exponents $1\\leq p<q<\\infty$. For $x\\in\\mathbb R^d$, the $\\ell_p$ norm is $\\|x\\|_p=(\\sum_{i=1}^d|x_i|^p)^{1/p}$. If $x=0$ the result is immediate. Otherwise put $a_i=|x_i|/\\|x\\|_p$. Then $0\\leq a_i\\leq1$, $\\sum_i a_i^p=1$ and, because $q>p$, $a_i^q\\leq a_i^p$. Therefore\n\\[\\|x\\|_q=\\|x\\|_p\\left(\\sum_{i=1}^d a_i^q\\right)^{1/q}\\leq\\|x\\|_p.\\]\nFor $q=\\infty$, $\\|x\\|_\\infty=\\max_i|x_i|\\leq\\|x\\|_p$ as well. Thus $\\|x\\|_p\\leq1$ implies $\\|x\\|_q\\leq1$; no requested point exists. This also rules it out if ``within'' is interpreted strictly. Exponents below 1 do not define norms under the stated axioms and are outside this norm claim.\n\\begin{itemize}\\item The supplied calculation is correct but establishes $\\|x\\|_q<1$ when $d>1$ and $q>p$, so it does not meet the requested ``not within'' condition.\n\\item A \\emph{different, reversed} task can be solved: $x=(d^{-1/q},\\ldots,d^{-1/q})$ gives $\\|x\\|_q=1$ and $\\|x\\|_p=d^{1/p-1/q}>1$ for finite $q>p$ and $d>1$. This is an alternative example, not a solution to the original request.\n\\item \\textbf{Plain recap.} Increasing the exponent reduces the unnormalised finite-dimensional norm. Consequently the $p$-unit ball lies inside the $q$-unit ball when $q>p$; a point cannot leave the latter while staying inside the former.\n\\end{itemize}\n\\end{itemize}\n"
+    },
+    {
+      "id": "CLASS1",
+      "heading": "Classroom question 1 (physical source page 2)",
+      "complete_question": "\\textbf{What does the following line do?}\\par\n\\paragraph{Supplied code CLASS-p2-line}\n\\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\\small,numbers=left,firstnumber=1,numbersep=5pt]\nrng = np.random.default_rng(0)\n\\end{Verbatim}\n\\sourcecite{source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf}{physical PDF pp. 2}\n\\begin{enumerate}[label=(\\arabic*)]\n\\item Generates a single random number between 0 and 1, using 0 as the starting value.\n\\item Creates a random number generator with a fixed seed, so that repeated use produces the same sequence of random numbers.\n\\item Creates an array of zeros that will later be filled with random numbers.\n\\item Sets NumPy’s global random seed to 0, affecting all subsequent random number generation.\n\\end{enumerate}\n",
+      "complete_answer": "Option (2) is the intended answer. This creates a local generator with seed 0; recreating it with the same seed reproduces its sequence. Successive calls on the same object advance its state, so they do not repeatedly return the same value. No sample is drawn by this line, and NumPy’s global legacy random state is not set.",
+      "answer_authority": "Independently worked answer — not an official poll key",
+      "question_source": "source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf",
+      "question_physical_pages": [
+        2
+      ],
+      "answer_source": null,
+      "answer_physical_pages": [],
+      "subpart_obligations": [
+        "prompt",
+        "options 1--4"
+      ],
+      "options": [
+        "Generates a single random number between 0 and 1, using 0 as the starting value.",
+        "Creates a random number generator with a fixed seed, so that repeated use produces the same sequence of random numbers.",
+        "Creates an array of zeros that will later be filled with random numbers.",
+        "Sets NumPy’s global random seed to 0, affecting all subsequent random number generation."
+      ],
+      "code_ids": [
+        "CLASS-p2-line"
+      ],
+      "supplement": ""
+    },
+    {
+      "id": "CLASS2",
+      "heading": "Classroom question 2 (physical source page 3)",
+      "complete_question": "\\paragraph{Supplied code CLASS-p3-context}\n\\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\\small,numbers=left,firstnumber=1,numbersep=5pt]\ndef generate_data(n, p):\n    rng = np.random.default_rng(0)\n    X = rng.random((n, p))\n    beta_true = np.arange(1, p+1, dtype=float)\n    U = rng.normal(size=(n,))\n    Y = X@beta_true + U\n    return X, Y\n\\end{Verbatim}\n\\sourcecite{source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf}{physical PDF pp. 3}\n\\textbf{What does the following line return?}\\par\n\\paragraph{Supplied code CLASS-p3-line}\n\\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\\small,numbers=left,firstnumber=1,numbersep=5pt]\nX = rng.random((n, p))\n\\end{Verbatim}\n\\sourcecite{source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf}{physical PDF pp. 3}\n\\begin{enumerate}[label=(\\arabic*)]\n\\item An $n\\times p$ array of random numbers drawn from a standard normal distribution.\n\\item $n$ arrays, each containing $p$ random integers between 0 and 1.\n\\item An $n\\times p$ array of random numbers drawn independently from a uniform distribution between 0 and 1.\n\\item A $p\\times n$ array of random numbers between 0 and 1.\n\\end{enumerate}\n",
+      "complete_answer": "Option (3). For positive integer dimensions, the shape is $(n,p)$ and the entries are pseudo-random uniform floating-point draws on $[0,1)$. These are not normal draws or integer draws. Strictly, assignment binds this array to \\texttt{X}; it is the right-hand-side expression that evaluates to an array.",
+      "answer_authority": "Independently worked answer — not an official poll key",
+      "question_source": "source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf",
+      "question_physical_pages": [
+        3
+      ],
+      "answer_source": null,
+      "answer_physical_pages": [],
+      "subpart_obligations": [
+        "prompt",
+        "options 1--4"
+      ],
+      "options": [
+        "An $n\\times p$ array of random numbers drawn from a standard normal distribution.",
+        "$n$ arrays, each containing $p$ random integers between 0 and 1.",
+        "An $n\\times p$ array of random numbers drawn independently from a uniform distribution between 0 and 1.",
+        "A $p\\times n$ array of random numbers between 0 and 1."
+      ],
+      "code_ids": [
+        "CLASS-p3-context",
+        "CLASS-p3-line"
+      ],
+      "supplement": ""
+    },
+    {
+      "id": "CLASS3",
+      "heading": "Classroom question 3 (physical source page 4)",
+      "complete_question": "\\paragraph{Supplied code CLASS-p4-context}\n\\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\\small,numbers=left,firstnumber=1,numbersep=5pt]\ndef generate_data(n, p):\n    rng = np.random.default_rng(0)\n    X = rng.random((n, p))\n    beta_true = np.arange(1, p+1, dtype=float)\n    U = rng.normal(size=(n,))\n    Y = X@beta_true + U\n    return X, Y\n\\end{Verbatim}\n\\sourcecite{source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf}{physical PDF pp. 4}\n\\textbf{What does the following line return?}\\par\n\\paragraph{Supplied code CLASS-p4-line}\n\\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\\small,numbers=left,firstnumber=1,numbersep=5pt]\nbeta_true = np.arange(1, p+1, dtype=float)\n\\end{Verbatim}\n\\sourcecite{source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf}{physical PDF pp. 4}\n\\begin{enumerate}[label=(\\arabic*)]\n\\item An array containing the integers from 1 to $p$, stored as floating-point numbers.\n\\item An array containing the integers from 1 to $p+1$, stored as floating-point numbers.\n\\item $p$ random coefficients between 1 and $p$.\n\\item An array of length $p+1$, starting at 1 and increasing by 1.\n\\end{enumerate}\n",
+      "complete_answer": "Option (1). The stop argument $p+1$ is excluded, so for positive integer $p$ the result is the deterministic length-$p$ array $(1.,2.,\\ldots,p.)$. The entries represent integer values but have floating-point dtype. Assignment binds the evaluated array to \\texttt{beta\\_true}.",
+      "answer_authority": "Independently worked answer — not an official poll key",
+      "question_source": "source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf",
+      "question_physical_pages": [
+        4
+      ],
+      "answer_source": null,
+      "answer_physical_pages": [],
+      "subpart_obligations": [
+        "prompt",
+        "options 1--4"
+      ],
+      "options": [
+        "An array containing the integers from 1 to $p$, stored as floating-point numbers.",
+        "An array containing the integers from 1 to $p+1$, stored as floating-point numbers.",
+        "$p$ random coefficients between 1 and $p$.",
+        "An array of length $p+1$, starting at 1 and increasing by 1."
+      ],
+      "code_ids": [
+        "CLASS-p4-context",
+        "CLASS-p4-line"
+      ],
+      "supplement": ""
+    },
+    {
+      "id": "CLASS4",
+      "heading": "Classroom question 4 (physical source page 5)",
+      "complete_question": "\\paragraph{Supplied code CLASS-p5-context}\n\\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\\small,numbers=left,firstnumber=1,numbersep=5pt]\ndef generate_data(n, p):\n    rng = np.random.default_rng(0)\n    X = rng.random((n, p))\n    beta_true = np.arange(1, p+1, dtype=float)\n    U = rng.normal(size=(n,))\n    Y = X@beta_true + U\n    return X, Y\n\\end{Verbatim}\n\\sourcecite{source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf}{physical PDF pp. 5}\n\\textbf{What does the following line return?}\\par\n\\paragraph{Supplied code CLASS-p5-line}\n\\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\\small,numbers=left,firstnumber=1,numbersep=5pt]\nU = rng.normal(size=(n,))\n\\end{Verbatim}\n\\sourcecite{source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf}{physical PDF pp. 5}\n\\begin{enumerate}[label=(\\arabic*)]\n\\item An $n\\times1$ array of random numbers drawn uniformly between 0 and 1.\n\\item A one-dimensional array containing $n$ independent random numbers from a standard normal distribution.\n\\item A one-dimensional array containing $n$ random numbers from a normal distribution with mean 0 and variance $n$.\n\\item An $n\\times n$ matrix of independent standard normal random numbers.\n\\end{enumerate}\n",
+      "complete_answer": "Option (2). Default location 0 and scale 1 give $n$ independent pseudo-random $N(0,1)$ draws in a one-dimensional array of shape $(n,)$, not $(n,1)$ or $(n,n)$. Together these coordinates form a vector with distribution $N(0,I_n)$. Assignment stores this vector in \\texttt{U}.",
+      "answer_authority": "Independently worked answer — not an official poll key",
+      "question_source": "source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf",
+      "question_physical_pages": [
+        5
+      ],
+      "answer_source": null,
+      "answer_physical_pages": [],
+      "subpart_obligations": [
+        "prompt",
+        "options 1--4"
+      ],
+      "options": [
+        "An $n\\times1$ array of random numbers drawn uniformly between 0 and 1.",
+        "A one-dimensional array containing $n$ independent random numbers from a standard normal distribution.",
+        "A one-dimensional array containing $n$ random numbers from a normal distribution with mean 0 and variance $n$.",
+        "An $n\\times n$ matrix of independent standard normal random numbers."
+      ],
+      "code_ids": [
+        "CLASS-p5-context",
+        "CLASS-p5-line"
+      ],
+      "supplement": ""
+    },
+    {
+      "id": "CLASS5",
+      "heading": "Classroom question 5 (physical source page 6)",
+      "complete_question": "\\paragraph{Supplied code CLASS-p6-context}\n\\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\\small,numbers=left,firstnumber=1,numbersep=5pt]\ndef generate_data(n, p):\n    rng = np.random.default_rng(0)\n    X = rng.random((n, p))\n    beta_true = np.arange(1, p+1, dtype=float)\n    U = rng.normal(size=(n,))\n    Y = X@beta_true + U\n    return X, Y\n\\end{Verbatim}\n\\sourcecite{source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf}{physical PDF pp. 6}\n\\textbf{What does the following line return?}\\par\n\\paragraph{Supplied code CLASS-p6-line}\n\\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\\small,numbers=left,firstnumber=1,numbersep=5pt]\nY = X@beta_true + U\n\\end{Verbatim}\n\\sourcecite{source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf}{physical PDF pp. 6}\n\\begin{enumerate}[label=(\\arabic*)]\n\\item Multiplies each column of $X$ by the corresponding coefficient, adds the noise vector, and returns an $n\\times p$ matrix.\n\\item Calculates the matrix product of $X$ and $\\beta_{\\mathrm{true}}$, then adds the noise vector to produce an array of $n$ outcomes.\n\\item Multiplies $\\beta_{\\mathrm{true}}$ by the noise vector and adds the result to $X$.\n\\item Calculates the element-wise product of $X$ and $\\beta_{\\mathrm{true}}$, then adds the noise vector to produce an $n\\times p$ matrix.\n\\end{enumerate}\n",
+      "complete_answer": "Option (2). With $X$ of shape $(n,p)$, coefficients of shape $(p,)$ and noise of shape $(n,)$, matrix multiplication produces shape $(n,)$ and vector addition preserves it: $Y_i=\\sum_{j=1}^p X_{ij}\\beta_j+U_i$. The \\texttt{@} operator is matrix multiplication, not element-wise multiplication. Assignment binds the outcomes to \\texttt{Y}.",
+      "answer_authority": "Independently worked answer — not an official poll key",
+      "question_source": "source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf",
+      "question_physical_pages": [
+        6
+      ],
+      "answer_source": null,
+      "answer_physical_pages": [],
+      "subpart_obligations": [
+        "prompt",
+        "options 1--4"
+      ],
+      "options": [
+        "Multiplies each column of $X$ by the corresponding coefficient, adds the noise vector, and returns an $n\\times p$ matrix.",
+        "Calculates the matrix product of $X$ and $\\beta_{\\mathrm{true}}$, then adds the noise vector to produce an array of $n$ outcomes.",
+        "Multiplies $\\beta_{\\mathrm{true}}$ by the noise vector and adds the result to $X$.",
+        "Calculates the element-wise product of $X$ and $\\beta_{\\mathrm{true}}$, then adds the noise vector to produce an $n\\times p$ matrix."
+      ],
+      "code_ids": [
+        "CLASS-p6-context",
+        "CLASS-p6-line"
+      ],
+      "supplement": ""
+    },
+    {
+      "id": "CLASS6",
+      "heading": "Classroom question 6 (physical source page 7)",
+      "complete_question": "\\paragraph{Supplied code CLASS-p7-code}\n\\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\\small,numbers=left,firstnumber=1,numbersep=5pt]\ndef gradient_descent_OLS(X, Y, beta_0=None, alpha=0.01):\n    if beta_0 is None:\n        beta_0 = np.zeros(X.shape[1])\n\n    beta_star = ols_closed_form(X, Y)\n    b = beta_0\n    max_iters = 10000\n    objs_gd = np.zeros(max_iters + 1)\n    objs_gd[0] = obj(X, Y, b)\n    it_gd = 0\n\n    while np.linalg.norm(b - beta_star) > 1e-2 and it_gd < max_iters:\n        g = grad(X, Y, b)\n        b = b - alpha * g\n        it_gd += 1\n        objs_gd[it_gd] = obj(X, Y, b)\n\n    objs_gd = objs_gd[:it_gd+1]\n    return b, objs_gd, it_gd\n\\end{Verbatim}\n\\sourcecite{source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf}{physical PDF pp. 7}\n\\textbf{What does beta\\_0 return?}\\par\n",
+      "complete_answer": "\\texttt{beta\\_0} is an input parameter, not a function returning a result. If it is \\texttt{None}, lines 2--3 initialise a length-$p$ zero vector using \\texttt{X.shape[1]}; otherwise the supplied starting vector is retained. Line 6 assigns that start to \\texttt{b}. The routine eventually returns the final \\texttt{b}, the objective history and the update count; it does not return \\texttt{beta\\_0} as a separate output.",
+      "answer_authority": "Independently worked answer — not an official poll key",
+      "question_source": "source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf",
+      "question_physical_pages": [
+        7
+      ],
+      "answer_source": null,
+      "answer_physical_pages": [],
+      "subpart_obligations": [
+        "prompt"
+      ],
+      "options": [],
+      "code_ids": [
+        "CLASS-p7-code"
+      ],
+      "supplement": ""
+    },
+    {
+      "id": "CLASS7",
+      "heading": "Classroom question 7 (physical source page 8)",
+      "complete_question": "\\paragraph{Supplied code CLASS-p8-code}\n\\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\\small,numbers=left,firstnumber=1,numbersep=5pt]\ndef gradient_descent_OLS(X, Y, beta_0=None, alpha=0.01):\n    if beta_0 is None:\n        beta_0 = np.zeros(X.shape[1])\n\n    beta_star = ols_closed_form(X, Y)\n    b = beta_0\n    max_iters = 10000\n    objs_gd = np.zeros(max_iters + 1)\n    objs_gd[0] = obj(X, Y, b)\n    it_gd = 0\n\n    while np.linalg.norm(b - beta_star) > 1e-2 and it_gd < max_iters:\n        g = grad(X, Y, b)\n        b = b - alpha * g\n        it_gd += 1\n        objs_gd[it_gd] = obj(X, Y, b)\n\n    objs_gd = objs_gd[:it_gd+1]\n    return b, objs_gd, it_gd\n\\end{Verbatim}\n\\sourcecite{source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf}{physical PDF pp. 8}\n\\textbf{What does b = b - alpha*g do?}\\par\n",
+      "complete_answer": "It performs one GD update $b_{k+1}=b_k-\\alpha\\nabla F(b_k)$, with \\texttt{g} computed at the current iterate in line 13. Each coefficient moves opposite its partial derivative by the step size times that derivative. A sufficiently small positive step decreases this quadratic objective; an excessively large step need not. This reassignment creates a new updated array rather than an in-place subtraction from the original starting vector.",
+      "answer_authority": "Independently worked answer — not an official poll key",
+      "question_source": "source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf",
+      "question_physical_pages": [
+        8
+      ],
+      "answer_source": null,
+      "answer_physical_pages": [],
+      "subpart_obligations": [
+        "prompt"
+      ],
+      "options": [],
+      "code_ids": [
+        "CLASS-p8-code"
+      ],
+      "supplement": ""
+    },
+    {
+      "id": "CLASS8",
+      "heading": "Classroom question 8 (physical source page 9)",
+      "complete_question": "\\paragraph{Supplied code CLASS-p9-code}\n\\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\\small,numbers=left,firstnumber=1,numbersep=5pt]\ndef gradient_descent_OLS(X, Y, beta_0=None, alpha=0.01):\n    if beta_0 is None:\n        beta_0 = np.zeros(X.shape[1])\n\n    beta_star = ols_closed_form(X, Y)\n    b = beta_0\n    max_iters = 10000\n    objs_gd = np.zeros(max_iters + 1)\n    objs_gd[0] = obj(X, Y, b)\n    it_gd = 0\n\n    while np.linalg.norm(b - beta_star) > 1e-2 and it_gd < max_iters:\n        g = grad(X, Y, b)\n        b = b - alpha * g\n        it_gd += 1\n        objs_gd[it_gd] = obj(X, Y, b)\n\n    objs_gd = objs_gd[:it_gd+1]\n    return b, objs_gd, it_gd\n\\end{Verbatim}\n\\sourcecite{source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf}{physical PDF pp. 9}\n\\textbf{What does line 12 accomplish?}\\par\n",
+      "complete_answer": "The \\texttt{while} condition continues only while \\emph{both} $\\|b-\\hat\\beta_{\\mathrm{OLS}}\\|_2>10^{-2}$ and the update count is below 10,000. It stops on reaching tolerance or the iteration cap; a cap stop does not certify convergence. The reference is the exact empirical OLS minimiser computed in line 5, not the generating coefficients. Full column rank is needed for the preceding normal-equation solve.",
+      "answer_authority": "Independently worked answer — not an official poll key",
+      "question_source": "source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf",
+      "question_physical_pages": [
+        9
+      ],
+      "answer_source": null,
+      "answer_physical_pages": [],
+      "subpart_obligations": [
+        "prompt"
+      ],
+      "options": [],
+      "code_ids": [
+        "CLASS-p9-code"
+      ],
+      "supplement": ""
+    },
+    {
+      "id": "CLASS9",
+      "heading": "Classroom question 9 (physical source page 10)",
+      "complete_question": "\\paragraph{Supplied code CLASS-p10-code}\n\\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\\small,numbers=left,firstnumber=1,numbersep=5pt]\ndef gradient_descent_OLS(X, Y, beta_0=None, alpha=0.01):\n    if beta_0 is None:\n        beta_0 = np.zeros(X.shape[1])\n\n    beta_star = ols_closed_form(X, Y)\n    b = beta_0\n    max_iters = 10000\n    objs_gd = np.zeros(max_iters + 1)\n    objs_gd[0] = obj(X, Y, b)\n    it_gd = 0\n\n    while np.linalg.norm(b - beta_star) > 1e-2 and it_gd < max_iters:\n        g = grad(X, Y, b)\n        b = b - alpha * g\n        it_gd += 1\n        objs_gd[it_gd] = obj(X, Y, b)\n\n    objs_gd = objs_gd[:it_gd+1]\n    return b, objs_gd, it_gd\n\\end{Verbatim}\n\\sourcecite{source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf}{physical PDF pp. 10}\n\\textbf{What is the point of line 18?}\\par\n",
+      "complete_answer": "\\texttt{objs\\_gd = objs\\_gd[:it\\_gd+1]} slices the preallocated history to keep just its populated prefix: the initial objective plus one value for each completed update. The extra 1 includes iteration zero; unused trailing zero entries would otherwise distort plots. The slice has length \\texttt{it\\_gd+1}; NumPy normally returns a view here, so this does not necessarily release the underlying allocation.",
+      "answer_authority": "Independently worked answer — not an official poll key",
+      "question_source": "source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf",
+      "question_physical_pages": [
+        10
+      ],
+      "answer_source": null,
+      "answer_physical_pages": [],
+      "subpart_obligations": [
+        "prompt"
+      ],
+      "options": [],
+      "code_ids": [
+        "CLASS-p10-code"
+      ],
+      "supplement": ""
+    }
+  ]
+}

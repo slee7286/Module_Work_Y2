@@ -1,0 +1,1366 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[british]{babel}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Machine Learning}
+\fancyhead[R]{\small Study notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\footnotesize\textcolor{gray}{[#1, #2]}}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\LARGE\bfseries Machine Learning --- Master Notes\par}
+  \vspace{0.6cm}
+  {\large Machine Learning\par}
+  \vspace{0.3cm}
+  {\large 2026--27\par}
+  \vfill
+  {\small CITATION-FREE STUDY NOTES: content not independently fact-checked\par}
+\end{titlepage}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\section{Lecture 1: Lecture materials (DATE NEEDS REVIEW (folder 2025-10-05; source filename 2026-10-05; outside academic year 2026--27))}
+
+\label{lecture:1}
+
+\subsection{Module Overview}
+\begin{itemize}
+\item Welcome to Machine Learning module
+\begin{itemize}
+    \item Module covers: topics, weekly structure, communication methods, prerequisites, Generative AI handling, student responsibilities
+    \item Overview of Machine Learning (ML) includes: definition, three paradigms, relation to adjacent fields
+    \item Lecture plan outlines weekly topics for the ML Module.
+    \item Lecture transcript: first lecture of the module.
+    \item Two objectives: understand module content and introduce machine learning.
+    \item Module structure: two weeks on supervised learning, one week on optimization, midterm at end of week five.
+    \item Neural networks covered in weeks nine or ten.
+    \item Week 1: Introduction to module \& ML.
+    \item Week 2: Supervised Learning I.
+    \item Week 3: Supervised Learning II.
+    \item Week 4: Optimization.
+    \item Week 5: Regularized Regression.
+    \item Week 6: Post-Selection Inference \& Double Machine Learning.
+    \item Week 7: Neural Networks I.
+    \item Week 8: Neural Learning II.
+    \item Week 9: Unsupervised Learning \& Reinforcement Learning.
+    \item Week 10: Revision \& Mock exam.
+    \item Revision \& mock exam may be scheduled as 11th session if needed.
+    \item No textbook is required for the ML Module.
+    \item No good single textbook is available, according to the instructor.
+    \item References to textbook chapters may be provided for interested students.
+    \item Recommended textbooks: ACI (2025), ISL (2023), DL (2016).
+    \item ACI: 'Applied Causal Inference Powered by ML and AI' by Chernozhukov et al. Available online for free at https://causalml-book.org/
+    \item ISL: 'An Introduction to Statistical Learning with Applications in Python' by James et al. Available online for free at https://www.statlearning.com/
+    \item DL: 'Deep Learning' by Goodfellow et al. Available online for free at https://www.deeplearningbook.org/
+    \item Textbook references are indicated in the topright corner of slides.
+    \item Today's session covered: module introduction, ML overview, and three paradigms of ML.
+    \item Next week: start discussing Supervised Learning.
+    \item Review Probability and Statistics topics:
+    \item References listed include:
+    \item Next week's content will be announced in advance.
+    \item Excel or specific slide decks will be provided for review.
+    \item This lecture is paired with the econometrics lecture.
+    \item Professor Simon Quinn teaches econometrics.
+    \item First three econometrics lectures introduce ordinary least squares (OLS).
+    \item OLS is also referred to as regression ordinary squares.
+    \item Week four assumes knowledge of the first three econometrics lectures.
+    \item Econometrics and machine learning are closely related.
+\end{itemize}
+\end{itemize}
+\subsection{Communication \& Logistics}
+\begin{itemize}
+\item Monday: Lecture 9-11, 1-3 in ASL 402
+\begin{itemize}
+    \item Monday: Voluntary problem set uploaded to canvas at 4
+    \item Wednesday: Voluntary upload solutions to voluntary problem set posted the week before by 3
+    \item Thursday/Friday: Tutorial with Harish Uthayakumar in small groups
+    \item Friday: Solutions to problem set posted the week before uploaded by 4
+\end{itemize}
+\item G lectures: Please ask questions!
+\begin{itemize}
+    \item G lectures: Break around the hourmark to ask questions
+\end{itemize}
+\item G my office hour: In-person in CAGB 487
+\begin{itemize}
+    \item G my office hour: Easier to explain to a handful than to a hundred
+    \item G my office hour: No fixed time, slots available via link or QR code
+    \item G my office hour: Book at least 2 days in advance
+    \item G my office hour: Book at most 14 days in advance
+    \item G my office hour: Book only one meeting per week
+    \item G my office hour: If booked in the week before, book another meeting only 3 days before the slot
+\end{itemize}
+\item Use EdStem as much as possible for communication.
+\begin{itemize}
+    \item EdStem is a discussion platform.
+    \item Post threads anonymously (peers can see name).
+    \item Post private threads visible only to me and Harish.
+\end{itemize}
+\item Post code; computationally not too intensive code can be run by pressing a play button.
+\begin{itemize}
+    \item Post snippets of conversations with ML chatbots for discussion.
+\end{itemize}
+\end{itemize}
+\subsection{Communication \& Support}
+\begin{itemize}
+\item ML Module -- Communication II
+\begin{itemize}
+    \item Canvas notifications used for urgent/must-not-be-missed messages.
+    \item EdStem used for all other communication.
+    \item Questions about material: ask in class, tutorial, EdStem, office hours, lecture break, or after class.
+    \item Do not send emails to Harish or instructor for material-related questions.
+    \item Comments/concerns about module: contact academic representative(s). Instructor checks in with them weekly.
+    \item Personal issues related to module (e.g., recommendation letter): send email to instructor.
+    \item Personal issues unrelated to module: contact program team.
+    \item Unable to attend lecture or submit problem set on time for health reasons or internship interviews: contact program team.
+\end{itemize}
+\end{itemize}
+\subsection{Prerequisites \& Tools}
+\begin{itemize}
+\item ML Module Prerequisites
+\begin{itemize}
+    \item Expectation, Variance, Covariance, Conditional Expectation, (Partial) Derivatives, Matrix-Vector notation, Matrix multiplication
+    \item Warning given weekend before lecture for revision if needed
+    \item Module references provided for material coverage
+    \item Week 4 assumes knowledge of first 3 lectures of Prof. Simon Quinn''s Econometrics class (OLS)
+    \item Overlap with Econometrics lectures 8-10 on maximum likelihood and neural nets
+    \item Python is the industry-standard for ML.
+    \item Python 3.13 will be used in the module.
+    \item VS Code, virtual environments, and Anaconda are required.
+    \item Laptop is required for the tutorial.
+    \item Tutorial will ensure setup for coding.
+    \item Problem set 0 is recommended for practice.
+    \item Additional practice problems are available.
+\end{itemize}
+\end{itemize}
+\subsection{Generative AI \& Class Content}
+\begin{itemize}
+\item Class content: basics underlying Generative AI (GenAI)
+\item A Diesel Engine diagram
+\item Principle of a 4-Stroke Engine
+\item Adapted from: Luc Viatour, Wikimedia Commons, CC BY-SA 3.0
+\item Image: Public Domain
+\item Class focuses on basics underlying Generative AI (GenAI)
+\item Emphasis on learning how to use GenAI effectively
+\item Topic: ChatGPT and Friends
+\item Class objective: Learn basics underlying Generative AI (GenAI)
+\item Emphasis: Importance of learning how to use GenAI effectively
+\item Note: More and less smart ways to use any tool, including GenAI
+\item Smart \& Less Smart Uses of GenAI
+\item Task: Check your work | Less Smart: Let it rip. Don''t double-check.
+\item Task: Check your work | Smart: Get suggestions with reasons, choose wisely.
+\item ML Module -- Generative AI
+\item Image shows Aunicycleman performing on unicycle, indicating skill.
+\item Most people will fall in their first attempt, even after watching others.
+\item Image is in public domain.
+\item What could possibly go wrong?
+\end{itemize}
+\subsection{Machine Learning Fundamentals}
+\begin{itemize}
+\item Machine learning is about quantification of uncertainty.
+\begin{itemize}
+    \item Neural networks will be linked to maximum likelihood estimation.
+    \item Machine learning is considered a dirty science with limited theory.
+    \item Struggles with problem 17 can be reported to Haresh via a message.
+    \item Goal: understand distribution of x; understanding is subjective.
+    \item Less discussed/studied compared to other methods.
+    \item Business decisions combine with machine learning to reduce costs and increase profit.
+    \item Slides can be referenced in Q\&A if needed.
+    \item No further comments expected on the matter.
+\end{itemize}
+\end{itemize}
+\subsection{Smart \& Less Smart Uses of GenAI}
+\begin{itemize}
+\item Less Smart: CTRL C+V, pray, CTRL C+V.
+\item Smart: Refine prompt until satisfied.
+\item Less Smart: Study?
+\item Smart: Use it to interact with material. Ask for examples, illustrations, more detail.
+\item Smart: Ask questions, make it ask you practice questions. Reason through.
+\item Smart: If you think it may make a mistake, post on EdStem.
+\item Less Smart: Blind Trust
+\item Smart: Critical Thinking
+\item Ungraded problem sets are essential for understanding material.
+\item Doing problem sets yourself prevents self-deception about ability.
+\end{itemize}
+\subsection{Assessments and Logistics}
+\begin{itemize}
+\item Problem sets are fair game for exams.
+\begin{itemize}
+    \item Good performance on problem sets can help with reference letters.
+    \item Upload solutions by Wednesday 15:00 the week after posting.
+    \item Solutions should be uploaded the day before tutorial discussion.
+    \item Assessments include in-person pen and paper exams, no books, no internet.
+    \item Midterm exam: 30\% of grade.
+    \item Midterm exam date: Friday November 6, 2026.
+    \item Midterm exam material: up to and including optimization.
+    \item Midterm study guide: lecture of Monday in week 4.
+    \item Final exam: 70\% of grade.
+    \item Final exam date: exam week January 4-8, 2027.
+    \item Final study guide: lecture of Monday in week 8 or 9.
+\end{itemize}
+\end{itemize}
+\subsection{Machine Learning Definition}
+\begin{itemize}
+\item Machine Learning definition by Samuel (1959): field of study that gives computers ability to learn without explicit programming.
+\begin{itemize}
+    \item Key terms in definition: 'to learn', 'explicitly programmed'.
+    \item Definition (Mitchell, 1997): A computer program is said to learn from experience E with respect to class of tasks T and performance measure P if its performance at tasks in T, as measured by P, improves with experience E.
+    \item Example: detecting faces in images.
+    \item Experience E (data): images (matrices of pixel values) with labels ("contains face" or "contains no face")
+    \item Task T: Predict the label only based on the image.
+    \item Performance measure P: e.g. share of correct predictions.
+    \item Machine learning is defined as a field of study that gives computers the ability to learn without being explicitly programmed.
+    \item Two key phrases in the definition: learning and not being explicitly programmed.
+    \item A computer program is said to learn from experience E with respect to a task T and performance measure P if its performance at T improves with E.
+    \item Example task: writing an exam for ETS; performance measure: number of points obtained.
+    \item Learning is demonstrated when performance at a task improves with more experience.
+    \item Example in machine learning: detecting faces in images.
+    \item Data for image detection consists of images represented as matrices of pixel values.
+    \item Labels for images: contains a face or does not contain a face.
+    \item Task: predict the label based on the picture.
+    \item Performance measure: share of correct predictions.
+\end{itemize}
+\end{itemize}
+\subsection{Explicit Programming vs. Machine Learning}
+\begin{itemize}
+\item Explicit Programming: Examples
+\begin{itemize}
+    \item 1. A child: Not explicitly programmed. Often does things not intended by the parents.
+    \item 2. Army unit with command-type tactics: Explicit programming. Performs exact sequence of steps decided in advance by commander.
+    \item 3. Army unit with mission-type tactics: No explicit programming. Chooses own method to accomplish mission and varies approach if situation changes.
+    \item 4. ELIZA (Weizenbaum, 1966): Explicit programming. Classical example of long if-else block designed by Weizenbaum.
+    \item 5. ChatGPT (Brown, 2020): Not explicitly programmed. Can extract information or statements not intended by authors.
+    \item Advantages of avoiding explicit programming: portability (similar code for very different problems).
+    \item Advantages of avoiding explicit programming: reduced reliance on experts (cost: experts are expensive).
+\end{itemize}
+\end{itemize}
+\subsection{Paradigms of Machine Learning}
+\begin{itemize}
+\item Paradigms of ML listed as:
+\begin{itemize}
+    \item Goal: predict Y (label/outcome/dependent variable) given X (feature/predictors/covariates/independent variables)
+    \item Examples: classify spam email from text
+    \item Examples: predict loan repayment from financial info
+    \item Examples: predict stock prices from indicators
+    \item Examples: classify handwritten digits from images
+    \item Examples: classify objects (human/cat) in images
+    \item Examples: recognize faces
+    \item Goal of unsupervised learning:
+    \item Examples include: recognize similar images without labels
+    \item Examples include: reduce dataset size while preserving information
+    \item Examples include: detect outliers
+    \item Example: Image Reduction
+    \item Left image: Black-white version of photograph of Queen''s Tower by Chris Sampson, Wikimedia Commons, CC BY-SA 2.0
+    \item Right image: Reduction of left image to 13\% of file size
+    \item Storage and file sharing cheaper at cost of some image quality
+    \item Reinforcement Learning goal:
+    \item Examples of Reinforcement Learning applications:
+    \item Artificial Intelligence: Turing Test 'The Imitation Game'
+    \item Illustration shows player C trying to distinguish between A (human) and B (machine)
+    \item Illustration by Juan Alberto Sánchez Margallo, CC BY 2.5
+\end{itemize}
+\end{itemize}
+\subsection{Additional points}
+\begin{itemize}
+\item Advantages of avoiding explicit programming:
+\item Disadvantages of avoiding explicit programming:
+\item Attempted to create an image of hitting a fly on a vase with a hammer, resulting in a bee and a hammer in the head.
+\item Classic dataset used for unsupervised learning.
+\item How to split a sentence into X's and y's?
+\item Supervised and unsupervised learning combined in semi-supervised learning.
+\item Reinforcement learning is needed for successful chatbots.
+\item Class schedule changes and adaptation are necessary for students.
+\end{itemize}
+\subsection{Historical Context}
+\begin{itemize}
+\item Samuel (1959) conducted early machine learning studies using checkers.
+\item Silver et al. (2016): Mastering the game of Go with deep neural networks and tree search, Nature, 529, 484--489.
+\item Vinyals et al. (2019): Grandmaster level in StarCraft II using multi-agent reinforcement learning, Nature, 575, 350--354.
+\item Weizenbaum (1966): ELIZA---a computer program for the study of natural language communication between man and machine, Communications of the ACM, 9, 36--45.
+\end{itemize}
+\subsection{References and Textbooks}
+\begin{itemize}
+\item References II listed in lecture slides.
+\item No textbook provided; references to free textbooks available.
+\item Recommended textbook: 'Introduction to Statistical Learning' (ISL), with Python code.
+\item Other textbook: 'Deep Learning' (DL), covering 1-2 chapters.
+\item References in top right corner: chapter and section numbers.
+\end{itemize}
+\subsection{Course Logistics}
+\begin{itemize}
+\item Lectures on Monday: 9-11 and 1-3, identical where possible.
+\item Tutorials on Fridays in small groups.
+\item Problem sets: first voluntary set uploaded at 4 p.m., submitted Wednesday.
+\item Solutions uploaded after last tutorial.
+\item Breaks during lecture for questions or personal needs.
+\item 5-10 minutes for Q\&A in first lecture; more effective with small groups (2-3 people).
+\item Office hours: sign up via link on slides or QR code on slides.
+\item Booking rules: book at least 2 days in advance; max 14 days in advance.
+\item Book only one meeting per week per student; avoid booking for following week.
+\item Office hours under-subscribed first few weeks; oversubscribed after week 8.
+\item Midterm may cause quieter weeks (e.g., week 4-5).
+\item Communication via platform; fewer emails preferred.
+\item Use platform for questions; assume familiarity with it.
+\item Pre-course announcements help avoid confusion; check them if unsure.
+\item Post threads to ask questions; helps peers and yourself.
+\item Post code, chatbot interactions, or other content for discussion.
+\item Private matters: send to program team, not via email or private thread.
+\item In extreme cases (e.g., instructor sick), post on canvas.
+\item Use SDM for questions, exams, etc.; also applies to office hours.
+\item Ask questions during lecture, breaks, office hours, or via stream.
+\end{itemize}
+\subsection{Prerequisites and Expectations}
+\begin{itemize}
+\item Expect knowledge of probability and statistics from last year; will review concepts.
+\item Quick refreshers in lectures; review concepts if struggling.
+\item Expectation of a random variable is a key concept to know.
+\item Variance of a random variable is a key concept to know.
+\item Covariance of a random variable and conditional expectation are key concepts to know.
+\item Partial derivatives are expected to be known.
+\item Matrices, vectors, and matrix-vector multiplication are expected to be known.
+\item Python is an industry standard; brushing up is recommended.
+\item Python will be used for applying tools in lectures, tutorials, problem sets, and exams.
+\item Numpy is essential for linear algebra and machine learning.
+\item Linear algebra and matrix-vector multiplication are foundational for machine learning.
+\item Numpy will appear in exams.
+\item First week of tutorials will focus on numpy.
+\item Laptops are required for tutorials.
+\item Problems at zero will be discussed in the first tutorial.
+\item Problems at zero is a resource to revisit basics like for loops, f blocks, and numpy.
+\end{itemize}
+\subsection{AI and Machine Learning}
+\begin{itemize}
+\item Generative AI is expected to be covered as this class is called machine learning.
+\item Colleagues expect AI usage to be taught.
+\item Generative AI's inner workings are the focus, not just its use.
+\item AI is compared to a four-stroke engine, emphasizing understanding over mere operation.
+\item Understanding AI is a different skill than using AI.
+\item A diesel engine analogy is used to explain the difference between knowing how something works and using it.
+\item AI is a tool with intelligent and less intelligent ways of use.
+\item Example of poor AI use: copying and pasting problem set solutions without critical thinking.
+\item AI can replace certain jobs, making smart AI use crucial for career success.
+\item Developing efficient AI use is key to career success in any field.
+\item Studying with AI is underutilized by students, despite its potential.
+\item AI can help break down complex concepts into simpler examples for understanding.
+\item Students should use AI to study, ask for clarification, and verify correctness.
+\item Example given of using a good tool in a bad way.
+\item Used an image generator to create an image of Homer Simpson using a hammer in a nonsensical way.
+\end{itemize}
+\subsection{Poor Instruction and AI Outputs}
+\begin{itemize}
+\item Example used to illustrate poor instruction leading to unintended output.
+\begin{itemize}
+    \item Analogy to workplace scenario: boss asks for a slide on how not to use a tool, and the output is a confusing image.
+    \item Example of AI-generated false information leading to potential nuclear conflict.
+    \item Report suggested nuclear materials on a Chinese ship heading to Iran, based on AI analysis.
+    \item AI-generated data was incorrect, leading to potential military action.
+    \item Analyst failed to verify AI-generated findings, risking escalation.
+    \item Emphasis on due diligence and critical evaluation of AI outputs.
+\end{itemize}
+\end{itemize}
+\subsection{Learning and Assessment}
+\begin{itemize}
+\item Students say they study by reading slides, which teaches recognition of material.
+\begin{itemize}
+    \item Reading slides is not sufficient for mastery, comparing to driving a unicycle.
+    \item Voluntary problem sets are the only way to learn by doing.
+    \item In-class exercises occur every 5-10 slides, stopping lecture for problem-solving.
+    \item In-class exercises involve raising hands for questions until problem is solved.
+    \item Problem sets and in-class exercises are ungraded and voluntary.
+    \item Assessment includes midterm (20\%) and final (70\%).
+    \item Midterm is at end of week five, Friday, November 6th, covering up to optimisation.
+    \item Final exam is in January 4-8, exact dates to be confirmed.
+    \item Exam content is identical to midterm but longer.
+    \item Students are not expected to bring laptops to lectures.
+    \item Exam does not require handwriting code; no code engine or compiler expected.
+    \item Exams will involve writing code and interpreting AI outputs.
+    \item Students are not expected to implement everything from scratch.
+    \item Most students will not be hired for hardcore backend coding.
+    \item Focus is on interactions between economics, finance, and data science.
+    \item Exams will provide code with no syntax errors but potential logical errors.
+    \item Students must verify if code produces correct results.
+    \item Example: Ensuring net present value is calculated correctly.
+    \item Practice involves problem sets and using AI to test code.
+    \item Students should verify if AI performs tasks as instructed.
+    \item Cheat sheet includes numpy and PyTorch commands.
+    \item Students must understand code context within a class.
+    \item Programming concepts are taught via cheat sheets and problem sets.
+    \item Functions like np.dot.max are simple and named clearly.
+    \item Students will encounter problems requiring code interpretation.
+    \item Performance measurement involves defining what 'random' means or what set is used.
+    \item Evaluate performance by randomly drawing 10 questions from 1400.
+    \item Randomness in evaluation is difficult to manage.
+    \item Studying more can improve performance, but it's unclear if it's due to learning or better question draw.
+    \item Distinguish between learning and luck in performance improvement.
+    \item Problem set one includes tasks to define E, T, P, and formulate goals at the intersection of economics, finance, and data science.
+    \item Problem set one asks to define E, P, and T for given tasks.
+    \item Discriminate in science means to tell things apart.
+    \item Discriminate between solution approaches by determining which is better.
+    \item Explicit programming is defined through examples, not formal definitions.
+    \item Explicit programming is contrasted with implicit learning in children.
+    \item Children are not explicitly programmed; they learn through experience.
+    \item Explicit programming involves a list of case-based instructions.
+    \item Explicit programming is seen in military command type tactics with step-by-step instructions.
+    \item Mission type tactics allow units to decide how to achieve a mission using available tools.
+    \item If there's an obstacle between two trees, you go around it, not through it.
+    \item The general cannot know about obstacles because they are not provided.
+    \item Soldiers/decision makers are free to make their own decisions to reach their objective.
+    \item Problem four of the problem set asks to write a chatbot.
+    \item The first chatbot was called Eliza, written in 1966.
+    \item Eliza was written during the infancy of machine learning and programming.
+    \item Eliza is essentially a long list of if-else blocks or switch statements.
+    \item Eliza is a therapist, specifically a Bulgarian therapist.
+    \item Eliza is associated with a new school of therapy that focuses on listening and interaction.
+    \item Eliza has a list of 100 queries; if a query is not in the list, it replies with a default query.
+    \item Default query for Eliza is: 'How does it make you feel?'
+\end{itemize}
+\end{itemize}
+\subsection{Eliza and the Eliza Effect}
+\begin{itemize}
+\item Eliza's responses are based on pattern matching and predefined replies.
+\begin{itemize}
+    \item Eliza was a sensation in the 1960s due to its ability to mimic a therapist.
+    \item The Eliza effect refers to attributing human emotions to a simple computer program.
+    \item People today have emotional or romantic relationships with chatbots.
+\end{itemize}
+\end{itemize}
+\subsection{AI and Explicit Programming}
+\begin{itemize}
+\item ChatGPT is not explicitly programmed, allowing extraction of unintended information.
+\begin{itemize}
+    \item Example: Asking about 'tasteless poison' yields no helpful response, but asking for slides on the topic yields helpful content.
+    \item AI can bypass academic misconduct safeguards if framed as a practice exam for double-checking.
+    \item Advantages of not explicit programming: no need to predefine all use cases, portable across problems.
+\end{itemize}
+\item AI reduces reliance on experts, lowering costs, but experts are often better than random individuals.
+\begin{itemize}
+    \item AI can outperform human experts in some domains by avoiding explicit programming.
+\end{itemize}
+\end{itemize}
+\subsection{AI and Fairness}
+\begin{itemize}
+\item Disadvantages include loss of control, similar to a child developing beyond parental expectations.
+\begin{itemize}
+    \item Fairness cannot be guaranteed with AI, unlike explicitly programmed systems like Eliza.
+    \item Explicit programming allows clear definition of behavior, e.g., in a criminal court setting.
+    \item AI can be used in criminal justice to determine guilt or innocence.
+\end{itemize}
+\item AI decisions may rely on protected characteristics like religion, sex, gender, race, or sexual identity.
+\begin{itemize}
+    \item AI may infer protected characteristics even if not explicitly provided.
+    \item AI decisions are hard to control or stop in all circumstances.
+    \item Human judges may also have biases based on protected characteristics.
+    \item AI is expected to be fair in justice systems, but it cannot achieve absolute fairness.
+    \item Techniques exist to improve AI fairness and diagnose its behavior.
+    \item Trade-offs are inherent in AI fairness and explainability.
+\end{itemize}
+\end{itemize}
+\subsection{Eliza's Decision-Making}
+\begin{itemize}
+\item Eliza, a simple AI, has clear decision-making logic with if-else structures.
+\begin{itemize}
+    \item Eliza's decisions can be directly traced to specific inputs.
+\end{itemize}
+\end{itemize}
+\subsection{ChatGPT and Decision-Making}
+\begin{itemize}
+\item ChatGPT's decisions are based on complex numerical data, hard for humans to interpret.
+\begin{itemize}
+    \item Humans are poor at parsing pixel data but good at analyzing images.
+    \item Complex tasks like reasoning require implicit programming, not explicit training.
+\end{itemize}
+\end{itemize}
+\subsection{Machine Learning Paradigms}
+\begin{itemize}
+\item Three paradigms of machine learning are discussed, with 'paradigm' meaning pillars.
+\begin{itemize}
+    \item Three types of machine learning: supervised learning, unsupervised learning, reinforcement learning.
+    \item Most people associate machine learning with supervised learning.
+    \item 70\% of the class is on reinforcement learning.
+\end{itemize}
+\end{itemize}
+\subsection{Supervised Learning}
+\begin{itemize}
+\item Supervised learning is prediction.
+\begin{itemize}
+    \item Supervised learning uses data x to predict y.
+    \item X is called features, covariates, independent variables, or predictors.
+    \item Y is the target variable to be predicted.
+    \item Example: Classify email as spam or not; x is email text, y is spam/not spam.
+    \item Example: Predict loan repayment; x is financial data, y is repayment status.
+    \item Example: Predict stock prices; x is indicators, y is stock price.
+    \item Example: Classify handwritten digits; x is image, y is digit (0-9).
+    \item Y can have multiple values (e.g., 10 labels for digits).
+    \item Examples include recognising a cat, a human, or a particular type of object.
+    \item Usage context matters: surveillance, security, detecting sleep while driving, face recognition.
+\end{itemize}
+\end{itemize}
+\subsection{mNIST Dataset}
+\begin{itemize}
+\item Dataset: mNIST, a classic machine learning dataset.
+\begin{itemize}
+    \item mNIST is based on predicting handwritten digits from images.
+    \item Historical application: sorting mail by postcode to route letters efficiently.
+    \item Postcodes in many countries are digits (e.g., US: 5 digits).
+    \item Handwriting variation makes digit recognition challenging.
+    \item Automating mail sorting was expensive and required human workers reading digits.
+    \item Standardized sizes and cameras were used to generate data for automation.
+    \item Key decision in machine learning: what data is needed for the problem.
+    \item Data must be relevant and standardized to avoid issues like predicting for pink or green envelopes.
+    \item Data format: 49x49 matrices of grayscale images.
+    \item Data preprocessing is required to handle variations in color and style.
+    \item Limited data on pink envelopes; transfer knowledge from blue/black ink data.
+\end{itemize}
+\end{itemize}
+\subsection{Unsupervised Learning}
+\begin{itemize}
+\item Unsupervised learning: no labels provided by supervisor.
+\item Without labels, aim to find similarities between images/digits.
+\item Unsupervised learning used for grouping data/digits without labels.
+\item Unsupervised methods can achieve similar results to supervised learning without human annotators.
+\end{itemize}
+\subsection{Dimensionality Reduction}
+\begin{itemize}
+\item Dimensionality reduction as machine learning problem; predict original image from reduced version.
+\begin{itemize}
+    \item Reduce dimensionality while preserving information; classical signal processing problem.
+\end{itemize}
+\end{itemize}
+\subsection{Examples of Data and Labeling}
+\begin{itemize}
+\item Examples: pixel data without labels; labels obtained from humans.
+\begin{itemize}
+    \item ChatGPT trained on internet text data; no explicit human labeling.
+    \item Example: sentence from internet with no explicit label.
+\end{itemize}
+\item Generative AI relies on blend of supervised and unsupervised methods.
+\begin{itemize}
+    \item Semi-supervised learning combines supervised and unsupervised approaches.
+    \item First good chatbots trained using this method.
+\end{itemize}
+\end{itemize}
+\subsection{Text Prediction and Chatbot Training}
+\begin{itemize}
+\item Text prediction for the next word is a key idea.
+\begin{itemize}
+    \item ChatGPT's job is to predict the next word.
+    \item Dataset consists of sentences, not connected.
+    \item Cannot directly apply chatbot training on sentence-by-sentence data.
+    \item X's and y's need to be defined; y's are not present initially.
+    \item Take a sentence with n words, mask the first n-1 words.
+    \item Predict the missing word; the truth is the masked word (y).
+    \item Example: 'Today I had a, uh, in machine learning' $\to$ predict 'lecture'.
+\end{itemize}
+\end{itemize}
+\subsection{Challenges in Text Similarity and Prediction}
+\begin{itemize}
+\item Measuring similarity between text is a good idea but challenging.
+\begin{itemize}
+    \item Correlation methods won't work due to non-linear language.
+    \item Correlations are linear and used in econometrics.
+\end{itemize}
+\end{itemize}
+\subsection{Dimensionality Reduction and Quality Trade-offs}
+\begin{itemize}
+\item Example of Queen's Tower with 97\% dimensionality reduction.
+\begin{itemize}
+    \item Reduced image looks scrambled on small phones.
+    \item Tools to reduce dimensionality without user complaints.
+    \item Cost reduction for platforms sending images/GIFs/videos; balance quality and size.
+    \item Companies often lose money initially to develop a good product.
+    \item Amazon, Uber, Tesla, and WhatsApp all lost money in their first 20 years.
+    \item User base locked in to product allows quality reduction to cut costs.
+    \item Quality reduction must not cause user switch.
+    \item WhatsApp reduced image quality over time.
+    \item People don't switch services because friends are on that service.
+    \item Most people go with defaults and don't realize alternatives.
+    \item 2\% of people who realize can send with full quality to prevent switching.
+\end{itemize}
+\end{itemize}
+\subsection{Reinforcement Learning and Dynamic Decision-Making}
+\begin{itemize}
+\item Third pillar of machine learning is reinforcement learning.
+\begin{itemize}
+    \item Reinforcement learning is like playing games: checkers, chess, go, Atari.
+    \item Games involve dynamic decision making; one move can determine outcome.
+    \item In chess, a bad move in round ten may lead to loss in round 15.
+    \item Dynamic consequences of actions affect future outcomes: studying today impacts tomorrow's understanding.
+    \item Actions have dynamic consequences; working out today makes you stronger.
+    \item Games are test environments for dynamic decision-making tools.
+    \item Dynamic decisions include allocating study time: today vs. tomorrow.
+    \item Leaving work until last moment can be a risky strategy.
+    \item Dynamic decisions made weeks prior can lead to current[unrendered CJK text].
+    \item All examples are linked to dynamic decision-making.
+    \item Atari breakout is a simple game with screen pixel input as high-dimensional data.
+    \item Goal is to maximize score, which is a performance measure.
+    \item Experience comes from playing more games, generating sensory input (screen images).
+    \item The question is: should you move left or right?
+    \item Game involves bouncing a ball to avoid hitting squares at the bottom.
+    \item Player moves a red bar left to right to prevent the ball from passing.
+    \item Agent fails initially but learns to catch the ball after two hours of training.
+    \item Dynamic decision required: current action affects future movement.
+    \item Ball bounce direction depends on where it is hit.
+    \item Agent learns to predict ball trajectory and position the bar optimally.
+    \item Training an agent takes longer than training a human.
+    \item AI can outperform humans in games like Atari.
+\end{itemize}
+\end{itemize}
+\subsection{Machine Learning and Artificial Intelligence}
+\begin{itemize}
+\item Machine learning is a subset of artificial intelligence.
+\begin{itemize}
+    \item Symbolic AI, like Eliza, is not machine learning.
+    \item Examples include AlphaGo, StarCraft II, and real-world applications in physics and biology.
+    \item Generative AI is a subset of machine learning, overlapping but not entirely the same as deep learning.
+    \item Defining intelligence is complex and could be a lecture on its own.
+\end{itemize}
+\end{itemize}
+\subsection{Turing's Imitation Game}
+\begin{itemize}
+\item Turing's Imitation Game involves a human communicating with a computer and a person trying to determine if they are interacting with a human or a machine.
+\begin{itemize}
+    \item The goal of the Imitation Game is to assess if a computer can convincingly mimic human intelligence.
+\end{itemize}
+\end{itemize}
+\subsection{Supervised Learning and Probability}
+\begin{itemize}
+\item Next week's lecture will cover supervised learning, with materials from probability and statistics.
+\begin{itemize}
+    \item Topics include conditional probability, expectations, joint distribution of two variables, and conditional expectations.
+\end{itemize}
+\end{itemize}
+\subsection{AI and Human-Machine Distinction}
+\begin{itemize}
+\item CAPTCHA systems use machine learning to distinguish humans from computers.
+\begin{itemize}
+    \item As AI improves, distinguishing humans from machines becomes harder and more costly for both humans and computers.
+    \item Future methods may include biometric verification like fingerprint recognition.
+\end{itemize}
+\end{itemize}
+\subsection{Learning Resources}
+\begin{itemize}
+\item Reading all machine learning books is recommended for mastery, though no single book covers everything.
+\begin{itemize}
+    \item Pandas are not emphasized, but numpy is used.
+\end{itemize}
+\end{itemize}
+\subsection{Lecture Logistics}
+\begin{itemize}
+\item Recording of the lecture shows the blank screen issue.
+\begin{itemize}
+    \item No presentation required from participants.
+    \item No binding requirement for slide upload.
+    \item Most participants did not upload slides.
+    \item Slides can be sent via email for inclusion.
+\end{itemize}
+\end{itemize}
+\subsection{Presentation and Pricing}
+\begin{itemize}
+\item Workplace context requires space allocation.
+\begin{itemize}
+    \item Higher end of price integral applies to presentation.
+    \item Price is more associated with presentation quality.
+    \item One month required to gather materials.
+    \item No rush is advised.
+\end{itemize}
+\end{itemize}
+\subsection{Greeting and Context}
+\begin{itemize}
+\item Greeting: Good morning, repeated twice.
+\begin{itemize}
+    \item Statement about making people forget things last minute.
+\end{itemize}
+\end{itemize}
+
+\section{Lecture 2: Lecture materials (DATE NEEDS REVIEW (folder 2025-10-12; outside academic year 2026--27))}
+
+\label{lecture:2}
+
+\subsection{Lecture Plan}
+\begin{itemize}
+\item Weekly topics for the module are outlined.
+\end{itemize}
+\subsection{Probability Review}
+\begin{itemize}
+\item Compute P[W1 = 0|W2 = 4] using P[W1=0,W2=4]/P[W2=4]
+\item Compute P[W1 = 1|W2 = 4] using P[W1=1,W2=4]/P[W2=4]
+\item Compute P[W1 = 2|W2 = 4] using P[W1=2,W2=4]/P[W2=4]
+\item Compute E[W1|W2 = 4] as sum(w1 * P[W1=w1|W2=4]) over w1=0,1,2
+\item Expectation sub-topic listed
+\item Conditional Distribution and Expectation sub-topic listed
+\end{itemize}
+\subsection{Supervised Learning}
+\begin{itemize}
+\item Supervised Learning topic outlined
+\item Supervised Learning section included
+\item Supervised Learning objective: predict Y given X
+\item Topics to discuss: What should X and Y be?
+\item Topics to discuss: How can we measure performance of a predictor?
+\item Topics to discuss: Is there an optimal way to make predictions?
+\item Steps of Statistical Inference section included
+\item Identification: Best Predictors sub-topic listed
+\item Supervised Learning -- Case Study: Flying
+\begin{itemize}
+    \item Lighter-than-air Flight
+    \item G Joseph and Étienne Montgolfier invented the 'globe aérostatique', the hot-air balloon.
+    \item G In 1783, they launched the first known confirmed human-piloted flight.
+    \item G It is based on heating up the air in the balloon, making the air inside the balloon lighter than the air around the balloon.
+    \item Heavier-than-air Flight
+    \item According to legend, G Daedalus built wings for himself and his son, Icarus, to escape captivity of King Menos of Crete.
+    \item G Daedalus made wings with bird feathers, attached to a leather harness with bee wax.
+    \item G Daedalus warned Icara not to fly too close to the sun as the heat would melt the bee wax.
+    \item G Icarus ignored Daedalus'' warning, flew too close to the sun. The sun melted the bee wax so that Icarus fell into the sea and drowned.
+    \item This would be heavier-than-air flight.
+    \item Supervised Learning case study: Flying
+    \item Question: Is heavier-than-air flight possible for humans?
+    \item Open question in 19th century
+    \item Joseph Le Conte analyzed data
+    \item Bird: Turkey cock, Weight: $\sim$5--11 kg, Flight: $\checkmark$
+    \item Bird: Andean condor, Weight: $\sim$9--15 kg, Flight: $\checkmark$
+    \item Bird: Great bustard, Weight: $\sim$8--18 kg, Flight: $\checkmark$
+    \item Bird: Emu, Weight: $\sim$30--60 kg, Flight: $\times$
+    \item Bird: Ostrich, Weight: $\sim$90--160 kg, Flight: $\times$
+    \item Bird: Dinornis (male), Weight: $\sim$34--85+ kg, Flight: $\times$
+    \item Bird: Dinornis (female), Weight: $\sim$100--250+ kg, Flight: $\times$
+    \item Bird: Aepyornis, Weight: $\sim$300--500+ kg, Flight: $\times$
+    \item Supervised Learning section includes Case Study: Flying.
+    \item Formalizing Supervised Learning is part of the Case Study.
+    \item Probability Review for Supervised Learning section included
+    \item Case Study: Flying mentioned
+    \item Formalizing Supervised Learning sub-topic listed
+    \item DL 11.1, 6.2.1; ISL p300 \& 385
+    \item Supervised Learning -- Identification: Best Predictors
+    \item Quote: 'The largest flying-birds [...] are evidently near the limit.'
+    \item Quote: 'There are [...] birds which are much larger, but these are all flightless.'
+    \item Otto Lilienthal, 1891
+    \item Collected data from birds
+    \item Collected data on lift from various wing designs
+    \item Data collection efforts shown on next slide (varying angles, lengths etc.)
+    \item Picture of him in 1891 is first known photograph of human heavier-than-air flight
+    \item Crashed in 1896 after about 2000 flights
+    \item Wilbur and Orville Wright, 1903
+    \item First known picture of powered flight with human pilot: December 17, 1903 in Kitty Hawk, North Carolina
+    \item Understand lift of various designs by building on work by John Smeaton and George Cayley
+    \item Constructed wind tunnel to measure lift and correct coefficient due to Smeaton
+    \item Le Conte was wrong despite reasonable data analysis.
+    \item Data included X=weight, Y=flight (yes/no).
+    \item Missing X variables: engine power, wing angle, wing length, wing shape relative to weight.
+\end{itemize}
+\end{itemize}
+\subsection{Omitting Variables and Data Accuracy}
+\begin{itemize}
+\item Sound data analysis can fail if important variables are omitted.
+\begin{itemize}
+    \item Common ML error in business: omitting necessary variables (Le Conte''s error).
+    \item Lilienthal and Wright tests show data collection accuracy is key for prediction.
+    \item Omitting necessary X components severely limits prediction performance.
+\end{itemize}
+\item Measuring Y with error is acceptable.
+\begin{itemize}
+    \item Irrelevant Xs (e.g., bird/plane color) are acceptable.
+\end{itemize}
+\end{itemize}
+\subsection{Supervised Learning and Function f}
+\begin{itemize}
+\item Goal: Come up with function f to predict Y from X
+\begin{itemize}
+    \item X $\in$ X $\subset$ R\textasciicircum{}p: features/predictors/independent variables/explanatory variables
+    \item Y $\in$ Y $\subset$ R: label/outcome/dependent variable/explained variable
+    \item Classification problem if Y is finite, regression problem if Y is infinite/continuous
+    \item Look for 'best' f in set of functions F $\subset$ \{h : X $\to$ Y\}
+    \item Connection: Linear Regression
+    \item Y = R: regression problem
+    \item X may be X = \{1\} $\times$ R
+    \item Set of linear functions F = \{h : X $\to$ Y | h(X) = X'$\beta$ = $\beta$0 + X1$\beta$1 for any $\beta$ $\in$ R\textasciicircum{}2\}
+\end{itemize}
+\end{itemize}
+\subsection{Performance Measures and Risk}
+\begin{itemize}
+\item Performance measures are critical in supervised machine learning applications.
+\begin{itemize}
+    \item Performance must align with objectives, as there is no theory to dictate the appropriate measure.
+    \item Predictor f $\in$ F predicts $\hat{y}$ := f(x) for x $\in$ X.
+    \item Performance is measured by how far $\hat{y}$ is from true label y.
+    \item Loss $\ell$(y, $\hat{y}$) $\geq$ 0 quantifies prediction error for a pair (x, y).
+    \item Some (x, y) pairs are more likely; joint distribution PX,Y measures likelihood of each pair.
+    \item Risk function R(f) is expectation of loss over PX,Y: R(f) = EX,Y[$\ell$(Y, f(X))].
+    \item PX,Y is the data-generating process, typically unknown to the learner.
+    \item Goal is to find f that minimizes expected loss on new, unseen data.
+\end{itemize}
+\end{itemize}
+\subsection{Loss Functions and Risk}
+\begin{itemize}
+\item Squared loss: l(Y, f(X)) = (Y -- f(X))$^{2}$
+\begin{itemize}
+    \item Risk: mean squared error (MSE) E[(Y -- f(X))$^{2}$]
+\end{itemize}
+\item Absolute loss: l(Y, f(X)) = |Y -- f(X)|
+\begin{itemize}
+    \item Risk: mean absolute error (MAE) E[|Y -- f(X)|]
+\end{itemize}
+\item Classification examples: 0-1 loss l(Y, f(X)) = 1Y $\neq$ f(X)
+\begin{itemize}
+    \item Risk: missclassification probability EX,y[1Y $\neq$ f(X)] = PX,Y[Y $\neq$ f(X)]
+    \item Weighted loss: l(Y, f(X)) = $\sum$C $\sum$C wct,cp1Y=ct,f(X)=cp
+    \item Risk: $\sum$C $\sum$C wct,cpP[Y = ct, f(X) = cp]
+\end{itemize}
+\item How do you know you know?
+\begin{itemize}
+    \item Choosing an appropriate loss function
+    \item Example: Predict whether a customer repays a loan with a principal of 100k£
+    \item If customer repays, net present value profit is 4k£
+    \item If customer does not repay, lose the principal
+    \item Solution: Choosing an appropriate loss function
+\end{itemize}
+\end{itemize}
+\subsection{Supervised Learning Steps}
+\begin{itemize}
+\item Supervised Learning involves three steps of statistical inference: Identification, Estimation, Inference.
+\begin{itemize}
+    \item Identification: Can solve problem with infinite data and computational power; know joint distribution PX,Y and compute any formula.
+    \item Estimation: Approximate solution with finite data and computational power; have finite sample (Xi, Yi)i=1,...,n and compute what computer allows.
+    \item Inference: Quantify statistical uncertainty of solution; assess statistical noise in estimates, which decreases with more data.
+    \item Today's focus: Discuss and solve identification problem in important cases.
+    \item Estimation for different problems will be covered in lectures 3,4,5,7 \& 8.
+    \item Inference will be discussed only in lecture 6.
+\end{itemize}
+\end{itemize}
+\subsection{Regression and Classification Problems}
+\begin{itemize}
+\item Regression problem: min E[(Y -- f(X))$^{2}$] where f: R\textasciicircum{}d $\to$ R
+\begin{itemize}
+    \item Solution is conditional expectation: f*(x) = E[Y | X = x]
+    \item Proof shows optimality of conditional expectation in supervised learning.
+    \item For any function f, E[(Y --f(X))$^{2}$] is decomposed into three terms.
+    \item Cross-term E[(Y --E[Y|X])(E[Y|X] --f(X))] equals zero via Law of Iterated Expectation.
+    \item Decomposition yields E[(Y --f(X))$^{2}$] = E[(Y --E[Y|X])$^{2}$] + E[(E[Y|X] --f(X))$^{2}$].
+    \item First term is independent of f, second term is minimized when f(x) = E[Y | X = x].
+\end{itemize}
+\item Classification problem: min P[Y $\neq$ f(X)] over f:R\textasciicircum{}d$\to$R
+\begin{itemize}
+    \item Solution: Bayes classifier f*(x) = arg max P[Y = y | X = x] over y$\in$Y
+    \item Risk of f* is called Bayes error or risk
+    \item Proof: Optimality of the Bayes Classifier
+    \item Use Law of Iterated Expectations to expand misclassification probability: P[Y $\neq$ f(X)] = E[1\{Y $\neq$ f(X)\}] = E E[1\{Y $\neq$ f(X)\} | X]
+    \item Outer expectation averages over values of X; minimizing overall risk amounts to minimizing inner term for each x
+    \item E[1\{Y $\neq$ f(X)\} | X = x] = 1\{f(x) $\neq$ c\} P[Y = c | X = x] for c=1 to C
+\end{itemize}
+\end{itemize}
+\subsection{Additional points}
+\begin{itemize}
+\item Supervised Learning -- Formalizing Supervised Learning
+\item Proofs of conditional expectation properties in discrete case provided.
+\item Continuous case proofs are encouraged as a challenge.
+\item Three steps of statistical inference for OLS discussed.
+\item Content connects with Econometrics topics learned or being learned.
+\end{itemize}
+\subsection{Optimal Predictors and Loss Functions}
+\begin{itemize}
+\item f(x) only appears in indicator 1\{f(x) $\neq$ c\}; misclassification error equivalent to choosing class c that maximizes P[Y = c | X = x]
+\begin{itemize}
+    \item Optimal classifier: f$\ast$(x) = arg max P[Y = c | X = x] over c$\in$\{1,...,C\}
+    \item In supervised learning, best predictors are characterized by conditional distribution.
+    \item For regression and squared loss, optimal predictor is conditional expectation.
+    \item For classification and 0-1 loss, optimal classifier maximizes conditional probability.
+    \item Machine learning tools approximate conditional expectation/probability as well as possible.
+    \item Linear regression is optimal regressor only if conditional expectation function is linear.
+    \item Linear regression can reach optimality if regression is saturated (dummy for each discrete case).
+\end{itemize}
+\end{itemize}
+\subsection{Probability Review and Statistical Inference}
+\begin{itemize}
+\item Topics under Probability Review: Expectation, Conditional Distribution and Expectation.
+\begin{itemize}
+    \item Steps of Statistical Inference are outlined.
+    \item Identification: Best Predictors is a step in Statistical Inference.
+\end{itemize}
+\end{itemize}
+\subsection{Lecture Plan and Course Logistics}
+\begin{itemize}
+\item Lecture plan outlines weekly topics from Week 1 to Week 10.
+\begin{itemize}
+    \item Week 8: Neural Networks II.
+    \item Revision \& mock exam may be scheduled as 11th session if lecture pace is slower than expected.
+    \item Appendix material is for interested students and not examinable.
+    \item Appendix aims to enhance understanding of material, which may aid exam or problem set performance.
+    \item Students can select material of interest from the appendix.
+\end{itemize}
+\end{itemize}
+\subsection{Conditional Expectation and Law of Iterated Expectation}
+\begin{itemize}
+\item E[ f(W)Z | W = w ] = E[ f(w)Z | W = w ]
+\begin{itemize}
+    \item E[ f(w)Z | W = w ] = f(w) $\Sigma$ z P[Z = z | W = w]
+    \item $\Sigma$ z P[Z = z | W = w] = E[Z | W = w]
+    \item E[ f(W)Z | W = w ] = f(w) E[Z | W = w]
+    \item Law of Iterated Expectation proof starts with definition of conditional expectation.
+    \item E[W | U = u] = $\Sigma$ w P[W = w | U = u] over w.
+    \item Expand P[W = w | U = u] using law of total probability: $\Sigma$ P[W = w | V = v, U = u] P[V = v | U = u] over v.
+    \item Rewrite as $\Sigma$ $\Sigma$ w P[W = w | V = v, U = u] P[V = v | U = u] over v and w.
+    \item Group terms: $\Sigma$ E[W | V = v, U = u] P[V = v | U = u] over v.
+    \item Conclude: E[ E[W | V, U] | U = u ]
+    \item E[W | V = v] = $\Sigma$ w P[W = w | V = v]
+    \item P[W = w | V = v] = P[W = w and V = v] / P[V = v]
+    \item $\Sigma$ w P[W = w] = E[W]
+    \item Independence implies P[W = w and V = v] = P[W = w]P[V = v]
+    \item Final result: E[W | V = v] = E[W]
+\end{itemize}
+\end{itemize}
+\subsection{Linear Model and OLS Identification}
+\begin{itemize}
+\item Linear model: Y = X'$\beta$ + U
+\begin{itemize}
+    \item Assumption 1: E[XX'] is invertible (rank condition)
+    \item Assumption 2: E[XU] = 0 (exogeneity condition)
+    \item Under assumptions, 0 = E[XU] = E[X(Y -- X'$\beta$)]
+    \item Rearranged: E[XY] -- E[XX']$\beta$ = 0
+    \item E[XY] = E[XX']$\beta$
+    \item Multiply left by E[XX']--1: $\beta$ = E[XX']--1E[XY]
+    \item Result is the true parameter (population parameter)
+    \item This is the identification step for OLS
+    \item Identification argument is skipped in econometrics but important for causal inference
+    \item $\beta$ = E[XX']--1E[XY] is the population parameter expression
+\end{itemize}
+\end{itemize}
+\subsection{OLS Estimation and Asymptotic Properties}
+\begin{itemize}
+\item Law of Large Numbers implies averages converge to expectations
+\begin{itemize}
+    \item OLS estimator replaces expectations with sample averages: $\hat{\beta}$ = (1/n)$\Sigma$XiX'i--1(1/n)$\Sigma$XiYi
+    \item Estimation step derives OLS from identification argument
+    \item Formula uses matrix inversion: (1/n)$\Sigma$XiX'i--1
+    \item Central Limit Theorem suggests convergence rate $\surd$n
+    \item If observations are i.i.d. with finite variance, CLT and Slutsky''s Lemma apply
+    \item $\surd$n($\hat{\beta}$ -- $\beta$) = $\surd$n( (1/n)$\Sigma$XiX'i )\textasciicircum{}\{-1\} (1/n$\Sigma$XiYi -- $\beta$)
+    \item Expression simplifies to $\surd$n( (1/n)$\Sigma$XiX'i )\textasciicircum{}\{-1\} ( (1/n)$\Sigma$XiX'i $\beta$ + (1/n)$\Sigma$XiUi -- $\beta$ )
+    \item Further simplifies to $\surd$n( (1/n)$\Sigma$XiX'i )\textasciicircum{}\{-1\} ( (1/n)$\Sigma$XiX'i $\beta$ + (1/n)$\Sigma$XiUi -- $\beta$ )
+    \item (1/n)$\Sigma$XiX'i $\to$ E[XX'], (1/n)$\Sigma$XiUi $\to$ N(0, Var(XiUi))
+    \item Asymptotic distribution: N(0, E[XX']\textasciicircum{}\{-1\} Var(XiUi) E[XX']\textasciicircum{}\{-1\})
+    \item Inference for OLS assumes E[U|X] = 0 and E[U$^{2}$|X] = $\sigma$$^{2}$\_U
+    \item Var(XU) = E[(XU)(XU)'] -- E[XU]E[XU]'
+\end{itemize}
+\end{itemize}
+\subsection{Variance of XU}
+\begin{itemize}
+\item Var(XU) = E[(XU)(XU)'] -- E[XE[U|X]]E[XU]'
+\begin{itemize}
+    \item Var(XU) = E[(XU)(XU)'] -- E[X0]E[XU]'
+    \item Var(XU) = E[(XU)(XU)'] = E[XX'U$^{2}$] = E[E[XX'U$^{2}$|X]] = E[XX'E[U$^{2}$|X]] = E[XX'$\sigma$$^{2}$\_U] = $\sigma$$^{2}$\_U E[XX']
+\end{itemize}
+\end{itemize}
+\subsection{Covariance Matrix of XU}
+\begin{itemize}
+\item E[XX']\textsuperscript{-1} Var(XU) E[XX']\textsuperscript{-1} = $\sigma$$^{2}$\_U E[XX']\textsuperscript{-1}
+\begin{itemize}
+    \item $\sigma$$^{2}$\_U E[XX']\textsuperscript{-1} is the formula used in Econometrics to compute standard errors
+\end{itemize}
+\end{itemize}
+\subsection{Previously covered}
+\begin{itemize}
+\item This content repeats material covered in Lecture 1 (2025-10-05\_01); see that earlier section. No distinct point is added here.
+\end{itemize}
+
+\section{Tutorial 0: Problem Set 0 materials (8 October 2026)}
+
+\label{tutorial:0}
+
+\subsection{Questions and solutions}
+\paragraph{Python code.}
+\begin{quote}\small
+\ttfamily
+import numpy as np\newline
+\par
+\# === Initialization ===\newline
+a = np.array([1, 2, 3])\newline
+a\newline
+type(a)\newline
+type(a[1])\newline
+\par
+b = np.array([(1.5, 2, 3), (4, 5, 6)], dtype=float)\newline
+\par
+c = np.array([[(1.5, 2, 3), (4, 5, 6)], [(3, 2, 1), (4, 5, 6)]], dtype=float)\newline
+c.shape  \# common attribute\newline
+c.sum()  \# common method\newline
+type(c)\newline
+\par
+np.zeros((3, 4))                    \# Create an array of zeros\newline
+np.ones((2, 3, 4), dtype=np.int16)  \# Create an array of ones\newline
+np.arange(10, 26, 1)                \# Create an array of evenly spaced values\newline
+np.linspace(0, 2, 9)                \# Create an array of evenlyspaced values\newline
+np.full((2, 3), 7)                  \# Create a constant array\newline
+np.eye(5)                           \# Create a 2X2 identity matrix\newline
+np.random.random((2, 2))            \# Create an array with random values\newline
+np.empty((3, 2))                    \# Create an empty array\newline
+\par
+\# === Some Linear Algebra ===\newline
+a = np.array([1, 3, 5])\newline
+b = np.array([2, 4, 6])\newline
+np.dot(a, b)\newline
+result = np.inner(a, b)\newline
+\# solve a linear system\newline
+A = np.array([[2, 4], [6, 8]])\newline
+b = np.array([5, 6])\newline
+x = np.linalg.solve(A, b)\newline
+np.dot(np.linalg.inv(A), A)\newline
+np.matmul(np.linalg.inv(A), A)\newline
+np.linalg.inv(A) * A\newline
+np.matmul(np.linalg.inv(A), b)\newline
+\par
+\# === example: OLS by hand ===\newline
+n = 2000\newline
+p = 5\newline
+X = np.random.normal(loc=0, scale=1, size=(n, p))\newline
+beta = np.linspace(0, p-1, p)\newline
+error = np.random.normal(loc=0, scale=1, size=(n, 1)).flatten()\newline
+y = np.matmul(X, beta) + error\newline
+betahat = np.linalg.solve(np.matmul(X.T, X), np.matmul(X.T, y))\newline
+\par
+\# === Inspecting an array ===\newline
+a = np.array([[1, 2, 3], [4, 5, 6]], dtype=float)\newline
+a.shape      \# dimensions of the array, e.g. (2, 3)\newline
+a.ndim       \# number of dimensions (axes)\newline
+a.size       \# total number of elements\newline
+a.dtype      \# data type of the elements\newline
+a.itemsize   \# size in bytes of each element\newline
+len(a)       \# length of the first axis\newline
+a.astype(np.int64)  \# cast to a different data type\newline
+\par
+\# === Indexing, slicing and selection ===\newline
+a = np.arange(10)\newline
+a[2]            \# single element\newline
+a[2:5]          \# slice (elements 2, 3, 4)\newline
+a[-1]           \# last element\newline
+a[::2]          \# every second element\newline
+a[::-1]         \# reversed array\newline
+M = np.arange(12).reshape(3, 4)\newline
+M[1, 2]         \# element in row 1, column 2\newline
+M[0, :]         \# first row\newline
+M[:, 1]         \# second column\newline
+M[0:2, 1:3]     \# sub-block of rows 0-1 and columns 1-2\newline
+\# boolean / mask indexing (very common for filtering data and labels)\newline
+mask = a > 5\newline
+a[mask]                 \# keep only elements greater than 5\newline
+a[a \% 2 == 0]           \# keep even elements\newline
+a[(a > 2) \& (a < 8)]    \# combine conditions with \& (and), | (or), \textasciitilde{} (not)\newline
+\# fancy indexing with an array of indices\newline
+idx = np.array([0, 2, 4])\newline
+a[idx]                  \# select elements at positions 0, 2 and 4\newline
+\par
+\# === Reshaping and rearranging an array ===\newline
+a = np.arange(12)\newline
+a.reshape(3, 4)            \# reshape to a 3x4 array\newline
+a.reshape(3, -1)           \# -1 lets numpy infer the remaining dimension\newline
+a.reshape(4, 3).T          \# transpose (swap axes)\newline
+a.reshape(3, 4).flatten()  \# flatten to 1D (returns a copy)\newline
+a.reshape(3, 4).ravel()    \# flatten to 1D (returns a view when possible)\newline
+\# add / remove dimensions (needed to make shapes line up for ML models)\newline
+v = np.array([1, 2, 3])\newline
+v[:, np.newaxis]              \# shape (3, 1): turn a row into a column\newline
+v[np.newaxis, :]             \# shape (1, 3): explicit row vector\newline
+np.expand\_dims(v, axis=0)    \# same as adding a new axis\newline
+np.squeeze(v[:, np.newaxis]) \# remove axes of length 1\newline
+\par
+\# === Stacking and splitting arrays ===\newline
+a = np.array([1, 2, 3])\newline
+b = np.array([4, 5, 6])\newline
+np.concatenate([a, b])              \# join 1D arrays end to end\newline
+np.vstack([a, b])                   \# stack as rows -> shape (2, 3)\newline
+np.hstack([a, b])                   \# stack horizontally -> shape (6,)\newline
+np.column\_stack([a, b])             \# columns -> shape (3, 2)\newline
+np.stack([a, b], axis=0)            \# stack along a new axis\newline
+M = np.arange(12).reshape(3, 4)\newline
+np.concatenate([M, M], axis=0)      \# stack matrices on top of each other\newline
+np.concatenate([M, M], axis=1)      \# stack matrices side by side\newline
+np.split(a, 3)                      \# split into 3 equal parts\newline
+np.hsplit(M, 2)                     \# split columns into 2 groups\newline
+\par
+\# === Element-wise math and ufuncs ===\newline
+a = np.array([1.0, 2.0, 3.0])\newline
+b = np.array([4.0, 5.0, 6.0])\newline
+a + b          \# element-wise addition (also -, *, /, **)\newline
+a * 2          \# scalar broadcasting\newline
+np.exp(a)      \# exponential (used in softmax, logistic function)\newline
+np.log(a)      \# natural log (used in log-likelihood, cross-entropy)\newline
+np.log1p(a)    \# log(1 + x), numerically stable for small x\newline
+\end{quote}
+\paragraph{Python code.}
+\begin{quote}\small
+\ttfamily
+np.sqrt(a)     \# square root\newline
+np.power(a, 2) \# element-wise power\newline
+np.abs(a - b)  \# absolute value\newline
+np.sign(a)     \# sign of each element\newline
+np.round(a, 2) \# round to 2 decimals\newline
+np.floor(a)    \# round down\newline
+np.ceil(a)     \# round up\newline
+\par
+\# === Aggregations and the axis argument ===\newline
+\# max / min of a vector (and where the extreme value sits)\newline
+v = np.array([3.0, 7.0, 1.0, 5.0])\newline
+np.max(v)        \# largest element (same as v.max())\newline
+np.min(v)        \# smallest element (same as v.min())\newline
+np.argmax(v)     \# index of the largest element\newline
+np.argmin(v)     \# index of the smallest element\newline
+np.ptp(v)        \# peak-to-peak range: max - min\newline
+np.maximum(v, 4) \# element-wise max against a value/array\newline
+np.minimum(v, 4) \# element-wise min against a value/array\newline
+M = np.arange(12).reshape(3, 4).astype(float)\newline
+M.sum()              \# sum of all elements\newline
+M.sum(axis=0)        \# column sums (collapse rows) -> shape (4,)\newline
+M.sum(axis=1)        \# row sums (collapse columns) -> shape (3,)\newline
+M.mean(axis=0)       \# column means (feature means)\newline
+M.std(axis=0)        \# column standard deviations\newline
+M.var(axis=0)        \# column variances\newline
+M.min(axis=0)        \# column minimums\newline
+M.max(axis=0)        \# column maximums\newline
+M.cumsum(axis=0)     \# cumulative sum along rows\newline
+M.prod(axis=1)       \# product along columns\newline
+\# argmax / argmin: index of the extreme value (used to pick predicted class)\newline
+scores = np.array([[0.1, 0.7, 0.2], [0.8, 0.1, 0.1]])\newline
+np.argmax(scores, axis=1)   \# predicted class for each row\newline
+np.argmin(scores, axis=1)\newline
+\# keepdims keeps the reduced axis so broadcasting still works\newline
+M - M.mean(axis=1, keepdims=True)   \# subtract each row's mean\newline
+\par
+\# === Conditional and set-style selection ===\newline
+a = np.array([-2, -1, 0, 1, 2])\newline
+np.where(a > 0, a, 0)        \# keep positive values, replace the rest with 0\newline
+np.clip(a, -1, 1)            \# clip values into the range [-1, 1]\newline
+np.nonzero(a)                \# indices of non-zero elements\newline
+np.unique(np.array([1, 1, 2, 3, 3, 3]))             \# unique values\newline
+np.unique([1, 1, 2, 3], return\_counts=True)         \# values + counts\newline
+np.isnan(np.array([1.0, np.nan]))          \# detect missing values\newline
+np.isinf(np.array([1.0, np.inf]))          \# detect infinities\newline
+np.nan\_to\_num(np.array([np.nan, np.inf]))  \# replace nan/inf with numbers\newline
+\par
+\# === Sorting ===\newline
+a = np.array([3, 1, 2])\newline
+np.sort(a)         \# sorted copy\newline
+np.argsort(a)      \# indices that would sort the array\newline
+a[np.argsort(a)]   \# sort using the index array\newline
+\par
+\# === More linear algebra for ML ===\newline
+A = np.array([[2.0, 1.0], [1.0, 3.0]])\newline
+np.outer(np.array([1, 2]), np.array([3, 4])) \# outer product\newline
+A @ A                       \# matrix multiplication with the @ operator\newline
+np.linalg.norm(A)           \# Frobenius norm\newline
+np.linalg.norm(A, axis=1)   \# row norms\newline
+np.linalg.matrix\_rank(A)    \# rank of a matrix\newline
+np.trace(A)                 \# sum of the diagonal\newline
+np.diag(A)                  \# extract the diagonal\newline
+np.linalg.det(A)            \# determinant\newline
+np.linalg.pinv(A)           \# Moore-Penrose pseudo-inverse\newline
+np.linalg.eig(A)            \# eigenvalues, eigenvectors\newline
+np.linalg.svd(X, full\_matrices=False)   \# singular value decomp -> (U, S, Vt)\newline
+\par
+\# === Broadcasting ===\newline
+\# broadcasting lets arrays of different shapes combine without loops\newline
+X = np.ones((3, 4))\newline
+col = np.array([1, 2, 3])          \# shape (3,)\newline
+row = np.array([10, 20, 30, 40])   \# shape (4,)\newline
+X + col[:, np.newaxis]             \# add a value to each row\newline
+X + row                            \# add a value to each column\newline
+\par
+\# === Random numbers (reproducibility) ===\newline
+rng = np.random.default\_rng(seed=42)   \# modern recommended generator\newline
+rng.normal(0, 1, size=(2, 3))          \# normal samples\newline
+rng.uniform(0, 1, size=5)              \# uniform samples\newline
+rng.integers(0, 10, size=5)            \# random integers\newline
+rng.permutation(10)                    \# random permutation of 0..9\newline
+\# legacy interface (still often used)\newline
+np.random.seed(0)                      \# set the global seed\newline
+np.random.rand(2, 3)                   \# uniform [0, 1)\newline
+np.random.randn(2, 3)                  \# standard normal\newline
+np.random.randint(0, 10, size=5)       \# random integers\newline
+\end{quote}
+\clearpage
+\subsection{Questions, handouts and provided solutions}
+\paragraph{Tutorial question (p.1).}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/notes/tutorial-0-2026-10-08_01/pages/dd36fdde16cfe8ab99b0-p1.png}}
+\end{center}
+\clearpage
+\paragraph{Tutorial question (p.2).}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/notes/tutorial-0-2026-10-08_01/pages/dd36fdde16cfe8ab99b0-p2.png}}
+\end{center}
+\clearpage
+\paragraph{Tutorial question (p.3).}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/notes/tutorial-0-2026-10-08_01/pages/dd36fdde16cfe8ab99b0-p3.png}}
+\end{center}
+\clearpage
+\paragraph{Tutorial question (p.4).}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/notes/tutorial-0-2026-10-08_01/pages/dd36fdde16cfe8ab99b0-p4.png}}
+\end{center}
+\clearpage
+\paragraph{Tutorial question (p.5).}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/notes/tutorial-0-2026-10-08_01/pages/dd36fdde16cfe8ab99b0-p5.png}}
+\end{center}
+\clearpage
+\paragraph{Tutorial question (p.6).}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/notes/tutorial-0-2026-10-08_01/pages/dd36fdde16cfe8ab99b0-p6.png}}
+\end{center}
+\clearpage
+\paragraph{Tutorial question (p.7).}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/notes/tutorial-0-2026-10-08_01/pages/dd36fdde16cfe8ab99b0-p7.png}}
+\end{center}
+\clearpage
+\paragraph{Tutorial question (p.8).}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/notes/tutorial-0-2026-10-08_01/pages/dd36fdde16cfe8ab99b0-p8.png}}
+\end{center}
+\clearpage
+\paragraph{Tutorial question (p.9).}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/notes/tutorial-0-2026-10-08_01/pages/dd36fdde16cfe8ab99b0-p9.png}}
+\end{center}
+\clearpage
+\paragraph{Tutorial question (p.10).}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/notes/tutorial-0-2026-10-08_01/pages/dd36fdde16cfe8ab99b0-p10.png}}
+\end{center}
+\clearpage
+\paragraph{Tutorial question (p.11).}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/notes/tutorial-0-2026-10-08_01/pages/dd36fdde16cfe8ab99b0-p11.png}}
+\end{center}
+\clearpage
+\paragraph{Tutorial question (p.12).}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/notes/tutorial-0-2026-10-08_01/pages/dd36fdde16cfe8ab99b0-p12.png}}
+\end{center}
+\clearpage
+\paragraph{Tutorial question (p.13).}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/notes/tutorial-0-2026-10-08_01/pages/dd36fdde16cfe8ab99b0-p13.png}}
+\end{center}
+\clearpage
+\paragraph{Tutorial question (p.14).}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/notes/tutorial-0-2026-10-08_01/pages/dd36fdde16cfe8ab99b0-p14.png}}
+\end{center}
+\clearpage
+\paragraph{Tutorial question (p.15).}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/notes/tutorial-0-2026-10-08_01/pages/dd36fdde16cfe8ab99b0-p15.png}}
+\end{center}
+\clearpage
+\paragraph{Tutorial question (p.16).}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/notes/tutorial-0-2026-10-08_01/pages/dd36fdde16cfe8ab99b0-p16.png}}
+\end{center}
+\clearpage
+\paragraph{Tutorial question (p.17).}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/notes/tutorial-0-2026-10-08_01/pages/dd36fdde16cfe8ab99b0-p17.png}}
+\end{center}
+\clearpage
+\paragraph{Tutorial question (p.18).}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/notes/tutorial-0-2026-10-08_01/pages/dd36fdde16cfe8ab99b0-p18.png}}
+\end{center}
+\clearpage
+\paragraph{Tutorial question (p.19).}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/notes/tutorial-0-2026-10-08_01/pages/dd36fdde16cfe8ab99b0-p19.png}}
+\end{center}
+\clearpage
+\paragraph{Tutorial question (p.20).}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/notes/tutorial-0-2026-10-08_01/pages/dd36fdde16cfe8ab99b0-p20.png}}
+\end{center}
+\clearpage
+\paragraph{Tutorial question (p.21).}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/notes/tutorial-0-2026-10-08_01/pages/dd36fdde16cfe8ab99b0-p21.png}}
+\end{center}
+\clearpage
+\paragraph{Tutorial question (p.22).}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/notes/tutorial-0-2026-10-08_01/pages/dd36fdde16cfe8ab99b0-p22.png}}
+\end{center}
+
+\section{Tutorial 1: Problem Set 1 materials (8 October 2026)}
+
+\label{tutorial:1}
+
+\clearpage
+\subsection{Questions, handouts and provided solutions}
+\paragraph{Tutorial question (p.1).}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/notes/tutorial-1-2026-10-08_01/pages/a9eca6a9274810fc54c3-p1.png}}
+\end{center}
+\clearpage
+\paragraph{Tutorial question (p.2).}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/notes/tutorial-1-2026-10-08_01/pages/a9eca6a9274810fc54c3-p2.png}}
+\end{center}
+\clearpage
+\paragraph{Tutorial question (p.3).}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/notes/tutorial-1-2026-10-08_01/pages/a9eca6a9274810fc54c3-p3.png}}
+\end{center}
+\clearpage
+\paragraph{Tutorial question (p.4).}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/notes/tutorial-1-2026-10-08_01/pages/a9eca6a9274810fc54c3-p4.png}}
+\end{center}
+\clearpage
+\paragraph{Tutorial question (p.5).}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/notes/tutorial-1-2026-10-08_01/pages/a9eca6a9274810fc54c3-p5.png}}
+\end{center}
+
+\section{Tutorial 2: Problem Set 2 materials (15 October 2026)}
+
+\label{tutorial:2}
+
+\clearpage
+\subsection{Questions, handouts and provided solutions}
+\paragraph{Tutorial question (p.1).}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/notes/tutorial-2-2026-10-15_02/pages/c1f9ef6a284aceb7a9de-p1.png}}
+\end{center}
+\clearpage
+\paragraph{Tutorial question (p.2).}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/notes/tutorial-2-2026-10-15_02/pages/c1f9ef6a284aceb7a9de-p2.png}}
+\end{center}
+\clearpage
+\paragraph{Tutorial question (p.3).}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/notes/tutorial-2-2026-10-15_02/pages/c1f9ef6a284aceb7a9de-p3.png}}
+\end{center}
+\clearpage
+\paragraph{Tutorial question (p.4).}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/notes/tutorial-2-2026-10-15_02/pages/c1f9ef6a284aceb7a9de-p4.png}}
+\end{center}
+\end{document}

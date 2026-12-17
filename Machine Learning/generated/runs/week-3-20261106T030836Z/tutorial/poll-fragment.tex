@@ -1,0 +1,307 @@
+\paragraph{Poll 1}
+% BEGIN QUESTION poll-01
+\label{q:poll-01}
+\textbf{Question.} What is the dimension of draws, on line 12? And how are draws distributed?
+\begin{enumerate}[label=\Alph*.]
+\item A d x n array of independent draws from N(mu,1)
+\item A n x d array of independent from N(mu,1) where 1 is the variance
+\item A n x d array of independent draws from N(mu,1) where 1 is the standard deviation
+\item A one-dimensional araay of nd draws from N(mu,1), reshaped when calculating the mean
+\end{enumerate}
+\sourceinfo{Displayed option scores: 0, 0, 0, 0; participant count 0.}
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/tutorials_w_c_19_10_2026.pdf}}{physical PDF p.1}
+% END QUESTION poll-01
+% BEGIN ANSWER poll-01
+\label{a:poll-01}
+\textbf{Worked practice answer — not an official solution.}
+\textbf{Option C describes the NumPy parameter correctly; option B is also numerically true here.} The array has shape $(n,d)$, with $n$ rows of observations and $d$ coordinates. NumPy's second argument is the standard deviation, not the variance. Since it is 1, the variance is also $1^2=1$: the displayed B and C cannot be separated by their numerical distributions in this example. Entries are independent $N(\mu,1)$ when the scalar mean is broadcast to all coordinates. A vector mean can instead specify different coordinate means. Options A and D misdescribe the returned array shape.
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/tutorials_w_c_19_10_2026.pdf}}{physical PDF p.1}
+% END ANSWER poll-01
+
+\paragraph{Poll 2}
+% BEGIN QUESTION poll-02
+\label{q:poll-02}
+\textbf{Question.} On line 13, what does axis=0 mean?
+\begin{enumerate}[label=\Alph*.]
+\item Average the entries within each row, returning an array of length n
+\item Average all nd entries, returning a single scalar.
+\item Average down the rows separately for each column, returning an array of length d
+\item Average across the columns separately for each row, returning an array of length d
+\end{enumerate}
+\sourceinfo{Displayed option scores: 0, 0, 0, 0; participant count 0.}
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/tutorials_w_c_19_10_2026.pdf}}{physical PDF p.2}
+% END QUESTION poll-02
+% BEGIN ANSWER poll-02
+\label{a:poll-02}
+\textbf{Worked practice answer — not an official solution.}
+\textbf{Option C.} Axis 0 is the observation (row) axis, so averaging it collapses $n$ rows while retaining $d$ columns: $\bar X_j=n^{-1}\sum_{i=1}^nX_{ij}$. The result has shape $(d,)$, not $(n,)$ or a scalar. Averaging along axis 1 would instead give one value per row, of length $n$; this also explains why option D's stated length is wrong.
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/tutorials_w_c_19_10_2026.pdf}}{physical PDF p.2}
+% END ANSWER poll-02
+
+\paragraph{Poll 3}
+% BEGIN QUESTION poll-03
+\label{q:poll-03}
+\textbf{Question.} On line 14, write out the formula for JS.
+\begin{enumerate}[label=\Alph*.]
+\item $\hat\mu_{JS}=\max\left(1-\frac{d-2}{n\|\bar X\|^2},0\right)\bar X$
+\item $\hat\mu_{JS}=\max\left(1-\frac{d-2}{\|\bar X\|^2},0\right)\bar X$
+\item $\hat\mu_{JS}=\max\left(1-\frac{n(d-2)}{\|\bar X\|^2},0\right)\bar X$
+\item $\hat\mu_{JS}=\max\left(1-\frac{d-2}{n\|\bar X\|},0\right)\bar X$
+\end{enumerate}
+\sourceinfo{Displayed option scores: 0, 0, 0, 0; participant count 0.}
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/tutorials_w_c_19_10_2026.pdf}}{physical PDF p.3}
+% END QUESTION poll-03
+% BEGIN ANSWER poll-03
+\label{a:poll-03}
+\textbf{Worked practice answer — not an official solution.}
+\textbf{Option A.} With $\bar X$ the sample-mean vector and $\|\bar X\|^2=\sum_{j=1}^d\bar X_j^2$, the formula is
+\[\hat{\boldsymbol\mu}_{JS}=\max\left(1-\frac{d-2}{n\|\bar X\|^2},0\right)\bar X.\]
+Option B omits $n$, C multiplies by $n$ instead of dividing by it, and D omits the square on the norm. At the zero vector, define the estimator to be zero rather than evaluating the quotient. The independently checked example $d=5,n=5,\bar X=(1,2,0,0,0)$ has factor $1-3/25=0.88$.
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/tutorials_w_c_19_10_2026.pdf}}{physical PDF p.3}
+% END ANSWER poll-03
+
+\paragraph{Poll 4}
+% BEGIN QUESTION poll-04
+\label{q:poll-04}
+\textbf{Question.} Explain what the function defined from lines 11-15 is trying to accomplish.
+\begin{enumerate}[label=\Alph*.]
+\item Generate n observations and calculate a single scalar estimate of the common mean using the sample median.
+\item Generate n observations for each coordinate, calculate the sample-mean vector and its James– Stein shrinkage estimate, and return both.
+\item Generate d observations, estimate the variance of each coordinate, and return the two variance estimates
+\item . Generate n independent mean vectors and average their James–Stein estimates to obtain a single improved estimate.
+\end{enumerate}
+\sourceinfo{Displayed option scores: 0, 0, 0, 0; participant count 0.}
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/tutorials_w_c_19_10_2026.pdf}}{physical PDF p.4}
+% END QUESTION poll-04
+% BEGIN ANSWER poll-04
+\label{a:poll-04}
+\textbf{Worked practice answer — not an official solution.}
+\textbf{Option B.} One call generates an $(n,d)$ sample, computes its ordinary mean vector and its positive-part James–Stein shrinkage vector, and returns the pair. It produces one Monte Carlo replication, not the average over $S$ replications. Both returned arrays have shape $(d,)$.
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/tutorials_w_c_19_10_2026.pdf}}{physical PDF p.4}
+% END ANSWER poll-04
+
+\paragraph{Poll 5}
+% BEGIN QUESTION poll-05
+\label{q:poll-05}
+\textbf{Question.} What does Mu contain, and what is the dimension of Mu?
+\begin{enumerate}[label=\Alph*.]
+\item A 100 x 1 column vector of randomly sampled means.
+\item A 100x100 matrix containing every pair of possible means.
+\item A one-dimensional array of 100 equally spaced values from [-3,3]
+\item A one-dimensional array of 99 equally spaced values from (-3,3)
+\end{enumerate}
+\sourceinfo{Displayed option scores: 0, 0, 0, 0; participant count 0.}
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/tutorials_w_c_19_10_2026.pdf}}{physical PDF p.5}
+% END QUESTION poll-05
+% BEGIN ANSWER poll-05
+\label{a:poll-05}
+\textbf{Worked practice answer — not an official solution.}
+\textbf{Option C.} \nolinkurl{np.linspace(-3, 3, 100)} returns a one-dimensional array of shape $(100,)$, containing both endpoints and 100 equally spaced values. Its spacing is $6/99$; it is not a $(100,1)$ column matrix and is not randomly sampled.
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/tutorials_w_c_19_10_2026.pdf}}{physical PDF p.5}
+% END ANSWER poll-05
+
+\paragraph{Poll 6}
+% BEGIN QUESTION poll-06
+\label{q:poll-06}
+\textbf{Question.} Describe the object defined on line 20.
+\begin{enumerate}[label=\Alph*.]
+\item A NumPy array of 100 simulated squared errors, initially equal to zero.
+\item A Python list of 100 floating-point zeros, intended to store the estimated risks across the values of Mu.
+\item A Python list of 10,000 zeros, one for each Monte Carlo simulation
+\item A scalar equal to zero that is expanded automatically when an error is calculated.
+\end{enumerate}
+\sourceinfo{Displayed option scores: 0, 0, 0, 0; participant count 0.}
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/tutorials_w_c_19_10_2026.pdf}}{physical PDF p.6}
+% END QUESTION poll-06
+% BEGIN ANSWER poll-06
+\label{a:poll-06}
+\textbf{Worked practice answer — not an official solution.}
+\textbf{Option B.} Poll line 20 defines \texttt{avg\_err = [0.0] * len(Mu)}: a Python list of 100 floating-point zeros. The loop replaces entry $m$ with the estimated sample-mean risk at \texttt{Mu[m]}. It is neither a NumPy array nor one element per Monte Carlo trial.
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/tutorials_w_c_19_10_2026.pdf}}{physical PDF p.6}
+% END ANSWER poll-06
+
+\paragraph{Poll 7}
+% BEGIN QUESTION poll-07
+\label{q:poll-07}
+\textbf{Question.} What is the dimension of estimates( on line 27)? What does estimates contain?
+\begin{enumerate}[label=\Alph*.]
+\item Shape (S, d, 2): each trial contains d coordinates and two estimates per coordinate.
+\item Shape (S, 2): each trial contains the scalar average of each estimator.
+\item Shape (S, 2, d): each trial stores the ordinary sample-mean vector and the James–Stein vector.
+\item Shape (2, S, d): all sample-mean vectors are stored first, followed by all James–Stein vectors.
+\end{enumerate}
+\sourceinfo{Displayed option scores: 0, 0, 0, 0; participant count 0.}
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/tutorials_w_c_19_10_2026.pdf}}{physical PDF p.7}
+% END QUESTION poll-07
+% BEGIN ANSWER poll-07
+\label{a:poll-07}
+\textbf{Worked practice answer — not an official solution.}
+\textbf{Option C.} The shape is $(S,2,d)$: trial index first, estimator index second (0 for the sample mean, 1 for James–Stein), coordinate last. Each of the $S$ function calls returns two length-$d$ vectors; converting the list to a NumPy array introduces the outer trial axis.
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/tutorials_w_c_19_10_2026.pdf}}{physical PDF p.7}
+% END ANSWER poll-07
+
+\paragraph{Poll 8}
+% BEGIN QUESTION poll-08
+\label{q:poll-08}
+\textbf{Question.} What does estimates [:,0], on line 28 and estimates[:,1], on line 29 select?
+\begin{enumerate}[label=\Alph*.]
+\item The first coordinate of every sample-mean vector and the first coordinate of every James–Stein vector, respectively.
+\item All coordinates of the sample-mean estimates and all coordinates of the James–Stein estimates across the S trials, respectively.
+\item The first and second Monte Carlo trials, including both estimators, respectively.
+\item The first and second dimensions of the true mean vector, respectively
+\end{enumerate}
+\sourceinfo{Displayed option scores: 0, 0, 0, 0; participant count 0.}
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/tutorials_w_c_19_10_2026.pdf}}{physical PDF p.8}
+% END QUESTION poll-08
+% BEGIN ANSWER poll-08
+\label{a:poll-08}
+\textbf{Worked practice answer — not an official solution.}
+\textbf{Option B.} \texttt{estimates[:, 0]} selects all $S$ sample-mean vectors and \texttt{estimates[:, 1]} all $S$ James–Stein vectors. Each selection has shape $(S,d)$; the coordinate axis is retained, not reduced to its first entry.
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/tutorials_w_c_19_10_2026.pdf}}{physical PDF p.8}
+% END ANSWER poll-08
+
+\paragraph{Poll 9}
+% BEGIN QUESTION poll-09
+\label{q:poll-09}
+\textbf{Question.} Describe briefly the contents of estimates[:,0] - Mu[m].
+\begin{enumerate}[label=\Alph*.]
+\item The scalar error for each trial, obtained by subtracting the true mean from the average across coordinates.
+\item An (S, d) array of estimation errors, with the scalar Mu[m] subtracted from every coordinate in every trial through broadcasting.
+\item An (S, d) array in which the true mean is subtracted only from the first coordinate of each estimate.
+\item A one-dimensional array of length d, containing the average error across all Monte Carlo trials.
+\end{enumerate}
+\sourceinfo{Displayed option scores: 0, 0, 0, 0; participant count 0.}
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/tutorials_w_c_19_10_2026.pdf}}{physical PDF p.9}
+% END QUESTION poll-09
+% BEGIN ANSWER poll-09
+\label{a:poll-09}
+\textbf{Worked practice answer — not an official solution.}
+\textbf{Option B.} The result is an $(S,d)$ error array with entries $\hat\mu^{\mathrm{mean}}_{s,j}-\mu$. NumPy broadcasts the scalar \texttt{Mu[m]} to every coordinate in every trial. This is correct because this experiment sets all true coordinate means equal; unequal means require subtracting the length-$d$ vector instead.
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/tutorials_w_c_19_10_2026.pdf}}{physical PDF p.9}
+% END ANSWER poll-09
+
+\paragraph{Poll 10}
+% BEGIN QUESTION poll-10
+\label{q:poll-10}
+\textbf{Question.} What does np.sum(estimates[:,0]-Mu[m]**2,axis=1) return, hence what does line 28 do?
+\begin{enumerate}[label=\Alph*.]
+\item The sum of the signed coordinate errors for each trial, averaged across all S trials.
+\item The average squared error of each coordinate, returned as a vector of length d.
+\item The average squared Euclidean error across the S trials, calculated by squaring each coordinate error, summing across coordinates, and averaging a
+\item The squared difference between the average estimated vector and the true mean, summed across coordinates.
+\end{enumerate}
+\sourceinfo{Displayed option scores: 0, 0, 0, 0; participant count 0.}
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/tutorials_w_c_19_10_2026.pdf}}{physical PDF p.10}
+% END QUESTION poll-10
+% BEGIN ANSWER poll-10
+\label{a:poll-10}
+\textbf{Worked practice answer — not an official solution.}
+\textbf{For the literal expression in the question, none of the options is exactly correct.} Python computes \texttt{Mu[m]**2} first, then subtracts that square from each estimator entry, and sums over coordinates. The returned shape is $(S,)$, with entry
+\[\sum_{j=1}^d\hat\mu^{\mathrm{mean}}_{s,j}-d\mu^2,\]
+which is not squared error. In contrast, the actual poll code on line 28 is
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true]
+avg_err[m] = np.mean(np.sum((estimates[:, 0]-Mu[m])**2, axis=1))
+\end{Verbatim}
+The inner sum now gives one squared Euclidean loss per trial; the outer mean averages those $S$ losses. \textbf{Option C is the intended description of that actual code}, although its displayed wording ends with the truncated text “averaging a”. Parentheses determine whether the error, or only the true mean, is squared.
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/tutorials_w_c_19_10_2026.pdf}}{physical PDF p.10}
+% END ANSWER poll-10
+
+\paragraph{Poll 11}
+% BEGIN QUESTION poll-11
+\label{q:poll-11}
+\textbf{Question.} What does line 30 do?
+\begin{enumerate}[label=\Alph*.]
+\item A vector of length d containing the standard deviation across the \textbackslash{}(S\textbackslash{}) trials for each coordinate.
+\item The standard deviation of the squared Euclidean errors across the S trials.
+\item The standard deviation of the first coordinate across the S trials only.
+\item A single scalar standard deviation calculated over all entries of the (S, d) array, rather than separately for each coordinate or trial.
+\end{enumerate}
+\sourceinfo{Displayed option scores: 0, 0, 0, 0; participant count 0.}
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/tutorials_w_c_19_10_2026.pdf}}{physical PDF p.11}
+% END QUESTION poll-11
+% BEGIN ANSWER poll-11
+\label{a:poll-11}
+\textbf{Worked practice answer — not an official solution.}
+\textbf{Option D.} \nolinkurl{np.std(estimates[:, 0])} has no axis argument, so it calculates a single population-style standard deviation ($\texttt{ddof}=0$) over all $Sd$ estimator entries. It does not calculate standard deviations coordinatewise or the standard deviation of squared-error losses. Consequently it cannot justify the later bands as Monte Carlo confidence intervals for MSE.
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/tutorials_w_c_19_10_2026.pdf}}{physical PDF p.11}
+% END ANSWER poll-11
+
+\paragraph{Poll source page 12 — plotting-code continuation}
+\label{poll-context:12}
+No question or answer choices are displayed on this page. The supplied continuation, with original panel line numbers, is:
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true,numbers=left,firstnumber=34]
+    plt.plot(Mu, avg_err, color = palette[0], label = "Average")
+    plt.plot(Mu, JS_err, color = palette[1], label = "Weird Estimator", linestyle='--')
+    plt.fill_between(Mu, np.array(avg_err) - 1.96*np.array(avg_std)/np.sqrt(S), np.array(avg_err) + 1.96*np.array(avg_std)/np.sqrt(S), color=palette[0], alpha=0.1)
+    plt.fill_between(Mu, np.array(JS_err) -  1.96*np.array(JS_std)/np.sqrt(S), np.array(JS_err) + 1.96*np.array(JS_std)/np.sqrt(S), color=palette[1], alpha=0.1)
+    plt.title("Monte Carlo Study of Two Estimators")
+    plt.xlabel(r'True Mean $\mu$')
+    plt.ylabel("Estimated Mean-Squared Error")
+    plt.legend()
+    plt.show()
+\end{Verbatim}
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/tutorials_w_c_19_10_2026.pdf}}{physical PDF p.12}
+\sourceinfo{Results: Total number of pins 0; participant count 0. This code-only page is covered but is not counted as a practice question.}
+
+\Needspace{22\baselineskip}
+\paragraph{Poll 13}
+% BEGIN QUESTION poll-13
+\label{q:poll-13}
+\textbf{Question.} In the plot, what do the solid blue line and dashed orange line represent?
+\begin{center}\includegraphics[width=0.68\linewidth]{tutorial/figures/poll13-risk-plot.png}\end{center}
+\begin{enumerate}[label=\Alph*.]
+\item The true mean and the estimated mean
+\item The estimated mean-squared errors of two different estimators.
+\item The upper and lower bounds of one confidence interval.
+\item The results of two different sample sizes
+\end{enumerate}
+\sourceinfo{Displayed option scores: 0, 0, 0, 0; participant count 0.}
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/tutorials_w_c_19_10_2026.pdf}}{physical PDF p.13}
+% END QUESTION poll-13
+% BEGIN ANSWER poll-13
+\label{a:poll-13}
+\textbf{Worked practice answer — not an official solution.}
+\textbf{Option B.} The solid blue line is the estimated total squared-error risk of the ordinary sample mean; the dashed orange line is the estimated total squared-error risk of the positive-part James–Stein estimator. Each horizontal position fixes a true common mean. The curves do not plot the true or estimated mean itself, and the two colours do not denote two sample sizes.
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/tutorials_w_c_19_10_2026.pdf}}{physical PDF p.13}
+% END ANSWER poll-13
+
+\Needspace{22\baselineskip}
+\paragraph{Poll 14}
+% BEGIN QUESTION poll-14
+\label{q:poll-14}
+\textbf{Question.} What do the translucent blue and orange bands around the lines represent?
+\begin{center}\includegraphics[width=0.68\linewidth]{tutorial/figures/poll-risk-plot.png}\end{center}
+The displayed answer area has three blank slots; no option text is supplied.
+\sourceinfo{Displayed option scores: 0, 0, 0; participant count 0.}
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/tutorials_w_c_19_10_2026.pdf}}{physical PDF p.14}
+% END QUESTION poll-14
+% BEGIN ANSWER poll-14
+\label{a:poll-14}
+\textbf{Worked practice answer — not an official solution.}
+\textbf{They are the bands drawn by the supplied code around the two estimated MSE curves.} For each estimator the endpoints are
+\[\widehat R(\mu)\ \pm\ \frac{1.96\,s_{\mathrm{entries}}(\mu)}{\sqrt S},\]
+where $s_{\mathrm{entries}}$ is the pooled standard deviation of estimator entries. They appear intended as approximate pointwise 95\% Monte Carlo intervals, but \textbf{are not justified MSE intervals}: the appropriate standard deviation is that of the $S$ trial squared-error losses. Replace the uncertainty calculation in an independent implementation, not in the supplied transcription. They are not prediction intervals for future observations and are not simultaneous confidence bands over $\mu$.
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/tutorials_w_c_19_10_2026.pdf}}{physical PDF p.14}
+% END ANSWER poll-14
+
+\Needspace{22\baselineskip}
+\paragraph{Poll 15}
+% BEGIN QUESTION poll-15
+\label{q:poll-15}
+\textbf{Question.} What does the width of a shaded band at a particular value of mu depend on in this plot?
+\begin{center}\includegraphics[width=0.68\linewidth]{tutorial/figures/poll-risk-plot.png}\end{center}
+\begin{enumerate}[label=\Alph*.]
+\item Only the value of the true mean mu
+\item Only the colour assigned to the estimator
+\item The corresponding estimated standard deviation and the number of simulations S through the plotted formula.
+\item The number of labels in the legend
+\end{enumerate}
+\sourceinfo{Displayed option scores: 0, 0, 0, 0; participant count 0.}
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/tutorials_w_c_19_10_2026.pdf}}{physical PDF p.15}
+% END QUESTION poll-15
+% BEGIN ANSWER poll-15
+\label{a:poll-15}
+\textbf{Worked practice answer — not an official solution.}
+\textbf{Option C.} For the formula actually plotted, half-width is $1.96\,s_{\mathrm{entries}}(\mu)/\sqrt S$ and full width is $3.92\,s_{\mathrm{entries}}(\mu)/\sqrt S$. At fixed estimated standard deviation, quadrupling $S$ halves the width. The mean can affect the estimated standard deviation indirectly; colour and legend length cannot. Because the supplied standard deviation is calculated from estimator entries, this width is not a valid MSE standard error.
+\sourcecite{\detokenize{source/tutorials/2026-10-22_03/tutorials_w_c_19_10_2026.pdf}}{physical PDF p.15}
+% END ANSWER poll-15

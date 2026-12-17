@@ -1,0 +1,235 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[british]{babel}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Machine Learning}
+\fancyhead[R]{\small Study notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\footnotesize\textcolor{gray}{[#1, #2]}}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\LARGE\bfseries Machine Learning --- Tutorial 2: Problem Set 2 materials\par}
+  \vspace{0.6cm}
+  {\large Machine Learning\par}
+  \vspace{0.3cm}
+  {\large 2026--27\par}
+  \vfill
+  {\small DRAFT --- source-linked study notes\par}
+\end{titlepage}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\section{Tutorial 2: Problem Set 2 materials (15 October 2026)}
+
+\label{tutorial:2}
+
+\begin{itemize}
+
+\item \reviewflag{Visual content requires human review: source/tutorials/2026-10-15\_02/PS2.pdf p.1}
+
+\end{itemize}
+
+\subsection{PS2.pdf}
+\paragraph{Question text from the source (p.1).}
+\begin{quote}\small
+Problem Set 2\newline
+                  Machine Learning\newline
+                EFDS 2025\newline
+\par
+                  Jonas Lieber∗\& Rishindra Melanathuru\newline
+\par
+                             Discussed in week 3\newline
+\par
+\par
+\par
+\par
+Problem 1. Bayes Classifier\newline
+\par
+In supervised machine learning, one of our goals is to make the best possible prediction given\newline
+the data we have.  In classification, the best possible prediction with respect to 0-1 loss is the\newline
+Bayes classifier.\newline
+\par
+Suppose a customer scoring system tells you for a particular value x that\newline
+\par
+                     P[Y = 1 | X = x] = 0.7,  P[Y = 0 | X = x] = 0.3\newline
+\par
+(where 1 means ``no default'' and 0 means ``default'').\newline
+\par
+   1. Which label should you predict if your goal is to minimize 0-1 loss?\newline
+\par
+   2. What would happen to your prediction if the probabilities were set to\newline
+\par
+                    P[Y = 1 | X = x] = 0.5001,  P[Y = 0 | X = x] = 0.4999?\newline
+\par
+\par
+   3. Discuss whether 0-1 loss is a good loss function in this application.\newline
+\par
+   4. Could you come up with a different loss function which might be better suited in this exam-\newline
+      ple? Only consider this particular value of x.\newline
+\par
+   5. Can you find a classifier which outperforms the Bayes-classifier for the loss function you\newline
+     found? Suppose that the probabilities by the system (0.7 and 0.3) are correct. Only consider\newline
+      this particular value of x.\newline
+\par
+   6. Bonus For the loss function that you came up with, what is the optimal classifier? Prove\newline
+       its optimality. Only consider this particular value of x.\newline
+\par
+\par
+\par
+\par
+   ∗Department of Economics \& Public Policy, Imperial College London. j.lieber@imperial.ac.uk\newline
+\par
+\par
+                                          1\newline
+\end{quote}
+ \sourcecite{source/tutorials/2026-10-15\_02/PS2.pdf}{p.1}
+\reviewflag{visual material on this page has not been independently checked}
+\paragraph{Question text from the source (p.2).}
+\begin{quote}\small
+Problem 2. Conditional Expectation\newline
+In supervised machine learning, one of our goals is to make the best possible prediction given\newline
+the data we have. In regression, the best possible predictor with respect to squared loss is the\newline
+conditional expectation.\newline
+\par
+Let (X, Y ) be a pair of discrete random variables with the following joint probability distribu-\newline
+tion:\newline
+\par
+                      X = 1 X = 2 X = 3\newline
+                         Y = 0    0.1     0.1     0.2\newline
+                         Y = 1    0.1     0.3     0.2\newline
+\par
+   1. Compute the marginal distributions PX(x) and PY (y).\newline
+\par
+   2. Find the conditional distribution PY |X(y | x) for each x.\newline
+\par
+   3. Compute the conditional expectation E[Y  | X = x] for each x. Interpret it in the context of\newline
+     machine learning.\newline
+\par
+   4. Find the overall expectation E[E[Y  | X]] and compare it to E[Y ].\newline
+\par
+\par
+\par
+\par
+\par
+                                          2\newline
+\end{quote}
+ \sourcecite{source/tutorials/2026-10-15\_02/PS2.pdf}{p.2}
+\reviewflag{visual material on this page has not been independently checked}
+\paragraph{Question text from the source (p.3).}
+\begin{quote}\small
+Problem 3. Random Number Generation\newline
+\par
+   1. Write code to draw a set of n = 50 (pseudo-)random numbers, uniformly distributed between\newline
+     0 and 1. Draw a histogram of the data.\newline
+\par
+   2. Execute the code again. Does the histogram change? How can you ensure that the histogram\newline
+       is reproducible, i.e. that someone else executing your program will see the exact same result?\newline
+\par
+   3. There often is code available to draw from classical distributions such as uniform, and Gaus-\newline
+      sian. Sometimes, we want to draw from a distribution with a cdf F  : R $\to$[0, 1] that is not\newline
+     standard. Suppose that F  is continuous so that it is strictly increasing and hence invert-\newline
+       ible. Consider a uniform [0, 1] (pseudo-)random variable U. Show that the random variable\newline
+    F --1(U) has cdf F. This way of sampling is called inverse transform or Smirnov transform.\newline
+\par
+   4. Use the procedure above to draw n = 50 standard normals. Create the histogram of the\newline
+      resulting draws with a histogram of n standard normals drawn using a package. Are the\newline
+     histograms exactly the same? Per an eye test, do they differ more than\newline
+\par
+       \textbullet{} two histograms of standard normals generated with a canned command\newline
+\par
+       \textbullet{} two histograms of standard normals generated either via Smirnov transform of uniforms?\newline
+\par
+     [Formal tests exist to check whether to distributions are the same, e.g. the Kolmogorov--Smirnov\newline
+      test or permutation tests.]\newline
+\par
+\par
+\par
+\par
+\par
+                                          3\newline
+\end{quote}
+ \sourcecite{source/tutorials/2026-10-15\_02/PS2.pdf}{p.3}
+\paragraph{Question text from the source (p.4).}
+\begin{quote}\small
+Problem 4. Bonus Comparing Estimators\newline
+\par
+Let X be a d-dimensional vector of independent Gaussians. Suppose that each of these Gaus-\newline
+sians has variance 1. Denote the expectation of X by µ = (µ1, µ2, . . . , µd) ∈Rd. We consider the\newline
+problem of estimating µ based on a sample of n i.i.d. draws X1, . . . , Xn, each distributed as X.\newline
+Consider the following estimators.\newline
+\par
+   1. The good old average\newline
+\par
+                                                       n\newline
+                                             1\newline
+                                               ˆµmean = X Xi\newline
+                                      n\newline
+                                                             i=1\newline
+\par
+   2. A weird estimator\newline
+\par
+                            \newline
+                                                                  n\newline
+                                                       1                                                             d --2                                           ˆµweird =                   X Xi,                    --                             \newline
+                                       2  n                                                                          i=1                         1  n dP  ˆµmeanj   \newline
+                                                 j=1                                                +\newline
+\par
+     where a+ = max(a, 0) is the positive part of a or the RELU of a.\newline
+\par
+To create plots, we now assume that each component of Xi has the same expectation,\newline
+\par
+                          µ := µ1 = µ2 = . . . = µd.\newline
+\par
+Evaluate the Mean-Squared Error (MSE) of both estimators, i.e.\newline
+\par
+                                                E[(ˆµ --µ)2]\newline
+\par
+based on a sample of S = 10000 Monte Carlo experiments.\newline
+\par
+   1. Consider d = 2, n = 5. Create a plot of the quadratic error of both estimators as a function\newline
+      of µ. E.g. let µ vary from -3 to 3.\newline
+\par
+   2. Consider d = 5, n = 5. Create a plot of the quadratic error of both estimators as a function\newline
+      of µ. E.g. let µ vary from -3 to 3.\newline
+\par
+   3. (Bonus) Add pointwise standard errors to the plots. Make sure that these pointwise errors\newline
+     do not obfuscate the important lines: Use opacity.\newline
+\par
+Interpret the results: Does one estimator seem better than another? If so, for which region of µ?\newline
+\par
+Extra Bonus Does this show that the weird estimator is better than the good old average?\newline
+Replicate the results when the components of µ differ.  For example, draw them uniformly in\newline
+[--3, 3] and keep them fixed for your simulation. Interpret the results.\newline
+\par
+\par
+\par
+\par
+\par
+                                          4\newline
+\end{quote}
+ \sourcecite{source/tutorials/2026-10-15\_02/PS2.pdf}{p.4}
+\reviewflag{visual material on this page has not been independently checked}
+\end{document}

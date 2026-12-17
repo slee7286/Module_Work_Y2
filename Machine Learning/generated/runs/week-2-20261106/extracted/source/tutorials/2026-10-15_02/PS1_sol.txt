@@ -1,0 +1,150 @@
+=== PHYSICAL PDF PAGE 1 ===
+Solution to Problem Set 1
+Machine Learning
+EFDS 2025
+Jonas Lieber∗& Rishindra Melanathuru†
+Discussed in tutorials in week 2
+Solution 1. Mitchell’s Definition of Machine Learning
+1. Spam Email Classifier
+• E (Experience): A dataset of emails labeled as spam or not spam
+• T (Task): Classify new emails as spam or not spam
+• P (Performance measure): We could use the 0-1 loss or weigh the cases differ-
+ently. We might expect that missing an email because it was falsely classified as
+spam (this happened to one of my classmates on the job market with a job offer)
+is more costly than having a spam email in the inbox (if one is able to detect it
+as spam as delete it immediately without it causing harm). Of course, for other
+people, the weights might differ, depending on the importance of their emails and
+their ability to recognize a spam.
+2. Movie Recommender System
+• E (Experience): User ratings of movies and watch history
+• T (Task): Recommend movies a user is likely to enjoy
+• P (Performance measure): Click-through rate, average rating of recommended
+movies, or user engagement
+3. Self-Driving Car Lane Detection
+• E (Experience): Video and sensor data from past driving sessions with labels
+of where the lane was.
+• T (Task): Detect lane markings in real time
+• P (Performance measure): Accuracy of lane boundary detection, e.g., using
+the average Euclidian distance between the actual and predicted lane.
+∗Department of Economics & Public Policy, Imperial College London. j.lieber@imperial.ac.uk
+†Department of Mathematics, Imperial College London. venkata.melanathuru19@imperial.ac.uk
+1
+
+=== PHYSICAL PDF PAGE 2 ===
+Solution 2. Identifying Learning Paradigms
+1. Supervised learning
+The model is trained on labeled examples (patient records with diagnoses) to predict
+a known outcome.
+2. Unsupervised learning
+There are no labels provided; the analyst uses clustering to discover natural groupings
+in the data.
+3. Reinforcement learning
+The robot learns by interacting with its environment and receiving feedback (reward),
+a hallmark of reinforcement learning.
+4. Supervised learning
+The dataset contains labeled audio clips, so the task involves learning a mapping from
+input (audio) to output (digit).
+5. Unsupervised learning (primarily)
+The system groups similar articles without predefined labels, although this could later
+be part of a hybrid system involving supervised components.
+2
+
+=== PHYSICAL PDF PAGE 3 ===
+Solution 3. Rule-Based Systems vs Machine Learning
+1. Sorting emails by date
+• This can be handled well using a rule-based system. The format is fixed and
+predictable, so you can write a regular expression or use string parsing to validate
+the structure.
+2. Sorting emails into spam and non-spam categories
+• This is best handled using a machine learning system. Spam detection involves
+a wide range of patterns and content types that are hard to define with fixed rules.
+The data are labeled examples of emails, labeled as spam or no spam.
+3. Determining whether a string of text is a valid date in the format DD/MM/YYYY
+• This can be handled well using a rule-based system. The format is fixed and
+predictable, so you can write a regular expression or use string parsing to validate
+the structure.
+4. Sorting emails by importance
+• This is best handled using a machine learning system because it is very difficult
+to capture importance with a rule-based system. Each user should submit the
+emails they receive on various days and how they rank them by importance. One
+observation would be the emails in one day together with the label which indicates
+the ranking assigned to them by the user.
+5. Determine whether a solar eclipse occurs on a particular day on a particular
+part of the world.
+• This can be handled well using a rule-based system: If you know (or are able
+to look up) the laws of astronomy. However, it can also be handled with machine
+learning using the dates of the solar eclipses. It would be a supervised learning
+problem. One could structure the data as the problem of predicting the next
+solar eclipse given the dates of the last 10 solar eclipses. If one is interested in the
+location of the world, one would add simply add this both to the outcome (which
+would now be a date-location combination/vector) and each feature which would
+now be a vector of 10 date-location combinations/vectors.
+3
+
+=== PHYSICAL PDF PAGE 4 ===
+Solution 4. Rule-Based Chatbot Solution (Basic Version)
+def simple_chatbot():
+while True:
+user_input = input("You: ").lower()
+if user_input in ["hi", "hello", "hey"]:
+print("Bot: Hello there!")
+elif user_input == "what is your name?":
+print("Bot: I am a simple chatbot.")
+elif user_input == "how are you?":
+print("Bot: I’m just code, but I’m doing fine!")
+elif user_input in ["exit", "quit"]:
+print("Bot: Goodbye!")
+break
+else:
+print("Bot: I don’t understand.")
+Optional Extensions (Combined Example):
+import random
+from datetime import datetime
+def extended_chatbot():
+name = None
+greetings = ["Hi!", "Hey!", "Hello there!"]
+while True:
+user_input = input("You: ").lower()
+if "my name is" in user_input:
+name = user_input.split("my name is")[-1].strip()
+print(f"Bot: Nice to meet you, {name}!")
+elif "what is my name" in user_input:
+if name:
+print(f"Bot: Your name is {name}.")
+else:
+print("Bot: I don’t know your name yet.")
+elif user_input in ["hi", "hello", "hey"]:
+print(f"Bot: {random.choice(greetings)}")
+elif "time" in user_input:
+hour = datetime.now().hour
+if hour < 12:
+4
+
+=== PHYSICAL PDF PAGE 5 ===
+print("Bot: Good morning!")
+elif hour < 18:
+print("Bot: Good afternoon!")
+else:
+print("Bot: Good evening!")
+elif "joke" in user_input:
+print("Bot: Why did the chicken join a band? Because it had the drumsticks!"
+elif "menu" in user_input:
+print("Bot: What would you like to do?")
+print("1. Hear a joke\n2. Check time\n3. Exit")
+choice = input("You: ")
+if choice == "1":
+print("Bot: Why don’t scientists trust atoms? Because they make up every
+elif choice == "2":
+print(f"Bot: The current hour is {datetime.now().hour}")
+elif choice == "3":
+print("Bot: Goodbye!")
+break
+elif user_input in ["exit", "quit"]:
+print("Bot: Goodbye!")
+break
+else:
+print("Bot: I don’t understand.")
+Note: The chatbot above is still rule-based, but demonstrates how logic and interactivity
+can be layered to make simple, engaging systems. By using .lower(), it automatically is
+robust to capitalization errors.
+5

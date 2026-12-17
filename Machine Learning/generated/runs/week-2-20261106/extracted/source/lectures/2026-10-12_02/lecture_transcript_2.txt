@@ -1,0 +1,1627 @@
+[Auto-generated transcript. Edits may have been applied for clarity.]
+But. I'm not the least bit into it.
+
+Well. That's why I love you, too.
+
+Oh, cool. Yeah, but to be honest, I'm.
+
+Not. Even sure yet.
+
+I don't even know what they are. They ain't right.
+
+No, I'm getting rid away for the first time.
+
+I think maybe. Michael is like the second.
+
+Jeremy. I think it's about like I already.
+
+Know. I. Don't know what mine would be as well I did.
+
+Not get that. No, no, I.
+
+No no, no. I wasn't expecting you.
+
+I wasn't supposed to be.
+
+We didn't do anything. Is that okay? That's.
+
+What? I look.
+
+Like. What are you doing?
+
+I don't know why. I thought I saw what I did.
+
+Yeah. Awesome. Oh, it's killing me.
+
+Oh. Sorry.
+
+Thank you. Okay.
+
+Uh, welcome to this lecture. We'll be talking about supervised learning when we talk.
+
+Um. In my view, the next two lectures might be the most important lectures of the entire term.
+
+Okay. So. We'll begin.
+
+We'll begin today's lecture with a review, which I already informed you of last week.
+
+Um. And for which I'm sure you prepared, we will look again at probability theory,
+
+specifically with the expectation that conditional distributions and conditional expectations,
+
+because these are the tools you most often use in machine learning.
+
+So. We're looking at a discrete random variable, the discrete random variable called discrete because there's finally many values.
+
+At least that's how we'll say it. Finally many values w1 to k.
+
+And if we have any functions that maps the G's to anything to any other space,
+
+then we find the expected or the expectation of g of W is the sum of g of W's, weighted by the probability of each individual w.
+
+And in the continuous case, the sum becomes an integral instead of this probability.
+
+Here we have a density. it's easier.
+
+So it's relatively easy to write this in high dimensions, right? When w is in D and g k, it's not super easy to write this in higher dimensions,
+
+because I think you guys have only seen univariate integration, but you can extend this to the multivariate case also.
+
+Even though we won't do it in this class. Okay. And here's a unicycle man.
+
+So. Essentially what we'll have is everybody to the right of this pillar.
+
+Okay. As you. You will solve a discrete example. Everybody to the left of this pillar we'll look at the continuous example.
+
+Do. You have any questions?
+
+Raise your hand. Okay.
+
+If you've managed to solve your questions, raise your hand. Okay.
+
+In this case, it sounds like you should have some questions if you haven't been able to solve it.
+
+Okay. Let's talk about the first example. You guys.
+
+How would you do it? What's the kind of thing that you have to compute. Yeah.
+
+And then times. Exactly.
+
+So it's one squared plus two squared plus three squared plus four squared plus five squared plus six squared divided by six.
+
+Okay. Because we all multiplied with the same thing. Like so.
+
+And for the continuous example I'm sure you've all done well already.
+
+You multiply g of w with f of w okay.
+
+You get two w3 integrated. You get a result.
+
+Okay. So if this looks like a black magic to you, then I urge you to revise this Because we will be using these type of things.
+
+Um, quite a lot. Okay.
+
+Yeah. If you don't mind me. Okay. Now.
+
+Even more. Or. Second important concept for us is the concept of a conditional distribution.
+
+So it's easiest to define for the discrete case.
+
+When we look at the probability that one takes on some value given that w2 takes on another value.
+
+That is what we call the conditional probability of w1 w2 given w2.
+
+And that's defined as the joint probability divided by the marginal probability of w2.
+
+It's already defined whenever the denominator here is not zero, because otherwise we divide by zero.
+
+In every continuous case we have a similar definition, except where we define a conditional density.
+
+Instead of a probability function, we define a conditional density, which is also the joint density divided by the marginal density of w2.
+
+The variable on which you condition. And then.
+
+Then. The conditional distribution is just a distribution which has this conditional probability mass function or conditional density.
+
+So you will find that if you sum this up over W1 or integrate with respect to W1,
+
+depending on the case, you will get one which is the mass probability.
+
+All right. Now we use conditional expectations to define the conditional expectation.
+
+The conditional expectation, as you will see today, plays an enormous role in supervised learning and therefore in aggregate machine learning.
+
+The conditional expectation of a discrete random variable is essentially you weigh each outcome by the conditional probability.
+
+That's all. Instead of just the expectation with our conditioning set was this.
+
+And so if I add the conditioning here you get the conditioning there.
+
+And similarly in the continuous case if we add the conditioning here you have to use the conditional density.
+
+Okay. Now it's very important to note that the conditional expectation itself is a random variable because it depends on which value w2 takes.
+
+W2 is still random. Okay.
+
+And now some of the most important properties of commercial expectations are the following four.
+
+First, imagine we have w okay. So that could be a long list of variables.
+
+Could be anything in the that has ever been written by humanity right.
+
+That could be a very long set of set of information. And then f of W is some function of it.
+
+So for example, if w is the list of all financial information about a particular asset,
+
+maybe f of W is just the last two days of functions of indicators for asset or price data for that asset.
+
+So I find it very important to understand that whenever you apply a function, you can never gain information compared to the full set of of data.
+
+Okay. If you know w.
+
+You know f of W. But if you know f of W, you don't know w or you don't always know w,
+
+can someone give an example of a w and an f of w where f of w has more information than w?
+
+Where you can go back from f of w to W? Can anyone relate to this idea to a conservative stream of.
+
+Probably in the first week or two of classes. Have you ever heard about interactivity?
+
+Search activity? Batch activity? So which idea is this here?
+
+To find an example of an F which is less information aware of W less information than W may need to know.
+
+Sorry, I need to work a lot more, right?
+
+So if f is 1 to 1 it's bijective. Then there's just as much information f of w as there is in W.
+
+But there are many examples of functions which are not injective.
+
+Right. And these functions they lose information. Right. So two elements of domain are mapped to the same number in the one space.
+
+Meaning if they only give you the number of a target space, we don't know which argument that came from.
+
+So for example, if w is just any number in R and f is w squared, then if I tell you f of w is one, you don't know if it was w 1 or -1.
+
+You can tell okay. So f of w never has more information than W often less.
+
+But what this allows us to do is that conditional on w bets, we should think of that as if you knew what w is, and if you know what W is.
+
+Then f of W is known, and that allows you to essentially pull it out so you can take it out like this.
+
+The conditional expectation of a product of f of w and z, given w is just f of w times the condition of rotation of z given w,
+
+this is what we call the factorisation property of a conditional expectation, except we have the law of iterated expectations well known in finance.
+
+Have you already seen it? I know probability statistics. Okay, so I think a classic way in finance to explain this property is the following idea.
+
+Imagine W is the price of the stock in two days or two periods.
+
+Could be two years. Whatever. Okay, let's say two years. So if we know the price of a stock in two years, then we can make a lot of money, right?
+
+Because if it's going up, we buy it. If it's going down, we sell it. Or we can buy some kind of option.
+
+Whatever. You learn all these things in finance. Now w is the price.
+
+In two years you could be the would be the price today.
+
+That's what I know today. And on the right hand we have the expectation of a price in two years given the price today.
+
+Okay. So that's what we have on the one hand. On the other hand we have another variable called v and v.
+
+You should think of as the price in one year. Okay.
+
+So what? What is happening on the right side? On the right side.
+
+We're expecting. What will the price in two years be given the information until today.
+
+And on the left we see first e of WVU.
+
+That is the conditional expectation of a price in two years. Given the price, given the information we have today and next year.
+
+So essentially we're thinking about the case where we already have next year's information.
+
+So clearly with next year's information that's more than we have today. So we should be able to do better if we have next year's information already.
+
+If we know what V is right, we'll be able to make a better guess of what W will be one form, guess, or estimate.
+
+But the problem is we don't know V, so we have to take the expectation of our expectation tomorrow today.
+
+So today we have the expectation of what we expect tomorrow. That is what this variable says.
+
+So here's an expectation tomorrow. and inside is an expectation today.
+
+And it turns out you will not get get anything.
+
+If today you imagine what you will know tomorrow to predict something in two years.
+
+So that's the law of expectation, also known as the tower property,
+
+because you can keep building longer or longer brackets by adding another conditioning set and so on and so forth.
+
+But is it intuitively clear what it means? Okay, I see a couple notes.
+
+Sorry, there was one more. No, there was not one more. I deleted it okay. Never mind.
+
+So let's practice conditional expectations with a unicycle, man.
+
+So here's a table. You all have seen one set of tables.
+
+So this is a joint distribution of w1 and w2 okay.
+
+So in each. Each number tells you the joint probability that w1 is zero and that w2 is zero is four.
+
+Okay. Presumably you spend some time in probabilities. The test statistics.
+
+When some of these numbers were missing. You would find a way to, um, to print it out.
+
+Okay. It's like probability statistics level. So no, but here I've already fitted all the numbers.
+
+And. My question for you is then we'll do again a half half split.
+
+So we'll do the people to the right of a pillar.
+
+So everybody who looked at question one please compute the conditional probability that w1 is zero, given that w2 is four,
+
+and everybody to the left of the pillar will compute the probability that w1 is one given w2 is equal to four.
+
+If you have any questions, please raise your hand. And if you're done, please compute the last probability also.
+
+Okay. So I've seen a lot of people have done something that's great, but I do see a lot of different numbers even within the same group.
+
+So let's see and talk it through. Um, before we look at the conditional expectation okay.
+
+So to compute the joint the conditional probability here okay.
+
+You look at what is the joint probability. That's w1 equals zero w2 is equal to for w1 equals zero w2 equals for that.
+
+This case that is the joint probability. And you divide it by the conditional probability.
+
+Right. That w2 is equal to four which is here 0.3.
+
+So you divide 0.1 by 0.3 okay. And you get these numbers.
+
+So the same exercise will give you the other conditional probabilities.
+
+I'll give you five seconds to look at it or 10s. And if you have any questions that's your chance.
+
+Okay. In that case, please compute the conditional probability and the conditional expectation of w1 given that w2 is equal to four.
+
+Okay. Use the formula of the conditional expectation. So again, we're looking for the conditional expectation of W1 given that w2 is equal to four.
+
+Someone want to talk us through it? Yeah.
+
+So how about the five over six? I just do like the value of w times w1, w1 and w2.
+
+The conditional probability of what equals 0304. Exactly, exactly, exactly.
+
+So it's one third times zero plus one half times one plus one sixth times two.
+
+Right. And that should be, as your classmate said, five over six.
+
+Okay. Fantastic. So now, you know, conditional probabilities, conditional expectations, uh, expectations.
+
+And then enabled us to discuss supervised learning. Where again, our objective is to predict y given x.
+
+And so I want to talk about a couple of things today. The first one is what should x and y be.
+
+Because oftentimes in practice that's where things fall apart. Then we will talk about how we can measure performance of a predictor.
+
+And finally, there are two cases which are super important for which we actually can characterise in writing what is the best predictor.
+
+And so in this case study we will look at what should x and Y be.
+
+All right. So this is a famous image of the. Global hydrostatic okay.
+
+By the Montgolfier brothers which is a balloon essentially a hot air balloon.
+
+Okay. The idea is hot air is thinner than regular air.
+
+And when buoyant, pushes it upwards. And this is the first, as far as I know, known confirmed human pilot flight.
+
+But the pilots came back to Earth and so on. Okay, that was in 1783.
+
+And it's based on the idea of what we call lighter than air flight.
+
+Meaning that the balloon, the air inside the balloon is so much lighter than the air around it,
+
+but it pushes up the weight of balloon itself as well as the people on top of it.
+
+Now, for a long time, humanity has struggled to achieve heavier than air flight.
+
+So here's a fresco that was found in Pompeii, um, before it was destroyed.
+
+All Icarus and Daedalus. Okay, so the story of Icarus and Daedalus is on the slide.
+
+Um, essentially, they were held captive, and Daedalus was a brilliant inventor.
+
+I think Delos even means inventor in Greek. Um, Greek, at least.
+
+Now, of craftsmen and so on. Um, it didn't go well, so Icarus flew together.
+
+Icarus was Daedalus some. And, um.
+
+Icarus went too close to the sun. Okay. Uh. Human hubris, and the sun actually melted the wax on Nicholas's wings and it was drowned.
+
+So there are various aspects of the story which you may think don't bear up so well.
+
+So, for example, I'm not sure that if you go up, it's getting warmer, right?
+
+So, as you know from mountaineering, if you go up further and further and you don't get much warmer.
+
+And the same applies to planes. So I'm not sure that this story is entirely accurate.
+
+And in fact, it was long for a long time not known whether humans could fly heavier than air fly.
+
+So rather than relying on this principle of a balloon to have something like a plane, and now we all know we can achieve heavier than air flight.
+
+But for a long time it was not known. So it was a question of scientific research in the 19th century.
+
+And so one of the most eminent scientists at the time, Joseph Lecomte,
+
+who was a professor at UC Berkeley and had various other scientific merits, Figured.
+
+Let's just look at the data. Okay. And that's where machine learning comes in. So what data did he have?
+
+We had the data of all the things that we knew could achieve. Well, all the animals that you could achieve heavier than air flight.
+
+And because a bird is not the flight of a bird is not based on being lighter than air.
+
+It's based on creating enough, um, draught or whatever to, uh, to fly.
+
+Okay, so how does the data look like? Um.
+
+I think here you find the original article, which I think is exceptionally well written, to the extent that you can still read it today.
+
+It's quite a fun read of why humans will never fly, which makes a bunch of interesting arguments, actually.
+
+But of course, we are all wrong as we know now. But what did you find?
+
+These are the largest birds he knew which could achieve light largest meaning in terms of weight.
+
+So the heaviest bird that he knew was the great bustard, which can at most achieve about 18kg of flight.
+
+And he wrote, actually all of these birds which are near the limit.
+
+They have a lot of trouble getting off the ground. Once they are flying, they are flying well, like a condor.
+
+But they have trouble getting off the ground because we're already at the limit of what is possible in terms of flight.
+
+And so we concluded there is a limit of how heavy one can be and still achieve heavier than air flight.
+
+And that limit is, I think he said £50. Now just so that was in.
+
+Does it say. Here.
+
+The paper was published in 1888. And just.
+
+Three years later. The first confirmed human flight was achieved.
+
+Okay. But it wasn't going very well.
+
+So the original inventor struggled. So, for example, this one here died after a couple of thousand flights, which were not very far.
+
+I think the furthest was maybe a couple hundred metres. And then yet another seven years after the death of Lilienthal.
+
+The Wright brothers achieved the first confirmed flight with a motor in human history in Kitty Hawk, North Carolina.
+
+Kitty Hawk is known actually for being isolated, sandy and very windy.
+
+So the only way this could fly was to sort of start into the wind to get the lift.
+
+But just a few years later, the Wright brothers were the first people to build a successful plane that could start in land anywhere and achieved,
+
+um, dramatic, uh, flight, sort of on the champ de Mars, for example, which convinced the European public.
+
+But actually they had solved the problem and were the first people to build an aeroplane. Okay, so.
+
+I've been in Kitty Hawk. Okay. I didn't make any speeches, but I've been to this museum where the first flight took place.
+
+And you'd be surprised that.
+
+Or you may be surprised, given that we've just seen how Lacan's, um, attempt at using data to study whether humans could fly failed miserably.
+
+Actually, the Wright brothers collected a lot of data.
+
+Okay. In fact, they build their own wind tunnel, which they're powered.
+
+So, actually, does anyone know what the original job was? The Wright Brothers. Bike mechanics.
+
+So originally they were bike mechanics. Um, so they had had power.
+
+Had it powered with essentially a bike, uh,
+
+chain and tried themselves to generate a sort of a steady stream of air and collected this data painstakingly.
+
+Okay, so these are pictures down here from the, um, Wright Museum.
+
+My brother's museum. I think the left one is in the Aerospace Museum. Okay, that's another thing.
+
+So what do I want to do? What I want you to learn from this random story or seemingly random story.
+
+Well, the data analysis was wrong. Why was it wrong?
+
+Actually, it was not wrong because he did anything wrong after he had the data.
+
+After he had the data, he came to a very reasonable conclusion. And if you read the paper and I encourage you to do it.
+
+He had a bunch of arguments that seemed quite reasonable. Okay, about quadratic versus cubic growth of certain things and so on.
+
+Um, so I think he did a perfectly good job of predicting, given his data.
+
+The problem was just if the data he collected was not a one that was essentially.
+
+The key to solving the problem of human flight. So he had not considered all the predictors which were necessary.
+
+Okay. So both Lilienthal and the Wright brothers, or all three of them, they had painstakingly collected data on what kind of shape a wing should be,
+
+what angle should there be, and should they be curved like this, and so on. And in which way?
+
+How long should there be? Whatever. Whatever. Whatever as well as okay.
+
+So obviously for the Wright brothers, what kind of engines should there be and how much power should it have and how much lift will it create?
+
+Will it be enough to lift the weight of plane and Pilot. Okay.
+
+And these were the key axes needed to predict whether flight was possible as or not as a classification problem.
+
+Flight. Yes or no? Okay. And if you make a mistake in the prediction problem, you may die.
+
+So what do we learn from this? Whenever you are asked in a real life scenario, in industry, wherever you go to solve a machine learning problem,
+
+your first thought or to solve a prediction problem, right?
+
+Your first thought should be what is X and what is y?
+
+And you should take any steps you can to make sure you don't fall into the trap trap of having some axes that may be useful.
+
+Okay. So weight is important for whether you can fly or not. But it you know, it also matters how much you can lift yourself up.
+
+And that depends on a bunch of factors. And so If you so in short, here, if you start with too little, you get out too little.
+
+Okay. You will not perform well in your job with you. Spend two weeks solving this problem, giving a bunch of xs of as two few XS.
+
+Okay, so your first thought should always be what are what is all the data I can possibly get?
+
+As it turns out later, right, there are two mistakes you can make. There's too little XS and too many XS.
+
+Two little XS. That is critical. There's no way you can do anything with two little XS.
+
+Too many XS. Let's say you have in the colour of the aeroplane something that does not matter for its flight, at least as far as I know.
+
+If you have unnecessary variables, that's fine for prediction, and we'll study that later.
+
+But if you don't have some of the key variables, then you're lost.
+
+There's nothing you can do to actually solve the problem to, uh, A satisfying level, particularly industry level.
+
+Okay. So what the access will be depends.
+
+The Wright brothers did not know in the beginning that it was about the angle, the length and the shape of the of, uh, of, uh, wings.
+
+So what you write, Zar depends on the application. Okay.
+
+So if you ask to predict something and you don't know anything or you don't, you only know the things that you've learned so far in the program.
+
+So I would write at the next coffee break, ask some of the, uh, more seasoned colleagues to see what they would suggest.
+
+You could you could put it in your axes and just put as many embed as possible, subject to a few constraints.
+
+Okay. So there's there's a little bit of a cost of adding unnecessary variables,
+
+but it's not as high as and not insurmountable compared to not putting in enough.
+
+Okay, now let's talk about supervised learning.
+
+We're trying to predict y from x. The X's can be high dimensional.
+
+Okay. Here again a bunch of names that we use for describing the x's. The y's are univariate.
+
+So there could be finitely many. In which case we call this a classification problem.
+
+Or they could be continuous. That's a very many.
+
+In which case we call the prediction problem a regression problem. So what are we looking for.
+
+We're looking for the best function the best predictor. But how can we say best okay.
+
+To define what best means. We have to be able to tell if one is better than the other or not.
+
+And so this relates to econometrics. In lectures 1 to 3 you learn about linear regression.
+
+For linear regression the Wise are continuous also. And the function that you are considering are the function classes.
+
+Are the linear functions okay. So either x prime beta in the multivariate case or in the linear case beta zero plus x times beta one.
+
+So that's a function a set of functions right. So it depends on two parameters.
+
+And you can imagine really how these two parameters change the shape of the lines.
+
+Right. So the intercept changes the line vertically and the slope changes on the line slope keeping intercept fixed.
+
+So that's the set of functions. And in linear regression you're studying.
+
+What is the best within both class of functions for prediction.
+
+Right. So that's what you're studying with Simon in week 1 to 3.
+
+So that's an example of a function space.
+
+Now to be able to say whether one function or another function is a better predictor, we have to come up with a performance measure okay.
+
+Performance measure. That should remind you of a definition of machine learning from last week.
+
+And here again that's where you earn your money on the job.
+
+Right. Somebody asks you to predict y given X.
+
+And you will have the liberty of deciding what should be the way of measuring performance.
+
+And the way you measure performance is critical for the performance of this algorithm.
+
+Prediction algorithm in practice. Okay. So.
+
+Let's take any predictor. Okay.
+
+So what does it do for any x, for any covariate, for any feature. It spits out some prediction right.
+
+If you put in beta zero is equal to 1.5 and beta one is equal to minus one.
+
+You get a linear function and you can plug in x into that linear function.
+
+Meaning for every x you get a y hat.
+
+The hat is a notation that is very often used both here and an econometrics to to denote something that has been estimated.
+
+Okay. When it's estimated, we write a hat on it. Now.
+
+We measure the performance of a predictor by saying,
+
+how costly is it for us to measure to to make a mistake of predicting y hat if a truth is y, that is the idea of how we measure performance.
+
+That is the essentially the single way in which applies to every everything.
+
+Okay. So we always measure how bad is it to predict y hat given that the truth is y.
+
+So. In other words, we define a loss.
+
+We have a loss as l of the truth being y in our prediction being y hat.
+
+For example, the loss of predicting this will fly, but actually it does not fly.
+
+That would be very high, right?
+
+But because you could pay with your life for it, the loss of predicting this does not fly, although actually it does fly.
+
+That is eternal glory, right? For being the first person to build the aeroplane.
+
+But maybe eternal glory. You know a few different opinions. Some people are willing to trade off their life for eternal glory.
+
+Glory, others or not. So everybody has to come up with their own way of defining l of y y hat.
+
+Okay. And so now we've defined a particular loss for a particular case when X was the feature and y was the the truth.
+
+But in reality there's a bunch of X's with different probabilities. And there's a bunch of truths.
+
+Right. So how do we go about it? Well, we use the joint distribution of both x and y.
+
+Like the table of w1 and w2. Okay.
+
+The joint distribution is called p of x y. And it tells you how likely each pair of x and y is.
+
+Okay. And then our performance measure is what we call the risk function,
+
+which is just the expectation of the loss where y is the truth and f of x is our prediction.
+
+Okay. And here actually the truth now has to be interpreted with caution.
+
+Actually this is the x that we see in the data and the y values in the data.
+
+In the data, the y does not have to be measured correctly. So y could be mis measured.
+
+In fact that's one of the key. Problems that we will have and that we can solve.
+
+Okay. So p of x y is a theoretical object.
+
+We should have it in our minds. In reality we will not know what p of x y is.
+
+How does it look like? What we will know in reality is what?
+
+Are a bunch of data. Okay. Finally. Many data. We don't have all the data. We have a bunch of data.
+
+But we don't know this. Expectation of this with joint probability.
+
+And that will be essentially some of the challenges that we'll solve next week.
+
+But today we'll pretend we just know what the joint probability is.
+
+Okay. So let's look at a couple of loss functions and the associated risk functions.
+
+This is the squared loss. That is the one that you look at in econometrics. In econometrics for.
+
+Getting the beta hat of linear regression. You minimise the sum of squared residuals.
+
+Right. What is the sum of squared residuals. That's the difference between y and f and y hat.
+
+Because y hat is beta zero plus beta one times x.
+
+And that's your prediction. And that difference is essentially the residual epsilon hat.
+
+So this is the loss function used in econometrics. It's widely used. Because it is easy to compute right.
+
+So you can take the derivative. That's what you do in probably you did it already in week one.
+
+Or if not you do it in week two of econometrics.
+
+If this is a linear function like x beta, then you can take the differential derivative with the beta set of zero.
+
+You can solve it because now if you take the derivative of a quadratic function you get a linear function.
+
+You can also solve linear function right. So that's how you you derive the linear estimator of the OLS estimator essentially by
+
+taking the derivative of this and tending to zero or actually visible loss function,
+
+which you set to zero is the mean squared error.
+
+Or really what we take, we have the average of the y hat and bias wise squared, which we call the mean squared error.
+
+Okay. So unfortunately we don't call it a mean squared risk as it should be called.
+
+That's because historically that's how it's been called. So that's what we end up with.
+
+Mean squared error. Now one thing that people often take issue with is what does it mean to use the squared loss.
+
+Using the squared loss means that if a truth if you're one off right, if y minus y hat is one.
+
+Then the loss is actually one squared, which is also one.
+
+But if the difference is 2 or 3, let's say three y minus y hat is three, then three squared is nine.
+
+So although the difference is only two. The Lothian curve is nine, meaning that you are very sensitive to extreme errors.
+
+If there's one extreme error in a point cloud. So with Simon you'll see these point clouds and you'll draw the lines inside them.
+
+And if you put one data point out of 100 and the line goes like this, and you put one data point over here at the very bottom right of the picture,
+
+and it's very likely that the new regression line will look like this. So what that means is.
+
+That the the function which minimises the squared, the mean squared error is very sensitive to the data because of the square.
+
+And your discusses with Simon also. The absolute loss is different.
+
+The absolute loss. If the difference is one, you get an actual loss of one.
+
+If the difference is two, you get has a loss of two, right? So this is much less susceptible to extreme cases, but is not quite as nice for computing.
+
+Why not? Because you can take the derivative of the absolute value.
+
+The absolute value. If you plot it looks like a v, the v is not differentiable at the key point right where the two lines meet the v.
+
+So if you ask Simon, why do we use this loss function or that one, he will tell you, well, that's a totally fine loss function.
+
+Um, and we'd love to use it actually, but unfortunately it's not so easy to compute.
+
+Okay. Now these are the two most common loss functions for regression.
+
+Let me also say if you put a constant in front of any of them, right?
+
+Three times the difference squared. That makes no difference. Right.
+
+So you can maximise profits for your companies or you can maximise three times the profits.
+
+That makes no difference. You still have to maximise profits. Right. Well if you maximise profits you also maximise three times of profits.
+
+So whenever you multiply navs with a non-negative coefficient, that makes no difference.
+
+So we just don't do it. Um yeah.
+
+Now classification. Remember we have two main problems in prediction.
+
+One is regression where we are trying to predict a y that is continuous.
+
+The other is classification where we are trying to predict a y that is discrete.
+
+And the most basic example of a discrete random variable is one which can well.
+
+Take zero one values and for the ones which take zero one values, there are a bunch of particular ideas.
+
+So if you're going into this, please read this, um, this chapter.
+
+I'm not going through the particular case of the precision recall and so on.
+
+I think these are kind of useless, but many people expect you to know if you are going to apply it.
+
+So here's a link to it. The two loss functions that I want you to care about, or the most simple one is the zero one loss.
+
+What is the zero one loss? It's about an indicator you all have seen, I believe, indicators.
+
+But let me say again what it is an indicator which we will denote with a bold eye with some condition below.
+
+Okay. That variable here takes two values zero and one.
+
+So in Simon Simon's class you call this a dummy variable.
+
+So and the indicator function is one whenever the condition here is true and zero otherwise okay.
+
+When is this condition true. When y is not equal to f of x. Meaning when you predict the wrong thing.
+
+When you predict the wrong thing, this is one that's a loss. If you break the right thing, it's zero.
+
+Meaning there's no loss, right? If you predict you can fly and it can fly, no loss.
+
+But if you break one of the other two. Loss of one.
+
+Now there are many examples where this is a great loss function and it's a great loss function whenever.
+
+The actual loss that you have in your application of making the two mistakes is identical, right?
+
+But often there are cases where the two losses are different.
+
+And so some people may say, I'd rather lose my life when my chance at eternal glory.
+
+When you would weigh the error that you make here.
+
+Right. If this is a plane does not fly. So prediction here is plane flies.
+
+But truth is plane does not fly. There would be a lower cost than the the loss in the other case which is when you predict the.
+
+The last buzzer case okay. The weight loss gives you much more flexibility for each case of what the truth and what the prediction is.
+
+You get to choose one number. That number has to be non-negative.
+
+Okay. Because that's what we how do you find the loss. And it is very important in an application to use to choose these losses wisely.
+
+If you take an expectation, you just get the risk function where essentially some of the same things,
+
+you have the same weights and you weigh them, each with a probability of each case.
+
+How likely is it that you predict a certain truth that you predict something here?
+
+Prediction. And how likely is it that the truth is something particular? Okay, now I know this is a bit of a dense slide.
+
+Which is why. Ah, sorry, we have a unicycle, man.
+
+To practice this in a real application. Okay, so.
+
+So as many of you are going to finance, I chose the finance application. And here it is.
+
+Your job is predicting the. Will someone repay a loan.
+
+Okay. That's a classic problem in finance. You can also say, should you invest in this?
+
+Okay. So it's identical. Um, okay.
+
+Imagine you have to predict whether someone will repay the loan. You have to give them 100 K and they'll pay you back or not.
+
+If they pay you back. Then you make 4K in profits.
+
+Okay, that's already net of all the expenses and whatever else you may incur.
+
+But because customer does not repay, they just run away. Then you have a lag and you lose your hundred k.
+
+And I ask you to define a good loss function for this case.
+
+First. Is this a regression problem or a classification problem?
+
+Classification equation. So think about it.
+
+Think about it for a minute or a couple of minutes. And then we discuss it and have a break afterwards.
+
+Okay, so I've been going around a bit. It seems everybody's confused, so.
+
+But nobody's asking a question. That's a bad sign. Okay. Please ask questions.
+
+So which loss function do you think is a good idea in this case? Weighted loss.
+
+Exactly. For weighted loss, What is your job? What do you have to do? How many?
+
+What is capital C? How many of these are there? How many cases are there?
+
+Okay. Two. Exactly. So there are two cases for the truth and two cases for the prediction.
+
+Okay. And in each case you have to define what what is the number you have to choose.
+
+Exactly. CTP CTP. Okay.
+
+What is the loss in each case when a prediction is CP and the truth is CT.
+
+These numbers should reflect the finance aspects of the situation of this application.
+
+Okay. And what is the other constraint. Anyway if the W should be non-negative.
+
+Yeah, exactly. So we asked for the losses in each case is non-negative.
+
+So you have to find ways of defining velocity which are non-negative.
+
+So think about each case we predict repay. Truth is repay is repay.
+
+True truth is but it doesn't repay. But predict. Repay and so on.
+
+Think about in each case what is the loss in context? There are multiple ways of solving this that work.
+
+And you should think also that it's kind of a loss right. We'll try to minimise this later.
+
+The best predictor is something that minimises the loss. So minimising the loss should correspond to maximising profits.
+
+Yes. So you can have them here. That could be plausible.
+
+Yeah. So that would be one. So zero was just proposed for some cases.
+
+Okay. So for which cases it's zero. A good idea. There are four cases.
+
+Yes. You predict that it'll be false.
+
+And they actually improve. Exactly. That's a good case in which the loss should be zero.
+
+And that's when you did your job well. Job well done. Okay.
+
+You you didn't give a loan. That customer goes to another entity, gets a gets a loan, does not repay it.
+
+Like you know you put it there. That's loss is zero.
+
+The best case scenario is loss is zero. Is there another case where the loss should be zero?
+
+Yeah. When you give the money okay. Exactly.
+
+Okay. So there the loss is also zero okay.
+
+Or at least. Well that's one way to say it.
+
+Okay. Now I want you to look at the cases where you make a mistake and put numbers to that.
+
+Give a give it a minute or two. Another one. And that's the other question.
+
+Okay. Okay.
+
+We have some suggestions. Yes. If you lend and they default.
+
+Then you've lost your ¥100. And if you don't lend and they would have repaid, then you've lost again.
+
+Yeah, that's a very reasonable approach. Okay.
+
+So that's, that's that's the economics of the finance aspect.
+
+Okay. So that's exactly true.
+
+And we have to find numbers of W which encapsulate exactly this idea of how much do you lose in each case.
+
+Okay. You lose 4 or 100. Now. W right.
+
+Predicting will repay. Does not repay. You lose 100. That's a loss of 100.
+
+And just as your colleague described okay. So 104. So that would be the way to define an appropriate loss function for your application.
+
+Okay. Of course there are more complicated examples and so on and so forth. But that's the key idea. How much do you lose in each case?
+
+Okay. Thank you. Um.
+
+Okay. Now you know. So it's now time for a break.
+
+Okay, I'll see you again at, uh, let's say ten past or 12.
+
+Past 12 past is good. And you can use the time to ask me any questions that you want.
+
+Also if you go out. So previously I was hunting for some pens for the whiteboard.
+
+If you go anywhere and you see some whiteboard pens, I'll bring them back here. Is this part of the function?
+
+This part is the way. It's the way. It's the velocity at a loss. The loss is.
+
+That's the indicator. That is one. If if you predict CP and the effect and it's zero otherwise.
+
+It will come. Up.
+
+And also you might explain like the equations. Yeah.
+
+Okay. So. Um yeah.
+
+This is a mouthful. And you and I like.
+
+Always a couple of times. Um, I went this on the bus.
+
+I used to go, like, I don't. Know.
+
+It's just really close to Shanghai because it's closer. Oh, really?
+
+So. That's just the.
+
+Next. You know, maybe I can imagine what I will know.
+
+I don't even know what I know. What do you mean, exactly?
+
+Exactly. Exactly, exactly. Yeah. But there's usually, you know, there's like, two exceptions.
+
+Exactly, exactly. I. Mean, here's the probability.
+
+It is just some number that you want to make. Here are going to be exactly, exactly.
+
+Okay. This is just a problem. Exactly. Exactly. So this will change the probability of default.
+
+The default. But depends on your application and your prediction. This is something so important.
+
+So that's key. So some.
+
+People. Might.
+
+Try to say. Oh well.
+
+Quite. Some time.
+
+Yeah. Yeah. Yeah.
+
+Um. So in this case, there is this moment we want to talk about.
+
+What do you think about this?
+
+So we have a sum of two summers. So we have.
+
+One because we want everyone to see each other in the.
+
+Nicest. Warm.
+
+Weather for summers. So you have. A concept of.
+
+Okay. As well. Yes. Um, a lot of people like this.
+
+So this is. The next section of.
+
+Your next. You know what the expectation is. So what are.
+
+Some. Both of us in terms of.
+
+The fact. That.
+
+She's doing. Everything.
+
+All right, guys. Oh.
+
+Okay. It looks like nobody went for pens. I guess we can just continue.
+
+So. We have seen so far about supervised learning.
+
+We're are predicting y given x. That's our job. We've discussed what the x is and y's should be.
+
+So that always depends on the application. And in principle we've learned more information is better than too much.
+
+Information is better than too little because we have too much we can deal with. We cannot deal.
+
+And we have now learned how to come up with ways to measure the loss that is appropriate for a given application.
+
+Okay. So personally I find that these are two cases.
+
+Are the two things that you can really bring to the table when you go to the job.
+
+Because very often people do standard things and standard things, meaning minimising either the squared loss or the zero one loss,
+
+but that may not be a good application or a good loss function given your application. That's where you can bring really something to the table.
+
+So now. I would like you to show what are the three steps?
+
+I call it the three steps of statistical inference. And the first one is a is a sort of theoretical exercise in our minds.
+
+And we imagine suppose we have infinite data, even more data that may be available in the real world.
+
+Infinite data. We can see anything we ever wanted to see.
+
+And we have an infinite computational power. We are not constrained by the capacity of data centres that humanity has built so far.
+
+Given we have infinite data, infinite computational power, what is the best thing we could possibly do?
+
+So very often you'll be in cases, and then there's going to be a team and you have to solve a prediction problem as a team.
+
+Right. And it just so happens. But certain people tend to have their pet predicting prediction functions.
+
+Okay. Some people may like neural networks. Others may like random forests and others like linear functions.
+
+Okay. And they will advocate for whatever pet predictor they have.
+
+And another thing you can bring to the table is to know what the best possible thing is that we can achieve here.
+
+Okay. So that is this sort of thought experiment which is quite instructive offhand.
+
+Okay. So imagine we know of a joint distribution. What would we want to compute if we could.
+
+So that is the problem we will solve today the identification problem.
+
+Next week we'll be solving or making progress on several key issues in the estimation problem.
+
+The estimation problem is now we have a finite data set okay.
+
+We don't have all the data that could ever be collected. We have a limited set of data and a limited set of computational power.
+
+Right? So much to spend for the computation. Computing tokens.
+
+What is the best we can achieve? Okay.
+
+Meaning we have a sample. That sample is finite, doesn't change anymore. And we can compute what our computers allow us to do.
+
+Okay. We have a deadline for that project in two weeks. How far can we get in two weeks?
+
+The last problem on the last step is the inference problem.
+
+That is the problem we don't teach you much about in this program. Um.
+
+But essentially, the idea of the inference problem is to understand how much uncertainty is where the estimates.
+
+Step one modification is. What would you like to do? Step two is what can you do?
+
+N step three is how good is what you could do. So how much uncertainty is there?
+
+So for example you predict customer will repay.
+
+How sure are you right. Is it a 90% 90% accuracy? Is it a 95% accuracy that matters, right.
+
+So how much randomness is there? How much? How often are you wrong?
+
+Essentially. And that matters for business decisions. Should we implement your prediction function or should we go with the status quo?
+
+It's very important to remember that a lot of, um,
+
+business decisions are still being made based on gut feeling or whatever, some kind of nudge data driven approach.
+
+These are usually not too bad currently, right? But there can be improved.
+
+If there were bad, then the company already went out of business.
+
+So you will join companies where the decisions have been made well for a certain amount of time, or well enough for the company to survive.
+
+It doesn't have to be the optimal decision. Okay. And you also don't have to shoot for optimal.
+
+You don't have to get the best predictor that is available. You just have to improve on what is currently available.
+
+Okay. So that's an important thing. But before you implement something that looks better, you have to be you have to quantify how sure are you.
+
+Okay. So we have a new way of testing whether aeroplanes can fly or not or predicting whether aeroplanes can fly or not.
+
+You better be very sure that, uh, that your new predictor is better than what we currently have.
+
+So today we'll solve the first problem is what would we like to do.
+
+And that will allow us next week then to look at what do we actually want to do given finite data.
+
+So the estimation problem appears throughout the lecture.
+
+The inference problem. I'll only have one lecture.
+
+Talk about it. Okay.
+
+That brings me to the regression problem. So.
+
+As I said there are two key. Prediction problems.
+
+One is regression. And for regression the standard loss function is the squared loss.
+
+Okay. What are we minimising here. We are minimising the expectation. Of y minus f of x squared okay.
+
+So we're looking over all the possible functions. that map x to y.
+
+And it turns out the solution to this super hard problem, right?
+
+So I think very few of you have ever solved an optimisation problem where instead of optimising a number
+
+so very often use probably solves quadratic optimisation problems or the parabola Minimiser parabola.
+
+Find the apex of a parabola there. What you were looking for was a number.
+
+What x value minimises the parabola? Here we're looking for a function that is a much harder problem, right?
+
+The function space is infinite dimensional. You cannot do plotted.
+
+We can't. We can't do something simple like a parabola. But it turns out we can write down exactly what the solution to this problem is.
+
+And the solution to this problem is the conditional expectation.
+
+Meaning exactly the thing that we computed earlier when we computed the conditional expectation of w1, given that w2 was equal to four.
+
+That was the best possible prediction of W1.
+
+Given that you know that w2 is equal to four,
+
+the best part of which nobody else can find a better prediction of W1 in the case for w2 is equal to for nobody.
+
+And it doesn't matter what what predictive value is, whether we use no networks, random forests or regularised regression.
+
+So how do we see this? So here we will use the properties of a conditional expectation.
+
+Okay. So this is not something that I ask you about the exam okay.
+
+This is just something if you're interested. Okay. So this is the time to to learn something a little bit more formal.
+
+But, um, in principle, I'd like you. If you're not sort of into formal, formal stuff, then I'd like you to take away,
+
+which are the things that make the conditional expectations optimal, the optimal predictor.
+
+Okay. You can learn it from a proof even if you don't understand every single step. Okay.
+
+So how does this proof go? That's the thing we try to minimise okay.
+
+That's the truth. Y minus f of x.
+
+That's what we start with. Our claim is that is minimised when f is equal to the conditional expectation of y given x.
+
+Now we use the oldest, but also one of the most beautiful tricks in the book, which is to add and subtract the same term.
+
+Okay. We add and subtract we conditional expectation of y given x.
+
+So far we haven't achieved much, but now essentially we have a square of four terms.
+
+And what we will do is to leave this, these two together and these two together.
+
+Okay. So we have actually the sum of two terms. And each term is sort of a sum of two.
+
+Okay. And then, you know, good old binomial formula from school.
+
+From school. Right. A plus b squared is equal to a squared plus b squared or plus 2AB plus b squared.
+
+So here I wrote it a squared plus b squared plus 2AB because it's nicer.
+
+So here we see the first term squared. That's a squared.
+
+Here we see b squared. And here we see two times a times b.
+
+And the entire thing is in a big expectation right. Because the entire term was in a big expectation to begin with.
+
+And then what we have used is the linearity of expectation. So we have an expectation of free terms.
+
+And now here you see this is an expectation where bracket ends here.
+
+This is an expectation with bracket ends here.
+
+And that's an expectation with bracket ends where the expectation of the sum is the sum of the expectations.
+
+So if you compute the. Expectation of a sum of a dice and a coin where the coin is either 0 or 1, right.
+
+You can first compute the expectation of a dice. You can compute the expectation of a coin and you add the two together.
+
+So that's the same thing. And linearity of expectation. So far so good okay.
+
+Now. Essentially we will now look at the cross term.
+
+Okay. This cross term is kind of in a way because it's hard to say something about it.
+
+But what can we say? We use the law of iterated expectations. The law of internet expectations.
+
+Says we can write this expectation as an expectation of a conditional expectation.
+
+Okay. Meaning here. Um.
+
+What is w? What is u and what is V? Okay, so let's go back to the conditional expectation.
+
+Bum bum bum bum bum bum bum bum bum. So where was it?
+
+Somewhere here. Sorry about that. Okay, we have w, we have V and we have u.
+
+Okay. Look at this formula again of expectation. And now we'll think about what is W, what is V and what is you?
+
+Can you all remember this formula now? Classic trick.
+
+If you can't remember it write it down. Okay so. We're looking at a cross term.
+
+What is from here to here right. What is w.
+
+What is u and what does it mean. Is that with the simplest one what is w?
+
+W was a thing where we were trying to predict there was a stock price two days from now or two years from now.
+
+Here we're trying to compute the expectation of this term.
+
+Okay. So W is this entire product. That's w. U was the conditioning variable okay.
+
+The conditioning variable here is there's no conditioning variable meaning that U is just a constant.
+
+Use something like one two or just nothing at all. Okay.
+
+If you take the condition expectation respect to something, that's always the same. It's just the expectation.
+
+That's the simplest way to apply the law of expectations.
+
+So U is just nothing. But what is V? Sorry x exactly.
+
+So velocity Expectations allows us to smuggle a conditional expectation into an existing conditional expectation.
+
+How do we do that? Here we suddenly have two expectations.
+
+And you see we condition the inner expectation on X and then we take the outer expectation.
+
+So that is the law of internal expectations. And now we're in a great position.
+
+Because now we have a conditional expectation. And we can now use the properties of the conditional expectation that we have used.
+
+What is the property of the condition expectation we will use. It has a name and the name is.
+
+I think we saw four terms a factorisation property.
+
+Okay. If we look at we have y minus the expectation.
+
+Expectation of y given x. We cannot pull that one out because it's not just a function of x.
+
+Factorisation means you can pull out f of w if you know w, but this is not just f of w, this is this is an F of W.
+
+That's something you know, given x, but y is not something that you know given x.
+
+So you cannot pull that out. But here if you know x then you know f of x.
+
+If you know x then you know e of y given x.
+
+Because the only random thing about e of y given x is x okay.
+
+So both this term and this term are perfectly known once you know x.
+
+So that is our f of w. And the factorisation property now says actually we can pull the entire thing out.
+
+Out of what? Out of the conditional expectation. The inner expectation okay.
+
+It's still in the outer expectation. But now here we have a conditional expectation of y minus the expectation of y given x and that conditional on x.
+
+Okay. Now. My claim is zero.
+
+It's not because of this term. This term is whatever it is. This term is zero.
+
+Why is that zero. Y.
+
+That's. Exactly the first term.
+
+Right. So we again have linearity. We have the linearity of the conditional expectation.
+
+Meaning the conditional expectation of a difference is the difference of the conditional expectations.
+
+Meaning we have the expectation of y given x minus the expectation of y given x, and of that the expectation of y Given x,
+
+we can again use the Factorisation property because given x we know what e of y given x is.
+
+And so we only have one. So we have here e of y given x minus e of y given x, that is zero.
+
+Whatever we get here in the first term, we multiply it by zero. So the entire term is zero.
+
+And if you think about it for a second if you like, I mean for a couple of seconds.
+
+Any questions on this? I realise it's a bit it's a bit advanced.
+
+As I said this will not be examined. This is just for for your intellectual stimulation.
+
+Okay. Of course, if you are pursuing a career later in data science or machine learning with these type of things are important to you.
+
+Tricks are very important to know. Let's summarise again what the tricks were.
+
+Okay. Adding and subtracting zero. You can always do that.
+
+The second trick was using the law of expectation, the factorisation property and the linearity of the conditional expectation.
+
+These were the three properties we needed. Okay.
+
+And so now what have we found? We have found this. That's the thing we want to minimise.
+
+Expectation of y minus f of x squared. Yeah.
+
+And it turns out we found above.
+
+It's the sum of three terms. But in the middle we figured out the second.
+
+The third term is actually zero. So actually we have that this is equal to that plus that.
+
+That's what we have again. And now we started.
+
+We're trying to minimise this term to the left. It's a hard term to minimise.
+
+But on the right it's amazing. On the right we have one term.
+
+The first term does not even change as we change F as we look at different predictors.
+
+The first term does not change. So in other words we can just imagine it's not even there because you know it's like a if you go left you lose free.
+
+If you go right you lose free. If you go to the middle, you lose free. If you turn round, you lose free.
+
+Well, it doesn't matter if you're free, you can forget about it.
+
+When you look at what the other term that comes, the other term is the difference,
+
+the expectation of the difference between the conditional expectation and f of x squared.
+
+And you cannot beat. Setting f of x is equal to conditional expectation of y given x because if you make that choice, the difference here is zero.
+
+Zero squared is zero. The expectation of zero is zero. Okay.
+
+And the entire thing is squared is not negative meaning it cannot be less than zero.
+
+Anything squared cannot be less than zero.
+
+So we have figured out actually the conditional expectation really does minimise the prediction problem for the regression case with squared loss.
+
+And that is one of the most common loss functions studied in practice.
+
+Sorry. Let me let me let you sit on this for a second because it's just such an important result.
+
+As a second result, we have actually results on the problem set for the weighted loss.
+
+This is for zero one loss. So what do we have next.
+
+Now we're looking at the classification problem. And I'm looking at the zero one case. This is such an important problem.
+
+It has a. Legendary name.
+
+It's a base problem. Okay. Bayes after the reverend who's actually very keen on the.
+
+You can go to the grave of Bayesian. Anyway, um.
+
+So Bayes was the one who came up at first, or the first documented person who thought about conditional probabilities and the laws associated with it.
+
+Right. So if you've ever had a Bayes rule and so on and so forth. So this is called the base problem.
+
+And why is it called the base problem here. What are we trying to predict. We're trying to minimise or predict y Y is discrete.
+
+And the solution is given by what we call the Bayes classifier.
+
+What is the Bayes classifier For each small act, meaning for each value that X can take.
+
+Now we look at what are the probabilities of each possible case.
+
+What is the probability? Of one y of y is equal to y1 versus y is equal to y two.
+
+So what is the probability of y versus probability of cannot fly. Okay.
+
+And then you take the class the small way the prediction which maximises that conditional probability.
+
+So let's say it again for a given value of x.
+
+You look at what is the conditional probability of each outcome. And then you take the outcome.
+
+That's your prediction which maximises the conditional probability. And the risk of f.
+
+We have this thing here. It's called the Bayes risk of the Bayes error.
+
+And we prove again we can do it. And it's just essentially again the law of error expectations.
+
+So first. There's a classic trick okay.
+
+There's also a classic trick. So again this is not available okay.
+
+If you look at the probability of making a mistake that is the same as looking at the expectation of the indicator okay.
+
+That's a classic trick. You've probably seen that a dozen times.
+
+In probability statistics you can always pass between probability and expectation by using indicators.
+
+And expectations are nice because the expectations we know a lot of things.
+
+We know that they are linear. We know that they have a lot of conditional overflow of the conditional expectation.
+
+So what do we do here? What is W in this application of velocity of expectation from here to there.
+
+Sorry. So when I say what's w I'm referring to the formula that you have in your slides on the low of your expectations.
+
+Right. There was e of w given u is equal to expectation of expectation of w given u comma v given u.
+
+What's w? Exactly.
+
+This entire indicator. Right. That entire think the expectation was W what is v?
+
+Sorry x. Yes, exactly. V is x and u again is just nothing.
+
+There is no there is no v. So it's the simplest possible case in a way in which you can apply a lot of expectations.
+
+Now. We're trying to minimise this thing.
+
+And the trick is again actually if we minimise each conditional expectation inside and then we also maximise the thing on the outside.
+
+Right. So in other words imagine x can take two values.
+
+It can take 0 or 1 right. So we can look at the best prediction to be made when x is equal to zero.
+
+We can look at the best prediction to be made when x is equal to one. And if we just combine that.
+
+Then we can do better. So there's no other value of x.
+
+We can just look at each value of x individually. So we're looking only at the case that we know the x's and are fixed already.
+
+So what is this expectation here.
+
+The probability that we predict the wrong while. Here the y can be with summing over all the possible cases that Y can take.
+
+And we have an indicator here for the case where we don't predict that class okay.
+
+That is the conditional expectation of making an error conditional on x.
+
+And here we just have a bunch of probabilities that only look very similar to the ones we have in our result.
+
+Okay. Now the cool thing is. We can choose each f of x value for each x independently across x's okay.
+
+And we're trying to minimise this loss. How do we minimise it.
+
+We are summing. Over C terms okay.
+
+We can choose which of these indicators to turn on or off.
+
+Right. And the cost in each case is the probability of that case.
+
+So how can we minimise that sum by taking out the largest summand.
+
+If you if you sum five terms right. They're all non-negative.
+
+And you want to minimise the sum by eliminating one element of At some you take the largest number of at five.
+
+Scratch it off and you have minimised the sum.
+
+So that is the argument for why the class which has the largest conditional probability is the best classifier.
+
+Any questions? Okay, so I'd like just to say one more time why this is so important.
+
+We have now for two of the most important cases characterised.
+
+Exactly what is the best thing you can ever hope to do? The best thing it doesn't matter if someone has more power or you know,
+
+you can compute this easily and someone else is thinking about doing something that's more costly or sounds more advanced,
+
+they will not do better because, you know, this is the optimal thing to do.
+
+You cannot beat it.
+
+So there was really a reason why I bothered you in the beginning of a class with a conditional expectation and the conditional probabilities,
+
+because these are the gold standard in prediction.
+
+There's nothing better you can do than these, at least for squared loss in regression and for zero one classification.
+
+Now, I've told you earlier. Well, maybe actually maybe zero one loss is not always the best, right?
+
+So we had an example where we came up with losses which were four and 100.
+
+There we will have a different loss function. And that loss function is on problem set two.
+
+So our problem set two okay there is a bit of an advanced problem. So only do it if you're really interested.
+
+Otherwise you can just give a solution next week. Um you can also characterise the best predictor when you have weight loss.
+
+Okay. And essentially you have to leave the secret for another week.
+
+Okay. So of course it depends on the weight. Okay. So you can essentially copy the same proof here.
+
+Put the W's in. And um think about how do we minimise the sum now.
+
+Okay. So we have found the best possible predictors in the case where we have all
+
+the data we ever want and we have all the computational power we ever want. Okay.
+
+Now. What we want then from our actual machine learning algorithm once we implement is to get close to that gold standard.
+
+That's that's all we want. So that is an important case here.
+
+In that case, I think it's already studied. Either last week or this week in Simon's class.
+
+So linear regression is arguably the simplest statistical method for prediction that you'll ever see.
+
+It's also the most important one because it's the simplest one.
+
+If you don't understand the simplest one, you won't understand any of the other ones.
+
+But it is quite simple once you understand it, and even to apply it, it's very fast.
+
+So it takes you one line of code to apply it. And so it's a good first pass right.
+
+So if you're if you go to the job and your job is predict this,
+
+the first thing you will do after looking at it a little bit, making some plots of data and so on.
+
+But when you are in data visualisation and data analysis classes and so on.
+
+The first thing you do after you look at the data and make sure that there's no garbage in there, is to run a linear regression of y given the x's.
+
+That's the first thing you do because it's the fastest thing to do.
+
+Now, it may happen and it will happen. But somebody will say, you know, one of your team-mates.
+
+Who, let's say, is an advocate of neural networks. He will say, or she will say, yeah, that's all nice and well, linear regression.
+
+Okay. But that's kind of, you know, kind of, uh, really basic statistics.
+
+Surely you've learned something more advanced than linear regression in your undergraduate program since you went to Imperial, the PhDs program?
+
+Have you have you learned something else on just linear regression? We could have hired some random economist random linear regression.
+
+And that's fair enough. If there are many X's with many cases, okay.
+
+If there are only a couple of cases of X's, then you can have dummies for each case of the x's.
+
+So essentially that means for each particular case. This is what in econometrics you will call a saturated regression.
+
+So you regress y on each possible case of all the axes.
+
+And in this case the conditional expectation function given the axes which are actually the indicators of all the values of x.
+
+That is the expectation function, there's no better way. You cannot improve that.
+
+Okay. Anything that you do to improve it will just add noise. Essentially we learn that next week.
+
+But in this very important case,
+
+you will learn that the linear OLS regression that you can do with one line of code is the best predictor if you choose the right axis,
+
+which are indicators for each case. So if for example, you have two axes.
+
+Okay. X is a male female and a young middle, old and old.
+
+Then there are six combinations. Whereas male young male middle old male old female young female middle old female old.
+
+These are six cases. You regress y on these six indicators.
+
+And that is the best prediction function. Nobody can ever beat it. And the reason is what we learned today in class.
+
+It also means that you can use the rest of the two weeks for for a prediction problem.
+
+For another thing. Okay. And you can. Yeah I think it's quite impressive.
+
+Right. Whenever you show oh here's a simple method.
+
+And you can argue why it cannot be beat by a more complicated method.
+
+Uh, that's certainly a way to, um, to impress on the job.
+
+Okay, so that's what we call the saturated regression.
+
+I'm sure you'll say that with Simon two. You'll see examples of this with Simon.
+
+And that's all. That's what I had for today. And we summarise again.
+
+We looked at what are the x's and y's that you want to do that you want to use.
+
+You have to make sure that particularly the axes are sufficient for your application.
+
+We have looked at how do you align the loss function with your actual business needs.
+
+And then we've looked at the three steps of statistical inference. Right.
+
+There is identification estimation and inference. And we have solved decisively once and for all the inference problem.
+
+Meaning what do we want to do? What would be the ideal thing to estimate if we had infinite data and infinite computational resources.
+
+And so next week we'll be studying. How can we get as close as possible to that given finite data and finite computational power.
+
+And we will learn to give you a tiny preview that there is the parameters that you are studying now in linear regression.
+
+Yeah, these model parameters, the betas, they are fundamentally different to certain parameters that arise in machine learning,
+
+the parameters that control the complexity of a prediction function. So that's what we study next week.
+
+Thanks. And.
+
+I remind you. That is what we will do.
+
+What we are trying to do is to estimate the position.
+
+We learned the best way to predict it is to estimate the reach of a project, and choose the class with the highest probability.
+
+These are all the. Ensembles in the lower case that remained on the page.
+
+So I guess x will be h.
+
+Well what is that person buying and which industry and what are these things?
+
+And how likely is it that they would be paid or that they will not be paid?
+
+When you choose a class which has a higher percentage? Choose to predict 0 or 1.
+
+So it's inextricably linked. Welcome.
+
+Thank you. You're welcome. The imagine that somewhere in your house.
+
+My friend's house. And you like him too?
+
+Yeah. I haven't seen it. This.
+
+Way. I don't know. Yeah, I don't know. She's just going hard.
+
+She's not serious. Not this time. I think it might be.
+
+Like, I think it's like I don't want to go back to the same time.
+
+I got here nine minutes late. No, I honestly don't know.
+
+I like you. I actually wasn't going to come, but then I was like, if I start.
+
+If I start. School today. And I tried to do it because I hope you're all eyes.
+
+Are you doing? Yeah. You know. Yeah.
+
+No way. It's so cute.
+
+That little girl.
+

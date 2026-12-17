@@ -1,0 +1,1797 @@
+1: [Auto-generated transcript. Edits may have been applied for clarity.]
+2: That sounds. Good. To me.
+3: 
+4: I'll. Be honest. It's just that I have a big result.
+5: 
+6: Yeah. Thank you very. Much.
+7: 
+8: Nice job. Um, yeah. Then we were going to talk about that later.
+9: 
+10: Yeah. It's kind of a benefit.
+11: 
+12: Yeah. Most easily makes like most of you.
+13: 
+14: Know. Yeah.
+15: 
+16: We're like, not just really 19.
+17: 
+18: So I think we're. Like.
+19: 
+20: I know. I've never seen anything.
+21: 
+22: Like that. But we are.
+23: 
+24: Yeah. We know. Did that go?
+25: 
+26: Away? I don't know, but I.
+27: 
+28: Was just like yeah yeah yeah yeah yeah.
+29: 
+30: Yeah. Yeah.
+31: 
+32: Just one more. One more. Yeah.
+33: 
+34: Yeah. Uh. That's right.
+35: 
+36: You remember that very well. They might have said about something by far the biggest change.
+37: 
+38: Okay. So welcome to week four.
+39: 
+40: Week three actually. Sorry. Out of the class. Started earlier.
+41: 
+42: Okay. Week three. Machine learning. We're talking about the second part of supervised learning.
+43: 
+44: I've updated the slides on canvas. If you want to download the new version.
+45: 
+46: Um, yeah. So I want to start with, uh, a little example that I drew from Rightmove.
+47: 
+48: So these are housing prices in Fulham very close to period and periods about here.
+49: 
+50: Um, I've selected my houses to be two bedroom apartments.
+51: 
+52: I think, uh, freeholds, blah, blah blah. Certain types of characteristics.
+53: 
+54: So these are very similar houses. And what you see is where they are located, as well as what the price of each house is on the map.
+55: 
+56: Okay. My question to you is which of these houses should be worth more?
+57: 
+58: Or are you looking at the data? Okay. If you live in Fulham and you know something about Fulham. Forget about that.
+59: 
+60: Or you look at the data warehouses are located and what the price is.
+61: 
+62: Should the red star or the blue diamond do that more? Why the red star?
+63: 
+64: Like properties are all the more. Yeah, exactly.
+65: 
+66: Exactly the right answer. So you know here this is probably the closest one.
+67: 
+68: That's almost £1 million. Okay. Here is £900,000. Here £825,000 here.
+69: 
+70: £1 million here. We don't have any properties to, to to learn anything here.
+71: 
+72: The properties around it are more like 700,000. And then here's the 1 million. But it's a bit further away.
+73: 
+74: But a really close ones there suggests that it's a not so expensive okay.
+75: 
+76: So. Okay.
+77: 
+78: In other words what Collegio suggested was to draw sort of a circle around the apartment and maybe look at one of the whatever average prices in that,
+79: 
+80: in that circle. And what we'll tell you today is essentially, it turns out that this is the first machine learning algorithm that we'll see today.
+81: 
+82: It's called k nearest neighbours. And a crucial question that we want we will ask today is how big should the circles be.
+83: 
+84: Okay. So how many flats should we take an average over to get a good guess for the value of the house?
+85: 
+86: So here's our first machine learning algorithm K nearest neighbours.
+87: 
+88: So you'll see instead of a joint distribution that we had last week for identification, we now have a sample of n observations.
+89: 
+90: Each sample has features and labels and we have n of these.
+91: 
+92: Now we have a new apartment okay.
+93: 
+94: So that would be x star the blue star of a red diamond okay X test where we know the features so we know where it's located,
+95: 
+96: but we don't know the label yet. That's the entire point of prediction. We're supposed to predict the why of that test variable.
+97: 
+98: Okay, so how does the nearest neighbours do it? First, it asks you two questions.
+99: 
+100: The first question is how many neighbours?
+101: 
+102: Okay. It's called k nearest neighbours. And you have to choose k.
+103: 
+104: What is k? K is the number of neighbours to consider. And then nearest.
+105: 
+106: You have to give it some sense of what it means to be near. Okay.
+107: 
+108: So measuring distances. Typical defaults are the Euclidean distance and so on.
+109: 
+110: Now. What you do is you selected k you selected a way of measuring distances.
+111: 
+112: So now if I give you a new data point X test you can find the k data points which are nearest in that same in the sample to the test.
+113: 
+114: X. Okay. And we call this x test one to x test k and so on.
+115: 
+116: All right. And now it depends. Do we do prediction or classification for prediction.
+117: 
+118: We just take the average of a k closest data points. And when I take take the average say take the average we mean take the average of their features.
+119: 
+120: So that's our prediction. It's the average label of k equals data points.
+121: 
+122: Whereas for classification I'm taking the average doesn't bring us very fast.
+123: 
+124: So what we'll do is we do a vote every data point we get one one vote.
+125: 
+126: And we will look for which class gets the most points.
+127: 
+128: Okay. Any questions on Kenya's neighbours.
+129: 
+130: All right. So let's apply it. Here's an example.
+131: 
+132: So this is our training data. It looks like this.
+133: 
+134: Okay. The first variable is always the x. And the second variable is the y.
+135: 
+136: And we start with what is the one nearest neighbour regression line in that figure.
+137: 
+138: Okay. So if you have a tablet or whatever you can just draw it into that figure.
+139: 
+140: Okay. So where do you think for a particular x value. What is your prediction of k nearest neighbours.
+141: 
+142: Then you do it for another x value and you see if we can find a pattern.
+143: 
+144: If you have any questions raise your hand. I don't think it's ever been so quiet.
+145: 
+146: So let's see. I'm surprised nobody's talking to our neighbours, so let's see what we get.
+147: 
+148: I want to hear sort of, again, the wisdom of the crowd, just to gauge sort of a level of confidence of everybody.
+149: 
+150: Suppose we take this x value here. X is equal to 0.5.
+151: 
+152: What prediction? Should we have an account to free a new yellow okay.
+153: 
+154: 123. Okay I've heard two three people now that I'm going to say zero and zero is correct.
+155: 
+156: Can one of those tell us how they got to zero for y hat.
+157: 
+158: I think here somewhere I just had a zero from there from that. How do you get zero now.
+159: 
+160: Yeah. Because we got from the nearest data point which is one zero.
+161: 
+162: Aha. The new set of points on the x axis. Right.
+163: 
+164: So this x so exactly. And now you take the average of a y value of that closest data point.
+165: 
+166: That's just one number. You take the average of one number as just itself. And the y value here is zero.
+167: 
+168: So here predict zero. Okay. Now let's try the same thing with x is equal to 0.8123.
+169: 
+170: Ah okay. That was a bit better. So. Now let's try x is equal to 1.2123.
+171: 
+172: Hmm. Yeah. Zero. Yes. That's true. Uh, 1.401.6 11Y.
+173: 
+174: One. Exactly. It's closer to two. And which point is we cut off when two is closer than one?
+175: 
+176: And exactly. So here is 1.5. Okay.
+177: 
+178: Before the line is essentially always zero. Because the closest data point, no matter where you are, is zero.
+179: 
+180: From 1.5. To some other point it's always one. And once that point.
+181: 
+182: 2.5. Exactly. And then the pattern just repeats.
+183: 
+184: That's what it was like. That's right.
+185: 
+186: And. Any questions on this?
+187: 
+188: No. In that case, let's do the two nearest neighbours line. I'll give you a minute. Again or two.
+189: 
+190: And again if you have any questions, even on the one nearest neighbours, then raise your hand and I'll try to help.
+191: 
+192: Can you put these guys on canvas? And sorry.
+193: 
+194: On canvas. You see, lecture two and three has been put to one module because of supervised learning.
+195: 
+196: So you'll see lecture two an extra two B or something like that, or lecture three or whatever it's called.
+197: 
+198: And in fact I just uploaded a new version of those slides. But the slides were already uploaded I think, some time ago.
+199: 
+200: All right. Let's see. I'm going to point at some X values.
+201: 
+202: And you tell me again what is your prediction. What if you are here.
+203: 
+204: 123. Okay.
+205: 
+206: I have very good. And then over here.
+207: 
+208: I have. Okay. What about here? Yeah.
+209: 
+210: Here. Two points.
+211: 
+212: Exactly. Okay. So let's explain. So here we go.
+213: 
+214: got 0.5, 0.50.5 just like this.
+215: 
+216: And then we had 2.5. Can someone explain why it would jump from 0.5 to 2.5?
+217: 
+218: Let's explain first. Maybe someone explain why here for x is equal to 1.9.
+219: 
+220: Y is for y hat one half. Yes.
+221: 
+222: The two neighbours are wrong. Exactly.
+223: 
+224: And now we would take the average of the y values. Right. Y value here.
+225: 
+226: Zero. Y value. Here is one. Take the average. Get a half.
+227: 
+228: Okay. Now somebody else. Why is it.
+229: 
+230: Oh sorry. This should be 2.512. As for what is the prediction here?
+231: 
+232: Oh. What else? Yeah, the two of us is sort of like two and three.
+233: 
+234: So you just take between them. Okay. And the average is the y value.
+235: 
+236: Right. That's one and four. So you add one and 4 or 5 divided by two you get 2.5.
+237: 
+238: Exactly. So in other words. Um there's a straight line here 0.5.
+239: 
+240: Then when do you switch again as you go to the right. When you switch from two and a half to something else?
+241: 
+242: That's a Cut-Off point. 3Y3, because you never see the point change from 2 to 3 point.
+243: 
+244: Exactly. Okay. You also check what is the closest data point.
+245: 
+246: If you add three, right, you're exactly indifferent between four and and two, but this is exactly one in each case.
+247: 
+248: So in principle, we don't actually know what happens exactly at this Cut-Off point.
+249: 
+250: But on the leftover Cut-Off point, the closest data points are this one and that one.
+251: 
+252: If you are a bit to the right of a Cut-Off point, but that close data points are this one and that one. Okay.
+253: 
+254: And what is your prediction on the next line? Everybody think about it for five seconds and then 1 to 3.
+255: 
+256: Between 3 and 4. Okay.
+257: 
+258: Okay. Now everybody has to be quiet. We have to take care of this group here.
+259: 
+260: I haven't heard anything from this group yet. So let's see. What do we get?
+261: 
+262: Which we. In four and five. To four.
+263: 
+264: Five, 2.5. And how do you get that? Can you just explain again?
+265: 
+266: Just make sure that everyone's on the same page. So let's say you take x equal to 4.5.
+267: 
+268: Seven, two, three and two. Okay. Exactly. And now what happens if x is equal to 7.5.
+269: 
+270: Have you read anything from the backyard? Let's see. In fact what do we have when x is equal to 7.5.
+271: 
+272: Exactly. Because super close to 0.4 and five.
+273: 
+274: All right. Good.
+275: 
+276: Now the last thing we'll do is to plot the five nearest neighbour regression line.
+277: 
+278: Okay, let's try again.
+279: 
+280: Our good old point, 7.5. What do we get? Why two?
+281: 
+282: Can someone explain? Two. Yeah. Five.
+283: 
+284: Five. Six. Exactly. All five wise.
+285: 
+286: Okay. Exactly. And we average. It's 01234 by 7 to 10.
+287: 
+288: You divide by five, you get two. So exactly right. 7.5.
+289: 
+290: You get two. What about 2.1?
+291: 
+292: Exactly. It's still true. Right. Why is it still true?
+293: 
+294: Exactly. It doesn't even change what X is. The five goes. Data points are always the same.
+295: 
+296: Data points. It's always two. Okay.
+297: 
+298: Unfortunately, my red is not so strong today, but, uh, it's always true.
+299: 
+300: Okay, so there will be a golden opportunity. Now, if you have any questions, please ask.
+301: 
+302: Now before we move on. All right.
+303: 
+304: Neighbours, your first machine learning algorithm. Now,
+305: 
+306: the thing I want to talk to you about today is what k should we should we use
+307: 
+308: as we've just seen k changes and wave the complexity of a regression function.
+309: 
+310: If we look here at the bottom again you have it on both sides. Actually I showed you the front part on the right side.
+311: 
+312: But okay you can keep it in mind from the right. K is equal to one.
+313: 
+314: We had 12345 jumps or five values okay.
+315: 
+316: Five values for jumps whatever for k is equal to two.
+317: 
+318: We had four values. Then for k is equal to one we had one single value So k is equal to,
+319: 
+320: one could have chosen to set all the five values to the same number, but it didn't.
+321: 
+322: But k is equal to five did not have a choice. It had to set the same prediction for every every x.
+323: 
+324: Okay. So. In general you can think of n minus k okay.
+325: 
+326: N is the number of data points case. The k from k nearest neighbours is something like the complexity of a model.
+327: 
+328: How complex should regression line be? Should it have a lot of jumps or should it be relatively smooth?
+329: 
+330: Now there are many machine learning algorithms out there, and you learn about some of them in this class.
+331: 
+332: There's regularised regression. There are random forests. There are neural networks.
+333: 
+334: Now they're all quite different, but actually, I'm not saying the more that everything is different, but more is the same.
+335: 
+336: So they have a fundamental similarity,
+337: 
+338: and therefore the mental similarity is what makes the machine learning interesting and makes machine learning special.
+339: 
+340: And that is that they have parameters which determine the complexity of a regression function.
+341: 
+342: Okay. So in econometrics you have learned how to set parameters of a regression function.
+343: 
+344: What what should be the slope which should be the intercept of a regression line.
+345: 
+346: That's what you learned that the regression function always had two parameters.
+347: 
+348: Slope and intercept okay. In a simple linear regression case.
+349: 
+350: So. You didn't really have to decide how many variables to include.
+351: 
+352: You just have to determine the number. so the number of values always stayed the same.
+353: 
+354: And it turns out that that's what we'll focus on today, is that these type of parameters that depend,
+355: 
+356: that determine the shape of a regression function are fundamentally different to parameters that determine the complexity of a regression function.
+357: 
+358: So for example. For neural networks there is any question.
+359: 
+360: Yes. It's really a simple question. I don't like I don't get y n minus a.
+361: 
+362: Is it isn't it more complex. Okay.
+363: 
+364: Um good question. Okay. It's not it's not a stupid question okay.
+365: 
+366: So let's see. Can you see this from where is it?
+367: 
+368: So. K is equal to five.
+369: 
+370: Can choose one number. Right. As I imagine I would change your data points.
+371: 
+372: It doesn't matter how I change your case. Equal to five is always just a single number. It's a very low complexity.
+373: 
+374: You can choose one number. Okay.
+375: 
+376: If you imagine the X's are like risk scores walking into your office and you have to decide give to a give a loan to that person.
+377: 
+378: You always have to make the same decision. It doesn't matter what the score is. It's a very low complexity thing.
+379: 
+380: You just give everybody a loan or you give nobody a loan. That's your choice. So that's a low complexity.
+381: 
+382: K is equal to um to two. Now it depends right.
+383: 
+384: There's essentially four different levels if people are essentially low risk score.
+385: 
+386: You do this if they have low middle. You do this low high middle high.
+387: 
+388: You do this and very high you do this. Okay. So you adapt more to the axis, it's more dependent on what the axes are.
+389: 
+390: So in that sense it's more complex. So there is a way to formalise and describe mathematically what it means to be complex.
+391: 
+392: Um, for example, with the VC dimension, I think I have a link to it somewhere on a reference box on the appendix.
+393: 
+394: But it's a bit of an advanced math topic, and hopefully visually it's clear what it means.
+395: 
+396: So maybe so you guys are all using generative AI and then constantly new models appear.
+397: 
+398: Has anyone ever encountered any kind of information about these models,
+399: 
+400: or like how they advertise as one being better than the other and so on and so forth?
+401: 
+402: What are some of the things that usually come up when they're when these are mentioned?
+403: 
+404: Why should you use the new model of one company versus that model of another company?
+405: 
+406: Yeah, they usually have like a table compared to like matrix compares and columns.
+407: 
+408: Exactly, exactly. So that's very similar to the performance measures right.
+409: 
+410: So these are benchmarks usually made up by people who are not affiliated with companies.
+411: 
+412: And member companies say okay, that's fine. We'll use that and we'll show you that we outperform our competitor on that performance measure.
+413: 
+414: Okay. So that's correct.
+415: 
+416: Is there something else that you have seen, like some other random numbers that you can remember from round about particular models?
+417: 
+418: The number of parameters is very common right. For.
+419: 
+420: Certain models maybe 600 million parameters for other models maybe 200 billion parameters.
+421: 
+422: Okay. Whatever some number of parameters we learn what that is.
+423: 
+424: But the number of parameters is essentially. Influencing the shape of the complexity of a regression function.
+425: 
+426: Of classification function. So you all have seen parameters, I believe.
+427: 
+428: That are like this that determine the complexity of a regression function. Okay.
+429: 
+430: And just to save it again today, we'll see that these parameters,
+431: 
+432: if we're trying to figure out what is the best parameter should we choose k is equal to one k is equal to two, three, 4 or 5.
+433: 
+434: Uh. Making that choice is fundamentally different from the choice that you've learned how to make in econometrics.
+435: 
+436: So here's our objective.
+437: 
+438: We were trying to find the best function in a class of functions. What does best mean here?
+439: 
+440: That is our metric. Best means we minimise what we call the test error of a prediction error,
+441: 
+442: meaning it is the loss at a new data point of the expected loss at a new data point.
+443: 
+444: Also known as the risk okay for k nearest neighbours, this is our F with our transfer functions.
+445: 
+446: And for identification, we'll assume that p of x y was known.
+447: 
+448: Because we calculated that you can compute the joint distribution when, you know,
+449: 
+450: when you have infinite amounts of data in an infinite amount of data, let's say you compute the, um, the joint distribution.
+451: 
+452: I'm sure you've seen this. Maybe. Have you seen the Yankee theorem and probability Statistics.
+453: 
+454: You know the empirical CDF converges to the CDF.
+455: 
+456: No. Well, just trust me on this. Okay. Um.
+457: 
+458: So when you have infinite amounts of data, you might as well know the true joint distribution.
+459: 
+460: But we've only finite amounts of data. And unfortunately also we have limited computational power.
+461: 
+462: Okay. So in this case when we have infinite amounts of data, we could imagine just computing the test loss for every k and picking the best k.
+463: 
+464: And that's our objective. That's what we minimise. So we might as well try to minimise this thing.
+465: 
+466: Now the problem is in practice we don't know this joint distribution. We have a sample.
+467: 
+468: So what do we do if we only have a finite sample instead of a full Data.
+469: 
+470: So here's what we do. We're trying to approximate this distribution.
+471: 
+472: Now a natural candidate is the empirical distribution. The empirical distribution is this.
+473: 
+474: You've all seen this in probability and stats. And you've seen it in high school too.
+475: 
+476: Imagine an Urn model. Okay. So as a whole there's a bunch of urns in it.
+477: 
+478: They have labels from one to N, so there's n balls in that urn.
+479: 
+480: Now. Ball eye essentially means it's observation I.
+481: 
+482: Okay. So what you do is you draw one observation out.
+483: 
+484: You look at it. Oh. What's the x value. What's the y value. And that is now a, um.
+485: 
+486: Yeah. Your observation. Okay. So this observation is called the empirical observation of the empirical distribution.
+487: 
+488: And as n goes to infinity, it turns out that this is actually very well approximating the true joint distribution.
+489: 
+490: That's slightly the quantity theorem. They don't look it up. Okay.
+491: 
+492: If you take the expectation with respect to the empirical distribution.
+493: 
+494: It's just the average okay. Because each data point has a probability of one over n.
+495: 
+496: Right. So the expectation with respect to the empirical distribution, the most important thing here is the hat over the p.
+497: 
+498: If you take the expectation with respect to this distribution every data point has a probability one over n.
+499: 
+500: So what you get is one over n times this okay.
+501: 
+502: And as you have seen also that allows in high school as n goes to infinity.
+503: 
+504: This will converge to the expectation. It's a law of large numbers.
+505: 
+506: However, for a finite n, these two are not the same thing.
+507: 
+508: So if you throw a dice, right, um, a fair dice has equal probability between 1 and 6.
+509: 
+510: Once the expectation of a dice. What's the expected value of a dice?
+511: 
+512: Or die. Some people say dice. Some dice or single dice or die.
+513: 
+514: What's the expected value of for the number two?
+515: 
+516: Fair dice or die has one sixth on each probability of each side.
+517: 
+518: The sides are numbered 1 to 6. 3.5.
+519: 
+520: Okay. You just again take the average off the six side of six.
+521: 
+522: The six side. So 3.5 is the average. Now imagine you throw the die a hundred times and you take the average of a 100 draws.
+523: 
+524: You can do that yourself. It will be close to 3.5. If it's a fair die.
+525: 
+526: But it will not be exactly 3.5. Most of the time there will be some noise and maybe 3.52, maybe 3.47.
+527: 
+528: It's going to be some noise. It's going to be some difference.
+529: 
+530: And that is exactly the difference between the true expectation, the true joint distribution and the empirical distribution.
+531: 
+532: Okay. On problems are two you do or have practised how to draw how to do exactly this kind of thing.
+533: 
+534: Throwing 100 dice on the computer. That's a critical exercise in machine learning, so I encourage everyone to do it now.
+535: 
+536: Um. Okay, so for any prediction function we call the test error this.
+537: 
+538: Sorry. And this is the training error over here.
+539: 
+540: The training error again weights each observation with probability one over n.
+541: 
+542: And you take the loss of a over all the data points okay. Now here's a practice question.
+543: 
+544: Imagine. We have univariate XS and univariate Ys.
+545: 
+546: P of X is a uniform distribution of zero one and y is binary.
+547: 
+548: And the probability that y is one is essentially given x is x squared.
+549: 
+550: Now we have a following data set. We have three observations.
+551: 
+552: These are the x values. These are the y values. Okay.
+553: 
+554: We'll start with question one. I'd like you to figure out first what is the three nearest neighbour classifier.
+555: 
+556: That's the first question. What is the three nearest neighbour classifier. Think about it for a second.
+557: 
+558: Do you have any questions? Raise your hand. I wish some of the crowd.
+559: 
+560: Everybody was quite timid. Three nearest neighbour classifier. When x is equal to let's say 0.05 okay, so new x is 0.05.
+561: 
+562: You look for the three close data points and let them have a vote. Okay.
+563: 
+564: So 0.05. What. So what's our prediction. For the classification problem 1230.
+565: 
+566: Exactly. Can somebody explain why you got to zero? Because only a couple of people.
+567: 
+568: Yes. Okay. Keep your hands up and keep it. I want to see if there's anyone else also who can.
+569: 
+570: Okay. So. Yeah, maybe you again. Sorry. Go in cycles. So basically we choose three numbers and there's just three numbers.
+571: 
+572: Uh huh. Average. Uh, no, not the average, but the most common.
+573: 
+574: Exactly, exactly. Each data point gets a vote. Okay. So first and first insert exactly right.
+575: 
+576: The three close data points to 0.05 is every data point. Yeah.
+577: 
+578: They each get a vote. Now for which class?
+579: 
+580: Because this is a classification problem. Okay. We have two votes for zero and one vote for one.
+581: 
+582: Okay. So zero wins. And because it's three nearest neighbours, essentially we do the same.
+583: 
+584: The number. Which ones are the close data points does not change. So any x value will get a classification or prediction of y hat is equal to zero.
+585: 
+586: Is that clear? Now, I ask you, what is the training loss of that classifier that predicts zero everywhere?
+587: 
+588: So what's the training loss? That's the training loss. You take the average okay from 1 to 3 over the losses.
+589: 
+590: We lose zero one loss. Okay, because why not? Um.
+591: 
+592: So what's a trading loss? So I do see you, and I also went hoping with someone else.
+593: 
+594: Yes, please. Exactly. Can you can you walk us through each case so x equal to zero.
+595: 
+596: We predict. And the truth is zero.
+597: 
+598: So there's no difference. No loss. Okay. So the first number we take an average over is zero.
+599: 
+600: Second one here we predict. Zero.
+601: 
+602: And the truth is zero. So no loss here. What do we predict. That was the truth.
+603: 
+604: What's the loss? One, one.
+605: 
+606: So we take the average of zero, zero and one. The average of zero and zero one is the third.
+607: 
+608: So the training loss is one the. Now let's skip number two for a second and do number three.
+609: 
+610: First I want to ask you, what is the one nearest neighbour regression line or classification line?
+611: 
+612: I'm asking for the regression line of the entire function. But, um, a classic question.
+613: 
+614: Okay. If I'm asking you for an entire line, that's a hard problem.
+615: 
+616: Always when you get a hard problem, you have to break it down into cheaper subproblems. Okay.
+617: 
+618: So if you can solve the regression line for a couple values of x, Then you will see some pattern.
+619: 
+620: Okay so think for yourself some values of x and what kind of pattern as well.
+621: 
+622: Yes I'm sorry, I'm sorry. You're just touching your hand. Yep 0X2 0.2.
+623: 
+624: Exactly. So. Exactly. And then one afterwards.
+625: 
+626: Yeah. So it's zero between 0 and 0.2 because the cross data points you know on the left hand side there all the way to zero here you vote for one.
+627: 
+628: The Cut-Off point is exactly the middle between these two points. That's 0.2. That's the one nearest neighbour classification line.
+629: 
+630: What is the training error of that training line of that regression line?
+631: 
+632: Sorry. Regression function. Right here.
+633: 
+634: So x is equal to 0.0. What is our prediction.
+635: 
+636: So I'm talking to the bank sorry which is zero.
+637: 
+638: Again the truth is zero. So our loss is zero.
+639: 
+640: So x is equal to 0.1. Our prediction is and the truth is.
+641: 
+642: So what else is. Exactly. And so x equals 0.3.
+643: 
+644: We predict. The great one.
+645: 
+646: So the first data point here is this one. And so it gets one out of one for one point of 0.2.
+647: 
+648: So we have to predict one. The two is predicted so much for us.
+649: 
+650: So we take the average of which numbers. Zero zero and zero meaning we get zero as we average.
+651: 
+652: Okay. So we're training loss for one nearest neighbours is zero.
+653: 
+654: The training loss for three nearest neighbours is a third.
+655: 
+656: It sounds like one nearest neighbour is better because it has a training loss of zero and three.
+657: 
+658: Noise neighbours at the training. Loss of a third, but much higher. Yeah.
+659: 
+660: Now let's compute the test error of three nearest neighbours.
+661: 
+662: The test error. For that, you have to actually think about what does the true DGP look like?
+663: 
+664: Okay. The data generating process. Here is how the data generating process looks like.
+665: 
+666: I'd like you to first look at question two.
+667: 
+668: The test error of three nearest neighbours three nearest neighbours, as we have learned, always predict zero.
+669: 
+670: So the question is how likely is it to be wrong?
+671: 
+672: Okay, maybe let's do it together. So. So that's how it's done.
+673: 
+674: So what is the probability of an error? Since we always predict zero.
+675: 
+676: The probability that we make a mistake is the probability that the truth is one.
+677: 
+678: That's the first important step. We always pick zero.
+679: 
+680: So the probability of making an error is a probability that y is one.
+681: 
+682: What's the probability that y is one. It's this integral here.
+683: 
+684: Okay. We have a marginal distribution of x and we have a conditional distribution of y.
+685: 
+686: Now the distribution f of x that's the density of x is just one.
+687: 
+688: This is the thing that is given in to you in the question.
+689: 
+690: So essentially if you integrate x squared from 0 to 1 you get one third right one third minus one third times zero.
+691: 
+692: And so the training error is actually one over three and the test error is one over three.
+693: 
+694: Any questions on this. Let's look at the test error.
+695: 
+696: Let's do together for one nearest neighbours.
+697: 
+698: For one nearest neighbours we have a much more interesting case because now our prediction changes with what the X's are X is less than 0.2.
+699: 
+700: We predict zero x is larger than 0.2 if we take one in each case, that's one probability of making an error.
+701: 
+702: Right. So this is how it's done in general okay.
+703: 
+704: And every step is important. So let's start with the first one.
+705: 
+706: We're looking at the expectation of the loss where this is the true value and this true label.
+707: 
+708: And this is our prediction given x. So the expectation is for zero one loss for zero one loss.
+709: 
+710: This loss here is just the probability of making an error.
+711: 
+712: And we can now split that up into the two cases okay.
+713: 
+714: In one case we picked zero. And in one case we pick one. So here we predict zero.
+715: 
+716: Here we predict one okay. And now for each of these cases it's actually easy again.
+717: 
+718: All right okay. The first thing is so we predict zero. So what's the case when we are wrong.
+719: 
+720: It's when y is actually one. And. In the other case we predict one.
+721: 
+722: So we are wrong when the true why is actually zero. And the probability of why is one given x is x squared.
+723: 
+724: The probability why is zero given x is one minus x squared.
+725: 
+726: So if you compute these numbers and I didn't make a mistake, you get out something like 00.4700.470.
+727: 
+728: You know something remarkable about these numbers. We compute four numbers here.
+729: 
+730: Training error for each of the two classifiers, and prediction error or test error for each of the two classifiers.
+731: 
+732: Which of these numbers do we want to minimise? Do we want to minimise training error or test error?
+733: 
+734: Test error. Which of these two minimise the test error?
+735: 
+736: The first one is the one nearest neighbours as our friends neighbours minimise the test error.
+737: 
+738: Okay, you get one third here. Here you get 0.47. Okay.
+739: 
+740: Which one minimises training error? One nearest neighbours.
+741: 
+742: Okay. For one neighbours, the training error is zero. For three nearest neighbours, the training error is the third.
+743: 
+744: Okay, so in other words, in this case, the training error would lead us astray.
+745: 
+746: Now of course, I decided I made these numbers up so that it would work out nicely. Nicely.
+747: 
+748: But the unfortunate fact of life is that this is a general problem.
+749: 
+750: The training error is not a good way of figuring out which K2 uses.
+751: 
+752: Or more generally speaking, the training error is not a good way of determining the complexity of your prediction function or classification function.
+753: 
+754: That's what we learn from this example. Besides how to compute it actually.
+755: 
+756: Okay. And there's an example for how to compute it on problem set free.
+757: 
+758: That would be both later today and will be discussed next week in the program. But if you have any questions about it now you can ask away.
+759: 
+760: Excellent. Okay. So we've seen here.
+761: 
+762: Actually it turns out it doesn't matter what the data generating process is,
+763: 
+764: what the data looks like or whatever the training error for one nearest neighbour.
+765: 
+766: And it doesn't matter. Even if it's prediction or classification, the training error is always zero.
+767: 
+768: And so you take any data point in your training set.
+769: 
+770: You think about, well what is your prediction on that training point. So you go back in your mind you think about which is the closest data point.
+771: 
+772: Ah, it's that same data point. So you compare the y hat and the Y.
+773: 
+774: Y head is the same value. So there's no loss. So one nearest neighbour always gives you a training error of zero.
+775: 
+776: But k is equal to one. Is not always the one which minimises the the training the test error okay.
+777: 
+778: And that is a fact in general okay.
+779: 
+780: In general, it is the case that more complex regression functions or classification functions give you a lower training error.
+781: 
+782: Always the case, but that does not mean that they're better.
+783: 
+784: And here's a famous case for when this is not the case for when sort of fitting the data is not.
+785: 
+786: Right. Prove your humanity. Oh, good. We play the Imitation Game now let's say tractors.
+787: 
+788: So actually I kind of suck up these games to be honest. This one also maybe verify.
+789: 
+790: No, Guys. Guys, guys, guys.
+791: 
+792: Did I miss something? Okay, we've just so managed.
+793: 
+794: Okay. To get past this. So what is this?
+795: 
+796: This is a subreddit that is notorious in AI. It's called the subreddit microwave gang.
+797: 
+798: Okay, so. Oh, here's a picture. Welcome to the microwave gang. Here we talk about topics such as mm.
+799: 
+800: And. Beep beep beep beep beep. And we did something to AI too, I guess.
+801: 
+802: Okay. But of course they did it just because there's microwave aficionados. So I'll show you a typical thread in the subreddit.
+803: 
+804: Microwave gang. Okay, here's a microwave. It's really together.
+805: 
+806: Beep beep beep beep. Okay, a microwave has finished and then the microwave started again.
+807: 
+808: Okay, blah blah blah blah blah blah blah. And again. Okay.
+809: 
+810: And somebody finished it. So everybody gets out of, uh.
+811: 
+812: What's going on with separated? So why does this relate to machine learning?
+813: 
+814: Because chatbots predict the next token. Okay, we learn what token means if you select advanced machine learning.
+815: 
+816: But another, you can think it predicts a next level, for example. Okay.
+817: 
+818: You give it a prompt and it predicts the next letter and then the next letter following that.
+819: 
+820: And that's how it produces language. All right. And for a long time we had trouble getting that to work.
+821: 
+822: Okay. So essentially yeah.
+823: 
+824: So most people started using it September 22nd. Right. But This.
+825: 
+826: So what data are these things trained on? On scratch of the internet?
+827: 
+828: Okay, so Vidya embedded a bunch of other websites, especially a couple of old books that have been on public domain.
+829: 
+830: A couple of books that were probably copyrights were infringed. Yeah, but certainly this was included because it's free.
+831: 
+832: So what happened to these chatbots that were given this training data?
+833: 
+834: And we're trying to predict the next letter. Whenever they hit an Em they had an enormous trove.
+835: 
+836: Okay. There's a lot of subreddits and threads on the subreddit where the data suggests seems to suggest when if you currently have an Em,
+837: 
+838: a really good next guess is another Em. Okay.
+839: 
+840: And so the chatbot will just keep going, like the microwave gang subreddit.
+841: 
+842: All right. And obviously that is not a very desirable chatbot.
+843: 
+844: So what is the general phenomenon here? The general phenomenon is that data has noise.
+845: 
+846: In every dataset there's a little bit of garbage. And the problem is the training error takes this as sort of the truth.
+847: 
+848: Um, and so the training error is actually not a good way of determining the complexity of the regression or classification function,
+849: 
+850: because you always, always, always choose the most complex model.
+851: 
+852: And with the most complex model your training error is always zero.
+853: 
+854: Always, always, always. It's true for one nearest neighbours. It's true for neural networks, it's true for random forests for all of these?
+855: 
+856: Um, there are complicated enough functions in that class that can fit any data.
+857: 
+858: In particular, it can fit the data from microwave gang. Okay.
+859: 
+860: The training. All right. It's a pretty good estimate, actually, of, uh, test error when you choose a low complexity regression function.
+861: 
+862: That's exactly what you're doing in econometrics. That's a low complexity parameter, right?
+863: 
+864: You only choose a handful of parameters. In a simple linear regression case, you choose a slope intercept.
+865: 
+866: And then maybe in a couple of other examples later you choose ten, 20, 50 or whatever, but you have 1000 data points maybe.
+867: 
+868: Okay. In this case, the training error is a good estimate.
+869: 
+870: But when you choose a very flexible model, suddenly the training error is a poor estimate of a test error.
+871: 
+872: And we need some way of avoiding that we fit.
+873: 
+874: To true to to ensuring our prediction model from things like a microwave game.
+875: 
+876: Okay. From noise in the data and for k nearest neighbours it's a larger k.
+877: 
+878: A larger k gives us more data to look at and more data to have a vote of what should the next letter be?
+879: 
+880: Okay. And this is true general. So we call the difference between these two the generalisation error, generalisation error and test driver.
+881: 
+882: Same thing. And the training error that is called the generalisation gap.
+883: 
+884: And this is probably one of the most important figures in all of machine learning.
+885: 
+886: What do we see here. We see capacity on the x axis capacity you should think of is complexity.
+887: 
+888: Okay? So as you move to the right, the model gets more and more complicated.
+889: 
+890: So more parameters in a neural network for k nearest neighbours. Does it mean that the higher values of k are to the left or to the right?
+891: 
+892: High values of k are to the. Which have a higher capacity?
+893: 
+894: They should be to the left right. Because high values of k have a low capacity k equal to five.
+895: 
+896: Before in this example was a very low complexity prediction function.
+897: 
+898: Versus k is equal to one was a very flexible prediction function. And so that would be to the right.
+899: 
+900: So. There's two lines here.
+901: 
+902: The blue line is a training error, and the training error is continuously decreasing as you increase the complexity of a model.
+903: 
+904: So there's increasing or decreasing. It's decreasing. Sorry. So the blue line falls and falls and falls.
+905: 
+906: That's what I mean. Okay. As you make the model more complex or give it more capacity, the training error falls and falls and falls.
+907: 
+908: However, the same is not true for the test error. The test error falls in the beginning, but then it rises again.
+909: 
+910: We get this essentially U-shape, and the optimal model is the model which minimises the test error.
+911: 
+912: This here is what we call the optimal capacity. Yeah.
+913: 
+914: That's the optimal capacity.
+915: 
+916: The model which minimises the training error is this model, which has enormous capacity but totally over fits, so it fits the noise in the data.
+917: 
+918: Instead of looking at structure, it predicts noise. And the difference between these two is the generalisation gap.
+919: 
+920: And as you can see in the beginning, the generalisation gap is essentially zero.
+921: 
+922: There is no difference. So in these cases that's the case of econometrics where the training error is actually quite informative about the test error.
+923: 
+924: Okay. So this is where you are in econometrics. In machine learning very often we are somewhere here.
+925: 
+926: Where we have to control the complexity of the model. And we cannot use the training error.
+927: 
+928: Now to other words that are useful in this context that are often used is effect to the left of a red line.
+929: 
+930: We call this the underfitting zone. That is, when the model is too simple to fit the data to fit the real world.
+931: 
+932: So, for example, think back to the case of studying flying, right?
+933: 
+934: There was somebody who was trying to predict. So Joseph LeCun and so on and so forth.
+935: 
+936: Thus can we fly. And the only X was. The weight of a bird.
+937: 
+938: Right. That was underfitting. The prediction function was not complicated enough to adapt to where planes fly or not.
+939: 
+940: Overfitting would be if you had millions of variables.
+941: 
+942: Okay, so you had a data set of millions of variables, and they had all kinds of features that actually don't matter.
+943: 
+944: And then you make errors when you test dummies. Can we fly or not.
+945: 
+946: Right. Maybe some.
+947: 
+948: Maybe there's a plane that can fly, but because of bad weather or because the height is not good or whatever else, the plane does not fly.
+949: 
+950: And so you have the noise in the desert. So that's what we call overfitting.
+951: 
+952: Okay. So actually this is a good time to take a break. So let's take a break until 12 or something.
+953: 
+954: 1012. If you have any questions come to come forward.
+955: 
+956: Now. I finished.
+957: 
+958: I put it on. I get it.
+959: 
+960: I get the information. I get it.
+961: 
+962: Like, what is this? This is something to say.
+963: 
+964: Which works. This. Is what?
+965: 
+966: I. Like.
+967: 
+968: Jesus. Is this just like. All right.
+969: 
+970: Okay. Well.
+971: 
+972: That's true. Yeah. What do you think?
+973: 
+974: Not very many people.
+975: 
+976: I think one of the. Best.
+977: 
+978: I can use 26.1 salt. Yeah. Oh, yeah.
+979: 
+980: I used to be the first soul. I. Really do.
+981: 
+982: I love it. There's no time for that.
+983: 
+984: It's just for a long time. It's like the old.
+985: 
+986: One. Yeah.
+987: 
+988: Even. Though. I have about.
+989: 
+990: Three or. Four tables.
+991: 
+992: Like my life right now. You should be able to, like, let's say, candles.
+993: 
+994: Let's see if that works. I think I have to use this one canvas.
+995: 
+996: Uh, it's a bit complicated. Okay, so let's see. I think I can do a view a student and so you should see.
+997: 
+998: It. Okay. No problem.
+999: 
+1000: Could you upload problems at one. Yeah. Where was that? Yeah.
+1001: 
+1002: Well there is always an overview. Yeah.
+1003: 
+1004: So when I think about it.
+1005: 
+1006: So I'm neutral cameras also. But I thought here was the chance where you could actually submit something.
+1007: 
+1008: Yeah. When I.
+1009: 
+1010: When. I.
+1011: 
+1012: Okay, let's do that. All right. Let's continue.
+1013: 
+1014: So we just learned about this figure telling us that actually the training alone is not a good way.
+1015: 
+1016: Minimising the training error is not a good idea when you're trying to determine the complexity of a prediction function.
+1017: 
+1018: If you use the training error, you will always choose the most complicated model. So the actual question is what then?
+1019: 
+1020: What should we do instead? And the simplest answer is that what we call a sample split.
+1021: 
+1022: The sample split. Think about the case of one nearest neighbours.
+1023: 
+1024: Why is the training error zero?
+1025: 
+1026: Well, whenever you make a prediction, you look for the closest point in the dataset and if you evaluate the training error,
+1027: 
+1028: you go over the numbers in the data set. Okay, so the values of an error the x is in the dataset.
+1029: 
+1030: So let's say you look at x1. Once we close this data point in that in the dataset true x1 is x1.
+1031: 
+1032: But it's kind of weird that we use the same x1 both for prediction, both for training and for testing.
+1033: 
+1034: Okay, so here because data point is always itself.
+1035: 
+1036: So we could break this in the following way. We maybe we choose the first n estimation ones for estimation and then we use the end.
+1037: 
+1038: Okay. Well the second half of the sample for evaluating.
+1039: 
+1040: Okay. So how does that look like Here the test error is approximated like this.
+1041: 
+1042: You take the average all of the points in this estimation in this testing sample okay.
+1043: 
+1044: But the F itself you only look at observations which are in the training sample okay.
+1045: 
+1046: So a simple example would be you split the data half half.
+1047: 
+1048: The first half is for training. The second half is for testing. Okay.
+1049: 
+1050: And you can do this for classification and for regression. There is no difference. Okay.
+1051: 
+1052: So this is in sum this in some way breaks this double appearance of X1,
+1053: 
+1054: both as the test point and as a data point, which informs what our prediction is at the test point.
+1055: 
+1056: That's the idea of data split or sample split.
+1057: 
+1058: So if we assume the data i.i.d. and we use sample splitting.
+1059: 
+1060: Then the two are independent, right? So there's no dependence between test and training sample.
+1061: 
+1062: In particular the noise is independent. And that is exactly what goes wrong for k nearest neighbours or for one nearest neighbours right.
+1063: 
+1064: So when you choose one nearest neighbours the training sample of a test sample if you use no samples are the same.
+1065: 
+1066: And so the noise is point in the same direction. Okay, so actually the test sample is unbiased.
+1067: 
+1068: Or using this test test. This test error where you use some part of the data is an unbiased estimate.
+1069: 
+1070: Okay. And the important use is as opposed to the generalisation gap which just grew
+1071: 
+1072: and grew and grew and grew as the prediction function became more complex.
+1073: 
+1074: There's no such problem that we have. For the sample split. So that's a great way of choosing tuning parameters.
+1075: 
+1076: So. There's only one problem maybe.
+1077: 
+1078: And that is once we've used the test sample.
+1079: 
+1080: For choosing the complexity we have now also used the data.
+1081: 
+1082: In the test sample for choosing the um the complexity parameter.
+1083: 
+1084: Okay. So in this case we cannot use the test sample to estimate the test error anymore after the fact.
+1085: 
+1086: Okay. So sometimes we care about an uncontaminated estimate of a test error.
+1087: 
+1088: Quantifying uncertainty. Right. So you predict the power plant does not explode.
+1089: 
+1090: But how likely? How sure are you that the power plant does not explode?
+1091: 
+1092: That's what we're trying to quantify uncertainties about and try not to care about that.
+1093: 
+1094: Okay. That's important for academic research, but it's important for industry research.
+1095: 
+1096: Um, in the job, you may or may not care.
+1097: 
+1098: Okay. We have some. Thoughts about this.
+1099: 
+1100: Has anyone ever participated in a machine learning challenge, a Kaggle or something like that?
+1101: 
+1102: Yeah. And how was the data like what happened there?
+1103: 
+1104: What was the challenge? Can you explain what it is? Maybe it was like a pastoral image challenge where you're trying to, like, locate, um, like, uh,
+1105: 
+1106: where you're trying to look at spectra data and you're trying to see, like, what elements are contained in the atmospheric lens.
+1107: 
+1108: Right. So it was in like a special format. It was like. ask well, what was like you specifically for this astro spectrum?
+1109: 
+1110: Right. Right, right. So visually, um, so you had images.
+1111: 
+1112: Right. So these were the X's, and the Y's were for some patterns. We know what's in the, uh, what's their word, uh, like atmosphere.
+1113: 
+1114: Atmosphere. Right. So sometimes we know these are our training sample.
+1115: 
+1116: Now. You were given a data set, right, to participate in this challenge.
+1117: 
+1118: And then how was it evaluated? Uh, it was like a I think it was compared to a pi tree data set that they already had.
+1119: 
+1120: So they already had, like, a algorithm that determines it.
+1121: 
+1122: Uh, so you had to get as close as possible to that algorithm. Okay.
+1123: 
+1124: Okay. So the classic way it's done, it's a holdout sample.
+1125: 
+1126: They have a bunch of planets for which they don't give you any data, but they have some measurements from them,
+1127: 
+1128: And then they apply your prediction algorithm to, um, to those planets.
+1129: 
+1130: Okay. So a classic example would be the Netflix challenge where people were trying to predict for a bunch of people,
+1131: 
+1132: what is the next movie they would like to watch? Right.
+1133: 
+1134: And when you're giving, you're given the viewing history of a million people.
+1135: 
+1136: That's what it's given to you. And you try to make predictions.
+1137: 
+1138: But if a performance measure was just a training error, everybody would go and say, well, the one nearest neighbour, I win.
+1139: 
+1140: Right. So they keep a test sample to the side that they don't share with the participants of a competition.
+1141: 
+1142: And in that they will evaluate the performance.
+1143: 
+1144: Okay. So that's the free fall sample split.
+1145: 
+1146: Okay. So how does the free fall sample split look like. You want to Select tuning parameters.
+1147: 
+1148: You want to quantify the test error okay.
+1149: 
+1150: So with a simple step you can do one or the other but you can do both.
+1151: 
+1152: So what do we want to do. Both. Well when we split the sample twice on one part of the data we estimate the model.
+1153: 
+1154: Given the complexity as a training sample. The second part of the model, we choose that to choose for the complexity.
+1155: 
+1156: We choose the complexity of a regression function.
+1157: 
+1158: That is what we call the validation sample or choosing the complexity is called validating the model.
+1159: 
+1160: Okay. So and then the third part is the part we never touch.
+1161: 
+1162: We only touch it at the very end once we have committed to the model. And that is the test sample that we use to quantify the uncertainty.
+1163: 
+1164: So this is sort of applied way of doing the three steps of statistical inference okay.
+1165: 
+1166: We need step two and three because we have already done step one. We have indication since last week.
+1167: 
+1168: Okay now. What's a free fold?
+1169: 
+1170: How do we do it? Okay, so how do we actually split it? What are the numbers?
+1171: 
+1172: So here is something that you find in old textbooks or as you read for example, the element of statistical learning.
+1173: 
+1174: Right. That was a textbook that came out, I think, in 2006, or at least I think when I was a student.
+1175: 
+1176: That's the version we were using for some, some chapters.
+1177: 
+1178: We were reading them for machine learning and that the the recommendation was 50% training sample, 25% validation sample and 25% test sample.
+1179: 
+1180: These were the recommendations at the time. That was before the deep learning revolution when the models became really complicated.
+1181: 
+1182: Today, if you ask OpenAI and all these places.
+1183: 
+1184: Right. So what What are the typical fits.
+1185: 
+1186: And we'll see is sort of a paper on this in second, because the models are now enormously large and need enormous amounts of data.
+1187: 
+1188: We use most of our data for training. A little bit of it we use for validation and then a tiny fraction of it for testing.
+1189: 
+1190: Okay. So we'll see an example later today I'll show you a bunch of snapshots from the paper that started the deep learning revolution.
+1191: 
+1192: Okay. Now some people don't like sample splitting. Sampling is very nice.
+1193: 
+1194: It's very easy and it's a good default way of doing it.
+1195: 
+1196: But maybe it's not the best thing.
+1197: 
+1198: Okay, so historically there was this criticism, maybe the validation sample back in the in the times when the recommendation was 50, 25, 25.
+1199: 
+1200: Right. You squeeze everything out of the training sample. But that's only half the data.
+1201: 
+1202: Okay. Fair enough. Maybe you need 25 data for testing, but do you need 25 for validation?
+1203: 
+1204: So choosing the complexity. So people took issue with this.
+1205: 
+1206: And so they came up with the following method. They wanted to use the validation sample also in the training process.
+1207: 
+1208: But. You also don't want to fall into the trap of choosing just for a more complicated model.
+1209: 
+1210: Always. Because um, you're always concentrating on misleading.
+1211: 
+1212: So here's how this is done. You split the data into k folds.
+1213: 
+1214: Okay, I have a different k here. So we don't confuse it with k from k nearest neighbours.
+1215: 
+1216: So k folds blah blah blah. Uh then you loop over the folds for every value of k you leave out the cave fold okay.
+1217: 
+1218: For example, k is equal to two. You use the first. The third, the fourth, and so on for training.
+1219: 
+1220: But you leave out the second one and you use the second one for validation.
+1221: 
+1222: And that idea gives you one. This is called cross-validation cross-validation loss per observation.
+1223: 
+1224: You then average that over the observations to get what we call the cross-validation loss.
+1225: 
+1226: So here's how this looks in an application. Here we have four fold cross-validation.
+1227: 
+1228: The data are split into a big chunk that we use for training and validation, and a small chunk for testing that we never touch until the very end.
+1229: 
+1230: So the training data we split into four folds okay.
+1231: 
+1232: And in the first case we train the model unfold two, three and four.
+1233: 
+1234: And then we compute the test error on Ford one. Right.
+1235: 
+1236: That's a sample split. But now the idea is we do it again training the model on Ford one three.
+1237: 
+1238: And for keeping fold two as a test error or as a as a whole or sample to get an estimate of a test error okay.
+1239: 
+1240: And every data point is once used as a translation fold.
+1241: 
+1242: And so we can take the average of all of these numbers. Okay. So here is the um.
+1243: 
+1244: The algorithm which is uh sorry. You can find it like this in chapter five of Deep Learning.
+1245: 
+1246: I should have a reference actually. Here. Sorry. So that's the algorithm from chapter five in deep learning.
+1247: 
+1248: So. Let us do Kenya's neighbours regression.
+1249: 
+1250: Here are a bunch of data points I want you to compute the five fold cross-validation error.
+1251: 
+1252: Okay. We'll have five groups this time. Your group one.
+1253: 
+1254: Everybody here is group two. That's group three. Group four and group five.
+1255: 
+1256: Okay. Group K we'll use the cave data point as the validation fold.
+1257: 
+1258: Okay. So I want you each to produce an estimate of the training error of a test error using cross-validation.
+1259: 
+1260: If you have any questions, raise your hand. Okay. 12345.
+1261: 
+1262: I'm a squared loss. Yes.
+1263: 
+1264: I'm going to. Do.
+1265: 
+1266: This for. Everyone.
+1267: 
+1268: Yeah. No. Worries.
+1269: 
+1270: So everything's good. It's a way of life. It's really not a specific task.
+1271: 
+1272: That's why we can be. Open for hours without losing.
+1273: 
+1274: All right. Group one.
+1275: 
+1276: What do we have? Let's do with some of the crowd of group one.
+1277: 
+1278: Okay. What's your cross-validation error? Estimate using the first observation as a hold of sample one, two, three.
+1279: 
+1280: Exactly. Could you explain? That for two?
+1281: 
+1282: Pretty well. For one. Zero is the first two.
+1283: 
+1284: Exactly. So that's the key. Mind exercise. We imagine this is our training sample.
+1285: 
+1286: Data point one is not even there. Now to make a prediction, we have to look for the closest data point to the left.
+1287: 
+1288: Our data point. The closest data point to the left. Our data point is data point.
+1289: 
+1290: This data one data point that has a y value of zero, sorry y value of one.
+1291: 
+1292: But our data point here is a y value. Sorry. So this is a y value of zero.
+1293: 
+1294: But this has a y value of one. Sorry. So the difference is one squared loss one squared is one.
+1295: 
+1296: So exactly. Now let's do group two.
+1297: 
+1298: What is your cross-validation sample estimate for the second iteration.
+1299: 
+1300: 123. Yes. Okay.
+1301: 
+1302: Excellent. Let's do it quickly. So which one is the closest data point to the left out point.
+1303: 
+1304: The first one. Right. Okay. Group three.
+1305: 
+1306: What is your cross-validation error estimate? One. Two.
+1307: 
+1308: Three. Sorry.
+1309: 
+1310: Nine. Nine. How do you get that? Uh, five.
+1311: 
+1312: Minus two. How do you get five? So you leave this point.
+1313: 
+1314: Data point R right. And now you try to find the closest data point to this data point.
+1315: 
+1316: Which one is that? So here the distance is free.
+1317: 
+1318: Here the distance is two. It's actually we would use two.
+1319: 
+1320: Sorry. Okay. Now the prediction would be zero.
+1321: 
+1322: But our y value is two. So the difference is true.
+1323: 
+1324: We square that because it's squared loss we get four. Okay. All right.
+1325: 
+1326: Now group four what is your error estimate.
+1327: 
+1328: 1239. How do you get that. Three squared.
+1329: 
+1330: Nine. And finally group 516. Right.
+1331: 
+1332: You leave this one out. That's your best prediction. Difference is four.
+1333: 
+1334: Four squared is 16. Okay. Now we take the average of a five numbers that you've all computed.
+1335: 
+1336: That is our cross-validation our five fold cross-validation error for one nearest neighbour.
+1337: 
+1338: You can do the same thing for free, nearest neighbour and so on and so forth. Any questions?
+1339: 
+1340: Okay, now I know. So here's the bias variance trade off.
+1341: 
+1342: The bias variance trade off is for nonparametric regression. What is nonparametric regression.
+1343: 
+1344: We're trying to predict a continuous label.
+1345: 
+1346: And we have a view that maybe we have some predictors x okay some features.
+1347: 
+1348: And then there's an additive noise okay. Additive noise here is the you somehow my pointer doesn't work right.
+1349: 
+1350: Okay I'm here. This is where you. Now imagine that the conditional expectation of the error given the x's is zero,
+1351: 
+1352: and that the conditional expectation of the errors squared given x is sigma squared.
+1353: 
+1354: Now imagine we have some estimate f hat. That's our prediction function.
+1355: 
+1356: We're interested in the performance of f hat on an unseen data point x y star user.
+1357: 
+1358: Okay that's the data point that we have not used.
+1359: 
+1360: Then it turns out the mean squared error can be split into three parts, which we call bias, variance and irreducible error.
+1361: 
+1362: Mean squared error. That's the thing we care about. It is the bias okay.
+1363: 
+1364: That's the difference between the conditional expectation of f hat and the true f as a bias.
+1365: 
+1366: The second part here is what we call the variance okay. Variance is usually the expectation of number minus expectation squared.
+1367: 
+1368: That's exactly what we have here. Yeah. That's the variance.
+1369: 
+1370: And then we have the irreducible error. Irreducible error means it doesn't matter I don't care what prediction function you use,
+1371: 
+1372: how smart you are, what data set you draw, how big the computation power is.
+1373: 
+1374: You will never improve the mean squared error over sigma squared.
+1375: 
+1376: It's a fundamental fact of life. As soon as there is noise in the data.
+1377: 
+1378: Your predictions will not always match the labels, right?
+1379: 
+1380: And that is a good thing. It should not always match the labels, right.
+1381: 
+1382: Just like we saw with the microwave gang, maybe we don't want to fit everything in the data.
+1383: 
+1384: Some features of the data are just noise. What we want to fit is the real structure of the data.
+1385: 
+1386: This is the structure. This is the systematic part f of x.
+1387: 
+1388: And this is the noise. You as just noise. We want to learn about the structure so it can be so.
+1389: 
+1390: For example if x is how much you study for machine learning and y is your outcome your grade.
+1391: 
+1392: It can be that there's a person who studies less but gets a better grade.
+1393: 
+1394: That's possible. And that would be most likely noise.
+1395: 
+1396: So maybe that person is um has a particular ability, but whatever.
+1397: 
+1398: Or maybe we're just lucky. And the person studied more didn't sleep well the night before the exam or whatever.
+1399: 
+1400: Okay, so there would be noise, but on average, I can tell you the people who study more will get a better grade.
+1401: 
+1402: All right. And you can plot the bias variance error bias variance decomposition.
+1403: 
+1404: And it looks just like the figure we had before.
+1405: 
+1406: Okay. Where the mean squared error is the sum of bias, which goes down as complexity increases and variance which goes up and up and up.
+1407: 
+1408: And the optimal complexity is actually something that trades off of that minimises the sum of its true plastic irreducible error.
+1409: 
+1410: But regardless of error is a constant. So it doesn't matter. Okay. So this is the optimal complexity.
+1411: 
+1412: Any questions about this. In the appendix I'll compute for you what is the bias and what is the variance of OLS.
+1413: 
+1414: If I was interested here's another example of a bias variance trade off.
+1415: 
+1416: High bias low variance. Meaning you always you're kind of far away from the centre.
+1417: 
+1418: But low variance means that you're like, this is kind of like a dartboard. You throw your darts and the darts there, one on top of each other.
+1419: 
+1420: You know, all you have to do is essentially to keep flowing exactly the way you flow.
+1421: 
+1422: Bend your knees a little bit to get lower and turn a little bit to the right.
+1423: 
+1424: And then you keep flowing exactly the right way. That is what we would call high bias.
+1425: 
+1426: Low variance. This is high bias. High variance. Okay.
+1427: 
+1428: You're far away an average. And there's a little spread. That's high bias high variance low bias low variance.
+1429: 
+1430: That would be the the top players right.
+1431: 
+1432: They flow exactly where it should be flown. And they have a very little spread vertical spread in there.
+1433: 
+1434: That's low bias low variance. That's the best case scenario.
+1435: 
+1436: And then this would be sort of an amateur player who flows correctly on average but has a bit of a spread in there.
+1437: 
+1438: Okay. So that's a bias variance trade off in a that's kind of.
+1439: 
+1440: Example. Okay. Good.
+1441: 
+1442: Now I want to talk about a couple of connections. The first one is to econometrics.
+1443: 
+1444: That's what I already talked through. Okay, so in econometrics you never hear about training error versus test error.
+1445: 
+1446: Why is that? Actually there's one exception.
+1447: 
+1448: But I don't think you studied much. So I'm going to skip that. So why do you not.
+1449: 
+1450: Look at the difference. Well it's because you don't have to determine the complexity of a regression line.
+1451: 
+1452: It just doesn't happen. You take the XS as given and assume you have a large number observations, which is much larger than the number of, um, XS.
+1453: 
+1454: Okay. Here in this book, you can read about what happens with OLS when the number of XS increases.
+1455: 
+1456: Okay, so here you have a limited complexity and their generalisation gap is very small.
+1457: 
+1458: We on the very left of the figure for econometrics okay.
+1459: 
+1460: So we look at regression again in week five. But for now I'm going to talk about finance.
+1461: 
+1462: Since most of you care about anywhere in finance, there are a bunch of applications for machine learning.
+1463: 
+1464: One of them is stock price prediction. Okay classic problem if you know the stock will rise, you buy it.
+1465: 
+1466: If you know the stock will fall, you sell it or you buy it option whatever.
+1467: 
+1468: Now. It's very easy for the closing price on a given day to predict price movements during the day, right?
+1469: 
+1470: So if I tell you at 6 p.m. okay, so the starting price is $100 or £100 and the closing price is 105,
+1471: 
+1472: then you can probably guess that between now and 2 p.m. there will probably be a rise.
+1473: 
+1474: Okay, that would be very useful information. But the problem is when you have to make the choice.
+1475: 
+1476: Do I buy or not the stock? You don't have a closing price yet.
+1477: 
+1478: You don't have a time machine that tells you what's the closing price at 6 p.m.. And now you can make a choice at 9 a.m..
+1479: 
+1480: Based on what happens many hours later. Okay, so that would be an error that you could catch because if you're trying to.
+1481: 
+1482: So it can be that your dataset looks like this, that you see closing price, opening price and so on.
+1483: 
+1484: And you can use the closing price to predict something that happens in the day. But we need to deploy that model.
+1485: 
+1486: You figure out, oh, actually I don't know what X to put in my prediction function because I don't have a closing price.
+1487: 
+1488: And in fact, that was the entire problem. Why? What is the big problem?
+1489: 
+1490: So maybe you'll notice that it's a stupid idea, but there's several things that come very close to it and that are a bit more subtle.
+1491: 
+1492: One of them is very common is to use macroeconomic variables for prediction.
+1493: 
+1494: Okay. These are classical predictors inflation um unemployment statistics.
+1495: 
+1496: Output and so on. So these are macroeconomic variables.
+1497: 
+1498: They're usually published by a certain federal bureau.
+1499: 
+1500: Okay. So for example Bureau of Labour Statistics publishes unemployment statistics every month.
+1501: 
+1502: But so they would tell you at the end of September what's our guess for the unemployment increase or decrease in September.
+1503: 
+1504: But in the following months they get better and better data and revise their estimate.
+1505: 
+1506: If you download the data, there's one number that will tell you this is unemployment in September.
+1507: 
+1508: But that data actually depended on data that was collected much, much later, over month later.
+1509: 
+1510: Okay, so that's a typical case where you use that data to predict stock prices in October.
+1511: 
+1512: But actually you've already used data from October okay.
+1513: 
+1514: And when you deploy that prediction algorithm, you have to use the initial guesses as a possible revise guesses.
+1515: 
+1516: And you cannot. It will not work as well as you think.
+1517: 
+1518: So this is called um. Data leakage or lookahead bias.
+1519: 
+1520: So you're overconfident in your stock price prediction because in your predictors you've already used future variables.
+1521: 
+1522: Okay. There's another example of this which we call survivorship bias.
+1523: 
+1524: Imagine the worst army in the world.
+1525: 
+1526: Okay, so really horrible commanders. They are engaged in. Terrible wars.
+1527: 
+1528: Okay, I don't I'm not going to say which one is the worst. I don't even know. But now that is the worst army.
+1529: 
+1530: They have high death rates and all. Now imagine you have a survey among the soldiers and you ask them, are you alive?
+1531: 
+1532: Yeah. There's a 100% response rate. Yes. I'm alive.
+1533: 
+1534: But this is not a good prediction for how many of us will be alive after the next whatever encounter, right.
+1535: 
+1536: Because of what we call survivorship bias. You only get to ask the soldiers who are still alive.
+1537: 
+1538: And this happens in stock price prediction. Two certain companies will fail today.
+1539: 
+1540: You cannot buy Lehman Brothers stock or you cannot get an incumbent on Lehman Brothers because they failed.
+1541: 
+1542: You cannot get by Wirecard because they've failed. There's a bunch of companies who are no longer there.
+1543: 
+1544: And a very common problem is you predict prices for stocks that are still there.
+1545: 
+1546: Right. But that is essentially survivorship bias. Your guess is that these prices will rise.
+1547: 
+1548: And that will look good in your data because you select it on the prices that have risen.
+1549: 
+1550: Okay. To be a member of SB 500 you need to have a certain amount of valuation.
+1551: 
+1552: If I start a tiny corporation and I sell these stocks that I get from the library downstairs,
+1553: 
+1554: pens that I get from LeBron stairs, I won't have a lot of revenue. And so I'm not gonna be a publicly traded company.
+1555: 
+1556: To be a publicly traded company, you have to have frequent variance on you learn all about it in finance I'm sure.
+1557: 
+1558: Okay. So here's an example of this from I think two years ago, when was it 2025 or last year.
+1559: 
+1560: So. That was why Donald Trump fired the head of the Bureau of Labour Statistics because they revised
+1561: 
+1562: the unemployment statistics for I think they revised them for May or June or something.
+1563: 
+1564: And of course, they were revised down. And so it's just an example of how the data is revised.
+1565: 
+1566: And you have to guard against using data that is revised. Okay.
+1567: 
+1568: Here's an example that's famous in finance. So I'm going to ask you what is it. I removed the label for the blue line.
+1569: 
+1570: Where the finance note. Is it exactly.
+1571: 
+1572: Almost. So I'm sure everything in r l o l TCM Long Term Capital Management.
+1573: 
+1574: LTCM is an abbreviation. Okay, so this is an excellent. Well done. Um, so this is if you had invested in 1994, $1,000 into a, um,
+1575: 
+1576: investment company called Long Term Capital Management, which, um, was on the advisory board.
+1577: 
+1578: They had, uh, um, the people from the Black-Scholes formula.
+1579: 
+1580: Okay. So I think either Black or Scholes and then the other guy who got a Nobel Prize,
+1581: 
+1582: so they had developed a option trading model that you have seen already or will see.
+1583: 
+1584: Have you seen already exposed? Yes. So some people have seen it, but I don't think in classes because there's too few people who are not.
+1585: 
+1586: Um, and it turns out if you use this model.
+1587: 
+1588: In for trading in that data. It worked out well.
+1589: 
+1590: So we figured all right, let's let's actually do these trades. Because if the data looks good okay.
+1591: 
+1592: And in fact it worked out quite well. You could quadruple your money within three years.
+1593: 
+1594: Gave us a pretty high increase. And then what happened here?
+1595: 
+1596: What was the event in that time? Exactly.
+1597: 
+1598: Um, that was the Asian financial crisis.
+1599: 
+1600: Okay, so maybe it's too old. We have too many financial crises in the middle. We're told about new financial crises, um, of the late 90s.
+1601: 
+1602: And, uh, they got margin calls, they were leaking money and so on and so forth,
+1603: 
+1604: where the worry at the time was that there was a collapse of the entire financial system.
+1605: 
+1606: So the United States something, something took over that fund and so on.
+1607: 
+1608: Okay. And in finance, you have all these issues that we have discussed so far, but you have the additional issue.
+1609: 
+1610: Yeah. That um, as you deploy your model.
+1611: 
+1612: So it is sometimes a lot as you imagine, you have a really good prediction algorithm.
+1613: 
+1614: It's not obvious how you should use it. And should you just imagine you can predict that the prices will rise.
+1615: 
+1616: And that's a very high accuracy prediction, right? You can do that. But that will eventually drive prices up.
+1617: 
+1618: So you will influence prices. And if other people know that you know how to predict prices, then they will look at what you're doing.
+1619: 
+1620: Okay. You'll hear about the I'm sure. Have you guys heard the story of, uh, Battle of Waterloo and so on with Rothschild?
+1621: 
+1622: So I'm sure I'm not going to spoil it. So it's a famous story, and I'm close on time.
+1623: 
+1624: Okay. So here's, um, About ChatGPT. Okay, so there's a convention in Springfield on how to be successful.
+1625: 
+1626: Okay. How do you get rich? Here's a successful man who played the lottery, had a select number from 1 to 49 and selected one, two, three, four, five.
+1627: 
+1628: Okay. And everybody copies the numbers. That's an example of overfitting.
+1629: 
+1630: Okay. Playing a lottery on average, is a horrible strategy. And playing the same number as everybody else.
+1631: 
+1632: Also a bad strategy because in the unlikely event that you win, then you have to share your gains.
+1633: 
+1634: But okay, whatever. So these are people who are overfitting the training data.
+1635: 
+1636: So here's a breakthrough paper machine learning image classification.
+1637: 
+1638: It's called the AlexNet because the leading researcher really was Alex here.
+1639: 
+1640: Um, Geoff Hinton is the one who later won the Nobel Prize. So we're not too bad either.
+1641: 
+1642: So here's the training data set for the data set. Okay. So that's from the paper method description.
+1643: 
+1644: It's a data set of 50 million high resolution images belonging to 22,000 categories.
+1645: 
+1646: Okay. They were collected from a web and labelled by human labellers using Amazon Mechanical Amazon
+1647: 
+1648: Mechanical Turk as like a website where you can sign up and you have to answer questions and so on,
+1649: 
+1650: and you get paid for it starting in 2010 as part of blah, blah, blah, blah, blah, blah.
+1651: 
+1652: So there was a competition that was a very important dataset for machine learning.
+1653: 
+1654: Historically, it was unprecedentedly large.
+1655: 
+1656: Okay, um, 15 million pictures and 22,000 categories.
+1657: 
+1658: That's a large dataset. And so here we use a rough subset with a thousand images in each category.
+1659: 
+1660: So in all they were for this challenge 1.2 million training images.
+1661: 
+1662: Five 50,000 validation images and 150,000 testing images.
+1663: 
+1664: Okay, so that's what they used. Image I'm sorry.
+1665: 
+1666: There's another. One.
+1667: 
+1668: So all I want to say here is, um, here we see top one and top five error rates.
+1669: 
+1670: Okay. So, uh, the neural network, 60 million parameters, 650,000 neurones.
+1671: 
+1672: That's about the complexity of a model. That was a model that was much more complex than was existing previously.
+1673: 
+1674: That's why we call this. The paper described the deep learning revolution. Okay.
+1675: 
+1676: And there are certain layers we learned about some of them later this this term and about the others next year.
+1677: 
+1678: If you choose advanced machine learning um non saturation neurones.
+1679: 
+1680: Okay. We learn about that efficient GPU implementation. We learn about that. Um, and here is a regularisation method.
+1681: 
+1682: That's a validation method essentially that we learn about also.
+1683: 
+1684: Um, and so on and so forth. Okay. And then there's a test error and so on.
+1685: 
+1686: So what I want to say here is that already you can read this paper, which is one of the most important papers on machine learning.
+1687: 
+1688: And, you know, most of the words that appear in there. Okay. Sorry. Okay.
+1689: 
+1690: And then here is another example that is trading on multiple GPUs.
+1691: 
+1692: Okay. Some of you guys have Nvidia stickers on their computers. What's Nvidia.
+1693: 
+1694: Can someone explain. Yeah. You have a sticker on your computer.
+1695: 
+1696: Um, they're like a chip for what kind of chips? GPU GPUs.
+1697: 
+1698: Okay. So when I was a teenager and I like to play video games, you needed these GPUs, graphical processing units.
+1699: 
+1700: Okay. Video games are 3D animations, but your screen is 2D.
+1701: 
+1702: So essentially what you have to do is to do a sort of projection to project the two dimensional,
+1703: 
+1704: three dimensional world in a two dimensional space, so that that company was a low value stock because it was only interesting to gamers.
+1705: 
+1706: Okay. And then at some point, it was discovered that GPUs, which were essentially optimised for matrix multiplication.
+1707: 
+1708: Could be used efficiently for training neural networks.
+1709: 
+1710: And we learned about this in this class or a bit better in advanced machine learning to be honest.
+1711: 
+1712: Okay. So but now let's go back.
+1713: 
+1714: We do full circle. We're going back to K nearest neighbours. And we learn something that's very surprising.
+1715: 
+1716: Imagine you said k to infinity. So imagine you have a bigger and better data set.
+1717: 
+1718: And you send k to infinity. But so slowly that k divided by m goes to zero.
+1719: 
+1720: So you have an increasing data set And you choose k.
+1721: 
+1722: Like root n for example. And then root n divided by zero. And then turns out that k nearest neighbours converges to the base classifier.
+1723: 
+1724: The base classifier is the best predictor or the base best classifier.
+1725: 
+1726: That's what we learned last week. So we can we can actually can use neighbours in some way solves the classification problem.
+1727: 
+1728: Now that's only true asymptotically okay.
+1729: 
+1730: As n grows and so on. And it's not clear there's a lot of choices of k.
+1731: 
+1732: So but k divided by n goes to zero. But in real life you don't have a sequence of data sets.
+1733: 
+1734: You have a single data set. You don't have you know, first data set with 1010 thousand then 100,000.
+1735: 
+1736: Apologies. In real life, you have one data set. Okay, so maybe you want to do something simpler.
+1737: 
+1738: Maybe you want to do one nearest neighbours because that's what always works.
+1739: 
+1740: Then here's a result due to code and hard,
+1741: 
+1742: which tells you that actually the prediction of A01 loss of one nearest neighbour is at most two times as large as the best prediction loss.
+1743: 
+1744: So all you can ever help to do if you're into classification is to improve one nearest neighbour over a factor of 250%.
+1745: 
+1746: There's not. Not so much right? Imagine the best car in the world.
+1747: 
+1748: Amazing car. And now you have a car that's half as good. But it's already much better than no car.
+1749: 
+1750: Okay, so maybe one of your neighbours came.
+1751: 
+1752: Your neighbour is actually an amazing machine learning algorithm. What can possibly go wrong with it?
+1753: 
+1754: Okay, so we've seen examples when it performs poorly. And again this is an asymptotic result in finite data sets.
+1755: 
+1756: K nearest neighbour does have issues. And what is that issue. It's the curse of dimensionality.
+1757: 
+1758: K nearest neighbours. But it works well. Depends on the proximity of neighbours.
+1759: 
+1760: So for example you're trying to complete a prompt and.
+1761: 
+1762: It turns out that um, the prompt that you write okay, it's very unlikely to be written exactly like that by somebody else.
+1763: 
+1764: So there's nothing in the test set that is very close. So.
+1765: 
+1766: The closest thing in the data that will tell you what the next word, the letter, or whatever token should be, is maybe quite far away.
+1767: 
+1768: So that's called the curse of dimensionality. And you don't see that in a theory because it's asymptotic and it keeps p fixed.
+1769: 
+1770: But here's an illustration. Okay.
+1771: 
+1772: That is the number of close neighbours where close is defined by the maximum distance.
+1773: 
+1774: Okay. You want that every x between your training and your test sample are within 0.3 from one another.
+1775: 
+1776: And this is on the problem set. So you generate this plot yourself.
+1777: 
+1778: And it turns out if you are in one dimension, the number of close neighbours for a fixed sample size is quite large.
+1779: 
+1780: Okay, this is a logarithmic scale, but as you increase the dimension, the number of neighbours drops and drops and drops and drops and drops.
+1781: 
+1782: Here's 1000. Here we have lucky again, but it's very unlikely okay, that you get a neighbour.
+1783: 
+1784: So here's a similar example from the deep learning book.
+1785: 
+1786: If you want the same kind of size in a univariate, um, if you only have one x, you're good enough with ten boxes, okay.
+1787: 
+1788: Each of which has length 0.1. If you are on a grid, you need ten times ten.
+1789: 
+1790: That's much more. And that's 100. If you if you're in a three dimensional space, suddenly there are a thousand boxes for the same kind of precision.
+1791: 
+1792: Okay, so. This is sort of the example of y nearest neighbours does not work in higher dimensions.
+1793: 
+1794: And the truth of matter is machine learning is most concerned with high dimensional data.
+1795: 
+1796: So text data, image data is very high dimensional. And we want methods that use high dimensional data.
+1797: 

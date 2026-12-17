@@ -1,0 +1,197 @@
+{
+  "block_count": 19,
+  "original_source_bytes_available": false,
+  "supplied_code_executed": false,
+  "blocks": [
+    {
+      "id": "PS4-S1-p2",
+      "text": "import numpy as np\nimport matplotlib.pyplot as plt\n\n# Define function and derivative\ndef f(x): return 0.5*(x - 2)**2 + 3\ndef fp(x): return x - 2\n\n# Plot f and f’ on [0,4]\nxs = np.linspace(0, 4, 400)\nplt.figure(figsize=(7,4))\nplt.plot(xs, f(xs), label=’f(x)’)\nplt.plot(xs, fp(xs), label=\"f’(x)\")\nplt.scatter([2], [f(2)], color=’red’, marker=’o’)\nplt.legend(); plt.grid(alpha=0.3); plt.show()\n\n# Gradient descent setup\nalpha = 0.01\nn_steps = 10000\nx0 = 3.0\n",
+      "source": "source/tutorials/2026-11-05_05/PS4_sol.pdf",
+      "physical_pages": [
+        2
+      ],
+      "sha256": "5bc0fdcc6c9be424d22020517b565c45752dafacaa0bbbcbf29fd8df4656da24",
+      "representation": "exact printable text; PDF visual whitespace reconstructed, no original source bytes available"
+    },
+    {
+      "id": "PS4-S1-p3",
+      "text": "xs_gd = np.empty(n_steps + 1)\nxs_gd[0] = x0\nfor k in range(n_steps):\n    xs_gd[k + 1] = xs_gd[k] - alpha * fp(xs_gd[k])\n\nx_final = xs_gd[-1]\nprint(f\"x_final = {x_final}\")\nprint(f\"f(x_final) = {f(x_final)}\")\n\n# Plot all iterates (hollow circles)\nplt.figure(figsize=(7,4))\nplt.plot(xs, f(xs), label=’f(x)’)\nplt.scatter(xs_gd, f(xs_gd),\n            facecolors=’none’, edgecolors=’blue’, s=30,\n            label=’gradient descent iterates’)\nplt.xlabel(’x’)\nplt.ylabel(’f(x)’)\nplt.title(’Gradient descent trajectory (all iterates)’)\nplt.legend(); plt.grid(alpha=0.3)\nplt.show()\n",
+      "source": "source/tutorials/2026-11-05_05/PS4_sol.pdf",
+      "physical_pages": [
+        3
+      ],
+      "sha256": "bfb12e52dc33e972a34e70241520917949be76ac1f410e63d067d395381ea020",
+      "representation": "exact printable text; PDF visual whitespace reconstructed, no original source bytes available"
+    },
+    {
+      "id": "PS4-S2-p5",
+      "text": "import numpy as np\nimport matplotlib.pyplot as plt\nimport time\n\n\ndef ols_closed_form(X, Y):\n    return np.linalg.solve(X.T@X, X.T@Y)\n\n\ndef obj(X, Y, b):\n    r = Y - X@b\n    return float(r.T@r/X.shape[1])\n\n\ndef grad(X, Y, b):\n    return 2*(X.T@(X@b - Y))/X.shape[1]\n\n\ndef hess(X, Y=None, b=None):\n    return 2*(X.T@X)/X.shape[1]\n\n\ndef generate_data(n, p):\n    rng = np.random.default_rng(0)\n    X = rng.random((n, p))\n    beta_true = np.arange(1, p+1, dtype=float)\n    U = rng.normal(size=(n,))\n    Y = X@beta_true + U\n    return X, Y\n",
+      "source": "source/tutorials/2026-11-05_05/PS4_sol.pdf",
+      "physical_pages": [
+        5
+      ],
+      "sha256": "64e888b8c3b4e641d55099c674d37833f195e6ddde40dbb46635a9ec5644cabf",
+      "representation": "exact printable text; PDF visual whitespace reconstructed, no original source bytes available"
+    },
+    {
+      "id": "PS4-S2-p6",
+      "text": "def gradient_descent_OLS(X, Y, beta_0=None, alpha=0.01):\n    if beta_0 is None:\n        beta_0 = np.zeros(X.shape[1])\n\n    beta_star = ols_closed_form(X, Y)\n    b = beta_0\n    max_iters = 10000          # overallocate memory\n    objs_gd = np.zeros(max_iters + 1)\n    objs_gd[0] = obj(X, Y, b)\n    it_gd = 0\n    t0 = time.perf_counter()\n\n    while np.linalg.norm(b - beta_star) > 1e-2 and it_gd < max_iters:\n        g = grad(X, Y, b)\n        b = b - alpha * g\n        it_gd += 1\n        objs_gd[it_gd] = obj(X, Y, b)\n\n    t_gd = time.perf_counter() - t0\n    objs_gd = objs_gd[:it_gd+1] # trim unused space\n    return b, objs_gd, it_gd, t_gd\n\n\ndef Newton_Rhapson_OLS(X, Y, beta_0=None, alpha=0.01):\n    if beta_0 is None:\n        beta_0 = np.zeros(X.shape[1])\n    b = beta_0\n    H = hess(X)\n    max_iters = 10000          # overallocate memory\n    objs_newton = np.zeros(max_iters + 1)\n    objs_newton[0] = obj(X, Y, b)\n    beta_star = ols_closed_form(X, Y)\n    it_newton = 0\n    t0 = time.perf_counter()\n    while np.linalg.norm(b - beta_star) > 1e-2 and it_newton < 10:\n        g = grad(X, Y, b)\n        delta = np.linalg.solve(H, g)\n        b = b - delta\n        it_newton += 1\n        objs_newton[it_newton] = obj(X, Y, b)\n\n    t_newton = time.perf_counter() - t0\n    objs_newton = objs_newton[:it_newton+1] # trim unused space\n    return b, objs_newton, it_newton, t_newton\n",
+      "source": "source/tutorials/2026-11-05_05/PS4_sol.pdf",
+      "physical_pages": [
+        6
+      ],
+      "sha256": "93fbdae8d44265f1b3cb34a45272f65f300e54bf64b9223be9cbac667d417bd2",
+      "representation": "exact printable text; PDF visual whitespace reconstructed, no original source bytes available"
+    },
+    {
+      "id": "PS4-S2-p7",
+      "text": "def main(n, p, make_plot=False):\n    X, Y = generate_data(n, p)\n    b_gd, objs_gd, it_gd, t_gd = gradient_descent_OLS(X, Y)\n    b_newton, objs_newton, it_newton, t_newton = Newton_Rhapson_OLS(X, Y)\n    beta_star = ols_closed_form(X, Y)\n    print(\"GD iterations:\", it_gd, \"time(s):\", t_gd)\n    print(\"Newton iterations:\", it_newton, \"time(s):\", t_newton)\n    print(\"||beta_gd - beta*||:\", np.linalg.norm(b_gd - beta_star))\n    print(\"||beta_newton - beta*||:\", np.linalg.norm(b_newton - beta_star))\n\n    if make_plot:\n        plt.figure()\n        plt.plot(objs_gd, label=’Gradient Descent’)\n        plt.plot(objs_newton, marker=’o’, label=’Newton’)\n        plt.yscale(’log’)\n        plt.xlabel(’Iteration’)\n        plt.ylabel(’Objective f(beta)’)\n        plt.legend()\n        plt.tight_layout()\n        plt.show()\n\n\n# main part of the question\nmain(50, 5, True)\n\n# trying some other parameters\npairs = [(100, 5), (50, 20), (200, 50)]\nfor (n, p) in pairs:\n    main(n, p)\n",
+      "source": "source/tutorials/2026-11-05_05/PS4_sol.pdf",
+      "physical_pages": [
+        7
+      ],
+      "sha256": "601f5a22640434ddd54dc58b9665c01f76dd0313634e72599e4d5558d3d59c18",
+      "representation": "exact printable text; PDF visual whitespace reconstructed, no original source bytes available"
+    },
+    {
+      "id": "CLASS-p1-context",
+      "text": "def ols_closed_form(X, Y):\n    return np.linalg.solve(X.T@X, X.T@Y)\n\ndef obj(X, Y, b):\n    r = Y - X@b\n    return float(r.T@r/X.shape[1])\n\ndef grad(X, Y, b):\n    return 2*(X.T@(X@b - Y))/X.shape[1]\n\ndef hess(X, Y=None, b=None):\n    return 2*(X.T@X)/X.shape[1]\n",
+      "source": "source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf",
+      "physical_pages": [
+        1
+      ],
+      "sha256": "84869dfba88aa28792963cd5c6970a07f669ae46e5e5cd9d0887cd974dba1a8e",
+      "representation": "exact printable text; PDF visual whitespace reconstructed, no original source bytes available"
+    },
+    {
+      "id": "CLASS-p2-line",
+      "text": "rng = np.random.default_rng(0)\n",
+      "source": "source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf",
+      "physical_pages": [
+        2
+      ],
+      "sha256": "cba34d67466bd704c8c5f041cf01157f3e3bbe24659a0c44709dfc5729936130",
+      "representation": "exact printable text; PDF visual whitespace reconstructed, no original source bytes available"
+    },
+    {
+      "id": "CLASS-p3-context",
+      "text": "def generate_data(n, p):\n    rng = np.random.default_rng(0)\n    X = rng.random((n, p))\n    beta_true = np.arange(1, p+1, dtype=float)\n    U = rng.normal(size=(n,))\n    Y = X@beta_true + U\n    return X, Y\n",
+      "source": "source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf",
+      "physical_pages": [
+        3
+      ],
+      "sha256": "566dfa2c21bafec78fa86bf6259a33b259190586d974947222a35498dc38f30f",
+      "representation": "exact printable text; PDF visual whitespace reconstructed, no original source bytes available"
+    },
+    {
+      "id": "CLASS-p3-line",
+      "text": "X = rng.random((n, p))\n",
+      "source": "source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf",
+      "physical_pages": [
+        3
+      ],
+      "sha256": "9fb04ec136067e3652fa87c78b16adaea420a1e09a98c1a65869c80122e2679c",
+      "representation": "exact printable text; PDF visual whitespace reconstructed, no original source bytes available"
+    },
+    {
+      "id": "CLASS-p4-context",
+      "text": "def generate_data(n, p):\n    rng = np.random.default_rng(0)\n    X = rng.random((n, p))\n    beta_true = np.arange(1, p+1, dtype=float)\n    U = rng.normal(size=(n,))\n    Y = X@beta_true + U\n    return X, Y\n",
+      "source": "source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf",
+      "physical_pages": [
+        4
+      ],
+      "sha256": "566dfa2c21bafec78fa86bf6259a33b259190586d974947222a35498dc38f30f",
+      "representation": "exact printable text; PDF visual whitespace reconstructed, no original source bytes available"
+    },
+    {
+      "id": "CLASS-p4-line",
+      "text": "beta_true = np.arange(1, p+1, dtype=float)\n",
+      "source": "source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf",
+      "physical_pages": [
+        4
+      ],
+      "sha256": "29fdedaee8ccba17a4bf3415153538649ac540d778bda82dcad7466f9cf6a07e",
+      "representation": "exact printable text; PDF visual whitespace reconstructed, no original source bytes available"
+    },
+    {
+      "id": "CLASS-p5-context",
+      "text": "def generate_data(n, p):\n    rng = np.random.default_rng(0)\n    X = rng.random((n, p))\n    beta_true = np.arange(1, p+1, dtype=float)\n    U = rng.normal(size=(n,))\n    Y = X@beta_true + U\n    return X, Y\n",
+      "source": "source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf",
+      "physical_pages": [
+        5
+      ],
+      "sha256": "566dfa2c21bafec78fa86bf6259a33b259190586d974947222a35498dc38f30f",
+      "representation": "exact printable text; PDF visual whitespace reconstructed, no original source bytes available"
+    },
+    {
+      "id": "CLASS-p5-line",
+      "text": "U = rng.normal(size=(n,))\n",
+      "source": "source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf",
+      "physical_pages": [
+        5
+      ],
+      "sha256": "a2ccaaa50a078c40d9975b391c418c80a97a4f0331092b2bb7f2e7837cee6aff",
+      "representation": "exact printable text; PDF visual whitespace reconstructed, no original source bytes available"
+    },
+    {
+      "id": "CLASS-p6-context",
+      "text": "def generate_data(n, p):\n    rng = np.random.default_rng(0)\n    X = rng.random((n, p))\n    beta_true = np.arange(1, p+1, dtype=float)\n    U = rng.normal(size=(n,))\n    Y = X@beta_true + U\n    return X, Y\n",
+      "source": "source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf",
+      "physical_pages": [
+        6
+      ],
+      "sha256": "566dfa2c21bafec78fa86bf6259a33b259190586d974947222a35498dc38f30f",
+      "representation": "exact printable text; PDF visual whitespace reconstructed, no original source bytes available"
+    },
+    {
+      "id": "CLASS-p6-line",
+      "text": "Y = X@beta_true + U\n",
+      "source": "source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf",
+      "physical_pages": [
+        6
+      ],
+      "sha256": "07f86209b88a676ec1ed896ea08f53fd692277586ce1f23886badd16079b8932",
+      "representation": "exact printable text; PDF visual whitespace reconstructed, no original source bytes available"
+    },
+    {
+      "id": "CLASS-p7-code",
+      "text": "def gradient_descent_OLS(X, Y, beta_0=None, alpha=0.01):\n    if beta_0 is None:\n        beta_0 = np.zeros(X.shape[1])\n\n    beta_star = ols_closed_form(X, Y)\n    b = beta_0\n    max_iters = 10000\n    objs_gd = np.zeros(max_iters + 1)\n    objs_gd[0] = obj(X, Y, b)\n    it_gd = 0\n\n    while np.linalg.norm(b - beta_star) > 1e-2 and it_gd < max_iters:\n        g = grad(X, Y, b)\n        b = b - alpha * g\n        it_gd += 1\n        objs_gd[it_gd] = obj(X, Y, b)\n\n    objs_gd = objs_gd[:it_gd+1]\n    return b, objs_gd, it_gd\n",
+      "source": "source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf",
+      "physical_pages": [
+        7
+      ],
+      "sha256": "88836657fcd20bb06e79c9c63cc11218bd819250e42d8ca9ee42d37852c38db9",
+      "representation": "exact printable text; PDF visual whitespace reconstructed, no original source bytes available"
+    },
+    {
+      "id": "CLASS-p8-code",
+      "text": "def gradient_descent_OLS(X, Y, beta_0=None, alpha=0.01):\n    if beta_0 is None:\n        beta_0 = np.zeros(X.shape[1])\n\n    beta_star = ols_closed_form(X, Y)\n    b = beta_0\n    max_iters = 10000\n    objs_gd = np.zeros(max_iters + 1)\n    objs_gd[0] = obj(X, Y, b)\n    it_gd = 0\n\n    while np.linalg.norm(b - beta_star) > 1e-2 and it_gd < max_iters:\n        g = grad(X, Y, b)\n        b = b - alpha * g\n        it_gd += 1\n        objs_gd[it_gd] = obj(X, Y, b)\n\n    objs_gd = objs_gd[:it_gd+1]\n    return b, objs_gd, it_gd\n",
+      "source": "source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf",
+      "physical_pages": [
+        8
+      ],
+      "sha256": "88836657fcd20bb06e79c9c63cc11218bd819250e42d8ca9ee42d37852c38db9",
+      "representation": "exact printable text; PDF visual whitespace reconstructed, no original source bytes available"
+    },
+    {
+      "id": "CLASS-p9-code",
+      "text": "def gradient_descent_OLS(X, Y, beta_0=None, alpha=0.01):\n    if beta_0 is None:\n        beta_0 = np.zeros(X.shape[1])\n\n    beta_star = ols_closed_form(X, Y)\n    b = beta_0\n    max_iters = 10000\n    objs_gd = np.zeros(max_iters + 1)\n    objs_gd[0] = obj(X, Y, b)\n    it_gd = 0\n\n    while np.linalg.norm(b - beta_star) > 1e-2 and it_gd < max_iters:\n        g = grad(X, Y, b)\n        b = b - alpha * g\n        it_gd += 1\n        objs_gd[it_gd] = obj(X, Y, b)\n\n    objs_gd = objs_gd[:it_gd+1]\n    return b, objs_gd, it_gd\n",
+      "source": "source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf",
+      "physical_pages": [
+        9
+      ],
+      "sha256": "88836657fcd20bb06e79c9c63cc11218bd819250e42d8ca9ee42d37852c38db9",
+      "representation": "exact printable text; PDF visual whitespace reconstructed, no original source bytes available"
+    },
+    {
+      "id": "CLASS-p10-code",
+      "text": "def gradient_descent_OLS(X, Y, beta_0=None, alpha=0.01):\n    if beta_0 is None:\n        beta_0 = np.zeros(X.shape[1])\n\n    beta_star = ols_closed_form(X, Y)\n    b = beta_0\n    max_iters = 10000\n    objs_gd = np.zeros(max_iters + 1)\n    objs_gd[0] = obj(X, Y, b)\n    it_gd = 0\n\n    while np.linalg.norm(b - beta_star) > 1e-2 and it_gd < max_iters:\n        g = grad(X, Y, b)\n        b = b - alpha * g\n        it_gd += 1\n        objs_gd[it_gd] = obj(X, Y, b)\n\n    objs_gd = objs_gd[:it_gd+1]\n    return b, objs_gd, it_gd\n",
+      "source": "source/tutorials/2026-11-05_05/machine_learning_w_c_02_11_2026.pdf",
+      "physical_pages": [
+        10
+      ],
+      "sha256": "88836657fcd20bb06e79c9c63cc11218bd819250e42d8ca9ee42d37852c38db9",
+      "representation": "exact printable text; PDF visual whitespace reconstructed, no original source bytes available"
+    }
+  ]
+}

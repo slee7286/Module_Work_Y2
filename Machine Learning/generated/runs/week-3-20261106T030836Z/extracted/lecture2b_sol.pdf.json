@@ -1,0 +1,354 @@
+[
+  {
+    "page": 1,
+    "text": "Supervised Learning II\nMachine Learning EFDS 2025\nLecture 3\n"
+  },
+  {
+    "page": 2,
+    "text": "–\nLecture Plan\nWeek\nTopic\nWeek 1\nIntroduction to module & ML\nWeek 2\nSupervised Learning I\nWeek 3\nSupervised Learning II\nWeek 4\nOptimization\nWeek 5\nRegularized Regression\nWeek 6\nPost-Selection Inference & Double Machine Learning\nWeek 7\nNeural Networks I\nWeek 8\nNeural Networks II\nWeek 9\nUnsupervised Learning & Reinforcement Learning\nWeek 10\nRevision & Mock exam\nThe revision & mock exam session may be scheduled as an 11th session if the lecture is slower than\nexpected.\n2 / 46\n"
+  },
+  {
+    "page": 3,
+    "text": "–\nOutline\nNearest Neighbors: Our First ML Algorithm\nTuning Parameters, Test Error and Training Error\nConnections\nProperties of Classical Estimators\nCurse of Dimensionality\n3 / 46\n"
+  },
+  {
+    "page": 4,
+    "text": "Notes\n"
+  },
+  {
+    "page": 5,
+    "text": "Nearest Neighbors: Our First ML Algorithm –\nOutline\nNearest Neighbors: Our First ML Algorithm\nTuning Parameters, Test Error and Training Error\nConnections\nProperties of Classical Estimators\nCurse of Dimensionality\n4 / 46\n"
+  },
+  {
+    "page": 6,
+    "text": "Nearest Neighbors: Our First ML Algorithm –\nRegression Example: Housing Prices\nThis is a screenshot of rightmove, a web portal to buy and sell houses in the UK.\nI use it under the exceptions for “illustration for instruction” in the UK Copyright, Designs and Patents Act 1988.\n5 / 46\n"
+  },
+  {
+    "page": 7,
+    "text": "Nearest Neighbors: Our First ML Algorithm –\nWhich Apartment is worth more? Red Star or Blue Diamond?\n6 / 46\n"
+  },
+  {
+    "page": 8,
+    "text": "Nearest Neighbors: Our First ML Algorithm –\nRegression Example\n7 / 46\n"
+  },
+  {
+    "page": 9,
+    "text": "Nearest Neighbors: Our First ML Algorithm –\nRegression Example\n7 / 46\n"
+  },
+  {
+    "page": 10,
+    "text": "Nearest Neighbors: Our First ML Algorithm –\nRegression Example\n7 / 46\n"
+  },
+  {
+    "page": 11,
+    "text": "Nearest Neighbors: Our First ML Algorithm –\nk-nearest neighbors\nG We use the standard data for supervised learning: (Xi, Yi)i=1,...,n for a finite n ∈N.\nG Consider a new point Xtest with unknown label.\nG How does nearest neighbors predict a label?\n1. Ask the user\na. which k ∈{1, 2, 3, . . .} should be used, and\nb. how to measure distances on X.\n2. Find k nearest datapoints in sample that are “closest” to Xtest\nG Let’s call these (Xtest,1, Ytest,1), . . . , (Xtest,k, Ytest,k).\n3. Finally,\nG for regression, take the average of the k closest points\nˆy = 1\nk\nk\n∑\ni=1\nYtest,i\nG for classification, take the majority vote of the k closest points\nˆy = arg max\ny∈{1,...,K}\nk\n∑\ni=1\n1Ytest,i=y\n8 / 46\n"
+  },
+  {
+    "page": 12,
+    "text": "Nearest Neighbors: Our First ML Algorithm –\nHow do you know you know?\nPublic Domain\n"
+  },
+  {
+    "page": 13,
+    "text": "Nearest Neighbors: Our First ML Algorithm –\nExercises On k-NN: Regression\nConsider the training data (X, Y) = {(1, 0), (2, 1), (3, 4), (4, 3), (5, 2)}.\n1. Plot the 1-NN regression line from 0 to 6.\n2. Plot the 2-NN regression line from 0 to 6.\n3. Plot the 5-NN regression line from 0 to 6.\n9 / 46\n"
+  },
+  {
+    "page": 14,
+    "text": "Nearest Neighbors: Our First ML Algorithm –\nSolutions to Exercises On 1-NN: Regression\n10 / 46\n"
+  },
+  {
+    "page": 15,
+    "text": "Nearest Neighbors: Our First ML Algorithm –\nSolutions to Exercises On 2-NN: Regression\n11 / 46\n"
+  },
+  {
+    "page": 16,
+    "text": "Nearest Neighbors: Our First ML Algorithm –\nSolutions to Exercises On 5-NN: Regression\n12 / 46\n"
+  },
+  {
+    "page": 17,
+    "text": "Nearest Neighbors: Our First ML Algorithm –\nNow you know!\nPublic Domain\n"
+  },
+  {
+    "page": 18,
+    "text": "Nearest Neighbors: Our First ML Algorithm –\nInterpretation of k\nG The parameter k is related to the complexity of the k-NN prediction function.\nG In the example you just solved,\nG when k = 1, there were 5 different predictions;\nG when k = 2, there were 4 different predictions;\nG when k = 5, there was only predictions for all Xs.\nG In general, n −k measures the complexity of the model.\nG There are many machine learning algorithms out there\nG regularized regression,\nG random forests,\nG neural networks.\nG They all seem quite different. But they all have one fundamental similarity: They have parameters\nwhich determine the complexity of their prediction function.\nG Today, you will learn that parameters related to the complexity of a predictor are fundamentally\ndifferent to parameters you are used to, such as coeﬀicients in linear regression.\n13 / 46\n"
+  },
+  {
+    "page": 19,
+    "text": "Notes\n"
+  },
+  {
+    "page": 20,
+    "text": "Tuning Parameters, Test Error and Training Error –\nOutline\nNearest Neighbors: Our First ML Algorithm\nTuning Parameters, Test Error and Training Error\nConcepts\nSample Split\nCross-Validation\nBias-Variance Tradeoff\nConnections\nProperties of Classical Estimators\nCurse of Dimensionality\n14 / 46\n"
+  },
+  {
+    "page": 21,
+    "text": "Tuning Parameters, Test Error and Training Error – Concepts\nTraining and Test Error\nG As we’ve seen last class, we are interested in evaluating the test error/generalization error\nmin\nf∈F EX,Y[ℓ(Y, f (X ))]\nG For k-NN, we have\nF := {h : X →Y | h is the k-NN prediction function for some 0 < k ∈N}.\nG In identification analysis, we assume that we know the joint distribution PX,Y because we can\ncompute it exactly if we observe (Xi, Yi)i=1,...,∞. We also have unlimited computational power. We\ncan then “just” evaluate the test loss for all k = 1, . . . , n and pick the best k.\nG For estimation, we do not know the joint distribution PX,Y. Instead, we only have a sample\n(Xi, Yi)i=1,...,n for a finite n ∈N. n is the number of observations/sample size.\nG So, how do we choose k when we only have n data points?\n15 / 46\n"
+  },
+  {
+    "page": 22,
+    "text": "Tuning Parameters, Test Error and Training Error – Concepts\nApproximating the Joint Distribution\nG We are interested in approximating PX,Y with the data.\nG A natural candidate is the empirical distribution ˆPX,Y.\nG Consider an urn model with n balls. Ball bi is identified with the observation (Xi, Yi). As n →∞, the\nempirical distribution looks like the true distribution.\nG The expectation with respect to the empirical distribution is the average\nEˆPX,Y[g(X, Y)] = 1\nn\nn\n∑\ni=1\ng(Xi, Yi).\nG As n →∞, the average will converge to the expectation. This is the Law of Large Numbers.\nG This is not equal to the expectation with respect to the true expectation EPX,Y[g(X, Y)].\nG You will practice drawing an empirical distribution from a theoretical distribution in problem 3 of\nproblem set 2. This is important both conceptually and from a coding perspective - we will be doing\nit on many future problem sets and, almost certainly, on the exam. I encourage you all to do this\nquestion.\n16 / 46\n"
+  },
+  {
+    "page": 23,
+    "text": "Tuning Parameters, Test Error and Training Error – Concepts\nDefining Training Error and Test Error\nFor any f ∈F, the\nG test error (also called generalization error) is defined as the risk of f, i.e. the expectation of the loss\nwith respect to the joint distribution of (X, Y), i.e.\nEX,Y[ℓ(Y, f (X ))].\nG training error is defined as the average loss on our training sample, i.e. the expectation of the loss\nwith respect to the empirical distribution.\n1\nn\nn\nX\ni=1\nℓ(Yi, f (Xi)).\n17 / 46\n"
+  },
+  {
+    "page": 24,
+    "text": "Tuning Parameters, Test Error and Training Error – Concepts\nPractice: Training vs Test Error\nConsider the joint distribution PX,Y = PY|XPX where PX is the uniform distribution on [0, 1] and Y is\nbinary such that\nP[Y = 1|X = x] = x2.\nConsider the following sample dataset.\nX\n0.0\n0.1\n0.3\nY\n0\n0\n1\n1. Compute the training error of the 3-NN classifier for 0-1 loss.\n2. Compute the test error of the 3-NN classifier estimated with the training for 0-1 loss.\n3. Compute the training error of the 1-NN classifier for 0-1 loss.\n4. Compute the test error of the 1-NN classifier estimated with the training for 0-1 loss.\n18 / 46\n"
+  },
+  {
+    "page": 25,
+    "text": "Tuning Parameters, Test Error and Training Error – Concepts\nSolution: Training vs Test Error\nG 3-NN estimated with the training data predicts 0 everywhere.\n1. The training error is 1/3.\n2. The test error is P[Y = 1] =\n∫1\n0 P[Y = 1|X = x]fX(x )dx =\n∫1\n0 x2dx = 1\n3.\nG 1-NN estimated with the training data predicts 0 on [0,0.0.2) and 1 on (0.2,1]. It’s undefined at\nX = 0.2, but that occurs with probability 0, so it doesn’t matter.\n3. The training error of 1-NN is 0 as 1-NN perfectly fits all training points.\n4. The test error of 1-NN estimated with the training data is\nE[l(Y,ˆf(X ))] = P[Y̸ = ˆf(X )] =P[Y̸ = ˆf(X ), X ∈[0, .2]] + P[Y̸ = ˆf(X ), X ∈(.2, 1]]\n=\n0.2\n∫\n0\nP[Y = 1|X = x]fX(X )dx +\n1\n∫\n0.2\nP[Y = 0|X = x]fX(X )dx\n=\n0.2\n∫\n0\nx2dx +\n1\n∫\n0.2\n(1 −x2)dx ≈0.47 > 1\n3.\n19 / 46\n"
+  },
+  {
+    "page": 26,
+    "text": "Tuning Parameters, Test Error and Training Error – Concepts\nSummary\nG Using the empirical distribution always leads to k = 1 because then, the training error is 0.\nG Is k = 1 also the k which minimizes the test error?\nG No!\nG When there is noise in the data, the training error can dramatically underestimate the true test error.\nG This underestimation is asymmetric across k.\nG The training error is a good estimate for the test error for k = n.\nG The training error is a terrible estimate for the test error for k = 1.\nG We need a larger k to “insure” the average/majority vote against the noise in the data!\nG Key takeaway: Do not use the training error for selecting a tuning parameter when there is any\nnoise in the data.\nG The difference between generalization error and training error is called generalization gap.\n20 / 46\n"
+  },
+  {
+    "page": 27,
+    "text": "Tuning Parameters, Test Error and Training Error – Concepts\nUnderfitting/Overfitting trade-off\nFigure 5.3 in “Deep Learning”\n21 / 46\n"
+  },
+  {
+    "page": 28,
+    "text": "Notes\n"
+  },
+  {
+    "page": 29,
+    "text": "Tuning Parameters, Test Error and Training Error – Sample Split\nSample Split\nG Why is the training error zero for k-NN and k = 1?\nG When we look at ℓ(Yi, f1−NN(Xi)), we always have f1−NN(Xi) = Yi as the closest datapoint to datapoint i\nis Xi.\nG We could break this with a sample split.\nG We have n observations (Yi, Xi)i=1,...,n. We could choose 0 < nest < n and\nG use observations 1, . . . , nest for estimation.\nG use observations nest + 1, . . . , n for evaluating the test error.\nG In practice, we would approximate the test error as follows\n1\nn −nest\nn\n∑\ni=nest+1\nℓ(Yi, fk−NN(Xi)),\nwhere\nG for regression, take the average of the k closest points\nfk−NN(Xi) = 1\nk\nnest\n∑\nj=1\nYj 1observation j is among k closest observations in estimation sample to observation i\nG for classification, take the majority vote of the k closest points\nfk−NN(Xi) = arg max\ny∈{1,...,K}\nnest\n∑\nj=1\n1Yi=y1observation j is among k closest observations in estimation sample to observation i\n22 / 46\n"
+  },
+  {
+    "page": 30,
+    "text": "Tuning Parameters, Test Error and Training Error – Sample Split\nIntuition of Sample Split\nG We usually assume that the data is independent and identically distributed.\nG If we use sample splitting, this means that the training sample and the test sample are independent.\nIn particular, the statistical noise in the training sample and in the test sample are independent.\nG This is exactly what goes wrong when using the training sample as estimate of the test error for\nchoosing tuning parameters.\nG For a fixed k, the sample split gives good approximations for the test errors. Importantly, the error\nof the sample-splitting estimate of the test-error is not asymmetric in k. This makes it great for\nchoosing tuning parameters.\n23 / 46\n"
+  },
+  {
+    "page": 31,
+    "text": "Tuning Parameters, Test Error and Training Error – Sample Split\nSample Split for Estimating Test Error\nG Once we use any estimate of the test error for choosing/selecting tuning parameters, these\nestimates are contaminated.\nG Intuitively, this contamination occurs because we choose a k as a function of the sample-split\nestimate for the test-error.\nG Do we care about an uncontaminated estimate of the test error?\nG An unbiased estimate of the test-error is one way to do step 3 of the three steps of statistical inference:\nQuantifying uncertainty.\nG Sometimes, we care about quantifying uncertainty. In academic research, quantifying the performance of\na method in a fair way is crucial to judge the value of the method.\nG In your job, you may or may not care. You may care to get a sense of the amount of errors your method\nmakes. If I were your supervisor, I would ask for it. But some don’t care. In most cases companies, any\ndata-driven decision tool is better than the status quo. But you can only be sure if you construct an\nuncontaminated estimate of the test error.\nG The standard way of creating uncontaminated estimates of the test error is to use a three-fold\nsample split.\n24 / 46\n"
+  },
+  {
+    "page": 32,
+    "text": "Tuning Parameters, Test Error and Training Error – Sample Split\n3-fold Sample Split\nESL 7.10\nG Often, we want to use the idea of sample splitting to\n1. select tuning parameters\n2. quantify the test error.\nG As we just saw, a single sample split can achieve either one or the other objective, but not both at\nthe same time.\nG To achieve both goals at the same time, we just split the sample twice!\nG We use one part of the data to estimate the model. This is called the training sample.\nG We use the second part of the data to choose the tuning parameters. This is often called to “validate the\nmodel”. This is called the validation sample.\nG We use the third part of the data to estimate the training error. This is called the test sample. The test\nsample must not be “touched” during estimation & validation. In ML competitions, it is typically\n“hidden” from the participants of the competition - otherwise, the competitors could just “train” a 1-NN\nmodel on the test data and achieve the lowest test error rate.\nG How do we do the 3-fold sample split?\nG classic: 50% training sample, 25% validation sample, 25% test sample\nG modern: 99% training sample, 0.5% validation sample, 0.5% test sample We’ll see an example later\ntoday.\n25 / 46\n"
+  },
+  {
+    "page": 33,
+    "text": "Notes\n"
+  },
+  {
+    "page": 34,
+    "text": "Tuning Parameters, Test Error and Training Error – Cross-Validation\nCriticism of Sample-Splitting\nG When using sample splitting, some ML practitioners are concerned that the validation sample is not\nused eﬀiciently. This was particularly true when the recommendations for the size of the validation\nsample were 25%.\nG They would like to just add the validation sample to the training dataset. But that would be naive\nand lead to poorly chosen tuning parameters, as we saw above.\nG Here’s what they do instead\n1. Pool training and validation data into one dataset, called the new training data.\n2. Split the new training data into k folds. (k is k in Fraktur font. This k has nothing to do with the k used\nin k-NN. But the 11-th letter of the Latin alphabet is commonly used both cases. In fact, we say k-NN\nand we will say k-fold cross validation. So, I use the 11th letter of the Latin alphabet on this slidedeck,\ntoo, and distinguish the usage by the font. Hopefully, this isn’t too confusing!) We’ll discuss choice of k\nlater.\n3. Loop j from 1 to k.\nG Use folds 1, . . . , j −1, j + 1, . . . , k for estimation. Use fold j for validation.\n4. This gives one cross-validation loss per observation. One can then average it over observations to get the\naverage cross-validation loss which is sometimes called cross-validation loss.\n26 / 46\n"
+  },
+  {
+    "page": 35,
+    "text": "Tuning Parameters, Test Error and Training Error – Cross-Validation\nVisualization of Cross-Validation\nEntire Dataset\nTraining Data\nTest Data\nFold 1\nFold 2\nFold 3\nFold 4\nSplit 1\nFold 1\nFold 2\nFold 3\nFold 4\nSplit 2\nFold 1\nFold 2\nFold 3\nFold 4\nSplit 3\nFold 1\nFold 2\nFold 3\nFold 4\nSplit 4\nFold 1\nFold 2\nFold 3\nFold 4\nTest Data\nTraining fold\nValidation fold\nTest data\n27 / 46\n"
+  },
+  {
+    "page": 36,
+    "text": "Tuning Parameters, Test Error and Training Error – Cross-Validation\nCross-Validation Pseudocode\nDefine KFoldXV(D, A, ℓ, k):\nRequire: D, the given dataset, with elements z(i). For supervised learning, z(i) = (Yi, Xi).\nRequire: A, the learning algorithm, seen as a function that takes a dataset as input and outputs a\nlearned function.\nRequire: ℓ, the loss function, ℓ(Y,ˆf(X )) =: ˜ℓ(ˆf(·), Z) where Z = (Y, X ).\nRequire: k, the number of folds\nSplit D into k mutually exclusive subsets Dj, whose union is D\nfor j from 1 to k do\nfj = A(D \\ Dj)\nfor i in Dj do\nei := ˜ℓ(fj, z(i)) = ℓ(Yi, fj(Xi)).\nend for\nend for\nReturn e\n28 / 46\n"
+  },
+  {
+    "page": 37,
+    "text": "Tuning Parameters, Test Error and Training Error – Cross-Validation\nHow do you know you know?\nPublic Domain\n"
+  },
+  {
+    "page": 38,
+    "text": "Tuning Parameters, Test Error and Training Error – Cross-Validation\nExercises On k-NN: Regression\nConsider the training data (X, Y) = {(1, 1), (2, 0), (4, 2), (7, 5), (11, 9)}. Compute the 5-fold error for\n1-NN. I’ll assign 5 groups. Group i will consider observation i as test fold and all others as fold. (This\nis 5-fold CV.)\nX\nY\n1\n2\n4\n7\n11\n1\n2\n5\n9\n29 / 46\n"
+  },
+  {
+    "page": 39,
+    "text": "Tuning Parameters, Test Error and Training Error – Cross-Validation\nNow you know!\nPublic Domain\n"
+  },
+  {
+    "page": 40,
+    "text": "Notes\n"
+  },
+  {
+    "page": 41,
+    "text": "Tuning Parameters, Test Error and Training Error – Bias-Variance Tradeoff\nBias-Variance Trade-off\nAppdx: Proof\nand OLS as ex\nConsider the non-parametric regression model for (X, Y, U ), where\nY = f (X ) + U,\nwhere Y, U ∈R and X ∈Rd and f : Rd →R. Assume\n1. E[U |X ] = 0,\n2. E[U 2|X = x] = σ2.\nConsider an estimate ˆf of f based on some data. We are interested in the performance of ˆf on an\nunseen independent datapoint (X ∗, Y ∗, U ∗), i.i.d. from the data. Then we can split the MSE\nMSE(ˆf |X ∗) := E[(ˆf (X ∗) −Y ∗)2|X ∗] into bias, variance, and irreducible error:\nMSE\n\u0010\nˆf\n\f\f\fX ∗\u0011\n=\n\u0010\nE[ˆf (X ∗)|X ∗] −f (X ∗)\n|\n{z\n}\nbias\n\u00112\n+ E\n\u0014\u0010\nˆf (X ∗) −E[ˆf (X ∗)|X ∗]\n\u00112\f\f\f\fX ∗\n\u0015\n|\n{z\n}\nvariance\n+\nσ2\n|{z}\nirreducible error\n.\n30 / 46\n"
+  },
+  {
+    "page": 42,
+    "text": "Tuning Parameters, Test Error and Training Error – Bias-Variance Tradeoff\nBias Variance Trade-off\nPublic Domain\n31 / 46\n"
+  },
+  {
+    "page": 43,
+    "text": "Tuning Parameters, Test Error and Training Error – Bias-Variance Tradeoff\nBias Variance Trade-off II\nHigh Bias, Low\nVariance\nHigh Bias, High\nVariance\nLow Bias, Low\nVariance\nLow Bias, High\nVariance\nCreated by Bernhard Thiery and licensed under the CC-BY-SA-3.0 license.\n32 / 46\n"
+  },
+  {
+    "page": 44,
+    "text": "Notes\n"
+  },
+  {
+    "page": 45,
+    "text": "Connections –\nOutline\nNearest Neighbors: Our First ML Algorithm\nTuning Parameters, Test Error and Training Error\nConnections\nEconometrics\nFinance\nDeep Learning\nProperties of Classical Estimators\nCurse of Dimensionality\n33 / 46\n"
+  },
+  {
+    "page": 46,
+    "text": "Notes\n"
+  },
+  {
+    "page": 47,
+    "text": "Connections – Econometrics\nConnection to Econometrics\nACI p. 21 & 33-35\nG In Econometrics, you don’t (usually) distinguish between training error and test error.\nG You usually just look at the training error.\nG One exception are degree-of-freedom adjustments. You sometimes estimate the variance as\n1\nn−1\n∑n\ni=1(wi −w)2 instead of 1\nn\n∑n\ni=1(wi −w)2. Asymptotically, this makes no difference as\n∞−1 = ∞. But it reflects that to estimate the variance, you only have n-1 observations because you\nalready used one to estimate the expectation with the average. You use a similar idea for computing\nstandard errors, dividing by n −p instead of n.\nG This is because there are no tuning parameters: You are given a regression equation and take it as given.\nG The complexity of a regression equation is limited because you consider the case where the number of\nregressors is fixed (think: small) and you get more and more observations.\nG In Machine Learning,\nG We will consider linear regression where we consider the number of regressors as tuning parameter in\nlecture 5.\nG We will use k-fold CV to choose tuning parameters and cannot assume that the number of regressors is\nsmall compared to the number of observations.\nG When the number of regressors is large compared to the number of observations, many results from\neconometrics break down.\n34 / 46\n"
+  },
+  {
+    "page": 48,
+    "text": "Notes\n"
+  },
+  {
+    "page": 49,
+    "text": "Connections – Finance\nFinance\nG In finance, common applications of ML are stock price prediction (SL) or adaptive trading (RL).\nLet’s consider stock price prediction.\nG It is critical to ensure that the model predicts next year’s stock price only with information up to\ntoday.\nG It is possible to use the closing price for a given day to predict price movements during the day. But that\nis not useful in practice, you don’t know the closing price during the day!\nG Certain macroeconomic variables (e.g. US unemployment statistics published by the US Bureau of Labor\nStatistics) are measured at the monthly level. However, their first measurement is an estimate and they\nare subsequently revised. Using the revised variables is using information that would not be available yet.\nG With flexible models, you may overfit the training data, suggesting amazing performance of a predictor\nbecause your regression function just “remembers” the training data. Applied to new data, your\npredictor may still be terrible.\nG Do not predict stock prices after selecting on SP500 stocks! Survivorship bias.\nG In finance, these phenomena are often called “lookahead bias”, or “data leakage”.\n35 / 46\n"
+  },
+  {
+    "page": 50,
+    "text": "Connections – Finance\nAugust 1, 2025\nBen Casselman and Tony Romm for the New York Times on August 1, 2025. Accessed on October 15, 2026 at\nhttps://www.nytimes.com/2025/08/01/business/economy/trump-bls-firing-jobs-report.html.\n36 / 46\n"
+  },
+  {
+    "page": 51,
+    "text": "Connections – Finance\nTraining vs Test Data\nPublic Domain\n37 / 46\n"
+  },
+  {
+    "page": 52,
+    "text": "Notes\n"
+  },
+  {
+    "page": 53,
+    "text": "Connections – Deep Learning\nBreakthrough Paper of Deep Learning Revolution\n38 / 46\n"
+  },
+  {
+    "page": 54,
+    "text": "Connections – Deep Learning\nBreakthrough Paper of Deep Learning Revolution\n39 / 46\n"
+  },
+  {
+    "page": 55,
+    "text": "Connections – Deep Learning\nBreakthrough Paper of Deep Learning Revolution\n40 / 46\n"
+  },
+  {
+    "page": 56,
+    "text": "Notes\n"
+  },
+  {
+    "page": 57,
+    "text": "Properties of Classical Estimators –\nOutline\nNearest Neighbors: Our First ML Algorithm\nTuning Parameters, Test Error and Training Error\nConnections\nProperties of Classical Estimators\nCurse of Dimensionality\n41 / 46\n"
+  },
+  {
+    "page": 58,
+    "text": "Properties of Classical Estimators –\nAsymptotics of k-NN for classification\nTheorem (Stone, 1977)\nIf k →∞and k/n →0, then for all distributions, the probability of error of the k-nearest neighbor\nclassifier converges to the Bayes risk.\nInterpretation:\nG If we let the number of neighbors increase with the sample size so that the number of neighbors\nincreases more slowly than the number of observation, then the risk (i.e. test error, also known as\nprobability of error for 0-1 loss) of k-nearest neighbors converges to the risk of the Bayes classifier.\nG Recall from lecture 2 that the Bayes classifier is the optimal classifier for 0-1 loss. (On PS2, you saw\nhow to generalize it for weighted losses.)\nG So any such k-NN algorithm reaches the optimal risk and thus is an optimal classifier asymptotically.\nG Asymptotically is the keyword here. The result is not useful as a guidance to choose k: In\napplications, we have a fixed sample size n, it does not converge to infinity. But the result suggests\nthat k-NN can be great!\n42 / 46\n"
+  },
+  {
+    "page": 59,
+    "text": "Properties of Classical Estimators –\nNearest Neighbor as a Classifier\nCover and Heart, 1967\nConsider any joint distribution PX,Y of (X, Y ) where X are the features and Y the label. Consider an\ni.i.d. sample of size n, i.e. (X1, Y1), . . . , (Xn, Yn). Let ˆf\n1\nn be the classification function of 1-nearest\nneighbors with the dataset of size n. Denote the Bayes risk by B ∗. Then for the 0-1 loss,\nlim sup\nn→∞EX,Y[ℓ(Y, ˆf\n1\nn(X ))] = lim sup\nn→∞PX,Y[Y̸ = ˆf\n1\nn(X )] ≤2B ∗(1 −B ∗) ≤2B ∗.\nG Cover and Heart say that if our data were infinitely large, 1-NN can only be improved by less than\n50% compared to the theoretically optimal estimator. So this result suggests that 1-NN is a very\nreasonable starting point asymptotically.\nG We’ve seen examples when 1-NN performs poorly (when there is much noise). But this was on a\nfixed dataset, not an asymptotically growing one. This is a warning about asymptotic results for\nmachine-learning estimators: They may not apply to a given dataset as readily unless we know the\nspeed of convergence. You have seen the speed of convergence for OLS (or just the mean) to be\n√n. So if you quadruple your dataset, you expect to cut the error by 1/2 (or the variance to 1/4th).\nCover and Heart has no rate.\n43 / 46\n"
+  },
+  {
+    "page": 60,
+    "text": "Notes\n"
+  },
+  {
+    "page": 61,
+    "text": "Curse of Dimensionality –\nOutline\nNearest Neighbors: Our First ML Algorithm\nTuning Parameters, Test Error and Training Error\nConnections\nProperties of Classical Estimators\nCurse of Dimensionality\n44 / 46\n"
+  },
+  {
+    "page": 62,
+    "text": "Curse of Dimensionality –\nIs k-NN all we need?\nG The results by Stone by Cover and Heart suggest that k-NN can be optimal and, even in the case\nk = 1 not too far from optimal.\nG But: k-NN has weaknesses. One particularly important one is that as the dimension increases, it\nperforms worse and worse.\nG This is called the curse of dimensionality.\nG The dimensionality did not show up in the theory: We moved n (and sometimes k), but never p!.\nThis means that whatever the value of p is, it is tiny compared to the eventual value of n! So it is\nas if we were in low-dimensions.\nG The following slides illustrate the curse of dimensionality. In words, they say that in\nhigh-dimensions, “neighbors” are not as near as you might think or hope.\nG The typical applications in ML are high-dimensional: We often have many features.\nG For image classification, p is the number of pixels times 3 (for the three colors). Even a “small” image\nwith 200x200 pixels thus has p = 200 ∗200 ∗3 = 120000. This is very large! We will often have n < p,\ni.e., less observations than dimension. This is called the high-dimensional regime.\n45 / 46\n"
+  },
+  {
+    "page": 63,
+    "text": "Curse of Dimensionality –\nCurse of Dimensionality I\nNumber of ‘close’ data points out of a sample of 100,000 draws from the cube of dimension on the x-axis.\n“Close” here is loosely defined: Two points x1, x2 are ’close’ if maxj=1,...,d |x1\nj −x2\nj | < 0.3. The test point is\n(0.5,0.5,…).\n46 / 46\n"
+  },
+  {
+    "page": 64,
+    "text": "Curse of Dimensionality –\nCurse of Dimensionality II\nFigure 5.9 of the “Deep Learning” book.\n47 / 46\n"
+  },
+  {
+    "page": 65,
+    "text": "Curse of Dimensionality –\nOutline\nNearest Neighbors: Our First ML Algorithm\nTuning Parameters, Test Error and Training Error\nConnections\nProperties of Classical Estimators\nCurse of Dimensionality\n48 / 46\n"
+  },
+  {
+    "page": 66,
+    "text": "Curse of Dimensionality –\nLecture Plan\nWeek\nTopic\nWeek 1\nIntroduction to module & ML\nWeek 2\nSupervised Learning I\nWeek 3\nSupervised Learning II\nWeek 4\nOptimization\nWeek 5\nRegularized Regression\nWeek 6\nPost-Selection Inference & Double Machine Learning\nWeek 7\nNeural Networks I\nWeek 8\nNeural Networks II\nWeek 9\nUnsupervised Learning & Reinforcement Learning\nWeek 10\nRevision & Mock exam\nThe revision & mock exam session may be scheduled as an 11th session if the lecture is slower than\nexpected.\n49 / 46\n"
+  },
+  {
+    "page": 67,
+    "text": "Appendix –\nOn The Appendix\nG You have reached the appendix.\nG The material here is for interested students and not examinable, i.e., I will not ask you about this\nmaterial. However, the appendix is designed to make you understand the material better which may\nhelp you perform better on the exam or in problem sets.\nG You can pick & choose whatever material you find interesting in the appendix.\nG For this lecture,\n1. I provide the proofs of the bias variance decomposition.\n2. I formalize the optimism of the training error.\n3. I introduce you to the concept of degrees of freedom.\n4. We consider OLS in the context of bias-variance tradeoff and the curse of dimensionality. We will return\nto this in week 5.\nG In addition to this, you find several references to advanced topics on the slides above.\nA1 / 46\n"
+  },
+  {
+    "page": 68,
+    "text": "Notes\n"
+  },
+  {
+    "page": 69,
+    "text": "Appendix – Proof of Bias-Variance Decomposition\nProof of Bias-Variance Decomposition\nMSE(ˆf |X∗)\n:=E[(ˆf(X∗) −Y∗)2|X∗]\n=E[(ˆf(X∗) −E[ˆf(X∗)|X∗] + E[ˆf(X∗)|X∗] −Y∗)2|X∗]\n=E[(ˆf(X∗) −E[ˆf(X∗)|X∗])2 + (E[ˆf(X∗)|X∗] −Y∗)2 + 2E[(ˆf(X∗) −E[ˆf(X∗)|X∗])(E[Y|X] −Y∗)|X∗]\n=E[(ˆf(X∗) −E[ˆf(X∗)|X∗])2 + (E[ˆf(X∗)|X∗] −Y∗)2|X∗]\n(LIE & factorization)\n=E[(ˆf(X∗) −E[ˆf(X∗)|X∗])2|X∗] + E[(E[ˆf(X∗)|X∗] −f (X∗) −U∗)2|X∗]\n=E[(ˆf(X∗) −E[ˆf(X∗)|X∗])2|X∗]\n+ E[(E[ˆf(X∗)|X∗] −f (X∗))2|X∗] + E[(U∗)2|X∗] + E[(E[ˆf(X∗)|X∗] −ˆf(X∗))(U∗)2|X∗]\n=E[(ˆf(X∗) −E[ˆf(X∗)|X∗])2|X∗] + E[(E[ˆf(X∗)|X∗] −f (X∗))2|X∗] + σ2\n= E[(ˆf(X∗) −E[ˆf(X∗)|X∗])2|X∗]\n|\n{z\n}\nvariance\n+ (E[ˆf(X∗)|X∗] −f (X∗))2\n|\n{z\n}\nbias\n+\nσ2\n|{z}\nirreducible error\nA2 / 46\n"
+  },
+  {
+    "page": 70,
+    "text": "Appendix – Proof of Bias-Variance Decomposition\nHow do you know you know?\nPublic Domain\n"
+  },
+  {
+    "page": 71,
+    "text": "Appendix – Proof of Bias-Variance Decomposition\nPractice: Bias-Variance Decomposition\nSuppose that n i.i.d. draws (Yi, Xi, Ui) have been drawn according to\nYi = X′\niβ + Ui\nwhere\n1. E[Ui|Xi] = 0 and\n2. E[U2\ni |Xi] = σ2.\nThen the OLS estimator is ˆβOLS = (X′X)−1X′Y where X ∈Rn×p and Y ∈Rn. (We assume full rank.)\n1. Show that E[ˆβOLS|X] = β.\n2. Deduce that E[ˆβOLS] = β.\n3. Compute E[(X∗ˆβOLS −E[X∗ˆβOLS|X∗])2|X∗]. Suppose that X is fixed.\nA3 / 46\n"
+  },
+  {
+    "page": 72,
+    "text": "Appendix – Proof of Bias-Variance Decomposition\nSolution: Bias-Variance Decomposition I\nThe OLS estimator is\nˆβOLS = (X′X)−1X′Y\nwhere X ∈Rn×p and Y ∈Rn. Then\nE[ˆβOLS] =E[E[(X′X)−1X′Y|X]]\n=E[E[(X′X)−1X′(Xβ + U)|X]]\n=E[E[(X′X)−1X′Xβ + (X′X)−1X′U|X]]\n=E[E[β + (X′X)−1X′U|X]]\n=β + E[E[(X′X)−1X′U|X]]\n=β + E[(X′X)−1X′ E[U|X]\n| {z }\n=0\n] = β.\nSo, OLS is unbiased.\nA4 / 46\n"
+  },
+  {
+    "page": 73,
+    "text": "Appendix – Proof of Bias-Variance Decomposition\nSolution: Bias-Variance Decomposition II\nOn a previous appendix, I show that if X is fixed, then\nV(ˆβOLS) = σ2(X′X)−1.\nYou’ve probably also seen this in econometrics. Then\nE\nh\u0000X∗ˆβOLS −E[X∗ˆβOLS | X∗]\n\u00012|X∗i\n= Var(X∗ˆβOLS | X∗)\n=X∗Var(ˆβOLS | X ) (X∗)′\n=σ2 X∗(X⊤X )−1X∗⊤.\nA5 / 46\n"
+  },
+  {
+    "page": 74,
+    "text": "Appendix – Proof of Bias-Variance Decomposition\nNow you know!\nPublic Domain\n"
+  },
+  {
+    "page": 75,
+    "text": "Notes\n"
+  },
+  {
+    "page": 76,
+    "text": "Appendix – Optimism of the Training Error\nOptimism of the Training Error\nLet X1, . . . , Xn ∈Rd be a set of features and PY|X be a conditional distribution of labels given features.\nFor each Xi, draw a “training” label Yi and an independent “generalization” label ˜Yi from PY|Xi.\nDenote the training data by T and the generalization data by G. Using the training data, a prediction\nfunction ˆf(·) has been produced for quadratic loss. Then the expected optimism of the training error is\n1\nn\nn\nX\ni=1\nET\n\u0014\nEG\n\u0014\u0010\n˜Yi −ˆf(Xi)\n\u00112\f\f\f\fT\n\u0015\n−\n\u0010\nYi −ˆf(Xi)\n\u00112\u0015\n= 2\nn\nn\nX\ni=1\nCov(Yi,ˆf(Xi)).\nThis formalizes the intuitive discussion above: If Yi and ˆf(Xi) are independent given (X1, . . . , Xn as can\nbe achieved by sample splitting. Given Xi (think of it as a test point), the only random part about\nˆf(Xi) is the noise in the training data. If the training data and the test data are independent, the\ncovariance is 0. See here for a proof.\nA6 / 46\n"
+  },
+  {
+    "page": 77,
+    "text": "Appendix – Optimism of the Training Error\nDegrees of Freedom\nConsider the non-parametric regression model for (X, Y, U), where\nY = f (X ) + U,\nwhere Y, U ∈R and X ∈Rd and f : Rd →R. Assume\n1. E[U|X] = 0,\n2. E[U2|X = x] = σ2.\nConsider a dataset (Xi, Yi, Ui)i=1,...,n. Then the degrees of freedom of an estimated function ˆf,\nconditional on features X1, . . . , Xn, is defined as\ndf (ˆf|X1, . . . , Xn) = 1\nσ2\nX\ni=1\nCov(Yi,ˆf(Xi)).\nSee here for a discussion of how to use the degrees of freedom to choose tuning parameters. This is an\nalternative to the algorithmic approach (sample-splitting, cross-validation) and has the advantage\nof using the data eﬀiciently. The disadvantage is that one needs to compute the\ncovariance which is hard for most ML methods except for “linear smoothers”.\nA7 / 46\n"
+  },
+  {
+    "page": 78,
+    "text": "Notes\n"
+  },
+  {
+    "page": 79,
+    "text": "Appendix – Ordinary Least Squares\nGauß-Markov Theorem\nTheorem\nSuppose that n i.i.d. draws (Yi, Xi, Ui) have been drawn according to\nYi = X′\niβ + Ui,\nwhere\n1. E[Ui|Xi] = 0 and\n2. E[U2\ni |Xi] = σ2.\nAssume further that the conditions for OLS are satisfied (rank condition). Then the OLS estimator is\nthe best linear unbiased estimator of β: There is no other linear unbiased estimator of β which has a\nsmaller variance. “OLS is BLUE.”\nG The Gauß-Markov Theorem suggests that OLS is the best estimator in a large class of estimators:\nThe linear unbiased estimators.\nG As we see below, one can reduce the MSE by trading of a bit of bias against a lot of variance - at\nleast in high dimensions.\nA8 / 46\n"
+  },
+  {
+    "page": 80,
+    "text": "Appendix – Ordinary Least Squares\nSimplest Regression Problem\nG Suppose we only have an intercept, i.e. p = 1, X = 1.\nG Then the optimal predictor is E[Y|X] = E[Y] =: µ\nG The average estimates the expectation: ˆµ = 1\nn\nPn\ni=1 Yi\nG By the Gauß-Markov Theorem, we know that the average is BLUE.\nG It turns out that there is no universally better estimator when d = 1 or d = 2.\nG But for d ≥3, there suddenly are better estimators, for example the (positive part) James-Stein\nestimator.\nˆµpositive part James Stein =\n\n\n\n\n1 −\nd −2\nn\ndP\nj=1\n\u0010\nˆµmean\nj\n\u00112\n\n\n\n\n\n+\n1\nn\nn\nX\ni=1\nYi,\nA9 / 46\n"
+  },
+  {
+    "page": 81,
+    "text": "Appendix – Ordinary Least Squares\nPS2 Problem 4\nA10 / 46\n"
+  },
+  {
+    "page": 82,
+    "text": "Appendix – Ordinary Least Squares\nDiscussion of OLS & James-Stein\nG The JS estimator has a bias (it is biased to 0). OLS is unbiased.\nG JS has a much lower variance than OLS.\nG In the simulation above, we found that in terms of the MSE, the JS estimator outperforms OLS in\nterms of MSE. So if we care about the MSE, it is better to accept a small bias for a large reduction\nin the variance.\nG As we will see in future lectures, it is typical for ML methods to accept some bias to reduce the\nvariance. Intuitively, because we use flexible models (with high capacity/complexity), the models are\nprone to have high variance. We have to control this variance. We often do this by regularization as\nwe see in lecture 5. The cost is that we incur a bias. This has important consequences as we will\nsee in lecture 6.\nG The existence of estimators outperforming OLS in high dimensions can be seen as another example\nof the curse of dimensionality: In low dimensions, OLS is optimal for the MSE. But in higher\ndimensions, combining data across dimensions allows us to outperform OLS. This is and should be\nseen as a surprise.\nA11 / 46\n"
+  },
+  {
+    "page": 83,
+    "text": "Notes\n"
+  },
+  {
+    "page": 84,
+    "text": "Appendix – Is there a best predictor?\nNo Free Lunch Theorem\nNo Free Lunch Theorem\nAveraged over all possible distributions of (X, Y), every classification algorithm has the same error rate\nwhen classifying previously unobserved points.\nG In words, the No-Free-Lunch Theorem says that no ML algorithm is universally better than any\nother.\nG This should be shocking!\nG Surely if we run n-NN for classifying a binary outcome, this should be better than anti-n-NN which\npredicts the less likely class! But averaged over all possible joint distributions, it is not better.\nG Similarly, 1-NN and 5-NN are the have the same average error rates.\nG Do we care about universality? Universality is a bit too much to ask. We, as humans, are\nreasonably good at making certain classifications: Is there a human in this image or not? Is this a\ncat or a dog? Is this a good answer to a question or not?\nG The manifold hypothesis is the idea that while the true joint distribution may be high-dimensional,\nwe usually care about applications where the data are on a Manifold, i.e. a lower-dimensional\nsubspace of the data. We’ll see an example now.\nA12 / 46\n"
+  },
+  {
+    "page": 85,
+    "text": "Appendix – Is there a best predictor?\nRandom Picture\nA13 / 46\n"
+  },
+  {
+    "page": 86,
+    "text": "Appendix – Is there a best predictor?\nNot a Random Picture\nJohn William Waterhouse, The Lady of Shalott, 1888\nA14 / 46\n"
+  },
+  {
+    "page": 87,
+    "text": "Appendix – Is there a best predictor?\nDiscussion of NFLT and Manifold Hypothesis\nG The manifold hypothesis claims that the data usually only occupy a small share of the possible\nvalues it may take. For example,\nG For example, the set of possible images with certain pixel values is pretty large. If you generate\nthousands of random images, the probability that you get a single one looking like anything recognizable\nis almost 0. This means that the space of images we care about is a low-dimensional manifold of the\nspace of all images.\nG If you randomly type 50 letters of the English alphabet plus some symbols like ’.’,’,’,’!’,’?’, you can do\nthis thousands of times before and still have a very low probability of seeing any sentence that makes\nsense as an English sentence. So human language is a low-dimensional manifold of the space of potential\nletter combinations.\nG In practice, the NFLT means that there is no one-size-fits-all ML algorithm. Instead, you should use\nyour domain knowledge (about images, text etc) to construct an estimator that can be expected to\nwork well for that application. In Advanced ML (a 3rd year elective), we’ll see how modern neural\nnetwork architectures are designed to adapt to particular applications (games, images, language...).\nChatGPT is one example.\nA15 / 46\n"
+  },
+  {
+    "page": 88,
+    "text": "Notes\n"
+  }
+]

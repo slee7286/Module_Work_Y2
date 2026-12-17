@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "source_byte_fidelity": false,
+  "reason": "PDF-only sources, no original .py. Visible nesting is reconstructed with four-space indents; mathematical minus U+2212 is retained. No source code is executed.",
+  "blocks": [
+    {
+      "id": "mock1-question-code",
+      "order": 1,
+      "source": {
+        "path": "source/exams/mock1.pdf",
+        "physical_pages": [
+          4
+        ],
+        "lines": "1--18"
+      },
+      "canonical_text": "import numpy as np\n\ndef js_vs_ols(mu, n=10, S=1000, seed=0):\n    d = len(mu)\n    mse_ols = 0.0\n    mse_js = 0.0\n    for s in range(S):\n        np.random.seed(seed)\n        Y = mu + np.random.normal(0.0, 1.0, size=(n, d))\n        mean_hat = Y.mean(axis=0)\n        factor = max(0.0, 1.0 − (d − 2) / (n * np.dot(mean_hat, mean_hat)))\n        js_hat = factor * mean_hat\n        mse_ols += np.dot(mean_hat − mu, mean_hat − mu) / S\n        mse_js += np.dot(js_hat − mu, js_hat − mu) / S\n    return mse_ols, mse_js\n\nmu = np.ones(5)\nprint(js_vs_ols(mu))",
+      "canonical_sha256": "179a45f280c55c40b2bd47d379d36c5e08d6d63b9d6e36f45bb4ba55214031c1",
+      "whitespace_policy": "four-space reconstructed nesting; native selectable content including spaces and Unicode minus retained; numbers are presentation, not code",
+      "execution": "not executed"
+    },
+    {
+      "id": "mock1-supplied-correction",
+      "order": 2,
+      "source": {
+        "path": "source/exams/mock1_solution.pdf",
+        "physical_pages": [
+          6
+        ],
+        "lines": "1--8"
+      },
+      "canonical_text": "def js_vs_ols(mu, n=10, S=1000, seed=0):\n    d = len(mu)\n    mse_ols = 0.0\n    mse_js = 0.0\n    np.random.seed(seed) # <−− moved above the loop\n    for s in range(S):\n        Y = mu + np.random.normal(0.0, 1.0, size=(n, d))\n        ...",
+      "canonical_sha256": "e54e2f20d82d8df571ca27b49322f745fdbcd74d21c9e66261662339ba6b17f7",
+      "whitespace_policy": "four-space reconstructed nesting; native selectable content including spaces and Unicode minus retained; numbers are presentation, not code",
+      "execution": "not executed"
+    }
+  ]
+}

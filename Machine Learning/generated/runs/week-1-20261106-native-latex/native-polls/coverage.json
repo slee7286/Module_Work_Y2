@@ -1,0 +1,1790 @@
+{
+  "source": "source/tutorials/2026-10-08_01/Tutorial 1, numpy cheatsheet, problem sheet 0.pdf",
+  "source_sha256": "ab3e216401cea42754ca83aa3703ec6e861b3f5b993ee146cc94252b37b9eeff",
+  "expected_pages": 43,
+  "reconstruction": "Native editable reproduction, not recovered original TeX. Duplicate invisible/tiny result table wording consolidated into displayed options with original scores. Raster context/code fully transcribed.",
+  "pages": [
+    {
+      "source_page": 1,
+      "prompt": "What is the shape of X, and what does each dimension represent?",
+      "options": [
+        "(5, 2000) — 5 observations and \n2000 features",
+        "(2000, 5) — 2000 observations \nand 5 features",
+        "(2000, 5) — 2000 features and 5 \nobservations",
+        "(2000,) — 2000 observations, with \n5 generated values per \nobservation"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-01.png",
+      "source_render_sha256": "becfb4152e95668d4cb54724c7cc3cdd10c85b35270b530eebd6251770997e30",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p01-image0.png",
+        "sha256": "4316cf12ef96b2966ebfe4b2f903aef78acb06821883a1ce2559b9ba396aa216",
+        "pdf_rectangles": [
+          [
+            97.24674987792969,
+            289.4961242675781,
+            467.53240966796875,
+            519.1480712890625
+          ]
+        ],
+        "treatment": "native code"
+      },
+      "code": {
+        "text": "import numpy as np\nn = 2000\np = 5\n\nX = np.random.normal(\n    loc=0,\n    scale=1,\n    size=(n, p)\n)\n\na = np.ones((n, 1))\nb = np.zeros((n, 1))",
+        "first_displayed_line": 1,
+        "last_displayed_line": 12,
+        "verification": "manual visual comparison of unique raster code panel; original identifiers, operations, comments and line breaks retained; code not executed"
+      }
+    },
+    {
+      "source_page": 2,
+      "prompt": "Which statement correctly describes a?",
+      "options": [
+        "It creates a vector with shape (n,) \ncontaining 2000 ones",
+        "It creates a matrix with shape \n(1,n) containing 2000 ones",
+        "It creates a column vector with \nshape (n,1) containing 2000 ones",
+        "It creates a 2000 × 2000 matrix \nof ones"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-02.png",
+      "source_render_sha256": "17ac16be1ed0b87feae5a1231ffce34bdbdc98d68ad7e51c0402188ba314c7d8",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p02-image1.png",
+        "sha256": "4316cf12ef96b2966ebfe4b2f903aef78acb06821883a1ce2559b9ba396aa216",
+        "pdf_rectangles": [
+          [
+            97.24674987792969,
+            289.4961242675781,
+            467.53240966796875,
+            519.1480712890625
+          ]
+        ],
+        "treatment": "native code"
+      },
+      "code": {
+        "text": "import numpy as np\nn = 2000\np = 5\n\nX = np.random.normal(\n    loc=0,\n    scale=1,\n    size=(n, p)\n)\n\na = np.ones((n, 1))\nb = np.zeros((n, 1))",
+        "first_displayed_line": 1,
+        "last_displayed_line": 12,
+        "verification": "manual visual comparison of unique raster code panel; original identifiers, operations, comments and line breaks retained; code not executed"
+      }
+    },
+    {
+      "source_page": 3,
+      "prompt": "Suppose we want to add an intercept column to X. Which expression produces \nthe correct shape?",
+      "options": [
+        "np.ones(n)",
+        "np.ones((n, 1))",
+        "np.ones((1, n))",
+        "np.ones((p, 1))"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-03.png",
+      "source_render_sha256": "d8bbc4ce0e506f0684a93ca14afbe08af6200501dbf18c75ef2ee2fc2e570162",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p03-image1.png",
+        "sha256": "4316cf12ef96b2966ebfe4b2f903aef78acb06821883a1ce2559b9ba396aa216",
+        "pdf_rectangles": [
+          [
+            97.24674987792969,
+            289.4961242675781,
+            467.53240966796875,
+            519.1480712890625
+          ]
+        ],
+        "treatment": "native code"
+      },
+      "code": {
+        "text": "import numpy as np\nn = 2000\np = 5\n\nX = np.random.normal(\n    loc=0,\n    scale=1,\n    size=(n, p)\n)\n\na = np.ones((n, 1))\nb = np.zeros((n, 1))",
+        "first_displayed_line": 1,
+        "last_displayed_line": 12,
+        "verification": "manual visual comparison of unique raster code panel; original identifiers, operations, comments and line breaks retained; code not executed"
+      }
+    },
+    {
+      "source_page": 4,
+      "prompt": "Which pair of shapes is produced",
+      "options": [
+        "beta.shape = (5,1), \nbeta_col.shape = (5,)",
+        "beta.shape = (5,), \nbeta_col.shape = (5,1)",
+        "beta.shape = (1,5), \nbeta_col.shape = (5,1)",
+        "beta.shape = (5,), \nbeta_col.shape = (1,5)"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-04.png",
+      "source_render_sha256": "5c5d8c806ee192dfaa241871725a80a3b510ea84cd42ccd54861b15147ceaa3f",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p04-image1.png",
+        "sha256": "6e5bf5c1b4bf730aae075f89db830cd78e76c1feeeb65dbd464fb6e20256121e",
+        "pdf_rectangles": [
+          [
+            109.96363067626953,
+            330.638916015625,
+            455.5636291503906,
+            478.005126953125
+          ]
+        ],
+        "treatment": "native code"
+      },
+      "code": {
+        "text": "import numpy as np\nbeta = np.linspace(0, p-1, p)\n\nbeta_col = beta.reshape(p, 1)\n\nprint(beta.shape)\nprint(beta_col.shape)\n",
+        "first_displayed_line": 3,
+        "last_displayed_line": 10,
+        "verification": "manual visual comparison of unique raster code panel; original identifiers, operations, comments and line breaks retained; code not executed"
+      }
+    },
+    {
+      "source_page": 5,
+      "prompt": "Which statement about the following is correct?",
+      "options": [
+        "beta_col contains different \nvalues from beta because \nreshape recalculates the \nsequence",
+        "beta_col has one more \nobservation than beta",
+        "beta_col contains the same \nvalues but changes their \narrangement to a column vector",
+        "reshape(-1,1) changes the number \nof elements from 5 to 6"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-05.png",
+      "source_render_sha256": "94ca1830288428de277f738e470591dfb4976b8c21afdf6866aadb9fb471fc26",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p05-image1.png",
+        "sha256": "6e5bf5c1b4bf730aae075f89db830cd78e76c1feeeb65dbd464fb6e20256121e",
+        "pdf_rectangles": [
+          [
+            109.96363067626953,
+            330.638916015625,
+            455.5636291503906,
+            478.005126953125
+          ]
+        ],
+        "treatment": "native code"
+      },
+      "code": {
+        "text": "import numpy as np\nbeta = np.linspace(0, p-1, p)\n\nbeta_col = beta.reshape(p, 1)\n\nprint(beta.shape)\nprint(beta_col.shape)\n",
+        "first_displayed_line": 3,
+        "last_displayed_line": 10,
+        "verification": "manual visual comparison of unique raster code panel; original identifiers, operations, comments and line breaks retained; code not executed"
+      }
+    },
+    {
+      "source_page": 6,
+      "prompt": "What is the shape of y?",
+      "options": [
+        "(2000, 1)",
+        "(5,)",
+        "(2000,)",
+        "(2000, 2000)"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-06.png",
+      "source_render_sha256": "386217923739d92d35a4b1d61ba29c6631b05fe913a03679164523ba3322f121",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p06-image1.png",
+        "sha256": "5114490c6b584399386655be6b0fce6cf92b32886746f42836f78e93eefbfbe3",
+        "pdf_rectangles": [
+          [
+            102.48310852050781,
+            332.88311767578125,
+            462.29608154296875,
+            475.76104736328125
+          ]
+        ],
+        "treatment": "native code"
+      },
+      "code": {
+        "text": "n = 2000\nerror = np.random.normal(\n    loc=0,\n    scale=1,\n    size=(n, 1)\n).flatten()\n\ny = np.matmul(X, beta) + error",
+        "first_displayed_line": 21,
+        "last_displayed_line": 28,
+        "verification": "manual visual comparison of unique raster code panel; original identifiers, operations, comments and line breaks retained; code not executed"
+      }
+    },
+    {
+      "source_page": 7,
+      "prompt": "Now remove .flatten(),What is the most likely shape of y?",
+      "options": [
+        "(2000,1)",
+        "(2000,)",
+        "(5,2000)",
+        "(2000,2000)"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-07.png",
+      "source_render_sha256": "c6a201ee5bb3032fbfc0124bd74b92d58954cab9282cb044bd81e9b9751b9f89",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p07-image1.png",
+        "sha256": "5114490c6b584399386655be6b0fce6cf92b32886746f42836f78e93eefbfbe3",
+        "pdf_rectangles": [
+          [
+            102.48310852050781,
+            332.88311767578125,
+            462.29608154296875,
+            475.76104736328125
+          ]
+        ],
+        "treatment": "native code"
+      },
+      "code": {
+        "text": "n = 2000\nerror = np.random.normal(\n    loc=0,\n    scale=1,\n    size=(n, 1)\n).flatten()\n\ny = np.matmul(X, beta) + error",
+        "first_displayed_line": 21,
+        "last_displayed_line": 28,
+        "verification": "manual visual comparison of unique raster code panel; original identifiers, operations, comments and line breaks retained; code not executed"
+      }
+    },
+    {
+      "source_page": 8,
+      "prompt": "What is the value of all three variables? dot_ab, inner_ab, matmul_ab respectively",
+      "options": [
+        "[4,10,18], [4,10,18], \n[4,10,18]",
+        "32,32,32",
+        "21,15,32",
+        "32, [4,10,18], 32"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-08.png",
+      "source_render_sha256": "ee526cffb12076bab787ea30d1fad41a1614ed2cde66f05bd570800a619c55bc",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p08-image1.png",
+        "sha256": "f74fd0bc6fb58cdd52d061b6fbd181700aa5b4b793c5187846e2e89f3f09c820",
+        "pdf_rectangles": [
+          [
+            91.26233673095703,
+            349.3402404785156,
+            473.516845703125,
+            459.3038635253906
+          ]
+        ],
+        "treatment": "native code"
+      },
+      "code": {
+        "text": "a = np.arange(1, 4)\nb = np.arange(4, 7)\n\ndot_ab = np.dot(a, b)\ninner_ab = np.inner(a, b)\nmatmul_ab = np.matmul(a, b)",
+        "first_displayed_line": 30,
+        "last_displayed_line": 35,
+        "verification": "manual visual comparison of unique raster code panel; original identifiers, operations, comments and line breaks retained; code not executed"
+      }
+    },
+    {
+      "source_page": 9,
+      "prompt": "Now consider X.shape = (2000,5) and beta.shape=(5,)",
+      "options": [
+        "np.dot(X, beta) and \nnp.inner(X,beta) must always \nproduce identical results",
+        "np.matmul(x,beta) is invalid \nbecause beta in 1-dimensional",
+        "np.dot(X,beta) and \nnp.matmul(X,beta) produce a \nresult with shape (2000,)",
+        "np.matmul(X,beta) produces a \nshape (5,2000) because NumPy \nautomatically transposes X."
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-09.png",
+      "source_render_sha256": "407d13d4a45d52cdb3b1c1323ce3b7ef59b1f25a74fe0297e2af1c8d90ae431e",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p09-image1.png",
+        "sha256": "f74fd0bc6fb58cdd52d061b6fbd181700aa5b4b793c5187846e2e89f3f09c820",
+        "pdf_rectangles": [
+          [
+            91.26233673095703,
+            349.3402404785156,
+            473.516845703125,
+            459.3038635253906
+          ]
+        ],
+        "treatment": "native code"
+      },
+      "code": {
+        "text": "a = np.arange(1, 4)\nb = np.arange(4, 7)\n\ndot_ab = np.dot(a, b)\ninner_ab = np.inner(a, b)\nmatmul_ab = np.matmul(a, b)",
+        "first_displayed_line": 30,
+        "last_displayed_line": 35,
+        "verification": "manual visual comparison of unique raster code panel; original identifiers, operations, comments and line breaks retained; code not executed"
+      }
+    },
+    {
+      "source_page": 10,
+      "prompt": "Which option gives the correct shapes? X.T, A, b",
+      "options": [
+        "(5,2000), (5,5), (5,)",
+        "(2000,5),\n(2000,2000), (2000,)",
+        "(5,2000), (2000,2000),\n(5,)",
+        "(5,2000), (5,2000), \n(2000,)"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-10.png",
+      "source_render_sha256": "f426ac1b4d748e0f2a706efcfa1afb146db9b32a0ceca07fde5860909e405f9f",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p10-image1.png",
+        "sha256": "dc62c57abecdc793ee7040ba482ccaa29fa0fddc7257e5344256a32050aecf38",
+        "pdf_rectangles": [
+          [
+            126.4207763671875,
+            314.18182373046875,
+            438.3584289550781,
+            493.71429443359375
+          ]
+        ],
+        "treatment": "native code"
+      },
+      "code": {
+        "text": "X.shape\n# (2000,5)\n\ny.shape\n# (2000,)\n\nXt = X.T\n\nA = Xt @ X\nb = Xt @ y",
+        "first_displayed_line": 37,
+        "last_displayed_line": 46,
+        "verification": "manual visual comparison of unique raster code panel; original identifiers, operations, comments and line breaks retained; code not executed"
+      }
+    },
+    {
+      "source_page": 11,
+      "prompt": "A student changes,  A = X.T@X to A = X@X.T, what happens?",
+      "options": [
+        "The result remains (5,5) because \nmultiplication is commutative",
+        "The result becomes (2000,2000)",
+        "The operation becomes invalid \nbecause X must be square",
+        "The result becomes (5,) because \nX.T reduces one dimension"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-11.png",
+      "source_render_sha256": "9328064201cbd747f06e98099b520d27c271d23201eaa4a69aded6fe1cb59b9c",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p11-image1.png",
+        "sha256": "dc62c57abecdc793ee7040ba482ccaa29fa0fddc7257e5344256a32050aecf38",
+        "pdf_rectangles": [
+          [
+            126.4207763671875,
+            314.18182373046875,
+            438.3584289550781,
+            493.71429443359375
+          ]
+        ],
+        "treatment": "native code"
+      },
+      "code": {
+        "text": "X.shape\n# (2000,5)\n\ny.shape\n# (2000,)\n\nXt = X.T\n\nA = Xt @ X\nb = Xt @ y",
+        "first_displayed_line": 37,
+        "last_displayed_line": 46,
+        "verification": "manual visual comparison of unique raster code panel; original identifiers, operations, comments and line breaks retained; code not executed"
+      }
+    },
+    {
+      "source_page": 12,
+      "prompt": "What mathematical problem is np.linalg.solve solving here?",
+      "options": [
+        "Xbetahat = y",
+        "(X.TX)betahat = X.Ty",
+        "X.TX = X.Tybetahat",
+        "betahat = \n(X.TX)^-1X.Ty"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-12.png",
+      "source_render_sha256": "2bce04a4a4aa290243728a21285119f5e2eb1053f2bea6d624a452d894a05263",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p12-image1.png",
+        "sha256": "2890e8fe3d27f5bbabb680a5810c0c24a43365f8b2b59109fea502f5f0a2da88",
+        "pdf_rectangles": [
+          [
+            109.96363067626953,
+            367.29345703125,
+            455.5636291503906,
+            440.6025390625
+          ]
+        ],
+        "treatment": "native code"
+      },
+      "code": {
+        "text": "betahat = np.linalg.solve(\n    X.T @ X,\n    X.T @ y\n)",
+        "first_displayed_line": 48,
+        "last_displayed_line": 51,
+        "verification": "manual visual comparison of unique raster code panel; original identifiers, operations, comments and line breaks retained; code not executed"
+      }
+    },
+    {
+      "source_page": 13,
+      "prompt": "Which change would make the following code mathematically equivalent to the \noriginal OLS calculation, assuming the matrix is invertible?",
+      "options": [
+        "betahat = np.linalg.inv(X \n@ X.T) @ X.T @ y",
+        "betahat = np.linalg.inv(X \n@ X.T) @ X.T @ y",
+        "betahat = \nnp.linalg.inv(X.T) @ X @ y",
+        "betahat = X.T @ \nnp.linalg.inv(X) @ y"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-13.png",
+      "source_render_sha256": "543558e217266d4bf097ab358e5fa24263b769e9f549c2b0e6bb58ed5126bc59",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p13-image1.png",
+        "sha256": "3752401a154b3120c0c42416c8824a0b213544b78f3e5f2b31da3fe6c762aeaa",
+        "pdf_rectangles": [
+          [
+            89.01818084716797,
+            368.0415344238281,
+            475.76104736328125,
+            440.6025695800781
+          ]
+        ],
+        "treatment": "native code"
+      },
+      "code": {
+        "text": "betahat = np.linalg.solve(\n    X.T @ X,\n    X.T @ y\n)",
+        "first_displayed_line": 53,
+        "last_displayed_line": 56,
+        "verification": "manual visual comparison of unique raster code panel; original identifiers, operations, comments and line breaks retained; code not executed"
+      }
+    },
+    {
+      "source_page": 14,
+      "prompt": "What are the shapes of X @ beta, error, and y?",
+      "options": [
+        "(2000,), (2000,),\n(2000,)",
+        "(2000,1), (2000,1),\n(2000,1)",
+        "(5,1), (2000,1), (5,2000)",
+        "(2000,1), (2000,1), \n(2000,2000)"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-14.png",
+      "source_render_sha256": "d9405c32a834481740b0626a33dce5cb143de937ac3a16e8614fb9e2c1a81b71",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p14-image1.png",
+        "sha256": "9303cc26c8512ab7f65766af48856f6c23c9573a63aad379d5261caf252ccd4e",
+        "pdf_rectangles": [
+          [
+            59.844154357910156,
+            327.646728515625,
+            504.9350280761719,
+            480.24932861328125
+          ]
+        ],
+        "treatment": "native code"
+      },
+      "code": {
+        "text": "X = np.random.normal(0, 1, size=(n,p))\n\nbeta = np.linspace(0, p-1, p).reshape(p,1)\n\nerror = np.random.normal(\n    0, 1, size=(n,1)\n)\n\ny = X @ beta + error\n",
+        "first_displayed_line": 58,
+        "last_displayed_line": 67,
+        "verification": "manual visual comparison of unique raster code panel; original identifiers, operations, comments and line breaks retained; code not executed"
+      }
+    },
+    {
+      "source_page": 15,
+      "prompt": "Which statement gives the best overall interpretation of the code?",
+      "options": [
+        "The code estimates the mean of y using a \nrandomly generated design matrix and \nthen normalises the coefficients.",
+        "The code generates synthetic observations \nfrom a linear model with known coefficients \nand random noise, then estimates the \ncoefficients using OLS.",
+        "The code generates random coefficients \nand uses OLS to determine which \nobservations belong to each feature.",
+        "The code performs a matrix decomposition \nof X, uses the resulting eigenvectors to \npredict y, and stores them in betahat"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-15.png",
+      "source_render_sha256": "d0c0897aa7cbeccd4b28a35116dd1adf665109d7225aea07d658f87be402b485",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p15-image1.png",
+        "sha256": "08f16ebb06d84de15ff68ffb5ed2c4b281091aaf3bbcb53dca790e2fb4d171bd",
+        "pdf_rectangles": [
+          [
+            59.844154357910156,
+            235.63632202148438,
+            504.93505859375,
+            572.2597045898438
+          ]
+        ],
+        "treatment": "native code"
+      },
+      "code": {
+        "text": "n = 2000\np = 5\n\nX = np.random.normal(\n    0, 1, size=(n,p)\n)\n\nbeta = np.linspace(\n    0, p-1, p\n)\n\nerror = np.random.normal(\n    0, 1, size=(n,1)\n).flatten()\n\ny = X @ beta + error\n\nbetahat = np.linalg.solve(\n    X.T @ X,\n    X.T @ y\n)",
+        "first_displayed_line": 68,
+        "last_displayed_line": 88,
+        "verification": "manual visual comparison of unique raster code panel; original identifiers, operations, comments and line breaks retained; code not executed"
+      }
+    },
+    {
+      "source_page": 16,
+      "prompt": "Suppose lst = [4,1,3,2], what happens when j= 0, and what is he list after this pass?",
+      "options": [
+        "[4,1,3,2]",
+        "[1,4,3,2]",
+        "[1,3,4,2]",
+        "([2,3,1,4])"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-16.png",
+      "source_render_sha256": "09ed28fc83246822771462252426ec404912829885d830bb7836b9ca993476ed",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p16-image1.png",
+        "sha256": "653faa1927dd488531f84a03ce840aa5331cacaa4e1226417e18bc7965c761ec",
+        "pdf_rectangles": [
+          [
+            88.27012634277344,
+            345.5999755859375,
+            477.25714111328125,
+            463.04412841796875
+          ]
+        ],
+        "treatment": "native code"
+      },
+      "code": {
+        "text": "def function(lst):\n    for i in range(len(lst)):\n        for j in range(len(lst)-1-i):\n            if lst[j] > lst[j+1]:\n                lst[j], lst[j+1] = lst[j+1], lst[j]\n            else:\n                pass\n    return lst",
+        "first_displayed_line": 1,
+        "last_displayed_line": 8,
+        "verification": "manual visual comparison of unique raster code panel; original identifiers, operations, comments and line breaks retained; code not executed"
+      }
+    },
+    {
+      "source_page": 17,
+      "prompt": "Suppose we have a sorted list = [1,2,3,4], what would happen if we run the \nalgorithm with this",
+      "options": [
+        "The algorithm immediately stops",
+        "Every pair is swapped",
+        "No swaps occur, but the \nalgorithm still performs its loops",
+        "The list becomes reversed"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-17.png",
+      "source_render_sha256": "b3beddf52471cd2c8b5f9b070dfa19632f8ed199cbdc61d10c5a2eb4f55bc75f",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p17-image1.png",
+        "sha256": "653faa1927dd488531f84a03ce840aa5331cacaa4e1226417e18bc7965c761ec",
+        "pdf_rectangles": [
+          [
+            88.27012634277344,
+            345.5999755859375,
+            477.25714111328125,
+            463.04412841796875
+          ]
+        ],
+        "treatment": "native code"
+      },
+      "code": {
+        "text": "def function(lst):\n    for i in range(len(lst)):\n        for j in range(len(lst)-1-i):\n            if lst[j] > lst[j+1]:\n                lst[j], lst[j+1] = lst[j+1], lst[j]\n            else:\n                pass\n    return lst",
+        "first_displayed_line": 1,
+        "last_displayed_line": 8,
+        "verification": "manual visual comparison of unique raster code panel; original identifiers, operations, comments and line breaks retained; code not executed"
+      }
+    },
+    {
+      "source_page": 18,
+      "prompt": "Note that the second loop is indexed as len(lst)-1-i. After the first pass, why do we \nnot need to consider the final element?",
+      "options": [],
+      "scores": [
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-18.png",
+      "source_render_sha256": "bc62d6dab5e150b84b0705e6184e322acefba60cf96cdc04ba4a43171bec53ee",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p18-image1.png",
+        "sha256": "0a3ed0ca092fdd8b61f85013dde12b7c4082aa32a3b34de9022c30c630da89dd",
+        "pdf_rectangles": [
+          [
+            88.27012634277344,
+            345.5999755859375,
+            477.25714111328125,
+            463.04412841796875
+          ]
+        ],
+        "treatment": "native code"
+      },
+      "code": {
+        "text": "def function(lst):\n    for i in range(len(lst)):\n        for j in range(len(lst)-1-i):\n            if lst[j] > lst[j+1]:\n                lst[j], lst[j+1] = lst[j+1], lst[j]\n            else:\n                pass\n    return lst",
+        "first_displayed_line": 1,
+        "last_displayed_line": 8,
+        "verification": "manual visual comparison of unique raster code panel; original identifiers, operations, comments and line breaks retained; code not executed"
+      }
+    },
+    {
+      "source_page": 19,
+      "prompt": "For a list containing n elements, approximately how many comparisons take \nplace? Hence, deduce the time complexity of the algorithm.",
+      "options": [
+        "O(n)",
+        "O(log n)",
+        "O(n log n)",
+        "O(n^2)"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-19.png",
+      "source_render_sha256": "b1d447e1bfe552ffc8216980a3d3be150da178f178e0378a0bccbcc07fef664a",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p19-image1.png",
+        "sha256": "653faa1927dd488531f84a03ce840aa5331cacaa4e1226417e18bc7965c761ec",
+        "pdf_rectangles": [
+          [
+            88.27012634277344,
+            345.5999755859375,
+            477.25714111328125,
+            463.04412841796875
+          ]
+        ],
+        "treatment": "native code"
+      },
+      "code": {
+        "text": "def function(lst):\n    for i in range(len(lst)):\n        for j in range(len(lst)-1-i):\n            if lst[j] > lst[j+1]:\n                lst[j], lst[j+1] = lst[j+1], lst[j]\n            else:\n                pass\n    return lst",
+        "first_displayed_line": 1,
+        "last_displayed_line": 8,
+        "verification": "manual visual comparison of unique raster code panel; original identifiers, operations, comments and line breaks retained; code not executed"
+      }
+    },
+    {
+      "source_page": 20,
+      "prompt": "What would happen if the second loop was indexed as range(len(lst)-2) instead?  \nWould the time complexity change?",
+      "options": [],
+      "scores": [
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-20.png",
+      "source_render_sha256": "fe80401e050125dd9877fe74e80e73433954dfe831db4158e4df1428b7d65500",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p20-image1.png",
+        "sha256": "653faa1927dd488531f84a03ce840aa5331cacaa4e1226417e18bc7965c761ec",
+        "pdf_rectangles": [
+          [
+            88.27012634277344,
+            345.5999755859375,
+            477.25714111328125,
+            463.04412841796875
+          ]
+        ],
+        "treatment": "native code"
+      },
+      "code": {
+        "text": "def function(lst):\n    for i in range(len(lst)):\n        for j in range(len(lst)-1-i):\n            if lst[j] > lst[j+1]:\n                lst[j], lst[j+1] = lst[j+1], lst[j]\n            else:\n                pass\n    return lst",
+        "first_displayed_line": 1,
+        "last_displayed_line": 8,
+        "verification": "manual visual comparison of unique raster code panel; original identifiers, operations, comments and line breaks retained; code not executed"
+      }
+    },
+    {
+      "source_page": 21,
+      "prompt": "The function average_squared_loss uses range(len(data)) but divides by \nlen(targets). If len(data)  != len(targets), what is the consqeuence",
+      "options": [
+        "The function will raise an IndexError",
+        "The function will compute a weighted \naverage.",
+        "The function will silently produce an \nincorrect loss because the loop and the \nnormalisation use different lengths.",
+        "The function will automatically truncate the \nlonger list."
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-21.png",
+      "source_render_sha256": "f3fa95d19fea82e560aaddca182e1ed93fd1639818078ec89b14be290054c73b",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p21-image1.png",
+        "sha256": "13754ad5ed0b2373ce3174c66f1dc6eed14db426486684458969c189b7e0e1a8",
+        "pdf_rectangles": [
+          [
+            59.844154357910156,
+            320.1662292480469,
+            504.9350280761719,
+            487.7298583984375
+          ]
+        ],
+        "treatment": "native code"
+      },
+      "code": {
+        "text": "predictions = [210, 180, 250]\ndata = [200, 200, 240]\ndef loss_function(predictions,data):\n    loss_fun = 0\n    for i in range(len(data)):\n        loss_fun += (predictions[i]-data[i])**2/len(data)\n    return loss_fun\n# print(loss_function(predictions,data))\n\ndef average_squared_loss(predictions,targets):\n    loss = 0\n    for i in range(len(data)):\n        loss += (predictions[i]-targets[i])**2/len(targets)\n    return loss",
+        "first_displayed_line": 1,
+        "last_displayed_line": 14,
+        "verification": "manual visual comparison of unique raster code panel; original identifiers, operations, comments and line breaks retained; code not executed"
+      }
+    },
+    {
+      "source_page": 22,
+      "prompt": "The questions concerns empirical loss and expected loss. Which statement is \ncorrect?",
+      "options": [
+        "Empirical loss is the loss on unseen data; \nexpected loss is the loss on training data.",
+        "Empirical loss is the average loss on the \nobserved training data; expected loss is the \naverage loss over the true data-generating \ndistribution.",
+        "Empirical loss and expected loss are \nalways equal when the model is correctly \nspecified.",
+        "Expected loss can be computed exactly \nfrom a finite training set without any \nassumptions."
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-22.png",
+      "source_render_sha256": "64f73bf6340399e464a30d4d3aa29e992f5cd196f545c882ebe29985b1a653d6",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p22-image1.png",
+        "sha256": "13754ad5ed0b2373ce3174c66f1dc6eed14db426486684458969c189b7e0e1a8",
+        "pdf_rectangles": [
+          [
+            59.844154357910156,
+            320.1662292480469,
+            504.9350280761719,
+            487.7298583984375
+          ]
+        ],
+        "treatment": "native code"
+      },
+      "code": {
+        "text": "predictions = [210, 180, 250]\ndata = [200, 200, 240]\ndef loss_function(predictions,data):\n    loss_fun = 0\n    for i in range(len(data)):\n        loss_fun += (predictions[i]-data[i])**2/len(data)\n    return loss_fun\n# print(loss_function(predictions,data))\n\ndef average_squared_loss(predictions,targets):\n    loss = 0\n    for i in range(len(data)):\n        loss += (predictions[i]-targets[i])**2/len(targets)\n    return loss",
+        "first_displayed_line": 1,
+        "last_displayed_line": 14,
+        "verification": "manual visual comparison of unique raster code panel; original identifiers, operations, comments and line breaks retained; code not executed"
+      }
+    },
+    {
+      "source_page": 23,
+      "prompt": "Why is minimising the expected loss (rather than the empirical loss) the \nfundamental goal of supervised learning?",
+      "options": [
+        "Because the expected loss is always \nsmaller than the empirical loss.",
+        "Because minimising the empirical loss can \nlead to memorisation of noise, whereas the \nexpected loss measures true \ngeneralisation to unseen data.",
+        "Because the expected loss can be \ncomputed in closed form for all models.",
+        "Because the empirical loss is not \ndifferentiable, so gradient descent cannot \nbe used."
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-23.png",
+      "source_render_sha256": "dd23c134da1dc2cb7a3d505e1c67a272aa7e41c547f1029064561044760c711d",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p23-image1.png",
+        "sha256": "13754ad5ed0b2373ce3174c66f1dc6eed14db426486684458969c189b7e0e1a8",
+        "pdf_rectangles": [
+          [
+            59.844154357910156,
+            320.1662292480469,
+            504.9350280761719,
+            487.7298583984375
+          ]
+        ],
+        "treatment": "native code"
+      },
+      "code": {
+        "text": "predictions = [210, 180, 250]\ndata = [200, 200, 240]\ndef loss_function(predictions,data):\n    loss_fun = 0\n    for i in range(len(data)):\n        loss_fun += (predictions[i]-data[i])**2/len(data)\n    return loss_fun\n# print(loss_function(predictions,data))\n\ndef average_squared_loss(predictions,targets):\n    loss = 0\n    for i in range(len(data)):\n        loss += (predictions[i]-targets[i])**2/len(targets)\n    return loss",
+        "first_displayed_line": 1,
+        "last_displayed_line": 14,
+        "verification": "manual visual comparison of unique raster code panel; original identifiers, operations, comments and line breaks retained; code not executed"
+      }
+    },
+    {
+      "source_page": 24,
+      "prompt": "Which of the following best describes the relationship between empirical loss \nand expected loss in a typical overfitting scenario?",
+      "options": [
+        "Both are high;",
+        "Empirical loss is low but \nexpected loss is high;.",
+        "Both are low",
+        "Empirical loss is high but \nexpected loss is low"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-24.png",
+      "source_render_sha256": "3c6f213cbf004cfd9f4e0615d918d2d74bde32ec53c1f2d72e312ab7966367c1",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p24-image1.png",
+        "sha256": "13754ad5ed0b2373ce3174c66f1dc6eed14db426486684458969c189b7e0e1a8",
+        "pdf_rectangles": [
+          [
+            59.844154357910156,
+            320.1662292480469,
+            504.9350280761719,
+            487.7298583984375
+          ]
+        ],
+        "treatment": "native code"
+      },
+      "code": {
+        "text": "predictions = [210, 180, 250]\ndata = [200, 200, 240]\ndef loss_function(predictions,data):\n    loss_fun = 0\n    for i in range(len(data)):\n        loss_fun += (predictions[i]-data[i])**2/len(data)\n    return loss_fun\n# print(loss_function(predictions,data))\n\ndef average_squared_loss(predictions,targets):\n    loss = 0\n    for i in range(len(data)):\n        loss += (predictions[i]-targets[i])**2/len(targets)\n    return loss",
+        "first_displayed_line": 1,
+        "last_displayed_line": 14,
+        "verification": "manual visual comparison of unique raster code panel; original identifiers, operations, comments and line breaks retained; code not executed"
+      }
+    },
+    {
+      "source_page": 25,
+      "prompt": "The question states that the expected loss \"serves as a proxy for the model's \nability to generalise.\" What does this mean?",
+      "options": [
+        "The expected loss is a theoretical quantity \nthat we cannot estimate in practice, so it is \nuseless.",
+        "Minimising the expected loss encourages \nthe model to capture the underlying \npattern rather than memorise the training \nsample, leading to better perfor",
+        "The expected loss and the training loss are \nidentical when the model is linear.",
+        "The expected loss can only be minimised \nby using a neural network."
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-25.png",
+      "source_render_sha256": "3d8e0a5a12d0d74799ec266ce8a5baeb787e8e01cad9a2344484a977d4dfe415",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p25-image1.png",
+        "sha256": "13754ad5ed0b2373ce3174c66f1dc6eed14db426486684458969c189b7e0e1a8",
+        "pdf_rectangles": [
+          [
+            59.844154357910156,
+            320.1662292480469,
+            504.9350280761719,
+            487.7298583984375
+          ]
+        ],
+        "treatment": "native code"
+      },
+      "code": {
+        "text": "predictions = [210, 180, 250]\ndata = [200, 200, 240]\ndef loss_function(predictions,data):\n    loss_fun = 0\n    for i in range(len(data)):\n        loss_fun += (predictions[i]-data[i])**2/len(data)\n    return loss_fun\n# print(loss_function(predictions,data))\n\ndef average_squared_loss(predictions,targets):\n    loss = 0\n    for i in range(len(data)):\n        loss += (predictions[i]-targets[i])**2/len(targets)\n    return loss",
+        "first_displayed_line": 1,
+        "last_displayed_line": 14,
+        "verification": "manual visual comparison of unique raster code panel; original identifiers, operations, comments and line breaks retained; code not executed"
+      }
+    },
+    {
+      "source_page": 26,
+      "prompt": "Why is minimizing expected loss important in machine learning? How does it \nrelate to performance on new (unseen) data?",
+      "options": [],
+      "scores": [],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-26.png",
+      "source_render_sha256": "74d08fec5923954da21ba67c19fe078d74725d2029e3725bc5288e3b07dbee42",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p26-image1.png",
+        "sha256": "13754ad5ed0b2373ce3174c66f1dc6eed14db426486684458969c189b7e0e1a8",
+        "pdf_rectangles": [
+          [
+            59.844154357910156,
+            320.1662292480469,
+            504.9350280761719,
+            487.7298583984375
+          ]
+        ],
+        "treatment": "native code"
+      },
+      "code": {
+        "text": "predictions = [210, 180, 250]\ndata = [200, 200, 240]\ndef loss_function(predictions,data):\n    loss_fun = 0\n    for i in range(len(data)):\n        loss_fun += (predictions[i]-data[i])**2/len(data)\n    return loss_fun\n# print(loss_function(predictions,data))\n\ndef average_squared_loss(predictions,targets):\n    loss = 0\n    for i in range(len(data)):\n        loss += (predictions[i]-targets[i])**2/len(targets)\n    return loss",
+        "first_displayed_line": 1,
+        "last_displayed_line": 14,
+        "verification": "manual visual comparison of unique raster code panel; original identifiers, operations, comments and line breaks retained; code not executed"
+      }
+    },
+    {
+      "source_page": 27,
+      "prompt": "What does np.random.multivariate_normal(mu, sigma_1, 1000) return?",
+      "options": [
+        "A single 2-dimensional vector \ndrawn from a Gaussian with \nmean mu and covariance sigma_1",
+        "A 1000×21000×2 array where \neach row is an independent draw \nfrom N(μ,Σ1)N(μ,Σ1​",
+        "A 2×10002×1000 array of \nstandard normal samples.",
+        "The eigenvalues and \neigenvectors of sigma_1."
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-27.png",
+      "source_render_sha256": "2bba2e7b939219f08d37bf6e61680b08c13174177ef452cb7965ef81ab4c75e2",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p27-image1.png",
+        "sha256": "23337dc51fd48a7d4143b1e2cf55631cc39bf68c2970d51d26778683401d53dc",
+        "pdf_rectangles": [
+          [
+            59.844154357910156,
+            270.7947692871094,
+            504.93505859375,
+            537.1012573242188
+          ]
+        ],
+        "treatment": "native code"
+      },
+      "code": {
+        "text": "mu = np.array([0, 0])\n\nsigma_1 = np.array([[2, 0],\n                    [0, 1]])\n\nsigma_2 = np.array([[2, 0.9],\n                    [0.9, 1]])\n\neigenvalues_1, eigenvectors_1 = np.linalg.eigh(sigma_1)\neigenvalues_2, eigenvectors_2 = np.linalg.eigh(sigma_2)\n\nsample_mult_1 = np.random.multivariate_normal(mu, sigma_1, 1000)\nsample_mult_2 = np.random.multivariate_normal(mu, sigma_2, 1000)\n\nx1, y1 = sample_mult_1[:, 0], sample_mult_1[:, 1]\nx2, y2 = sample_mult_2[:, 0], sample_mult_2[:, 1]\n\nfig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))\nax1.scatter(x1, y1, alpha=0.5)\nax1.set_aspect('equal')\nax2.scatter(x2, y2, alpha=0.5)\nax2.set_aspect('equal')\nplt.show()",
+        "first_displayed_line": 1,
+        "last_displayed_line": 23,
+        "verification": "manual visual comparison of unique raster code panel; original identifiers, operations, comments and line breaks retained; code not executed"
+      }
+    },
+    {
+      "source_page": 28,
+      "prompt": "What are the eigenvalues of sigma_1",
+      "options": [
+        "1 and 2",
+        "0.5 and 1",
+        "2 and 0.9",
+        "0 and 1"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-28.png",
+      "source_render_sha256": "2ae2f461aa122e3cb8ff3ebd216adc163692c2f4fad8facf2f027c51e47a6947",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p28-image1.png",
+        "sha256": "2f80cf902fe0f16bab6025e98c99b79eb108d6a3eda374b977d22cbf6f53593b",
+        "pdf_rectangles": [
+          [
+            59.844154357910156,
+            270.7947692871094,
+            504.93505859375,
+            537.1012573242188
+          ]
+        ],
+        "treatment": "native code"
+      },
+      "code": {
+        "text": "mu = np.array([0, 0])\n\nsigma_1 = np.array([[2, 0],\n                    [0, 1]])\n\nsigma_2 = np.array([[2, 0.9],\n                    [0.9, 1]])\n\neigenvalues_1, eigenvectors_1 = np.linalg.eigh(sigma_1)\neigenvalues_2, eigenvectors_2 = np.linalg.eigh(sigma_2)\n\nsample_mult_1 = np.random.multivariate_normal(mu, sigma_1, 1000)\nsample_mult_2 = np.random.multivariate_normal(mu, sigma_2, 1000)\n\nx1, y1 = sample_mult_1[:, 0], sample_mult_1[:, 1]\nx2, y2 = sample_mult_2[:, 0], sample_mult_2[:, 1]\n\nfig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))\nax1.scatter(x1, y1, alpha=0.5)\nax1.set_aspect('equal')\nax2.scatter(x2, y2, alpha=0.5)\nax2.set_aspect('equal')\nplt.show()",
+        "first_displayed_line": 1,
+        "last_displayed_line": 23,
+        "verification": "manual visual comparison of unique raster code panel; original identifiers, operations, comments and line breaks retained; code not executed"
+      }
+    },
+    {
+      "source_page": 29,
+      "prompt": "The eigenvalues of sigma_1 are 2 and 1. What does the eigenvalue 2 represent?",
+      "options": [
+        "The data is tightly clustered \nalong the corresponding \neigenvector direction.",
+        "The data has high variance \n(spread) along the corresponding \neigenvector direction.",
+        "The mean of the distribution is 2",
+        "The correlation between the two \nvariables is 2."
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-29.png",
+      "source_render_sha256": "8b2743c8845c80df5876ab44e48bc22c5b1f07f7f204724f00b92add6ad838f0",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p29-image1.png",
+        "sha256": "23337dc51fd48a7d4143b1e2cf55631cc39bf68c2970d51d26778683401d53dc",
+        "pdf_rectangles": [
+          [
+            59.844154357910156,
+            270.7947692871094,
+            504.93505859375,
+            537.1012573242188
+          ]
+        ],
+        "treatment": "native code"
+      },
+      "code": {
+        "text": "mu = np.array([0, 0])\n\nsigma_1 = np.array([[2, 0],\n                    [0, 1]])\n\nsigma_2 = np.array([[2, 0.9],\n                    [0.9, 1]])\n\neigenvalues_1, eigenvectors_1 = np.linalg.eigh(sigma_1)\neigenvalues_2, eigenvectors_2 = np.linalg.eigh(sigma_2)\n\nsample_mult_1 = np.random.multivariate_normal(mu, sigma_1, 1000)\nsample_mult_2 = np.random.multivariate_normal(mu, sigma_2, 1000)\n\nx1, y1 = sample_mult_1[:, 0], sample_mult_1[:, 1]\nx2, y2 = sample_mult_2[:, 0], sample_mult_2[:, 1]\n\nfig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))\nax1.scatter(x1, y1, alpha=0.5)\nax1.set_aspect('equal')\nax2.scatter(x2, y2, alpha=0.5)\nax2.set_aspect('equal')\nplt.show()",
+        "first_displayed_line": 1,
+        "last_displayed_line": 23,
+        "verification": "manual visual comparison of unique raster code panel; original identifiers, operations, comments and line breaks retained; code not executed"
+      }
+    },
+    {
+      "source_page": 30,
+      "prompt": "In sigma_2, the off-diagonal entry is 0.9. What does this indicate?",
+      "options": [
+        "The two variables are \nuncorrelated.",
+        "There is a strong positive \ncorrelation between the two \nvariables.",
+        "The variance of the second \nvariable is 0.9.",
+        "The mean of the distribution is 0.9."
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-30.png",
+      "source_render_sha256": "98cf59b4f54d22fc9c460819ccdc508e21a9b4f82ac8253b8b82cbc2f8a9363c",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p30-image1.png",
+        "sha256": "23337dc51fd48a7d4143b1e2cf55631cc39bf68c2970d51d26778683401d53dc",
+        "pdf_rectangles": [
+          [
+            59.844154357910156,
+            270.7947692871094,
+            504.93505859375,
+            537.1012573242188
+          ]
+        ],
+        "treatment": "native code"
+      },
+      "code": {
+        "text": "mu = np.array([0, 0])\n\nsigma_1 = np.array([[2, 0],\n                    [0, 1]])\n\nsigma_2 = np.array([[2, 0.9],\n                    [0.9, 1]])\n\neigenvalues_1, eigenvectors_1 = np.linalg.eigh(sigma_1)\neigenvalues_2, eigenvectors_2 = np.linalg.eigh(sigma_2)\n\nsample_mult_1 = np.random.multivariate_normal(mu, sigma_1, 1000)\nsample_mult_2 = np.random.multivariate_normal(mu, sigma_2, 1000)\n\nx1, y1 = sample_mult_1[:, 0], sample_mult_1[:, 1]\nx2, y2 = sample_mult_2[:, 0], sample_mult_2[:, 1]\n\nfig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))\nax1.scatter(x1, y1, alpha=0.5)\nax1.set_aspect('equal')\nax2.scatter(x2, y2, alpha=0.5)\nax2.set_aspect('equal')\nplt.show()",
+        "first_displayed_line": 1,
+        "last_displayed_line": 23,
+        "verification": "manual visual comparison of unique raster code panel; original identifiers, operations, comments and line breaks retained; code not executed"
+      }
+    },
+    {
+      "source_page": 31,
+      "prompt": "Which of the following best describes the difference between the two scatter \nplots?",
+      "options": [
+        "Both plots show circular clouds with \nno orientation.",
+        "The first plot shows an axis-aligned \nellipse; the second shows a tilted \nellipse due to the positive covariance.",
+        "Both plots show tilted ellipses.",
+        "The second plot shows a circular \ncloud because the off-diagonal is \nlarge."
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-31.png",
+      "source_render_sha256": "63c658d1db95dfa3c44e5d70ed43b523ca461bcad95de31625482e6d53413f02",
+      "literal_preservation": true,
+      "figures": [
+        {
+          "path": "native-polls/assets/scatter-pair.png",
+          "sha256": "91a4321b645eac4cb9e7b76f85017ca70c8cb072633e7f16dcf5c62dc2a0b36b",
+          "embedded_source_image": "renders/p31-image1.png",
+          "embedded_source_image_sha256": "62f303ef96e6acbe701c9f0d099094aaf649ec964d5b89cb03e40037c598ef7d",
+          "crop_pixels": [
+            115,
+            95,
+            1340,
+            510
+          ],
+          "source_image_size": [
+            1445,
+            577
+          ],
+          "source_page_rectangle": [
+            59.844154357910156,
+            314.9298400878906,
+            504.9350280761719,
+            492.9661865234375
+          ],
+          "contains": "only two scatterplots with numeric ticks; no code, questions or options",
+          "axis_titles": null,
+          "plot_titles": null
+        }
+      ],
+      "original_embedded_context": {
+        "path": "renders/p31-image1.png",
+        "sha256": "62f303ef96e6acbe701c9f0d099094aaf649ec964d5b89cb03e40037c598ef7d",
+        "pdf_rectangles": [
+          [
+            59.844154357910156,
+            314.9298400878906,
+            504.9350280761719,
+            492.9661865234375
+          ]
+        ],
+        "treatment": "plot-only crop"
+      },
+      "code": null
+    },
+    {
+      "source_page": 32,
+      "prompt": "In the first plot, the ellipse is wider along the x-axis than the y-axis. Why?",
+      "options": [
+        "Because the mean of X1X1​ is \ngreater than the mean of X2X2​.",
+        "Because the variance of X1X1​ (2) \nis larger than the variance of \nX2X2​ (1).",
+        "Because the covariance \nbetween X1X1​ and X2X2​ is zero.",
+        "Because the sample size is 1000."
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-32.png",
+      "source_render_sha256": "971c0f9fd0c2f94f9698b6449822cbaf70f20ff0d66dbc2caa964d339816647c",
+      "literal_preservation": true,
+      "figures": [
+        {
+          "path": "native-polls/assets/scatter-pair.png",
+          "sha256": "91a4321b645eac4cb9e7b76f85017ca70c8cb072633e7f16dcf5c62dc2a0b36b",
+          "embedded_source_image": "renders/p32-image1.png",
+          "embedded_source_image_sha256": "62f303ef96e6acbe701c9f0d099094aaf649ec964d5b89cb03e40037c598ef7d",
+          "crop_pixels": [
+            115,
+            95,
+            1340,
+            510
+          ],
+          "source_image_size": [
+            1445,
+            577
+          ],
+          "source_page_rectangle": [
+            59.844154357910156,
+            314.9298400878906,
+            504.9350280761719,
+            492.9661865234375
+          ],
+          "contains": "only two scatterplots with numeric ticks; no code, questions or options",
+          "axis_titles": null,
+          "plot_titles": null
+        }
+      ],
+      "original_embedded_context": {
+        "path": "renders/p32-image1.png",
+        "sha256": "62f303ef96e6acbe701c9f0d099094aaf649ec964d5b89cb03e40037c598ef7d",
+        "pdf_rectangles": [
+          [
+            59.844154357910156,
+            314.9298400878906,
+            504.9350280761719,
+            492.9661865234375
+          ]
+        ],
+        "treatment": "plot-only crop"
+      },
+      "code": null
+    },
+    {
+      "source_page": 33,
+      "prompt": "If you computed the empirical covariance matrix of sample_mult_2, which of \nthe following would you expect?",
+      "options": [
+        "The diagonal entries would be near 0, \nand the off-diagonal near 1",
+        "The empirical covariance would be \nclose to sigma_2, with diagonal \nentries near 2 and 1 and off-diagonal \nnear 0.9.",
+        "The empirical covariance would be \nexactly equal to sigma_1.",
+        "The empirical covariance would be \nthe identity matrix."
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-33.png",
+      "source_render_sha256": "e2b344c319f81e43a9b319aeee00c3e7d32344b4eeb4c8564fe452683675b7aa",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p33-image1.png",
+        "sha256": "23337dc51fd48a7d4143b1e2cf55631cc39bf68c2970d51d26778683401d53dc",
+        "pdf_rectangles": [
+          [
+            59.844154357910156,
+            270.7947692871094,
+            504.93505859375,
+            537.1012573242188
+          ]
+        ],
+        "treatment": "native code"
+      },
+      "code": {
+        "text": "mu = np.array([0, 0])\n\nsigma_1 = np.array([[2, 0],\n                    [0, 1]])\n\nsigma_2 = np.array([[2, 0.9],\n                    [0.9, 1]])\n\neigenvalues_1, eigenvectors_1 = np.linalg.eigh(sigma_1)\neigenvalues_2, eigenvectors_2 = np.linalg.eigh(sigma_2)\n\nsample_mult_1 = np.random.multivariate_normal(mu, sigma_1, 1000)\nsample_mult_2 = np.random.multivariate_normal(mu, sigma_2, 1000)\n\nx1, y1 = sample_mult_1[:, 0], sample_mult_1[:, 1]\nx2, y2 = sample_mult_2[:, 0], sample_mult_2[:, 1]\n\nfig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))\nax1.scatter(x1, y1, alpha=0.5)\nax1.set_aspect('equal')\nax2.scatter(x2, y2, alpha=0.5)\nax2.set_aspect('equal')\nplt.show()",
+        "first_displayed_line": 1,
+        "last_displayed_line": 23,
+        "verification": "manual visual comparison of unique raster code panel; original identifiers, operations, comments and line breaks retained; code not executed"
+      }
+    },
+    {
+      "source_page": 34,
+      "prompt": "Which probability is the question asking you to calculate?",
+      "options": [
+        "P(Positive∣Disease)",
+        "P(Disease∣Positive)",
+        "P(Disease∣Negative)",
+        "P(Positive∣No Disease\n)"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-34.png",
+      "source_render_sha256": "9a694233ff6dc43a315dbef5fa1b7018a70da0369201e8a64fc200faee3bbb93",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p34-image1.png",
+        "sha256": "2ca3c3b32267b16b7031db14b319b1240d041bc31463877d4016b8077867f19f",
+        "pdf_rectangles": [
+          [
+            59.844154357910156,
+            178.78436279296875,
+            504.9350280761719,
+            629.111572265625
+          ]
+        ],
+        "treatment": "native problem text and mathematics"
+      },
+      "code": null,
+      "context": "Complete native reproduction of embedded diagnostic-testing problem 2.8, including formula, steps and bonus bullets."
+    },
+    {
+      "source_page": 35,
+      "prompt": "What does the 99% specificity tell us?",
+      "options": [
+        "P(Disease∣Positive)=0\n.99",
+        "P(Positive∣Disease)=0\n.99",
+        "P(Negative∣No Diseas\ne)=0.99",
+        "P(No Disease∣Negativ\ne)=0.99"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-35.png",
+      "source_render_sha256": "4e3b2d32e3fd8915432af4d13e01edbf67037832b4df18ac32ddf1fdfcdb6b81",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p35-image1.png",
+        "sha256": "2ca3c3b32267b16b7031db14b319b1240d041bc31463877d4016b8077867f19f",
+        "pdf_rectangles": [
+          [
+            59.844154357910156,
+            178.78436279296875,
+            504.9350280761719,
+            629.111572265625
+          ]
+        ],
+        "treatment": "native problem text and mathematics"
+      },
+      "code": null,
+      "context": "Complete native reproduction of embedded diagnostic-testing problem 2.8, including formula, steps and bonus bullets."
+    },
+    {
+      "source_page": 36,
+      "prompt": "Which group can generate false-positive results?",
+      "options": [
+        "Only people who \nhave the disease",
+        "Only people who test \nnegative",
+        "People who do not \nhave the disease",
+        "Nobody, because the \ntest is 99% accurate"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-36.png",
+      "source_render_sha256": "619512c30cff0dd22cbbdb5f06d630aa50b158f7210588c8eadd947c6cae48ba",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p36-image1.png",
+        "sha256": "2ca3c3b32267b16b7031db14b319b1240d041bc31463877d4016b8077867f19f",
+        "pdf_rectangles": [
+          [
+            59.844154357910156,
+            178.78436279296875,
+            504.9350280761719,
+            629.111572265625
+          ]
+        ],
+        "treatment": "native problem text and mathematics"
+      },
+      "code": null,
+      "context": "Complete native reproduction of embedded diagnostic-testing problem 2.8, including formula, steps and bonus bullets."
+    },
+    {
+      "source_page": 37,
+      "prompt": "Why does the disease prevalence of 0.1% matter?",
+      "options": [
+        "It determines the sensitivity of the \ntest",
+        "It determines the specificity of \nthe test",
+        "It tells us how common the \ndisease is before seeing the test \nresult",
+        "It tells us the probability that a \npositive test is correct"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-37.png",
+      "source_render_sha256": "ea54d658070be8dc6717da9a9dc574c640b77a1c44f115af23baba81652bf018",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p37-image1.png",
+        "sha256": "2ca3c3b32267b16b7031db14b319b1240d041bc31463877d4016b8077867f19f",
+        "pdf_rectangles": [
+          [
+            59.844154357910156,
+            178.78436279296875,
+            504.9350280761719,
+            629.111572265625
+          ]
+        ],
+        "treatment": "native problem text and mathematics"
+      },
+      "code": null,
+      "context": "Complete native reproduction of embedded diagnostic-testing problem 2.8, including formula, steps and bonus bullets."
+    },
+    {
+      "source_page": 38,
+      "prompt": "Suppose we test 100,000 people. Approximately how many actually have the \ndisease?",
+      "options": [
+        "10",
+        "100",
+        "1000",
+        "10000"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-38.png",
+      "source_render_sha256": "2edbafd98b17999c3b7c6af217f16da586e91686121651748d96ef7598d6bf10",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p38-image1.png",
+        "sha256": "2ca3c3b32267b16b7031db14b319b1240d041bc31463877d4016b8077867f19f",
+        "pdf_rectangles": [
+          [
+            59.844154357910156,
+            178.78436279296875,
+            504.9350280761719,
+            629.111572265625
+          ]
+        ],
+        "treatment": "native problem text and mathematics"
+      },
+      "code": null,
+      "context": "Complete native reproduction of embedded diagnostic-testing problem 2.8, including formula, steps and bonus bullets."
+    },
+    {
+      "source_page": 39,
+      "prompt": "Of the 99,900 people without the disease, approximately how many will test \npositive if specificity is 99%?",
+      "options": [
+        "9990",
+        "999",
+        "99",
+        "99.9"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-39.png",
+      "source_render_sha256": "885252742c0fe5c850a64f6a36226fca78ed99d086005dfe6715209f007eda4b",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p39-image1.png",
+        "sha256": "2ca3c3b32267b16b7031db14b319b1240d041bc31463877d4016b8077867f19f",
+        "pdf_rectangles": [
+          [
+            59.844154357910156,
+            178.78436279296875,
+            504.9350280761719,
+            629.111572265625
+          ]
+        ],
+        "treatment": "native problem text and mathematics"
+      },
+      "code": null,
+      "context": "Complete native reproduction of embedded diagnostic-testing problem 2.8, including formula, steps and bonus bullets."
+    },
+    {
+      "source_page": 40,
+      "prompt": "Based on the previous questions, which statement is correct?",
+      "options": [
+        "There will be more true positives \nthan false positives",
+        "There will be roughly 99 true \npositives and 999 false positives",
+        "Almost everyone who tests \npositive will have the disease",
+        "Because sensitivity is 99%, \napproximately 99% of positive \ntests indicate disease"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-40.png",
+      "source_render_sha256": "617e7e4fa758a3005114264f36f61ec35c981d8c4ca72dbb63a55bdce56823be",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p40-image1.png",
+        "sha256": "2ca3c3b32267b16b7031db14b319b1240d041bc31463877d4016b8077867f19f",
+        "pdf_rectangles": [
+          [
+            59.844154357910156,
+            178.78436279296875,
+            504.9350280761719,
+            629.111572265625
+          ]
+        ],
+        "treatment": "native problem text and mathematics"
+      },
+      "code": null,
+      "context": "Complete native reproduction of embedded diagnostic-testing problem 2.8, including formula, steps and bonus bullets."
+    },
+    {
+      "source_page": 41,
+      "prompt": "Which piece of information is most responsible for making the probability of \ndisease given a positive test much lower than 99%?",
+      "options": [
+        "The sensitivity being \n99%",
+        "The specificity being \n99%",
+        "The disease being \nrare",
+        "The fact that the test \nresult is positive"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-41.png",
+      "source_render_sha256": "e9289b014c761760d3d95b03bf77669512673f5a50b1f41381d55ccd4a79720e",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p41-image1.png",
+        "sha256": "2ca3c3b32267b16b7031db14b319b1240d041bc31463877d4016b8077867f19f",
+        "pdf_rectangles": [
+          [
+            59.844154357910156,
+            178.78436279296875,
+            504.9350280761719,
+            629.111572265625
+          ]
+        ],
+        "treatment": "native problem text and mathematics"
+      },
+      "code": null,
+      "context": "Complete native reproduction of embedded diagnostic-testing problem 2.8, including formula, steps and bonus bullets."
+    },
+    {
+      "source_page": 42,
+      "prompt": "Two diseases have the same test sensitivity and specificity. Disease A affects \n0.1% of the population; Disease B affects 10%. Which statement is corre",
+      "options": [
+        "The positive predictive \nprobability must be the same for \nboth diseases",
+        "The rarer disease will generally \nhave a lower P(Disease∣Positive)",
+        "The rarer disease will have higher \nsensitivity",
+        "Prevalence has no effect on \nconditional probability"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-42.png",
+      "source_render_sha256": "a7e05ea7053b7516e8f10ee2a17b83143bf5d9b9a404ca308693db3491d051a7",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p42-image1.png",
+        "sha256": "2ca3c3b32267b16b7031db14b319b1240d041bc31463877d4016b8077867f19f",
+        "pdf_rectangles": [
+          [
+            59.844154357910156,
+            178.78436279296875,
+            504.9350280761719,
+            629.111572265625
+          ]
+        ],
+        "treatment": "native problem text and mathematics"
+      },
+      "code": null,
+      "context": "Complete native reproduction of embedded diagnostic-testing problem 2.8, including formula, steps and bonus bullets."
+    },
+    {
+      "source_page": 43,
+      "prompt": "Suppose the prevalence of the disease increases while sensitivity and specificity \nremain unchanged. What generally happens to P(Disease∣Positive)?",
+      "options": [
+        "It decreases",
+        "It stays exactly the \nsame",
+        "It increases",
+        "It becomes equal to \nsensitivity"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "score_interpretation": "raw response scores, not an answer key",
+      "native": true,
+      "visual_review": "original rendered page inspected; unique raster context enlarged and manually transcribed",
+      "source_render": "renders/page-43.png",
+      "source_render_sha256": "27d6ad6daa29ee7fca2736ccc67bd35919591f8c9847740c33047f2450d26c6e",
+      "literal_preservation": true,
+      "figures": [],
+      "original_embedded_context": {
+        "path": "renders/p43-image1.png",
+        "sha256": "2ca3c3b32267b16b7031db14b319b1240d041bc31463877d4016b8077867f19f",
+        "pdf_rectangles": [
+          [
+            59.844154357910156,
+            178.78436279296875,
+            504.9350280761719,
+            629.111572265625
+          ]
+        ],
+        "treatment": "native problem text and mathematics"
+      },
+      "code": null,
+      "context": "Complete native reproduction of embedded diagnostic-testing problem 2.8, including formula, steps and bonus bullets."
+    }
+  ]
+}

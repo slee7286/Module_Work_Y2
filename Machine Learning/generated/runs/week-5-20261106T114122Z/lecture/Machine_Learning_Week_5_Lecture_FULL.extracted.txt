@@ -1,0 +1,1535 @@
+Machine Learning — Week 5 Lecture
+Machine Learning
+2026–27
+FULL VERSION: source citations and review information included
+
+Machine Learning
+Study notes
+Contents
+1
+Lecture 5: Regularization (2 November 2026)
+1
+1.1
+Bridge from optimisation: multipliers as shadow prices . . . . . . . . . . . . . . . .
+1
+1.2
+Optimisation of an average loss and stochastic gradient descent . . . . . . . . . . .
+2
+1.3
+Early stopping: optimise prediction, not just training fit . . . . . . . . . . . . . . .
+4
+1.4
+Norms, distances and convex balls
+. . . . . . . . . . . . . . . . . . . . . . . . . . .
+5
+1.5
+Polynomial OLS as non-parametric regression . . . . . . . . . . . . . . . . . . . . .
+7
+1.6
+High-dimensional OLS and singularity . . . . . . . . . . . . . . . . . . . . . . . . .
+9
+1.7
+Ridge regression: quadratic shrinkage
+. . . . . . . . . . . . . . . . . . . . . . . . .
+10
+1.8
+Regularisation families and LASSO geometry . . . . . . . . . . . . . . . . . . . . .
+12
+1.9
+Standardisation and the unpenalised intercept . . . . . . . . . . . . . . . . . . . . .
+13
+1.10 Subgradients and the univariate LASSO solution . . . . . . . . . . . . . . . . . . .
+14
+1.11 Multivariate LASSO: cyclic coordinate descent
+. . . . . . . . . . . . . . . . . . . .
+17
+1.12 Main-lecture conclusions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+18
+1.13 Non-examinable appendix: spectral views of ridge and early stopping . . . . . . . .
+19
+1.14 Non-examinable appendix: Bayesian interpretations
+. . . . . . . . . . . . . . . . .
+20
+1.15 Non-examinable appendix: best subset selection . . . . . . . . . . . . . . . . . . . .
+22
+1.16 Non-examinable appendix: a LASSO penalty path . . . . . . . . . . . . . . . . . .
+24
+i
+
+Machine Learning
+Study notes
+1
+Lecture 5: Regularization (2 November 2026)
+• [REVIEW: Teaching date follows the staged event folder;
+no independent
+timetable was supplied.]
+Event folder: 2 November 2026 (provisional, not independently corroborated). The recordings mention Halloween
+and a forthcoming Friday midterm, so they do not establish this folder date as the delivery date. The slide deck
+identifies Lecture 5, Machine Learning EFDS 2026.
+[source/lectures/2026-11-02_05/lecture5.pdf, physical PDF p.1]
+[source/lectures/2026-11-02_05/lecture5_sol.pdf, physical PDF pp.1–5, 68–70]
+• Aim: control the complexity of fitted models rather than minimise training error at any cost.
+The progression is stochastic optimisation and early stopping, norms, polynomial OLS, ridge,
+then LASSO.
+• Assessment boundary at the time of the recordings: the optimisation application,
+including SGD and early stopping, was relevant to the forthcoming midterm; the later main
+material was for the final examination. The slide appendix is explicitly non-examinable; it is
+retained separately below for understanding.
+• Course context: Week 4 optimisation precedes this lecture; Week 6 concerns post-selection
+inference and double machine learning. Weeks 7–8 cover neural networks, Week 9 unsupervised
+and reinforcement learning, and Week 10 revision/mock examination, possibly moved to an
+eleventh session if needed.
+The second recording clarifies that the midterm is not proof-based: use the taught optimal-predictor results rather
+than reproduce their proofs. A bias–variance proof was described as a low revision priority, not a new mathematical
+result. These are historical assessment remarks, not a current examination specification.
+[source/lectures/2026-11-02_05/lecture_transcript_1.txt, lines 112–118, 588–618]
+[source/lectures/2026-11-02_05/lecture_transcript_2.txt, lines 918–954]
+1.1
+Bridge from optimisation: multipliers as shadow prices
+For the minimisation problem
+V (u) = min
+x∈X{f0(x) : fj(x) ≤uj, j = 1, . . . , m},
+L(x, λ; u) = f0(x) +
+m
+X
+j=1
+λj(fj(x) −uj),
+with λj ≥0, an optimal multiplier measures the decrease in optimal loss from marginally relaxing
+a constraint. Under strong duality, an attained dual optimum and differentiability of the value
+function at the point considered,
+∂V
+∂uj
+= −λ∗
+j.
+Without differentiability, the dual multiplier gives a supporting sensitivity bound, not necessarily
+a unique derivative. Thus multipliers (0, 1) mean no first-order change from relaxing constraint
+1 and a unit first-order reduction from relaxing constraint 2.
+• Utility example. For maxx∈Rd
++ U(x) subject to pTx ≤b, with pj > 0, use L = U(x) + µ(b −
+pTx), µ ≥0. At an interior differentiable optimum,
+∂U(x∗)/∂xj
+pj
+= µ
+(j = 1, . . . , d),
+dU ∗(b)
+db
+= µ
+when the derivative exists. The consumer equalises marginal utility per pound: the extra
+utility from a marginal penny is the same whichever interior good receives it.
+• Sign convention matters. Minimising −U gives the same non-negative shadow price. Using
+U + λ(pTx −b) in a maximisation instead gives a negative coeﬀicient λ = −µ. Do not combine
+that sign convention with the assertion λ ≥0.
+1
+
+Machine Learning
+Study notes
+Both recordings revisit the previous week’s worked constraints; their full original problem is outside this lecture’s
+frozen slide corpus.
+The second transcript writes a maximisation Lagrangian with a plus sign on the budget
+violation and obtains a negative multiplier; the consistent conventions above keep the economic interpretation
+without silently propagating that sign ambiguity.
+[source/lectures/2026-11-02_05/lecture_transcript_1.txt, lines 22–110]
+[source/lectures/2026-11-02_05/lecture_transcript_2.txt, lines 46–106]
+1.2
+Optimisation of an average loss and stochastic gradient descent
+Let (Xi, Yi)n
+i=1 be training data, fθ : X →Y a predictor with θ ∈Θ ⊆Rq, and ℓ: Y × Y →R a
+loss. The empirical objective is
+f0(θ) = 1
+n
+n
+X
+i=1
+ℓ(Yi, fθ(Xi)).
+It is linear in the individual losses, not necessarily linear or convex in θ. When the losses are
+differentiable, finite-sum differentiation gives
+∇θf0(θ) = 1
+n
+n
+X
+i=1
+∇θℓ(Yi, fθ(Xi)),
+∇2
+θf0(θ) = 1
+n
+n
+X
+i=1
+∇2
+θℓ(Yi, fθ(Xi))
+when the second derivatives exist. Computing all n gradients may be expensive.
+• Mini-batch approximation. For a non-empty random index set Bk ⊆{1, . . . , n},
+bfBk(θ) =
+1
+|Bk|
+X
+i∈Bk
+ℓ(Yi, fθ(Xi)),
+gBk(θ) =
+1
+|Bk|
+X
+i∈Bk
+∇θℓ(Yi, fθ(Xi)),
+θk+1 = θk −αkgBk(θk).
+For uniform random sampling at fixed θ, the batch gradient is unbiased for the empirical
+gradient. Under suitable sampling and moment assumptions, both empirical and batch losses
+estimate E[ℓ(Y, fθ(X))].
+– A larger batch gives a less noisy estimate but requires more computation; independent
+finite-variance averages have standard errors proportional to |Bk|−1/2. Sampling without
+replacement adds a finite-population correction.
+– A batch of one is single-observation SGD; a batch of n gives full-batch gradient descent.
+Noise means an individual SGD step need not reduce the full training objective.
+• Hardware and data order. Batch sizes are chosen to use parallel matrix multiplication
+eﬀiciently within memory limits; powers of two are common, not mathematically compulsory.
+Randomly permute data before taking consecutive blocks. For example, a file sorted by high-
+school GPA would otherwise give successive batches of systematically different students when
+predicting later earnings. Stratification becomes diﬀicult in many dimensions. The final block
+may be smaller and must be divided by its actual size.
+• Epoch. One pass through all training observations. In the schedule taught here, hold the
+learning rate fixed within an epoch and reduce it between epochs. This is a particular schedule,
+not a defining requirement of SGD. Shuffled blocks without replacement do not have exactly
+the same conditional unbiasedness as fresh independent sampling once previous updates have
+depended on the permutation.
+[source/lectures/2026-11-02_05/lecture5.pdf, physical PDF pp.6–7]
+[source/lectures/2026-11-02_05/lecture5_sol.pdf, physical PDF pp.6–7]
+[source/lectures/2026-11-02_05/lecture_transcript_1.txt, lines 120–218, 596–616]
+[source/lectures/2026-11-02_05/lecture_transcript_2.txt, lines 116–210]
+2
+
+Machine Learning
+Study notes
+1.2.1
+Practice: Stochastic Gradient Descent
+Question. Consider a regression with a single constant regressor (the intercept). Our goal is to
+minimize the average of the squared residuals
+min
+β∈R
+1
+3
+
+(y1 −x1β)2 + (y2 −x2β)2 + (y3 −x3β)2
+.
+The data is (x1, y1) = (1, 3), (x2, y2) = (1, −1), (x3, y3) = (1, 5).
+1. Consider the constant step size α = 0.25 and the starting value β0 = 1.
+2. Suppose the data are already shuffled. Consider batch size |B| = 1.
+3. Compute the first SGD update.
+4. Compute the second SGD update.
+Supplied written answer. With one observation per batch and xi = 1,
+d
+dβ (yi −β)2 = −2(yi −β),
+βk+1 = βk + 2α(yi −βk) = βk + 0.5(yi −βk).
+The first update uses observation 1, and the second uses observation 2:
+β1 = 1 + 0.5(3 −1) = 2,
+β2 = 2 + 0.5(−1 −2) = 0.5.
+For comparison, the OLS minimiser is the sample mean,
+bβOLS = 3 −1 + 5
+3
+= 7
+3 ≈2.33,
+β3 = 0.5 + 0.5(5 −0.5) = 2.75.
+Each update moves halfway towards the current response, rather than directly to the overall mean.
+Constant steps leave noise/oscillation; suitable diminishing steps can remove it under convergence
+assumptions.
+Spoken answer and clarification. Both deliveries obtain 2 and 0.5. Divide the batch loss by
+1, not by the full sample size 3. Before substituting xi = 1, its derivative is −2xi(yi −xiβ). The
+second update starts from β1, not β0; only after observation 3 has one epoch finished.
+Independent verification and extension. Direct calculation confirms the supplied updates
+and β3 = 2.75. For a batch comprising observations 1 and 2 at β0 = 1, the average gradient is
+[−2(3 −1) −2(−1 −1)]/2 = 0, so that different batch gives no first update. In general, merely
+decreasing a step size is insuﬀicient: standard stochastic convergence conditions often include
+P
+k αk = ∞, P
+k α2
+k < ∞, together with regularity and noise assumptions.
+The question-only PDF leaves its solution page blank. Its companion supplies the written answer. A garbled
+first-transcript number around line 390 is not used instead of the explicitly computed third iterate.
+[source/lectures/2026-11-02_05/lecture5.pdf, physical PDF pp.9–10]
+[source/lectures/2026-11-02_05/lecture5_sol.pdf, physical PDF pp.9–10]
+[source/lectures/2026-11-02_05/lecture_transcript_1.txt, lines 220–400]
+[source/lectures/2026-11-02_05/lecture_transcript_2.txt, lines 212–280]
+3
+
+Machine Learning
+Study notes
+1.3
+Early stopping: optimise prediction, not just training fit
+Original training/validation-loss artwork, slide physical p.12; Figure 7.3 of Deep Learning.
+[source/lectures/2026-11-02_05/lecture5_sol.pdf, physical PDF p.12]
+• The blue training-set loss falls sharply towards zero.
+The green validation-set loss
+initially falls and then rises slowly/noisily. The slide title says “Training and Test Loss”, but
+the actual legend identifies validation loss. Use a validation set to stop training; reserve a
+separate test set for final performance evaluation.
+• Continuing optimisation costs time/resources and may fit noise. Early stopping can therefore
+improve prediction and reduce computation: the “free lunch” intuition. Neither overfitting
+nor a perfect stopping point is guaranteed in every model.
+• The saved output is the best evaluated checkpoint, not necessarily the last trained parameter
+and not necessarily the global minimum of validation loss. A larger interval between checks
+can miss a better intermediate iterate; checking more often costs more and can require more
+patience when updates are noisy.
+1.3.1
+Native early-stopping algorithm
+The source calls the evaluation interval n; here write m to avoid confusing it with the training-
+sample size. Choose an initial θ0, patience p ∈N, p ≥1, and m ∈N, m ≥1.
+1. Initialise θ ←θ0, i ←0, j ←0, v ←∞, θ∗←θ, i∗←i.
+2. While j < p:
+(a) Run the training algorithm for m steps to update θ; set i ←i + m.
+(b) Set v′ ←ValidationSetError(θ).
+(c) If v′ < v, set j ←0, θ∗←θ, i∗←i, v ←v′.
+(d) Otherwise set j ←j + 1.
+3. Return (θ∗, i∗).
+• i counts training steps; j counts consecutive evaluations with no strict improvement over the
+best value, not just rises from the preceding evaluation. A tie also increases j. Stop upon j = p,
+not after more than p failures.
+• A “step” can be an update or an epoch, but its unit must be used consistently. The first finite
+evaluated error improves on infinity. The algorithm does not evaluate the starting checkpoint
+unless that is added explicitly.
+• Independent trace. With patience 2, interval 5, and evaluated losses 5, 4, 4.2, 3.8, 3.9, 4.0,
+the patience counter is 0, 0, 1, 0, 1, 2. Training ends at step 30, but returns the checkpoint from
+step 20, whose loss was 3.8.
+Recap. Keep training while improvements still arrive often enough, but always keep a copy of
+4
+
+Machine Learning
+Study notes
+the best model. The stopping rule selects a useful point on the training path rather than solving
+the training objective exactly.
+[source/lectures/2026-11-02_05/lecture5.pdf, physical PDF pp.12–15]
+[source/lectures/2026-11-02_05/lecture5_sol.pdf, physical PDF pp.13–14]
+[source/lectures/2026-11-02_05/lecture_transcript_1.txt, lines 402–586]
+[source/lectures/2026-11-02_05/lecture_transcript_2.txt, lines 282–386]
+1.4
+Norms, distances and convex balls
+A norm is a function f : Rd →R such that, for all x, y ∈Rd and a ∈R,
+1. f(x) ≥0 (non-negativity);
+2. f(x) = 0 ⇐⇒x = 0 (point separation);
+3. f(ax) = |a|f(x) (absolute homogeneity, called positive homogeneity on the slide);
+4. f(x + y) ≤f(x) + f(y) (triangle inequality/subadditivity).
+Write ∥x∥f = f(x). It measures length; reversing direction leaves length unchanged and multiply-
+ing a vector by −2 doubles its length. The associated distance is
+df(x, y) = f(x −y),
+f(x) = df(x, 0).
+It is symmetric by homogeneity with a = −1, separates distinct points, and satisfies the metric
+triangle inequality.
+1.4.1
+Supplementary derivation: convexity
+For t ∈[0, 1], triangle inequality and homogeneity imply
+∥tx + (1 −t)y∥f ≤∥tx∥f + ∥(1 −t)y∥f = t∥x∥f + (1 −t)∥y∥f.
+Thus every norm is convex. For x0 ∈Rd, r ≥0, define the closed norm ball
+Bf(x0, r) = {x ∈Rd : ∥x −x0∥f ≤r}.
+If x, y belong to it, the previous inequality applied to x−x0 and y−x0 gives ∥tx+(1−t)y−x0∥f ≤
+tr+(1−t)r = r. Therefore the ball is convex, although it need not be round. Recap. A weighted
+average of two allowable displacements cannot be longer than the same weighted average of their
+lengths; the whole connecting segment stays inside the ball.
+Physical p.18 inconsistently uses d for the radius in its prose/left-hand side but r on the right. The consistent
+radius symbol here is r; d remains the ambient dimension.
+[source/lectures/2026-11-02_05/lecture5.pdf, physical PDF pp.16–18]
+[source/lectures/2026-11-02_05/lecture5_sol.pdf, physical PDF pp.17–18]
+[source/lectures/2026-11-02_05/lecture_transcript_1.txt, lines 620–690]
+[source/lectures/2026-11-02_05/lecture_transcript_2.txt, lines 388–454]
+1.4.2
+The ℓp family and its limits
+For x = (x1, . . . , xd) ∈Rd and p > 0, define
+fp(x) =
+
+
+d
+X
+j=1
+|xj|p
+
+
+1/p
+.
+This is a norm only for p ≥1; then denote it by ∥x∥p.
+• ∥x∥1 = P
+j |xj|: Manhattan norm/distance; ∥x∥2 = (P
+j x2
+j)1/2: Euclidean norm/distance.
+• ∥x∥∞= max1≤j≤d |xj|: maximum/supremum norm. If M = maxj |xj|, then M ≤∥x∥p ≤
+d1/pM; letting p →∞yields this limit.
+5
+
+Machine Learning
+Study notes
+• For 0 < p < 1, fp is a quasi-norm, not a norm: it fails triangle inequality. For e1 = (1, 0),
+e2 = (0, 1), fp(e1 + e2) = 21/p > 2 = fp(e1) + fp(e2).
+• The formula is undefined at p = 0. Define separately
+f0(x) =
+d
+X
+j=1
+1{xj̸=0}.
+It counts non-zero entries and is often informally called the “ℓ0 norm”, but fails homogeneity:
+f0(2x) = f0(x)̸ = 2f0(x) when x̸ = 0.
+Original unit-ball artwork, physical pp.20–21.
+[source/lectures/2026-11-02_05/lecture5_sol.pdf, physical PDF pp.20–21]
+• In two dimensions, B1(0, 1) is a diamond, B2(0, 1) a circular disk, and B∞(0, 1) = [−1, 1]2
+a square.
+Increasing p ≥1 inflates the diamond towards the square, leaving its four axis
+intercepts fixed.
+• For 0 < p < 1, the inward-bowed boundary is non-convex: e1, e2 lie inside, but their midpoint
+has fp((e1 + e2)/2) = 21/p−1 > 1. This also rules out a norm.
+[source/lectures/2026-11-02_05/lecture5.pdf, physical PDF pp.19–21]
+[source/lectures/2026-11-02_05/lecture_transcript_1.txt, lines 692–762]
+[source/lectures/2026-11-02_05/lecture_transcript_2.txt, lines 456–514]
+6
+
+Machine Learning
+Study notes
+1.4.3
+Practice: ℓp norms
+Question. Consider x = (1, −2, 3, 1, 1) and y = (1, 2, 4, 1, 3).
+• Compute ∥x∥2.
+• Compute ∥y∥1.
+• Compute ∥x −y∥∞.
+• Compute f0.5(x + y).
+Supplied written answer.
+∥x∥2 =
+p
+12 + (−2)2 + 32 + 12 + 12 =
+√
+16 = 4,
+∥y∥1 = |1| + |2| + |4| + |1| + |3| = 11,
+x −y = (0, −4, −1, 0, −2),
+∥x −y∥∞= max{0, 4, 1, 0, 2} = 4,
+x + y = (2, 0, 7, 2, 4),
+f0.5(x + y) = (
+√
+2 +
+√
+0 +
+√
+7 +
+√
+2 +
+√
+4)2 = (2
+√
+2 +
+√
+7 + 2)2.
+The supplied last line prints approximately 7.472 ≈55.86.
+Independent numerical correction. The exact expression is correct, but
+2
+√
+2 +
+√
+7 + 2 ≈7.4741784358,
+f0.5(x + y) ≈55.8633432903.
+Squaring the prematurely rounded 7.47 itself gives 55.8009, not 55.86; retain suﬀicient interme-
+diate precision.
+Spoken answer. Both deliveries walk through squaring/summing/rooting for the first quantity,
+taking absolute values for the second, and subtracting vectors componentwise before taking the
+largest absolute difference for the third. For the last, take each absolute component’s square root
+and square the entire sum; it is not a norm because p = 1/2 < 1.
+[source/lectures/2026-11-02_05/lecture5.pdf, physical PDF pp.23–24]
+[source/lectures/2026-11-02_05/lecture5_sol.pdf, physical PDF pp.23–24]
+[source/lectures/2026-11-02_05/lecture_transcript_1.txt, lines 764–804]
+[source/lectures/2026-11-02_05/lecture_transcript_2.txt, lines 516–568]
+1.5
+Polynomial OLS as non-parametric regression
+Suppose the conditional mean f(x) = E[Y | X = x] is continuous on a finite closed interval
+[a, b] ⊂R. Fit Y by OLS on 1, X, X2, . . . , XK:
+bf(x) =
+K
+X
+k=0
+baOLS
+k
+xk,
+x ∈[a, b].
+A degree-K polynomial uses K+1 coeﬀicients, including the intercept. It is linear in its coeﬀicients
+even though its fitted curve can be non-linear in x. For K = 3, the regressors are 1, X, X2, X3.
+Predicting later earnings from GPA is one univariate illustration.
+• K is a complexity/tuning parameter. Increasing it enlarges the available function class: it
+can reduce approximation bias/underfitting, but increases potential estimation variance and
+overfitting. These are tendencies, not a pointwise guarantee for every sample or every risk.
+• OLS estimates coeﬀicients within the chosen degree; cross-validation or other regularisation
+chooses complexity. The existence of a good high-degree approximation does not tell us that
+noisy-data OLS will recover it.
+7
+
+Machine Learning
+Study notes
+1.5.1
+Weierstrass universal approximation theorem
+If f : [a, b] →R is continuous, then for every ε > 0 there exist K ∈N and real coeﬀicients (ak)K
+k=0
+such that
+sup
+x∈[a,b]
+f(x) −
+K
+X
+k=0
+akxk
+ ≤ε.
+• This is uniform approximation: one bound holds for the worst point on the whole interval.
+The theorem does not give a universal degree for a prescribed tolerance; the required degree
+depends on the function and interval. More oscillatory functions, e.g. sin(10x) versus sin x,
+typically require more flexibility.
+• Closed and bounded subsets of finite-dimensional Euclidean space are compact. A continuous
+function on [a, b] is bounded, attains its extrema and is uniformly continuous. The interval is
+also convex; a circle boundary or two separated intervals need not be convex. Compactness
+and convexity are different concepts.
+• Supplement: Stone–Weierstrass. On a compact set, an algebra of real continuous func-
+tions containing constants and separating points is uniformly dense in the continuous functions.
+Coordinate polynomials satisfy these conditions on compact subsets of Rd. This explains the
+higher-dimensional extension; it is not a finite-sample accuracy guarantee.
+• Unlike a Taylor expansion, Weierstrass requires no differentiability. Supplementary version
+of the spoken exponential example: if f(x) = P∞
+k=0 akxk, f′ = f, and f(0) = 1, coeﬀicient
+comparison gives (k + 1)ak+1 = ak, hence ak = 1/k! and ex = P∞
+k=0 xk/k!. Differentiating is
+justified on compact intervals by convergence of this series and its derivative series. This special
+analytic example does not prove the approximation theorem for every continuous function.
+Original underfitting/appropriate-capacity/overfitting artwork, physical p.30; Figure 5.3 of Deep
+Learning.
+[source/lectures/2026-11-02_05/lecture5_sol.pdf, physical PDF p.30]
+The straight blue line underfits; a moderate-degree curved blue fit captures structure; the high-
+degree blue fit oscillates severely between observations. Appropriate capacity does not mean
+zero training error. In noisy data, even a well-chosen model leaves residual noise. The middle
+panel’s near-perfect fit is only a schematic illustration, not a criterion for choosing K.
+[source/lectures/2026-11-02_05/lecture5.pdf, physical PDF pp.27–30]
+[source/lectures/2026-11-02_05/lecture5_sol.pdf, physical PDF pp.28–29]
+[source/lectures/2026-11-02_05/lecture_transcript_1.txt, lines 806–1034]
+[source/lectures/2026-11-02_05/lecture_transcript_2.txt, lines 570–674]
+8
+
+Machine Learning
+Study notes
+1.6
+High-dimensional OLS and singularity
+Write X ∈Rn×p, y ∈Rn, β ∈Rp; n is the number of observations/rows and p the number of
+features/columns. The ith row is xT
+i . Then
+min
+β∈Rp
+1
+n∥y −Xβ∥2
+2 = min
+β∈Rp
+1
+n
+n
+X
+i=1
+(yi −xT
+i β)2.
+The squared Euclidean norm removes the square root; it is the residual sum of squares (RSS),
+divided by n.
+• Classical asymptotics: fixed p, n →∞, hence p/n →0.
+With identification, suitable
+exogeneity, sampling and moment assumptions, OLS is consistent; dimension alone does not
+establish consistency. Familiar √n-normal limits need further assumptions.
+• High-dimensional asymptotics: both dimensions may grow, with p/n not tending to zero.
+The slides emphasise p/n →∞; the second recording also includes a positive finite limit. For
+p > n, rank(X) ≤n < p, so XTX is singular. Near-collinearity can cause instability even
+when p < n.
+• There exists v̸ = 0 with Xv = 0. Thus X(β + cv) = Xβ for every c ∈R: coeﬀicients are not
+identified uniquely. Least-squares minimisers still exist and fitted values are unique; it is the
+inverse formula (XTX)−1XTy that fails. A pseudoinverse chooses a particular minimum-norm
+minimiser.
+• Dummy-variable example:
+an intercept plus mutually exclusive, exhaustive “Imper-
+ial”/“not Imperial” indicators is collinear, since the indicators sum to the intercept. Adding
+a constant to the intercept and subtracting it from both dummy coeﬀicients changes no
+prediction.
+Spectral qualification. For G = XTX/n, the smallest eigenvalue is
+λmin(G) = min
+∥v∥2=1 vTGv = min
+v̸=0
+vTGv
+vTv .
+The restriction/denominator is essential: infv̸=0 vTGv = 0 even for a positive-definite G, by
+shrinking v towards zero. If G is singular PSD, the minimum 0 is actually attained at a non-zero
+null vector.
+Floating-point qualification. Double-precision machine epsilon is approximately 2.22 × 10−16:
+the relative spacing near 1, not the smallest representable positive number. Values far below
+10−16 can be represented. Near-singular inversion amplifies rounding error according to scale and
+condition number; a tiny determinant alone is not a scale-invariant stability test. Use a stable
+linear solver/factorisation rather than explicitly forming an inverse in numerical work.
+The first sentence on p.31 about a non-zero quadratic minimum is meaningful in its singular example; p.72’s positive
+“minimum over all non-zero vectors” is incorrect and is corrected above. Transcript 2, lines 778–794 incorrectly
+describes machine precision as a smallest positive number.
+[source/lectures/2026-11-02_05/lecture5.pdf, physical PDF p.31]
+[source/lectures/2026-11-02_05/lecture5_sol.pdf, physical PDF p.31]
+[source/lectures/2026-11-02_05/lecture_transcript_1.txt, lines 1160–1218]
+[source/lectures/2026-11-02_05/lecture_transcript_2.txt, lines 676–818]
+9
+
+Machine Learning
+Study notes
+1.6.1
+Practice: Fragility of OLS
+Question. Consider X = (1, 2).
+1. What is n and what is p?
+2. Compute XTX.
+3. Compute (XTX)−1 using the formula
+a1,1
+a1,2
+a2,1
+a2,2
+−1
+=
+1
+a1,1a2,2 −a2,1a1,2
+ a2,2
+−a1,2
+−a2,1
+a1,1
+
+.
+Supplied written answer.
+1. One row and two columns give n = 1, p = 2, so p > n.
+2. XTX =
+1
+2
+
+(1, 2) =
+1
+2
+2
+4
+
+.
+3. Its determinant is 1 · 4 −2 · 2 = 0. The inverse does not exist; the formula would divide by
+zero. Since X(2, −1)T = 0, adding c(2, −1)T to any coeﬀicient vector leaves its predictions
+unchanged. There are infinitely many OLS solutions.
+Spoken answer. Both deliveries obtain this Gram matrix and zero determinant. Transposing
+turns the row into a column.
+This is the same identification problem as redundant dummy
+regressors; a numerical answer obtained by dividing by a tiny rounding residual would not repair
+it.
+Independent verification.
+The determinant and null vector are checked directly.
+For any
+scalar response y, every β = (y −2t, t)T, t ∈R, has Xβ = y, hence zero RSS in this particular
+one-row example.
+[source/lectures/2026-11-02_05/lecture5.pdf, physical PDF pp.33–34]
+[source/lectures/2026-11-02_05/lecture5_sol.pdf, physical PDF pp.33–34]
+[source/lectures/2026-11-02_05/lecture_transcript_1.txt, lines 1190–1218]
+[source/lectures/2026-11-02_05/lecture_transcript_2.txt, lines 724–814]
+1.7
+Ridge regression: quadratic shrinkage
+For λ ≥0, ridge solves
+bβR ∈arg min
+β∈Rp
+ 1
+n∥y −Xβ∥2
+2 + λ∥β∥2
+2
+
+.
+The loss rewards fit; the penalty discourages large departures from the low-complexity baseline
+β = 0. With an unpenalised intercept, this means shrinking slopes towards zero, not necessarily
+predicting zero.
+∇βF(β) = −2
+nXT(y −Xβ) + 2λβ,
+∇2
+βF(β) = 2(G + λIp),
+G = 1
+nXTX,
+(G + λIp)bβR = 1
+nXTy,
+bβR = (G + λIp)−1 1
+nXTy
+(λ > 0).
+For non-zero v,
+vT(G + λIp)v = 1
+n∥Xv∥2
+2 + λ∥v∥2
+2 > 0
+if λ > 0.
+Hence ridge is strictly convex and has a unique coeﬀicient solution even for p > n, when all these
+coeﬀicients are penalised.
+• λ = 0 gives the OLS problem; the inverse formula then requires full column rank. As λ →∞,
+the penalised coeﬀicients tend to zero. For rank-deficient X, the limit as λ ↓0 selects the
+minimum-norm OLS solution.
+10
+
+Machine Learning
+Study notes
+• Larger λ increases shrinkage and typically bias while reducing variance. Choose it for out-
+of-sample prediction, usually with cross-validation, not by solving KKT conditions for an
+otherwise unspecified complexity bound.
+• Ridge generally does not set individual coeﬀicients exactly to zero; exact zeros can nevertheless
+occur because of symmetry, orthogonality or zero signal. “Ridge never has zeros” would be
+too strong.
+Recap.
+The added positive diagonal term makes every coeﬀicient direction costly.
+It both
+stabilises the linear system and trades exact training fit for more controlled estimates.
+[source/lectures/2026-11-02_05/lecture5.pdf, physical PDF pp.37–39]
+[source/lectures/2026-11-02_05/lecture5_sol.pdf, physical PDF pp.38–39]
+[source/lectures/2026-11-02_05/lecture_transcript_1.txt, lines 1220–1332]
+[source/lectures/2026-11-02_05/lecture_transcript_2.txt, lines 956–1122]
+1.7.1
+Augmented OLS and constrained interpretation
+Define W ∈R(n+p)×p and v ∈Rn+p by
+W =
+X/√n
+√
+λIp
+
+,
+v =
+y/√n
+0p
+
+.
+Then ∥v −Wβ∥2
+2 = n−1∥y −Xβ∥2
+2 + λ∥β∥2
+2, W TW = G + λIp, and W Tv = XTy/n. Ridge is
+OLS on these augmented data, equivalent to adding artificial observations that pull coeﬀicients
+towards zero.
+For c > 0, the constrained problem is
+min
+β∈Rp
+1
+n∥y −Xβ∥2
+2
+subject to ∥β∥2
+2 ≤c.
+Its Lagrangian is L(β, λ) = n−1∥y−Xβ∥2
+2+λ(∥β∥2
+2−c), λ ≥0. Convexity and Slater’s point β = 0
+imply strong duality. At an optimal multiplier, minimising in β gives the penalised ridge solution;
+the constant −λc does not affect that minimiser. The dual problem itself is maxλ≥0 infβ L(β, λ),
+not simply a fixed-λ penalised regression.
+• Corresponding bounds and penalties can give the same solutions, but need not define a one-to-
+one map. An inactive constraint can correspond to λ = 0 for many values of c. The boundary
+c = 0 forces zero and need not have a finite matching multiplier.
+• A similar constrained formulation uses ∥β∥1 ≤c for LASSO; for c > 0, the same convex/Slater
+reasoning applies.
+Original early-stopping/constrained-fit artwork, physical p.40; adapted from Figure 7.4 of Deep Learning.
+[source/lectures/2026-11-02_05/lecture5_sol.pdf, physical PDF p.40]
+11
+
+Machine Learning
+Study notes
+The ellipses are equal-RSS contours centred at the OLS solution; smaller contours mean lower
+RSS. On the right, a ball restricts distance from zero, and the best feasible fit reaches the low-
+est attainable contour. On the left, red points show an optimisation path from zero. Early
+stopping and ridge are related spectral regularisers, not universally identical estim-
+ators. The picture is intuition; the appendix below derives their different filters and qualifies the
+approximation.
+The slides call constrained and penalised forms “primal” and “dual”, and the spoken explanations sometimes say
+the two plotted points are identical up to a tiny error. The precise distinction and limitations are retained visibly
+above and in the spectral derivation.
+[source/lectures/2026-11-02_05/lecture5.pdf, physical PDF pp.39–40]
+[source/lectures/2026-11-02_05/lecture_transcript_1.txt, lines 1334–1390]
+[source/lectures/2026-11-02_05/lecture_transcript_2.txt, lines 1124–1138]
+1.7.2
+Practice: Ridge Estimation
+Question. Consider X = (1, 2).
+1. What is n and what is p?
+2. Compute XTX.
+3. Compute (XTX + 0.1I2)−1 using the formula
+a1,1
+a1,2
+a2,1
+a2,2
+−1
+=
+1
+a1,1a2,2 −a2,1a1,2
+ a2,2
+−a1,2
+−a2,1
+a1,1
+
+.
+Supplied written answer. n = 1, p = 2, and
+XTX =
+1
+2
+2
+4
+
+,
+XTX + 0.1I2 =
+1.1
+2
+2
+4.1
+
+.
+The determinant is 1.1 · 4.1 −2 · 2 = 4.51 −4 = 0.51̸ = 0, so
+(XTX + 0.1I2)−1 =
+1
+0.51
+4.1
+−2
+−2
+1.1
+
+≈
+ 8.04
+−3.92
+−3.92
+2.16
+
+.
+Adding a positive diagonal penalty makes the inverse exist despite p > n. Small λ leaves a large
+inverse in the formerly unidentified direction.
+Spoken answer. Add 0.1 to each diagonal, not to every matrix entry. The determinant is about
+one half rather than zero, so the two-by-two inversion works. The first recording moves quickly
+through this exercise; the second works through the determinant explicitly.
+Independent verification.
+Multiplying the exact inverse by its matrix gives I2.
+With an
+arbitrary response y, bβR =
+y
+5.1(1, 2)T, so X bβR = 5y/5.1. Large entries in the inverse do not by
+themselves imply a large ridge estimate: XTy has no component in the exact null direction. Here
+n = 1, so the question’s Gram matrix and the lecture’s XTX/n coincide.
+[source/lectures/2026-11-02_05/lecture5.pdf, physical PDF pp.42–43]
+[source/lectures/2026-11-02_05/lecture5_sol.pdf, physical PDF pp.42–43]
+[source/lectures/2026-11-02_05/lecture_transcript_1.txt, lines 1354–1360]
+[source/lectures/2026-11-02_05/lecture_transcript_2.txt, lines 1140–1174]
+1.8
+Regularisation families and LASSO geometry
+The general penalised regression problem is
+min
+β∈Rp
+ 1
+n∥y −Xβ∥2
+2 + λP(β)
+
+,
+λ ≥0.
+12
+
+Machine Learning
+Study notes
+Method
+Penalty P(β)
+Ridge
+∥β∥2
+2
+LASSO
+∥β∥1
+Subset selection
+f0(β) = Pp
+j=1 1{βj̸=0}
+Elastic net
+α∥β∥1 + 1−α
+2 ∥β∥2
+2,
+0 ≤α ≤1
+The factor 1/2 in the elastic-net quadratic term is conventional. Norm penalties control distance
+from a simple baseline. The same principle is used in polynomial regression and neural networks;
+magnitude is only a meaningful complexity proxy relative to the chosen feature representation
+and scaling.
+Original LASSO (left) and ridge (right) geometry, physical p.48. Tibshirani (1996), Figure 2, Regression
+Shrinkage and Selection via the Lasso, JRSS B 58(1).
+[source/lectures/2026-11-02_05/lecture5_sol.pdf, physical PDF p.48]
+• Both panels minimise the same elliptical RSS contours about the OLS estimate, but under
+differently shaped coeﬀicient budgets. Ridge uses a Euclidean disk; LASSO uses an ℓ1 diamond.
+• The first contour to meet a diamond often touches a corner, where a coordinate is exactly
+zero. This is sparsity: some coeﬀicients are exactly zero, so the corresponding variables are
+excluded from that fit. It is an inclination, not a guarantee for every sample/penalty.
+• For 0 < q < 1, ℓq-type constraints/penalties are non-convex and harder to optimise globally.
+For 1 < q < ∞, the smooth unit-ball boundary has no axis corners and does not generally
+induce thresholding to zero.
+The maximum-norm ball is a separate limit case and is not
+covered by a blanket “no corners for all q > 1” statement. The ℓ1 penalty combines convexity
+with sparsity-inducing corners.
+• Selected variables are not automatically causal, scientifically important or admissible at pre-
+diction time. A model can only select among the supplied features. Include relevant candidate
+features, exclude unavailable future information, and do not interpret a zero coeﬀicient as
+proof of no effect.
+The spoken flight-design example illustrates screening many candidate
+measurements, not a guarantee of discovering the right physical law.
+[source/lectures/2026-11-02_05/lecture5.pdf, physical PDF pp.46–49]
+[source/lectures/2026-11-02_05/lecture5_sol.pdf, physical PDF pp.46–49]
+[source/lectures/2026-11-02_05/lecture_transcript_1.txt, lines 1392–1492]
+[source/lectures/2026-11-02_05/lecture_transcript_2.txt, lines 1176–1278]
+1.9
+Standardisation and the unpenalised intercept
+The working convention is
+1
+n
+n
+X
+i=1
+yi = 0,
+1
+n
+n
+X
+i=1
+Xij = 0,
+1
+n
+n
+X
+i=1
+X2
+ij = 1
+(j = 1, . . . , p).
+13
+
+Machine Learning
+Study notes
+This centres y but does not require unit variance for y. Centre each feature and scale it to unit
+empirical second moment, using denominator n, not n −1.
+• In OLS, replacing a feature x by 2x can be offset by halving its coeﬀicient, leaving predictions
+unchanged. An unadjusted penalty on coeﬀicients breaks this invariance: the smaller coeﬀicient
+is penalised less. Standardisation makes different feature units comparable.
+• An unpenalised intercept satisfies bβ0 = ¯y−¯xT bβ. After centring features, it is ¯y when predictions
+are expressed using centred features; this is the Frisch–Waugh/demeaning interpretation. Do
+not penalise the intercept as if it were a slope.
+• More explicitly, let sj = {n−1 P
+i(xij −¯xj)2}1/2 > 0, zij = (xij −¯xj)/sj, and fit centred y on
+Z with coeﬀicients γ. In original units,
+bβj = bγj/sj,
+bβ0 = ¯y −
+p
+X
+j=1
+¯xj bβj.
+A constant feature has sj = 0: remove it or handle it separately, rather than divide by zero.
+• Estimate means/scales within each training fold and apply them to its validation fold; oth-
+erwise preprocessing leaks validation information into training. This is an implementation
+supplement.
+[source/lectures/2026-11-02_05/lecture5.pdf, physical PDF p.50]
+[source/lectures/2026-11-02_05/lecture5_sol.pdf, physical PDF p.50]
+[source/lectures/2026-11-02_05/lecture_transcript_1.txt, lines 1494–1506]
+[source/lectures/2026-11-02_05/lecture_transcript_2.txt, lines 1298–1324]
+1.10
+Subgradients and the univariate LASSO solution
+Original supporting-line/subgradient diagram, physical p.51.
+[source/lectures/2026-11-02_05/lecture5_sol.pdf, physical PDF p.51]
+Supplementary formal definition. For a convex f : Rp →R, a vector g is a subgradient at b
+if
+f(z) ≥f(b) + gT(z −b)
+for every z ∈Rp.
+The set of such vectors is ∂f(b), its subdifferential. A supporting line/plane touches the graph
+and stays below it everywhere. For convex differentiable f, ∂f(b) = {∇f(b)}; at a kink it can
+contain many slopes. Convexity makes 0 ∈∂f(b) suﬀicient and necessary for a global minimum.
+∂|β| =
+
+
+
+
+
+{1},
+β > 0,
+[−1, 1],
+β = 0,
+{−1},
+β < 0.
+For instance, at 0, every g ∈[−1, 1] satisfies |z| ≥gz; outside this interval the inequality fails
+on one side. “Subgradient equals an interval” means a set of allowable slopes, not an ordinary
+derivative at the kink.
+14
+
+Machine Learning
+Study notes
+1.10.1
+Derivation with explicit objective scaling
+After demeaning, consider x, y ∈Rn and
+min
+β∈R f(β),
+f(β) = 1
+2n
+n
+X
+i=1
+(yi −xiβ)2 + λ|β|,
+λ ≥0.
+Let a = n−1 P
+i x2
+i > 0 and z = n−1 P
+i xiyi. Then
+0 ∈−z + abβ + λ∂|bβ|,
+bβOLS = z/a.
+Under the lecture’s standardisation a = 1, this is 0 ∈−bβOLS + bβ + λ∂|bβ|.
+• If bβ > 0, its subgradient is 1, so bβ = z −λ, consistent with positivity only if z > λ.
+• If bβ < 0, its subgradient is −1, so bβ = z + λ, consistent only if z < −λ.
+• If bβ = 0, stationarity requires z ∈λ[−1, 1], equivalently |z| ≤λ. For λ > 0, select the slope
+z/λ ∈[−1, 1]. At λ = 0, the condition is simply z = 0.
+Therefore, defining (u)+ = max{u, 0} and sign(0) = 0,
+bβLASSO = S(bβOLS, λ),
+S(z, λ) = sign(z)(|z| −λ)+ =
+
+
+
+
+
+z −λ,
+z ≥λ,
+0,
+z ∈[−λ, λ],
+z + λ,
+z ≤−λ.
+At boundary values the overlapping cases agree and return zero. Without unit scaling, the
+correct formula is
+bβ = S(z, λ)
+a
+= S(bβOLS, λ/a).
+If a = 0, the feature is zero: with λ > 0 its optimal coeﬀicient is zero, and with λ = 0 the
+objective is independent of that coeﬀicient.
+Scaling warning. Earlier slides use n−1RSS+λ∥β∥1; the univariate derivation uses (2n)−1RSS+
+λ∥β∥1. For the former objective, the unit-scale threshold is λ/2, not λ. Equivalently, the same
+fitted solution uses λRSS/n = 2λRSS/(2n). Always state the convention before applying a software
+formula.
+Recap. Outside the interval [−λ, λ], shrink the OLS coeﬀicient towards zero by λ; inside, set it
+exactly to zero. The interval of subgradients at zero is precisely what permits the zero solution.
+[source/lectures/2026-11-02_05/lecture5.pdf, physical PDF pp.51–53]
+[source/lectures/2026-11-02_05/lecture5_sol.pdf, physical PDF pp.51–53]
+[source/lectures/2026-11-02_05/lecture_transcript_1.txt, lines 1508–1632]
+[source/lectures/2026-11-02_05/lecture_transcript_2.txt, lines 1280–1296, 1326–1464]
+15
+
+Machine Learning
+Study notes
+1.10.2
+Original objective and soft-threshold illustrations
+Original univariate objectives for λ = 0.3, 0.5, 0.8, 1, respectively; physical pp.54–57.
+[source/lectures/2026-11-02_05/lecture5_sol.pdf, physical PDF pp.54–57]
+The red/pink RSS curve has its minimum at bβOLS = 1; the blue/purple V-shaped curve is the
+penalty λ|β|; the black curve is their LASSO objective. Increasing λ steepens the V, leaving RSS
+unchanged, and moves the minimum to 0.7, 0.5, 0.2, 0. The word “RSS” in these illustrations
+represents the quadratic loss under the half-average convention used for the threshold formula;
+its normalisation matters.
+Original soft-threshold functions for λ = 0.5, 1, 1.5; physical pp.58–60.
+[source/lectures/2026-11-02_05/lecture5_sol.pdf, physical PDF pp.58–60]
+The horizontal axis is bβOLS; the vertical axis is bβLASSO. The thin diagonal is the identity line;
+the bold black line is S. Its central flat interval widens as λ grows; the outer segments retain
+slope one, parallel to the diagonal. For example, S(2, 0.5) = 1.5.
+[source/lectures/2026-11-02_05/lecture5.pdf, physical PDF pp.54–60]
+[source/lectures/2026-11-02_05/lecture_transcript_1.txt, lines 1634–1682]
+[source/lectures/2026-11-02_05/lecture_transcript_2.txt, lines 1466–1518]
+16
+
+Machine Learning
+Study notes
+1.10.3
+Practice: LASSO
+Question. Consider a univariate Lasso problem after demeaning. Suppose bβOLS = −0.7.
+1. What is bβLASSO if λ = 0?
+2. What is bβLASSO if λ = 0.2?
+3. What is bβLASSO if λ = 0.5?
+4. What is bβLASSO if λ = 0.7?
+5. What is bβLASSO if λ = 1?
+Required qualification. Demeaning alone does not determine these numbers: use the preceding
+lecture convention n−1 P
+i x2
+i = 1 and loss RSS/(2n).
+Supplied written answer. Apply S(−0.7, λ):
+1. λ = 0: −0.7, because without a penalty LASSO equals OLS.
+2. λ = 0.2: −0.7 ≤−0.2, so −0.7 + 0.2 = −0.5.
+3. λ = 0.5: −0.7 ≤−0.5, so −0.7 + 0.5 = −0.2.
+4. λ = 0.7: −0.7 ∈[−0.7, 0.7], so 0.
+5. λ = 1: −0.7 ∈[−1, 1], so 0.
+The coeﬀicient shrinks towards zero and becomes exactly zero when λ ≥|bβOLS| = 0.7.
+Spoken answer. Both deliveries correct the temptation to make a negative coeﬀicient more
+negative. Add λ while the negative branch applies, but do not continue through zero into a
+positive coeﬀicient: once the OLS value lies in the threshold interval, the result remains zero.
+The spoken −0.9 suggestion is rejected, not an alternative answer.
+Independent verification. All five values satisfy the convex stationarity condition. For the
+alternative objective RSS/n + λ|β|, these same numerical penalty values would instead give
+−0.7, −0.6, −0.45, −0.35, −0.2; this illustrates why the convention is essential.
+[source/lectures/2026-11-02_05/lecture5.pdf, physical PDF pp.62–63]
+[source/lectures/2026-11-02_05/lecture5_sol.pdf, physical PDF pp.62–63]
+[source/lectures/2026-11-02_05/lecture_transcript_1.txt, lines 1684–1728]
+[source/lectures/2026-11-02_05/lecture_transcript_2.txt, lines 1520–1574]
+1.11
+Multivariate LASSO: cyclic coordinate descent
+For centred y, standardised X, and fixed λ ≥0, minimise
+F(β) = 1
+2n∥y −Xβ∥2
+2 + λ
+p
+X
+j=1
+|βj|,
+β ∈Rp.
+Coordinate descent holds all coeﬀicients except one fixed and solves the resulting one-variable
+problem exactly. Define the invariant residual r = y −Xβ.
+1. Initialise β ←0p and r ←y, with y already centred (equivalently yraw −¯yraw).
+2. Until convergence, cycle through j = 1, . . . , p:
+(a) Add back the old contribution: r ←r + xjβj, where xj ∈Rn is column j. Now r =
+y −P
+k̸=j xkβk, the partial residual.
+(b) Compute zj = xT
+j r/n and aj = xT
+j xj/n. The univariate OLS coeﬀicient is zj/aj.
+(c) Set βj ←S(zj, λ)/aj; with aj = 1, this is S(bβunivariate OLS
+j
+, λ).
+(d) Subtract the new contribution: r ←r −xjβj.
+3. Optionally perform extra sweeps over currently non-zero coeﬀicients to accelerate convergence,
+but return to full sweeps/check all coordinates before declaring convergence: an inactive vari-
+able can become useful after others change.
+4. Convert to original feature units using βj = γj/sj, and restore β0 = ¯y −¯xTβ, as derived above.
+• The add-back prevents a variable from being judged only on what remains after its own old
+fit has already been removed. The subtract-new step preserves the residual invariant. This
+17
+
+Machine Learning
+Study notes
+explains the extended end-of-first-recording discussion about updating later coordinates while
+keeping the others fixed.
+• Each exact coordinate update cannot increase the objective.
+Convexity makes the global
+optimum approachable by this method; standard convergence results require appropriate con-
+ditions and a complete stopping test. A practical KKT test is
+xT
+j (y −X bβ)
+n
+= λ sign(bβj) (bβj̸ = 0),
+
+xT
+j (y −X bβ)
+n
+ ≤λ (bβj = 0).
+Small coeﬀicient changes alone are not a universal accuracy certificate.
+• Uniqueness qualification.
+With collinear/high-dimensional designs, LASSO coeﬀicients
+need not be unique. Its fitted values are unique: if two minimisers had different fitted vectors,
+the strict convexity of squared loss in Xβ, together with convexity of the penalty, would make
+their midpoint strictly better. Their coeﬀicient vectors can differ while giving the same fit and
+penalty.
+• Independent example. Two identical standardised columns with half-average loss, z = 1,
+and 0 < λ < 1 have solutions (t, 1 −λ −t), 0 ≤t ≤1 −λ. All give the same fit and ℓ1 penalty.
+Thus convexity does not imply unique coeﬀicients.
+• Subgradient and proximal methods also exist; coordinate descent is convenient, not the only
+possible LASSO algorithm. For half-average loss, proximal gradient has update β+ = S(β −
+ηXT(Xβ −y)/n, ηλ), applied componentwise, with a suitable step size. This is a supplement
+to the spoken contrast with ordinary smooth gradient descent.
+Rescaling correction. For raw centred column xc
+j, sj = ∥xc
+j∥2/√n. Therefore the original-unit
+coeﬀicient is γj
+√n/∥xc
+j∥2. Do not divide by √n∥xc
+j∥2. The slide’s compressed final rescaling
+expression is ambiguous/inconsistent with its earlier unit-second-moment standardisation; the
+explicit transformation above fixes the convention.
+Physical p.65 prints “intercept: β0 = ¯y (not penalized)”, valid when using centred predictors, and the rescale line
+visually reads βj = βj/√n ∥xj∥2. The corrected original-unit reconstruction is kept separate from that transcrip-
+tion.
+Recap.
+Solve many easy one-variable LASSO problems in turn.
+Reinsert the variable’s old
+contribution, recompute its best shrunken contribution, and update residuals; repeat until the
+full set of optimality conditions holds.
+[source/lectures/2026-11-02_05/lecture5.pdf, physical PDF p.65]
+[source/lectures/2026-11-02_05/lecture5_sol.pdf, physical PDF p.65]
+[source/lectures/2026-11-02_05/lecture_transcript_1.txt, lines 1730–1762, 1884–1959]
+[source/lectures/2026-11-02_05/lecture_transcript_2.txt, lines 1576–1612]
+1.12
+Main-lecture conclusions
+• Many parameters, redundant features and ill-conditioned designs can make classical OLS un-
+stable or non-unique. Very large coeﬀicients, such as the slide’s 3.2 × 1076 or −5.9 × 1037, can
+reflect numerical/identification problems and overfitting; magnitude alone depends on feature
+units and is not an infallible diagnosis.
+• Regularisation changes training to manage generalisation: early stopping selects a checkpoint;
+ridge shrinks with an ℓ2
+2 penalty; LASSO combines shrinkage and variable selection with an ℓ1
+penalty. Both penalised objectives are convex; ridge with positive penalty is strictly convex,
+whereas LASSO coeﬀicients may be non-unique.
+• The constrained perspective explains the geometry; the penalised perspective is convenient
+computationally.
+Cross-validation chooses a useful complexity penalty.
+KKT/duality con-
+nect a given budget to its multiplier; they do not choose the best predictive budget without
+validation or another statistical criterion.
+18
+
+Machine Learning
+Study notes
+• LASSO’s selected support is data-dependent. Reusing ordinary fixed-model OLS standard
+errors after selection is not automatically justified.
+The next lecture studies uncer-
+tainty/inference after selection; revise OLS inference and matrix algebra beforehand.
+[source/lectures/2026-11-02_05/lecture5.pdf, physical PDF pp.67–68]
+[source/lectures/2026-11-02_05/lecture5_sol.pdf, physical PDF pp.67–68]
+[source/lectures/2026-11-02_05/lecture_transcript_1.txt, lines 1764–1802]
+[source/lectures/2026-11-02_05/lecture_transcript_2.txt, lines 1614–1676]
+1.13
+Non-examinable appendix: spectral views of ridge and early stopping
+Status:
+non-examinable explanatory material.
+These appendix topics are retained for
+understanding, not added to the stated examination syllabus.
+1.13.1
+Eigendecomposition and stabilising an inverse
+For the symmetric PSD empirical Gram matrix G = XTX/n, the spectral theorem gives
+G = QDQT,
+D = diag(d1, . . . , dp),
+dj ≥0,
+QTQ = QQT = Ip,
+GQ·j = djQ·j.
+The slides denote D by Λ; using D avoids confusing eigenvalues with the penalty λ. When all
+dj > 0,
+G−1 = QD−1QT,
+G2 = QD2QT,
+G−2 = QD−2QT.
+The first and third expressions do not exist as ordinary inverses if any dj = 0. Adding λIp changes
+each eigenvalue to dj + λ. For λ > 0,
+min
+∥v∥2=1 vT(G + λIp)v = dmin + λ > 0,
+κ2(G + λIp) = dmax + λ
+dmin + λ .
+The eigenvalue ratio measures conditioning. Choosing a tiny positive penalty solely to make an
+inverse numerically stable is one motivation, but predictive tuning may require a different value.
+Physical p.72 prints 0 < minβ̸=0 βT(G+λIp)β. This is false as written: without a unit-norm restriction the infimum
+is zero and no positive minimum exists. It also requests W Tv = XTy, whereas its displayed augmented W, v actually
+give XTy/n. The consistent augmented-OLS identity is derived in the main ridge section.
+[source/lectures/2026-11-02_05/lecture5.pdf, physical PDF pp.71–72]
+[source/lectures/2026-11-02_05/lecture5_sol.pdf, physical PDF pp.71–72]
+1.13.2
+Deriving the early-stopping filter
+Assume for this derivation that G is positive definite, β0 = 0, and use the half-average objective
+f(β) = ∥y −Xβ∥2
+2/(2n). The OLS normal equation is GbβOLS = XTy/n. Expanding the square
+about that solution cancels the cross term:
+f(β) = f(bβOLS) + 1
+2(β −bβOLS)TG(β −bβOLS),
+∇f(β) = G(β −bβOLS).
+Transpose and scaling correction. The quadratic needs the transpose on the first difference
+vector. Its gradient corresponds to RSS/(2n), not the earlier RSS/n; for that earlier objective,
+double the gradient or halve the step size to obtain the same iterates.
+The actual render of physical p.73, not merely text extraction, omits the transpose in its first quadratic expression.
+The original appears as
+1
+2(β −bβOLS) 1
+nXTX(β −bβOLS) + f(bβ).
+The dimensionally valid identity is displayed
+immediately above.
+With a constant step α > 0,
+βk+1 −bβOLS = (Ip −αG)(βk −bβOLS),
+QT(βk+1 −bβOLS) = (Ip −αD)QT(βk −bβOLS)
+= (Ip −αD)k+1QT(0 −bβOLS),
+βk = Q
+
+Ip −(Ip −αD)k
+QT bβOLS.
+19
+
+Machine Learning
+Study notes
+Thus each eigendirection retains the fraction 1−(1−αdj)k of the OLS coeﬀicient in that direction.
+Convergence requires 0 < α < 2/dmax. For monotone shrinkage factors between zero and one,
+use 0 < α ≤1/dmax; larger stable steps can oscillate.
+For the ridge convention RSS/n + λ∥β∥2
+2,
+bβR = (G + λIp)−1GbβOLS
+= Q(D + λIp)−1DQT bβOLS
+= Q
+
+Ip −λ(D + λIp)−1
+QT bβOLS.
+Its filter is dj/(dj +λ), not 1−(1−αdj)k. Exact equality in an active eigendirection would require
+(1 −αdj)k =
+λ
+dj + λ,
+λj = dj(1 −αdj)k
+1 −(1 −αdj)k .
+In general λj differs across j; one scalar ridge penalty cannot match all directions at a finite
+number of steps.
+If a coeﬀicient happens to have no component in a direction, matching its
+filter there is unnecessary for equality on that particular response, but there is still no universal
+estimator equivalence.
+• For kαdj ≪1, 1 −(1 −αdj)k ≈kαdj; when dj/λ ≪1, the ridge filter is approximately dj/λ.
+Matching these small-eigenvalue approximations suggests λ ≈1/(kα), a heuristic scale, not a
+uniformly tiny error bound.
+• Independent counterexample. Let G = diag(1, 4), α = 0.1, k = 2. The early-stopping
+factors are 0.19 and 0.64; exact matching requires λ1 = 81/19 ≈4.2632 and λ2 = 9/4 = 2.25.
+They disagree. The heuristic 1/(kα) = 5 instead gives ridge factors 1/6 and 4/9.
+• For singular G, zero-start gradient descent never enters the null space and can be analysed
+on positive-eigenvalue directions, approaching the minimum-norm OLS solution. The inverse-
+based appendix derivation itself assumed invertibility; this extension is supplementary.
+Recap. Both methods damp poorly informed small-eigenvalue directions. Stopping time and a
+ridge penalty control comparable complexity scales, but apply different spectral filters; similarity
+is not exact universal equivalence.
+[source/lectures/2026-11-02_05/lecture5.pdf, physical PDF pp.73–76]
+[source/lectures/2026-11-02_05/lecture5_sol.pdf, physical PDF pp.73–76]
+1.14
+Non-examinable appendix: Bayesian interpretations
+A frequentist treats β as fixed and unknown; a Bayesian model assigns it a prior distribution and
+updates with the data. For a prior independent of the design X, Bayes’ rule is
+p(β | y, X) = p(y | X, β)p(β)
+p(y | X)
+,
+p(y | X) =
+Z
+Rp p(y | X, b)p(b) db.
+In general replace p(β) by p(β | X). The denominator normalises the density and does not depend
+on the candidate coeﬀicient value. Priors can encode useful knowledge and discourage implausible
+values, but their suitability is a substantive modelling choice; different priors need not express the
+same information. Conditioning correction. The normalising denominator is p(y | X), not
+unconditional p(y), unless the notation has explicitly suppressed conditioning on a fixed design.
+Physical p.77 writes f(β | Y, X) = f(Y | X, β)f(β)/f(Y ). The correctly conditioned form is above.
+20
+
+Machine Learning
+Study notes
+Original Bayesian-updating artwork, physical p.79.
+[source/lectures/2026-11-02_05/lecture5_sol.pdf, physical PDF p.79]
+The dashed light-blue curve is the prior, the olive/green solid curve the likelihood, and the red
+solid curve the posterior. In this Gaussian illustration the posterior lies between their centres
+and is more concentrated. A likelihood viewed as a function of the parameter is not generally a
+normalised probability density over that parameter; the drawing is schematic.
+1.14.1
+Gaussian prior gives ridge
+Assume σ2, τ 2 > 0,
+Y | X, β ∼N(Xβ, σ2In),
+β ∼N(0, τ 2Ip),
+with prior independent of X. Ignoring constants independent of β, the negative log posterior is
+1
+2σ2 ∥y −Xβ∥2
+2 +
+1
+2τ 2 ∥β∥2
+2.
+Its posterior mode (MAP) therefore solves
+min
+β∈Rp
+
+∥y −Xβ∥2
+2 + (σ2/τ 2)∥β∥2
+2
+	
+.
+For this unnormalised RSS objective the penalty is σ2/τ 2, as on the slide; for the main-lecture
+RSS/n convention, it is λ = σ2/(nτ 2). A tighter prior (smaller τ 2) gives stronger shrinkage.
+Supplement: conjugate posterior. Completing the square gives
+V =
+XTX
+σ2
++ Ip
+τ 2
+−1
+,
+m = V XTy
+σ2 ,
+β | y, X ∼N(m, V ).
+The posterior mode and mean coincide here. In general a “Bayes estimator” depends on a decision
+loss: squared-error loss gives the posterior mean; MAP is specifically the mode and need not equal
+the mean for other priors. Recap. Taking minus logs turns a Gaussian prior into a quadratic
+penalty. Ridge is a posterior mode under this model; changing the loss normalisation changes the
+numerical penalty parameter, not the underlying posterior.
+[source/lectures/2026-11-02_05/lecture5.pdf, physical PDF pp.77–80]
+[source/lectures/2026-11-02_05/lecture5_sol.pdf, physical PDF pp.77–79]
+21
+
+Machine Learning
+Study notes
+1.14.2
+Laplace prior gives LASSO, not subset selection
+For the same Gaussian likelihood and independent double-exponential/Laplace priors,
+p(βj) = 1
+2τ exp
+
+−|βj|
+τ
+
+,
+βj ∈R,
+τ > 0,
+j = 1, . . . , p,
+the negative log posterior, up to a constant, is
+1
+2σ2 ∥y −Xβ∥2
+2 + 1
+τ ∥β∥1.
+Multiplying by 2σ2/n gives
+min
+β∈Rp
+ 1
+n∥y −Xβ∥2
+2 + 2σ2
+nτ ∥β∥1
+
+.
+Thus λ = 2σ2/(nτ) for average RSS; it is σ2/(nτ) for half-average RSS. This is a LASSO posterior-
+mode interpretation even though the slide appears under the “Subset Selection” appendix heading.
+A continuous Laplace prior places zero probability on any exact coeﬀicient value; sparsity of the
+mode does not mean positive posterior probability at zero, and the posterior mean need not be
+sparse.
+Original comparison of priors, physical p.86; Tibshirani (1996), Figure 7.
+[source/lectures/2026-11-02_05/lecture5_sol.pdf, physical PDF p.86]
+The original caption identifies the solid double-exponential density as the LASSO prior and
+the dashed normal density as the ridge prior. The Laplace density has a sharp peak at zero
+and heavier tails; the Gaussian is smooth at zero. The kink in the negative log prior produces
+the sparsity-inducing ℓ1 term.
+[source/lectures/2026-11-02_05/lecture5.pdf, physical PDF pp.85–87]
+[source/lectures/2026-11-02_05/lecture5_sol.pdf, physical PDF pp.85–86]
+1.15
+Non-examinable appendix: best subset selection
+1.15.1
+Native prompts and independent answers
+Supplied formulation and prompts (physical p.81).
+min
+β∈Rp ∥Y −Xβ∥2
+2
+s.t. only k coeﬀicients are non-zero.
+“RSS = ∥Y −Xβ∥2
+2 is a goodness-of-fit measure”; “if k increases, optimal objective value”; “strong
+duality?”
+Independent answer; no supplied written worked answer. The standard nested formula-
+tion uses ∥β∥0 ≤k (at most k), k ∈{0, . . . , p}. Its optimal RSS cannot increase as k increases,
+22
+
+Machine Learning
+Study notes
+because the feasible sets expand.
+RSS alone rewards larger models and does not charge for
+complexity.
+The feasible set is a union of coordinate subspaces and is generally non-convex.
+Convex strong-duality/Slater guarantees therefore do not apply; a duality gap or failure of con-
+strained/penalised equivalence can occur. This does not mean every particular non-convex in-
+stance has a gap.
+Important wording qualification. If “only k” means exactly k non-zero entries, the feasible
+sets are not nested and need not be closed. For example, with X = I2, y = (1, 0)T, an exactly-
+two-non-zero fit has RSS arbitrarily close to zero but no zero-RSS minimiser. The usual “at most”
+interpretation avoids that defect. This interpretation is not an unlabelled oﬀicial completion of
+the prompt.
+Supplied prompts (physical p.82). Subset selection has attractive theoretical properties for
+ℓ2-risk, prediction risk and support recovery, but is computationally challenging. “convexity”;
+“objective?”; “constraint?”
+Independent answer; no supplied worked answer. The squared-error objective is convex in
+β, but the cardinality constraint generally is not. In two dimensions with k = 1, (1, 0) and (0, 1)
+are feasible but their midpoint is not. A convex objective alone does not make the constrained
+problem convex. Theoretical risk/support benefits require statistical assumptions; exact support
+recovery is not automatic in arbitrary correlated or low-signal designs.
+The theoretical reference is Raskutti, Wainwright and Yu, Minimax Rates of Estimation for High-Dimensional
+Linear Regression Over ℓq-Balls, IEEE Transactions on Information Theory 57(10), October 2011, Theorems 2 and
+4. The slide spells Wainwright “Wrainwright”. No unprovided theorem is reconstructed as an oﬀicial result.
+[source/lectures/2026-11-02_05/lecture5.pdf, physical PDF pp.81–82]
+[source/lectures/2026-11-02_05/lecture5_sol.pdf, physical PDF pp.81–82]
+1.15.2
+Computation at fixed penalty
+For λ ≥0, the penalised criterion is
+min
+β∈Rp{∥y −Xβ∥2
+2 + λ∥β∥0}.
+• Exhaustive search. For a fixed subset, fit its coeﬀicients by OLS. For each size s, inspect
+ p
+s
+
+subsets, then compare their RSS plus the size penalty. Searching all sizes involves up to
+2p subsets. If a fitted subset contains zero coeﬀicients, count the actual support or reassign it
+to the smaller model.
+• Forward selection. Start with an empty model, repeatedly add the feature that most reduces
+RSS, then select the visited model minimising the penalised criterion. Greedy choices need
+not find the globally best subset.
+• Backward selection. Start with all variables and repeatedly delete the feature causing the
+smallest increase in optimally refitted RSS; choose the best visited penalised model. Deleting
+a feature cannot lower the minimum training RSS of a nested model. The source’s “delete
+regressors to least reduce RSS” has the direction wrong. Starting with all variables also needs
+care when that model is unidentifiable.
+• Bidirectional search combines addition and deletion. Mixed-integer optimisation can
+encode support decisions and solve the combinatorial problem more eﬀiciently than naive
+enumeration in suitable instances; it does not make the problem universally easy.
+• Better numerical optimisation of training fit may create more danger of overfitting unless
+statistical complexity control is retained.
+The mixed-integer reference supplied on p.83 is Bertsimas, King and Mazumder, Best Subset Selection via a Modern
+Optimization Lens, Annals of Statistics 44(2), April 2016. No downloaded implementation is executed.
+[source/lectures/2026-11-02_05/lecture5.pdf, physical PDF p.83]
+[source/lectures/2026-11-02_05/lecture5_sol.pdf, physical PDF p.83]
+23
+
+Machine Learning
+Study notes
+1.15.3
+Choosing a penalty: cross-validation and optimism correction
+For RSS/n + λ∥β∥0, larger λ favours simpler models, increasing underfitting risk and reducing
+overfitting risk. Use cross-validation, or a justified optimism correction/information criterion.
+Supplied prompt (physical p.84). “choosing k and KKT?”
+Independent answer; no supplied worked answer. Cardinality k is discrete and its con-
+straint is non-convex.
+Smooth convex KKT/Slater arguments do not generally pick the best
+subset size or establish equivalence with every penalty value. Compare predictive criteria over
+candidate sizes/penalties; constrained and penalised selection may not visit exactly the same
+models.
+Let s denote the fitted model’s effective parameter count, counted consistently (including an
+intercept if appropriate). The supplied information criteria are
+BIC = n log(RSS/n) + s log n,
+AIC = n log(RSS/n) + 2s.
+The slides use p here for model size; using s prevents confusion with the total number of candidate
+features. Under Gaussian-error modelling these balance fit with a size charge; they have different
+objectives and assumptions and need not select the same model as cross-validation. The logarithm
+requires positive RSS; an exactly interpolating fit makes this expression degenerate rather than
+automatically validating the model.
+Mallows’ Cp correction. For known or separately estimated noise variance σ2, an average-
+training-RSS optimism correction has the form
+RSS
+n
++ 2bσ2s
+n
+.
+Therefore, when the objective is RSS/n + λs, the per-variable penalty is λ = 2bσ2/n, not 2sbσ2/n.
+Estimating variance using a correctly specified full-rank reference model conventionally uses its
+residual degrees of freedom, e.g. bσ2 = RSSref/(n −sref) for n > sref. In an interpolating model,
+training RSS is zero and cannot provide a useful positive noise estimate this way.
+The supplied p.84 line is “Mallow’s Cp: λ = 2(p/n)bσ2, where bσ2 = (1/n) minβ ∥Y −Xβ∥2
+2”. If its λ means the
+coeﬀicient multiplying ∥β∥0, the model-size factor is counted twice. Its unadjusted residual variance is not generally
+unbiased. The corrected criterion and the original expression are kept distinct.
+[source/lectures/2026-11-02_05/lecture5.pdf, physical PDF p.84]
+[source/lectures/2026-11-02_05/lecture5_sol.pdf, physical PDF p.84]
+1.16
+Non-examinable appendix: a LASSO penalty path
+Use centred y, standardised X, and the half-average objective F(β) = ∥y −Xβ∥2
+2/(2n) + λ∥β∥1.
+At β = 0, the KKT condition is
+
+xT
+j y
+n
+ ≤λ
+(j = 1, . . . , p).
+Thus
+λmax = max
+1≤j≤p
+
+xT
+j y
+n
+ = max
+1≤j≤p |bβunivariate OLS
+j
+|
+if xT
+j xj/n = 1.
+• If λ ≥λmax, zero is an optimal slope vector; if λ < λmax, zero violates KKT, so every optimum
+has at least one non-zero slope. An unpenalised intercept remains ¯y, not necessarily zero.
+• Without standardisation, the correlation formula maxj |xT
+j y/n| is still the correct threshold;
+the univariate OLS-coeﬀicient formula is not. For the average-RSS convention RSS/n+λ∥β∥1,
+double the correlation threshold. The threshold is therefore tied to both preprocessing and
+objective scaling.
+24
+
+Machine Learning
+Study notes
+• Choose ε ∈(0, 1), e.g. 10−4, and L ≥2. Set λmin = ελmax and use a log-spaced path from
+largest to smallest:
+λℓ= λmax exp
+ ℓ−1
+L −1 log ε
+
+,
+ℓ= 1, . . . , L.
+The log λℓare equally spaced; the penalties themselves form a geometric sequence.
+• Solve by coordinate descent, starting at zero for the largest penalty, then warm-starting each
+next fit at bβ(λℓ−1). Nearby penalties often have nearby solutions, saving computation. Choose
+the final penalty by cross-validation, with preprocessing and fitting repeated inside each fold.
+• If λmax = 0, the logarithmic construction is undefined. All correlations vanish, so zero already
+minimises the squared loss as well as every positive-penalty objective; handle this degenerate
+case separately. Software path defaults are implementation choices, not universal constants.
+Recap. Find the smallest penalty making all slopes zero, then reduce it multiplicatively. Warm
+starts reuse previous fits; validation decides how much complexity to keep.
+[source/lectures/2026-11-02_05/lecture5.pdf, physical PDF pp.88–90]
+[source/lectures/2026-11-02_05/lecture5_sol.pdf, physical PDF pp.88–90]
+25

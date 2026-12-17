@@ -1,0 +1,708 @@
+{
+  "version": 1,
+  "pairs": [
+    {
+      "id": "mock1-p1",
+      "heading": "Problem 1: Supervised Learning --- 45 points in total",
+      "complete_question": true,
+      "question_latex": "A hospital runs a screening test for a disease. Let $Y=1$ if a patient has the disease and $Y=0$ otherwise. Many raw measurements are available (blood markers, imaging features, questionnaire answers, etc.). Denote the vector of them by $X^{\\mathrm{og}}\\in\\mathbb R^p$ with $p$ large. The lab has condensed them into a single biomarker score $X=g(X^{\\mathrm{og}})\\in[0,1]$, and you may assume that the conditional distribution of $Y$ given $X^{\\mathrm{og}}$ equals the conditional distribution of $Y$ given $X=g(X^{\\mathrm{og}})$. Suppose $X$ has density $f_X(x)=2x$ on $[0,1]$ and\n\\[\n\\eta(x):=\\mathbb P[Y=1\\mid X=x]=x^2,\\qquad x\\in[0,1].\n\\]\nConsider the following dataset with 6 observations.\n\\begin{center}\n\\begin{tabular}{c|rrrrrr}\n$X$&0.08&0.22&0.47&0.60&0.83&0.95\\\\\n$Y$&0&0&0&1&1&1\n\\end{tabular}\n\\end{center}\n\\begin{enumerate}[label=\\arabic*.]\n\\item Formalize the assumption on the conditional distributions in an equation. \\hfill 2 points\n\\item What predictors should we use? $X$ or $X^{\\mathrm{og}}$? Please justify your answer. \\hfill 5 points\n\\item Choosing a loss function. A false negative prediction costs 50, a false positive prediction costs 1, and a correct decision costs 0.\n  \\begin{enumerate}[label=(\\alph*)]\n  \\item Write down the $2\\times2$ loss matrix $\\ell(y,d)$ for prediction $\\hat y\\in\\{0,1\\}$ and true label $y\\in\\{0,1\\}$. \\hfill 3 points\n  \\item Using $\\eta(x)$, derive the decision rule that minimizes the expected loss at a point $x$, expressed as a threshold on $\\eta(x)$. \\hfill 5 points\n  \\end{enumerate}\n\\item For the remainder of Problem 1 we work with the 0--1 loss and use $X$, not $X^{\\mathrm{og}}$.\n  \\begin{enumerate}[label=(\\alph*)]\n  \\item Derive the Bayes classifier. \\hfill 3 points\n  \\item Derive the Bayes risk. \\hfill 5 points\n  \\end{enumerate}\n\\item 1-Nearest Neighbours.\n  \\begin{enumerate}[label=(\\alph*)]\n  \\item Derive the 1-NN classification function using the 6 observations. \\hfill 2 points\n  \\item What is the training error of this 1-NN classifier? \\hfill 1 point\n  \\item Compute the test error of this 1-NN classifier. \\hfill 5 points\n  \\item Estimate the test error of this 1-NN classifier manually with 6-fold cross-validation. \\hfill 6 points\n  \\item Provide an upper bound for the asymptotic test error of the 1-NN classifier for this $P_{X,Y}$. \\hfill 3 points\n  \\end{enumerate}\n\\item Why must we distinguish between training error and test error? \\hfill 5 points\n\\end{enumerate}\n\\sourcecite{source/exams/mock1.pdf}{physical p.2, Problem 1, all subparts}",
+      "answer_latex": "\\textbf{1 (2 points).}\n\\[\n\\mathbb P[Y=y\\mid X^{\\mathrm{og}}=x^{\\mathrm{og}}]\n=\\mathbb P[Y=y\\mid X=g(x^{\\mathrm{og}})]\n\\quad\\text{for all }y\\in\\{0,1\\}\\text{ and all }x^{\\mathrm{og}}.\n\\]\nSince $Y\\in\\{0,1\\}$, it suffices to state this for $y=1$:\n$\\mathbb P[Y=1\\mid X^{\\mathrm{og}}=x^{\\mathrm{og}}]=\\eta(g(x^{\\mathrm{og}}))$, or equivalently\n$\\mathbb E[Y\\mid X^{\\mathrm{og}}]=\\mathbb E[Y\\mid X=g(X^{\\mathrm{og}})]$.\n\n\\textbf{2 (5 points).} We should use $X$.\n\\begin{itemize}\n\\item No information is lost: by the assumption in 1, $X$ carries all information in $X^{\\mathrm{og}}$ about $Y$. The Bayes classifier based on $X^{\\mathrm{og}}$ is $\\mathbf1\\{\\eta(g(x^{\\mathrm{og}}))\\geq\\tfrac12\\}$, a function of $X$ alone, so the Bayes risk is the same for both.\n\\item Curse of dimensionality: in $\\mathbb R^p$ with $p$ large, data become sparse. Covering the space at a fixed resolution needs a number of observations that grows exponentially in $p$, so with $n=6$ the nearest neighbours are far away and local methods such as $k$-NN have high variance (and high bias). On the one-dimensional $X$, the 6 observations cover $[0,1]$ well.\n\\end{itemize}\nSo $X$ gives the same best achievable risk with far better estimation.\n\n\\textbf{3(a) (3 points).} With prediction $\\hat y$ and truth $y$:\n\\begin{center}\n\\begin{tabular}{lcc}\n\\toprule\n&$\\hat y=0$ (healthy)&$\\hat y=1$ (disease)\\\\\\midrule\n$y=0$ (healthy)&0&1\\\\\n$y=1$ (disease)&50&0\\\\\\bottomrule\n\\end{tabular}\n\\end{center}\n(50 is the false-negative cost, 1 the false-positive cost.)\n\n\\textbf{3(b) (5 points).} Write $\\eta=\\eta(x)$. The expected loss at $x$ of each prediction is\n\\begin{align*}\n\\mathbb E[\\ell(Y,0)\\mid X=x]&=50\\cdot\\eta+0\\cdot(1-\\eta)=50\\eta,\\\\\n\\mathbb E[\\ell(Y,1)\\mid X=x]&=0\\cdot\\eta+1\\cdot(1-\\eta)=1-\\eta.\n\\end{align*}\nPredict $\\hat y=1$ (disease) iff it has the smaller expected loss:\n\\[\n1-\\eta<50\\eta\\quad\\Longleftrightarrow\\quad\\eta(x)>\\frac1{51}.\n\\]\nThe high false-negative cost pushes the threshold far below $1/2$: we flag disease as soon as $\\eta(x)>1/51$, i.e. here as soon as $x>1/\\sqrt{51}\\approx0.14$.\n\n\\textbf{4(a) (3 points).} Under 0--1 loss the Bayes classifier predicts the more likely class:\n\\[\nf^*(x)=\\mathbf1\\{\\eta(x)\\geq\\tfrac12\\}\n=\\mathbf1\\{x^2\\geq\\tfrac12\\}=\\mathbf1\\{x\\geq1/\\sqrt2\\}.\n\\]\nSo predict 1 for $x\\geq1/\\sqrt2\\approx0.707$.\n\\sourcecite{source/exams/mock1_solution.pdf}{physical p.2, Problem 1.1--4(a)}\n\n\\textbf{4(b) (5 points).} $R^*=\\mathbb E[\\min(\\eta(X),1-\\eta(X))]$, with $\\eta=x^2<\\tfrac12\\Longleftrightarrow x<1/\\sqrt2$:\n\\begin{align*}\nR^*&=\\int_0^{1/\\sqrt2}x^2(2x)\\,dx+\\int_{1/\\sqrt2}^1(1-x^2)(2x)\\,dx\\\\\n&=\\left[\\frac{x^4}{2}\\right]_0^{1/\\sqrt2}+\\left[x^2-\\frac{x^4}{2}\\right]_{1/\\sqrt2}^1.\n\\end{align*}\nNumerically $=\\tfrac18+(\\tfrac12-\\tfrac38)=\\tfrac18+\\tfrac18=\\tfrac14$. So $R^*=1/4$.\n\n\\textbf{5(a) (2 points).} The labels are monotone $(0,0,0,1,1,1)$, so the single boundary is the midpoint between $x=0.47$ (0) and $x=0.60$ (1), i.e. $0.535$:\n\\[\n\\hat f^{\\,1}(x)=\\begin{cases}0&x\\in[0,0.535),\\\\1&x\\in[0.535,1].\\end{cases}\n\\]\n\\textbf{5(b) (1 point).} 0: each training point is its own nearest neighbour.\n\n\\textbf{5(c) (5 points).} Where we predict 0 we err with probability $\\eta(x)$; where we predict 1, with probability $1-\\eta(x)$:\n\\begin{align*}\nR(\\hat f^{\\,1})&=\\int_0^{0.535}x^2(2x)\\,dx+\\int_{0.535}^1(1-x^2)(2x)\\,dx\\\\\n&=\\left[\\frac{x^4}{2}\\right]_0^{0.535}+\\left[x^2-\\frac{x^4}{2}\\right]_{0.535}^1.\n\\end{align*}\n(Students may stop here. Numerically $\\approx0.041+0.255\\approx0.296$, slightly above $R^*=0.25$ because the boundary $0.535$ is to the left of the Bayes boundary $0.707$.)\n\n\\textbf{5(d) (6 points).} 6-fold CV with $n=6$ is leave-one-out. Remove each point and classify it by its nearest remaining neighbour (all nearest neighbours are unique, no ties):\n\\begin{itemize}\n\\item $0.08$ (0) $\\to$ nn $0.22$ (0): correct.\n\\item $0.22$ (0) $\\to$ nn $0.08$ (0) (dist. $0.14$ vs. $0.25$): correct.\n\\item $0.47$ (0) $\\to$ nn $0.60$ (1) (dist. $0.13$ vs. $0.25$): error.\n\\item $0.60$ (1) $\\to$ nn $0.47$ (0) (dist. $0.13$ vs. $0.23$): error.\n\\item $0.83$ (1) $\\to$ nn $0.95$ (1) (dist. $0.12$ vs. $0.23$): correct.\n\\item $0.95$ (1) $\\to$ nn $0.83$ (1): correct.\n\\end{itemize}\n2 errors out of 6, so the CV estimate is $\\tfrac26=\\tfrac13\\approx0.33$.\n\n\\textbf{5(e) (3 points).} Cover--Hart: $R^{\\mathrm{1NN}}_\\infty\\leq2R^*(1-R^*)\\leq2R^*$. With $R^*=1/4$:\n$2R^*(1-R^*)=2\\cdot\\tfrac14\\cdot\\tfrac34=\\tfrac38$ (or the looser $2R^*=\\tfrac12$).\n\\sourcecite{source/exams/mock1_solution.pdf}{physical p.3, Problem 1.4(b)--5(e); heading of 1.6}\n\n\\textbf{6 (5 points).} The training error is computed on the same data used to fit the classifier, so it rewards memorizing the data rather than learning $\\eta$. A flexible method can drive it to 0 (here the 1-NN training error is 0) while its test error stays large (here $\\approx0.30$, and always at least $R^*=0.25$). We care about performance on new data, i.e. the test error (risk), so model choice and evaluation must be based on the test error or an estimate of it from held-out data or cross-validation (here $1/3$). Using the training error would systematically favour overfitting models.\n\\sourcecite{source/exams/mock1_solution.pdf}{physical p.4, complete answer to Problem 1.6}",
+      "question_sha256": "55a305c4712f56ce14e80601d17dda802de95a2caf81c9a9707f3d57ae470e21",
+      "answer_sha256": "d607412ce9907bff06d947a2b5ad52f7b68dc0b2d18fadfc89892058ccbba2e2",
+      "answer_authority": "supplied official solution",
+      "question_source": {
+        "path": "source/exams/mock1.pdf",
+        "physical_pages": [
+          2
+        ]
+      },
+      "solution_source": {
+        "path": "source/exams/mock1_solution.pdf",
+        "physical_pages": [
+          2,
+          3,
+          4
+        ]
+      },
+      "subparts": [
+        {
+          "id": "mock1-p1-1",
+          "part": "1",
+          "points": 2,
+          "obligation": "Conditional-distribution equation",
+          "question_source": {
+            "path": "source/exams/mock1.pdf",
+            "physical_pages": [
+              2
+            ]
+          },
+          "solution_source": {
+            "path": "source/exams/mock1_solution.pdf",
+            "physical_pages": [
+              2
+            ]
+          },
+          "complete_question": true,
+          "complete_supplied_answer": true,
+          "body_anchor": "mock1-p1",
+          "authority": "supplied official solution",
+          "status": "covered"
+        },
+        {
+          "id": "mock1-p1-2",
+          "part": "2",
+          "points": 5,
+          "obligation": "Feature choice with sufficiency and dimension",
+          "question_source": {
+            "path": "source/exams/mock1.pdf",
+            "physical_pages": [
+              2
+            ]
+          },
+          "solution_source": {
+            "path": "source/exams/mock1_solution.pdf",
+            "physical_pages": [
+              2
+            ]
+          },
+          "complete_question": true,
+          "complete_supplied_answer": true,
+          "body_anchor": "mock1-p1",
+          "authority": "supplied official solution",
+          "status": "covered"
+        },
+        {
+          "id": "mock1-p1-3(a)",
+          "part": "3(a)",
+          "points": 3,
+          "obligation": "Loss matrix",
+          "question_source": {
+            "path": "source/exams/mock1.pdf",
+            "physical_pages": [
+              2
+            ]
+          },
+          "solution_source": {
+            "path": "source/exams/mock1_solution.pdf",
+            "physical_pages": [
+              2
+            ]
+          },
+          "complete_question": true,
+          "complete_supplied_answer": true,
+          "body_anchor": "mock1-p1",
+          "authority": "supplied official solution",
+          "status": "covered"
+        },
+        {
+          "id": "mock1-p1-3(b)",
+          "part": "3(b)",
+          "points": 5,
+          "obligation": "Cost-sensitive threshold",
+          "question_source": {
+            "path": "source/exams/mock1.pdf",
+            "physical_pages": [
+              2
+            ]
+          },
+          "solution_source": {
+            "path": "source/exams/mock1_solution.pdf",
+            "physical_pages": [
+              2
+            ]
+          },
+          "complete_question": true,
+          "complete_supplied_answer": true,
+          "body_anchor": "mock1-p1",
+          "authority": "supplied official solution",
+          "status": "covered"
+        },
+        {
+          "id": "mock1-p1-4(a)",
+          "part": "4(a)",
+          "points": 3,
+          "obligation": "Bayes classifier",
+          "question_source": {
+            "path": "source/exams/mock1.pdf",
+            "physical_pages": [
+              2
+            ]
+          },
+          "solution_source": {
+            "path": "source/exams/mock1_solution.pdf",
+            "physical_pages": [
+              2
+            ]
+          },
+          "complete_question": true,
+          "complete_supplied_answer": true,
+          "body_anchor": "mock1-p1",
+          "authority": "supplied official solution",
+          "status": "covered"
+        },
+        {
+          "id": "mock1-p1-4(b)",
+          "part": "4(b)",
+          "points": 5,
+          "obligation": "Bayes risk and antiderivatives",
+          "question_source": {
+            "path": "source/exams/mock1.pdf",
+            "physical_pages": [
+              2
+            ]
+          },
+          "solution_source": {
+            "path": "source/exams/mock1_solution.pdf",
+            "physical_pages": [
+              3
+            ]
+          },
+          "complete_question": true,
+          "complete_supplied_answer": true,
+          "body_anchor": "mock1-p1",
+          "authority": "supplied official solution",
+          "status": "covered"
+        },
+        {
+          "id": "mock1-p1-5(a)",
+          "part": "5(a)",
+          "points": 2,
+          "obligation": "1-NN rule",
+          "question_source": {
+            "path": "source/exams/mock1.pdf",
+            "physical_pages": [
+              2
+            ]
+          },
+          "solution_source": {
+            "path": "source/exams/mock1_solution.pdf",
+            "physical_pages": [
+              3
+            ]
+          },
+          "complete_question": true,
+          "complete_supplied_answer": true,
+          "body_anchor": "mock1-p1",
+          "authority": "supplied official solution",
+          "status": "covered"
+        },
+        {
+          "id": "mock1-p1-5(b)",
+          "part": "5(b)",
+          "points": 1,
+          "obligation": "Training error",
+          "question_source": {
+            "path": "source/exams/mock1.pdf",
+            "physical_pages": [
+              2
+            ]
+          },
+          "solution_source": {
+            "path": "source/exams/mock1_solution.pdf",
+            "physical_pages": [
+              3
+            ]
+          },
+          "complete_question": true,
+          "complete_supplied_answer": true,
+          "body_anchor": "mock1-p1",
+          "authority": "supplied official solution",
+          "status": "covered"
+        },
+        {
+          "id": "mock1-p1-5(c)",
+          "part": "5(c)",
+          "points": 5,
+          "obligation": "Exact test error",
+          "question_source": {
+            "path": "source/exams/mock1.pdf",
+            "physical_pages": [
+              2
+            ]
+          },
+          "solution_source": {
+            "path": "source/exams/mock1_solution.pdf",
+            "physical_pages": [
+              3
+            ]
+          },
+          "complete_question": true,
+          "complete_supplied_answer": true,
+          "body_anchor": "mock1-p1",
+          "authority": "supplied official solution",
+          "status": "covered"
+        },
+        {
+          "id": "mock1-p1-5(d)",
+          "part": "5(d)",
+          "points": 6,
+          "obligation": "All six leave-one-out predictions",
+          "question_source": {
+            "path": "source/exams/mock1.pdf",
+            "physical_pages": [
+              2
+            ]
+          },
+          "solution_source": {
+            "path": "source/exams/mock1_solution.pdf",
+            "physical_pages": [
+              3
+            ]
+          },
+          "complete_question": true,
+          "complete_supplied_answer": true,
+          "body_anchor": "mock1-p1",
+          "authority": "supplied official solution",
+          "status": "covered"
+        },
+        {
+          "id": "mock1-p1-5(e)",
+          "part": "5(e)",
+          "points": 3,
+          "obligation": "Asymptotic upper bound",
+          "question_source": {
+            "path": "source/exams/mock1.pdf",
+            "physical_pages": [
+              2
+            ]
+          },
+          "solution_source": {
+            "path": "source/exams/mock1_solution.pdf",
+            "physical_pages": [
+              3
+            ]
+          },
+          "complete_question": true,
+          "complete_supplied_answer": true,
+          "body_anchor": "mock1-p1",
+          "authority": "supplied official solution",
+          "status": "covered"
+        },
+        {
+          "id": "mock1-p1-6",
+          "part": "6",
+          "points": 5,
+          "obligation": "Training/test distinction",
+          "question_source": {
+            "path": "source/exams/mock1.pdf",
+            "physical_pages": [
+              2
+            ]
+          },
+          "solution_source": {
+            "path": "source/exams/mock1_solution.pdf",
+            "physical_pages": [
+              4
+            ]
+          },
+          "complete_question": true,
+          "complete_supplied_answer": true,
+          "body_anchor": "mock1-p1",
+          "authority": "supplied official solution",
+          "status": "covered"
+        }
+      ],
+      "supplement_authority": "independent supplementary explanation",
+      "sequence": "complete question, complete official answer, independent supplement, next problem"
+    },
+    {
+      "id": "mock1-p2",
+      "heading": "Problem 2: Optimization --- 35 points in total",
+      "complete_question": true,
+      "question_latex": "Consider the optimization problem\n\\begin{equation}\n\\min_{(x,y)\\in\\mathbb R^2}(x-2)^2+(y-5)^2\n\\quad\\text{subject to}\\quad\n\\begin{cases}x+y\\leq3,\\\\x^2+y^2\\leq20.\\end{cases}\n\\tag{1}\n\\end{equation}\n\\begin{enumerate}[label=\\arabic*.]\n\\item Is this problem convex? Justify your answer. \\hfill 4 points\n\\item Does strong duality hold? State the condition you check and verify it. \\hfill 4 points\n\\item Write down the Lagrangian. \\hfill 3 points\n\\item Write down the KKT conditions. \\hfill 5 points\n\\item Solve for all solutions of the KKT conditions. Document your derivations. \\hfill 10 points\n\\item Is the $(x^*,y^*)$ you found optimal in (1)? Justify. \\hfill 4 points\n\\item Interpret the multiplier $\\lambda^*$ of the constraint $x+y\\leq3$. \\hfill 5 points\n\\end{enumerate}\n\\sourcecite{source/exams/mock1.pdf}{physical p.3, Problem 2, all subparts}",
+      "answer_latex": "\\textbf{1 (4 points).} Yes. The objective is a sum of convex quadratics (convex); the feasible set is the intersection of the half-plane $\\{x+y\\leq3\\}$ and the disk $\\{x^2+y^2\\leq20\\}$, both convex, so their intersection is convex. Convex objective over convex set $\\Rightarrow$ convex problem.\n\n\\textbf{2 (4 points).} Slater's condition (a strictly feasible point) suffices for a convex problem. $(0,0)$ gives $0<3$ and $0<20$, strictly feasible, so strong duality holds.\n\n\\textbf{3 (3 points).}\n\\[\nL(x,y,\\lambda,\\mu)=(x-2)^2+(y-5)^2+\\lambda(x+y-3)+\\mu(x^2+y^2-20),\n\\]\nwith $\\lambda,\\mu\\geq0$.\n\n\\textbf{4 (5 points).}\n\\begin{align*}\n2(x-2)+\\lambda+2\\mu x&=0,&2(y-5)+\\lambda+2\\mu y&=0,\\\\\nx+y&\\leq3,&x^2+y^2&\\leq20,\\\\\n\\lambda&\\geq0,&\\mu&\\geq0,\\\\\n\\lambda(x+y-3)&=0,&\\mu(x^2+y^2-20)&=0.\n\\end{align*}\n\\textbf{5 (10 points).} Unconstrained minimizer $(2,5)$ has $x+y=7>3$ (violates the line) and $x^2+y^2=29>20$. Try the line active, $\\mu=0$. Stationarity:\n$2(x-2)+\\lambda=0$, $2(y-5)+\\lambda=0$\n$\\Rightarrow x-2=y-5\\Rightarrow x=y-3$.\nWith $x+y=3$: $(y-3)+y=3\\Rightarrow y=3$, $x=0$. Then $\\lambda=-2(x-2)=-2(0-2)=4$.\n\nCheck: $\\lambda=4\\geq0$, $\\mu=0$, $x+y=3$, $x^2+y^2=9\\leq20$ so $\\mu(\\cdot)=0$; all checks pass.\n\nThere are no other KKT points: the objective is strictly convex, so the problem has a unique minimizer, and for a convex problem satisfying Slater every KKT point is a minimizer (see 6). Alternatively, check the remaining cases directly. Neither constraint active gives $(2,5)$, which is infeasible. With the disk active, $\\mu>0$, stationarity gives\n\\[\nx=\\frac{4-\\lambda}{2(1+\\mu)},\\qquad y=\\frac{10-\\lambda}{2(1+\\mu)}.\n\\]\nIf additionally $\\lambda=0$, then $(x,y)\\propto(2,5)$ with $x^2+y^2=20$, so $x+y=7\\sqrt{20/29}\\approx5.8>3$, infeasible. If both constraints are active, the two intersection points of $x+y=3$ and $x^2+y^2=20$ are\n\\[\n\\left(\\frac{3\\pm\\sqrt{31}}2,\\frac{3\\mp\\sqrt{31}}2\\right),\n\\]\nand solving stationarity for $(\\lambda,\\mu)$ gives $\\mu<0$ at both. Unique KKT point:\n\\[\n(x^*,y^*)=(0,3),\\qquad\\lambda^*=4,\\qquad\\mu^*=0.\n\\]\n\\textbf{6 (4 points).} Yes. Convex problem + Slater $\\Rightarrow$ KKT is necessary and sufficient, so $(0,3)$ is the global minimizer, optimal value $(0-2)^2+(3-5)^2=8$.\n\n\\textbf{7 (5 points).} $\\lambda^*=4$ is the shadow price of $x+y\\leq3$: relaxing it to $x+y\\leq3+\\varepsilon$ lowers the optimal value by about $4\\varepsilon$ (to first order). Its positivity shows the constraint binds; the inactive disk has $\\mu^*=0$, hence no effect on the optimum.\n\\sourcecite{source/exams/mock1_solution.pdf}{physical p.5, Problem 2.1--7}",
+      "question_sha256": "576ff060ab985ed394d670e4ad5ab2017d6ba9822890723ba0a641260ea93d36",
+      "answer_sha256": "3b5bebfd5d6c2f600a245831787e301b58f35bab1909156664ffef7fa51439c0",
+      "answer_authority": "supplied official solution",
+      "question_source": {
+        "path": "source/exams/mock1.pdf",
+        "physical_pages": [
+          3
+        ]
+      },
+      "solution_source": {
+        "path": "source/exams/mock1_solution.pdf",
+        "physical_pages": [
+          5
+        ]
+      },
+      "subparts": [
+        {
+          "id": "mock1-p2-1",
+          "part": "1",
+          "points": 4,
+          "obligation": "Convexity",
+          "question_source": {
+            "path": "source/exams/mock1.pdf",
+            "physical_pages": [
+              3
+            ]
+          },
+          "solution_source": {
+            "path": "source/exams/mock1_solution.pdf",
+            "physical_pages": [
+              5
+            ]
+          },
+          "complete_question": true,
+          "complete_supplied_answer": true,
+          "body_anchor": "mock1-p2",
+          "authority": "supplied official solution",
+          "status": "covered"
+        },
+        {
+          "id": "mock1-p2-2",
+          "part": "2",
+          "points": 4,
+          "obligation": "Slater and strong duality",
+          "question_source": {
+            "path": "source/exams/mock1.pdf",
+            "physical_pages": [
+              3
+            ]
+          },
+          "solution_source": {
+            "path": "source/exams/mock1_solution.pdf",
+            "physical_pages": [
+              5
+            ]
+          },
+          "complete_question": true,
+          "complete_supplied_answer": true,
+          "body_anchor": "mock1-p2",
+          "authority": "supplied official solution",
+          "status": "covered"
+        },
+        {
+          "id": "mock1-p2-3",
+          "part": "3",
+          "points": 3,
+          "obligation": "Lagrangian",
+          "question_source": {
+            "path": "source/exams/mock1.pdf",
+            "physical_pages": [
+              3
+            ]
+          },
+          "solution_source": {
+            "path": "source/exams/mock1_solution.pdf",
+            "physical_pages": [
+              5
+            ]
+          },
+          "complete_question": true,
+          "complete_supplied_answer": true,
+          "body_anchor": "mock1-p2",
+          "authority": "supplied official solution",
+          "status": "covered"
+        },
+        {
+          "id": "mock1-p2-4",
+          "part": "4",
+          "points": 5,
+          "obligation": "All KKT conditions",
+          "question_source": {
+            "path": "source/exams/mock1.pdf",
+            "physical_pages": [
+              3
+            ]
+          },
+          "solution_source": {
+            "path": "source/exams/mock1_solution.pdf",
+            "physical_pages": [
+              5
+            ]
+          },
+          "complete_question": true,
+          "complete_supplied_answer": true,
+          "body_anchor": "mock1-p2",
+          "authority": "supplied official solution",
+          "status": "covered"
+        },
+        {
+          "id": "mock1-p2-5",
+          "part": "5",
+          "points": 10,
+          "obligation": "All KKT solutions and derivations",
+          "question_source": {
+            "path": "source/exams/mock1.pdf",
+            "physical_pages": [
+              3
+            ]
+          },
+          "solution_source": {
+            "path": "source/exams/mock1_solution.pdf",
+            "physical_pages": [
+              5
+            ]
+          },
+          "complete_question": true,
+          "complete_supplied_answer": true,
+          "body_anchor": "mock1-p2",
+          "authority": "supplied official solution",
+          "status": "covered"
+        },
+        {
+          "id": "mock1-p2-6",
+          "part": "6",
+          "points": 4,
+          "obligation": "Optimality and value",
+          "question_source": {
+            "path": "source/exams/mock1.pdf",
+            "physical_pages": [
+              3
+            ]
+          },
+          "solution_source": {
+            "path": "source/exams/mock1_solution.pdf",
+            "physical_pages": [
+              5
+            ]
+          },
+          "complete_question": true,
+          "complete_supplied_answer": true,
+          "body_anchor": "mock1-p2",
+          "authority": "supplied official solution",
+          "status": "covered"
+        },
+        {
+          "id": "mock1-p2-7",
+          "part": "7",
+          "points": 5,
+          "obligation": "Multiplier interpretation",
+          "question_source": {
+            "path": "source/exams/mock1.pdf",
+            "physical_pages": [
+              3
+            ]
+          },
+          "solution_source": {
+            "path": "source/exams/mock1_solution.pdf",
+            "physical_pages": [
+              5
+            ]
+          },
+          "complete_question": true,
+          "complete_supplied_answer": true,
+          "body_anchor": "mock1-p2",
+          "authority": "supplied official solution",
+          "status": "covered"
+        }
+      ],
+      "supplement_authority": "independent supplementary explanation",
+      "sequence": "complete question, complete official answer, independent supplement, next problem"
+    },
+    {
+      "id": "mock1-p3",
+      "heading": "Problem 3: Coding --- 20 points in total",
+      "complete_question": true,
+      "question_latex": "The following code is meant to compare, by Monte Carlo simulation, the mean squared error (MSE) of two estimators of a mean vector $\\mu\\in\\mathbb R^d$: the sample mean (the OLS/maximum-likelihood estimator) and the (positive-part) James--Stein estimator. The questions are below.\n\\begin{Verbatim}[fontsize=\\small,numbers=left,numbersep=5pt,breaklines=true,breakanywhere=false]\nimport numpy as np\n\ndef js_vs_ols(mu, n=10, S=1000, seed=0):\n    d = len(mu)\n    mse_ols = 0.0\n    mse_js = 0.0\n    for s in range(S):\n        np.random.seed(seed)\n        Y = mu + np.random.normal(0.0, 1.0, size=(n, d))\n        mean_hat = Y.mean(axis=0)\n        factor = max(0.0, 1.0 − (d − 2) / (n * np.dot(mean_hat, mean_hat)))\n        js_hat = factor * mean_hat\n        mse_ols += np.dot(mean_hat − mu, mean_hat − mu) / S\n        mse_js += np.dot(js_hat − mu, js_hat − mu) / S\n    return mse_ols, mse_js\n\nmu = np.ones(5)\nprint(js_vs_ols(mu))\n\\end{Verbatim}\n\\begin{enumerate}[label=\\arabic*.]\n\\item What is the value of \\texttt{d} when the function is called in line 18? \\hfill 1 point\n\\item What does line 10 compute, and which estimator of $\\mu$ is it? \\hfill 2 points\n\\item What does line 11 compute? Connect it to the material covered. \\hfill 3 points\n\\item What do the returned values \\texttt{mse\\_ols} and \\texttt{mse\\_js} represent? \\hfill 2 points\n\\item What is the purpose of running the loop over \\texttt{s} and dividing by \\texttt{S} in lines 13--14? \\hfill 2 points\n\\item There is a conceptual bug in the code. Identify and explain it. \\hfill 6 points\n\\item How would the code have to be changed to be correct? \\hfill 2 points\n\\item From a Machine Learning perspective, what would you predict the comparison of the two estimators to look like in the corrected code? Please justify. \\hfill 2 points\n\\end{enumerate}\n\\textbf{END OF MOCK EXAM}\n\\sourcecite{source/exams/mock1.pdf}{physical p.4, Problem 3, code lines 1--18 and questions 1--8}",
+      "answer_latex": "\\textbf{1 (1 point).} $d=5$ (since \\texttt{mu = np.ones(5)}).\n\n\\textbf{2 (2 points).} Line 10 computes the per-coordinate average of the $n$ rows of \\texttt{Y}, i.e. the sample mean $\\hat\\mu^{\\mathrm{mean}}=\\tfrac1n\\sum_iY_i$. This is the OLS / maximum-likelihood estimator of $\\mu$.\n\n\\textbf{3 (3 points).} Line 11 computes the (positive-part) James--Stein shrinkage factor\n\\[\n\\left(1-\\frac{d-2}{n\\|\\hat\\mu^{\\mathrm{mean}}\\|^2}\\right)_+.\n\\]\nMultiplying the sample mean by it (line 12) shrinks the estimate towards 0; this is the James--Stein estimator, which for $d\\geq3$ accepts a small bias to reduce variance.\n\n\\textbf{4 (2 points).} Monte Carlo estimates of the mean squared error $\\mathbb E[\\|\\hat\\mu-\\mu\\|^2]$ of the sample mean (\\texttt{mse\\_ols}) and of the James--Stein estimator (\\texttt{mse\\_js}).\n\n\\textbf{5 (2 points).} Each iteration draws a fresh dataset and records that replication's squared error; dividing by $S$ and summing over the $S$ iterations averages them, approximating the expectation (the MSE) by the law of large numbers.\n\n\\textbf{6 The bug (6 points).} \\texttt{np.random.seed(seed)} is called \\emph{inside} the loop (line 8). It resets the random-number generator to the same state in every iteration, so \\texttt{Y} --- and hence \\texttt{mean\\_hat} and \\texttt{js\\_hat} --- are identical in all $S$ replications. The code therefore adds the same squared error $S$ times and divides by $S$: the result is the squared error of a single dataset, not an average over the randomness. The ``Monte Carlo'' does no averaging, so the returned MSEs are unreliable (one noisy draw) and can even rank the estimators incorrectly by chance.\n\n\\textbf{7 Corrected code (2 points).} Move the seed out of the loop so it is set once:\n\\begin{Verbatim}[fontsize=\\small,numbers=left,numbersep=5pt,breaklines=true,breakanywhere=false]\ndef js_vs_ols(mu, n=10, S=1000, seed=0):\n    d = len(mu)\n    mse_ols = 0.0\n    mse_js = 0.0\n    np.random.seed(seed) # <−− moved above the loop\n    for s in range(S):\n        Y = mu + np.random.normal(0.0, 1.0, size=(n, d))\n        ...\n\\end{Verbatim}\n\\textbf{8 (2 points).} \\texttt{mse\\_js} should come out smaller than \\texttt{mse\\_ols}. With $d=5\\geq3$ the James--Stein estimator dominates the sample mean: it has strictly smaller total MSE for every $\\mu$ (Stein's paradox), trading a little bias for a reduction in variance. Here the gain is small: the MSE of the sample mean is $d/n=0.5$, while $\\|\\mu\\|^2=5$ is large compared with this noise level, so the shrinkage factor is close to 1. The corrected simulation gives roughly $0.49$ vs. $0.51$. The gain would be much larger for $\\mu$ closer to 0.\n\\sourcecite{source/exams/mock1_solution.pdf}{physical p.6, Problem 3.1--8, including corrected code excerpt}",
+      "question_sha256": "957e8d483501dc0c913d9fc03bbf20a9a4bd21519938f50879dc1777ab30a6c2",
+      "answer_sha256": "74c8f26c3df90935c361d6e4591a974ed968a9c3608d14a356bd94c379928772",
+      "answer_authority": "supplied official solution",
+      "question_source": {
+        "path": "source/exams/mock1.pdf",
+        "physical_pages": [
+          4
+        ]
+      },
+      "solution_source": {
+        "path": "source/exams/mock1_solution.pdf",
+        "physical_pages": [
+          6
+        ]
+      },
+      "subparts": [
+        {
+          "id": "mock1-p3-1",
+          "part": "1",
+          "points": 1,
+          "obligation": "Dimension",
+          "question_source": {
+            "path": "source/exams/mock1.pdf",
+            "physical_pages": [
+              4
+            ]
+          },
+          "solution_source": {
+            "path": "source/exams/mock1_solution.pdf",
+            "physical_pages": [
+              6
+            ]
+          },
+          "complete_question": true,
+          "complete_supplied_answer": true,
+          "body_anchor": "mock1-p3",
+          "authority": "supplied official solution",
+          "status": "covered"
+        },
+        {
+          "id": "mock1-p3-2",
+          "part": "2",
+          "points": 2,
+          "obligation": "Coordinate mean and estimator",
+          "question_source": {
+            "path": "source/exams/mock1.pdf",
+            "physical_pages": [
+              4
+            ]
+          },
+          "solution_source": {
+            "path": "source/exams/mock1_solution.pdf",
+            "physical_pages": [
+              6
+            ]
+          },
+          "complete_question": true,
+          "complete_supplied_answer": true,
+          "body_anchor": "mock1-p3",
+          "authority": "supplied official solution",
+          "status": "covered"
+        },
+        {
+          "id": "mock1-p3-3",
+          "part": "3",
+          "points": 3,
+          "obligation": "Shrinkage factor",
+          "question_source": {
+            "path": "source/exams/mock1.pdf",
+            "physical_pages": [
+              4
+            ]
+          },
+          "solution_source": {
+            "path": "source/exams/mock1_solution.pdf",
+            "physical_pages": [
+              6
+            ]
+          },
+          "complete_question": true,
+          "complete_supplied_answer": true,
+          "body_anchor": "mock1-p3",
+          "authority": "supplied official solution",
+          "status": "covered"
+        },
+        {
+          "id": "mock1-p3-4",
+          "part": "4",
+          "points": 2,
+          "obligation": "Returned risks",
+          "question_source": {
+            "path": "source/exams/mock1.pdf",
+            "physical_pages": [
+              4
+            ]
+          },
+          "solution_source": {
+            "path": "source/exams/mock1_solution.pdf",
+            "physical_pages": [
+              6
+            ]
+          },
+          "complete_question": true,
+          "complete_supplied_answer": true,
+          "body_anchor": "mock1-p3",
+          "authority": "supplied official solution",
+          "status": "covered"
+        },
+        {
+          "id": "mock1-p3-5",
+          "part": "5",
+          "points": 2,
+          "obligation": "Replication average",
+          "question_source": {
+            "path": "source/exams/mock1.pdf",
+            "physical_pages": [
+              4
+            ]
+          },
+          "solution_source": {
+            "path": "source/exams/mock1_solution.pdf",
+            "physical_pages": [
+              6
+            ]
+          },
+          "complete_question": true,
+          "complete_supplied_answer": true,
+          "body_anchor": "mock1-p3",
+          "authority": "supplied official solution",
+          "status": "covered"
+        },
+        {
+          "id": "mock1-p3-6",
+          "part": "6",
+          "points": 6,
+          "obligation": "Seed bug",
+          "question_source": {
+            "path": "source/exams/mock1.pdf",
+            "physical_pages": [
+              4
+            ]
+          },
+          "solution_source": {
+            "path": "source/exams/mock1_solution.pdf",
+            "physical_pages": [
+              6
+            ]
+          },
+          "complete_question": true,
+          "complete_supplied_answer": true,
+          "body_anchor": "mock1-p3",
+          "authority": "supplied official solution",
+          "status": "covered"
+        },
+        {
+          "id": "mock1-p3-7",
+          "part": "7",
+          "points": 2,
+          "obligation": "Supplied correction excerpt",
+          "question_source": {
+            "path": "source/exams/mock1.pdf",
+            "physical_pages": [
+              4
+            ]
+          },
+          "solution_source": {
+            "path": "source/exams/mock1_solution.pdf",
+            "physical_pages": [
+              6
+            ]
+          },
+          "complete_question": true,
+          "complete_supplied_answer": true,
+          "body_anchor": "mock1-p3",
+          "authority": "supplied official solution",
+          "status": "covered"
+        },
+        {
+          "id": "mock1-p3-8",
+          "part": "8",
+          "points": 2,
+          "obligation": "Expected risk comparison",
+          "question_source": {
+            "path": "source/exams/mock1.pdf",
+            "physical_pages": [
+              4
+            ]
+          },
+          "solution_source": {
+            "path": "source/exams/mock1_solution.pdf",
+            "physical_pages": [
+              6
+            ]
+          },
+          "complete_question": true,
+          "complete_supplied_answer": true,
+          "body_anchor": "mock1-p3",
+          "authority": "supplied official solution",
+          "status": "covered"
+        }
+      ],
+      "supplement_authority": "independent supplementary explanation",
+      "sequence": "complete question, complete official answer, independent supplement, next problem"
+    }
+  ],
+  "pair_count": 3,
+  "subpart_count": 27
+}

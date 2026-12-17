@@ -1,0 +1,50 @@
+{
+  "1": {
+    "first_line": 1,
+    "code": "import numpy as np\nn = 2000\np = 5\n\nX = np.random.normal(\n    loc=0,\n    scale=1,\n    size=(n, p)\n)\n\na = np.ones((n, 1))\nb = np.zeros((n, 1))"
+  },
+  "4": {
+    "first_line": 3,
+    "code": "import numpy as np\nbeta = np.linspace(0, p-1, p)\n\nbeta_col = beta.reshape(p, 1)\n\nprint(beta.shape)\nprint(beta_col.shape)\n"
+  },
+  "6": {
+    "first_line": 21,
+    "code": "n = 2000\nerror = np.random.normal(\n    loc=0,\n    scale=1,\n    size=(n, 1)\n).flatten()\n\ny = np.matmul(X, beta) + error"
+  },
+  "8": {
+    "first_line": 30,
+    "code": "a = np.arange(1, 4)\nb = np.arange(4, 7)\n\ndot_ab = np.dot(a, b)\ninner_ab = np.inner(a, b)\nmatmul_ab = np.matmul(a, b)"
+  },
+  "10": {
+    "first_line": 37,
+    "code": "X.shape\n# (2000,5)\n\ny.shape\n# (2000,)\n\nXt = X.T\n\nA = Xt @ X\nb = Xt @ y"
+  },
+  "12": {
+    "first_line": 48,
+    "code": "betahat = np.linalg.solve(\n    X.T @ X,\n    X.T @ y\n)"
+  },
+  "13": {
+    "first_line": 53,
+    "code": "betahat = np.linalg.solve(\n    X.T @ X,\n    X.T @ y\n)"
+  },
+  "14": {
+    "first_line": 58,
+    "code": "X = np.random.normal(0, 1, size=(n,p))\n\nbeta = np.linspace(0, p-1, p).reshape(p,1)\n\nerror = np.random.normal(\n    0, 1, size=(n,1)\n)\n\ny = X @ beta + error\n"
+  },
+  "15": {
+    "first_line": 68,
+    "code": "n = 2000\np = 5\n\nX = np.random.normal(\n    0, 1, size=(n,p)\n)\n\nbeta = np.linspace(\n    0, p-1, p\n)\n\nerror = np.random.normal(\n    0, 1, size=(n,1)\n).flatten()\n\ny = X @ beta + error\n\nbetahat = np.linalg.solve(\n    X.T @ X,\n    X.T @ y\n)"
+  },
+  "16": {
+    "first_line": 1,
+    "code": "def function(lst):\n    for i in range(len(lst)):\n        for j in range(len(lst)-1-i):\n            if lst[j] > lst[j+1]:\n                lst[j], lst[j+1] = lst[j+1], lst[j]\n            else:\n                pass\n    return lst"
+  },
+  "21": {
+    "first_line": 1,
+    "code": "predictions = [210, 180, 250]\ndata = [200, 200, 240]\ndef loss_function(predictions,data):\n    loss_fun = 0\n    for i in range(len(data)):\n        loss_fun += (predictions[i]-data[i])**2/len(data)\n    return loss_fun\n# print(loss_function(predictions,data))\n\ndef average_squared_loss(predictions,targets):\n    loss = 0\n    for i in range(len(data)):\n        loss += (predictions[i]-targets[i])**2/len(targets)\n    return loss"
+  },
+  "27": {
+    "first_line": 1,
+    "code": "mu = np.array([0, 0])\n\nsigma_1 = np.array([[2, 0],\n                    [0, 1]])\n\nsigma_2 = np.array([[2, 0.9],\n                    [0.9, 1]])\n\neigenvalues_1, eigenvectors_1 = np.linalg.eigh(sigma_1)\neigenvalues_2, eigenvectors_2 = np.linalg.eigh(sigma_2)\n\nsample_mult_1 = np.random.multivariate_normal(mu, sigma_1, 1000)\nsample_mult_2 = np.random.multivariate_normal(mu, sigma_2, 1000)\n\nx1, y1 = sample_mult_1[:, 0], sample_mult_1[:, 1]\nx2, y2 = sample_mult_2[:, 0], sample_mult_2[:, 1]\n\nfig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))\nax1.scatter(x1, y1, alpha=0.5)\nax1.set_aspect('equal')\nax2.scatter(x2, y2, alpha=0.5)\nax2.set_aspect('equal')\nplt.show()"
+  }
+}

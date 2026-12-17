@@ -1,0 +1,423 @@
+% Tutorial body fragment. Shared wrapper owns the dated heading and appendices.
+\subsection{Problem Set 1: source and answer boundaries}
+\begin{itemize}
+  \item \textbf{PROVIDED OFFICIAL SOLUTION}: the supplied answer key is headed \emph{EFDS 2025}; the question sheet is headed \emph{EFDS 2026}. Both explicitly say week 2. The key is retained under its original identity, not relabelled as a 2026 solution. Its answers below are matched by task, not blindly by subpart number.
+  \begin{itemize}
+    \item The folder suggests \textbf{15 October 2026}; this is an unconfirmed tutorial date, not a date printed on the sheets. The poll filename instead refers to the week commencing 12 October 2026.
+    \item Exact questions, options and supplied solution pages are preserved in the original-page appendix. The following explains how to solve them without duplicating all their wording.
+  \end{itemize}
+  \sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1.pdf}}{physical PDF p.1}
+  \sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1_sol.pdf}}{physical PDF p.1}
+  \item \textbf{Independently worked answers are non-official.} This applies to the hybrid-system bonus, the expanded chatbot, applied loss calculations and all five polls. The poll slides contain zero response counts, not an answer key. No official poll answers were supplied.
+  \sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1.pdf}}{physical PDF pp.2,4--5}
+  \sourcecite{\detokenize{source/tutorials/2026-10-15_02/Tutorial_w_c_12_10_26_problem_sheet_1.pdf}}{physical PDF pp.1--5}
+\end{itemize}
+
+\subsection{Problem 1: choosing experience, task and performance}
+\begin{itemize}
+  \item \textbf{How to separate the components.} Write the task as an action on a new input; write experience as the observations used to improve that action; write performance as the criterion used to judge its output. Improvement in a criterion is evidence of learning, not itself the task.
+  \sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1.pdf}}{physical PDF p.1}
+  \item \textbf{PROVIDED OFFICIAL SOLUTION --- 1.1: spam.}
+  \begin{itemize}
+    \item $E$: emails labelled spam/not spam. $T$: classify new emails into those categories. $P$: 0--1 loss or a loss weighting the two types of error differently.
+    \item The key's job-offer example explains why a legitimate email sent to spam may be more costly than a spam email left in the inbox. This is conditional on the recipient recognising and deleting spam before harm occurs; costs depend on the user, email importance and ability to recognise spam.
+  \end{itemize}
+  \sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1_sol.pdf}}{physical PDF p.1}
+  \item \textbf{PROVIDED OFFICIAL SOLUTION --- 1.2: movie recommendations.}
+  \begin{itemize}
+    \item $E$: viewing histories and movie ratings. $T$: recommend movies the user is likely to enjoy. $P$: click-through rate, average rating of recommended movies, or user engagement.
+    \item These are alternative measures, not additional training tasks: changing the chosen evaluation statistic need not change the underlying recommendation task.
+  \end{itemize}
+  \sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1_sol.pdf}}{physical PDF p.1}
+  \item \textbf{PROVIDED OFFICIAL SOLUTION --- 1.3: lane detection.}
+  \begin{itemize}
+    \item $E$: past road video and sensor data, with labels locating the lane. $T$: detect lane markings in real time. $P$: accuracy of the detected boundary, for example average Euclidean distance from the actual boundary.
+    \item \textbf{Interpretation:} for $m$ matched actual/predicted boundary points $b_j,\widehat b_j\in\mathbb R^2$, one possible implementation is $m^{-1}\sum_{j=1}^m\|b_j-\widehat b_j\|_2$. Smaller is better. The matching convention and spatial units must be fixed; the key does not prescribe them.
+  \end{itemize}
+  \sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1_sol.pdf}}{physical PDF p.1}
+\end{itemize}
+
+\subsubsection{Applied loss calculation: the spam example}
+\begin{itemize}
+  \item \textbf{Non-official worked extension, not an extra supplied PS1 problem.} The five-page question sheet ends with chatbot bonus (g); it contains no separate loss-function coding exercise. Here we apply Solution 1's asymmetric-cost idea rather than repeat the lecture's general loss/risk discussion.
+  \begin{itemize}
+    \item Put $y=1$ for spam and $y=0$ for legitimate email. Let $c_{\mathrm{FP}}$ be the cost of falsely flagging legitimate mail, and $c_{\mathrm{FN}}$ the cost of missing spam:
+    \[
+      \ell(y,\widehat y)=c_{\mathrm{FP}}\mathbf 1\{y=0,\widehat y=1\}
+        +c_{\mathrm{FN}}\mathbf 1\{y=1,\widehat y=0\}.
+    \]
+    \item For $y=(0,0,1,1)$, model A predicts $(1,0,1,1)$ and model B predicts $(0,0,0,0)$. With $(c_{\mathrm{FP}},c_{\mathrm{FN}})=(10,1)$, A has error rate $1/4$ and mean cost $10/4=2.5$; B has error rate $2/4$ but mean cost $2/4=0.5$. Accuracy favours A, whereas the stated costs favour B.
+    \item Average over \emph{all} emails, not only mistakes. Require equally sized, non-empty label vectors; otherwise a loop may drop observations or divide by the wrong count. The independent implementation below checks this explicitly.
+  \end{itemize}
+  \sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1_sol.pdf}}{physical PDF p.1}
+\end{itemize}
+\begingroup\small
+\begin{verbatim}
+def classification_losses(truth, predicted, false_spam=1,
+                          missed_spam=1):
+    """0 = legitimate, 1 = spam; return error rate and mean cost."""
+    if not truth or len(truth) != len(predicted):
+        raise ValueError("non-empty, equally sized sequences required")
+    if min(false_spam, missed_spam) < 0:
+        raise ValueError("costs must be non-negative")
+    if any(x not in (0, 1) for x in (*truth, *predicted)):
+        raise ValueError("labels must be binary")
+    errors = sum(y != p for y, p in zip(truth, predicted))
+    costs = sum(false_spam if y == 0 and p == 1 else
+                missed_spam if y == 1 and p == 0 else 0
+                for y, p in zip(truth, predicted))
+    return errors / len(truth), costs / len(truth)
+\end{verbatim}
+\endgroup
+\sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1_sol.pdf}}{physical PDF p.1; non-official implementation of the cost example}
+
+\subsection{Problem 2: identify the learning signal}
+\begin{itemize}
+  \item \textbf{PROVIDED OFFICIAL SOLUTION --- 2.1 and 2.4: supervised learning.}
+  \begin{itemize}
+    \item Patient records have diagnosis labels: learn symptoms/record features $\mapsto$ diagnosis, then predict for a new patient.
+    \item Audio clips have digit labels: learn audio $\mapsto$ digit. The fact that audio is complex does not make the learning unsupervised; the decisive point is the supplied target.
+  \end{itemize}
+  \sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1_sol.pdf}}{physical PDF p.2}
+  \item \textbf{PROVIDED OFFICIAL SOLUTION --- 2.2 and 2.5: unsupervised learning.}
+  \begin{itemize}
+    \item Customer segmentation finds groups from spending patterns without preassigned categories.
+    \item The news aggregator primarily groups similar articles without predefined labels. The key allows later supervised components in a hybrid system: a recommender's name alone does not determine its learning paradigm.
+  \end{itemize}
+  \sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1_sol.pdf}}{physical PDF p.2}
+  \item \textbf{PROVIDED OFFICIAL SOLUTION --- 2.3: reinforcement learning.} The robot chooses actions, interacts with the maze and receives reward for reaching the goal. It improves its action strategy through consequences, rather than receiving the correct action label for every situation.
+  \sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1_sol.pdf}}{physical PDF p.2}
+  \item \textbf{Bonus --- independently worked, non-official.} Yes: a news service could cluster articles by topic (unsupervised), train a click predictor from article/user features and observed click labels (supervised), and learn which sequence of recommendations maximises subsequent engagement from interaction rewards (reinforcement learning).
+  \begin{itemize}
+    \item Label each \emph{component} by its learning signal. A click label used in a fixed training set and a reward used to update an interactive policy play different roles.
+    \item The supplied key gives no separate answer to this bonus; this example does not fill that official-source gap.
+  \end{itemize}
+  \sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1.pdf}}{physical PDF p.2}
+  \sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1_sol.pdf}}{physical PDF p.2}
+\end{itemize}
+
+\subsection{Problem 3: explicit programming or learned patterns?}
+\begin{itemize}
+  \item \textbf{Edition/ordering warning.} The supplied key puts date validation at 3.3 and importance ranking at 3.4; the question sheet has the reverse order. The mapping below follows the \emph{2026 questions}. Also, the key's date-sorting paragraph discusses format validation instead of actually explaining sorting; that wording is retained in the original appendix and clarified separately here.
+  \sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1.pdf}}{physical PDF p.3}
+  \sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1_sol.pdf}}{physical PDF p.3}
+  \item \textbf{3.1: sort emails by date. PROVIDED OFFICIAL SOLUTION: rule-based.}
+  \begin{itemize}
+    \item The key says the format is fixed and predictable and suggests regular expressions or parsing to validate structure.
+    \item \textbf{Independent clarification:} parse each timestamp, then sort by its chronological value. Parsing/validation prepares the sort key; it does not itself order the emails. For example, lexicographic sorting of DD/MM/YYYY strings can put 01/02/2026 before 31/01/2026 incorrectly. No training labels are needed.
+  \end{itemize}
+  \sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1_sol.pdf}}{physical PDF p.3}
+  \item \textbf{3.2: spam classification. PROVIDED OFFICIAL SOLUTION: machine learning.}
+  \begin{itemize}
+    \item The variety of content and patterns is hard to capture exhaustively with fixed rules. Use email features/content paired with spam/not-spam labels; the target is the category of a new email.
+  \end{itemize}
+  \sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1_sol.pdf}}{physical PDF p.3}
+  \item \textbf{3.3: importance ranking. PROVIDED OFFICIAL SOLUTION (key item 4): machine learning.}
+  \begin{itemize}
+    \item Importance is difficult to encode completely by hand and varies by recipient. Ask each user to rank the emails received on different days.
+    \item One observation is a day's collection of emails together with that user's ranking as the label, not merely an unlabelled email or its arrival time. The resulting task is to learn a ranking reflecting the user's preferences.
+  \end{itemize}
+  \sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1_sol.pdf}}{physical PDF p.3}
+  \item \textbf{3.4: validate DD/MM/YYYY. PROVIDED OFFICIAL SOLUTION (key item 3): rule-based.}
+  \begin{itemize}
+    \item The key suggests a regular expression or string parsing because the format is fixed.
+    \item \textbf{Independent clarification:} a pattern such as two digits/two digits/four digits checks structure only. A calendar parser must also reject 31/02/2026 and enforce leap-year rules; 29/02/2024 is valid, whereas 29/02/2026 is not. Enforce the exact field widths separately if the parser accepts single-digit days or months.
+  \end{itemize}
+  \sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1_sol.pdf}}{physical PDF p.3}
+  \item \textbf{3.5: solar eclipses. PROVIDED OFFICIAL SOLUTION: rule-based is possible; supervised learning is an alternative.}
+  \begin{itemize}
+    \item Known astronomical laws can determine eclipses without learning a rule from labelled examples. Complexity alone does not imply that a task requires ML.
+    \item The key's supervised proposal predicts the next eclipse date from the previous ten dates. To include geography, make the target a date--location vector and the input ten preceding date--location vectors.
+    \item \textbf{Independent qualification:} this is a possible training-data layout, not evidence of a sufficiently accurate forecasting model. Predicting the next event is also a reformulation of the original date-and-location query; relating its output to visibility at a specified place requires an explicit location/visibility definition.
+  \end{itemize}
+  \sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1_sol.pdf}}{physical PDF p.3}
+\end{itemize}
+
+\subsection{Problem 4: a rule-based chatbot}
+\subsubsection{Provided basic version and its control flow}
+\begin{itemize}
+  \item \textbf{PROVIDED OFFICIAL SOLUTION --- basic code.} The function below is transcribed from the supplied basic version, including its replies. Calling \verb|simple_chatbot()| starts the interaction; defining it alone does not. The loop reads input, lowercases it, selects the first matching branch and repeats unless an exit/quit branch executes \verb|break|.
+  \begin{itemize}
+    \item Greetings, name/status questions and the unknown-input fallback satisfy requirements 1--3. Exit/quit is an additional useful termination rule.
+    \item This is explicit programming: the branches and responses are written by the programmer. There is no training data or learned update rule.
+  \end{itemize}
+  \sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1.pdf}}{physical PDF p.4}
+  \sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1_sol.pdf}}{physical PDF p.4}
+\end{itemize}
+\begingroup\small
+\begin{verbatim}
+def simple_chatbot():
+    while True:
+        user_input = input("You: ").lower()
+        if user_input in ["hi", "hello", "hey"]:
+            print("Bot: Hello there!")
+        elif user_input == "what is your name?":
+            print("Bot: I am a simple chatbot.")
+        elif user_input == "how are you?":
+            print("Bot: I’m just code, but I’m doing fine!")
+        elif user_input in ["exit", "quit"]:
+            print("Bot: Goodbye!")
+            break
+        else:
+            print("Bot: I don’t understand.")
+\end{verbatim}
+\endgroup
+\sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1_sol.pdf}}{physical PDF p.4}
+
+\subsubsection{Provided combined extensions: what they do and do not do}
+\begin{itemize}
+  \item \textbf{PROVIDED OFFICIAL SOLUTION --- optional combined example.} Its complete original code spans physical pages 4--5 of the answer-key appendix. It imports \verb|random| and \verb|datetime|, initialises \verb|name = None| and a greeting list, and then applies these branches in order:
+  \begin{itemize}
+    \item A message containing \verb|"my name is"| stores the trailing substring by splitting at that phrase, selecting \verb|[-1]| and calling \verb|strip()|. A later \verb|"what is my name"| recalls it, or says the bot does not know it yet.
+    \item Exact greetings use \verb|random.choice(greetings)|. A message containing \verb|"time"| selects morning for hour $<12$, afternoon for $12\leq\text{hour}<18$, and evening otherwise.
+    \item A \verb|"joke"| keyword gives the chicken/drumsticks reply. A \verb|"menu"| keyword prints options 1 (joke), 2 (current hour), 3 (exit), reads a second input and handles that choice. Exit/quit otherwise terminates the outer loop; unmatched text gives the default reply.
+    \item The note beneath the example correctly says it is still rule-based, despite added memory, randomness and interactivity; \verb|.lower()| handles capitalisation.
+  \end{itemize}
+  \sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1_sol.pdf}}{physical PDF pp.4--5}
+  \item \textbf{Limitations, not silent repairs.}
+  \begin{itemize}
+    \item Two long joke-print lines run off the right edge of physical page 5. Their full endings cannot be established from the supplied PDF. The clipped original is preserved; no guessed closing text is presented as official, and the extracted extension is not executed as if it were a complete script.
+    \item The extension lowercases the entire input before storing a name, so \texttt{Ada} becomes \texttt{ada}. Substring tests may trigger on unintended contexts. The time-based greeting is triggered by the word \texttt{time}, not by an ordinary greeting.
+    \item The combined extension does not include the basic version's name/status-question branches, does not announce a persona, and supplies no explicit invalid-menu-choice reply. Treat it as an extension sketch, not as a guaranteed superset satisfying every bonus.
+    \item Lowercasing \texttt{hI!} gives \texttt{hi!}, not \texttt{hi}. It fixes case, not punctuation or arbitrary misspellings. Retain this distinction when answering bonus (g).
+  \end{itemize}
+  \sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1_sol.pdf}}{physical PDF pp.4--5}
+  \sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1.pdf}}{physical PDF p.5}
+\end{itemize}
+
+\subsubsection{Bonuses (a)--(g): independently worked, non-official implementation}
+\begin{itemize}
+  \item \textbf{Design before coding.}
+  \begin{itemize}
+    \item \textbf{(a) Persona:} Coda is a music-practice chatbot and announces that role before taking input. \textbf{(b) Memory:} store a name across turns; use a normalised copy for matching but retain the original capitalisation in the stored name.
+    \item \textbf{(c) Time and (d) variation:} read the current local hour, choose the appropriate greeting, then add a randomly chosen salutation. In tests, inject a fixed time and deterministic choice function rather than depending on the clock or a particular random draw.
+    \item \textbf{(e) Keywords:} match whole normalised words for joke/time/weather/news. The latter two explicitly have no live feed; the bot must not invent current information.
+    \item \textbf{(f) Menu:} a state variable records that the next input is a menu selection; 1 gives a joke, 2 gives time, 3 exits. Invalid choices get feedback, and exit/quit works at any point. A real loop prints replies until the stop flag is true.
+    \item \textbf{(g) Robustness:} case-fold, discard punctuation and collapse whitespace, so \texttt{hI!} matches. A conservative fuzzy match additionally handles some greeting typos, e.g. \texttt{helo}; it is not a general spelling-correction guarantee.
+  \end{itemize}
+  \sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1.pdf}}{physical PDF pp.4--5}
+  \item \textbf{Complete independent implementation.} The helper functions, class and driver below together implement the three core requirements and all seven bonuses. Run the driver to start a session. The separately preserved supplied code is not overwritten by this version.
+  \sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1.pdf}}{physical PDF pp.4--5; non-official worked implementation}
+\end{itemize}
+\begingroup\small
+\begin{verbatim}
+from datetime import datetime
+from difflib import get_close_matches
+import random
+import re
+
+
+def normalise(text):
+    return " ".join(re.findall(r"\w+", text.casefold()))
+
+
+def greeting(hour):
+    if not 0 <= hour < 24:
+        raise ValueError("hour must be in 0..23")
+    if hour < 12:
+        return "Good morning!"
+    if hour < 18:
+        return "Good afternoon!"
+    return "Good evening!"
+
+
+class StudyBot:
+    intro = "I am a music-practice chatbot. Type menu or exit."
+    joke = "Why did the chicken join a band? It had drumsticks!"
+    menu = "1. Hear a joke\n2. Check time\n3. Exit"
+
+    def __init__(self, choose=random.choice):
+        self.name = None
+        self.awaiting_menu = False
+        self.choose = choose
+
+    def reply(self, text, now=None):
+        now = datetime.now() if now is None else now
+        message = normalise(text)
+        if message in {"exit", "quit"}:
+            return "Goodbye!", True
+        if self.awaiting_menu:
+            self.awaiting_menu = False
+            if message == "1":
+                return self.joke, False
+            if message == "2":
+                return now.strftime("The time is %H:%M."), False
+            if message == "3":
+                return "Goodbye!", True
+            return "Please type menu, then choose 1, 2 or 3.", False
+        match = re.match(r"^my name is\s+(.+)$", text.strip(), re.I)
+        if match:
+            self.name = match.group(1).strip().rstrip(".!?")
+            if not self.name:
+                return "Please give a non-empty name.", False
+            return f"Nice to meet you, {self.name}!", False
+        if message == "my name is":
+            return "Please give a non-empty name.", False
+        if message == "what is my name":
+            answer = (f"Your name is {self.name}." if self.name
+                      else "I do not know your name yet.")
+            return answer, False
+        if message == "what is your name":
+            return "I am Coda, a music-practice chatbot.", False
+        if message == "how are you":
+            return "Ready to practise!", False
+        greetings = ("hi", "hello", "hey")
+        close = get_close_matches(message, greetings, n=1, cutoff=0.8)
+        if message in greetings or close:
+            variation = self.choose(("Hi!", "Hey!", "Hello there!"))
+            return greeting(now.hour) + " " + variation, False
+        words = set(message.split())
+        if "joke" in words:
+            return self.joke, False
+        if "time" in words:
+            return now.strftime("The time is %H:%M."), False
+        if "weather" in words or "news" in words:
+            return "I have no live weather or news feed.", False
+        if message == "menu":
+            self.awaiting_menu = True
+            return self.menu, False
+        return "I do not understand.", False
+
+
+def run_chatbot():
+    bot = StudyBot()
+    print(bot.intro)
+    while True:
+        answer, stop = bot.reply(input("You: "))
+        print("Bot:", answer)
+        if stop:
+            break
+
+run_chatbot()
+\end{verbatim}
+\endgroup
+\sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1.pdf}}{physical PDF pp.4--5; non-official worked implementation}
+
+\subsection{Five classroom polls: independently derived answers}
+\begin{itemize}
+  \item \textbf{All answers below are non-official.} The original five poll panels and every option are preserved in the appendix. No colour, option position or zero response count establishes correctness. Each choice is checked against what is being changed or learned.
+  \sourcecite{\detokenize{source/tutorials/2026-10-15_02/Tutorial_w_c_12_10_26_problem_sheet_1.pdf}}{physical PDF pp.1--5}
+  \item \textbf{Poll 1 --- customer churn: option (1).}
+  \begin{itemize}
+    \item The task $T$ is predicting which customers will stop shopping. Option (2), historical transaction records, is $E$; option (4), the proportion of departing customers correctly identified, is $P$ (recall among actual departures).
+    \item Option (3), improvement in identification accuracy over time, describes a change in performance, not the prediction task. The training data, task and success criterion must not be interchanged.
+  \end{itemize}
+  \sourcecite{\detokenize{source/tutorials/2026-10-15_02/Tutorial_w_c_12_10_26_problem_sheet_1.pdf}}{physical PDF p.1}
+  \item \textbf{Poll 2 --- change only the fraud performance measure: option (1).}
+  \begin{itemize}
+    \item Changing from the proportion of fraud detected to the proportion of legitimate transactions correctly identified changes $P$, without requiring different training data or a different classify-fraud task.
+    \item Taking fraud as positive, the original measure is $\mathrm{TP}/(\mathrm{TP}+\mathrm{FN})$ and the alternative is $\mathrm{TN}/(\mathrm{TN}+\mathrm{FP})$, when denominators are positive. These are recall/sensitivity and specificity, respectively.
+    \item Option (2), predicting transaction amount, changes $T$. Option (3), extra labelled training transactions, and option (4), training examples from another year, change $E$. Those changes may affect performance values, but are not changes to the evaluation formula itself.
+  \end{itemize}
+  \sourcecite{\detokenize{source/tutorials/2026-10-15_02/Tutorial_w_c_12_10_26_problem_sheet_1.pdf}}{physical PDF p.2}
+  \item \textbf{Poll 3 --- hospital symptoms and confirmed diagnoses: option (2), supervised learning.}
+  \begin{itemize}
+    \item The diagnosis is the target label paired with each input record. This rules out option (1), unlabelled discovery, and option (4), learning through action rewards. Option (3) would require manually specified diagnostic rules, whereas the described model learns from labelled examples.
+  \end{itemize}
+  \sourcecite{\detokenize{source/tutorials/2026-10-15_02/Tutorial_w_c_12_10_26_problem_sheet_1.pdf}}{physical PDF p.3}
+  \item \textbf{Poll 4 --- grouping streaming viewers without taste labels: option (1), unsupervised learning.}
+  \begin{itemize}
+    \item The grouping step finds similar viewing patterns without predefined targets. Options (2) and (4) would require target labels or action/reward feedback respectively; neither is stated. Option (3) describes hand-written grouping rules, not the indicated discovery of audience segments from data.
+    \item Judge the \emph{grouping step}, not all possible later recommendation stages: a later supervised predictor would not reclassify this step.
+  \end{itemize}
+  \sourcecite{\detokenize{source/tutorials/2026-10-15_02/Tutorial_w_c_12_10_26_problem_sheet_1.pdf}}{physical PDF p.4}
+  \item \textbf{Poll 5 --- maze robot with rewards and penalties: option (4), reinforcement learning.}
+  \begin{itemize}
+    \item Trying routes and receiving positive reward at the exit or a penalty at an obstacle is action-dependent feedback. There is no supplied correct-route label (option 2), purely unlabelled clustering objective (option 1), or fixed hand-written route-selection rule (option 3).
+  \end{itemize}
+  \sourcecite{\detokenize{source/tutorials/2026-10-15_02/Tutorial_w_c_12_10_26_problem_sheet_1.pdf}}{physical PDF p.5}
+\end{itemize}
+
+\clearpage
+\subsection{Original Problem Set 1: complete questions}
+\paragraph{Original PS1 question sheet: original PDF page 1.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106/tutorial/original-pages/cbabd753f2be80bf00da-p01.png}}
+\end{center}
+\sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1.pdf}}{physical PDF p.1}
+\clearpage
+\paragraph{Original PS1 question sheet: original PDF page 2.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106/tutorial/original-pages/cbabd753f2be80bf00da-p02.png}}
+\end{center}
+\sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1.pdf}}{physical PDF p.2}
+\clearpage
+\paragraph{Original PS1 question sheet: original PDF page 3.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106/tutorial/original-pages/cbabd753f2be80bf00da-p03.png}}
+\end{center}
+\sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1.pdf}}{physical PDF p.3}
+\clearpage
+\paragraph{Original PS1 question sheet: original PDF page 4.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106/tutorial/original-pages/cbabd753f2be80bf00da-p04.png}}
+\end{center}
+\sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1.pdf}}{physical PDF p.4}
+\clearpage
+\paragraph{Original PS1 question sheet: original PDF page 5.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106/tutorial/original-pages/cbabd753f2be80bf00da-p05.png}}
+\end{center}
+\sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1.pdf}}{physical PDF p.5}
+\clearpage
+\subsection{Supplied Problem Set 1 solutions: original reference}
+\paragraph{Supplied PS1 solution sheet (2025 header): original PDF page 1.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106/tutorial/original-pages/940c221fca9d63d4e37f-p01.png}}
+\end{center}
+\sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1_sol.pdf}}{physical PDF p.1}
+\clearpage
+\paragraph{Supplied PS1 solution sheet (2025 header): original PDF page 2.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106/tutorial/original-pages/940c221fca9d63d4e37f-p02.png}}
+\end{center}
+\sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1_sol.pdf}}{physical PDF p.2}
+\clearpage
+\paragraph{Supplied PS1 solution sheet (2025 header): original PDF page 3.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106/tutorial/original-pages/940c221fca9d63d4e37f-p03.png}}
+\end{center}
+\sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1_sol.pdf}}{physical PDF p.3}
+\clearpage
+\paragraph{Supplied PS1 solution sheet (2025 header): original PDF page 4.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106/tutorial/original-pages/940c221fca9d63d4e37f-p04.png}}
+\end{center}
+\sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1_sol.pdf}}{physical PDF p.4}
+\clearpage
+\paragraph{Supplied PS1 solution sheet (2025 header): original PDF page 5.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106/tutorial/original-pages/940c221fca9d63d4e37f-p05.png}}
+\end{center}
+\sourcecite{\detokenize{source/tutorials/2026-10-15_02/PS1_sol.pdf}}{physical PDF p.5}
+\clearpage
+\subsection{Original Tutorial 2 polls: complete questions}
+\paragraph{Original tutorial poll (not an answer key): original PDF page 1.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106/tutorial/original-pages/69a4f4657a7b0f7d378b-p01.png}}
+\end{center}
+\sourcecite{\detokenize{source/tutorials/2026-10-15_02/Tutorial_w_c_12_10_26_problem_sheet_1.pdf}}{physical PDF p.1}
+\clearpage
+\paragraph{Original tutorial poll (not an answer key): original PDF page 2.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106/tutorial/original-pages/69a4f4657a7b0f7d378b-p02.png}}
+\end{center}
+\sourcecite{\detokenize{source/tutorials/2026-10-15_02/Tutorial_w_c_12_10_26_problem_sheet_1.pdf}}{physical PDF p.2}
+\clearpage
+\paragraph{Original tutorial poll (not an answer key): original PDF page 3.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106/tutorial/original-pages/69a4f4657a7b0f7d378b-p03.png}}
+\end{center}
+\sourcecite{\detokenize{source/tutorials/2026-10-15_02/Tutorial_w_c_12_10_26_problem_sheet_1.pdf}}{physical PDF p.3}
+\clearpage
+\paragraph{Original tutorial poll (not an answer key): original PDF page 4.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106/tutorial/original-pages/69a4f4657a7b0f7d378b-p04.png}}
+\end{center}
+\sourcecite{\detokenize{source/tutorials/2026-10-15_02/Tutorial_w_c_12_10_26_problem_sheet_1.pdf}}{physical PDF p.4}
+\clearpage
+\paragraph{Original tutorial poll (not an answer key): original PDF page 5.}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{\detokenize{/home/siheon/projects/OneDrive/Machine Learning/generated/runs/week-2-20261106/tutorial/original-pages/69a4f4657a7b0f7d378b-p05.png}}
+\end{center}
+\sourcecite{\detokenize{source/tutorials/2026-10-15_02/Tutorial_w_c_12_10_26_problem_sheet_1.pdf}}{physical PDF p.5}

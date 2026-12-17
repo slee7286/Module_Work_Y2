@@ -1,0 +1,403 @@
+=== PHYSICAL PAGE 1 ===
+Machine Learning (BUSI50003)
+Mock Midterm 1 — SOLUTIONS
+For practice. Full worked answers and mark allocation below.
+Page 1 of 6
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+Page 1 of 6
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+Page 1 of 6
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+
+
+=== PHYSICAL PAGE 2 ===
+Problem 1. Supervised Learning (Classification) — 45 points
+1
+(2 points)
+Solution.
+P
+[
+Y = y | Xog = xog]
+= P
+[
+Y = y | X = g(xog)
+]
+for all y ∈{0, 1} and all xog.
+Since Y ∈{0, 1}, it suffices to state this for y = 1: P[Y = 1 | Xog = xog] = η
+(
+g(xog)
+)
+, or
+equivalently E[Y | Xog] = E[Y | X = g(Xog)].
+2
+(5 points)
+Solution. We should use X.
+• No information is lost: by the assumption in 1, X carries all information in Xog about Y .
+The Bayes classifier based on Xog is 1{η(g(xog)) ≥1
+2}, a function of X alone, so the
+Bayes risk is the same for both.
+• Curse of dimensionality: in Rp with p large, data become sparse. Covering the space
+at a fixed resolution needs a number of observations that grows exponentially in p, so
+with n = 6 the nearest neighbours are far away and local methods such as k-NN have
+high variance (and high bias). On the one-dimensional X, the 6 observations cover
+[0, 1] well.
+So X gives the same best achievable risk with far better estimation.
+3(a)
+(3 points)
+Solution. With prediction ˆy and truth y:
+ˆy = 0 (healthy)
+ˆy = 1 (disease)
+y = 0 (healthy)
+0
+1
+y = 1 (disease)
+50
+0
+(50 is the false-negative cost, 1 the false-positive cost.)
+3(b)
+(5 points)
+Solution. Write η = η(x). The expected loss at x of each prediction is
+E[ℓ(Y, 0) | X = x] = 50·η +0·(1−η) = 50 η,
+E[ℓ(Y, 1) | X = x] = 0·η +1·(1−η) = 1−η.
+Predict ˆy = 1 (disease) iff it has the smaller expected loss:
+1 −η < 50 η ⇐⇒η(x) >
+1
+51.
+The high false-negative cost pushes the threshold far below 1/2: we flag disease as soon as
+η(x) > 1/51, i.e. here as soon as x > 1/
+√
+51 ≈0.14.
+4(a)
+(3 points)
+Solution. Under 0–1 loss the Bayes classifier predicts the more likely class:
+f ∗(x) = 1{η(x) ≥1
+2} = 1{x2 ≥1
+2} = 1{x ≥
+1
+√
+2}.
+So predict 1 for x ≥1/
+√
+2 ≈0.707. Page 2 of 6
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+Page 2 of 6
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+Page 2 of 6
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+
+
+=== PHYSICAL PAGE 3 ===
+4(b)
+(5 points)
+Solution. R∗= E[min(η(X), 1 −η(X))], with η = x2 < 1
+2 ⇐⇒x < 1/
+√
+2:
+R∗=
+∫1/
+√
+2
+0
+x2 (2x) dx +
+∫1
+1/
+√
+2
+(1 −x2)(2x) dx =
+[
+x4
+2
+]1/
+√
+2
+0
++
+[
+x2 −x4
+2
+]1
+1/
+√
+2.
+Numerically = 1
+8 +
+( 1
+2 −3
+8
+)
+= 1
+8 + 1
+8 = 1
+4. So R∗= 1/4.
+5(a)
+(2 points)
+Solution. The labels are monotone (0, 0, 0, 1, 1, 1), so the single boundary is the midpoint
+between x = 0.47 (0) and x = 0.60 (1), i.e. 0.535:
+ˆf 1(x) =
+{
+0
+x ∈[0, 0.535)
+1
+x ∈[0.535, 1].
+5(b)
+(1 point)
+Solution. 0: each training point is its own nearest neighbour.
+5(c)
+(5 points)
+Solution. Where we predict 0 we err with probability η(x); where we predict 1, with probability
+1 −η(x):
+R( ˆf 1) =
+∫0.535
+0
+x2(2x) dx +
+∫1
+0.535
+(1 −x2)(2x) dx =
+[
+x4
+2
+]0.535
+0
++
+[
+x2 −x4
+2
+]1
+0.535.
+(Students may stop here. Numerically ≈0.041 + 0.255 ≈0.296, slightly above R∗= 0.25
+because the boundary 0.535 is to the left of the Bayes boundary 0.707.)
+5(d)
+(6 points)
+Solution. 6-fold CV with n = 6 is leave-one-out. Remove each point and classify it by its
+nearest remaining neighbour (all nearest neighbours are unique, no ties):
+• 0.08 (0) →nn 0.22 (0): correct.
+• 0.22 (0) →nn 0.08 (0) (dist. 0.14 vs. 0.25): correct.
+• 0.47 (0) →nn 0.60 (1) (dist. 0.13 vs. 0.25): error.
+• 0.60 (1) →nn 0.47 (0) (dist. 0.13 vs. 0.23): error.
+• 0.83 (1) →nn 0.95 (1) (dist. 0.12 vs. 0.23): correct.
+• 0.95 (1) →nn 0.83 (1): correct.
+2 errors out of 6, so the CV estimate is 2
+6 = 1
+3 ≈0.33.
+5(e)
+(3 points)
+Solution. Cover–Hart: R1NN
+∞
+≤2R∗(1 −R∗) ≤2R∗. With R∗= 1/4: 2R∗(1 −R∗) = 2 · 1
+4 · 3
+4 = 3
+8
+(or the looser 2R∗= 1
+2).
+6
+(5 points)
+Page 3 of 6
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+Page 3 of 6
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+Page 3 of 6
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+
+
+=== PHYSICAL PAGE 4 ===
+Solution. The training error is computed on the same data used to fit the classifier, so it
+rewards memorizing the data rather than learning η. A flexible method can drive it to 0 (here
+the 1-NN training error is 0) while its test error stays large (here ≈0.30, and always at least
+R∗= 0.25). We care about performance on new data, i.e. the test error (risk), so model
+choice and evaluation must be based on the test error or an estimate of it from held-out data
+or cross-validation (here 1/3). Using the training error would systematically favour overfitting
+models.
+Page 4 of 6
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+Page 4 of 6
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+Page 4 of 6
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+
+
+=== PHYSICAL PAGE 5 ===
+Problem 2. Optimization — 35 points
+1
+(4 points)
+Solution. Yes. The objective is a sum of convex quadratics (convex); the feasible set is the
+intersection of the half-plane {x + y ≤3} and the disk {x2 + y2 ≤20}, both convex, so their
+intersection is convex. Convex objective over convex set ⇒convex problem.
+2
+(4 points)
+Solution. Slater’s condition (a strictly feasible point) suffices for a convex problem. (0, 0)
+gives 0 < 3 and 0 < 20, strictly feasible, so strong duality holds.
+3
+(3 points)
+Solution. L(x, y, λ, µ) = (x −2)2 + (y −5)2 + λ(x + y −3) + µ(x2 + y2 −20), with λ, µ ≥0.
+4
+(5 points)
+Solution.
+2(x −2) + λ + 2µx = 0,
+2(y −5) + λ + 2µy = 0,
+x + y ≤3,
+x2 + y2 ≤20,
+λ ≥0, µ ≥0,
+λ(x + y −3) = 0,
+µ(x2 + y2 −20) = 0.
+5
+(10 points)
+Solution. Unconstrained minimizer (2, 5) has x + y = 7 > 3 (violates the line) and x2 + y2 =
+29 > 20. Try the line active, µ = 0. Stationarity: 2(x −2) + λ = 0, 2(y −5) + λ = 0 ⇒
+x −2 = y −5 ⇒x = y −3. With x + y = 3: (y −3) + y = 3 ⇒y = 3, x = 0. Then
+λ = −2(x −2) = −2(0 −2) = 4.
+Check: λ = 4 ≥0 ✓, µ = 0 ✓, x + y = 3 ✓, x2 + y2 = 9 ≤20 so µ(·) = 0 ✓.
+There are no other KKT points: the objective is strictly convex, so the problem has a unique
+minimizer, and for a convex problem satisfying Slater every KKT point is a minimizer (see
+6). Alternatively, check the remaining cases directly. Neither constraint active gives (2, 5),
+which is infeasible. With the disk active, µ > 0, stationarity gives x =
+4−λ
+2(1+µ) and y =
+10−λ
+2(1+µ).
+If additionally λ = 0, then (x, y) ∝(2, 5) with x2 + y2 = 20, so x + y = 7
+√
+20/29 ≈5.8 > 3,
+infeasible. If both constraints are active, the two intersection points of x+y = 3 and x2 +y2 =
+20 are
+( 3±
+√
+31
+2
+, 3∓
+√
+31
+2
+)
+, and solving stationarity for (λ, µ) gives µ < 0 at both. Unique KKT
+point:
+(x∗, y∗) = (0, 3),
+λ∗= 4,
+µ∗= 0.
+6
+(4 points)
+Solution. Yes. Convex problem + Slater ⇒KKT is necessary and sufficient, so (0, 3) is the
+global minimizer, optimal value (0 −2)2 + (3 −5)2 = 8.
+7
+(5 points)
+Solution. λ∗= 4 is the shadow price of x + y ≤3: relaxing it to x + y ≤3 + ε lowers the
+optimal value by about 4ε (to first order). Its positivity shows the constraint binds; the inactive
+disk has µ∗= 0, hence no effect on the optimum.
+Page 5 of 6
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+Page 5 of 6
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+Page 5 of 6
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+
+
+=== PHYSICAL PAGE 6 ===
+Problem 3. Coding — 20 points
+1
+(1 point)
+Solution. d = 5 (since mu = np.ones(5)).
+2
+(2 points)
+Solution. Line 10 computes the per-coordinate average of the n rows of Y, i.e. the sample
+mean ˆµmean = 1
+n
+∑
+i Yi. This is the OLS / maximum-likelihood estimator of µ.
+3
+(3 points)
+Solution. Line 11 computes the (positive-part) James–Stein shrinkage factor
+(
+1−
+d−2
+n ∥ˆµmean∥2
+)
++.
+Multiplying the sample mean by it (line 12) shrinks the estimate towards 0; this is the James–
+Stein estimator, which for d ≥3 accepts a small bias to reduce variance.
+4
+(2 points)
+Solution. Monte Carlo estimates of the mean squared error E
+[
+∥ˆµ−µ∥2]
+of the sample mean
+(mse_ols) and of the James–Stein estimator (mse_js).
+5
+(2 points)
+Solution. Each iteration draws a fresh dataset and records that replication’s squared error;
+dividing by S and summing over the S iterations averages them, approximating the expecta-
+tion (the MSE) by the law of large numbers.
+6 The bug
+(6 points)
+Solution. np.random.seed(seed) is called inside the loop (line 8). It resets the random-
+number generator to the same state in every iteration, so Y — and hence mean_hat and
+js_hat — are identical in all S replications. The code therefore adds the same squared error
+S times and divides by S: the result is the squared error of a single dataset, not an average
+over the randomness. The “Monte Carlo” does no averaging, so the returned MSEs are
+unreliable (one noisy draw) and can even rank the estimators incorrectly by chance.
+7 Corrected code
+(2 points)
+Solution. Move the seed out of the loop so it is set once:
+1
+def js_vs_ols(mu, n=10, S=1000, seed=0):
+2
+d = len(mu)
+3
+mse_ols = 0.0
+4
+mse_js = 0.0
+5
+np.random.seed(seed) # <−−moved above the loop
+6
+for s in range(S):
+7
+Y = mu + np.random.normal(0.0, 1.0, size=(n, d))
+8
+...
+8
+(2 points)
+Solution. mse_js should come out smaller than mse_ols. With d = 5 ≥3 the James–Stein
+estimator dominates the sample mean: it has strictly smaller total MSE for every µ (Stein’s
+paradox), trading a little bias for a reduction in variance. Here the gain is small: the MSE of
+the sample mean is d/n = 0.5, while ∥µ∥2 = 5 is large compared with this noise level, so the
+shrinkage factor is close to 1. The corrected simulation gives roughly 0.49 vs. 0.51. The gain
+would be much larger for µ closer to 0.Page 6 of 6
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+Page 6 of 6
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26
+Page 6 of 6
+BSc Economics, Finance & Data Science 2025/2026: Machine Learning BUSI50003
+Author: JL
+©Imperial College London 2025/26

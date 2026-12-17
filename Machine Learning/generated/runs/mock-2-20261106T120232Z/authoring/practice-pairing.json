@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "pairing_unit": "complete original problem, including every sub-question, followed immediately by its supplied official solution",
+  "pairs": [
+    {
+      "id": "mock2-p1",
+      "heading": "Supervised learning",
+      "complete_question": "\\subsection{Problem 1: supervised learning --- complete original question (45 points)}\n\\label{mock2:p1-question}\nA bakery wants to forecast how much bread it will sell on a given day. Let $Y\\in\\mathbb R$ be the number of loaves sold in units of 100 loaves and let $X\\in[0,1]$ be a footfall score of the day, based on the weather forecast and local events. Suppose $X$ has density $f_X(x)=2x$ on $[0,1]$, and that given $X=x$ the sales $Y$ have the conditional distribution\n\\[\nY\\mid X=x\\sim N(1+2x,\\sigma^2)\n\\]\nwhere $\\sigma=1$. Consider the following dataset with 6 observations. Producing a loaf of bread costs \\$4, and the bakery sells it for \\$6.\n\\begin{center}\n\\begin{tabular}{c*{6}{r}}\\toprule\n$X$ & 0.1&0.3&0.4&0.6&0.7&0.9\\\\\n$Y$ & 1&2&2&3&3&2\\\\\\bottomrule\n\\end{tabular}\n\\end{center}\n\\begin{enumerate}[label=\\arabic*.]\n\\item What is an appropriate loss function in this case? \\hfill 4 points\n\\end{enumerate}\n\\textbf{For the remainder of Problem 1 we work with the squared loss.}\n\\begin{enumerate}[label=\\arabic*.,start=2]\n\\item Derive the optimal predictor under the squared loss. \\hfill 3 points\n\\item Compute the risk of this predictor. \\hfill 4 points\n\\item \\textbf{1-Nearest Neighbours regression.} Use the Euclidean distance on $X$.\n  \\begin{enumerate}[label=(\\alph*)]\n  \\item Derive the 1-NN regression function using the 6 observations. \\hfill 3 points\n  \\item What is the training error of this 1-NN regression function? \\hfill 1 point\n  \\item Compute the test error of this 1-NN regression function. \\hfill 6 points\n  \\item Estimate the test error of this 1-NN regression function manually with 6-fold cross-validation. \\hfill 6 points\n  \\item Compare your answers to (b), (c) and (d). Briefly discuss. \\hfill 3 points\n  \\end{enumerate}\n\\item \\textbf{Bias--variance.} Tomorrow is forecast to be a quiet day with footfall score $x_0=0.15$. Treat the six $X$-values $x_1,\\ldots,x_6$ in the table as fixed and the responses as random, i.e. $Y_i=f(x_i)+\\varepsilon_i$ with independent $\\varepsilon_i\\sim N(0,\\sigma^2)$, and $f(x)=2x+1$. Let $N_k(x_0)\\subseteq\\{1,\\ldots,6\\}$ be the indices of the $k$ observations closest to $x_0$, and let\n\\[\n\\widehat f_k(x_0)=\\frac1k\\sum_{i\\in N_k(x_0)}Y_i\n\\]\nbe the $k$-NN regression estimate of $f(x_0)$.\n  \\begin{enumerate}[label=(\\alph*)]\n  \\item Write down the formula for the bias and the variance of any prediction function $\\widehat f$ in the nonparametric regression model. \\hfill 4 points\n  \\item Derive the bias of the $k$-NN regression model at $x_0$. \\hfill 4 points\n  \\item Show that $\\operatorname{Var}(\\widehat f_k(x_0))=\\sigma^2/k$. \\hfill 3 points\n  \\item Use the formulas you derived to look for the $k$ with the lowest risk. \\hfill 4 points\n  \\end{enumerate}\n\\end{enumerate}\n\\sourcecite{source/exams/mock2.pdf}{physical page 2}",
+      "supplied_answer": "\\subsubsection{Problem 1 --- supplied official solution}\n\\label{mock2:p1-answer}\n\\paragraph{1. Appropriate loss (4 points).}\nIf the bakery bakes $\\widehat y$ and demand is $y$, each unsold loaf ($\\widehat y>y$) wastes its production cost of \\$4, and each loaf of unmet demand ($\\widehat y<y$) loses the profit of $\\$6-\\$4=\\$2$. An appropriate loss is therefore the asymmetric (pinball) loss\n\\[\n\\ell(y,\\widehat y)=\\begin{cases}2(y-\\widehat y),&y\\geq\\widehat y,\\\\4(\\widehat y-y),&y<\\widehat y.\\end{cases}\n\\]\nOver-prediction is penalised twice as much as under-prediction. (Not required: setting the derivative of $\\mathbb E[\\ell(Y,c)\\mid X=x]$ in $c$ to zero gives\n\\[\n-2\\mathbb P(Y>c\\mid X=x)+4\\mathbb P(Y<c\\mid X=x)=0,\n\\]\ni.e. $\\mathbb P(Y\\leq c\\mid X=x)=2/(2+4)=1/3$, so the optimal predictor is the conditional $1/3$-quantile\n\\[\n1+2x+\\sigma\\Phi^{-1}(1/3)\\approx1+2x-0.43,\n\\]\nbelow the conditional mean.)\n\\paragraph{2. Optimal predictor under squared loss (3 points).}\nConditioning on $X$ and adding/subtracting $m(X)=\\mathbb E[Y\\mid X]$,\n\\[\n\\mathbb E[(Y-f(X))^2\\mid X]=\\mathbb E[(Y-m(X))^2\\mid X]+(m(X)-f(X))^2,\n\\]\nthe cross term vanishing because $\\mathbb E[Y-m(X)\\mid X]=0$. The first term is independent of $f$; the second is minimised at 0 by $f(x)=m(x)$. Hence $f^*(x)=\\mathbb E[Y\\mid X=x]=1+2x$.\n\\paragraph{3. Risk (4 points).}\n\\[\nR(f^*)=\\mathbb E[(Y-m(X))^2]=\\mathbb E[\\operatorname{Var}(Y\\mid X)]=\\sigma^2=1.\n\\]\nThis is the irreducible error: no predictor can do better under squared loss.\n\\paragraph{4(a). 1-NN regression function (3 points).}\nEach $x$ is assigned the response of the closest observation; the region boundaries are the midpoints $0.2,0.35,0.5,0.65,0.8$. Merging neighbouring regions with equal responses,\n\\[\n\\widehat f(x)=\\begin{cases}\n1,&0\\leq x<0.2,\\\\2,&0.2\\leq x<0.5,\\\\3,&0.5\\leq x<0.8,\\\\2,&0.8\\leq x\\leq1.\n\\end{cases}\n\\]\n\\paragraph{4(b). Training error (1 point).}\n0: each training point is its own nearest neighbour, so $\\widehat f(x_i)=y_i$.\n\\paragraph{4(c). Test error (6 points).}\nAs in 2, the cross term vanishes, so\n\\begin{align*}\nR(\\widehat f)&=\\mathbb E[(Y-\\widehat f(X))^2]=\\sigma^2+\\mathbb E[(m(X)-\\widehat f(X))^2]\\\\\n&=1+\\int_0^1(1+2x-\\widehat f(x))^2\\,2x\\,dx.\n\\end{align*}\nWith $(1+2x-c)^2\\,2x$ for $c=1,2,3$ equal to $8x^3$, $8x^3-8x^2+2x$ and $8x^3-16x^2+8x$, the antiderivatives are\n\\[\nF_1(x)=2x^4,\\qquad F_2(x)=2x^4-\\frac83x^3+x^2,\\qquad F_3(x)=2x^4-\\frac{16}3x^3+4x^2.\n\\]\n\\sourcecite{source/exams/mock2_solution.pdf}{physical page 2}\nHence\n\\begin{align*}\n\\int_0^1(m-\\widehat f)^2f_X\\,dx\n&=[F_1]_0^{0.2}+[F_2]_{0.2}^{0.5}+[F_3]_{0.5}^{0.8}+[F_2]_{0.8}^1\\\\\n&\\approx0.0032+0.0198+0.1902+0.2395\\approx0.453,\n\\end{align*}\nand the test error is $R(\\widehat f)\\approx1+0.453=1.453$. (Full marks for reaching the antiderivatives with the correct limits.)\n\\paragraph{4(d). Cross-validation (6 points).}\n6-fold CV with $n=6$ is leave-one-out. Leave out each point, predict it by its nearest neighbour among the other five:\n\\begin{center}\n\\begin{tabular}{rrrrr}\\toprule\nLeft out $x_i$&$y_i$&Nearest remaining&Prediction&Squared error\\\\\\midrule\n0.1&1&0.3&2&1\\\\0.3&2&0.4&2&0\\\\0.4&2&0.3&2&0\\\\0.6&3&0.7&3&0\\\\0.7&3&0.6&3&0\\\\0.9&2&0.7&3&1\\\\\\bottomrule\n\\end{tabular}\n\\end{center}\n\\[\n\\widehat R_{\\mathrm{CV}}=\\frac{1+0+0+0+0+1}{6}=\\frac13\\approx0.33.\n\\]\n\\paragraph{4(e). Comparison (3 points).}\nTraining error $0<$ CV estimate $0.33<$ test error $1.45$. The training error is far too optimistic: 1-NN interpolates the data, so it reflects overfitting, not generalisation. Cross-validation evaluates on points not used for fitting and is in principle the right tool, but with only $n=6$ observations it is a very noisy estimate (and it estimates the error of 1-NN fitted on 5 points, averaged over training sets, rather than the error of this particular $\\widehat f$). Here it still underestimates substantially: it is below even the irreducible error $\\sigma^2=1$, which no predictor can beat, so this data set happens to be less noisy than the model implies.\n\\paragraph{5(a). Bias and variance (4 points).}\nFor an estimator $\\widehat f(x_0)$ of $f(x_0)$ (with the design $x_1,\\ldots,x_n$ held fixed and the randomness coming from the $\\varepsilon_i$):\n\\begin{align*}\n\\operatorname{Bias}(\\widehat f(x_0))&=\\mathbb E[\\widehat f(x_0)]-f(x_0),\\\\\n\\operatorname{Var}(\\widehat f(x_0))&=\\mathbb E[(\\widehat f(x_0)-\\mathbb E[\\widehat f(x_0)])^2].\n\\end{align*}\nThey enter the risk at $x_0$ through the bias--variance decomposition: for a new $Y_0=f(x_0)+\\varepsilon_0$,\n\\[\n\\mathbb E[(Y_0-\\widehat f(x_0))^2]=\\operatorname{Bias}(\\widehat f(x_0))^2+\\operatorname{Var}(\\widehat f(x_0))+\\sigma^2.\n\\]\n\\paragraph{5(b). Bias of $k$-NN (4 points).}\nThe $x_i$, and hence $N_k(x_0)$, are fixed. By linearity of expectation and $\\mathbb E[\\varepsilon_i]=0$,\n\\begin{align*}\n\\mathbb E[\\widehat f_k(x_0)]&=\\frac1k\\sum_{i\\in N_k(x_0)}(f(x_i)+\\mathbb E[\\varepsilon_i])=\\frac1k\\sum_{i\\in N_k(x_0)}f(x_i),\\\\\n\\operatorname{Bias}(\\widehat f_k(x_0))&=\\frac1k\\sum_{i\\in N_k(x_0)}f(x_i)-f(x_0).\n\\end{align*}\n\\sourcecite{source/exams/mock2_solution.pdf}{physical page 3}\nSince $f(x)=2x+1$ is linear, $k^{-1}\\sum_{i\\in N_k}f(x_i)=2\\overline x_k+1$, where $\\overline x_k$ is the mean of the $k$ nearest $x$-values. Hence\n\\[\n\\operatorname{Bias}(\\widehat f_k(x_0))=2(\\overline x_k-x_0)=2(\\overline x_k-0.15).\n\\]\n\\paragraph{5(c). Variance of $k$-NN (3 points).}\nThe $f(x_i)$ are constants and the $\\varepsilon_i$ are independent, so the variance of the sum is the sum of the variances, and $\\operatorname{Var}(aZ)=a^2\\operatorname{Var}(Z)$:\n\\[\n\\operatorname{Var}(\\widehat f_k(x_0))=\\frac1{k^2}\\sum_{i\\in N_k(x_0)}\\operatorname{Var}(\\varepsilon_i)=\\frac1{k^2}k\\sigma^2=\\frac{\\sigma^2}{k}.\n\\]\n\\paragraph{5(d). Lowest-risk $k$ (4 points).}\nDistances from $x_0=0.15$: $0.1:0.05$, $0.3:0.15$, $0.4:0.25$, $0.6:0.45$, $0.7:0.55$, $0.9:0.75$ (no ties), so the neighbours are added in the order $0.1,0.3,0.4,0.6,0.7,0.9$. By 5(a)--(c) the risk at $x_0$ is $\\operatorname{Bias}^2+\\sigma^2/k+\\sigma^2$ with $\\operatorname{Bias}=2(\\overline x_k-0.15)$, where $\\sigma^2=1$ is the irreducible error (cf. item 3), which is the same for every $k$:\n\\begin{center}\\small\n\\begin{tabular}{rrrrrr}\\toprule\n$k$&$\\overline x_k$&Bias&Bias$^2$&Var $=1/k$&Risk $=$ Bias$^2+$ Var $+1$\\\\\\midrule\n1&0.1&$-0.1$&0.01&1&2.01\\\\\n2&0.2&0.1&0.01&0.5&1.51\\\\\n3&$0.8/3$&$7/30$&$49/900\\approx0.054$&$1/3\\approx0.333$&$\\approx1.388$\\\\\n4&0.35&0.4&0.16&0.25&1.41\\\\\n5&0.42&0.54&0.2916&0.2&1.4916\\\\\n6&0.5&0.7&0.49&$1/6\\approx0.167$&$\\approx1.657$\\\\\\bottomrule\n\\end{tabular}\\end{center}\nThe risk is minimised at $k=3$: in fractions, Bias$^2+$ Var is $49/900+300/900=349/900$ for $k=3$, versus $0.41=369/900$ for $k=4$ and $0.51=459/900$ for $k=2$. Increasing $k$ lowers the variance $\\sigma^2/k$, but the additional neighbours all lie to the right of $x_0$, where $f$ is larger, so the bias grows. Note that $k=1$ and $k=2$ have the same squared bias: $x=0.1$ and $x=0.3$ lie on opposite sides of $x_0$, so their signed biases $-0.1$ and $+0.3$ partly cancel in the average. Up to $k=3$ the reduction in variance outweighs the growing bias; from $k=4$ on the bias dominates. $k=3$ balances the two.\n\\sourcecite{source/exams/mock2_solution.pdf}{physical page 4}",
+      "authority": "supplied official solution; supplementary material separately labelled",
+      "source_locators": {
+        "question": {
+          "path": "source/exams/mock2.pdf",
+          "physical_pages": [
+            2
+          ]
+        },
+        "answer": {
+          "path": "source/exams/mock2_solution.pdf",
+          "physical_pages": [
+            2,
+            3,
+            4
+          ]
+        }
+      },
+      "question_label": "mock2:p1-question",
+      "answer_label": "mock2:p1-answer",
+      "subparts": [
+        "1",
+        "2",
+        "3",
+        "4(a)",
+        "4(b)",
+        "4(c)",
+        "4(d)",
+        "4(e)",
+        "5(a)",
+        "5(b)",
+        "5(c)",
+        "5(d)"
+      ],
+      "question_sha256": "74b56efc05d1b875262a6fd7c9af3039afb3d73b5adfb123fc3cbc94dc32cac1",
+      "answer_sha256": "f08460aa26c5711b58bbf693ded33e5c35ea1ac1b768566666e0b09d5a14be38"
+    },
+    {
+      "id": "mock2-p2",
+      "heading": "Optimisation",
+      "complete_question": "\\subsection{Problem 2: optimisation --- complete original question (35 points)}\n\\label{mock2:p2-question}\nConsider the optimisation problem\n\\begin{equation}\n\\min_{(x,y)\\in\\mathbb R^2}(x-6)^2+(y-6)^2\\qquad\\text{subject to}\\qquad\n\\begin{cases}x+y\\leq20,\\\\x^2+y^2\\leq8.\\end{cases}\\tag{1}\n\\end{equation}\n\\begin{enumerate}[label=\\arabic*.]\n\\item Is this problem convex? Justify your answer. \\hfill 4 points\n\\item Does strong duality hold? State the condition you check and verify it. \\hfill 4 points\n\\item Write down the Lagrangian. \\hfill 3 points\n\\item Write down the KKT conditions. \\hfill 5 points\n\\item Solve for all solutions of the KKT conditions. Document your derivations. \\hfill 10 points\n\\item Is the $(x^*,y^*)$ you found optimal in (1)? Justify. \\hfill 4 points\n\\item Interpret the multipliers $\\lambda^*$ and $\\mu^*$ of the constraints $x+y\\leq20$ and $x^2+y^2\\leq8$, respectively. \\hfill 5 points\n\\end{enumerate}\n\\sourcecite{source/exams/mock2.pdf}{physical page 3}",
+      "supplied_answer": "\\subsubsection{Problem 2 --- supplied official solution}\n\\label{mock2:p2-answer}\n\\paragraph{1. Convexity (4 points).}\nYes. The objective is a sum of convex quadratics; the feasible set is the intersection of the half-plane $\\{x+y\\leq20\\}$ and the disk $\\{x^2+y^2\\leq8\\}$, both convex. Convex objective over a convex set $\\Rightarrow$ convex problem.\n\\paragraph{2. Strong duality (4 points).}\nSlater's condition suffices. $(0,0)$ satisfies $0<20$ and $0<8$ strictly, so strong duality holds.\n\\paragraph{3. Lagrangian (3 points).}\n\\[\nL(x,y,\\lambda,\\mu)=(x-6)^2+(y-6)^2+\\lambda(x+y-20)+\\mu(x^2+y^2-8),\\qquad\\lambda,\\mu\\geq0.\n\\]\n\\paragraph{4. KKT conditions (5 points).}\n\\begin{align*}\n2(x-6)+\\lambda+2\\mu x&=0,&2(y-6)+\\lambda+2\\mu y&=0,\\\\\nx+y&\\leq20,&x^2+y^2&\\leq8,\\\\\n\\lambda&\\geq0,&\\mu&\\geq0,\\\\\n\\lambda(x+y-20)&=0,&\\mu(x^2+y^2-8)&=0.\n\\end{align*}\n\\paragraph{5. All KKT solutions (10 points).}\nGo through the cases of active constraints.\n\\begin{itemize}\n\\item $x+y=20$ active ($\\lambda\\geq0$): impossible, since on the disk $x+y\\leq\\sqrt2\\sqrt{x^2+y^2}\\leq\\sqrt{16}=4<20$. Hence $\\lambda=0$ in every KKT point.\n\\item Neither active ($\\lambda=\\mu=0$): stationarity gives $(x,y)=(6,6)$, but $6^2+6^2=72>8$ is infeasible.\n\\item Only the disk active ($\\lambda=0$, $x^2+y^2=8$): stationarity gives $2(x-6)+2\\mu x=0\\Rightarrow x(1+\\mu)=6$ and likewise $y(1+\\mu)=6$, so $x=y=6/(1+\\mu)>0$ (as $\\mu\\geq0$). The active disk gives $2x^2=8\\Rightarrow x=2$ (the positive root). Thus $x=y=2$, and $2(1+\\mu)=6\\Rightarrow\\mu=2$.\n\\end{itemize}\nCheck: $\\mu=2\\geq0$ \\checkmark, $\\lambda=0\\geq0$ \\checkmark, $x^2+y^2=8$ \\checkmark, $x+y=4\\leq20$ so $\\lambda(\\cdot)=0$ \\checkmark. Unique KKT point:\n\\[\n(x^*,y^*)=(2,2),\\qquad\\lambda^*=0,\\qquad\\mu^*=2.\n\\]\n\\paragraph{6. Optimality (4 points).}\nYes. Convex problem $+$ Slater $\\Rightarrow$ KKT necessary and sufficient, so $(2,2)$ is the global minimiser, optimal value $(2-6)^2+(2-6)^2=32$.\n\\paragraph{7. Interpretation (5 points).}\n$\\lambda^*=0$: the linear constraint is inactive (slack, $x+y=4<20$), so by complementary slackness its multiplier is 0 and it has zero shadow price --- perturbing its bound slightly does not change the optimum. $\\mu^*=2$: the disk is active and binding; it is the shadow price of the disk constraint, so relaxing it to $x^2+y^2\\leq8+\\varepsilon$ lowers the optimal value by about $2\\varepsilon$ (to first order).\n\\sourcecite{source/exams/mock2_solution.pdf}{physical page 5}",
+      "authority": "supplied official solution; supplementary material separately labelled",
+      "source_locators": {
+        "question": {
+          "path": "source/exams/mock2.pdf",
+          "physical_pages": [
+            3
+          ]
+        },
+        "answer": {
+          "path": "source/exams/mock2_solution.pdf",
+          "physical_pages": [
+            5
+          ]
+        }
+      },
+      "question_label": "mock2:p2-question",
+      "answer_label": "mock2:p2-answer",
+      "subparts": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "question_sha256": "03f14450b31b6242f9589ab768e684dab9aa3e8b1d5290883bf6c7746b4a331c",
+      "answer_sha256": "eb300f4e40546f6b399b687b9e8264a10fa950d46d0a873615e1c402188a5437"
+    },
+    {
+      "id": "mock2-p3",
+      "heading": "Coding",
+      "complete_question": "\\subsection{Problem 3: coding --- complete original question (20 points)}\n\\label{mock2:p3-question}\nThe following code tries to estimate, by Monte Carlo simulation, the conditional probability $\\mathbb P[Y=1\\mid X\\in[0,0.5]]$ for a model in which $X\\sim\\operatorname{Uniform}[0,1]$ and $\\mathbb P[Y=1\\mid X=x]=x^2$. The questions are below.\n\\begin{Verbatim}[numbers=left,numbersep=6pt,breaklines=true,breakanywhere=true,fontsize=\\small]\nimport numpy as np\nnp.random.seed(1)\nn = 1_000_000\nX = np.random.rand(n)\npy = X ** 2\nY = (np.random.rand(n) < py).astype(int)\nmask = X < 0.5\nresult = np.sum(Y[mask]) / n\nprint(\"Monte Carlo result:\", result)\nprint(\"Option 1:\", (1 / 3) * (1 / 2 ** 3))\nprint(\"Option 2:\", 2 * (1 / 3) * (1 / 2 ** 3))\n\\end{Verbatim}\nWhen run, the code prints:\n\\begin{Verbatim}[breaklines=true,fontsize=\\small]\nMonte Carlo result: 0.0417...\nOption 1: 0.041666...\nOption 2: 0.083333...\n\\end{Verbatim}\n\\begin{enumerate}[label=\\arabic*.]\n\\item What is the purpose of line 2? \\hfill 1 point\n\\item What does line 4 do, i.e. what is \\texttt{X}? \\hfill 1 point\n\\item What does line 5 compute? \\hfill 1 point\n\\item What does line 6 do? Please explain carefully. \\hfill 3 points\n\\item Explain what \\texttt{mask} looks like. \\hfill 2 points\n\\item Explain how \\texttt{result} is computed. \\hfill 4 points\n\\item Compute the value of $\\mathbb P[Y=1\\mid X\\in[0,0.5]]$ analytically. \\hfill 4 points\n\\item Is the code correctly estimating the conditional probability of interest with \\texttt{result}? Please explain. \\hfill 4 points\n\\end{enumerate}\n\\textbf{END OF MOCK EXAM}\n\\sourcecite{source/exams/mock2.pdf}{physical page 4}",
+      "supplied_answer": "\\subsubsection{Problem 3 --- supplied official solution}\n\\label{mock2:p3-answer}\n\\paragraph{1. Seed (1 point).}\n\\texttt{np.random.seed(1)} fixes the starting state of the pseudo-random number generator. The ``random'' numbers drawn afterwards are then the same on every run, so the results are reproducible, e.g. the printed Monte Carlo result is always $0.0417\\ldots$.\n\\paragraph{2. Inputs (1 point).}\nIt draws $n=10^6$ independent samples $X_1,\\ldots,X_n\\sim\\operatorname{Uniform}[0,1]$; \\texttt{X} is an array of length $n$.\n\\paragraph{3. Conditional probabilities (1 point).}\nFor each sample it computes the conditional probability $\\mathbb P[Y=1\\mid X=X_i]=X_i^2$; \\texttt{py} is an array of length $n$.\n\\paragraph{4. Simulated labels (3 points).}\nIt simulates the labels. \\texttt{np.random.rand(n)} draws independent $U_1,\\ldots,U_n\\sim\\operatorname{Uniform}[0,1]$, independent of $X$. The comparison \\texttt{U < py} gives a boolean array, and \\texttt{.astype(int)} turns True/False into 1/0, so $Y_i=\\mathbf1\\{U_i<X_i^2\\}$. Since $\\mathbb P[U_i<p]=p$ for $U_i\\sim\\operatorname{Uniform}[0,1]$ and $p\\in[0,1]$,\n\\[\n\\mathbb P[Y_i=1\\mid X_i=x]=\\mathbb P[U_i<x^2]=x^2,\n\\]\ni.e. $Y_i\\mid X_i=x\\sim\\operatorname{Bernoulli}(x^2)$, exactly the model. The pairs $(X_i,Y_i)$ are therefore i.i.d. draws from the joint distribution of $(X,Y)$.\n\\paragraph{5. Mask (2 points).}\n\\texttt{mask} is a boolean array of length $n$ with entry True where $X_i<0.5$ and False otherwise. Since $\\mathbb P[X<0.5]=1/2$, roughly half of its entries (about 500,000) are True.\n\\paragraph{6. Result (4 points).}\n\\texttt{Y[mask]} keeps the labels of the samples with $X_i<0.5$. \\texttt{np.sum(Y[mask])} counts the samples with $Y_i=1$ and $X_i<0.5$, and this count is divided by the total number of samples $n$:\n\\[\n\\texttt{result}=\\frac1n\\sum_{i=1}^n\\mathbf1\\{Y_i=1,X_i<0.5\\}.\n\\]\nBy the law of large numbers this estimates the joint probability $\\mathbb P[Y=1,X<0.5]$.\n\\paragraph{7. Analytic conditional probability (4 points).}\nBy the definition of conditional probability and the law of total probability,\n\\begin{align*}\n\\mathbb P[Y=1\\mid X\\in[0,0.5]]\n&=\\frac{\\mathbb P[Y=1,X\\leq0.5]}{\\mathbb P[X\\leq0.5]}\\\\\n&=\\frac{\\int_0^{0.5}x^2\\cdot1\\,dx}{\\int_0^{0.5}1\\,dx}\n=\\frac{[x^3/3]_0^{0.5}}{0.5}\n=\\frac{\\frac13\\cdot\\frac18}{\\frac12}=\\frac1{12}\\approx0.0833.\n\\end{align*}\nThis is ``Option 2''. (Whether the endpoint 0.5 is included does not matter, since $\\mathbb P[X=0.5]=0$.)\n\\paragraph{8. Error and correction (4 points).}\nNo. As shown in 6, \\texttt{result} estimates the joint probability $\\mathbb P[Y=1,X<0.5]=\\frac13\\cdot\\frac18=\\frac1{24}\\approx0.0417$ (``Option 1''), which matches the printed value 0.0417. This is half the conditional probability $1/12$, because it divides by $n$ instead of by the number of samples with $X_i<0.5$, i.e. it misses the division by $\\mathbb P[X<0.5]=1/2$. The fix is to divide by the number of samples in the conditioning event:\n\\sourcecite{source/exams/mock2_solution.pdf}{physical page 6}\n\\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\\small]\nresult = np.sum(Y[mask]) / np.sum(mask)\n\\end{Verbatim}\n(equivalently \\texttt{np.mean(Y[mask])}), which gives $\\approx0.0834\\approx1/12$.\n\\sourcecite{source/exams/mock2_solution.pdf}{physical page 7}",
+      "authority": "supplied official solution; supplementary material separately labelled",
+      "source_locators": {
+        "question": {
+          "path": "source/exams/mock2.pdf",
+          "physical_pages": [
+            4
+          ]
+        },
+        "answer": {
+          "path": "source/exams/mock2_solution.pdf",
+          "physical_pages": [
+            6,
+            7
+          ]
+        }
+      },
+      "question_label": "mock2:p3-question",
+      "answer_label": "mock2:p3-answer",
+      "subparts": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "question_sha256": "3fd0992c94b5d744eb3737d5024c0356e4a0d9834d0fcbbcaaee2d5d11ad4b1c",
+      "answer_sha256": "3321215675c5d2ff31eb82e8b285d2aefc83ea9c6e1edd8f6d4dae7634e1a5eb"
+    }
+  ],
+  "pair_count": 3,
+  "leaf_obligation_count": 27
+}

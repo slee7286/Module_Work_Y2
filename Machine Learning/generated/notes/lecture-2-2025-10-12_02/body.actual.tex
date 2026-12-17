@@ -1,0 +1,283 @@
+\subsection{Lecture Plan}
+\begin{itemize}
+\item Weekly topics for the module are outlined.
+\end{itemize}
+\subsection{Probability Review}
+\begin{itemize}
+\item Compute P[W1 = 0|W2 = 4] using P[W1=0,W2=4]/P[W2=4]
+\item Compute P[W1 = 1|W2 = 4] using P[W1=1,W2=4]/P[W2=4]
+\item Compute P[W1 = 2|W2 = 4] using P[W1=2,W2=4]/P[W2=4]
+\item Compute E[W1|W2 = 4] as sum(w1 * P[W1=w1|W2=4]) over w1=0,1,2
+\item Expectation sub-topic listed
+\item Conditional Distribution and Expectation sub-topic listed
+\end{itemize}
+\subsection{Supervised Learning}
+\begin{itemize}
+\item Supervised Learning topic outlined
+\item Supervised Learning section included
+\item Supervised Learning objective: predict Y given X
+\item Topics to discuss: What should X and Y be?
+\item Topics to discuss: How can we measure performance of a predictor?
+\item Topics to discuss: Is there an optimal way to make predictions?
+\item Steps of Statistical Inference section included
+\item Identification: Best Predictors sub-topic listed
+\item Supervised Learning -- Case Study: Flying
+\begin{itemize}
+    \item Lighter-than-air Flight
+    \item G Joseph and Étienne Montgolfier invented the 'globe aérostatique', the hot-air balloon.
+    \item G In 1783, they launched the first known confirmed human-piloted flight.
+    \item G It is based on heating up the air in the balloon, making the air inside the balloon lighter than the air around the balloon.
+    \item Heavier-than-air Flight
+    \item According to legend, G Daedalus built wings for himself and his son, Icarus, to escape captivity of King Menos of Crete.
+    \item G Daedalus made wings with bird feathers, attached to a leather harness with bee wax.
+    \item G Daedalus warned Icara not to fly too close to the sun as the heat would melt the bee wax.
+    \item G Icarus ignored Daedalus'' warning, flew too close to the sun. The sun melted the bee wax so that Icarus fell into the sea and drowned.
+    \item This would be heavier-than-air flight.
+    \item Supervised Learning case study: Flying
+    \item Question: Is heavier-than-air flight possible for humans?
+    \item Open question in 19th century
+    \item Joseph Le Conte analyzed data
+    \item Bird: Turkey cock, Weight: $\sim$5--11 kg, Flight: $\checkmark$
+    \item Bird: Andean condor, Weight: $\sim$9--15 kg, Flight: $\checkmark$
+    \item Bird: Great bustard, Weight: $\sim$8--18 kg, Flight: $\checkmark$
+    \item Bird: Emu, Weight: $\sim$30--60 kg, Flight: $\times$
+    \item Bird: Ostrich, Weight: $\sim$90--160 kg, Flight: $\times$
+    \item Bird: Dinornis (male), Weight: $\sim$34--85+ kg, Flight: $\times$
+    \item Bird: Dinornis (female), Weight: $\sim$100--250+ kg, Flight: $\times$
+    \item Bird: Aepyornis, Weight: $\sim$300--500+ kg, Flight: $\times$
+    \item Supervised Learning section includes Case Study: Flying.
+    \item Formalizing Supervised Learning is part of the Case Study.
+    \item Probability Review for Supervised Learning section included
+    \item Case Study: Flying mentioned
+    \item Formalizing Supervised Learning sub-topic listed
+    \item DL 11.1, 6.2.1; ISL p300 \& 385
+    \item Supervised Learning -- Identification: Best Predictors
+    \item Quote: 'The largest flying-birds [...] are evidently near the limit.'
+    \item Quote: 'There are [...] birds which are much larger, but these are all flightless.'
+    \item Otto Lilienthal, 1891
+    \item Collected data from birds
+    \item Collected data on lift from various wing designs
+    \item Data collection efforts shown on next slide (varying angles, lengths etc.)
+    \item Picture of him in 1891 is first known photograph of human heavier-than-air flight
+    \item Crashed in 1896 after about 2000 flights
+    \item Wilbur and Orville Wright, 1903
+    \item First known picture of powered flight with human pilot: December 17, 1903 in Kitty Hawk, North Carolina
+    \item Understand lift of various designs by building on work by John Smeaton and George Cayley
+    \item Constructed wind tunnel to measure lift and correct coefficient due to Smeaton
+    \item Le Conte was wrong despite reasonable data analysis.
+    \item Data included X=weight, Y=flight (yes/no).
+    \item Missing X variables: engine power, wing angle, wing length, wing shape relative to weight.
+\end{itemize}
+\end{itemize}
+\subsection{Omitting Variables and Data Accuracy}
+\begin{itemize}
+\item Sound data analysis can fail if important variables are omitted.
+\begin{itemize}
+    \item Common ML error in business: omitting necessary variables (Le Conte''s error).
+    \item Lilienthal and Wright tests show data collection accuracy is key for prediction.
+    \item Omitting necessary X components severely limits prediction performance.
+\end{itemize}
+\item Measuring Y with error is acceptable.
+\begin{itemize}
+    \item Irrelevant Xs (e.g., bird/plane color) are acceptable.
+\end{itemize}
+\end{itemize}
+\subsection{Supervised Learning and Function f}
+\begin{itemize}
+\item Goal: Come up with function f to predict Y from X
+\begin{itemize}
+    \item X $\in$ X $\subset$ R\textasciicircum{}p: features/predictors/independent variables/explanatory variables
+    \item Y $\in$ Y $\subset$ R: label/outcome/dependent variable/explained variable
+    \item Classification problem if Y is finite, regression problem if Y is infinite/continuous
+    \item Look for 'best' f in set of functions F $\subset$ \{h : X $\to$ Y\}
+    \item Connection: Linear Regression
+    \item Y = R: regression problem
+    \item X may be X = \{1\} $\times$ R
+    \item Set of linear functions F = \{h : X $\to$ Y | h(X) = X'$\beta$ = $\beta$0 + X1$\beta$1 for any $\beta$ $\in$ R\textasciicircum{}2\}
+\end{itemize}
+\end{itemize}
+\subsection{Performance Measures and Risk}
+\begin{itemize}
+\item Performance measures are critical in supervised machine learning applications.
+\begin{itemize}
+    \item Performance must align with objectives, as there is no theory to dictate the appropriate measure.
+    \item Predictor f $\in$ F predicts $\hat{y}$ := f(x) for x $\in$ X.
+    \item Performance is measured by how far $\hat{y}$ is from true label y.
+    \item Loss $\ell$(y, $\hat{y}$) $\geq$ 0 quantifies prediction error for a pair (x, y).
+    \item Some (x, y) pairs are more likely; joint distribution PX,Y measures likelihood of each pair.
+    \item Risk function R(f) is expectation of loss over PX,Y: R(f) = EX,Y[$\ell$(Y, f(X))].
+    \item PX,Y is the data-generating process, typically unknown to the learner.
+    \item Goal is to find f that minimizes expected loss on new, unseen data.
+\end{itemize}
+\end{itemize}
+\subsection{Loss Functions and Risk}
+\begin{itemize}
+\item Squared loss: l(Y, f(X)) = (Y -- f(X))$^{2}$
+\begin{itemize}
+    \item Risk: mean squared error (MSE) E[(Y -- f(X))$^{2}$]
+\end{itemize}
+\item Absolute loss: l(Y, f(X)) = |Y -- f(X)|
+\begin{itemize}
+    \item Risk: mean absolute error (MAE) E[|Y -- f(X)|]
+\end{itemize}
+\item Classification examples: 0-1 loss l(Y, f(X)) = 1Y $\neq$ f(X)
+\begin{itemize}
+    \item Risk: missclassification probability EX,y[1Y $\neq$ f(X)] = PX,Y[Y $\neq$ f(X)]
+    \item Weighted loss: l(Y, f(X)) = $\sum$C $\sum$C wct,cp1Y=ct,f(X)=cp
+    \item Risk: $\sum$C $\sum$C wct,cpP[Y = ct, f(X) = cp]
+\end{itemize}
+\item How do you know you know?
+\begin{itemize}
+    \item Choosing an appropriate loss function
+    \item Example: Predict whether a customer repays a loan with a principal of 100k£
+    \item If customer repays, net present value profit is 4k£
+    \item If customer does not repay, lose the principal
+    \item Solution: Choosing an appropriate loss function
+\end{itemize}
+\end{itemize}
+\subsection{Supervised Learning Steps}
+\begin{itemize}
+\item Supervised Learning involves three steps of statistical inference: Identification, Estimation, Inference.
+\begin{itemize}
+    \item Identification: Can solve problem with infinite data and computational power; know joint distribution PX,Y and compute any formula.
+    \item Estimation: Approximate solution with finite data and computational power; have finite sample (Xi, Yi)i=1,...,n and compute what computer allows.
+    \item Inference: Quantify statistical uncertainty of solution; assess statistical noise in estimates, which decreases with more data.
+    \item Today's focus: Discuss and solve identification problem in important cases.
+    \item Estimation for different problems will be covered in lectures 3,4,5,7 \& 8.
+    \item Inference will be discussed only in lecture 6.
+\end{itemize}
+\end{itemize}
+\subsection{Regression and Classification Problems}
+\begin{itemize}
+\item Regression problem: min E[(Y -- f(X))$^{2}$] where f: R\textasciicircum{}d $\to$ R
+\begin{itemize}
+    \item Solution is conditional expectation: f*(x) = E[Y | X = x]
+    \item Proof shows optimality of conditional expectation in supervised learning.
+    \item For any function f, E[(Y --f(X))$^{2}$] is decomposed into three terms.
+    \item Cross-term E[(Y --E[Y|X])(E[Y|X] --f(X))] equals zero via Law of Iterated Expectation.
+    \item Decomposition yields E[(Y --f(X))$^{2}$] = E[(Y --E[Y|X])$^{2}$] + E[(E[Y|X] --f(X))$^{2}$].
+    \item First term is independent of f, second term is minimized when f(x) = E[Y | X = x].
+\end{itemize}
+\item Classification problem: min P[Y $\neq$ f(X)] over f:R\textasciicircum{}d$\to$R
+\begin{itemize}
+    \item Solution: Bayes classifier f*(x) = arg max P[Y = y | X = x] over y$\in$Y
+    \item Risk of f* is called Bayes error or risk
+    \item Proof: Optimality of the Bayes Classifier
+    \item Use Law of Iterated Expectations to expand misclassification probability: P[Y $\neq$ f(X)] = E[1\{Y $\neq$ f(X)\}] = E E[1\{Y $\neq$ f(X)\} | X]
+    \item Outer expectation averages over values of X; minimizing overall risk amounts to minimizing inner term for each x
+    \item E[1\{Y $\neq$ f(X)\} | X = x] = 1\{f(x) $\neq$ c\} P[Y = c | X = x] for c=1 to C
+\end{itemize}
+\end{itemize}
+\subsection{Additional points}
+\begin{itemize}
+\item Supervised Learning -- Formalizing Supervised Learning
+\item Proofs of conditional expectation properties in discrete case provided.
+\item Continuous case proofs are encouraged as a challenge.
+\item Three steps of statistical inference for OLS discussed.
+\item Content connects with Econometrics topics learned or being learned.
+\end{itemize}
+\subsection{Optimal Predictors and Loss Functions}
+\begin{itemize}
+\item f(x) only appears in indicator 1\{f(x) $\neq$ c\}; misclassification error equivalent to choosing class c that maximizes P[Y = c | X = x]
+\begin{itemize}
+    \item Optimal classifier: f$\ast$(x) = arg max P[Y = c | X = x] over c$\in$\{1,...,C\}
+    \item In supervised learning, best predictors are characterized by conditional distribution.
+    \item For regression and squared loss, optimal predictor is conditional expectation.
+    \item For classification and 0-1 loss, optimal classifier maximizes conditional probability.
+    \item Machine learning tools approximate conditional expectation/probability as well as possible.
+    \item Linear regression is optimal regressor only if conditional expectation function is linear.
+    \item Linear regression can reach optimality if regression is saturated (dummy for each discrete case).
+\end{itemize}
+\end{itemize}
+\subsection{Probability Review and Statistical Inference}
+\begin{itemize}
+\item Topics under Probability Review: Expectation, Conditional Distribution and Expectation.
+\begin{itemize}
+    \item Steps of Statistical Inference are outlined.
+    \item Identification: Best Predictors is a step in Statistical Inference.
+\end{itemize}
+\end{itemize}
+\subsection{Lecture Plan and Course Logistics}
+\begin{itemize}
+\item Lecture plan outlines weekly topics from Week 1 to Week 10.
+\begin{itemize}
+    \item Week 8: Neural Networks II.
+    \item Revision \& mock exam may be scheduled as 11th session if lecture pace is slower than expected.
+    \item Appendix material is for interested students and not examinable.
+    \item Appendix aims to enhance understanding of material, which may aid exam or problem set performance.
+    \item Students can select material of interest from the appendix.
+\end{itemize}
+\end{itemize}
+\subsection{Conditional Expectation and Law of Iterated Expectation}
+\begin{itemize}
+\item E[ f(W)Z | W = w ] = E[ f(w)Z | W = w ]
+\begin{itemize}
+    \item E[ f(w)Z | W = w ] = f(w) $\Sigma$ z P[Z = z | W = w]
+    \item $\Sigma$ z P[Z = z | W = w] = E[Z | W = w]
+    \item E[ f(W)Z | W = w ] = f(w) E[Z | W = w]
+    \item Law of Iterated Expectation proof starts with definition of conditional expectation.
+    \item E[W | U = u] = $\Sigma$ w P[W = w | U = u] over w.
+    \item Expand P[W = w | U = u] using law of total probability: $\Sigma$ P[W = w | V = v, U = u] P[V = v | U = u] over v.
+    \item Rewrite as $\Sigma$ $\Sigma$ w P[W = w | V = v, U = u] P[V = v | U = u] over v and w.
+    \item Group terms: $\Sigma$ E[W | V = v, U = u] P[V = v | U = u] over v.
+    \item Conclude: E[ E[W | V, U] | U = u ]
+    \item E[W | V = v] = $\Sigma$ w P[W = w | V = v]
+    \item P[W = w | V = v] = P[W = w and V = v] / P[V = v]
+    \item $\Sigma$ w P[W = w] = E[W]
+    \item Independence implies P[W = w and V = v] = P[W = w]P[V = v]
+    \item Final result: E[W | V = v] = E[W]
+\end{itemize}
+\end{itemize}
+\subsection{Linear Model and OLS Identification}
+\begin{itemize}
+\item Linear model: Y = X'$\beta$ + U
+\begin{itemize}
+    \item Assumption 1: E[XX'] is invertible (rank condition)
+    \item Assumption 2: E[XU] = 0 (exogeneity condition)
+    \item Under assumptions, 0 = E[XU] = E[X(Y -- X'$\beta$)]
+    \item Rearranged: E[XY] -- E[XX']$\beta$ = 0
+    \item E[XY] = E[XX']$\beta$
+    \item Multiply left by E[XX']--1: $\beta$ = E[XX']--1E[XY]
+    \item Result is the true parameter (population parameter)
+    \item This is the identification step for OLS
+    \item Identification argument is skipped in econometrics but important for causal inference
+    \item $\beta$ = E[XX']--1E[XY] is the population parameter expression
+\end{itemize}
+\end{itemize}
+\subsection{OLS Estimation and Asymptotic Properties}
+\begin{itemize}
+\item Law of Large Numbers implies averages converge to expectations
+\begin{itemize}
+    \item OLS estimator replaces expectations with sample averages: $\hat{\beta}$ = (1/n)$\Sigma$XiX'i--1(1/n)$\Sigma$XiYi
+    \item Estimation step derives OLS from identification argument
+    \item Formula uses matrix inversion: (1/n)$\Sigma$XiX'i--1
+    \item Central Limit Theorem suggests convergence rate $\surd$n
+    \item If observations are i.i.d. with finite variance, CLT and Slutsky''s Lemma apply
+    \item $\surd$n($\hat{\beta}$ -- $\beta$) = $\surd$n( (1/n)$\Sigma$XiX'i )\textasciicircum{}\{-1\} (1/n$\Sigma$XiYi -- $\beta$)
+    \item Expression simplifies to $\surd$n( (1/n)$\Sigma$XiX'i )\textasciicircum{}\{-1\} ( (1/n)$\Sigma$XiX'i $\beta$ + (1/n)$\Sigma$XiUi -- $\beta$ )
+    \item Further simplifies to $\surd$n( (1/n)$\Sigma$XiX'i )\textasciicircum{}\{-1\} ( (1/n)$\Sigma$XiX'i $\beta$ + (1/n)$\Sigma$XiUi -- $\beta$ )
+    \item (1/n)$\Sigma$XiX'i $\to$ E[XX'], (1/n)$\Sigma$XiUi $\to$ N(0, Var(XiUi))
+    \item Asymptotic distribution: N(0, E[XX']\textasciicircum{}\{-1\} Var(XiUi) E[XX']\textasciicircum{}\{-1\})
+    \item Inference for OLS assumes E[U|X] = 0 and E[U$^{2}$|X] = $\sigma$$^{2}$\_U
+    \item Var(XU) = E[(XU)(XU)'] -- E[XU]E[XU]'
+\end{itemize}
+\end{itemize}
+\subsection{Variance of XU}
+\begin{itemize}
+\item Var(XU) = E[(XU)(XU)'] -- E[XE[U|X]]E[XU]'
+\begin{itemize}
+    \item Var(XU) = E[(XU)(XU)'] -- E[X0]E[XU]'
+    \item Var(XU) = E[(XU)(XU)'] = E[XX'U$^{2}$] = E[E[XX'U$^{2}$|X]] = E[XX'E[U$^{2}$|X]] = E[XX'$\sigma$$^{2}$\_U] = $\sigma$$^{2}$\_U E[XX']
+\end{itemize}
+\end{itemize}
+\subsection{Covariance Matrix of XU}
+\begin{itemize}
+\item E[XX']\textsuperscript{-1} Var(XU) E[XX']\textsuperscript{-1} = $\sigma$$^{2}$\_U E[XX']\textsuperscript{-1}
+\begin{itemize}
+    \item $\sigma$$^{2}$\_U E[XX']\textsuperscript{-1} is the formula used in Econometrics to compute standard errors
+\end{itemize}
+\end{itemize}
+\subsection{Previously covered}
+\begin{itemize}
+\item This content repeats material covered in Lecture 1 (2025-10-05\_01); see that earlier section. No distinct point is added here.
+\end{itemize}

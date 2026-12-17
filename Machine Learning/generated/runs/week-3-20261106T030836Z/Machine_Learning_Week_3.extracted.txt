@@ -1,0 +1,2018 @@
+Machine Learning — Week 3
+Machine Learning
+2026–27
+CITATION-FREE STUDY NOTES: content not independently fact-checked
+
+Machine Learning
+Study notes
+Contents
+1
+Lecture 3: Supervised Learning II (19 October 2026)
+1
+1.1
+Nearest neighbours: prediction from similar observations . . . . . . . . . . . . . . .
+1
+1.2
+Training error, test error and overfitting . . . . . . . . . . . . . . . . . . . . . . . .
+2
+1.3
+Sample splitting and honest performance evaluation
+. . . . . . . . . . . . . . . . .
+5
+1.4
+Cross-validation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6
+1.5
+Bias–variance trade-off . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7
+1.6
+Connections: econometrics, finance and deep learning
+. . . . . . . . . . . . . . . .
+8
+1.7
+Asymptotic properties of nearest-neighbour classification . . . . . . . . . . . . . . .
+11
+1.8
+The curse of dimensionality . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+11
+1.9
+Optional appendix: non-examinable theory
+. . . . . . . . . . . . . . . . . . . . . .
+12
+2
+Tutorial 3: Bayes decisions, conditional expectation and simulation — Problem
+Set 2 (22 October 2026)
+17
+2.1
+Problem Set 2 and poll practice . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+17
+i
+
+Machine Learning
+Study notes
+1
+Lecture 3: Supervised Learning II (19 October 2026)
+1.1
+Nearest neighbours: prediction from similar observations
+• Estimation after identification. Identification determines the optimal prediction rule when
+the joint distribution is known.
+Estimation must learn a useful rule from a finite sample.
+Quantifying its uncertainty/performance is a separate third task.
+• Housing-price regression. Compare similar two-bedroom, freehold flats using location as
+the features and asking price as the label.
+• The red star has more expensive nearby comparables (roughly £900,000–£1 million); the blue
+diamond has comparables nearer £700,000. The data therefore suggest a higher price for the
+red star.
+– Nearby prices provide local information. Expanding the neighbourhood includes more ob-
+servations but potentially less comparable properties. The central question is how many
+neighbours to use, not simply how large a geographical circle to draw.
+1.1.1
+The k-nearest-neighbour algorithm
+• Observe (Xi, Yi)i=1,...,n for a finite n ∈N. A new point Xtest ∈X has an unknown label in Y.
+• Choose k ∈{1, 2, 3, . . .} and a distance on X (for example Euclidean distance). For a sample
+of size n, feasibility requires 1 ≤k ≤n.
+– Find the k closest sample observations in feature space, not label space.
+Denote them
+(Xtest,1, Ytest,1), . . . , (Xtest,k, Ytest,k).
+– For regression, average their labels; for classification, each neighbour votes for its class:
+byreg = 1
+k
+k
+X
+i=1
+Ytest,i,
+byclass = arg max
+y∈{1,...,K}
+k
+X
+i=1
+1{Ytest,i=y}.
+Here K is the number of classes, distinct from the number k of neighbours; 1A equals one if A
+holds and zero otherwise. Binary labels can equivalently be coded {0, 1}.
+• Ties.
+Specify a rule for equally distant neighbours and equal vote counts.
+Odd k avoids
+a two-class voting tie, but not all multiclass ties or distance ties. At an isolated boundary
+with continuously distributed X, the chosen boundary value does not change risk; with point
+masses it can matter.
+1
+
+Machine Learning
+Study notes
+1.1.2
+Exercise: nearest-neighbour regression curves
+Question. Consider the training data (X, Y ) = {(1, 0), (2, 1), (3, 4), (4, 3), (5, 2)}.
+1. Plot the 1-NN regression line from 0 to 6.
+2. Plot the 2-NN regression line from 0 to 6.
+3. Plot the 5-NN regression line from 0 to 6.
+Provided oﬀicial answers (plots), with native mathematical description.
+Away from tied-distance boundaries,
+bf1(x) =
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+0
+0 ≤x < 1.5,
+1
+1.5 < x < 2.5,
+4
+2.5 < x < 3.5,
+3
+3.5 < x < 4.5,
+2
+4.5 < x ≤6,
+bf2(x) =
+
+
+
+
+
+
+
+
+
+
+
+1
+2
+0 ≤x < 2,
+5
+2
+2 < x < 3,
+7
+2
+3 < x < 4,
+5
+2
+4 < x ≤6,
+bf5(x) = 2
+(0 ≤x ≤6).
+• At x = 3.1, 1-NN uses (3, 4) and predicts 4. At x = 2.1, 2-NN uses (2, 1) and (3, 4), giving
+(1 + 4)/2 = 2.5.
+• For 2-NN the pair changes at 2, 3, 4, rather than at the 1-NN midpoints. At the boundaries,
+resolve the tied candidate neighbours consistently.
+• For 5-NN the selected set never changes, so every prediction is (0 + 1 + 4 + 3 + 2)/5 = 2.
+1.1.3
+Tuning parameters control complexity
+• Smaller k makes predictions more local and flexible; larger k smooths across more observations.
+At k = n, the predictor is constant: the sample mean or majority class.
+– In the exercise, 1-NN has five prediction regions, 2-NN has four regions and 5-NN has one.
+The two outer-middle 2-NN regions share the value 2.5: four regions but only three distinct
+numerical values.
+– n −k is a rough complexity index here, not an exact general definition of function-class
+complexity or number of distinct predictions.
+• Shape versus complexity. Estimating an intercept and slope changes the shape of a straight
+line within a fixed two-parameter class. Choosing polynomial degree changes the class itself.
+Likewise neighbour count, regularisation strength, forest settings and neural-network size can
+control capacity.
+• Supplementary intuition: capacity. A constant credit decision must treat every risk score
+alike; a piecewise rule can make different decisions in different score ranges. More adaptable
+rules can fit more patterns, including noise. VC dimension is one formal notion for binary
+classification: the largest number of points for which a class can realise every possible binary
+labelling. It is not needed to calculate the exercises here.
+1.2
+Training error, test error and overfitting
+• Target. For a loss ℓ: Y × Y →R (usually non-negative), choose a prediction function from a
+class F to minimise expected loss on a fresh observation:
+2
+
+Machine Learning
+Study notes
+min
+f∈F EX,Y [ℓ(Y, f(X))].
+F := {h : X →Y | h is the k-NN prediction function
+for some 0 < k ∈N}.
+For finite training data restrict k ≤n. In this expression, each candidate h is constructed using
+the given training sample and the chosen distance/tie rules.
+• In identification analysis, PX,Y and unlimited computation are available: evaluate population
+risk for k = 1, . . . , n and select the best. In estimation only (Xi, Yi)i=1,...,n is available.
+• Empirical distribution. Put probability 1/n on each observation, as if drawing a uniformly
+selected ball from an urn with n labelled balls:
+bPX,Y = 1
+n
+n
+X
+i=1
+δ(Xi,Yi),
+E bPX,Y [g(X, Y )] = 1
+n
+n
+X
+i=1
+g(Xi, Yi) −→EPX,Y [g(X, Y )].
+The convergence is the Law of Large Numbers for i.i.d. observations and an integrable, fixed g.
+It is not an assertion that every fitted, data-dependent loss converges uniformly over all model
+complexities.
+• A fair die has expectation 3.5. The average of 100 throws is random and typically close to,
+but not exactly, 3.5. Population and empirical expectations differ at finite n.
+• Definitions, for any f ∈F:
+R(f) := EX,Y [ℓ(Y, f(X))]
+test/generalisation error (risk),
+bRtrain(f) := 1
+n
+n
+X
+i=1
+ℓ(Yi, f(Xi))
+training error.
+For a fitted bf, fresh (X, Y ) is independent of its training sample; risk can be considered conditional
+on that fitted sample or averaged over repeated training samples.
+Training error reuses the
+observations that constructed bf.
+1.2.1
+Exercise: training versus test error
+Question. Consider the joint distribution PX,Y = PY |XPX where PX is the uniform distribution
+on [0, 1] and Y is binary such that
+P[Y = 1 | X = x] = x2.
+Consider the following sample dataset.
+X
+0.0
+0.1
+0.3
+Y
+0
+0
+1
+1. Compute the training error of the 3-NN classifier for 0-1 loss.
+2. Compute the test error of the 3-NN classifier estimated with the training for 0-1 loss.
+3. Compute the training error of the 1-NN classifier for 0-1 loss.
+4. Compute the test error of the 1-NN classifier estimated with the training for 0-1 loss.
+Provided oﬀicial answer. Use ℓ(y, by) = 1{y̸=by}.
+1. 3-NN always predicts zero (two votes against one). Its training losses are 0, 0, 1, so training
+error is 1/3.
+2. With fX(x) = 1 on [0, 1], its test error is
+P[Y = 1] =
+Z 1
+0
+P[Y = 1 | X = x]fX(x) dx =
+Z 1
+0
+x2 dx = 1
+3.
+3
+
+Machine Learning
+Study notes
+3. 1-NN predicts zero on [0, 0.2) and one on (0.2, 1]. A tie rule is needed at 0.2, an event of
+probability zero. It fits all three training labels exactly: training error is zero.
+4. Its population error splits at 0.2:
+E[ℓ(Y, bf(X))] = P[Y̸ = bf(X)]
+= P[Y̸ = bf(X), X ∈[0, .2]] + P[Y̸ = bf(X), X ∈(.2, 1]]
+=
+Z 0.2
+0
+P[Y = 1 | X = x]fX(x) dx +
+Z 1
+0.2
+P[Y = 0 | X = x]fX(x) dx
+=
+Z 0.2
+0
+x2 dx +
+Z 1
+0.2
+(1 −x2) dx = 59
+125 = 0.472 > 1
+3.
+Recap. Training error selects 1-NN, but 3-NN predicts new observations better in this example.
+The fitted rules depend only on the sample; computing their exact test errors additionally requires
+the true distribution.
+1.2.2
+The generalisation gap and model capacity
+• Generalisation gap: R( bf) −bRtrain( bf). The schematic shows training error decreasing with
+capacity while test error first falls and then rises; the minimum test error determines optimal
+capacity.
+– Underfitting: insuﬀicient capacity to represent the systematic relationship, e.g. fitting a
+line to a curved regression function.
+– Overfitting: adapting too closely to sample-specific noise rather than the systematic rela-
+tionship, e.g. a very high-degree polynomial or memorising the exact numerical answers to
+old exam questions instead of learning the method.
+– Higher k lies towards the low-capacity side; 1-NN lies towards the high-capacity side.
+• For 1-NN, f1-NN(Xi) = Yi when each observation selects itself (in particular when feature
+values are distinct). Thus ℓ(Yi, f1-NN(Xi)) = 0 for squared/0-1 loss. Duplicate feature values
+with conflicting labels need a qualification: a deterministic prediction cannot fit both labels at
+the same X.
+• Training-error minimisation therefore always admits k = 1 as a minimiser under these con-
+ditions, not necessarily the unique minimiser. Its optimism is particularly severe for flexible
+models. At k = n it is usually much less severe, but training error is not automatically unbiased
+there.
+• Averaging/voting across more neighbours can insure against noisy individual labels. Do not
+choose a complexity parameter using in-sample error alone when observations are noisy.
+• A next-token model can learn repetitive, unhelpful patterns present in its training text. This
+illustrates fitting irrelevant patterns rather than the structure wanted for the task; it is not a
+description of a chatbot as a nearest-neighbour implementation.
+4
+
+Machine Learning
+Study notes
+The curve is a useful classical schematic, not a theorem that every algorithm’s training/test curves
+must be monotone/U-shaped for every dataset.
+1.3
+Sample splitting and honest performance evaluation
+• Choose an integer 0 < nest < n. Use observations 1, . . . , nest for estimation, and observations
+nest + 1, . . . , n for evaluating the fitted function:
+bRholdout(fk-NN) =
+1
+n −nest
+n
+X
+i=nest+1
+ℓ(Yi, fk-NN(Xi)).
+For an evaluation observation i, define
+Nij = 1observation j is among the k closest
+estimation observations to i
+.
+Then
+freg
+k-NN(Xi) = 1
+k
+nest
+X
+j=1
+YjNij,
+fclass
+k-NN(Xi) = arg max
+y∈{1,...,K}
+nest
+X
+j=1
+1{Yj=y}Nij.
+Choose 1 ≤k ≤nest; the evaluation label Yi must never enter the prediction rule.
+• Under i.i.d.
+sampling, training and held-out observations, including their noise, are inde-
+pendent. Conditional on a fixed fitted model, held-out average loss is unbiased for its test
+risk (assuming integrability). It does not suffer the same systematic in-sample optimism as
+capacity increases.
+– It remains a noisy estimate; its variance and accuracy can differ between models.
+“No
+asymmetric in-sample bias” does not mean identical estimation errors for all k.
+– Dependent/time-series data need a splitting scheme respecting their dependence and inform-
+ation timing; an arbitrary random split does not establish independence.
+• Selection contaminates evaluation. Choosing k to minimise held-out error uses the held-
+out labels indirectly. The winning error can be optimistically small merely through selection.
+The same data cannot then be treated as untouched evidence of the selected model’s perform-
+ance.
+1.3.1
+Training, validation and test samples
+• Training sample: estimate the model at a given complexity.
+• Validation sample: choose tuning parameters/complexity by comparing prediction errors.
+• Test sample: after all choices are fixed, estimate the final model’s test error. Do not inspect
+it during training or validation.
+– Hidden competition test data prevent participants from simply memorising their labels.
+Examples include predicting movie preferences from viewing histories, or atmospheric com-
+position from planetary spectra.
+– Honest performance measurement supports uncertainty quantification: high apparent ac-
+curacy is not enough when an error has serious consequences, such as a power-plant failure.
+• Example allocations are 50%/25%/25% (training/validation/test) and, with very large data-
+sets, 99%/0.5%/0.5%. These illustrate possible allocations, not universal prescriptions: a small
+percentage can still contain many evaluation observations.
+• A three-way split is different from three-fold cross-validation. A two-way split suﬀices for either
+tuning or untouched evaluation, but using the same held-out data for both defeats the latter
+purpose.
+5
+
+Machine Learning
+Study notes
+1.4
+Cross-validation
+• Purpose. Use the training/validation observations more eﬀiciently without evaluating each
+observation on a predictor trained using its own label. Keep the final test sample separate
+throughout.
+• Pool the training and validation observations into D. Split them into k mutually exclusive
+folds D1, . . . , Dk with Sk
+j=1 Dj = D. The fold count k is unrelated to neighbour count k.
+– For each j = 1, . . . , k, fit on all folds except j, then evaluate on fold j.
+– Each observation is used for validation once and for training in the other k −1 fits. Average
+the resulting observation-level losses.
+– Repeat for each candidate tuning choice, select the one with the lowest cross-validation
+loss, then fit the chosen algorithm on the pooled data. Evaluate it only afterwards on the
+untouched test sample.
+1.4.1
+KFoldXV: full algorithm and notation
+• Inputs: D with elements z(i) = (Yi, Xi); learning algorithm A mapping a dataset to a learned
+function; loss ℓ; and fold count k.
+• Write Z = (Y, X) and ℓ(Y, bf(X)) =: eℓ( bf(·), Z).
+1. Split D into k mutually exclusive subsets Dj whose union is D.
+2. For j = 1, . . . , k:
+(a) fj = A(D \ Dj).
+(b) For every observation i in Dj, set
+ei := eℓ(fj, z(i)) = ℓ(Yi, fj(Xi)).
+3. Return the vector e = (ei)|D|
+i=1. Its average is
+bRCV(A) =
+1
+|D|
+|D|
+X
+i=1
+ei.
+Average over observations, not unweighted fold averages when fold sizes differ. Cross-validation
+trains smaller models on D \ Dj and still uses data for selection; its selected minimum is not a
+substitute for the final untouched test error.
+1.4.2
+Exercise: five-fold error of 1-NN
+Question. Consider the training data (X, Y ) = {(1, 1), (2, 0), (4, 2), (7, 5), (11, 9)}. Compute the
+5-fold error for 1-NN. I’ll assign 5 groups. Group i will consider observation i as test fold and all
+others as fold. (This is 5-fold CV.)
+6
+
+Machine Learning
+Study notes
+X
+1
+2
+4
+7
+11
+Y
+1
+0
+2
+5
+9
+Provided spoken answer, with completed calculation. Use squared loss. With five obser-
+vations, five-fold CV is leave-one-out CV: remove the target observation before finding its nearest
+neighbour.
+Left-out Xi
+1
+2
+4
+7
+11
+Nearest remaining X
+2
+1
+2
+4
+7
+Predicted Yi
+0
+1
+0
+2
+5
+True Yi
+1
+0
+2
+5
+9
+Squared loss
+1
+1
+4
+9
+16
+bRCV(1-NN) = 1 + 1 + 4 + 9 + 16
+5
+= 31
+5 = 6.2.
+Recap. Each prediction uses a dataset without the observation being evaluated. The training
+error of 1-NN is zero, but its leave-one-out estimate is not.
+• The loss must match the application: squared loss is used for this regression exercise. For credit
+approval, lending to a borrower who defaults can be much costlier than refusing a borrower who
+would repay, so a weighted classification loss may be appropriate. Cross-validation evaluates
+the chosen loss; it does not decide which consequences matter.
+1.5
+Bias–variance trade-off
+Consider the non-parametric regression model for (X, Y, U),
+Y = f(X) + U,
+Y, U ∈R,
+X ∈Rd,
+f : Rd →R,
+E[U | X] = 0,
+E[U 2 | X = x] = σ2.
+Here f(x) = E[Y | X = x] is the systematic regression function, U is noise, and σ2 is its constant
+conditional variance.
+An estimate bf is fitted using training data.
+Evaluate it on an unseen
+independent (X∗, Y ∗, U ∗), identically distributed to each training observation. With finite second
+moments,
+MSE( bf | X∗) := E[( bf(X∗) −Y ∗)2 | X∗]
+=
+ E[ bf(X∗) | X∗] −f(X∗)
+2
+|
+{z
+}
+squared bias
++ E
+h  bf(X∗) −E[ bf(X∗) | X∗]
+2 | X∗i
+|
+{z
+}
+variance
++
+σ2
+|{z}
+irreducible error
+.
+• Squared bias: how far the average prediction across fresh training samples is from the true
+regression function at the fixed test features.
+• Variance: how much the prediction changes across training samples at the same test features.
+• Irreducible error: new-label noise cannot be predicted from X; even the ideal predictor f
+has MSE σ2. If noise variance instead depends on x, replace it by Var(U | X∗= x).
+• Example. Study hours can predict average grades while sleep, luck and unmeasured ability
+create individual deviations. Learning the systematic relationship does not require reproducing
+every individual deviation.
+7
+
+Machine Learning
+Study notes
+• In the classical schematic, increasing complexity reduces squared bias but raises variance.
+Choose capacity to minimise their sum; adding the constant irreducible error does not change
+the minimising capacity.
+• Accepting a little bias can reduce MSE if the reduction in variance is greater. Unbiasedness
+alone is therefore not a complete criterion for prediction quality.
+These curves describe a
+common pattern, not a universal monotonicity theorem.
+• High bias, low variance: throws cluster tightly away from the centre.
+• High bias, high variance: their average misses the centre and individual throws are widely
+dispersed.
+• Low bias, low variance: throws cluster tightly near the centre (the ideal case).
+• Low bias, high variance: their average is near the centre, but individual throws are dis-
+persed.
+1.6
+Connections: econometrics, finance and deep learning
+1.6.1
+Fixed-dimensional econometrics versus flexible prediction
+• Classical fixed-dimensional regression often treats the specification as given: the number of
+regressors p stays small as n grows. Estimating coeﬀicients within that specification is different
+from choosing its complexity. Training and test errors are then often much closer than with
+highly flexible models.
+8
+
+Machine Learning
+Study notes
+• Degrees-of-freedom adjustments already recognise the cost of fitting. For scalar observations
+wi and w = n−1 Pn
+i=1 wi, compare
+1
+n −1
+n
+X
+i=1
+(wi −w)2
+with
+1
+n
+n
+X
+i=1
+(wi −w)2.
+The residual-variance estimator in a full-rank regression uses n −p, not n, in the denominator.
+With fixed p, these denominator differences vanish proportionately as n →∞; they need not
+be negligible when p/n is substantial. Check a software library’s denominator convention.
+• Supplementary clarification. Unbiasedness of the n−1 sample-variance estimator requires
+i.i.d. observations with finite variance, not normality. Normality gives additional distributional
+results, but is not needed for this expectation calculation.
+• When model dimension/complexity is selected from data, cross-validation can guide it. If p is
+not small relative to n, familiar fixed-p asymptotics cannot simply be imported unchanged.
+1.6.2
+Finance: leakage, survivorship and changing environments
+• Stock-price prediction is supervised learning; adaptive trading can be a reinforcement-learning
+problem. A usable prediction must depend only on information available when the decision is
+made.
+– Lookahead bias/data leakage: using a day’s closing price to predict a movement earlier
+that day gives unavailable future information.
+– Revised-data leakage: an economic series dated September may contain revisions made
+in October or November. A later download can therefore include future information even
+though its observation-date column looks historical. Backtests need the versions actually
+available at the prediction time.
+– Survivorship bias: backtesting only today’s S&P 500 members omits firms that failed
+or left the index.
+Selecting survivors makes a rising-price strategy look better than it
+would have been using the contemporaneous investable universe. Asking only living soldiers
+whether they survived has the same selection problem.
+– Overfitting: an excellent in-sample trading result may merely memorise historical noise.
+Require genuinely out-of-sample evaluation before treating it as a useful strategy.
+• Distribution change and feedback. An unfamiliar adverse event can invalidate historically
+successful predictions. Trading itself changes prices; competitors can imitate a strategy, shrink-
+ing its informational advantage. Performance measured under a fixed historical environment
+need not persist after deployment.
+9
+
+Machine Learning
+Study notes
+• LTCM illustration: the plotted investment grows strongly and then collapses, unlike the
+smoother benchmarks. It illustrates that previous success does not guarantee robustness to a
+new shock; the plot alone does not identify the historical cause.
+• Selection plus overfitting example: copying a lottery winner’s numbers from a success
+story selects an unusually lucky outcome and mistakes it for a general strategy.
+Lottery
+participation has negative expected monetary payoff in the example; choosing popular numbers
+also means sharing the prize if they win. Neither copying the numbers nor hearing only winners
+establishes a profitable rule.
+1.6.3
+AlexNet: the same ideas at a larger scale
+• Dataset versus competition subset. ImageNet contains about 15 million labelled high-
+resolution images across roughly 22,000 categories. Images were collected from the web and
+human-labelled through Mechanical Turk. The ILSVRC subset uses 1,000 classes with roughly
+1,000 images per class, comprising approximately 1.2 million training images, 50,000 validation
+images and 150,000 test images.
+• Capacity.
+The network in the reproduced paper by Alex Krizhevsky, Ilya Sutskever and
+Geoffrey Hinton has 60 million parameters and 650,000 neurons. It uses five convolutional
+layers, some followed by max pooling, and three fully connected layers ending in a 1,000-way
+softmax.
+– The number of learned parameters measures architecture capacity; it is not the same as the
+dimension of one input image or the number of observations.
+– Non-saturating neurons and eﬀicient GPU computation make training more practical. Dro-
+pout regularisation in the fully connected layers reduces overfitting; regularisation is not
+itself another name for validation.
+• Evaluation. The reproduced abstract reports top-1 and top-5 test error rates of 37.5% and
+17.0% on ILSVRC-2010. Its ILSVRC-2012 variant reports top-5 test error 15.3%, compared
+with 26.2% for the second-best entry.
+These are different reported experiments, not inter-
+changeable measurements.
+– Supplementary definition: top-1 error counts a mistake when the highest-scored class
+is wrong; top-5 error counts one when the true class is absent from the five highest-scored
+classes.
+– Hidden test labels stop the participant from fitting directly to the competition’s final eval-
+uation data.
+• Computation and architecture selection. A GTX 580 GPU has 3 GB of memory; this
+constrained the network that could be trained on one device. The paper spreads the network
+across two GPUs, placing half the kernels/neurons on each and allowing communication only
+in selected layers. For example, layer 3 takes all layer-2 kernel maps, whereas layer 4 takes
+only layer-3 maps on the same GPU.
+– Choosing the connectivity pattern is described as a cross-validation problem: tune commu-
+nication to an acceptable fraction of computation. This is an application of validation to
+architecture choice, not evidence that every reported experiment used the classroom fold
+algorithm literally.
+– GPUs originally serve graphics workloads; eﬀicient parallel matrix operations also make
+them useful for training neural networks.
+10
+
+Machine Learning
+Study notes
+1.7
+Asymptotic properties of nearest-neighbour classification
+1.7.1
+Increasing k: Stone’s consistency result
+• Theorem (Stone, 1977, as stated). If k →∞and k/n →0, then for all distributions the
+probability of error of the k-nearest-neighbour classifier converges to the Bayes risk.
+• In the usual finite-dimensional Euclidean i.i.d.
+setting, with an appropriate nearest-
+neighbour/tie convention, this is universal risk consistency under 0-1 loss:
+R( bfn,k) −→B∗,
+B∗:=
+min
+f:Rd→{1,...,K} EX,Y [1{Y̸ =f(X)}].
+– k →∞gives more votes and averages out label noise. k/n →0 keeps the neighbourhood
+local instead of using a fixed positive share of the entire population.
+– Examples after rounding to feasible integers: k = ⌊√n⌋, max(1, ⌊log n⌋), or ⌊n1/3⌋. A fixed
+k fails the first condition; k = n fails the second; k = n2 is infeasible.
+– This is convergence of risk, not necessarily convergence to one uniquely defined classification
+function at every feature value.
+• Finite-sample limitation. In an application, n is fixed. The asymptotic conditions do not
+tell us which feasible k minimises error now, nor how quickly the risk approaches B∗.
+1.7.2
+1-NN: an asymptotic benchmark, not a finite-sample guarantee
+Let (X1, Y1), . . . , (Xn, Yn) be an i.i.d. training sample Dn from PX,Y , with features X, label Y ,
+and fitted 1-NN classifier bf1
+n. Let B∗denote the Bayes risk. For binary classification in the
+usual nearest-neighbour setting, averaging over both the training sample and an independent test
+observation gives
+lim sup
+n→∞EDn,X,Y [ℓ(Y, bf1
+n(X))] = lim sup
+n→∞PDn,X,Y [Y̸ = bf1
+n(X)]
+≤2B∗(1 −B∗) ≤2B∗
+(0-1 loss).
+Scope. The sharper 2B∗(1 −B∗) bound requires binary classes and the usual nearest-neighbour
+regularity/metric conditions. It does not hold for arbitrary multiclass distributions.
+• The coarse factor-two interpretation says that asymptotically, a best classifier can at most
+halve the 1-NN error (with the limiting/risk interpretation used by the theorem). It does not
+guarantee that 1-NN is close to optimal on today’s finite sample.
+• No convergence rate is supplied. In contrast, a standard fixed-dimensional sample mean/OLS
+estimate has errors of order n−1/2 under its usual assumptions: quadrupling n roughly halves
+standard error and quarters variance. This is an order comparison, not a deterministic guar-
+antee for every realised dataset.
+• Supplementary check of the missing binary restriction.
+With three equally likely
+classes independent of X, B∗= 2/3 and 1-NN error is 2/3, whereas 2B∗(1 −B∗) = 4/9. Thus
+the sharper bound cannot be a distribution-free three-class assertion.
+1.8
+The curse of dimensionality
+• Nearest-neighbour prediction needs genuinely close examples.
+In high-dimensional feature
+space, even a large dataset may contain few points close on every coordinate. This weakens
+local averaging and voting.
+• The preceding asymptotic results keep feature dimension p fixed while n grows. They do not
+show that sample sizes practical for a small p remain adequate as p increases.
+• An RGB image with 200 × 200 pixels has p = 200 · 200 · 3 = 120000 raw features. Many
+applications have n < p, the high-dimensional regime.
+Text prompts likewise have many
+11
+
+Machine Learning
+Study notes
+possible combinations, so a new prompt may have no genuinely close example in the training
+set.
+For a uniform draw from [0, 1]d, the slide calls two points close if
+max
+j=1,...,d |x1
+j −x2
+j| < 0.3,
+and fixes the test point at (0.5, 0.5, . . .). The figure counts close points among 100,000 draws as
+d increases.
+• Supplementary calculation. Each independent coordinate must lie in (0.2, 0.8), an interval
+of length 0.6.
+Thus the close-point probability is 0.6d, and expected close-point count is
+100000(0.6)d.
+• Exponential decay appears approximately linear on a logarithmic vertical scale; simulation
+counts fluctuate and may be zero. At d = 20 the expected count is only about 3.66, despite
+starting with 100,000 observations.
+• To divide each coordinate into ten intervals of width 0.1 requires 10 cells in one dimension,
+102 = 100 in two and 103 = 1000 in three: in general 10d cells for the same coordinate-wise
+resolution.
+• A matching problem has the same logic: a large candidate pool can shrink rapidly when similar-
+ity is required simultaneously on age, location and several other characteristics. The product
+calculation needs independent restrictions, or conditional probabilities; it cannot generally
+multiply unrelated marginal percentages.
+• Nearest-neighbour classification is therefore a useful conceptual baseline, but its asymptotic
+appeal does not remove the need for methods suited to high-dimensional, structured data.
+1.9
+Optional appendix: non-examinable theory
+The following material is explicitly non-examinable. It develops the bias–variance proof, training-
+error optimism, degrees of freedom and the comparison between OLS and shrinkage.
+12
+
+Machine Learning
+Study notes
+1.9.1
+Proof of the bias–variance decomposition
+Use the regression assumptions above and write m = E[ bf(X∗) | X∗], a = bf(X∗) −m and
+b = m −f(X∗). Conditional on X∗, b is fixed, E[a | X∗] = 0, and E[U ∗| X∗] = 0.
+MSE( bf | X∗) := E[( bf(X∗) −Y ∗)2 | X∗]
+= E[( bf(X∗) −E[ bf(X∗) | X∗] + E[ bf(X∗) | X∗] −Y ∗)2 | X∗]
+= E[(a + b −U ∗)2 | X∗]
+= E[a2 | X∗] + b2 + E[(U ∗)2 | X∗] + 2bE[a | X∗]
+−2E[aU ∗| X∗] −2bE[U ∗| X∗]
+= E[a2 | X∗] + b2 + σ2.
+The training data, denoted T, are independent of the new observation. Using the Law of Iterated
+Expectations,
+E[aU ∗| X∗] = E[a E[U ∗| T, X∗] | X∗] = E[a · 0 | X∗] = 0.
+Equivalently, expanding first around m gives
+MSE( bf | X∗) = E[( bf(X∗) −m)2 | X∗] + E[(m −Y ∗)2 | X∗]
+= E[( bf(X∗) −m)2 | X∗] + E[(m −f(X∗) −U ∗)2 | X∗]
+= E[( bf(X∗) −m)2 | X∗]
+|
+{z
+}
+variance
++ (m −f(X∗))2
+|
+{z
+}
+squared bias
++
+σ2
+|{z}
+irreducible error
+.
+Recap. Prediction error combines systematic displacement, variation caused by the training
+sample and fresh-label noise. The mixed terms disappear because the centred estimator and new
+noise have zero conditional means and the new observation is independent of training.
+1.9.2
+Exercise: OLS bias and prediction variance
+Question. Suppose that n i.i.d. draws (Yi, Xi, Ui) have been drawn according to
+Yi = X′
+iβ + Ui
+where
+1. E[Ui | Xi] = 0 and
+2. E[U 2
+i | Xi] = σ2.
+Then the OLS estimator is bβOLS = (X′X)−1X′Y where X ∈Rn×p and Y ∈Rn. (We assume full
+rank.)
+1. Show that E[bβOLS | X] = β.
+2. Deduce that E[bβOLS] = β.
+3. Compute E[(X∗bβOLS −E[X∗bβOLS | X∗])2 | X∗]. Suppose that X is fixed.
+Provided oﬀicial answer, with the conditional step made explicit. Here rows of X are
+X′
+i, β ∈Rp, U ∈Rn, and X∗∈R1×p is a new feature row. Full column rank ensures that X′X
+is invertible; the expectations require the appropriate integrability.
+1. Substitute Y = Xβ + U:
+bβOLS = (X′X)−1X′(Xβ + U) = β + (X′X)−1X′U.
+Under i.i.d. sampling, E[U | X] = 0. Hence
+E[bβOLS | X] = β + (X′X)−1X′E[U | X] = β.
+13
+
+Machine Learning
+Study notes
+2. The oﬀicial unconditional derivation uses the Law of Iterated Expectations:
+E[bβOLS] = E
+
+E[(X′X)−1X′Y | X]
+
+= E
+
+E[(X′X)−1X′(Xβ + U) | X]
+
+= E
+
+E[(X′X)−1X′Xβ + (X′X)−1X′U | X]
+
+= E
+
+E[β + (X′X)−1X′U | X]
+
+= β + E
+
+E[(X′X)−1X′U | X]
+
+= β + E[(X′X)−1X′ E[U | X]
+|
+{z
+}
+0
+] = β.
+3. Homoskedastic, conditionally uncorrelated errors give
+Var(bβOLS | X) = σ2(X′X)−1.
+For fixed X and an independent test row,
+E[(X∗bβOLS −E[X∗bβOLS | X∗])2 | X∗] = Var(X∗bβOLS | X∗)
+= X∗Var(bβOLS | X)(X∗)′
+= σ2X∗(X⊤X)−1X∗⊤.
+Recap. OLS has zero prediction bias when the true regression is linear and exogeneity holds.
+Its prediction variance remains positive and depends on the design and test features. Add σ2
+to obtain test-label MSE. Fixing X matters: for a random design one must also average the
+appropriate design-dependent variance.
+1.9.3
+Optimism of the training error
+Let X1, . . . , Xn ∈Rd be fixed features and PY |X a conditional label distribution. For each Xi,
+draw a training label Yi and an independent generalisation label eYi from PY |Xi. Let T denote
+training data, G generalisation data, and fit bf(·) on T for quadratic loss. Then
+1
+n
+n
+X
+i=1
+ET
+h
+EG
+h
+(eYi −bf(Xi))2 | T
+i
+−(Yi −bf(Xi))2i
+= 2
+n
+n
+X
+i=1
+Cov(Yi, bf(Xi)).
+All expectations/covariances here hold the feature design fixed; equivalently condition explicitly
+on X1, . . . , Xn. This compares new independent labels at the same features, not a completely
+new random feature design.
+• A fitted value responds to its own training label: positive covariance creates optimism. For an
+independent evaluation label, the corresponding covariance is zero. Sample splitting removes
+this self-influence.
+• Supplementary derivation. Set µi = E[Yi]. Since Yi and eYi have the same second mo-
+ment, their squared terms cancel in the expected difference. Independence gives E[eYi bf(Xi)] =
+µiE[ bf(Xi)]. The remainder is
+2{E[Yi bf(Xi)] −µiE[ bf(Xi)]} = 2 Cov(Yi, bf(Xi)).
+Recap. Training error looks too favourable because the fitted prediction has already responded
+to that label’s noise. Independent evaluation does not reward this response.
+14
+
+Machine Learning
+Study notes
+1.9.4
+Degrees of freedom and linear smoothers
+Under Y = f(X) + U, with Y, U ∈R, X ∈Rd, f : Rd →R, E[U | X] = 0 and E[U 2 | X = x] =
+σ2 > 0, consider (Xi, Yi, Ui)i=1,...,n. Conditional on its features, define
+df( bf | X1, . . . , Xn) = 1
+σ2
+n
+X
+i=1
+Cov(Yi, bf(Xi) | X1, . . . , Xn).
+The slide suppresses the conditioning in each covariance while stating it in the definition’s left-
+hand side. Expected optimism is consequently 2σ2 df /n.
+• Degrees-of-freedom corrections offer an alternative to sample splitting/CV that can use the
+observed data eﬀiciently. Their diﬀiculty is computing the covariances for a complicated fitted
+algorithm.
+• Supplementary intuition:
+linear smoother.
+For fixed features, suppose fitted values
+satisfy bf = SY , where S is a fixed n × n matrix, and Cov(U | X) = σ2In. Then
+Cov(Yi, bf(Xi) | X) = σ2Sii,
+df = tr(S).
+For OLS, S = X(X′X)−1X′ is a rank-p projection, giving df = p. This explains why the cost
+of fitting is not restricted to literally counting coeﬀicients for every algorithm.
+1.9.5
+Gauss–Markov: optimal within a restricted class
+• Suppose n i.i.d. draws satisfy Yi = X′
+iβ +Ui, E[Ui | Xi] = 0, E[U 2
+i | Xi] = σ2, and the full-rank
+conditions for OLS. Then OLS is the best linear unbiased estimator (BLUE) of β.
+– “Linear” means linear in the observed response vector Y , conditional on the design. “Best”
+compares covariance matrices: no other linear unbiased estimator has a smaller variance for
+any linear contrast in the positive-semidefinite ordering.
+– It does not say that OLS has the smallest MSE among all estimators. Biased estimators
+are outside this comparison.
+• With only an intercept, p = 1 and X = 1, the optimal predictor is E[Y | X] = E[Y ] =: µ,
+estimated by
+bµ = 1
+n
+n
+X
+i=1
+Yi.
+The sample mean is BLUE under the stated model.
+1.9.6
+James–Stein shrinkage and a better MSE
+For the vector-mean extension, write bµmean = n−1 Pn
+i=1 Yi ∈Rd. The positive-part estimator
+displayed in the slides is
+bµpositive part James Stein =
+
+
+
+
+
+
+
+1 −
+d −2
+n
+d
+X
+j=1
+(bµmean
+j
+)2
+
+
+
+
+
+
+
++
+1
+n
+n
+X
+i=1
+Yi,
+(a)+ := max(a, 0).
+• Necessary scope. This formula is the unit-variance isotropic Gaussian vector-mean case:
+Yi ∼Nd(µ, Id) independently, so bµmean ∼Nd(µ, Id/n), with squared Euclidean loss.
+It is
+not a general consequence of the Gauss–Markov assumptions for arbitrary regression or error
+distributions.
+15
+
+Machine Learning
+Study notes
+• For known covariance σ2Id, the equivalent factor is
+
+1 −(d −2)σ2
+n∥bµmean∥2
+
++
+.
+At zero sample-mean norm, define the estimate to be zero rather than evaluate a division by
+zero.
+• In this Gaussian mean problem, for d ≥3, shrinkage towards zero can dominate the sample
+mean in total MSE. The sample mean is admissible at d = 1, 2 in the corresponding usual
+normal-mean setting; this is not a distribution-free statement about every scalar/vector estim-
+ator.
+• Shrinkage introduces bias towards zero but can achieve a larger variance reduction.
+The
+dimensions share information through the common shrinkage factor, unlike estimating each
+mean independently.
+• The supplied Monte Carlo plot compares average and positive-part James–Stein MSE as the
+true mean varies.
+Its MSE improvement illustrates the bias–variance trade-off; it is finite
+simulation evidence, not a proof of uniform dominance.
+• Regularisation uses the same broad principle: flexible estimators can have high variance, so
+some bias may be worthwhile. Gauss–Markov remains valid because shrinkage is biased and
+therefore outside its protected class.
+1.9.7
+No Free Lunch and the manifold hypothesis
+• No Free Lunch (informal statement). Averaged over all possible distributions of (X, Y ),
+every classification algorithm has the same error rate on previously unobserved points. No
+algorithm is universally best without assumptions about the prediction problem.
+– The slide contrasts n-NN with “anti-n-NN”, which selects the less likely class, and com-
+pares 1-NN with 5-NN: their unrestricted average performance is the same in the relevant
+symmetric setting, not their performance on each particular distribution.
+– Necessary qualification.
+“Average over all distributions” needs a specified averaging
+scheme; there is no automatically defined uniform probability measure over arbitrary dis-
+tributions. The standard finite-input/finite-label intuition averages symmetrically over all
+target labellings. This is distinct from Stone’s statement that a specified procedure’s risk
+converges for every fixed distribution in its setting.
+16
+
+Machine Learning
+Study notes
+• Manifold hypothesis.
+Useful images/text occupy a structured, much lower-dimensional
+subset of their ambient representation space.
+– Almost all randomly generated pixel arrays look like noise rather than recognisable scenes.
+Random sequences of 50 letters/punctuation almost never form sensible English. Real scenes
+and language therefore have restrictions that arbitrary arrays/sequences do not.
+– The contrast between a random image and Waterhouse’s The Lady of Shalott illustrates
+structure, not a quantitative estimate of intrinsic dimension. The teaching point does not
+require reproducing the decorative images.
+– Supplementary intuition. A manifold is locally describable by fewer coordinates; it need
+not be a linear subspace. For example, a circle is one-dimensional although embedded in
+a two-dimensional plane. A distribution concentrated near a curved surface can have low
+intrinsic dimension despite many recorded features.
+• Practical consequence. Use domain knowledge to choose inductive assumptions and meth-
+ods appropriate to the task (images, text, games). There is no one-size-fits-all model, but
+realistic structure makes useful prediction possible.
+2
+Tutorial 3: Bayes decisions, conditional expectation and simu-
+lation — Problem Set 2 (22 October 2026)
+2.1
+Problem Set 2 and poll practice
+2.1.1
+Problem 1 — Bayes classifier and lending decisions
+Complete question.
+In supervised machine learning, one of our goals is to make the best
+possible prediction given the data we have. In classification, the best possible prediction with
+respect to 0–1 loss is the Bayes classifier.
+Suppose a customer scoring system tells you for a particular value x that
+P[Y = 1 | X = x] = 0.7,
+P[Y = 0 | X = x] = 0.3
+(where 1 means “no default” and 0 means “default”).
+1. Which label should you predict if your goal is to minimize 0–1 loss?
+2. What would happen to your prediction if the probabilities were set to
+P[Y = 1 | X = x] = 0.5001,
+P[Y = 0 | X = x] = 0.4999?
+3. Discuss whether 0–1 loss is a good loss function in this application.
+4. Could you come up with a different loss function which might be better suited in this example?
+Only consider this particular value of x.
+5. Can you find a classifier which outperforms the Bayes-classifier for the loss function you found?
+Suppose that the probabilities by the system (0.7 and 0.3) are correct. Only consider this
+particular value of x.
+6. Bonus For the loss function that you came up with, what is the optimal classifier? Prove its
+optimality. Only consider this particular value of x.
+Supplied oﬀicial solution.
+1. To minimise expected 0–1 loss, predict the label with the larger conditional probability. Since
+0.7 > 0.3, predict ˆy = 1, i.e. “no default”.
+2. The prediction stays the same, but confidence is much lower: correctness is expected only a
+tiny bit more than 50%, rather than a comparatively comfortable 70%.
+3. When giving credit, the profit from a repaid loan is typically much lower than the loan value.
+• Missing a true defaulter may lose the entire loan amount.
+17
+
+Machine Learning
+Study notes
+• Rejecting a non-defaulter “only” costs the lost business of giving a loan.
+The 0–1 loss treats these outcomes as equally bad and fails to reflect the true cost structure.
+4. Use an asymmetric cost-sensitive loss:
+Y = 1 (truth)
+Y = 0 (truth)
+predict 1
+0
+b
+predict 0
+a
+0
+Here a is the cost of predicting “default” when the truth is “no default”; b is the cost of
+predicting “no default” when the truth is “default”. The example sets b = 200000, described
+as the average UK mortgage-loan value, and a = 20000 in lost gains when classifying a lender
+who could repay as “default”. Equivalently set a = 1, b = 10; these are the values used below.
+5. For fixed X = x, predicting 1 has expected loss
+0.7 · 0 + 0.3b = 3,
+whereas predicting 0 has expected loss
+0.7a + 0.3 · 0 = 0.7.
+It is now better to predict “default”, i.e.
+not approve the loan.
+Thus the 0–1-loss Bayes
+classifier is not optimal for this altered loss.
+6. Let p = 0.7. The conditional expected losses are
+L(1) = E[ℓ(1, Y ) | X = x] = (1 −p)b,
+L(0) = E[ℓ(0, Y ) | X = x] = pa.
+Choose the smaller expected loss:
+L(1) ≤L(0) ⇐⇒(1 −p)b ≤pa.
+Rearranging gives
+p ≥
+b
+a + b ⇒ˆY = 1,
+p <
+b
+a + b ⇒ˆY = 0.
+This is the Bayes classifier for the asymmetric loss: it predicts “no default” only when the
+posterior repayment probability exceeds the cost-adjusted threshold b/(a + b).
+Proof of optimality. For any deterministic decision rule d(x) ∈{0, 1}, the conditional risk
+is
+R(d(x)) =
+(
+(1 −p)b,
+d(x) = 1,
+pa,
+d(x) = 0.
+There are only two possible actions, so the minimal achievable conditional risk is
+R∗(x) = min{pa, (1 −p)b}.
+It is achieved by
+d∗(x) =
+(
+1,
+p ≥b/(a + b),
+0,
+p < b/(a + b).
+Therefore d∗minimises conditional expected loss pointwise for each x, hence overall expected
+loss. By definition it is the optimal Bayes classifier for this loss function.
+Supplementary clarification and recap.
+• Assume a, b ≥0 and a + b > 0. At equality either action is optimal; the displayed rule chooses
+1. Thus “exceeds” in the prose includes equality under that tie convention. If a = b = 0, both
+actions always have zero loss.
+18
+
+Machine Learning
+Study notes
+• A randomised decision choosing 1 with probability q ∈[0, 1] has risk q(1 −p)b + (1 −q)pa, a
+convex combination of the two risks, so cannot improve their minimum.
+• For a rule defined at every x, the Law of Iterated Expectations gives E[ℓ(d(X), Y )] =
+E[E[ℓ(d(X), Y ) | X]]. Pointwise minimisation therefore also minimises integrated risk. The
+given probabilities only determine this one x, not decisions elsewhere.
+• In plain language: the more costly mistake needs stronger evidence before taking the risky
+action. With costs 1 and 10, the repayment threshold is 10/11, not 1/2.
+2.1.2
+Problem 2 — Conditional expectation from a joint table
+Complete question.
+In supervised machine learning, one of our goals is to make the best
+possible prediction given the data we have. In regression, the best possible predictor with respect
+to squared loss is the conditional expectation.
+Let (X, Y ) be a pair of discrete random variables with the following joint probability distri-
+bution:
+X = 1
+X = 2
+X = 3
+Y = 0
+0.1
+0.1
+0.2
+Y = 1
+0.1
+0.3
+0.2
+1. Compute the marginal distributions PX(x) and PY (y).
+2. Find the conditional distribution PY |X(y | x) for each x.
+3. Compute the conditional expectation E[Y | X = x] for each x. Interpret it in the context of
+machine learning.
+4. Find the overall expectation E[E[Y | X]] and compare it to E[Y ].
+Supplied oﬀicial solution.
+1. Marginals:
+X = 1
+X = 2
+X = 3
+PY (y)
+Y = 0
+0.1
+0.1
+0.2
+0.4
+Y = 1
+0.1
+0.3
+0.2
+0.6
+PX(x)
+0.2
+0.4
+0.4
+1.0
+2. Conditionals PY |X(y | x) = P(X = x, Y = y)/PX(x):
+x = 1
+x = 2
+x = 3
+P(Y = 0 | X = x)
+0.1/0.2 = 0.5
+0.1/0.4 = 0.25
+0.2/0.4 = 0.5
+P(Y = 1 | X = x)
+0.1/0.2 = 0.5
+0.3/0.4 = 0.75
+0.2/0.4 = 0.5
+3. Since Y ∈{0, 1}, E[Y | Xx] = P(Y = 1 | X = x), giving
+E[Y | X = 1] = 0.5,
+E[Y | X = 2] = 0.75,
+E[Y | X = 3] = 0.5.
+These are the optimal MSE predictions of Y given X: the predicted probability of Y = 1 for
+each x.
+4. Using the definition of expectation,
+E[E[Y | X]] =
+X
+x
+E[Y | X = x]PX(x)
+= 0.5 · 0.2 + 0.75 · 0.4 + 0.5 · 0.4 = 0.6,
+E[Y ] = 0 · 0.4 + 1 · 0.6 = 0.6.
+Thus E[E[Y | X]] = E[Y ], as expected by the Law of Iterated Expectations.
+19
+
+Machine Learning
+Study notes
+Supplementary notation clarification. In the preceding binary-variable identity, Xx is
+a typographical error for X = x.
+The conditional expectations displayed separately use the
+intended conditioning.
+Supplementary recap. Sum columns to find how often each x occurs, divide each column by
+that total to condition, then average those conditional predictions using the column probabilities.
+The answer 0.6 is the same overall mean, regrouped rather than changed.
+2.1.3
+Problem 3 — Reproducible sampling and inverse transforms
+Complete question.
+1. Write code to draw a set of n = 50 (pseudo-)random numbers, uniformly distributed between
+0 and 1. Draw a histogram of the data.
+2. Execute the code again. Does the histogram change? How can you ensure that the histogram
+is reproducible, i.e. that someone else executing your program will see the exact same result?
+3. There often is code available to draw from classical distributions such as uniform, and Gaussian.
+Sometimes, we want to draw from a distribution with a cdf F : R →[0, 1] that is not standard.
+Suppose that F is continuous so that it is strictly increasing and hence invertible. Consider a
+uniform [0, 1] (pseudo-)random variable U. Show that the random variable F −1(U) has cdf F.
+This way of sampling is called inverse transform or Smirnov transform.
+4. Use the procedure above to draw n = 50 standard normals.
+Create the histogram of the
+resulting draws with a histogram of n standard normals drawn using a package.
+Are the
+histograms exactly the same? Per an eye test, do they differ more than
+• two histograms of standard normals generated with a canned command
+• two histograms of standard normals generated either via Smirnov transform of uniforms?
+[Formal tests exist to check whether to distributions are the same, e.g. the Kolmogorov–Smirnov
+test or permutation tests.]
+Supplied oﬀicial solution — Questions 1 and 2. Draw uniformly distributed (pseudo-
+)random variables as below.
+Running this code several times yields different, approximately
+independent results. Force reproducibility by setting a seed: uncomment np.random.seed(1). A
+title and labels for both axes are good plotting practice.
+Native transcription of supplied PDF code; not executed.
+import numpy as np
+import matplotlib.pyplot as plt
+# np.random.seed(1)
+draws = np.random.uniform(low = 0, high = 1, size = 50)
+plt.hist(draws)
+plt.title(”Histogram of 50 U[0,1] Draws”)
+plt.xlabel(”Value”)
+plt.ylabel(”Frequency”)
+plt.show()
+Supplied oﬀicial solution — Question 3. Because F is strictly increasing, it is invertible. In
+particular, F −1(U) ≤t if and only if U ≤F(t). Thus
+P[F −1(U) ≤t] = P[U ≤F(t)] = F(t),
+(1)
+using the uniform cdf for the last equality.
+Supplied oﬀicial solution — Question 4.
+Apply the inverse normal cdf to obtain
+a normal.
+Here norm comes from scipy; an alternative is statistics, whose function is
+statistics.NormalDist().inv_cdf(0.95).
+20
+
+Machine Learning
+Study notes
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.stats import norm
+# np.random.seed(1)
+uniform_draws = np.random.uniform(low = 0, high = 1, size = 50)
+normals_smirnov = norm.ppf(uniform_draws)
+normals_canned = np.random.normal(loc = 0, scale = 1, size = 50)
+bins = np.linspace(−3.5, 3.5, 10)
+plt.hist(normals_smirnov, alpha=0.3, bins=bins, label='Smirnov Transform')
+plt.hist(normals_canned, alpha=0.3, bins=bins, label='Canned Comamand')
+plt.title(”Comparing 50 N(0,1) Draws: Smirnov vs Canned”)
+plt.xlabel(”Value”)
+plt.ylabel(”Frequency”)
+plt.show()
+We don’t see a noticeable difference between normals generated by the Smirnov/inverse transform
+method and the canned command for generating normals. From the previous question, these two
+distributions are identical.
+Supplementary corrections and reasoning — not an oﬀicial solution.
+• Continuity does not imply strict increase. For example the continuous cdf of a uniform
+[0, 1] variable is constant outside [0, 1]. The proof above requires strict increase on the relevant
+range, or the generalised inverse F −1(u) = inf{t ∈R : F(t) ≥u} for 0 < u < 1. With the latter,
+F −1(U) has cdf F even when F has jumps. Endpoint values U = 0, 1 have probability zero
+for a mathematical continuous uniform variable; finite-precision generators can need endpoint
+handling.
+• The PDF uses typographic double quotes in code and prints the legend typo Comamand. Those
+supplied literals are retained, not silently repaired. Typographic quotes are not valid Python
+string delimiters. The snippets are transcriptions, not runnable or executed implementations.
+• A fixed seed reproduces draws only with the same generator, draw order and relevant soft-
+ware environment; fixed histogram bins and plotting settings are also needed to reproduce a
+histogram exactly.
+• Equal distributions do not make independent samples or histograms identical. All three com-
+parisons in part 4 have ordinary sampling variation. With 50 draws a visible discrepancy is
+plausible; an eye test does not establish equality of distributions. The mathematical transform
+proof, not visual similarity, establishes the common normal law.
+• In plain language: a uniform draw selects a probability rank. The inverse cdf converts that
+rank into the target distribution’s value, preserving how much probability lies below every
+threshold.
+2.1.4
+Problem 4 — Positive-part James–Stein estimation
+Complete question — Bonus Comparing Estimators. Let X be a d-dimensional vector
+of independent Gaussians. Suppose that each of these Gaussians has variance 1. Denote the
+expectation of X by µ = (µ1, µ2, . . . , µd) ∈Rd. We consider the problem of estimating µ based
+on a sample of n i.i.d. draws X1, . . . , Xn, each distributed as X. Consider the following estimators.
+1. The good old average
+ˆµmean = 1
+n
+n
+X
+i=1
+Xi.
+21
+
+Machine Learning
+Study notes
+2. A weird estimator
+ˆµweird =
+ 
+1 −
+d −2
+n Pd
+j=1(ˆµmean
+j
+)2
+!
++
+1
+n
+n
+X
+i=1
+Xi,
+where a+ = max(a, 0) is the positive part of a or the RELU of a.
+To create plots, assume each component of Xi has the same expectation,
+µ := µ1 = µ2 = · · · = µd.
+Evaluate the Mean-Squared Error (MSE) of both estimators, i.e.
+E[(ˆµ −µ)2],
+based on a sample of S = 10000 Monte Carlo experiments.
+1. Consider d = 2, n = 5. Create a plot of the quadratic error of both estimators as a function of
+µ. E.g. let µ vary from −3 to 3.
+2. Consider d = 5, n = 5. Create a plot of the quadratic error of both estimators as a function of
+µ. E.g. let µ vary from −3 to 3.
+3. (Bonus) Add pointwise standard errors to the plots. Make sure these pointwise errors do not
+obfuscate the important lines: use opacity.
+Interpret the results: does one estimator seem better than another? If so, for which region of µ?
+Extra Bonus Does this show that the weird estimator is better than the good old average?
+Replicate the results when the components of µ differ. For example, draw them uniformly in
+[−3, 3] and keep them fixed for your simulation. Interpret the results.
+Supplied oﬀicial solution. The supplied 44-line Python file follows in full, unchanged and
+unexecuted. It implements the two estimators, the d = 2, 5 experiments on 100 common-mean
+grid points, empirical squared Euclidean error, and the supplied translucent-band calculation.
+1
+import numpy as np
+2
+import matplotlib.pyplot as plt
+3
+import seaborn as sns
+# for colorblind palette
+4
+palette = sns.color_palette(["#0072B2", "#E69F00"])
+5
+6
+D = [2, 5]
+# the 2 values for d (dimension)
+7
+n = 5
+# the number of observations
+8
+S = 10000
+# the number of draws for the simulation
+9
+10
+11
+def Monte_Carlo(d, n, mu):
+12
+draws = np.random.normal(mu, 1, (n, d))
+13
+# compute estimators
+14
+avg
+= np.mean(draws, axis=0)
+15
+JS
+= max(1 - (d - 2) / (n*sum(avg**2)), 0)*avg
+16
+return avg, JS
+17
+18
+19
+n_grid = 100
+20
+Mu = np.linspace(-3, 3, n_grid)
+# grid of true means
+21
+avg_err = [0.0] * len(Mu)
+22
+JS_err
+= [0.0] * len(Mu)
+23
+avg_std = [0.0] * len(Mu)
+24
+JS_std
+= [0.0] * len(Mu)
+25
+26
+for d in D:
+27
+for m in range(n_grid):
+28
+estimates = np.array([Monte_Carlo(d, n, Mu[m]) for _ in range(S)])
+22
+
+Machine Learning
+Study notes
+29
+# compute average errors
+30
+avg_err[m] = np.mean(np.sum((estimates[:, 0]-Mu[m])**2, axis=1))
+31
+JS_err[m]
+= np.mean(np.sum((estimates[:, 1]-Mu[m])**2, axis=1))
+32
+# compute standard deviations
+33
+avg_std[m] = np.std(estimates[:, 0])
+34
+JS_std[m]
+= np.std(estimates[:, 1])
+35
+36
+plt.plot(Mu, avg_err, color = palette[0], label = "Average")
+37
+plt.plot(Mu, JS_err, color = palette[1], label = "Weird Estimator", linestyle='--')
+38
+plt.fill_between(Mu, np.array(avg_err) - 1.96*np.array(avg_std)/np.sqrt(S),
+np.array(avg_err) + 1.96*np.array(avg_std)/np.sqrt(S), color=palette[0],
+alpha=0.1)
+,→
+,→
+39
+plt.fill_between(Mu, np.array(JS_err) -
+1.96*np.array(JS_std)/np.sqrt(S),
+np.array(JS_err) + 1.96*np.array(JS_std)/np.sqrt(S), color=palette[1],
+alpha=0.1)
+,→
+,→
+40
+plt.title("Monte Carlo Study of Two Estimators")
+41
+plt.xlabel(r'True Mean $\mu$')
+42
+plt.ylabel("Estimated Mean-Squared Error")
+43
+plt.legend()
+44
+plt.show()
+Supplied PDF code rendering — native transcription, right-clipped as printed;
+not executed.
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns # for colorblind palette
+palette = sns.color_palette([”#0072B2”, ”#E69F00”])
+D = [2, 5] # the 2 values for d (dimension)
+n = 5 # the number of observations
+S = 10000 # the number of draws for the simulation
+def Monte_Carlo(d, n, mu):
+draws = np.random.normal(mu, 1, (n, d))
+# compute estimators
+avg = np.mean(draws, axis=0)
+JS = max(1 −(d −2) / (n*sum(avg**2)), 0)*avg
+return avg, JS
+n_grid = 100
+Mu = np.linspace(−3, 3, n_grid) # grid of true means
+avg_err = [0.0] * len(Mu)
+JS_err = [0.0] * len(Mu)
+avg_std = [0.0] * len(Mu)
+JS_std = [0.0] * len(Mu)
+for d in D:
+for m in range(n_grid):
+estimates = np.array([Monte_Carlo(d, n, Mu[m]) for _ in range(S)])
+# compute average errors
+avg_err[m] = np.mean(np.sum((estimates[:, 0]−Mu[m])**2, axis=1))
+JS_err[m] = np.mean(np.sum((estimates[:, 1]−Mu[m])**2, axis=1))
+# compute standard deviations
+avg_std[m] = np.std(estimates[:, 0])
+JS_std[m] = np.std(estimates[:, 1])
+23
+
+Machine Learning
+Study notes
+plt.plot(Mu, avg_err, color = palette[0], label = ”Average”)
+plt.plot(Mu, JS_err, color = palette[1], label = ”Weird Estimator”, linesty
+plt.fill_between(Mu, np.array(avg_err) −1.96*np.array(avg_std)/np.sqrt(S),
+np.array(avg_err) + 1.96*np.array(avg_std)/np.sqrt(S),
+plt.fill_between(Mu, np.array(JS_err) −1.96*np.array(JS_std)/np.sqrt(S),
+np.array(JS_err) + 1.96*np.array(JS_std)/np.sqrt(S), c
+plt.title(”Monte Carlo Study of Two Estimators”)
+plt.xlabel(r'True Mean $\mu$')
+plt.ylabel(”Estimated Mean−Squared Error”)
+plt.legend()
+plt.show()
+Supplied oﬀicial interpretation. “This is the (positive-part) James-Stein estimator. It
+outperforms OLS (i.e., the average) for any expectation for any d ≥3. This is an illustration of
+how unbiasedness is necessary for the Gauß-Markov Theorem: By trading off a lot of variance for
+a bit of bias, we get a better estimator in the squared error sense.”
+Supplementary reasoning and corrections — not an oﬀicial solution.
+• Loss and shapes. The implementation uses total vector risk
+R(µ, δ) = Eµ∥δ −µ∥2
+2 = Eµ
+d
+X
+j=1
+(δj −µj)2,
+not a single-coordinate square or the coordinate-averaged loss R/d. Here δ ∈Rd is an estimator
+and ∥v∥2
+2 = P
+j v2
+j . The scalar-looking MSE in the question needs this vector interpretation to
+agree with the code.
+• Shrinkage. Write ¯X = n−1 P
+i Xi. Then ¯X ∼Nd(µ, Id/n), and
+δ+( ¯X) = max
+
+1 −d −2
+n∥¯X∥2
+2
+, 0
+
+¯X.
+Id is the d×d identity. The positive part prevents the multiplicative factor becoming negative
+and reversing the estimated vector. Define the estimate at ¯X = 0 by continuity (zero); division
+by zero in an implementation needs a guard even though this event has probability zero in the
+continuous model.
+• d = 2. The numerator d −2 = 0, so both estimators agree almost surely. The sample mean
+has total MSE d/n = 0.4 for every mean.
+• d = 5.
+The mean has total MSE d/n = 1.
+Positive-part James–Stein has smaller total
+squared-error risk for every fixed µ ∈Rd when d ≥3, with substantial shrinkage near zero and
+diminishing gains far from zero. This is a model-specific dominance result, not a guarantee
+that every sample or every coordinate improves.
+• Pointwise Monte Carlo uncertainty. For estimator k, calculate trial losses Ls,k = ∥ˆµs,k −
+µ∥2
+2 and
+bRk = 1
+S
+S
+X
+s=1
+Ls,k,
+s2
+L,k =
+1
+S −1
+S
+X
+s=1
+(Ls,k −bRk)2,
+c
+SE( bRk) = sL,k
+√
+S
+.
+Approximate pointwise 95% Monte Carlo intervals are bRk ± 1.96sL,k/
+√
+S.
+They describe
+simulation uncertainty about risk, not uncertainty about an individual estimated mean or a
+simultaneous confidence band over all grid points.
+– The supplied code instead pools estimator entries in np.std(estimates[:,0]) and np.std
+(estimates[:,1]). These are not standard deviations of trial losses, so the plotted bands
+are not valid standard-error bands for estimated MSE. This error is retained in the supplied
+code and corrected only in the independent verification.
+24
+
+Machine Learning
+Study notes
+• Extra Bonus. Fix an unequal mean vector before generating the S samples; subtract that
+vector coordinatewise rather than drawing a new mean per trial. This tests risk at that fixed
+vector. A finite Monte Carlo grid cannot prove uniform dominance; the James–Stein theorem
+establishes it under the stated Gaussian model and total squared loss. No separate unequal-
+mean implementation or interpretation is supplied in the oﬀicial answer; the independent
+checks include this case.
+• Gauss–Markov scope. The mean is optimal among the relevant linear unbiased estimators;
+James–Stein is biased and nonlinear, outside that comparison class. Thus lower MSE does not
+contradict the theorem. Bias alone need not reduce MSE.
+• In plain language: estimating several means jointly allows a small systematic pull towards
+zero to reduce total noise enough to lower total squared error. At dimension two this particular
+pull disappears; at dimension five it can help even if the coordinates have different true means.
+Independent Monte Carlo practice — not an oﬀicial solution
+Independent practice: n=5, d=2, S=10000
+Risk +/- 1.96 MCSE (SD of trial squared losses / sqrt(S))
+0
+0.2
+0.4
+-3
+-2
+-1
+0
+1
+2
+3
+True common mean mu
+Blue: mean; orange dashed: JS+
+Independent practice: n=5, d=5, S=10000
+Risk +/- 1.96 MCSE (SD of trial squared losses / sqrt(S))
+0
+0.25
+0.5
+0.75
+1
+-3
+-2
+-1
+0
+1
+2
+3
+True common mean mu
+Blue: mean; orange dashed: JS+
+An independently authored standard-library simulation uses seed 20261106, S = 10000 replica-
+tions per setting, n = 5, and 25 equally spaced common means in [−3, 3]. It draws sample means
+25
+
+Machine Learning
+Study notes
+directly from their exact Nd(µ, Id/n) distribution, rather than executing the supplied code. The
+translucent bands use the standard deviation of trial squared losses, divided by
+√
+S.
+Setting
+Mean MSE
+James–Stein MSE
+d = 2, µ = 0
+0.405640
+0.405640
+d = 5, µ = 0
+1.012453
+0.286128
+d = 5, µ = 3
+0.995852
+0.988678
+d = 5, fixed unequal means
+0.996026
+0.975790
+The unequal vector is fixed at (−2.4, −1.1, 0.3, 1.5, 2.8) for all replications. Its estimated paired
+risk improvement is 0.020236, with Monte Carlo standard error 0.001282. The two risks coincide
+at d = 2; at d = 5 the improvement is much larger near zero than at µ = 3.
+These finite
+experiments illustrate, but do not prove, the dominance theorem.
+2.1.5
+Poll practice — reading array operations and risk plots
+Supplied poll code context — native transcription, not executed.
+1
+import numpy as np
+2
+import matplotlib.pyplot as plt
+3
+import seaborn as sns
+# for colorblind palette
+4
+palette = sns.color_palette(["#0072B2", "#E69F00"])
+5
+6
+D = [2, 5]
+7
+n = 5
+8
+S = 10000
+9
+10
+11
+def MC(d, n, mu):
+12
+draws = np.random.normal(mu, 1, (n, d))
+13
+avg
+= np.mean(draws, axis=0)
+14
+JS
+= max(1 - (d - 2) / (n*sum(avg**2)), 0)*avg
+15
+return avg, JS
+16
+17
+18
+n_grid = 100
+19
+Mu = np.linspace(-3, 3, n_grid)
+20
+avg_err = [0.0] * len(Mu)
+21
+JS_err
+= [0.0] * len(Mu)
+22
+avg_std = [0.0] * len(Mu)
+23
+JS_std
+= [0.0] * len(Mu)
+24
+25
+for d in D:
+26
+for m in range(n_grid):
+27
+estimates = np.array([MC(d, n, Mu[m]) for _ in range(S)])
+28
+avg_err[m] = np.mean(np.sum((estimates[:, 0]-Mu[m])**2, axis=1))
+29
+JS_err[m]
+= np.mean(np.sum((estimates[:, 1]-Mu[m])**2, axis=1))
+30
+avg_std[m] = np.std(estimates[:, 0])
+31
+JS_std[m]
+= np.std(estimates[:, 1])
+Poll 1
+Question. What is the dimension of draws, on line 12? And how are draws distributed?
+A. A d x n array of independent draws from N(mu,1)
+B. A n x d array of independent from N(mu,1) where 1 is the variance
+C. A n x d array of independent draws from N(mu,1) where 1 is the standard deviation
+D. A one-dimensional araay of nd draws from N(mu,1), reshaped when calculating the mean
+26
+
+Machine Learning
+Study notes
+Worked practice answer — not an oﬀicial solution. Option C describes the NumPy
+parameter correctly; option B is also numerically true here.
+The array has shape
+(n, d), with n rows of observations and d coordinates. NumPy’s second argument is the standard
+deviation, not the variance. Since it is 1, the variance is also 12 = 1: the displayed B and C
+cannot be separated by their numerical distributions in this example. Entries are independent
+N(µ, 1) when the scalar mean is broadcast to all coordinates. A vector mean can instead specify
+different coordinate means. Options A and D misdescribe the returned array shape.
+Poll 2
+Question. On line 13, what does axis=0 mean?
+A. Average the entries within each row, returning an array of length n
+B. Average all nd entries, returning a single scalar.
+C. Average down the rows separately for each column, returning an array of length d
+D. Average across the columns separately for each row, returning an array of length d
+Worked practice answer — not an oﬀicial solution. Option C. Axis 0 is the observa-
+tion (row) axis, so averaging it collapses n rows while retaining d columns: ¯Xj = n−1 Pn
+i=1 Xij.
+The result has shape (d, ), not (n, ) or a scalar. Averaging along axis 1 would instead give one
+value per row, of length n; this also explains why option D’s stated length is wrong.
+Poll 3
+Question. On line 14, write out the formula for JS.
+A. ˆµJS = max
+
+1 −
+d−2
+n∥¯
+X∥2 , 0
+
+¯X
+B. ˆµJS = max
+
+1 −d−2
+∥¯
+X∥2 , 0
+
+¯X
+C. ˆµJS = max
+
+1 −n(d−2)
+∥¯
+X∥2 , 0
+
+¯X
+D. ˆµJS = max
+
+1 −
+d−2
+n∥¯
+X∥, 0
+
+¯X
+Worked practice answer — not an oﬀicial solution. Option A. With ¯X the sample-
+mean vector and ∥¯X∥2 = Pd
+j=1 ¯X2
+j , the formula is
+ˆµJS = max
+
+1 −d −2
+n∥¯X∥2 , 0
+
+¯X.
+Option B omits n, C multiplies by n instead of dividing by it, and D omits the square on the
+norm. At the zero vector, define the estimator to be zero rather than evaluating the quotient.
+The independently checked example d = 5, n = 5, ¯X = (1, 2, 0, 0, 0) has factor 1 −3/25 = 0.88.
+Poll 4
+Question. Explain what the function defined from lines 11-15 is trying to accomplish.
+A. Generate n observations and calculate a single scalar estimate of the common mean using the
+sample median.
+B. Generate n observations for each coordinate, calculate the sample-mean vector and its James–
+Stein shrinkage estimate, and return both.
+C. Generate d observations, estimate the variance of each coordinate, and return the two variance
+estimates
+D. . Generate n independent mean vectors and average their James–Stein estimates to obtain a
+single improved estimate.
+Worked practice answer — not an oﬀicial solution. Option B. One call generates
+an (n, d) sample, computes its ordinary mean vector and its positive-part James–Stein shrinkage
+vector, and returns the pair. It produces one Monte Carlo replication, not the average over S
+replications. Both returned arrays have shape (d, ).
+27
+
+Machine Learning
+Study notes
+Poll 5
+Question. What does Mu contain, and what is the dimension of Mu?
+A. A 100 x 1 column vector of randomly sampled means.
+B. A 100x100 matrix containing every pair of possible means.
+C. A one-dimensional array of 100 equally spaced values from [-3,3]
+D. A one-dimensional array of 99 equally spaced values from (-3,3)
+Worked practice answer — not an oﬀicial solution. Option C. np.linspace(-3,3,1
+00) returns a one-dimensional array of shape (100, ), containing both endpoints and 100 equally
+spaced values. Its spacing is 6/99; it is not a (100, 1) column matrix and is not randomly sampled.
+Poll 6
+Question. Describe the object defined on line 20.
+A. A NumPy array of 100 simulated squared errors, initially equal to zero.
+B. A Python list of 100 floating-point zeros, intended to store the estimated risks across the
+values of Mu.
+C. A Python list of 10,000 zeros, one for each Monte Carlo simulation
+D. A scalar equal to zero that is expanded automatically when an error is calculated.
+Worked practice answer — not an oﬀicial solution. Option B. Poll line 20 defines
+avg_err = [0.0] * len(Mu): a Python list of 100 floating-point zeros. The loop replaces entry
+m with the estimated sample-mean risk at Mu[m]. It is neither a NumPy array nor one element
+per Monte Carlo trial.
+Poll 7
+Question.
+What is the dimension of estimates( on line 27)?
+What does estimates
+contain?
+A. Shape (S, d, 2): each trial contains d coordinates and two estimates per coordinate.
+B. Shape (S, 2): each trial contains the scalar average of each estimator.
+C. Shape (S, 2, d): each trial stores the ordinary sample-mean vector and the James–Stein
+vector.
+D. Shape (2, S, d): all sample-mean vectors are stored first, followed by all James–Stein vectors.
+Worked practice answer — not an oﬀicial solution. Option C. The shape is (S, 2, d):
+trial index first, estimator index second (0 for the sample mean, 1 for James–Stein), coordinate
+last. Each of the S function calls returns two length-d vectors; converting the list to a NumPy
+array introduces the outer trial axis.
+Poll 8
+Question. What does estimates [:,0], on line 28 and estimates[:,1], on line 29 select?
+A. The first coordinate of every sample-mean vector and the first coordinate of every James–Stein
+vector, respectively.
+B. All coordinates of the sample-mean estimates and all coordinates of the James–Stein estimates
+across the S trials, respectively.
+C. The first and second Monte Carlo trials, including both estimators, respectively.
+D. The first and second dimensions of the true mean vector, respectively
+Worked practice answer — not an oﬀicial solution. Option B. estimates[:, 0]
+selects all S sample-mean vectors and estimates[:, 1] all S James–Stein vectors. Each selection
+has shape (S, d); the coordinate axis is retained, not reduced to its first entry.
+Poll 9
+Question. Describe briefly the contents of estimates[:,0] - Mu[m].
+A. The scalar error for each trial, obtained by subtracting the true mean from the average across
+coordinates.
+B. An (S, d) array of estimation errors, with the scalar Mu[m] subtracted from every coordinate
+in every trial through broadcasting.
+28
+
+Machine Learning
+Study notes
+C. An (S, d) array in which the true mean is subtracted only from the first coordinate of each
+estimate.
+D. A one-dimensional array of length d, containing the average error across all Monte Carlo
+trials.
+Worked practice answer — not an oﬀicial solution. Option B. The result is an (S, d)
+error array with entries ˆµmean
+s,j
+−µ. NumPy broadcasts the scalar Mu[m] to every coordinate in
+every trial. This is correct because this experiment sets all true coordinate means equal; unequal
+means require subtracting the length-d vector instead.
+Poll 10
+Question.
+What does np.sum(estimates[:,0]-Mu[m]**2,axis=1) return, hence what
+does line 28 do?
+A. The sum of the signed coordinate errors for each trial, averaged across all S trials.
+B. The average squared error of each coordinate, returned as a vector of length d.
+C. The average squared Euclidean error across the S trials, calculated by squaring each coordinate
+error, summing across coordinates, and averaging a
+D. The squared difference between the average estimated vector and the true mean, summed
+across coordinates.
+Worked practice answer — not an oﬀicial solution. For the literal expression in
+the question, none of the options is exactly correct. Python computes Mu[m]**2 first,
+then subtracts that square from each estimator entry, and sums over coordinates. The returned
+shape is (S, ), with entry
+d
+X
+j=1
+ˆµmean
+s,j
+−dµ2,
+which is not squared error. In contrast, the actual poll code on line 28 is
+avg_err[m] = np.mean(np.sum((estimates[:, 0]-Mu[m])**2, axis=1))
+The inner sum now gives one squared Euclidean loss per trial; the outer mean averages those S
+losses. Option C is the intended description of that actual code, although its displayed
+wording ends with the truncated text “averaging a”. Parentheses determine whether the error, or
+only the true mean, is squared.
+Poll 11
+Question. What does line 30 do?
+A. A vector of length d containing the standard deviation across the \(S\) trials for each co-
+ordinate.
+B. The standard deviation of the squared Euclidean errors across the S trials.
+C. The standard deviation of the first coordinate across the S trials only.
+D. A single scalar standard deviation calculated over all entries of the (S, d) array, rather than
+separately for each coordinate or trial.
+Worked practice answer — not an oﬀicial solution. Option D. np.std(estimates[:
+,0]) has no axis argument, so it calculates a single population-style standard deviation (ddof = 0)
+over all Sd estimator entries. It does not calculate standard deviations coordinatewise or the
+standard deviation of squared-error losses.
+Consequently it cannot justify the later bands as
+Monte Carlo confidence intervals for MSE.
+Poll source page 12 — plotting-code continuation
+No question or answer choices are
+displayed on this page. The supplied continuation, with original panel line numbers, is:
+34
+plt.plot(Mu, avg_err, color = palette[0], label = "Average")
+35
+plt.plot(Mu, JS_err, color = palette[1], label = "Weird Estimator", linestyle='--')
+29
+
+Machine Learning
+Study notes
+36
+plt.fill_between(Mu, np.array(avg_err) - 1.96*np.array(avg_std)/np.sqrt(S),
+np.array(avg_err) + 1.96*np.array(avg_std)/np.sqrt(S), color=palette[0],
+alpha=0.1)
+,→
+,→
+37
+plt.fill_between(Mu, np.array(JS_err) -
+1.96*np.array(JS_std)/np.sqrt(S),
+np.array(JS_err) + 1.96*np.array(JS_std)/np.sqrt(S), color=palette[1],
+alpha=0.1)
+,→
+,→
+38
+plt.title("Monte Carlo Study of Two Estimators")
+39
+plt.xlabel(r'True Mean $\mu$')
+40
+plt.ylabel("Estimated Mean-Squared Error")
+41
+plt.legend()
+42
+plt.show()
+Poll 13
+Question. In the plot, what do the solid blue line and dashed orange line represent?
+A. The true mean and the estimated mean
+B. The estimated mean-squared errors of two different estimators.
+C. The upper and lower bounds of one confidence interval.
+D. The results of two different sample sizes
+Worked practice answer — not an oﬀicial solution. Option B. The solid blue line is
+the estimated total squared-error risk of the ordinary sample mean; the dashed orange line is the
+estimated total squared-error risk of the positive-part James–Stein estimator. Each horizontal
+position fixes a true common mean. The curves do not plot the true or estimated mean itself,
+and the two colours do not denote two sample sizes.
+30
+
+Machine Learning
+Study notes
+Poll 14
+Question. What do the translucent blue and orange bands around the lines represent?
+The displayed answer area has three blank slots; no option text is supplied.
+Worked practice answer — not an oﬀicial solution. They are the bands drawn
+by the supplied code around the two estimated MSE curves. For each estimator the
+endpoints are
+bR(µ) ± 1.96 sentries(µ)
+√
+S
+,
+where sentries is the pooled standard deviation of estimator entries. They appear intended as
+approximate pointwise 95% Monte Carlo intervals, but are not justified MSE intervals: the
+appropriate standard deviation is that of the S trial squared-error losses. Replace the uncertainty
+calculation in an independent implementation, not in the supplied transcription. They are not
+prediction intervals for future observations and are not simultaneous confidence bands over µ.
+31
+
+Machine Learning
+Study notes
+Poll 15
+Question. What does the width of a shaded band at a particular value of mu depend
+on in this plot?
+A. Only the value of the true mean mu
+B. Only the colour assigned to the estimator
+C. The corresponding estimated standard deviation and the number of simulations S through
+the plotted formula.
+D. The number of labels in the legend
+Worked practice answer — not an oﬀicial solution. Option C. For the formula actually
+plotted, half-width is 1.96 sentries(µ)/
+√
+S and full width is 3.92 sentries(µ)/
+√
+S. At fixed estimated
+standard deviation, quadrupling S halves the width. The mean can affect the estimated standard
+deviation indirectly; colour and legend length cannot. Because the supplied standard deviation
+is calculated from estimator entries, this width is not a valid MSE standard error.
+32

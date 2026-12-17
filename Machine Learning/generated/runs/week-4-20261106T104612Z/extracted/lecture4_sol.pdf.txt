@@ -1,0 +1,1246 @@
+=== PHYSICAL PDF PAGE 1 ===
+Optimization
+Machine Learning EFDS 2026
+Lecture 4
+
+
+=== PHYSICAL PDF PAGE 2 ===
+–
+Lecture Plan
+Week
+Topic
+Week 1
+Introduction to module & ML
+Week 2
+Supervised Learning I
+Week 3
+Supervised Learning II
+Week 4
+Optimization
+Week 5
+Regularized Regression
+Week 6
+Post-Selection Inference & Double Machine Learning
+Week 7
+Neural Networks I
+Week 8
+Neural Networks II
+Week 9
+Unsupervised Learning & Reinforcement Learning
+Week 10
+Revision & Mock exam
+The revision & mock exam session may be scheduled as an 11th session if the lecture is slower than
+expected.
+2 / 53
+
+
+=== PHYSICAL PDF PAGE 3 ===
+–
+Outline
+Optimization Basics
+Canonical Optimization Problem
+Global vs Local Minimizer and Minima
+Unconstrained Optimization
+Grid Search
+Gradient Descent
+Newton-Raphson
+Constrained Optimization
+Convex Optimization
+Duality
+3 / 53
+
+
+=== PHYSICAL PDF PAGE 4 ===
+–
+Optimization and Machine Learning
+G So far, you have seen k-nearest neighbors.
+G k-NN is wonderfully simple: It is easy to understand and allows us to illustrate the
+overfitting-underfitting and bias-variance trade-off.
+G k-NN is also treacherously simple: It does not involve optimization other than finding the k
+datapoint(s) with the smallest distance. This can be done by sorting.
+G Almost all other interesting ML methods require optimization to choose certain parameters.
+G One example was OLS in econometrics
+min
+β∈Rd
+1
+n
+n
+X
+i=1
+(yi −x′
+iβ)2.
+G While OLS requires optimization, you could solve the optimization problem by hand.
+G Many ML optimization problems cannot be solved by hand. Instead: optimization algorithms.
+G Today, you will learn the fundamental optimization algorithms used in Machine Learning.
+4 / 53
+
+
+=== PHYSICAL PDF PAGE 5 ===
+Notes
+
+
+=== PHYSICAL PDF PAGE 6 ===
+Optimization Basics –
+Outline
+Optimization Basics
+Canonical Optimization Problem
+Global vs Local Minimizer and Minima
+Unconstrained Optimization
+Grid Search
+Gradient Descent
+Newton-Raphson
+Constrained Optimization
+Convex Optimization
+Duality
+5 / 53
+
+
+=== PHYSICAL PDF PAGE 7 ===
+Optimization Basics – Canonical Optimization Problem
+Canonical Optimization Problem
+G Any optimization problem can be written in a particular form, called the canonical form.
+G The canonical optimization problem is
+inf
+x∈Rd f0(x)
+subject to
+fj(x) ≤0 for j = 1, . . . , m.
+where
+G 1 ≤d ∈N is the dimension over which we optimize.
+G m ∈N is the number of constraints.
+G f0 : Rd →R is the objective function.
+G f1, . . . , fm : Rd →R are the constraint functions.
+G x ∈Rd is called feasible if fj(x) ≤0 for j = 1, . . . , m.
+G F = {x | fj(x) ≤0 for j = 1, . . . , m} is the feasible set, allowing us to write the canonical
+optimization problem more compactly as
+inf
+x∈F f0(x).
+6 / 53
+
+
+=== PHYSICAL PDF PAGE 8 ===
+Optimization Basics – Canonical Optimization Problem
+Canonical Optimization Problem: Illustration
+G Consider f0(x) = 1
+4(x −4)2.
+G Consider F = [1, 2].
+G We need m = 2 constraint functions.
+G f1(x) = 1 −x ensures that x is at least 1.
+G f2(x) = x −2 ensures that x is at most 2.
+F
+0
+1
+2
+3
+4
+5
+x
+f(x)
+7 / 53
+
+
+=== PHYSICAL PDF PAGE 9 ===
+Optimization Basics – Canonical Optimization Problem
+How do you know you know?
+Public Domain
+
+
+=== PHYSICAL PDF PAGE 10 ===
+Optimization Basics – Canonical Optimization Problem
+Practice: Canonical Optimization Problem
+Consider a consumer’s utility optimization problem.
+G There are two goods, x1 and x2.
+G The consumer’s utility function is u(x1, x2) = √x1x2.
+G The prices are p1 and p2, respectively.
+G Suppose the consumer has a budget B which can be used to buy, but not sell products.
+To practice canonical optimization problems,
+1. formulate the consumer’s utility maximization problem, and
+2. bring the consumer’s utility maximization problem into canonical form.
+8 / 53
+
+
+=== PHYSICAL PDF PAGE 11 ===
+Optimization Basics – Canonical Optimization Problem
+Solution: Canonical Optimization Problem
+1. The consumer’s utility maximization problem is
+max
+x1,x2
+√x1x2
+subject to
+p1x1 + p2x2 ≤B,
+x1 ≥0,
+x2 ≥0.
+The constraints x1, x2 ≥0 encode that the consumer can buy, but not sell.
+2. Maximizing u is the same as minimizing −u. Moving everything to the left-hand side of “≤0” gives
+inf
+x∈R2 −√x1x2
+|
+{z
+}
+=f0(x)
+subject to
+
+
+
+
+
+f1(x) = p1x1 + p2x2 −B ≤0,
+f2(x) = −x1 ≤0,
+f3(x) = −x2 ≤0.
+So d = 2 and m = 3. The optimal value of the original problem is −f∗.
+9 / 53
+
+
+=== PHYSICAL PDF PAGE 12 ===
+Optimization Basics – Canonical Optimization Problem
+Now you know!
+Public Domain
+
+
+=== PHYSICAL PDF PAGE 13 ===
+Notes
+
+
+=== PHYSICAL PDF PAGE 14 ===
+Optimization Basics – Global vs Local Minimizer and Minima
+Global and Local Minima: Definition
+G The (global) minimum or (globally) optimal value is f∗:= inf{f0(x)|x ∈F}.
+G x ∈Rd is a (global) minimizer or (globally) optimal if
+1. x ∈F,
+2. f0(x) = f∗.
+G X∗= {x ∈Rd|x is optimal} is the set of all (global) optimizers. When we write x∗, we mean any
+x∗∈X∗.
+G ˜x ∈Rd is a local minimum or locally optimal if ∃ε > 0 such that ˜x is optimal for the problem
+inf
+x∈F f0(x)
+subject to
+∥x −˜x∥2
+2 =
+d
+X
+i=1
+(xi −˜xi)2 ≤ε.
+G In this case, f0(˜x) is called a (local) minimum or (locally) optimal value.
+G Any global minimum is a local minimum. Not every local minimum is a global minimum.
+10 / 53
+
+
+=== PHYSICAL PDF PAGE 15 ===
+Optimization Basics – Global vs Local Minimizer and Minima
+Global and Local Minima: Illustration in an Unconstrained Problem
+Global Minimizer
+Local Minimizer
+Global Minimum
+Local Minimum
+x
+f(x)
+11 / 53
+
+
+=== PHYSICAL PDF PAGE 16 ===
+Notes
+
+
+=== PHYSICAL PDF PAGE 17 ===
+Unconstrained Optimization –
+Outline
+Optimization Basics
+Canonical Optimization Problem
+Global vs Local Minimizer and Minima
+Unconstrained Optimization
+Grid Search
+Gradient Descent
+Newton-Raphson
+Constrained Optimization
+Convex Optimization
+Duality
+12 / 53
+
+
+=== PHYSICAL PDF PAGE 18 ===
+Unconstrained Optimization –
+Setup & Solution Methods
+G Solution methods are classified by the degree of derivatives they use
+G 0th-order methods use just 0th-order derivatives (function evaluation)
+G Grid Search
+G 1st-order methods use 0th and 1st derivatives
+G gradient descent, not examinable: Momentum, Nesterov Momentum, AdaGrad, RMSProp, Adam (DL 8.3 &
+8.5)
+G 2nd-order methods use 0th, 1st, and 2nd derivative
+G Newton-Raphson
+G Higher order solution methods need much fewer steps for the same accuracy, but
+G Not every function can be differentiated to any degree.
+G The cost of evaluating derivatives is exponential in the order
+G evaluation:
+d0 function evaluations from Rd to R
+G gradient:
+d1 function evaluations from Rd to R
+G Hessian:
+∼1
+2 d2 function evaluations from Rd to R
+G A gradient of a neural network with a million parameters
+G has a 1-million-dimensional gradient, and a
+G Hessian with 500-thousand million - for a single parameter update!
+13 / 53
+
+
+=== PHYSICAL PDF PAGE 19 ===
+Notes
+
+
+=== PHYSICAL PDF PAGE 20 ===
+Unconstrained Optimization – Grid Search
+0th-order methods: Grid Search
+G Try many x’s in F, either choosing them on a grid or randomly.
+G Choose the one which minimizes the objective.
+G A finer grid gets us closer to the optimum, but costs more function evaluations. (Appendix: how
+close we get for a given grid size.)
+G Grid search works well in low dimensions. In higher dimensions, the curse of dimensionality applies:
+The number of grid points is exponential in d. It’s usually feasible to do this in 2 or 3, perhaps 4
+dimensions to satisfactory precision. But in ML, we often have many parameters.
+Figure 5.9 of the “Deep Learning” book.
+There are more sophisticated 0th-order methods (simulated annealing).
+But grid search is by far the most common one.
+14 / 53
+
+
+=== PHYSICAL PDF PAGE 21 ===
+Unconstrained Optimization – Grid Search
+Grid Search: Illustration
+xG
+1
+x∗xG
+2
+xG
+3
+xG
+4
+xG
+5
+xG
+6
+xG
+7
+x
+f(x)
+15 / 53
+
+
+=== PHYSICAL PDF PAGE 22 ===
+Unconstrained Optimization – Grid Search
+How do you know you know?
+Public Domain
+
+
+=== PHYSICAL PDF PAGE 23 ===
+Unconstrained Optimization – Grid Search
+Practice: Grid Search
+Consider the objective function f0(x) = x3 −4x2 + x.
+G Consider the grid -2,-1,0,1,2.
+G Evaluate f0 on these grid points.
+G Which grid point minimizes f0?
+16 / 53
+
+
+=== PHYSICAL PDF PAGE 24 ===
+Unconstrained Optimization – Grid Search
+Solution: Grid Search
+G f0(−2) = −8 −16 −2 = −26
+G f0(−1) = −1 −4 −1 = −6
+G f0(0) = 0
+G f0(1) = 1 −4 + 1 = −2
+G f0(2) = 8 −16 + 2 = −6.
+G The best grid point is x = −2 with f0(−2) = −26.
+G In fact, x = −2 is also the true minimizer of f0 on [−2, 2], so here grid search finds the exact
+answer. In general, the best grid point is only close to the optimum.
+17 / 53
+
+
+=== PHYSICAL PDF PAGE 25 ===
+Unconstrained Optimization – Grid Search
+Now you know!
+Public Domain
+
+
+=== PHYSICAL PDF PAGE 26 ===
+Notes
+
+
+=== PHYSICAL PDF PAGE 27 ===
+Unconstrained Optimization – Gradient Descent
+1st order methods: Locally Linear Approximation
+G At any local optimum ˜x, ∇f0(˜x) = 0 ∈Rd.
+G From a Taylor expansion of 1st order (the tangent) we see for x close to x0 that
+f0(x) = f0(x0) + ∇f0(x0)(x −x0) + r(x −x0)
+where limx→x0
+r(x−x0)
+||x−x0|| = 0.
+f0(x) = log(x)
+f0(1) + f′
+0(1)(x −1)
+(1, 0)
+r(x −1)
+x
+y
+18 / 53
+
+
+=== PHYSICAL PDF PAGE 28 ===
+Unconstrained Optimization – Gradient Descent
+1st order methods: Gradient Descent
+DL 4.3
+G From a Taylor expansion of 1st order (the tangent) we see for x close to x0 that
+f0(x) = f0(x0) + ∇f0(x0)(x −x0) + r(x −x0)
+where limx→x0
+r(x−x0)
+||x−x0|| = 0.
+G The gradient points in the direction of steepest ascent (Cauchy-Schwarz inequality). If x must be
+within δ > 0 of x0, then
+x∗= x0 +
+δ
+||∇f0(x0)||∇f0(x0)
+maximizes the tangent of f
+x∗= x0 −
+δ
+||∇f0(x0)||∇f0(x0)
+minimizes the tangent of f
+G The idea of gradient descent is to “walk” in the direction of steepest descent.
+The steps should not be “too large” so that the rest term r(x −x0) is small.Gradient Descent
+1. Start at x0. Choose step size/learning rate schedule (αi)i.
+2. xi+1 = xi −αi∇xf0(xi).
+19 / 53
+
+
+=== PHYSICAL PDF PAGE 29 ===
+Unconstrained Optimization – Gradient Descent
+Gradient Descent: Illustration
+Public Domain
+20 / 53
+
+
+=== PHYSICAL PDF PAGE 30 ===
+Unconstrained Optimization – Gradient Descent
+Step Size/Learning Rate
+G There is a trade-off when choosing (αi).
+G A smaller αi is more likely to get objective function decrease in step i because xi+1 is closer to xi and
+thus r(xi+1 −xi) is smaller.
+G Too small (αi)i means that we move very slowly towards a stationary point.
+G Common step size rules
+G Constant step size αi = α = 0.01.
+G Diminishing step size ∑
+i=1
+αi = ∞, ∑
+i=1
+α2
+i < ∞has good theoretical guarantees.
+G Exact line search αi = arg minα≥0 f0(xi −α∇xf0(xi)) is rarely used because nobody has time to solve for
+α.
+G backtracking line search
+G start with a “large” step size
+G decrease until there is a decline in the objective
+G not examinable: Armijo-Goldstein rule is feasible and has good theoretical properties.
+G Often, the gradient is normalized (divided by its norm) so that it is impossible for GD to make a
+“big leap” which often tend to overshoot.
+G In ML, typically a combination of constant and diminishing step sizes is used.
+21 / 53
+
+
+=== PHYSICAL PDF PAGE 31 ===
+Unconstrained Optimization – Gradient Descent
+How do you know you know?
+Public Domain
+
+
+=== PHYSICAL PDF PAGE 32 ===
+Unconstrained Optimization – Gradient Descent
+Practice: Gradient Descent
+Consider the objective function f0(x) = x3 −4x2 + x.
+G Start at x0 = 1.
+G Use decreasing step size si = 1/(6i + 2).
+G Evaluate the function at x0.
+G Evaluate the derivative at x0.
+G Take a GD step to compute x1.
+G Evaluate the function at x1.
+G Evaluate the derivative at x1.
+G Take a GD step to compute x2.
+G Evaluate the function at x2.
+22 / 53
+
+
+=== PHYSICAL PDF PAGE 33 ===
+Unconstrained Optimization – Gradient Descent
+Solution: Gradient Descent
+G The derivative is f′
+0(x) = 3x2 −8x + 1. The step sizes are s0 = 1/2 and s1 = 1/8.
+G f0(x0) = f0(1) = −2 and f′
+0(x0) = −4.
+G x1 = x0 −s0f′
+0(x0) = 1 −1
+2 · (−4) = 3.
+G f0(3) = 27 −36 + 3 = −6 and f′
+0(x1) = 27 −24 + 1 = 4.
+G x2 = x1 −s1f′
+0(x1) = 3 −1
+8 · 4 = 2.5.
+G f0(x2) = 125
+8 −4 · 25
+4 + 5
+2 = −55
+8 = −6.875.
+G The step sizes happen to be small enough that the objective decreases in every step, even though
+the first step jumps past the minimizer.
+G f′
+0(x) = 3x2 −8x + 1 = 0 ⇔x = 8±√64−12
+6
+= 8±
+√
+52
+6
+. Since f′′
+0(x) = 6x −8,
+x = 8+
+√
+52
+6
+≈2.54 is a local minimizer (f′′
+0 > 0) and x = 8−
+√
+52
+6
+≈0.13 is a local maximizer
+(f′′
+0 < 0).
+G The local minimizer is not a global minimizer: f0(x) →−∞as x →−∞, so f0 is unbounded below
+and has no global minimizer.
+23 / 53
+
+
+=== PHYSICAL PDF PAGE 34 ===
+Unconstrained Optimization – Gradient Descent
+Solution: Gradient Descent (Illustration)
+1
+2
+3
+4
+−6
+−4
+−2
+2
+4
+f0(x) = x3 −4x2 + x
+(x0, f0(x0)) = (1, −2)
+(x1, f0(x1)) = (3, −6)
+(x2, f0(x2)) = (2.5, −6.875)
+x
+f0(x)
+24 / 53
+
+
+=== PHYSICAL PDF PAGE 35 ===
+Unconstrained Optimization – Gradient Descent
+Solution: Gradient Descent (Local vs Global)
+Zooming out shows that GD found a local minimizer, but not a global one: f0 keeps decreasing to the
+left.
+−3
+−2
+−1
+1
+2
+3
+4
+5
+−60
+−40
+−20
+20
+local minimizer x = 8+
+√
+52
+6
+≈2.54
+with f0(x) ≈−6.88 (dashed line)
+f0(x) →−∞as x →−∞
+x
+f0(x)
+25 / 53
+
+
+=== PHYSICAL PDF PAGE 36 ===
+Unconstrained Optimization – Gradient Descent
+Now you know!
+Public Domain
+
+
+=== PHYSICAL PDF PAGE 37 ===
+Notes
+
+
+=== PHYSICAL PDF PAGE 38 ===
+Unconstrained Optimization – Newton-Raphson
+2nd order methods: Newton-Raphson
+DL 4.3.1
+G At a local optimum ˜x, ∇f0(˜x) = 0.
+G Hence one might have the idea to start at some x0 and then, for i = 0, 1, 2, . . .
+1. Approximate ∇f0 with tangent: ∇f0(x) = ∇f0(xi) + H(xi)(x −xi) + r(x −xi).
+2. Choose xi+1 which sets tangent to 0, i.e. solves 0 = ∇f0(xi) + H(xi)(xi+1 −xi). That’s
+xi+1 = xi −(H(xi))−1∇f0(xi)
+G Newton-Raphson (or Newton’s method) has quadratic convergence, i.e. if ||xi −x∗|| = 0.01, then,
+roughly speaking, ||xi+1 −x∗|| = 0.012. This is much faster than gradient descent which only has
+linear convergence.
+G Newton-Raphson also gives us a benchmark on what optimal step sizes might look like: The
+optimal step size schedule is not a common constant per update but a matrix per update.
+26 / 53
+
+
+=== PHYSICAL PDF PAGE 39 ===
+Unconstrained Optimization – Newton-Raphson
+Newton-Raphson: Illustration
+Illustration of Newton-Raphson by Wikimedia user Hastati under CC-BY-SA-3.0. Here, we are looking for the root of the black function which we should think of as ∇f0(x). After just three steps, we are remarkably close to the true root.
+27 / 53
+
+
+=== PHYSICAL PDF PAGE 40 ===
+Unconstrained Optimization – Newton-Raphson
+How do you know you know?
+Public Domain
+
+
+=== PHYSICAL PDF PAGE 41 ===
+Unconstrained Optimization – Newton-Raphson
+Practice: Newton-Raphson
+Consider the objective function f0(x) = 3(x −4)2 + 2.
+G Start at x0 = 2.
+G Evaluate the function at x0.
+G Evaluate the derivative at x0.
+G Evaluate the second derivative at x0.
+G Take a NR step to compute x1.
+28 / 53
+
+
+=== PHYSICAL PDF PAGE 42 ===
+Unconstrained Optimization – Newton-Raphson
+Solution: Newton-Raphson
+G f0(x0) = f0(2) = 3 · (2 −4)2 + 2 = 14.
+G f′
+0(x) = 6(x −4), so f′
+0(x0) = −12.
+G f′′
+0(x) = 6, so f′′
+0(x0) = 6.
+G x1 = x0 −f′
+0(x0)
+f′′
+0(x0) = 2 −−12
+6
+= 4.
+G At x1 = 4, f′
+0(4) = 0 and f0(4) = 2. Since f′′
+0 = 6 > 0, x1 = 4 is the global minimizer: NR found it
+in a single step.
+G This always happens for a quadratic objective: its second-order Taylor approximation is the function
+itself, so NR jumps straight to the minimizer. For other objectives, NR needs several steps, but
+converges very fast once it is close.
+29 / 53
+
+
+=== PHYSICAL PDF PAGE 43 ===
+Unconstrained Optimization – Newton-Raphson
+Now you know!
+Public Domain
+
+
+=== PHYSICAL PDF PAGE 44 ===
+Notes
+
+
+=== PHYSICAL PDF PAGE 45 ===
+Constrained Optimization –
+Outline
+Optimization Basics
+Canonical Optimization Problem
+Global vs Local Minimizer and Minima
+Unconstrained Optimization
+Grid Search
+Gradient Descent
+Newton-Raphson
+Constrained Optimization
+Convex Optimization
+Duality
+30 / 53
+
+
+=== PHYSICAL PDF PAGE 46 ===
+Notes
+
+
+=== PHYSICAL PDF PAGE 47 ===
+Constrained Optimization – Convex Optimization
+Convex Sets
+Definition
+S ⊂Rd is convex if for all x, y ∈S, λ ∈[0, 1],
+λx + (1 −λ)y ∈S.
+Convex Set
+x
+y
+All points on the line segment are in the set.
+Non-Convex Set (Donut)
+x
+y
+The line segment passes through a hole.
+31 / 53
+
+
+=== PHYSICAL PDF PAGE 48 ===
+Constrained Optimization – Convex Optimization
+Convex Functions
+Definition
+Let S ⊂Rd be a convex set. f : S →R is convex if for all x, y ∈S, λ ∈[0, 1],
+f(λx + (1 −λ)y) ≤λf(x) + (1 −λ)f(y).
+Convex Function
+f(x)
+f(y)
+x
+f(x)
+Non-Convex Function
+x
+f(x)
+Definition
+Let S ⊂Rd be a convex set. f : S →R is concave if −f is convex, i.e. for all x, y ∈S, λ ∈[0, 1],
+f(λx + (1 −λ)y) ≥λf(x) + (1 −λ)f(y).
+32 / 53
+
+
+=== PHYSICAL PDF PAGE 49 ===
+Constrained Optimization – Convex Optimization
+How do you know you know?
+Public Domain
+
+
+=== PHYSICAL PDF PAGE 50 ===
+Constrained Optimization – Convex Optimization
+Practice: Convex Sets and Functions
+G Are the following sets convex?
+G [−1, 3],
+G [−1, 0] ∪[1, 2],
+G {(x, y) ∈R2 | x2 + y2 ≤1}.
+G Are the following functions convex/concave?
+G f(x) = 3x −4 on R,
+G f(x) = x2 on R,
+G f(x) = sin(x) on R,
+G f(x) = exp(x) on R,
+G f(x) = √x on [0, ∞).
+G A twice differentiable function on an interval is convex if and only if its second derivative is
+non-negative.
+G A twice differentiable function on an interval is concave if and only if its second derivative is
+non-positive.
+33 / 53
+
+
+=== PHYSICAL PDF PAGE 51 ===
+Constrained Optimization – Convex Optimization
+Solution: Convex Sets and Functions
+G Sets:
+G [−1, 3] is convex: any point between two points of an interval is in the interval.
+G [−1, 0] ∪[1, 2] is not convex: 0 and 1 are in the set, but 1
+2 · 0 + 1
+2 · 1 = 1
+2 is not.
+G The unit disc is convex: if ∥a∥≤1 and ∥b∥≤1, then by the triangle inequality
+∥λa + (1 −λ)b∥≤λ∥a∥+ (1 −λ)∥b∥≤1.
+G Functions:
+G f(x) = 3x −4: f′′(x) = 0, so f is both convex and concave.
+G f(x) = x2: f′′(x) = 2 ≥0, so f is convex.
+G f(x) = sin(x): f′′(x) = −sin(x) changes sign, so f is neither convex nor concave.
+G f(x) = exp(x): f′′(x) = exp(x) ≥0, so f is convex.
+G f(x) = √x: f′′(x) = −1
+4x−3/2 ≤0 on (0, ∞), so f is concave (also on [0, ∞) by continuity).
+34 / 53
+
+
+=== PHYSICAL PDF PAGE 52 ===
+Constrained Optimization – Convex Optimization
+Now you know!
+Public Domain
+
+
+=== PHYSICAL PDF PAGE 53 ===
+Constrained Optimization – Convex Optimization
+Convex Problem
+Definition
+The optimization problem
+inf
+x∈Rd f0(x) subject to fj(x) ≤0 for j = 1, . . . , m
+is convex if f0, f1, . . . , fm are convex.
+Convex problems have 2 key properties.
+1. The feasible set of a convex problem is convex.
+2. Any local minimizer in a convex problem is a global minimizer. In particular, any local minimum in
+a convex problem is a global minimum.
+35 / 53
+
+
+=== PHYSICAL PDF PAGE 54 ===
+Constrained Optimization – Convex Optimization
+Global and Local Minima: Illustration in an Unconstrained Problem
+Global Minimizer
+Local Minimizer
+Global Minimum
+Local Minimum
+x
+f(x)
+36 / 53
+
+
+=== PHYSICAL PDF PAGE 55 ===
+Constrained Optimization – Convex Optimization
+Convex Function for d = 2: Local Min is Global Min
+Convex: f(x, y) = x2 + y2
+2
+4
+6
+8
+37 / 53
+
+
+=== PHYSICAL PDF PAGE 56 ===
+Constrained Optimization – Convex Optimization
+Non-Convex Function with Local and Global Min
+Nonconvex: f(x, y) = sin(x) cos(y) + 0.1(x2 + y2)
+0
+1
+2
+3
+38 / 53
+
+
+=== PHYSICAL PDF PAGE 57 ===
+Notes
+
+
+=== PHYSICAL PDF PAGE 58 ===
+Constrained Optimization – Duality
+Primal and Dual Problem, Dual Function
+DL 4.4
+G The original canonical optimization problem is called the primal problem.
+inf
+x∈Rd f0(x) subject to fj(x) ≤0 for j = 1, . . . , m
+G We have now seen optimization algorithms for unconstrained problem.
+G Can we use these unconstrained optimization algorithms for constrained problems?
+G Often, the answer is: Yes, with the Lagrangian L(x, λ) = f0(x) +
+m
+P
+j=1
+λjfj(x).
+G But what are these λs and where does L come from?
+G Note that the primal problem is equivalent to
+inf
+x∈Rd sup
+λ∈Rm
++
+f0(x) +
+m
+X
+j=1
+λjfj(x) = inf
+x∈Rd sup
+λ∈Rm
++
+L(x, λ).
+G The dual problem reverses the order of inf and sup sup
+λ∈Rm
++
+inf
+x∈Rd L(x, λ)
+|
+{z
+}
+=:g(λ), the dual function
+.
+39 / 53
+
+
+=== PHYSICAL PDF PAGE 59 ===
+Constrained Optimization – Duality
+How do you know you know?
+Public Domain
+
+
+=== PHYSICAL PDF PAGE 60 ===
+Constrained Optimization – Duality
+Practice: Dual Function
+Consider the primal problem
+min
+x∈R x2
+subject to 1 −x ≤0.
+1. Solve the primal problem.
+2. Compute the dual function.
+3. Solve the dual problem
+40 / 53
+
+
+=== PHYSICAL PDF PAGE 61 ===
+Constrained Optimization – Duality
+Solution: Dual Function
+1. The constraint is x ≥1 and x2 is increasing on [1, ∞). So x∗= 1 and f∗= 1.
+2. The Lagrangian is L(x, λ) = x2 + λ(1 −x). For fixed λ ≥0, it is a convex quadratic in x and
+minimized where ∂xL = 2x −λ = 0, i.e. at x = λ/2. Hence
+g(λ) = inf
+x∈R L(x, λ) = λ2
+4 + λ
+
+1 −λ
+2
+
+= λ −λ2
+4 .
+3. The dual problem is supλ≥0 λ −λ2
+4 . The first-order condition 1 −λ
+2 = 0 gives λ∗= 2 ≥0 and
+g∗= g(2) = 2 −1 = 1.
+Note that g is concave, as promised, and that g∗= 1 = f∗: there is no duality gap.
+41 / 53
+
+
+=== PHYSICAL PDF PAGE 62 ===
+Constrained Optimization – Duality
+Now you know!
+Public Domain
+
+
+=== PHYSICAL PDF PAGE 63 ===
+Constrained Optimization – Duality
+Why should we care about the Dual Problem?
+1. The dual problem is unconstrained except for a simple sign constraint.
+2. The dual problem is always concave in λ, even if the original problem is not even convex.
+3. For any λ ≥0, the dual function yields a lower bound on f∗:
+f∗≥g(λ) := inf
+x∈Rd f0(x) +
+m
+X
+j=1
+λjfj(x).
+4. Let g∗:= supλ≥0 g(λ) be the optimal value of the dual problem. Then 0 ≤f∗−g∗is the duality
+gap. If f∗−g∗= 0, we say that the primal/dual pair exhibits strong duality.
+42 / 53
+
+
+=== PHYSICAL PDF PAGE 64 ===
+Constrained Optimization – Duality
+Sufficient Condition for Strong Duality
+Theorem
+If the primal problem is convex and Slater’s condition holds, i.e. there exists an x ∈Rd such that for all
+j = 1, . . . , m
+fj(x) < 0,
+then strong duality holds.
+This means that if we can find a strictly feasible point, we can pass from the constrained primal
+problem to the (almost) unconstrained dual problem!
+43 / 53
+
+
+=== PHYSICAL PDF PAGE 65 ===
+Constrained Optimization – Duality
+How do you know you know?
+Public Domain
+
+
+=== PHYSICAL PDF PAGE 66 ===
+Constrained Optimization – Duality
+Practice: Slater’s Condition
+Consider the primal problem
+min
+x∈R x2
+subject to 1 −x ≤0.
+1. Does Slater’s condition hold?
+2. Does strong duality hold?
+44 / 53
+
+
+=== PHYSICAL PDF PAGE 67 ===
+Constrained Optimization – Duality
+Solution: Slater’s Condition
+1. Yes. For example, x = 2 satisfies f1(2) = 1 −2 = −1 < 0.
+2. Yes. The problem is convex: f0(x) = x2 is convex and f1(x) = 1 −x is linear, hence convex.
+Together with Slater’s condition, the theorem implies strong duality.
+This matches our computation on the previous practice slide: f∗= g∗= 1.
+45 / 53
+
+
+=== PHYSICAL PDF PAGE 68 ===
+Constrained Optimization – Duality
+Now you know!
+Public Domain
+
+
+=== PHYSICAL PDF PAGE 69 ===
+Constrained Optimization – Duality
+KKT-Conditions
+DL 4.4
+Definition
+A pair (x, λ) satisfies the KKT conditions if
+1. stationarity: 0 = ∇f0(x) +
+m
+P
+j=1
+λj∇fj(x),
+2. primal feasibility x ∈F,
+3. dual feasibility λ ≥0, and
+4. complementary slackness λjfj(x) = 0 for all j = 1, . . . , m.
+46 / 53
+
+
+=== PHYSICAL PDF PAGE 70 ===
+Constrained Optimization – Duality
+KKT-Theorem
+Theorem
+Consider a convex primal problem in canonical form where f0, f1, . . . , fm are all differentiable.
+1. Necessity
+If strong duality holds and x∗is optimal in primal problem, then there exists a λ∗such that (x∗, λ∗)
+satisfy the KKT-conditions.
+2. Suﬀiciency
+If (x∗, λ∗) satisfy the KKT conditions, then this implies
+a. strong duality
+b. x∗is optimal in the primal problem
+c. λ∗is optimal in the dual problem.
+47 / 53
+
+
+=== PHYSICAL PDF PAGE 71 ===
+Constrained Optimization – Duality
+Interpreting Lagrange Multipliers
+Envelope Theorem (Informal Version)
+Consider a convex primal problem in canonical form where f0, f1, . . . , fm are all differentiable.
+Let (x∗, λ∗) be a KKT pair.
+Then λj measures the decrease in the objective function, in units of the objective function, of a
+marginal slackening of constraint j.
+48 / 53
+
+
+=== PHYSICAL PDF PAGE 72 ===
+Constrained Optimization – Duality
+How do you know you know?
+Public Domain
+
+
+=== PHYSICAL PDF PAGE 73 ===
+Constrained Optimization – Duality
+Practice: KKT Conditions
+Consider the primal problem
+min
+x1,x2∈R(x1 −1)2 + (x2 −3)2
+subject to
+(
+−x1 ≤0,
+x1 + x2 −3 ≤0.
+1. Is the problem convex?
+2. Does strong duality hold?
+3. Write down the Lagrangian.
+4. Write down the KKT conditions.
+5. Can you find a KKT pair with λ1 = 0 and λ2 < 0?
+6. Can you find a KKT pair with λ1 > 0 and λ2 > 0?
+7. Can you find a KKT pair with λ1 = 0 and λ2 > 0?
+8. Interpret the Lagrange multipliers for the KKT point you found.
+49 / 53
+
+
+=== PHYSICAL PDF PAGE 74 ===
+Constrained Optimization – Duality
+Solution: KKT Conditions I
+1. Yes. f0 is a sum of convex quadratics, hence convex. f1(x) = −x1 and f2(x) = x1 + x2 −3 are linear,
+hence convex.
+2. Yes. The problem is convex and Slater’s condition holds, e.g. at x = (1, 1): f1(1, 1) = −1 < 0 and
+f2(1, 1) = −1 < 0.
+3. L(x, λ) = (x1 −1)2 + (x2 −3)2 −λ1x1 + λ2(x1 + x2 −3).
+4. The KKT conditions are
+G stationarity:
+2(x1 −1) −λ1 + λ2 = 0 and 2(x2 −3) + λ2 = 0,
+G primal feasibility: x1 ≥0 and x1 + x2 ≤3,
+G dual feasibility: λ1 ≥0 and λ2 ≥0,
+G complementary slackness:
+λ1x1 = 0 and λ2(x1 + x2 −3) = 0.
+50 / 53
+
+
+=== PHYSICAL PDF PAGE 75 ===
+Constrained Optimization – Duality
+Solution: KKT Conditions II
+5. No. λ2 < 0 violates dual feasibility.
+6. No. λ1 > 0 and complementary slackness imply x1 = 0. λ2 > 0 and complementary slackness imply
+x1 + x2 = 3, so x2 = 3. The second stationarity condition then gives 2(3 −3) + λ2 = 0, i.e. λ2 = 0.
+Contradiction.
+7. Yes. λ2 > 0 and complementary slackness imply x1 + x2 = 3. With λ1 = 0, stationarity gives
+2(x1 −1) = −λ2 = 2(x2 −3), so x2 = x1 + 2. Hence 2x1 + 2 = 3, i.e.
+x∗= (0.5, 2.5),
+λ∗= (0, 1).
+All KKT conditions hold: x∗
+1 = 0.5 ≥0, λ∗≥0, and λ∗
+1x∗
+1 = 0. By the KKT theorem (suﬀiciency),
+x∗is optimal with f∗= 0.25 + 0.25 = 0.5.
+Intuition: the unconstrained minimizer (1, 3) violates x1 + x2 ≤3. So the second constraint binds,
+and x∗is the point on the line x1 + x2 = 3 closest to (1, 3).
+8. λ∗
+1 = 0 so that the value of slackening the first constraint, in units of the objective function, is zero.
+λ∗
+2 = 1 so that a marginal slackening of constraint 2 by one unit reduces the objective value by
+λ∗
+2 = 1.
+51 / 53
+
+
+=== PHYSICAL PDF PAGE 76 ===
+Constrained Optimization – Duality
+Now you know!
+Public Domain
+
+
+=== PHYSICAL PDF PAGE 77 ===
+Constrained Optimization – Duality
+Outline
+Optimization Basics
+Canonical Optimization Problem
+Global vs Local Minimizer and Minima
+Unconstrained Optimization
+Grid Search
+Gradient Descent
+Newton-Raphson
+Constrained Optimization
+Convex Optimization
+Duality
+52 / 53
+
+
+=== PHYSICAL PDF PAGE 78 ===
+Constrained Optimization – Duality
+Lecture Plan
+Week
+Topic
+Week 1
+Introduction to module & ML
+Week 2
+Supervised Learning I
+Week 3
+Supervised Learning II
+Week 4
+Optimization
+Week 5
+Regularized Regression
+Week 6
+Post-Selection Inference & Double Machine Learning
+Week 7
+Neural Networks I
+Week 8
+Neural Networks II
+Week 9
+Unsupervised Learning & Reinforcement Learning
+Week 10
+Revision & Mock exam
+The revision & mock exam session may be scheduled as an 11th session if the lecture is slower than
+expected.
+53 / 53
+
+
+=== PHYSICAL PDF PAGE 79 ===
+Appendix –
+On The Appendix
+G You have reached the appendix.
+G The material here is for interested students and not examinable, i.e., I will not ask you about this
+material. However, the appendix is designed to make you understand the material better which may
+help you perform better on the exam or in problem sets.
+G You can pick & choose whatever material you find interesting in the appendix.
+G For this lecture,
+1. I show how close grid search gets to the optimum for a given grid size, using the Lipschitz constant of
+the objective, and
+2. I provide the proof that local minimizer in convex problems are global minimizer.
+G In addition, you find several refinements of GD and SGD in the Deep Learning book: Momentum,
+Nesterov Momentum, AdaGrad, RMSProp, and Adam are the classic examples (DL 8.3 & 8.5).
+These are commonly used for neural networks. Today, Adam is the industry standard, for example
+used by ChatGPT.
+A1 / 53
+
+
+=== PHYSICAL PDF PAGE 80 ===
+Appendix –
+Grid Search: Theoretical Properties
+G Suppose f0 is Lipschitz-continuous, i.e. |f0(x) −f0(y)| ≤L||x −y|| for all x, y ∈F.
+G Construct a grid xG
+1, . . . , xG
+nG such that for any point x ∈F, ming∈{1,...,nG} ||x −xG
+g || ≤ε.
+G Let xG
+g∗∈arg ming∈{1,...,nG} f0(xG
+g ).
+G Then for any optimal x∗, |f0(x∗) −f0(xG
+g∗)| ≤Lε.
+G In words: the finer the grid (smaller ε) and the less steep the objective (smaller L), the closer the
+best grid point is to the optimum.
+G The price: covering [0, 1]d within ε requires on the order of ε−d grid points. This is the curse of
+dimensionality.
+A2 / 53
+
+
+=== PHYSICAL PDF PAGE 81 ===
+Appendix –
+How do you know you know?
+Public Domain
+
+
+=== PHYSICAL PDF PAGE 82 ===
+Appendix –
+Practice: Grid Search and Lipschitz Constants
+Consider again the objective function f0(x) = x3 −4x2 + x and the grid -2,-1,0,1,2.
+G Is f0 Lipschitz continuous on the interval [−2, 2]?
+G If so, what is the best Lipschitz constant you can find?
+G How far can f0(xG
+g∗) be at most from f(x∗) if x∗is in [−2, 2]?
+A3 / 53
+
+
+=== PHYSICAL PDF PAGE 83 ===
+Appendix –
+Solution: Grid Search and Lipschitz Constants
+G Yes. f′
+0(x) = 3x2 −8x + 1 is continuous, so it is bounded on [−2, 2], and by the mean value theorem
+|f0(x) −f0(y)| ≤maxz∈[−2,2] |f′
+0(z)| · |x −y|.
+G |f′
+0| is maximized at an endpoint or where f′′
+0(x) = 6x −8 = 0, i.e. at x = 4/3:
+f′
+0(−2) = 29, f′
+0(4/3) = −13/3 ≈−4.33, f′
+0(2) = −3. So the best Lipschitz constant is L = 29.
+G Every point in [−2, 2] is within ε = 0.5 of a grid point, so |f0(xG
+g∗) −f0(x∗)| ≤Lε = 29 · 0.5 = 14.5.
+G In fact, the stationary points are x = 8±
+√
+52
+6
+≈0.13 (local max) and 2.54 (local min, outside
+[−2, 2]).
+So the minimizer on [−2, 2] is the boundary point x∗= −2, which is a grid point: the actual error is
+0, far below the bound of 14.5. The bound is conservative because it must hold for every function
+with L = 29.
+A4 / 53
+
+
+=== PHYSICAL PDF PAGE 84 ===
+Appendix –
+Now you know!
+Public Domain
+
+
+=== PHYSICAL PDF PAGE 85 ===
+Appendix –
+In Convex Problems, Local Minimizer are Global Minimizer
+Theorem: If F ⊂Rd is a convex set and f0 : F →R is a convex function, then any local minimizer is
+also a global minimizer.
+Proof: Let x∗be a local minimizer of f. Let x ∈F be arbitrary. For any λ ∈[0, 1], define:
+zλ = λx + (1 −λ)x∗.
+Because F is convex, zλ ∈F. Because f is convex:
+f(zλ) ≤λf(x) + (1 −λ)f(x∗)
+Since x∗is a local minimizer, for λ small enough, f(x∗) ≤f(zλ). So, for λ > 0
+f(x∗) ≤f(zλ) ≤λf(x) + (1 −λ)f(x∗) ⇒λf(x∗) ≤λf(x) ⇒f(x∗) ≤f(x)
+Hence, x∗is a global minimizer.
+A5 / 53
+
+
+=== PHYSICAL PDF PAGE 86 ===
+Notes

@@ -1,0 +1,1157 @@
+Machine Learning — Week 1 Tutorial
+Machine Learning
+2026–27
+CITATION-FREE STUDY NOTES: content not independently fact-checked
+
+Machine Learning
+Study notes
+Contents
+1
+Tutorial 1: Python, NumPy, probability and statistics refresher — Problem
+Set 0 (8 October 2026)
+1
+1.1
+How to use these practice notes . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+1
+1.2
+Python and NumPy: a working mental model . . . . . . . . . . . . . . . . . . . . .
+1
+1.3
+PS0: worked Python practice answers
+. . . . . . . . . . . . . . . . . . . . . . . . .
+2
+1.4
+PS0: worked probability and statistics answers
+. . . . . . . . . . . . . . . . . . . .
+5
+1.5
+Tutorial application: OLS, loss and covariance . . . . . . . . . . . . . . . . . . . . .
+8
+1.6
+All 43 tutorial/poll items: numbered worked answers . . . . . . . . . . . . . . . . .
+9
+1.7
+Source discrepancies and veriﬁed corrections . . . . . . . . . . . . . . . . . . . . . .
+13
+1.8
+What was checked; what remains a source gap . . . . . . . . . . . . . . . . . . . . .
+14
+1.9
+Original Problem Set 0: complete questions . . . . . . . . . . . . . . . . . . . . . .
+15
+1.10 Original Tutorial 1 polls: complete questions
+. . . . . . . . . . . . . . . . . . . . .
+37
+i
+
+Machine Learning
+Study notes
+1
+Tutorial 1:
+Python, NumPy, probability and statistics re-
+fresher — Problem Set 0 (8 October 2026)
+1.1
+How to use these practice notes
+• Tutorial 1, 8 October 2026: PS0 is the preparatory refresher, not PS1.
+– Try the preserved question ﬁrst. The original PS0 appendix contains all 22 physical PDF
+pages; the original tutorial/poll appendix contains all 43 pages, including code screenshots,
+options and ﬁgures. Locators below refer to those physical source pages, not the assembled
+note’s page numbers.
+– Every answer below is a Worked practice answer — not an oﬃcial solution. No
+oﬃcial PS0 solution ﬁle was supplied. All poll scores are zero: they are response displays,
+not an answer key.
+– GenAI is permitted for course practice but not the ﬁnal exam; PS0 recommends trying the
+task before comparing answers and checking generated reasoning.
+• The companion verify_practice.py contains our executable implementations and numerical
+checks. It does not execute the supplied cheatsheet. Random outputs below are one seeded
+run, not target answers to memorise.
+1.2
+Python and NumPy: a working mental model
+• Loops and state.
+Initialise an accumulator outside a loop; update it once per relevant
+element; return after the loop unless a match permits early exit. Python indices start at zero
+and range(n) excludes n. A function’s inputs should determine its loop bounds, not a global
+list.
+– A list is an ordered mutable sequence; a dictionary maps hashable keys to values. Test empty
+inputs explicitly. Distinguish returning a sentinel (None, -1) from raising an exception.
+– sorted(xs) returns a new list; an in-place sort mutates xs. Do not accidentally compare
+timings after one method has already sorted the shared input.
+• Array construction and inspection. array, zeros, ones, full, eye, arange and linspace
+create arrays. arange excludes its stop; linspace includes both endpoints by default. Inspect
+shape, ndim, size, dtype, itemsize; len reads the ﬁrst dimension only. astype converts
+dtype. empty allocates uninitialised values, not guaranteed zeros.
+• Indexing and shape. M[1,2] selects one entry; M[:,1] selects a one-dimensional column;
+M[:,1:2] retains a column axis. Slices exclude the endpoint; negative indices count from the
+end. Boolean masks ﬁlter entries; combine comparisons with parenthesised &, |, ˜ rather than
+Python scalar and/or. Integer arrays select chosen positions.
+– Reshape preserves element count; one -1 infers a dimension. (p,) is a one-dimensional
+vector, not an explicit row matrix.
+v[:,None] has shape (p,1); v[None,:] has shape
+(1,p). Transposing a one-dimensional array does not turn it into a column.
+– flatten() returns a copy; ravel() returns a view when possible. Slices and reshapes may
+share data, so take a copy when independent mutation matters. squeeze removes singleton
+axes.
+• Joining and reducing. concatenate joins an existing axis; stack adds an axis. For one-
+dimensional inputs, hstack joins end-to-end and column_stack makes columns; split/hsplit
+separate equal parts when requested. Reducing axis=0 collapses rows, leaving a statistic per
+column; axis=1 collapses columns, leaving one per row.
+keepdims=True retains singleton
+dimensions for later broadcasting.
+• Elementwise versus matrix operations. *, powers and ufuncs such as exp, log, log1p,
+sqrt, abs, sign, rounding, ﬂoor and ceiling act elementwise.
+@ multiplies matrices.
+dot,
+1
+
+Machine Learning
+Study notes
+inner and matmul agree on vector inner products, but their higher-dimensional contraction
+rules diﬀer.
+– Broadcasting compares trailing dimensions: each pair must match or have length one. Thus
+(n,) plus (n,1) gives (n,n), not (n,1). Check shapes before trusting a numerical result.
+– where, clip, nonzero, unique(return_counts=True), isnan, isinf and nan_to_num sup-
+port selection and diagnostics. Replacing missing or inﬁnite data is a modelling decision,
+not automatic statistical repair. sort returns ordered values; argsort returns their indices.
+• Linear algebra and randomness. solve(A,b) solves a square nonsingular system; prefer it
+to explicitly forming an inverse. pinv handles rank-deﬁcient cases; lstsq directly solves least
+squares. Norm, rank, trace, diagonal, determinant, eigenvalues/eigenvectors and SVD describe
+diﬀerent matrix properties. For reproducibility use a local default_rng(seed) and record the
+NumPy version and call order; its sequence diﬀers from the legacy global seed interface.
+1.3
+PS0: worked Python practice answers
+1.3.1
+PS0 1.1 — Compute the average
+Worked practice answer — not an oﬃcial solution. Exact question and both bonuses: PS0
+original appendix, p. 3.
+• Accumulate T = Pn
+i=1 xi, then return T/n. For [4, 5, 6, 7], T = 22, n = 4, so the mean is 5.5.
+• Empty-list bonus: return None before dividing; there is no arithmetic mean of an empty list.
+Raising ValueError is another defensible contract, but do not silently call the mean zero.
+• Eﬃciency bonus: loop and sum(xs)/len(xs) both take O(n) time and O(1) auxiliary space
+for a list. The built-in is shorter and normally faster through lower interpreter overhead, not
+a better asymptotic complexity. The companion’s compute_average uses the requested loop.
+def compute_average(xs):
+if not xs:
+return None
+total = 0
+for x in xs:
+total += x
+return total / len(xs)
+1.3.2
+PS0 1.2 — Count above average
+Worked practice answer — not an oﬃcial solution. Exact question and three bonuses:
+PS0 appendix, p. 4.
+• Compute the mean once, then increment a counter whenever xi > ¯x. Only 6 and 7 exceed 5.5,
+so return 2. Two passes still take O(n), not O(n2).
+• Empty-list bonus: reuse the None check from 1.1 and return zero qualifying elements. This is
+a count convention, not a claim that the empty list has mean zero.
+• Concise bonus: after checking the mean is deﬁned, sum(1 for x in xs if x > avg) counts
+matches. This is a generator expression, despite the question’s list-comprehension wording;
+brackets would allocate a list. Both are O(n); the generator keeps O(1) auxiliary space. Prefer
+an explicit loop when learning or debugging the update.
+1.3.3
+PS0 1.3 — Linear search
+Worked practice answer — not an oﬃcial solution. Exact question, bonuses and complex-
+ity aside: PS0 appendix, p. 5.
+2
+
+Machine Learning
+Study notes
+• Scan indices from zero; on the ﬁrst equality return the index; return -1 after the loop. Search-
+ing [10, 22, 35, 47] for 35 returns 2; a missing target and an empty list both return -1. Duplicate
+targets return the ﬁrst occurrence.
+• Built-in bonus: arr.index(target) also returns the ﬁrst match but raises ValueError when
+absent. Neither contract is inherently more robust: a sentinel is convenient but arr[-1] is
+a valid last-element access, so always check it. Catch a documented exception when using
+index.
+• Worst-case time O(n), best case O(1); auxiliary space O(1). The companion includes found,
+absent, empty and duplicate tests.
+1.3.4
+PS0 1.4 — Binary search (optional)
+Worked practice answer — not an oﬃcial solution. Exact question and Q1–Q2: PS0
+appendix, pp. 6–7.
+• Maintain the inclusive candidate interval [low, high]. Compare the middle element; move to
+mid + 1 or mid −1, thereby discarding the middle too. Stop when low exceeds high. For [3,
+5, 7, 9, 11], target 7 is initially at midpoint 2.
+• Q1: sortedness justiﬁes discarding a whole half. On [9, 3, 7, 1], the implemented search ﬁnds
+targets 3 and 7 at indices 1 and 2 but misses the present targets 9 and 1 (returns -1). An
+unsorted search can succeed by accident; it has no correctness guarantee.
+• Q2: after k eliminations the candidate count is at most roughly n/2k; hence worst-case O(log n)
+time versus linear search’s O(n). Iterative auxiliary space is O(1); recursive search using index
+bounds has O(log n) stack space. Recursive list slicing adds copying overhead; that is a diﬀerent
+implementation. Sorting ﬁrst costs time and changes original indices unless tracked.
+# Assumes xs is already sorted ascending.
+lo, hi = 0, len(xs) - 1
+while lo <= hi:
+mid = (lo + hi) // 2
+if xs[mid] == target:
+return mid
+if xs[mid] < target:
+lo = mid + 1
+else:
+hi = mid - 1
+return -1
+1.3.5
+PS0 1.5 — Bubble sort
+Worked practice answer — not an oﬃcial solution. Exact question and all bonuses: PS0
+appendix, p. 8.
+• During pass i, compare indices j, j +1 for j = 0, . . . , n−2−i; swap if out of order. The largest
+remaining value moves to the rightmost unsorted position, which later passes need not revisit.
+• Trace/visualisation bonus: [5, 1, 4, 2, 8] becomes [1, 4, 2, 5, 8] after pass 1, then [1, 2, 4, 5, 8] after
+pass 2. A third pass makes no swaps and the early-exit variant stops.
+• Early-exit bonus: reset changed=False each pass, set it on a swap, and break after a swap-free
+pass. Worst/average time is O(n2), but a pre-sorted input then takes O(n). The unoptimised
+loop still makes n(n −1)/2 comparisons on sorted inputs.
+• Performance bonus: use fresh copies of identical random inputs and time each method; the
+companion compares bubble, merge and built-in sorting at sizes 100, 500 and 1500. sorted
+uses a production adaptive sort, generally much faster. In-place bubble sort uses O(1) auxiliary
+3
+
+Machine Learning
+Study notes
+space; saving every pass for a trace adds O(n2) storage, so tracing is optional and oﬀduring
+benchmarks.
+for i in range(len(xs)):
+changed = False
+for j in range(len(xs) - 1 - i):
+if xs[j] > xs[j + 1]:
+xs[j], xs[j + 1] = xs[j + 1], xs[j]
+changed = True
+if not changed:
+break
+1.3.6
+PS0 1.6 — Trace merge sort
+Worked practice answer — not an oﬃcial solution. Exact tasks (a)–(c), reference code
+and bonuses: PS0 appendix, pp. 9–10.
+• (a) Split tree, using ﬂoor division at each midpoint:
+[5, 2, 9, 1, 6] −→[5, 2] | [9, 1, 6] −→([5] | [2]) | ([9] | [1, 6]),
+[1, 6] −→[1] | [6].
+• (b) Merge operations in recursive return order:
+[5] + [2] →[2, 5],
+[1] + [6] →[1, 6],
+[9] + [1, 6] →[1, 6, 9],
+[2, 5] + [1, 6, 9] →[1, 2, 5, 6, 9].
+• (c) A list of length zero or one is the base case. To merge two sorted lists, repeatedly append
+the smaller front element and advance only its pointer; when one side is exhausted append
+the other remainder. Induction: singleton outputs are sorted; each merge preserves sortedness
+and every element, so the ﬁnal output is a sorted permutation.
+• Complexity bonus: T(n) = 2T(n/2)+O(n) gives Θ(n log n) best and worst time for this version.
+Peak auxiliary storage is O(n) for output/slices, plus an O(log n) stack; do not confuse total
+allocations over the whole run with peak live memory.
+• Timing bonus: the executed companion checks increasing sizes against bubble and sorted;
+it also sorts one million generated values with merge sort and veriﬁes equality with sorted.
+The optional million-element bubble run is deliberately not attempted: its worst case entails
+499,999,500,000 comparisons. Small-input timing is evidence, not a formal proof of asymptotic
+rates.
+• Stability caveat: the supplied reference chooses the right side on ties (strict <), so it is not a
+stable merge for labelled equal keys. Choosing the left side on equality preserves original tie
+order; our companion does this.
+n
+Bubble (ms)
+Merge (ms)
+Built-in (ms)
+100
+0.3989
+0.1470
+0.0044
+500
+11.3149
+0.8116
+0.0316
+1500
+95.7299
+1.7724
+0.0894
+Observed results from the executed practice run (not course-provided answers): bubble time
+grows more steeply than merge time as n increases, consistent with quadratic versus n-log-n work.
+Built-in sorting is fastest at these tested sizes. Million-element merge time was 2.119 seconds; see
+the JSON for exact host-dependent timings.
+4
+
+Machine Learning
+Study notes
+1.3.7
+PS0 1.7 — Descending merge sort
+Worked practice answer — not an oﬃcial solution. Exact question: PS0 appendix, p. 11.
+• Make both recursive halves descending and choose the larger front element in the merge.
+Replace the comparison by left[i] >= right[j] to prefer the left side on ties.
+For the
+preceding example the result is [9, 6, 5, 2, 1].
+• Changing only the outermost merge while leaving recursively sorted halves ascending is wrong:
+the merger assumes its inputs already have the desired ordering.
+The companion passes
+descending=True into every recursive call. Complexity is unchanged.
+1.3.8
+PS0 1.8 — Maximum and argmax
+Worked practice answer — not an oﬃcial solution. Exact question and three bonuses:
+PS0 appendix, p. 12.
+• Start with the ﬁrst element and compare every later element to the current maximum; update
+only when strictly greater. For [4, 7, 2, 9, 1], successive records are 4, 7, 9, so return 9.
+• Empty-input bonus: our my_max raises ValueError, matching the undeﬁned maximum; re-
+turning None would require a diﬀerent documented contract.
+• Index bonus: keep the index of the record rather than its value. Return index 3 here; using
+strict comparison returns the ﬁrst occurrence of a tied maximum. Iterate over indices rather
+than arr[1:] to avoid a copied slice.
+• Divide-and-conquer bonus: recursively ﬁnd each half’s maximum, then compare the two. A
+singleton is the base case; with index bounds T(n) = 2T(n/2) + 1 = O(n), using O(log n)
+stack space versus O(1) for the loop. Exactly n −1 comparisons suﬃce for nonempty input.
+Companion functions cover both methods.
+1.3.9
+PS0 1.9 — Frequency counter
+Worked practice answer — not an oﬃcial solution. Exact question and both bonuses: PS0
+appendix, p. 13.
+• For each value x,
+assign counts[x] = counts.get(x,0) + 1.
+The example returns
+{’cat’:2,’dog’:1,’bird’:1}.
+Empty input returns {}.
+Keys must be hashable (a nes-
+ted list is not).
+• Descending-frequency bonus:
+sorted(counts, key=counts.get, reverse=True) returns
+elements, here [’cat’,’dog’,’bird’].
+Sorting is stable, so tied counts retain dictionary
+insertion order; state another tie rule if required. sorted(counts.items(), ...) instead
+returns value–count pairs.
+• Expected counting time is O(n) with dictionary operations, storage O(k) for k distinct values;
+ranking costs O(k log k).
+1.4
+PS0: worked probability and statistics answers
+1.4.1
+PS0 2.1 — Coin ﬂips
+Worked practice answer — not an oﬃcial solution. Exact task, discussion and repeated-
+simulation bonus: PS0 appendix, p. 14.
+• Generate 0/1 outcomes and average them: the sample mean is the heads fraction. Our seeded
+run gives 509/1000 = 0.509 and 57/100 = 0.57.
+Diﬀerent random APIs/call orders yield
+diﬀerent valid counts.
+• For independent Bernoulli(p) trials, Eˆp = p, Var(ˆp) = p(1 −p)/n. For a fair coin the standard
+errors are 0.01581 and 0.05. A larger sample is typically closer to one half, not guaranteed
+closer in every pair of runs.
+5
+
+Machine Learning
+Study notes
+• Bonus: across 5000 repeated samples the observed standard deviations were 0.01591 and
+0.05047. This tests stability across repetitions, rather than mistaking one run for a law of
+probability.
+rng = np.random.default_rng(42)
+flips = rng.choice([0, 1], size=1000)
+heads_fraction = flips.mean()
+1.4.2
+PS0 2.2 — Empirical pass probability
+Worked practice answer — not an oﬃcial solution. Exact task and all discussion/bonuses:
+PS0 appendix, p. 15.
+• Four of the six outcomes are passes: ˆP(pass) = 4/6 = 2/3. Changing the observations changes
+the estimated proportion; all-pass data give 1 and all-fail data give 0. These ﬁnite-sample
+estimates do not prove the population probability is exactly 1 or 0.
+• Assumptions bonus: the empirical fraction itself is just a description and does not require
+independence. To use it as a reliable estimate for future students, ask whether observations
+represent the target population and are drawn under comparable conditions. IID sampling sup-
+ports the usual consistency and binomial uncertainty formula; dependence can reduce eﬀective
+sample size. Empty data give an undeﬁned proportion, not zero.
+1.4.3
+PS0 2.3 — Dice and relative frequencies
+Worked practice answer — not an oﬃcial solution. Exact task and all bonuses: PS0
+appendix, p. 16.
+• Draw integers in [1, 7) and use bincount(rolls-1,minlength=6). The executed 5000-roll
+counts for faces 1–6 were [819, 815, 866, 850, 778, 872]; they sum to 5000 and ﬂuctuate around
+5000/6 = 833.33.
+• Relative-frequency/line bonuses: divide counts by n; the resulting values are [0.1638, 0.1630,
+0.1732, 0.1700, 0.1556, 0.1744].
+A count chart uses a horizontal reference n/6; a relative-
+frequency chart uses 1/6, or 100/6 when the vertical axis is percent. Label horizontal axis
+“die face” and vertical axis “count” or “relative frequency”.
+• Repeat bonus: at 100 rolls counts were [11, 23, 16, 24, 15, 11]; at 10,000 rolls [1682, 1692, 1642,
+1655, 1703, 1626]. Relative-frequency root-mean-square errors from uniformity were 0.05185,
+0.00655 and 0.00277 for n = 100, 5000, 10000. A single face’s standard error is
+p
+(1/6)(5/6)/n;
+absolute count ﬂuctuations can grow with n even as relative errors shrink.
+• Plotting is speciﬁed here, but numerical counts and their uniformity diagnostics, not newly
+generated charts, were executed. The original question is retained unchanged.
+1.4.4
+PS0 2.4 — Mean, variance and standard deviation
+Worked practice answer — not an oﬃcial solution.
+Exact manual/NumPy tasks and
+bonuses: PS0 appendix, p. 17.
+X
+xi = 42,
+n = 7,
+¯x = 6,
+(xi −¯x)2 = [4, 1, 0, 9, 9, 1, 4],
+X
+(xi −¯x)2 = 28.
+• Population/descriptive variance v = 28/7 = 4; standard deviation √v = 2. These match
+np.mean, np.var and np.std with their default ddof=0.
+• Bonus: ddof=1 divides by 7 −1, giving s2 = 28/6 = 14/3 ≈4.66667 and s ≈2.16025. For
+IID samples with ﬁnite variance, the divisor n −1 corrects the variance estimator’s downward
+bias from estimating the mean.
+Its square root is not generally an unbiased estimator of
+the population standard deviation.
+Treating all observed values as the population versus
+estimating a larger population are diﬀerent goals.
+6
+
+Machine Learning
+Study notes
+1.4.5
+PS0 2.5 — Correlation
+Worked practice answer — not an oﬃcial solution.
+Exact tasks, discussion and both
+bonuses: PS0 appendix, p. 18.
+r =
+P
+i(xi −¯x)(yi −¯y)
+pP
+i(xi −¯x)2 P
+i(yi −¯y)2 .
+• For x = 0, . . . , 9 and y = x+ϵ, a scatter plot (horizontal x, vertical y, title “signal plus Gaussian
+noise”) should show an upward, approximately linear cloud. np.corrcoef(x,y) returns the
+2 × 2 correlation matrix; entry [0,1] is the cross-correlation, not the whole array. Our seeded
+example gives r ≈0.97238.
+• r = 0 means no linear sample association, not necessarily independence; r = −1 means a
+perfect decreasing aﬃne relation for nonconstant variables. Zero variance makes correlation
+undeﬁned. Correlation is not evidence of causation.
+• Noise bonus: keeping the same underlying noise draw and changing its scale from 0 to 1 to 5
+gives correlations approximately 1, 0.97238 and 0.77746. Larger independent noise generally
+weakens the signal relative to noise, but individual sample correlations need not decrease
+monotonically for every realisation.
+• Independent-noise bonus: replacing y by an independent Gaussian draw gives r ≈0.04191 in
+this run; a sample of ten need not have exactly zero correlation. Plot instructions are explained,
+numerical correlations were executed without a plotting dependency.
+1.4.6
+PS0 2.6 — Normal distribution
+Worked practice answer — not an oﬃcial solution. Exact tasks and both bonuses: PS0
+appendix, p. 19.
+• In the stated variance parameterisation X ∼N(5, 4), µ = 5, σ2 = 4, σ = 2. Standardise:
+Z = (X −5)/2 ∼N(0, 1).
+P(3 ≤X ≤7) = P(−1 ≤Z ≤1) = Φ(1) −Φ(−1)
+= 0.6826894921,
+P(X > 7) = 1 −Φ(1) = 0.1586552539.
+• The interval is exactly one standard deviation either side of the mean, so the last bonus has
+the same 68.27% answer. Continuous distributions assign zero probability to endpoints. The
+supplied SciPy expression is a CDF calculation, not a Monte Carlo estimate; our veriﬁer
+independently obtains the same values with math.erf/erfc, avoiding an unnecessary SciPy
+dependency.
+1.4.7
+PS0 2.7 — Event independence
+Worked practice answer — not an oﬃcial solution. Exact question and bonuses: PS0
+appendix, p. 20.
+• P(A)P(B) = 0.3 × 0.5 = 0.15 = P(A ∩B), so these events are independent. Equivalently
+P(A | B) = 0.15/0.5 = 0.3 = P(A).
+• Bonus: dependence means information about one event changes the other’s probability (when
+conditioning is deﬁned). Example: let A be “a fair die shows 6” and B “it shows an even
+number”. Then P(A | B) = 1/3̸ = 1/6. Unlike disjoint non-null events, independent events
+can occur together.
+7
+
+Machine Learning
+Study notes
+1.4.8
+PS0 2.8 — Diagnostic testing and the base rate
+Worked practice answer — not an oﬃcial solution. Exact question and bonuses: PS0
+appendix, p. 21.
+• Let D denote disease and + a positive result.
+The explicit sensitivity and speciﬁcity, not
+the informal word “accurate”, determine the conditionals. P(D) = 0.001, P(+ | D) = 0.99,
+P(+ | Dc) = 0.01.
+P(D ∩+) = 0.99(0.001) = 0.00099,
+P(+) = 0.99(0.001) + 0.01(0.999) = 0.01098,
+P(D | +) = 0.00099
+0.01098 = 11
+122 ≈0.0901639344 = 9.0164%.
+• Count interpretation/bonuses: among 100,000 people, expect 100 with disease and 99,900
+without. Expect 99 true positives and 999 false positives, hence only 99/(99+999) of positives
+are genuine. These are expected counts, not exact guarantees in a random sample.
+• Most people begin without the disease, so even a small false-positive rate produces many false
+alarms. Sensitivity P(+ | D) is not the reversed conditional P(D | +); prevalence must enter
+the calculation. Do not use this pedagogical calculation as individual medical advice.
+1.4.9
+PS0 2.9 — A joint distribution
+Worked practice answer — not an oﬃcial solution. Exact table, tasks 1–5 and discussion
+bonuses: PS0 appendix, p. 22.
+• All four entries are nonnegative and 0.1 + 0.2 + 0.3 + 0.4 = 1, so the table is a valid joint
+distribution. Marginals: P(X = 1) = 0.3 + 0.4 = 0.7, P(Y = 1) = 0.2 + 0.4 = 0.6.
+• P(X = 1 | Y = 1) = 0.4/0.6 = 2/3.
+Independence would require P(X = 1, Y = 1) =
+0.7(0.6) = 0.42, but the actual entry is 0.4. One counterexample suﬃces to establish depend-
+ence.
+• Sampling bonus: sample a categorical index k ∈{0, 1, 2, 3} with probabilities [0.1, 0.2, 0.3,
+0.4], then decode X = k // 2, Y = k mod 2. The 1000-sample frequencies in table order were
+[0.114, 0.192, 0.292, 0.402], close but not equal to the speciﬁed probabilities. Sampling X and
+Y independently from their marginals would incorrectly replace the joint distribution.
+• Tree bonus: ﬁrst branch on X = 0 with probability 0.3 or X = 1 with 0.7. Given X = 0,
+branch to Y = 0, 1 with 1/3, 2/3; given X = 1, use 3/7, 4/7. Multiplying along the four paths
+recovers 0.1, 0.2, 0.3, 0.4.
+1.5
+Tutorial application: OLS, loss and covariance
+• OLS shapes and derivation. Let X ∈Rn×p, β ∈Rp, and y = Xβ +ϵ ∈Rn. In the supplied
+example n = 2000, p = 5, and β = (0, 1, 2, 3, 4)⊤; there is no intercept column unless one is
+explicitly added.
+– Minimise ∥y −Xb∥2
+2. Diﬀerentiating gives −2X⊤(y −Xb) = 0, hence (X⊤X)ˆβ = X⊤y. If
+X has full column rank, the unique solution is (X⊤X)−1X⊤y.
+– Dimensions: X⊤: (p, n), X⊤X : (p, p), X⊤y : (p, ).
+solve computes a linear-system
+solution, not an exact interpolation X ˆβ = y.
+The ﬁtted residual is orthogonal to each
+column of X.
+– In numerical work prefer direct lstsq(X,y,rcond=None) for stability: forming the nor-
+mal equations squares the two-norm condition number. Singular designs do not have the
+unique inverse-form answer. Our run has rank 5 and ˆβ ≈(0.01956, 1.03668, 2.00078, 2.97508,
+4.02303)⊤, not exactly the generating coeﬃcients because of noise.
+8
+
+Machine Learning
+Study notes
+• Empirical versus expected loss. For squared loss,
+bRn(f) = 1
+n
+n
+X
+i=1
+(f(xi) −yi)2,
+R(f) = E(X,Y )∼P [(f(X) −Y )2].
+– Empirical loss averages observed examples; when these are the training examples, it is
+training loss. Expected loss evaluates a fresh draw from the deployment distribution. An
+empirical average can also be computed on held-out data: “empirical” does not intrinsically
+mean “training”.
+– For a ﬁxed f under IID sampling the empirical average is an unbiased estimate of risk (when
+integrable). After choosing f to ﬁt the same sample, its training error is typically optimistic;
+memorising noise can lower training error without improving fresh-data performance. There
+is no universal inequality ordering training and expected loss for every sample/model.
+– Expected loss is the target generalisation metric under the speciﬁed distribution and loss; in-
+dependent validation/test loss estimates it. The source’s “proxy” wording should not reverse
+this relationship: the ﬁnite-sample estimate is the proxy for population risk. Distribution
+shift changes which population is relevant.
+• Multivariate Gaussian geometry. The tutorial uses µ = (0, 0)⊤and
+Σ1 =
+ 
+2
+0
+0
+1
+!
+,
+Σ2 =
+ 
+2
+0.9
+0.9
+1
+!
+.
+– A covariance matrix is symmetric positive semideﬁnite; its diagonal entries are variances,
+oﬀ-diagonals covariances. For any unit direction u, Var(u⊤Z) = u⊤Σu. An eigenvector
+direction has variance equal to its eigenvalue, so ellipse semiaxis lengths scale as square
+roots of eigenvalues.
+– Σ1 has eigenvalues 2 along x and 1 along y: an axis-aligned ellipse, wider horizontally. Zero
+covariance implies independent coordinates here because the joint distribution is Gaussian,
+not for arbitrary distributions.
+– det Σ2 = 2 −0.92 = 1.19 > 0; its characteristic equation is λ2 −3λ + 1.19 = 0. Thus
+eigenvalues are (3 ±
+√
+4.24)/2 ≈2.52956, 0.47044, both positive. Its positive covariance tilts
+the major axis toward the positive diagonal.
+– Important correction: covariance 0.9 is not correlation 0.9. The correlation is 0.9/
+√
+2 · 1 ≈
+0.63640. A verbal label such as “strong” is context-dependent; the veriﬁed conclusion is
+positive association of this size.
+– Each row of a size=1000 draw is a two-dimensional observation: shape (1000,2).
+Es-
+timate covariance with np.cov(samples,rowvar=False). Our sample gives approximately
+( 1.92417 0.87547
+0.87547 1.02629 ), not exactly Σ2.
+1.6
+All 43 tutorial/poll items: numbered worked answers
+Every item below is a Worked practice answer — not an oﬃcial solution. Exact questions,
+code screenshots, answer options and scatter plots are in the tutorial/poll original appendix on
+the matching physical page. Option numbers count left-to-right in the original; the explanation
+takes precedence where a question is defective. Zero scores are never treated as correctness labels.
+1.6.1
+Poll 1 — Shape of X
+Option 2: X : (2000, 5), with 2000 observation rows and 5 feature columns; size=(n,p) ﬁxes
+that order.
+1.6.2
+Poll 2 — Ones column a
+Option 3: np.ones((n,1)) gives a 2000 × 1 column, not a one-dimensional vector.
+9
+
+Machine Learning
+Study notes
+1.6.3
+Poll 3 — Intercept column
+Option 2: np.ones((n,1)). Concatenate with X along axis 1, giving (2000,6) if the original
+ﬁve columns are retained.
+1.6.4
+Poll 4 — Coeﬃcient shapes
+Option 2: beta has shape (5,) and beta_col has shape (5,1). Reshaping does not add a sixth
+value.
+1.6.5
+Poll 5 — Meaning of reshape
+Option 3: same ﬁve coeﬃcients, rearranged into a column; no values are recalculated or observa-
+tions created.
+1.6.6
+Poll 6 — Flattened noise
+Option 3: Xβ, ﬂattened error and y each have shape (2000,).
+1.6.7
+Poll 7 — Without ﬂatten
+Option 4: error is (2000,1), while Xβ is (2000,). Broadcasting makes y (2000,2000); entry
+yij = ϵi + (Xβ)j. This is a bug, not 2000 intended targets.
+1.6.8
+Poll 8 — Three vector products
+Option 2: all three give 1(4) + 2(5) + 3(6) = 32. Elementwise multiplication would instead give
+[4, 10, 18]. The poll uses arange(1,4) and arange(4,7); the supplied cheatsheet has a diﬀerent
+vector example.
+1.6.9
+Poll 9 — Matrix–vector products
+Options 1 and 3 are both correct for the stated shapes: dot equals inner, and dot/matmul give
+shape (2000,). No automatic transpose occurs. The lowercase x in one distractor is also not the
+speciﬁed X. See the discrepancy derivation.
+1.6.10
+Poll 10 — Normal-equation shapes
+Option 1: X⊤: (5, 2000), A = X⊤X : (5, 5), b = X⊤y : (5, ). Contract matching inner dimen-
+sions.
+1.6.11
+Poll 11 — Reversing the product
+Option 2: XX⊤: (2000, 2000), not X⊤X : (5, 5). Matrix multiplication is not commutative.
+1.6.12
+Poll 12 — What solve solves
+Option 2 states the actual system (X⊤X)ˆβ = X⊤y. Option 4 is an equivalent algebraic solution
+formula only when invertible; it is not a description of forming an inverse inside solve. With
+noise, generally X ˆβ̸ = y.
+1.6.13
+Poll 13 — Proposed OLS inverse
+No oﬀered expression is correct for the supplied rectangular design. Both ﬁrst expressions use
+XX⊤; the other two invert a rectangular matrix. The corrected comparison is inv(X.T @ X) @
+X.T @ y, conditional on full column rank, not a replacement oﬃcial option.
+10
+
+Machine Learning
+Study notes
+1.6.14
+Poll 14 — Consistent columns
+Option 2: Xβ : (2000, 1), error (2000,1), and y (2000,1) because this screenshot explicitly
+reshapes beta to (p,1). No unwanted broadcast occurs.
+1.6.15
+Poll 15 — Overall OLS interpretation
+Option 2: simulate a linear model with known coeﬃcients plus noise, then estimate its coeﬃcients
+with OLS. The coeﬃcients here are a ﬁxed sequence, not a random clustering assignment.
+1.6.16
+Poll 16 — First comparison or full pass?
+At j = 0, swap 4 and 1: [1, 4, 3, 2], matching option 2. Continuing that pass gives [1, 3, 4, 2], then
+[1, 3, 2, 4]. The wording conﬂates a comparison with a pass and none of the displayed lists is the
+completed pass; keep both interpretations.
+1.6.17
+Poll 17 — Already sorted bubble input
+Option 3 for the displayed unoptimised algorithm: no swaps, but both loops still run. Immediate
+termination would require an added swap-free-pass check.
+1.6.18
+Poll 18 — Why skip the last element?
+Each ﬁrst pass pushes the maximum to the last position; after i passes the last i positions are
+already ﬁnal. The invariant justiﬁes shrinking the next inner loop.
+1.6.19
+Poll 19 — Bubble comparisons
+Option 4: (n −1) + (n −2) + · · · + 1 = n(n −1)/2, hence Θ(n2) comparisons for the shown
+unoptimised version.
+1.6.20
+Poll 20 — Wrong loop bound
+Using the constant range(n-2) never compares the last pair, so it need not sort: [2, 1] receives
+no comparisons and stays unsorted. For n at least 2 the loop performs n(n −2) comparisons and
+is still Θ(n2) for growing n; unchanged complexity does not imply correctness.
+1.6.21
+Poll 21 — Mismatched loss lengths
+No single option covers all mismatches. Targets shorter than the global data loop may cause
+IndexError; longer targets silently omit entries and divide by the wrong length. Both options
+1 and 3 describe possible outcomes. Validate predictions/targets and remove the global data
+dependency. For the equal-length example, squared errors are [100, 400, 100], MSE 200.
+1.6.22
+Poll 22 — Empirical versus expected
+Option 2 in this training context: observed-data mean loss versus an expectation over the true
+data-generating distribution. See the risk formulas; expected risk is not exactly known from a
+ﬁnite sample without assumptions.
+1.6.23
+Poll 23 — Why target expected loss?
+Option 2: memorisation can reduce training loss while expected loss measures new-data perform-
+ance. Neither universal closed forms nor nondiﬀerentiability justify the distinction.
+11
+
+Machine Learning
+Study notes
+1.6.24
+Poll 24 — Typical overﬁtting
+Option 2: low training empirical loss but substantially higher population risk. This is a typical
+pattern, not an algebraic identity for every realised dataset.
+1.6.25
+Poll 25 — Generalisation proxy wording
+Option 2 is the closest: target population patterns rather than sample noise. Its ﬁnal word is
+truncated in the source, so no missing wording is invented. Strictly, population risk deﬁnes the
+objective; independent test loss is a ﬁnite-sample proxy for it.
+1.6.26
+Poll 26 — Unseen-data explanation
+Minimise E(X,Y )∼P ℓ(f(X), Y ) to improve performance on fresh observations from P, rather than
+just the ﬁtted sample. Use separate validation for model choice and independent test data for
+evaluation; population shift limits the interpretation.
+1.6.27
+Poll 27 — Multivariate-normal sample
+Option 2, despite duplicated mathematical text in the rendered option: a 1000 × 2 array, each
+row an independent N(µ, Σ1) draw. Coordinates within a row need not generally be independent;
+here the diagonal Gaussian covariance does make them independent.
+1.6.28
+Poll 28 — Eigenvalues of sigma1
+Option 1: 1 and 2 (order is immaterial). eigh returns them in ascending order with the corres-
+ponding eigenvectors in columns.
+1.6.29
+Poll 29 — Meaning of eigenvalue 2
+Option 2: variance 2 along the corresponding eigenvector, not mean 2 or correlation 2. The
+directional standard deviation is
+√
+2.
+1.6.30
+Poll 30 — Oﬀ-diagonal 0.9
+Option 2 is the closest qualitative choice: positive dependence. Precisely, the covariance is 0.9
+and the correlation is 0.9/
+√
+2 ≈0.63640, not 0.9. “Strong has no universal numerical threshold.
+1.6.31
+Poll 31 — Scatter-plot contrast
+Option 2: ﬁrst cloud axis-aligned, second tilted upward by positive covariance. The preserved
+plots use equal aspect ratios, which makes the spread comparison meaningful.
+1.6.32
+Poll 32 — Why wider horizontally?
+Option 2: Var(X1) = 2 > 1 = Var(X2). Zero covariance explains axis alignment, not which
+direction is wider; diﬀerent means would shift rather than widen the cloud.
+1.6.33
+Poll 33 — Empirical covariance
+Option 2:
+diagonal entries ﬂuctuate around 2 and 1 and the oﬀ-diagonal around 0.9.
+Use
+rowvar=False for sample rows; a ﬁnite sample is not required to reproduce the exact matrix.
+1.6.34
+Poll 34 — Which conditional?
+Option 2: P(D | +), disease given a positive test. Sensitivity is the reverse conditional.
+12
+
+Machine Learning
+Study notes
+1.6.35
+Poll 35 — Speciﬁcity
+Option 3: P(−| Dc) = 0.99. Its complement is the false-positive rate P(+ | Dc) = 0.01, not the
+probability of disease after a positive result.
+1.6.36
+Poll 36 — Who generates false positives?
+Option 3: people without disease who test positive. A diseased person testing positive is a true
+positive.
+1.6.37
+Poll 37 — What prevalence says
+Option 3: the prior probability of disease before seeing the result, P(D) = 0.001; it does not
+determine sensitivity or speciﬁcity.
+1.6.38
+Poll 38 — Diseased among 100000
+Option 2: expect 100000(0.001) = 100 people with disease, leaving 99,900 without. Counts are
+expectations under the stated prevalence.
+1.6.39
+Poll 39 — False-positive count
+Option 2: expect 99900(1 −0.99) = 999 false positives.
+1.6.40
+Poll 40 — Compare true/false positives
+Option 2: expect 99 true positives and 999 false positives, so positive predictive probability is
+99/1098 ≈9.0164%, not 99%.
+1.6.41
+Poll 41 — Why much lower than 99 percent?
+Option 3 is the intended comparative explanation: rarity creates many more disease-free people.
+A nonzero false-positive rate is also essential; at perfect speciﬁcity the base-rate eﬀect would not
+generate false positives.
+1.6.42
+Poll 42 — Two prevalences
+Option 2: with the same nondegenerate test, the rarer disease has lower positive predictive
+probability. At prevalence 0.001 it is 0.09016; at prevalence 0.1, 0.099/(0.099 + 0.009) = 0.91667.
+Sensitivity and speciﬁcity remain unchanged.
+1.6.43
+Poll 43 — Increasing prevalence
+Option 3: positive predictive probability increases for ﬁxed positive sensitivity s and false-positive
+rate q. With g(π) = sπ/[sπ + q(1 −π)], g′(π) = sq/[q + (s −q)π]2 > 0 when s, q > 0. Perfect
+speciﬁcity is a boundary case where deﬁned PPV is already 1.
+1.7
+Source discrepancies and veriﬁed corrections
+• Poll 9 has multiple correct assertions. For X : (2000, 5), β : (5, ), both dot and inner
+compute P
+j Xijβj. Both match matmul and have shape (2000,). Options 1 and 3 are true
+in the stated setting; the word “always” must stay restricted to these dimensions. This is not
+an oﬃcial key.
+13
+
+Machine Learning
+Study notes
+• Poll 13 has no correct oﬀered formula. Render inspection conﬁrms that the ﬁrst two
+expressions use XX⊤, not X⊤X; the latter options invert rectangular X or X⊤.
+Since
+rank(XX⊤) ≤5 < 2000, XX⊤is singular here regardless of the question’s invertibility pro-
+viso. Even a hypothetical 2000 × 2000 inverse followed by X⊤: (5, 2000) has incompatible
+dimensions. The correct comparison, not a replacement option, is ˆβ = (X⊤X)−1X⊤y when X
+has full column rank.
+• Poll 16 conﬂates a comparison with a pass. At j = 0, the ﬁrst swap gives [1, 4, 3, 2]. The
+complete ﬁrst pass gives [1, 3, 2, 4], which is not the displayed ﬁnal alternative [2, 3, 1, 4]. Both
+interpretations are retained.
+• Poll 21 is not a single universal error case. The shown function loops over a global
+data, indexes predictions and targets, but divides by len(targets). Too-short inputs
+can raise IndexError; longer targets silently omit observations and misnormalise. An empty
+denominator with a nonempty loop can raise ZeroDivisionError; an empty loop can return
+zero without performing a division. Validate equal, nonzero input lengths and iterate over the
+function’s arguments.
+• Covariance is not correlation. The option describing 0.9 as “strong positive correlation”
+is qualitatively the closest in poll 30, but 0.9 is the covariance and the actual correlation is
+0.63640, derived above. No numeric correlation of 0.9 is asserted.
+• Cheatsheet comments. np.eye(5) creates a 5 × 5, not a 2 × 2, identity (line 21). A (3,)
+array is one-dimensional, not a row matrix (line 88’s “turn a row into a column” is informal).
+np.empty is uninitialised, not an all-zero array (line 23). inv(A) * A is elementwise and gen-
+erally does not give identity, unlike matrix multiplication. These corrections are independently
+checked or follow directly from operation deﬁnitions.
+1.8
+What was checked; what remains a source gap
+• The executable companion tests the stated examples, empty/absent/tie cases, all 364 lists of
+lengths 0–5 over {−1, 0, 1} for sorting (and nonempty maximum cases), 5000 repetitions for
+each coin sample size, three dice sample sizes, exact moment/probability formulas, NumPy
+shapes, OLS against direct least squares, and covariance eigenvalues.
+Concrete numerical
+outputs and test outcomes are in verification-results.json.
+• The optional plotting tasks are answered by plot speciﬁcations and executed numerical dia-
+gnostics; no new Matplotlib ﬁgures were rendered. Original ﬁgures remain in the preserved
+appendices. Million-element merge sort was executed; million-element bubble sort was not, for
+the stated resource reason. Runtime measurements depend on the host and are not reprodu-
+cibility assertions about elapsed seconds.
+• No uploaded oﬃcial PS0 answer set or nonzero poll key was available. Defective/ambiguous
+polls 9, 13, 16 and 21 require course clariﬁcation if a single-choice mark is required; their
+mathematical alternatives above are not silently substituted into the preserved source.
+14
+
+Machine Learning
+Study notes
+1.9
+Original Problem Set 0: complete questions
+PS0, original PDF page 1.
+15
+
+Machine Learning
+Study notes
+PS0, original PDF page 2.
+16
+
+Machine Learning
+Study notes
+PS0, original PDF page 3.
+17
+
+Machine Learning
+Study notes
+PS0, original PDF page 4.
+18
+
+Machine Learning
+Study notes
+PS0, original PDF page 5.
+19
+
+Machine Learning
+Study notes
+PS0, original PDF page 6.
+20
+
+Machine Learning
+Study notes
+PS0, original PDF page 7.
+21
+
+Machine Learning
+Study notes
+PS0, original PDF page 8.
+22
+
+Machine Learning
+Study notes
+PS0, original PDF page 9.
+23
+
+Machine Learning
+Study notes
+PS0, original PDF page 10.
+24
+
+Machine Learning
+Study notes
+PS0, original PDF page 11.
+25
+
+Machine Learning
+Study notes
+PS0, original PDF page 12.
+26
+
+Machine Learning
+Study notes
+PS0, original PDF page 13.
+27
+
+Machine Learning
+Study notes
+PS0, original PDF page 14.
+28
+
+Machine Learning
+Study notes
+PS0, original PDF page 15.
+29
+
+Machine Learning
+Study notes
+PS0, original PDF page 16.
+30
+
+Machine Learning
+Study notes
+PS0, original PDF page 17.
+31
+
+Machine Learning
+Study notes
+PS0, original PDF page 18.
+32
+
+Machine Learning
+Study notes
+PS0, original PDF page 19.
+33
+
+Machine Learning
+Study notes
+PS0, original PDF page 20.
+34
+
+Machine Learning
+Study notes
+PS0, original PDF page 21.
+35
+
+Machine Learning
+Study notes
+PS0, original PDF page 22.
+36
+
+Machine Learning
+Study notes
+1.10
+Original Tutorial 1 polls: complete questions
+Tutorial 1 poll, original PDF page 1.
+37
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 2.
+38
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 3.
+39
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 4.
+40
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 5.
+41
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 6.
+42
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 7.
+43
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 8.
+44
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 9.
+45
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 10.
+46
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 11.
+47
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 12.
+48
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 13.
+49
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 14.
+50
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 15.
+51
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 16.
+52
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 17.
+53
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 18.
+54
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 19.
+55
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 20.
+56
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 21.
+57
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 22.
+58
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 23.
+59
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 24.
+60
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 25.
+61
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 26.
+62
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 27.
+63
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 28.
+64
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 29.
+65
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 30.
+66
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 31.
+67
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 32.
+68
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 33.
+69
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 34.
+70
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 35.
+71
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 36.
+72
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 37.
+73
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 38.
+74
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 39.
+75
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 40.
+76
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 41.
+77
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 42.
+78
+
+Machine Learning
+Study notes
+Tutorial 1 poll, original PDF page 43.
+79

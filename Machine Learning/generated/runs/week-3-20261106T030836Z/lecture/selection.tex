@@ -1,0 +1,135 @@
+\subsection{Sample splitting and honest performance evaluation}\label{lec:split}
+\begin{itemize}
+\item Choose an integer $0<n_{\mathrm{est}}<n$. Use observations $1,\ldots,n_{\mathrm{est}}$ for estimation, and observations $n_{\mathrm{est}}+1,\ldots,n$ for evaluating the fitted function:
+\end{itemize}
+\[
+\widehat R_{\mathrm{holdout}}(f_{k\text{-NN}})
+=\frac1{n-n_{\mathrm{est}}}\sum_{i=n_{\mathrm{est}}+1}^{n}
+\ell(Y_i,f_{k\text{-NN}}(X_i)).
+\]
+For an evaluation observation $i$, define $N_{ij}=\mathbf1_{\{\text{observation }j\text{ is among the }k\text{ closest estimation observations to }i\}}$. Then
+\begin{align*}
+f^{\mathrm{reg}}_{k\text{-NN}}(X_i)&=\frac1k\sum_{j=1}^{n_{\mathrm{est}}}Y_j N_{ij},\\
+f^{\mathrm{class}}_{k\text{-NN}}(X_i)&=\operatorname*{arg\,max}_{y\in\{1,\ldots,K\}}
+\sum_{j=1}^{n_{\mathrm{est}}}\mathbf1_{\{Y_j=y\}}N_{ij}.
+\end{align*}
+Choose $1\leq k\leq n_{\mathrm{est}}$; the evaluation label $Y_i$ must never enter the prediction rule.
+\sourceinfo{Physical p.26 (solution PDF p.29) prints $\mathbf1_{\{Y_i=y\}}$ rather than $\mathbf1_{\{Y_j=y\}}$ inside the classification sum. That is an index error: the votes must use training labels. The full indicator condition is represented by $N_{ij}$ above.}
+\begin{itemize}
+\item Under i.i.d. sampling, training and held-out observations, including their noise, are independent. Conditional on a fixed fitted model, held-out average loss is unbiased for its test risk (assuming integrability). It does not suffer the same systematic in-sample optimism as capacity increases.
+  \begin{itemize}
+  \item It remains a noisy estimate; its variance and accuracy can differ between models. ``No asymmetric in-sample bias'' does not mean identical estimation errors for all $k$.
+  \item Dependent/time-series data need a splitting scheme respecting their dependence and information timing; an arbitrary random split does not establish independence.
+  \end{itemize}
+\item \textbf{Selection contaminates evaluation.} Choosing $k$ to minimise held-out error uses the held-out labels indirectly. The winning error can be optimistically small merely through selection. The same data cannot then be treated as untouched evidence of the selected model's performance.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture2b.pdf}}{physical PDF pp.26--28}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture_transcript_1.txt}}{transcript lines 706--780}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture_transcript_2.txt}}{transcript lines 1012--1142}
+
+\subsubsection{Training, validation and test samples}
+\begin{itemize}
+\item \textbf{Training sample:} estimate the model at a given complexity.
+\item \textbf{Validation sample:} choose tuning parameters/complexity by comparing prediction errors.
+\item \textbf{Test sample:} after all choices are fixed, estimate the final model's \emph{test} error. Do not inspect it during training or validation.
+  \begin{itemize}
+  \item Hidden competition test data prevent participants from simply memorising their labels. Examples include predicting movie preferences from viewing histories, or atmospheric composition from planetary spectra.
+  \item Honest performance measurement supports uncertainty quantification: high apparent accuracy is not enough when an error has serious consequences, such as a power-plant failure.
+  \end{itemize}
+\item Example allocations are 50\%/25\%/25\% (training/validation/test) and, with very large datasets, 99\%/0.5\%/0.5\%. These illustrate possible allocations, not universal prescriptions: a small percentage can still contain many evaluation observations.
+\item A three-way split is different from three-fold cross-validation. A two-way split suffices for either tuning or untouched evaluation, but using the same held-out data for both defeats the latter purpose.
+\end{itemize}
+\sourceinfo{The third split is described once on physical p.29 (solution p.32) as estimating ``training error''; its intended role, consistent with the surrounding discussion, is test-error estimation.}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture2b.pdf}}{physical PDF p.29}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture_transcript_1.txt}}{transcript lines 782--832}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture_transcript_2.txt}}{transcript lines 1144--1190}
+
+\subsection{Cross-validation}\label{lec:cv}
+\begin{center}\includegraphics[width=.8\linewidth]{lecture/figures/cross-validation.png}\end{center}
+\begin{itemize}
+\item \textbf{Purpose.} Use the training/validation observations more efficiently without evaluating each observation on a predictor trained using its own label. Keep the final test sample separate throughout.
+\item Pool the training and validation observations into $D$. Split them into $\mathfrak k$ mutually exclusive folds $D_1,\ldots,D_{\mathfrak k}$ with $\bigcup_{j=1}^{\mathfrak k}D_j=D$. The fold count $\mathfrak k$ is unrelated to neighbour count $k$.
+  \begin{itemize}
+  \item For each $j=1,\ldots,\mathfrak k$, fit on all folds except $j$, then evaluate on fold $j$.
+  \item Each observation is used for validation once and for training in the other $\mathfrak k-1$ fits. Average the resulting observation-level losses.
+  \item Repeat for each candidate tuning choice, select the one with the lowest cross-validation loss, then fit the chosen algorithm on the pooled data. Evaluate it only afterwards on the untouched test sample.
+  \end{itemize}
+\end{itemize}
+\subsubsection{KFoldXV: full algorithm and notation}
+\begin{itemize}
+\item Inputs: $D$ with elements $z^{(i)}=(Y_i,X_i)$; learning algorithm $A$ mapping a dataset to a learned function; loss $\ell$; and fold count $\mathfrak k$.
+\item Write $Z=(Y,X)$ and $\ell(Y,\widehat f(X))=:\widetilde\ell(\widehat f(\cdot),Z)$.
+\end{itemize}
+\begin{enumerate}
+\item Split $D$ into $\mathfrak k$ mutually exclusive subsets $D_j$ whose union is $D$.
+\item For $j=1,\ldots,\mathfrak k$:
+  \begin{enumerate}
+  \item $f_j=A(D\setminus D_j)$.
+  \item For every observation $i$ in $D_j$, set
+  \[e_i:=\widetilde\ell(f_j,z^{(i)})=\ell(Y_i,f_j(X_i)).\]
+  \end{enumerate}
+\item Return the vector $e=(e_i)_{i=1}^{|D|}$. Its average is
+\[\widehat R_{\mathrm{CV}}(A)=\frac1{|D|}\sum_{i=1}^{|D|}e_i.\]
+\end{enumerate}
+Average over observations, not unweighted fold averages when fold sizes differ. Cross-validation trains smaller models on $D\setminus D_j$ and still uses data for selection; its selected minimum is not a substitute for the final untouched test error.
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture2b.pdf}}{physical PDF pp.31--33}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture_transcript_1.txt}}{transcript lines 834--896}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture_transcript_2.txt}}{transcript lines 1192--1246}
+
+\subsubsection{Exercise: five-fold error of 1-NN}
+\textbf{Question.} Consider the training data $(X,Y)=\{(1,1),(2,0),(4,2),(7,5),(11,9)\}$. Compute the 5-fold error for 1-NN. I'll assign 5 groups. Group $i$ will consider observation $i$ as test fold and all others as fold. (This is 5-fold CV.)
+\begin{center}\begin{tabular}{c|rrrrr}$X$&1&2&4&7&11\\$Y$&1&0&2&5&9\end{tabular}\end{center}
+\textbf{Provided spoken answer, with completed calculation.} Use squared loss. With five observations, five-fold CV is leave-one-out CV: remove the target observation \emph{before} finding its nearest neighbour.
+\begin{center}\begin{tabular}{c|rrrrr}
+Left-out $X_i$&1&2&4&7&11\\
+Nearest remaining $X$&2&1&2&4&7\\
+Predicted $Y_i$&0&1&0&2&5\\
+True $Y_i$&1&0&2&5&9\\
+Squared loss&1&1&4&9&16
+\end{tabular}\end{center}
+\[\widehat R_{\mathrm{CV}}(1\text{-NN})=\frac{1+1+4+9+16}{5}=\frac{31}{5}=6.2.\]
+\textbf{Recap.} Each prediction uses a dataset without the observation being evaluated. The training error of 1-NN is zero, but its leave-one-out estimate is not.
+\sourceinfo{The plotted exercise suppresses the zero label from some text extractions; the explicit ordered-pair dataset and both spoken calculations establish $(2,0)$. The slides do not supply a separate written CV solution.}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture2b.pdf}}{physical PDF p.35}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture_transcript_1.txt}}{transcript lines 898--1012; 1070--1098}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture_transcript_2.txt}}{transcript lines 1248--1338}
+
+\subsection{Bias--variance trade-off}\label{lec:bv}
+Consider the non-parametric regression model for $(X,Y,U)$,
+\[
+Y=f(X)+U,\qquad Y,U\in\mathbb R,\quad X\in\mathbb R^d,\quad f:\mathbb R^d\to\mathbb R,
+\qquad \mathbb E[U\mid X]=0,\quad\mathbb E[U^2\mid X=x]=\sigma^2.
+\]
+Here $f(x)=\mathbb E[Y\mid X=x]$ is the systematic regression function, $U$ is noise, and $\sigma^2$ is its constant conditional variance. An estimate $\widehat f$ is fitted using training data. Evaluate it on an unseen independent $(X^*,Y^*,U^*)$, identically distributed to each training observation. With finite second moments,
+\begin{align*}
+\operatorname{MSE}(\widehat f\mid X^*)
+&:=\mathbb E[(\widehat f(X^*)-Y^*)^2\mid X^*]\\
+&=\underbrace{\bigl(\mathbb E[\widehat f(X^*)\mid X^*]-f(X^*)\bigr)^2}_{\text{squared bias}}\\
+&\quad+\underbrace{\mathbb E\!\left[\bigl(\widehat f(X^*)-\mathbb E[\widehat f(X^*)\mid X^*]\bigr)^2\mid X^*\right]}_{\text{variance}}+\underbrace{\sigma^2}_{\text{irreducible error}}.
+\end{align*}
+\begin{itemize}
+\item \textbf{Squared bias:} how far the average prediction across fresh training samples is from the true regression function at the fixed test features.
+\item \textbf{Variance:} how much the prediction changes across training samples at the same test features.
+\item \textbf{Irreducible error:} new-label noise cannot be predicted from $X$; even the ideal predictor $f$ has MSE $\sigma^2$. If noise variance instead depends on $x$, replace it by $\operatorname{Var}(U\mid X^*=x)$.
+\item \textbf{Example.} Study hours can predict average grades while sleep, luck and unmeasured ability create individual deviations. Learning the systematic relationship does not require reproducing every individual deviation.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture2b.pdf}}{physical PDF p.38}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture_transcript_1.txt}}{transcript lines 1144--1242}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture_transcript_2.txt}}{transcript lines 1340--1400}
+
+\begin{center}\includegraphics[width=.63\linewidth]{lecture/figures/bias-variance.png}\end{center}
+\begin{itemize}
+\item In the classical schematic, increasing complexity reduces squared bias but raises variance. Choose capacity to minimise their sum; adding the constant irreducible error does not change the minimising capacity.
+\item Accepting a little bias can reduce MSE if the reduction in variance is greater. Unbiasedness alone is therefore not a complete criterion for prediction quality. These curves describe a common pattern, not a universal monotonicity theorem.
+\end{itemize}
+\begin{center}\includegraphics[width=.86\linewidth]{lecture/figures/dartboards.png}\end{center}
+\begin{itemize}
+\item \textbf{High bias, low variance:} throws cluster tightly away from the centre.
+\item \textbf{High bias, high variance:} their average misses the centre and individual throws are widely dispersed.
+\item \textbf{Low bias, low variance:} throws cluster tightly near the centre (the ideal case).
+\item \textbf{Low bias, high variance:} their average is near the centre, but individual throws are dispersed.
+\end{itemize}
+\sourceinfo{Dartboard illustration: Bernhard Thiery, CC-BY-SA-3.0, as credited on the original slide; bias--variance curve marked Public Domain.}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture2b.pdf}}{physical PDF pp.39--40}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture_transcript_1.txt}}{transcript lines 1244--1264}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture_transcript_2.txt}}{transcript lines 1402--1440}

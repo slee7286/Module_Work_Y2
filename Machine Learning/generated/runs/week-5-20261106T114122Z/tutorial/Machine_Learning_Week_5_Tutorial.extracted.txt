@@ -1,0 +1,1065 @@
+Machine Learning — Week 5 Tutorial
+Machine Learning
+2026–27
+CITATION-FREE STUDY NOTES: content not independently fact-checked
+
+Machine Learning
+Study notes
+Contents
+1
+Tutorial 5: Problem Set 4 and classroom practice (5 November 2026)
+1
+1.1
+Unassessed Problem Set 4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+1
+1.2
+Classroom code questions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+12
+i
+
+Machine Learning
+Study notes
+1
+Tutorial 5: Problem Set 4 and classroom practice (5 November
+2026)
+• Core distinction. A minimiser x∗is a parameter; the minimum f∗= f(x∗) is an objective
+value. OLS optimisation error is distance from the empirical minimiser, not automatically
+distance from the data-generating coeﬀicient vector.
+• Answer authority. PS4 is paired with the complete supplied written solutions. Mathem-
+atical corrections and numerical checks are separate, independently authored additions. All
+classroom answers are independently worked, not oﬀicial answer keys.
+1.1
+Unassessed Problem Set 4
+1.1.1
+Problem 1. Gradient Descent on a Simple Function
+Complete question
+Consider the function f : R →R defined by:
+f(x) = 0.5(x −2)2 + 3.
+(a) Compute the derivative f′(x) of this function by hand.
+(b) Plot the function f(x) for x ∈[0, 4]. Overlay the derivative f′(x) on the same plot.
+(c) Does this function have a global minimum f∗? Explain your reasoning.
+(d) Is there an optimal x that minimizes f(x)? Justify your answer.
+(e) Starting at x0 = 3, perform two steps of gradient descent by hand using a constant step size
+α = 0.1.
+(f) Starting at x0 = 1, perform two steps of gradient descent by hand using a constant step size
+α = 0.1.
+(g) Describe how the sign of the derivative f′(x) affects the direction in which gradient descent
+updates the parameter.
+(h) Implement gradient descent for this function in code. Use it to run gradient descent for
+10,000 steps with constant step size α = 0.01.
+• Does the algorithm converge to the global minimum?
+• Report and interpret your result.
+Supplied oﬀicial solution (retained, including defects)
+(a) f(x) = 1
+2(x −2)2 implies f′(x) = x −2.
+(b) Here is the plot. See below for the code to generate it.
+1
+
+Machine Learning
+Study notes
+Function and derivative
+Figure 1: Caption
+(c) The stationary point is the solution to f′(x) = 0. This is x = 2. The second derivative at this
+point is f′′(x) = 1 ≥0. Thus, we have a local minimum. Since f(x) is convex (the second
+derivative is 1 ≥0 everywhere, it has a unique global minimizer at x = 2. The optimal value
+is
+f∗= f(2) = 1
+2(2 −2)2 + 3 = 3.
+(d) Yes, see above.
+(e) If x0 = 3 and α = 0.1, then
+xk+1 = xk −αf ′(xk) = xk −0.1(xk −2) = 0.9xk + 0.2.
+Hence,
+x1 = 0.9 ∗3 + 0.2 = 2.9,
+x2 = 0.9 ∗2.9 + 0.2 = 2.81.
+(f) Two steps from x0 = 1, α = 0.1:
+x1 = 0.9 ∗1 + 0.2 = 1.1,
+x2 = 0.9 ∗1.1 + 0.2 = 1.19.
+(g) Effect of the derivative’s sign: The update rule xk+1 = xk −αf ′(xk) moves opposite to the
+sign of the derivative:
+• If f′(xk) > 0, then xk+1 < xk (move left).
+• If f′(xk) < 0, then xk+1 > xk (move right).
+Hence gradient descent always moves downhill toward the minimum - as long as α is small
+enough so that the tangent is a good approximation to the function.
+(h) Python implementation:
+Supplied code PS4-S1-p2
+import numpy as np
+import matplotlib.pyplot as plt
+# Define function and derivative
+def f(x): return 0.5*(x - 2)**2 + 3
+def fp(x): return x - 2
+# Plot f and f’ on [0,4]
+xs = np.linspace(0, 4, 400)
+plt.figure(figsize=(7,4))
+plt.plot(xs, f(xs), label=’f(x)’)
+2
+
+Machine Learning
+Study notes
+plt.plot(xs, fp(xs), label="f’(x)")
+plt.scatter([2], [f(2)], color=’red’, marker=’o’)
+plt.legend(); plt.grid(alpha=0.3); plt.show()
+# Gradient descent setup
+alpha = 0.01
+n_steps = 10000
+x0 = 3.0
+Supplied code PS4-S1-p3
+xs_gd = np.empty(n_steps + 1)
+xs_gd[0] = x0
+for k in range(n_steps):
+xs_gd[k + 1] = xs_gd[k] - alpha * fp(xs_gd[k])
+x_final = xs_gd[-1]
+print(f"x_final = {x_final}")
+print(f"f(x_final) = {f(x_final)}")
+# Plot all iterates (hollow circles)
+plt.figure(figsize=(7,4))
+plt.plot(xs, f(xs), label=’f(x)’)
+plt.scatter(xs_gd, f(xs_gd),
+facecolors=’none’, edgecolors=’blue’, s=30,
+label=’gradient descent iterates’)
+plt.xlabel(’x’)
+plt.ylabel(’f(x)’)
+plt.title(’Gradient descent trajectory (all iterates)’)
+plt.legend(); plt.grid(alpha=0.3)
+plt.show()
+Supplied gradient-descent trajectory
+Figure 2: Caption
+Result:
+xfinal ≈2.000000000000,
+f(xfinal) = 3.000000000000.
+The algorithm converges to the global minimum x∗= 2, f∗= 3.
+Independent corrections and study notes (not oﬀicial)
+• Independent correction. The written derivative line omits +3; differentiation is unaffected.
+The actual objective and both plots include +3.
+3
+
+Machine Learning
+Study notes
+• Independent convergence proof. Since xk+1 −2 = (1 −α)(xk −2), induction gives
+xk = 2 + (1 −α)k(x0 −2).
+For any x0 ∈R, convergence to 2 occurs for 0 < α < 2 (also trivially for x0 = 2). For a
+nonstationary start, α = 2 oscillates and α > 2 diverges. If α = 0, the iterate does not move.
+Strict convexity (f′′ = 1 > 0), not convexity alone, establishes uniqueness. Nonnegative second
+derivative only at a stationary point would not alone prove a local minimum; here it is positive.
+– Plain recap. Each step multiplies the distance to 2 by a factor of magnitude below one.
+At α = .01, 10,000 independent scalar updates gave x = 2.000000000000022 and f(x) = 3;
+the remaining discrepancy is floating-point rounding.
+• Supplied-code caveat. Curly quotation marks are reproduced literally, including those used
+as delimiters; these are not valid Python delimiters. A runnable adaptation must use straight
+delimiters, separately from this transcription. The second plot shows “every 5th iterate” and a
+colour bar, although the supplied code requests all iterates with fixed blue edges; both original
+artefacts are retained, not silently reconciled.
+1.1.2
+Problem 2. Solving OLS: Gradient Descent vs Normal Equation
+Complete question
+1. Write a function to compute the OLS estimate using the closed-form matrix formula.
+2. Derive the gradient of the OLS objective w.r.t. β.
+3. Write a function to compute the gradient given X, Y, β.
+4. Derive the Hessian of the OLS objective.
+5. Write a function to compute the Hessian given X, Y, β.
+6. Let n = 50, p = 5.
+Generate X with i.i.d.
+Uniform[0, 1] entries.
+Let β = (1, 2, 3, 4, 5),
+Y = Xβ + U, where U ∼N(0, I).
+7. Implement gradient descent until within ℓ2 distance 0.01 of the true solution. Plot the objective
+value vs iterations.
+8. Implement Newton-Raphson method (without matrix inversion). Plot objective value vs iter-
+ations.
+9. Compare iteration count and runtime for gradient descent and Newton-Raphson.
+10. Bonus: Try different n, p. How do results change?
+Supplied oﬀicial solution (retained, including defects)
+Let the objective be
+f(β) = ∥Y −Xβ∥2
+2 = (Y −Xβ)⊤(Y −Xβ).
+1. Closed form OLS estimate if XtX is invertible
+ˆβOLS = (XtX)−1XtY.
+2. Gradient of the objective. Differentiate f w.r.t. β:
+∇βf(β) = −2Xt(Y −Xβ) = 2Xt(Xβ −Y ).
+3. See code below.
+4. The Hessian is
+∇2
+βf(β) = 2XtX.
+This is a positive-semidefinite matrix so that f is convex: for any v ∈Rd
+vt(XtX)v = vtXtXv = (Xv)tXv = ∥Xv∥2
+2 ≥0.
+5.–9. See code below.
+4
+
+Machine Learning
+Study notes
+Supplied code PS4-S2-p5
+import numpy as np
+import matplotlib.pyplot as plt
+import time
+def ols_closed_form(X, Y):
+return np.linalg.solve(X.T@X, X.T@Y)
+def obj(X, Y, b):
+r = Y - X@b
+return float(r.T@r/X.shape[1])
+def grad(X, Y, b):
+return 2*(X.T@(X@b - Y))/X.shape[1]
+def hess(X, Y=None, b=None):
+return 2*(X.T@X)/X.shape[1]
+def generate_data(n, p):
+rng = np.random.default_rng(0)
+X = rng.random((n, p))
+beta_true = np.arange(1, p+1, dtype=float)
+U = rng.normal(size=(n,))
+Y = X@beta_true + U
+return X, Y
+Supplied code PS4-S2-p6
+def gradient_descent_OLS(X, Y, beta_0=None, alpha=0.01):
+if beta_0 is None:
+beta_0 = np.zeros(X.shape[1])
+beta_star = ols_closed_form(X, Y)
+b = beta_0
+max_iters = 10000
+# overallocate memory
+objs_gd = np.zeros(max_iters + 1)
+objs_gd[0] = obj(X, Y, b)
+it_gd = 0
+t0 = time.perf_counter()
+while np.linalg.norm(b - beta_star) > 1e-2 and it_gd < max_iters:
+g = grad(X, Y, b)
+b = b - alpha * g
+it_gd += 1
+objs_gd[it_gd] = obj(X, Y, b)
+t_gd = time.perf_counter() - t0
+objs_gd = objs_gd[:it_gd+1] # trim unused space
+return b, objs_gd, it_gd, t_gd
+def Newton_Rhapson_OLS(X, Y, beta_0=None, alpha=0.01):
+if beta_0 is None:
+5
+
+Machine Learning
+Study notes
+beta_0 = np.zeros(X.shape[1])
+b = beta_0
+H = hess(X)
+max_iters = 10000
+# overallocate memory
+objs_newton = np.zeros(max_iters + 1)
+objs_newton[0] = obj(X, Y, b)
+beta_star = ols_closed_form(X, Y)
+it_newton = 0
+t0 = time.perf_counter()
+while np.linalg.norm(b - beta_star) > 1e-2 and it_newton < 10:
+g = grad(X, Y, b)
+delta = np.linalg.solve(H, g)
+b = b - delta
+it_newton += 1
+objs_newton[it_newton] = obj(X, Y, b)
+t_newton = time.perf_counter() - t0
+objs_newton = objs_newton[:it_newton+1] # trim unused space
+return b, objs_newton, it_newton, t_newton
+Supplied code PS4-S2-p7
+def main(n, p, make_plot=False):
+X, Y = generate_data(n, p)
+b_gd, objs_gd, it_gd, t_gd = gradient_descent_OLS(X, Y)
+b_newton, objs_newton, it_newton, t_newton = Newton_Rhapson_OLS(X, Y)
+beta_star = ols_closed_form(X, Y)
+print("GD iterations:", it_gd, "time(s):", t_gd)
+print("Newton iterations:", it_newton, "time(s):", t_newton)
+print("||beta_gd - beta*||:", np.linalg.norm(b_gd - beta_star))
+print("||beta_newton - beta*||:", np.linalg.norm(b_newton - beta_star))
+if make_plot:
+plt.figure()
+plt.plot(objs_gd, label=’Gradient Descent’)
+plt.plot(objs_newton, marker=’o’, label=’Newton’)
+plt.yscale(’log’)
+plt.xlabel(’Iteration’)
+plt.ylabel(’Objective f(beta)’)
+plt.legend()
+plt.tight_layout()
+plt.show()
+# main part of the question
+main(50, 5, True)
+# trying some other parameters
+pairs = [(100, 5), (50, 20), (200, 50)]
+for (n, p) in pairs:
+main(n, p)
+Some comments
+• Gradient descent requires many iterations; using step size 0.01 guarantees monotone decrease
+because I divided objective (and hence gradient) by n in the code. Iteration count increases
+with p and n.
+• Newton-Raphson for this quadratic problem reaches the exact closed-form solution in one
+6
+
+Machine Learning
+Study notes
+iteration (up to numerical precision) because the Hessian is constant: the Newton update is
+β ←β −(2X⊤X)−12X⊤(Xβ −Y ) = (X⊤X)−1X⊤Y.
+• Runtime trade-off: GD has cheap iterations but many; Newton has expensive iterations but
+just one. Newton is faster unless p is very large. Note that the code for Newton does not
+invert the H matrix. Instead, it solves the linear system g = Hv for v. This is equivalent to
+solving the inverse because the solution is v = H−1g but computationally much more eﬀicient.
+Independent corrections and study notes (not oﬀicial)
+• Independent derivation and dimensions. X ∈Rn×p, Y ∈Rn, β ∈Rp; the oﬀicial v ∈Rd
+means d = p. Expand
+f(β) = Y ⊤Y −2β⊤X⊤Y + β⊤X⊤Xβ.
+Differentiating gives the displayed gradient and Hessian. X⊤X is invertible iff rank(X) = p
+(so necessarily n ≥p). Only then is the minimiser unique and the undamped Newton linear
+system uniquely solvable. Rank-deficient OLS remains convex and has minimisers, but the
+inverse formula fails; use an appropriate least-squares/pseudoinverse method instead.
+• Independent correction:
+scaling and step size.
+The supplied code divides by
+X.shape[1], namely p, not n.
+Thus it computes F
+= f/p, ∇F
+= ∇f/p, ∇2F
+=
+2X⊤X/p.
+Positive scaling preserves minimisers, but changes stable GD step sizes.
+If
+L = 2λmax(X⊤X)/p > 0, 0 < α < 2/L gives contraction in full-rank OLS and monotone
+objective decrease; α ≤1/L is a common suﬀicient choice.
+α = .01 is not a universal
+guarantee. For example, an all-ones design has L = 2n, so suﬀiciently large n makes that step
+unstable. Iteration count depends on eigenvalues, conditioning, step size and initial error, not
+monotonically on dimensions alone.
+• Independent clarification: target. The stopping target in the supplied code is ˆβOLS, not
+the generating βtrue. With noise,
+ˆβOLS = βtrue + (X⊤X)−1X⊤U,
+which need not be within .01 of βtrue. Interpret “true solution” as the exact empirical minimiser
+when using this stopping rule; reaching it is optimisation accuracy, not statistical recovery. A
+practical algorithm normally cannot use the unknown optimum as a stopping oracle: use a
+gradient norm or relative objective/parameter change plus an iteration cap.
+• Independent Newton proof. Solve H∆= g rather than forming H−1. For full column
+rank, H = 2X⊤X/p, g = 2X⊤(Xβ −Y )/p, hence ∆= β −ˆβOLS and β −∆= ˆβOLS. The
+scaling cancels. The unused alpha argument in the supplied Newton function does not damp
+its update; its loop cap is 10 despite allocating 10,001 entries. If the start is already within
+tolerance, it performs zero updates.
+– Plain recap. A quadratic has constant curvature, so solving one full-rank Newton system
+removes the entire parameter error; GD only removes a fraction at each step.
+• Independent runtime interpretation. An unprecomputed GD step costs O(np), whereas
+forming X⊤X costs O(np2) and a dense solve O(p3). Actual runtimes depend on implement-
+ation and hardware. The supplied timing excludes the reference OLS solve and, for Newton,
+Hessian construction: it is not an end-to-end comparison.
+Supplementary numerical experiment (independently authored, not oﬀicial)
+The
+independent stdlib implementation uses Python Random(0) rather than NumPy’s generator, so
+these are new reproducible data, not claimed outputs of the supplied program. It minimises
+F = f/p with α = .01 and tests distance to its full-rank OLS solution. Timings are measured
+loop/solve times, not universal benchmarks.
+7
+
+Machine Learning
+Study notes
+n
+p
+GD steps
+Newton steps
+GD seconds
+Newton seconds
+50
+5
+474
+1
+0.01675
+0.000026
+100
+5
+205
+1
+0.01332
+0.000019
+50
+20
+8460
+1
+0.77200
+0.000255
+200
+50
+3889
+1
+2.50022
+0.002699
+Independent objective trace (n = 50, p = 5)
+Independent OLS check: objective / p (Python Random(0))
+GD iterations
+0
+474
+620.0
+8.41
+Blue: GD; red: one Newton update
+For the first dataset, GD reached distance 0.00994946 after 474 updates; one Newton solve reached
+approximately 1.04 × 10−14. The OLS estimate was 1.1530 from the generating coeﬀicient vector,
+demonstrating the target distinction. Doubling n here reduced the GD iteration count, contra-
+dicting a universal dimension-monotonicity reading of the supplied comment. All four objectives
+decreased monotonically; finite-difference gradient checks passed.
+1.1.3
+Problem 3. Convexity of OLS
+Complete question
+1. For fixed x ∈Rp and y ∈R, define gx,y(β) = y −∑p
+j=1 xjβj. Show that:
+gx,y(λβ1 + (1 −λ)β2) = λgx,y(β1) + (1 −λ)gx,y(β2)
+for λ ∈[0, 1]. Is gx,y convex?
+2. Show that h(z) = z2 is convex.
+3. Let qx,y(β) = h(gx,y(β)). Show that qx,y is convex.
+4. Show that the sum t(w) = r(w) + s(w) is convex if r, s are convex.
+5. Use induction to show that v(z) = ∑n
+i=1 vi(z) is convex for convex vi.
+6. Conclude that the OLS objective
+f(β) =
+n
+∑
+i=1
+
+yi −
+p
+∑
+j=1
+xijβj
+
+
+2
+is convex.
+7. Why is convexity useful for optimization?
+Supplied oﬀicial solution (retained, including defects)
+This question is intended to show
+you the convexity of the OLS objective without using the positive semi-definite argument that
+you can find in the solution 2 part 4.
+8
+
+Machine Learning
+Study notes
+1. Let gx,y(β) = y −∑p
+j=1 xjβj. For λ ∈[0, 1] and β1, β2 ∈Rp:
+gx,y(λβ1 + (1 −λ)β2) = y −
+p
+∑
+j=1
+xj(λβ1j + (1 −λ)β2j)
+= λy + (1 −λ)y −
+p
+∑
+j=1
+xj(λβ1j + (1 −λ)β2j)
+= λ
+(
+y −
+p
+∑
+j=1
+xjβ1j
+)
++ (1 −λ)
+(
+y −
+p
+∑
+j=1
+xjβ2j
+)
+= λgx,y(β1) + (1 −λ)gx,y(β2).
+This implies convexity because equality implies weak inequality. (It also implies concavity. In
+general, linear functions are convex and concave. In fact, a function is linear if and only if it
+is convex and concave.)
+2. Let h(z) = z2. A simple argument for convexity is to show that the second derivative (which
+is 2) is non-negative. An argument without convexity uses Young’s inequality: For a, b ∈R,
+ab ≤1
+2(a2 + b2).
+For any λ ∈[0, 1] and z1, z2 ∈R:
+h(λz1 + (1 −λ)z2) = (λz1 + (1 −λ)z2)2
+≤1
+2λ2z2
+1 + 1
+2(1 −λ)2z2
+2
+≤λz2
+1 + (1 −λ)z2
+2
+= λh(z1) + (1 −λ)h(z2).
+3. Let qx,y(β) = h(gx,y(β)) = (gx,y(β))2. Since h is convex and non-decreasing on [0, ∞) and gx,y
+is linear, qx,y is convex as the composition of a convex function with an aﬀine function: For
+any β1, β2 and λ ∈[0, 1],
+qx,y(λβ1 + (1 −λ)β2) = h(gx,y(λβ1 + (1 −λ)β2))
+= h(λgx,y(β1) + (1 −λ)g(β2))
+≤λh(gx,y(β1)) + (1 −λ)h(gx,y(β2)).
+4. For λ ∈[0, 1]:
+t(λw1 + (1 −λ)w2) = r(λw1 + (1 −λ)w2) + s(λw1 + (1 −λ)w2)
+≤λr(w1) + (1 −λ)r(w2) + λs(w1) + (1 −λ)s(w2)
+≤λ(r(w1) + s(w1)) + (1 −λ)(r(w2) + s(w2))
+= λt(w1) + (1 −λ)t(w2).
+Hence t is convex.
+5. To show something by induction, we first do a base-step. In this case, the base step could be
+n = 1 (that would be trivial) or n = 2 (that’s the previous question). Now let’s look at the
+inductive step. Suppose the statement is true for n −1. Then
+v(z) =
+n−1
+∑
+i=1
+vi(z) + vn(z)
+is convex as the sum of two convex functions.
+Hence by induction, the sum of n convex
+functions is convex.
+9
+
+Machine Learning
+Study notes
+6. The OLS objective is
+f(β) =
+n
+∑
+i=1
+
+yi −
+p
+∑
+j=1
+xijβj
+
+
+2
+=
+n
+∑
+i=1
+qxi,yi(β),
+where each qxi,yi(β) = (yi −x⊤
+i β)2 is convex by question 3. By the previous step, the sum is
+convex. Hence f(β) is convex.
+7. Convexity is useful for optimization because any local minimum is also a global minimum, and
+eﬀicient algorithms (gradient descent, Newton, etc.) are guaranteed to converge to the global
+optimum under mild conditions.
+Independent corrections and study notes (not oﬀicial)
+• Independent correction:
+aﬀine, not necessarily linear.
+gx,y : Rp →R is aﬀine; it
+is linear only if y = 0. On a convex domain, a real-valued function that is both convex and
+concave is aﬀine, not necessarily linear. Convexity means f(λu+(1−λ)v) ≤λf(u)+(1−λ)f(v)
+for every pair in the domain and every λ ∈[0, 1].
+• Independent correction: erroneous square inequality. The first inequality in oﬀicial
+part 2 is false: at λ = 1/2 and z1 = z2 = 1, it asserts 1 ≤1/4. The valid complete proof is
+λz2
+1 + (1 −λ)z2
+2 −(λz1 + (1 −λ)z2)2 = λ(1 −λ)(z1 −z2)2 ≥0.
+• Independent composition proof.
+The residual gx,y can be negative, so non-decreasing
+behaviour of z2 on [0, ∞) is irrelevant here. Convexity of h : R →R and aﬀinity of g suﬀice:
+apply the preceding inequality to zi = gx,y(βi). The oﬀicial bare g(β2) is the same residual
+function with omitted subscripts. Thus q is convex on all of Rp, with no sign restriction on
+residuals.
+• Independent completion of scope. The sum proofs require a common convex domain for
+all summands, e.g. Rp for OLS, and finite n ≥1. The inductive base and step cover every
+finite sample size. No rank assumption is needed for convexity; full column rank is needed for
+strict convexity and uniqueness.
+• Independent optimisation caveat. Convexity alone does not give existence, uniqueness
+or convergence for arbitrary step sizes. For example, ex is convex on R but does not attain
+its infimum. OLS does attain a minimum; stable GD and nonsingular Newton conditions are
+stated above.
+– Plain recap. An aﬀine residual respects weighted averages exactly; squaring lies below its
+weighted average; adding those inequalities preserves them. Therefore moving between two
+parameter vectors cannot bend the OLS objective above their straight-line average, and any
+local optimum is global.
+10
+
+Machine Learning
+Study notes
+1.1.4
+Problem 4. Bonus: Convexity of Norms
+Complete question
+A norm is a function f : Rp →R such that:
+1. f(x) ≥0 for all x ∈Rp,
+2. f(x) = 0 if and only if x = 0 ∈Rp,
+3. For all x ∈Rp and a ∈R, f(ax) = |a|f(x),
+4. For all x, y ∈Rp, f(x + y) ≤f(x) + f(y).
+a) Show that any norm is convex using the definition from class. Which properties of a norm
+did you use?
+b) It is common to define the distance between two points x, y ∈Rp as d(x, y) = ∥x −y∥for
+some norm.
+(i) Interpret the properties of a norm in this context.
+(ii) What distance does ∥x∥measure?
+(iii) Find a point that:
+• is within distance 1 from the origin with respect to the ℓ2 norm,
+• is not within distance 1 from the origin with respect to the ℓ1 norm.
+(iv) For any p, q with q > p, find a point that:
+• is within distance 1 from the origin with respect to the ℓp norm,
+• is not within distance 1 from the origin with respect to the ℓq norm.
+Supplied oﬀicial solution (retained, including defects)
+a) Let f be a norm. For λ ∈[0, 1] and x, y ∈Rp:
+f(λx + (1 −λ)y) ≤f(λx) + f((1 −λ)y) = λf(x) + (1 −λ)f(y),
+where we used f(ax) = |a|f(x) and f(x + y) ≤f(x) + f(y). Hence any norm is convex.
+b) Let d(x, y) = ∥x −y∥for a norm ∥· ∥.
+(i) The norm properties imply for d:
+• d(x, y) ≥0 (The distance cannot be negative.)
+• d(x, y) = 0 ⇐⇒x = y (The distance is zero if and only if the two points are the
+same.),
+• d(ax, ay) = |a|d(x, y) (If we scale two vectors by a factor of 2, their distance also
+scales by 2.),
+• d(x, z) ≤d(x, y) + d(y, z) (Triangle inequality: The direct distance between x and y
+is at least as short as any detour from x to y over z).
+(ii) ∥x∥measures the distance from x to the origin.
+(iii) Example: x = (1/
+√
+2, 1/
+√
+2) ∈R2
+• ℓ2 norm: ∥x∥2 =
+√
+(1/
+√
+2)2 + (1/
+√
+2)2 =
+√
+1 = 1,
+• ℓ1 norm: ∥x∥1 = |1/
+√
+2| + |1/
+√
+2| = 2/
+√
+2 =
+√
+2 ≈1.4 > 1
+The same argument works in any dimension by replacing 1/
+√
+2 with 1/
+√
+d.
+(iv) Using the same idea as before, let
+x = (1/
+p√
+d, . . . , 1/
+p√
+d).
+Then ∥x∥p = 1 but
+∥x∥q =
+( d
+∑
+i=1
+(1/
+p√
+d)q
+)1/q
+=
+( d
+∑
+i=1
+1/dq/p
+)1/q
+= (d ∗1/dq/p)1/q = (d1−q/p)1/q = d1/q−1/p.
+11
+
+Machine Learning
+Study notes
+If p̸ = q, the exponent on d is not 0 so that as long as d > 1, the distance of x to the
+origin is not 1. If p < q, it is less than 1 and if p > q, it is larger than 1.
+Independent corrections and study notes (not oﬀicial)
+• Independent clarification. Only absolute homogeneity and the triangle inequality are used
+in part (a), since both λ and 1 −λ are nonnegative. For the distance, symmetry follows from
+∥x −y∥= ∥−(y −x)∥= ∥y −x∥; translation invariance follows from cancellation.
+The
+oﬀicial triangle formula is correct, but its explanatory prose uses different endpoint labels: the
+displayed inequality describes a detour from x to z via y.
+• Independent dimensional restriction. The part (iii) construction has d coordinates and
+gives ∥x∥2 = 1, ∥x∥1 =
+√
+d > 1 for d > 1, not literally every dimension. In dimension one the
+two norms coincide.
+• Independent correction: part (b)(iv) is impossible as written. Distinguish the di-
+mension d ≥1 from the norm exponents 1 ≤p < q < ∞.
+For x ∈Rd, the ℓp norm is
+∥x∥p = (∑d
+i=1 |xi|p)1/p. If x = 0 the result is immediate. Otherwise put ai = |xi|/∥x∥p. Then
+0 ≤ai ≤1, ∑
+i ap
+i = 1 and, because q > p, aq
+i ≤ap
+i . Therefore
+∥x∥q = ∥x∥p
+( d
+∑
+i=1
+aq
+i
+)1/q
+≤∥x∥p.
+For q = ∞, ∥x∥∞= maxi |xi| ≤∥x∥p as well. Thus ∥x∥p ≤1 implies ∥x∥q ≤1; no requested
+point exists. This also rules it out if “within” is interpreted strictly. Exponents below 1 do
+not define norms under the stated axioms and are outside this norm claim.
+– The supplied calculation is correct but establishes ∥x∥q < 1 when d > 1 and q > p, so it
+does not meet the requested “not within” condition.
+– A different, reversed task can be solved: x = (d−1/q, . . . , d−1/q) gives ∥x∥q = 1 and ∥x∥p =
+d1/p−1/q > 1 for finite q > p and d > 1. This is an alternative example, not a solution to
+the original request.
+– Plain recap. Increasing the exponent reduces the unnormalised finite-dimensional norm.
+Consequently the p-unit ball lies inside the q-unit ball when q > p; a point cannot leave the
+latter while staying inside the former.
+1.2
+Classroom code questions
+1.2.1
+Physical page 1: supplied OLS helper context (not a question)
+Supplied code CLASS-p1-context
+4 def ols_closed_form(X, Y):
+5
+return np.linalg.solve(X.T@X, X.T@Y)
+6
+7 def obj(X, Y, b):
+8
+r = Y - X@b
+9
+return float(r.T@r/X.shape[1])
+10
+11 def grad(X, Y, b):
+12
+return 2*(X.T@(X@b - Y))/X.shape[1]
+13
+14 def hess(X, Y=None, b=None):
+15
+return 2*(X.T@X)/X.shape[1]
+• The helpers solve normal equations and compute the residual sum of squares, gradient and
+Hessian, all scaled by 1/p except the closed-form solve. Rank and scaling caveats above apply.
+There is no invented question–answer pair for this page.
+12
+
+Machine Learning
+Study notes
+1.2.2
+Classroom question 1 (physical source page 2)
+What does the following line do?
+Supplied code CLASS-p2-line
+1 rng = np.random.default_rng(0)
+(1) Generates a single random number between 0 and 1, using 0 as the starting value.
+(2) Creates a random number generator with a fixed seed, so that repeated use produces the
+same sequence of random numbers.
+(3) Creates an array of zeros that will later be filled with random numbers.
+(4) Sets NumPy’s global random seed to 0, affecting all subsequent random number generation.
+Independently worked answer — not an oﬀicial poll key
+Option (2) is the intended
+answer. This creates a local generator with seed 0; recreating it with the same seed reproduces
+its sequence. Successive calls on the same object advance its state, so they do not repeatedly
+return the same value. No sample is drawn by this line, and NumPy’s global legacy random state
+is not set.
+1.2.3
+Classroom question 2 (physical source page 3)
+Supplied code CLASS-p3-context
+1 def generate_data(n, p):
+2
+rng = np.random.default_rng(0)
+3
+X = rng.random((n, p))
+4
+beta_true = np.arange(1, p+1, dtype=float)
+5
+U = rng.normal(size=(n,))
+6
+Y = X@beta_true + U
+7
+return X, Y
+What does the following line return?
+Supplied code CLASS-p3-line
+1 X = rng.random((n, p))
+(1) An n × p array of random numbers drawn from a standard normal distribution.
+(2) n arrays, each containing p random integers between 0 and 1.
+(3) An n×p array of random numbers drawn independently from a uniform distribution between
+0 and 1.
+(4) A p × n array of random numbers between 0 and 1.
+Independently worked answer — not an oﬀicial poll key
+Option (3). For positive integer
+dimensions, the shape is (n, p) and the entries are pseudo-random uniform floating-point draws
+on [0, 1). These are not normal draws or integer draws. Strictly, assignment binds this array to
+X; it is the right-hand-side expression that evaluates to an array.
+13
+
+Machine Learning
+Study notes
+1.2.4
+Classroom question 3 (physical source page 4)
+Supplied code CLASS-p4-context
+1 def generate_data(n, p):
+2
+rng = np.random.default_rng(0)
+3
+X = rng.random((n, p))
+4
+beta_true = np.arange(1, p+1, dtype=float)
+5
+U = rng.normal(size=(n,))
+6
+Y = X@beta_true + U
+7
+return X, Y
+What does the following line return?
+Supplied code CLASS-p4-line
+1 beta_true = np.arange(1, p+1, dtype=float)
+(1) An array containing the integers from 1 to p, stored as floating-point numbers.
+(2) An array containing the integers from 1 to p + 1, stored as floating-point numbers.
+(3) p random coeﬀicients between 1 and p.
+(4) An array of length p + 1, starting at 1 and increasing by 1.
+Independently worked answer — not an oﬀicial poll key
+Option (1). The stop argu-
+ment p + 1 is excluded, so for positive integer p the result is the deterministic length-p array
+(1., 2., . . . , p.). The entries represent integer values but have floating-point dtype. Assignment
+binds the evaluated array to beta_true.
+1.2.5
+Classroom question 4 (physical source page 5)
+Supplied code CLASS-p5-context
+1 def generate_data(n, p):
+2
+rng = np.random.default_rng(0)
+3
+X = rng.random((n, p))
+4
+beta_true = np.arange(1, p+1, dtype=float)
+5
+U = rng.normal(size=(n,))
+6
+Y = X@beta_true + U
+7
+return X, Y
+What does the following line return?
+Supplied code CLASS-p5-line
+1 U = rng.normal(size=(n,))
+(1) An n × 1 array of random numbers drawn uniformly between 0 and 1.
+(2) A one-dimensional array containing n independent random numbers from a standard normal
+distribution.
+(3) A one-dimensional array containing n random numbers from a normal distribution with mean
+0 and variance n.
+(4) An n × n matrix of independent standard normal random numbers.
+Independently worked answer — not an oﬀicial poll key
+Option (2). Default location 0
+and scale 1 give n independent pseudo-random N(0, 1) draws in a one-dimensional array of shape
+(n, ), not (n, 1) or (n, n). Together these coordinates form a vector with distribution N(0, In).
+Assignment stores this vector in U.
+14
+
+Machine Learning
+Study notes
+1.2.6
+Classroom question 5 (physical source page 6)
+Supplied code CLASS-p6-context
+1 def generate_data(n, p):
+2
+rng = np.random.default_rng(0)
+3
+X = rng.random((n, p))
+4
+beta_true = np.arange(1, p+1, dtype=float)
+5
+U = rng.normal(size=(n,))
+6
+Y = X@beta_true + U
+7
+return X, Y
+What does the following line return?
+Supplied code CLASS-p6-line
+1 Y = X@beta_true + U
+(1) Multiplies each column of X by the corresponding coeﬀicient, adds the noise vector, and
+returns an n × p matrix.
+(2) Calculates the matrix product of X and βtrue, then adds the noise vector to produce an array
+of n outcomes.
+(3) Multiplies βtrue by the noise vector and adds the result to X.
+(4) Calculates the element-wise product of X and βtrue, then adds the noise vector to produce
+an n × p matrix.
+Independently worked answer — not an oﬀicial poll key
+Option (2). With X of shape
+(n, p), coeﬀicients of shape (p, ) and noise of shape (n, ), matrix multiplication produces shape (n, )
+and vector addition preserves it: Yi = ∑p
+j=1 Xijβj + Ui. The @ operator is matrix multiplication,
+not element-wise multiplication. Assignment binds the outcomes to Y.
+15
+
+Machine Learning
+Study notes
+1.2.7
+Classroom question 6 (physical source page 7)
+Supplied code CLASS-p7-code
+1 def gradient_descent_OLS(X, Y, beta_0=None, alpha=0.01):
+2
+if beta_0 is None:
+3
+beta_0 = np.zeros(X.shape[1])
+4
+5
+beta_star = ols_closed_form(X, Y)
+6
+b = beta_0
+7
+max_iters = 10000
+8
+objs_gd = np.zeros(max_iters + 1)
+9
+objs_gd[0] = obj(X, Y, b)
+10
+it_gd = 0
+11
+12
+while np.linalg.norm(b - beta_star) > 1e-2 and it_gd < max_iters:
+13
+g = grad(X, Y, b)
+14
+b = b - alpha * g
+15
+it_gd += 1
+16
+objs_gd[it_gd] = obj(X, Y, b)
+17
+18
+objs_gd = objs_gd[:it_gd+1]
+19
+return b, objs_gd, it_gd
+What does beta_0 return?
+Independently worked answer — not an oﬀicial poll key
+beta_0 is an input parameter,
+not a function returning a result. If it is None, lines 2–3 initialise a length-p zero vector using
+X.shape[1]; otherwise the supplied starting vector is retained. Line 6 assigns that start to b.
+The routine eventually returns the final b, the objective history and the update count; it does
+not return beta_0 as a separate output.
+16
+
+Machine Learning
+Study notes
+1.2.8
+Classroom question 7 (physical source page 8)
+Supplied code CLASS-p8-code
+1 def gradient_descent_OLS(X, Y, beta_0=None, alpha=0.01):
+2
+if beta_0 is None:
+3
+beta_0 = np.zeros(X.shape[1])
+4
+5
+beta_star = ols_closed_form(X, Y)
+6
+b = beta_0
+7
+max_iters = 10000
+8
+objs_gd = np.zeros(max_iters + 1)
+9
+objs_gd[0] = obj(X, Y, b)
+10
+it_gd = 0
+11
+12
+while np.linalg.norm(b - beta_star) > 1e-2 and it_gd < max_iters:
+13
+g = grad(X, Y, b)
+14
+b = b - alpha * g
+15
+it_gd += 1
+16
+objs_gd[it_gd] = obj(X, Y, b)
+17
+18
+objs_gd = objs_gd[:it_gd+1]
+19
+return b, objs_gd, it_gd
+What does b = b - alpha*g do?
+Independently worked answer — not an oﬀicial poll key
+It performs one GD update
+bk+1 = bk −α∇F(bk), with g computed at the current iterate in line 13. Each coeﬀicient moves
+opposite its partial derivative by the step size times that derivative. A suﬀiciently small positive
+step decreases this quadratic objective; an excessively large step need not. This reassignment
+creates a new updated array rather than an in-place subtraction from the original starting vector.
+17
+
+Machine Learning
+Study notes
+1.2.9
+Classroom question 8 (physical source page 9)
+Supplied code CLASS-p9-code
+1 def gradient_descent_OLS(X, Y, beta_0=None, alpha=0.01):
+2
+if beta_0 is None:
+3
+beta_0 = np.zeros(X.shape[1])
+4
+5
+beta_star = ols_closed_form(X, Y)
+6
+b = beta_0
+7
+max_iters = 10000
+8
+objs_gd = np.zeros(max_iters + 1)
+9
+objs_gd[0] = obj(X, Y, b)
+10
+it_gd = 0
+11
+12
+while np.linalg.norm(b - beta_star) > 1e-2 and it_gd < max_iters:
+13
+g = grad(X, Y, b)
+14
+b = b - alpha * g
+15
+it_gd += 1
+16
+objs_gd[it_gd] = obj(X, Y, b)
+17
+18
+objs_gd = objs_gd[:it_gd+1]
+19
+return b, objs_gd, it_gd
+What does line 12 accomplish?
+Independently worked answer — not an oﬀicial poll key
+The while condition continues
+only while both ∥b −ˆβOLS∥2 > 10−2 and the update count is below 10,000. It stops on reaching
+tolerance or the iteration cap; a cap stop does not certify convergence. The reference is the exact
+empirical OLS minimiser computed in line 5, not the generating coeﬀicients. Full column rank is
+needed for the preceding normal-equation solve.
+18
+
+Machine Learning
+Study notes
+1.2.10
+Classroom question 9 (physical source page 10)
+Supplied code CLASS-p10-code
+1 def gradient_descent_OLS(X, Y, beta_0=None, alpha=0.01):
+2
+if beta_0 is None:
+3
+beta_0 = np.zeros(X.shape[1])
+4
+5
+beta_star = ols_closed_form(X, Y)
+6
+b = beta_0
+7
+max_iters = 10000
+8
+objs_gd = np.zeros(max_iters + 1)
+9
+objs_gd[0] = obj(X, Y, b)
+10
+it_gd = 0
+11
+12
+while np.linalg.norm(b - beta_star) > 1e-2 and it_gd < max_iters:
+13
+g = grad(X, Y, b)
+14
+b = b - alpha * g
+15
+it_gd += 1
+16
+objs_gd[it_gd] = obj(X, Y, b)
+17
+18
+objs_gd = objs_gd[:it_gd+1]
+19
+return b, objs_gd, it_gd
+What is the point of line 18?
+Independently
+worked
+answer
+—
+not
+an
+oﬀicial
+poll
+key
+objs_gd =
+objs_gd[:it_gd+1] slices the preallocated history to keep just its populated prefix:
+the
+initial objective plus one value for each completed update. The extra 1 includes iteration zero;
+unused trailing zero entries would otherwise distort plots. The slice has length it_gd+1; NumPy
+normally returns a view here, so this does not necessarily release the underlying allocation.
+19

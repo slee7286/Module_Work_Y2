@@ -1,0 +1,696 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[british]{babel}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Machine Learning}
+\fancyhead[R]{\small Study notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\footnotesize\textcolor{gray}{[#1, #2]}}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\LARGE\bfseries Machine Learning --- Lecture 1: Lecture materials\par}
+  \vspace{0.6cm}
+  {\large Machine Learning\par}
+  \vspace{0.3cm}
+  {\large 2026--27\par}
+  \vfill
+  {\small CITATION-FREE STUDY NOTES: content not independently fact-checked\par}
+\end{titlepage}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\section{Lecture 1: Lecture materials (DATE NEEDS REVIEW (folder 2025-10-05; source filename 2026-10-05; outside academic year 2026--27))}
+
+\label{lecture:1}
+
+\subsection{Module Overview}
+\begin{itemize}
+\item Welcome to Machine Learning module
+\begin{itemize}
+    \item Module covers: topics, weekly structure, communication methods, prerequisites, Generative AI handling, student responsibilities
+    \item Overview of Machine Learning (ML) includes: definition, three paradigms, relation to adjacent fields
+    \item Lecture plan outlines weekly topics for the ML Module.
+    \item Lecture transcript: first lecture of the module.
+    \item Two objectives: understand module content and introduce machine learning.
+    \item Module structure: two weeks on supervised learning, one week on optimization, midterm at end of week five.
+    \item Neural networks covered in weeks nine or ten.
+    \item Week 1: Introduction to module \& ML.
+    \item Week 2: Supervised Learning I.
+    \item Week 3: Supervised Learning II.
+    \item Week 4: Optimization.
+    \item Week 5: Regularized Regression.
+    \item Week 6: Post-Selection Inference \& Double Machine Learning.
+    \item Week 7: Neural Networks I.
+    \item Week 8: Neural Learning II.
+    \item Week 9: Unsupervised Learning \& Reinforcement Learning.
+    \item Week 10: Revision \& Mock exam.
+    \item Revision \& mock exam may be scheduled as 11th session if needed.
+    \item No textbook is required for the ML Module.
+    \item No good single textbook is available, according to the instructor.
+    \item References to textbook chapters may be provided for interested students.
+    \item Recommended textbooks: ACI (2025), ISL (2023), DL (2016).
+    \item ACI: 'Applied Causal Inference Powered by ML and AI' by Chernozhukov et al. Available online for free at https://causalml-book.org/
+    \item ISL: 'An Introduction to Statistical Learning with Applications in Python' by James et al. Available online for free at https://www.statlearning.com/
+    \item DL: 'Deep Learning' by Goodfellow et al. Available online for free at https://www.deeplearningbook.org/
+    \item Textbook references are indicated in the topright corner of slides.
+    \item Today's session covered: module introduction, ML overview, and three paradigms of ML.
+    \item Next week: start discussing Supervised Learning.
+    \item Review Probability and Statistics topics:
+    \item References listed include:
+    \item Next week's content will be announced in advance.
+    \item Excel or specific slide decks will be provided for review.
+    \item This lecture is paired with the econometrics lecture.
+    \item Professor Simon Quinn teaches econometrics.
+    \item First three econometrics lectures introduce ordinary least squares (OLS).
+    \item OLS is also referred to as regression ordinary squares.
+    \item Week four assumes knowledge of the first three econometrics lectures.
+    \item Econometrics and machine learning are closely related.
+\end{itemize}
+\end{itemize}
+\subsection{Communication \& Logistics}
+\begin{itemize}
+\item Monday: Lecture 9-11, 1-3 in ASL 402
+\begin{itemize}
+    \item Monday: Voluntary problem set uploaded to canvas at 4
+    \item Wednesday: Voluntary upload solutions to voluntary problem set posted the week before by 3
+    \item Thursday/Friday: Tutorial with Harish Uthayakumar in small groups
+    \item Friday: Solutions to problem set posted the week before uploaded by 4
+\end{itemize}
+\item G lectures: Please ask questions!
+\begin{itemize}
+    \item G lectures: Break around the hourmark to ask questions
+\end{itemize}
+\item G my office hour: In-person in CAGB 487
+\begin{itemize}
+    \item G my office hour: Easier to explain to a handful than to a hundred
+    \item G my office hour: No fixed time, slots available via link or QR code
+    \item G my office hour: Book at least 2 days in advance
+    \item G my office hour: Book at most 14 days in advance
+    \item G my office hour: Book only one meeting per week
+    \item G my office hour: If booked in the week before, book another meeting only 3 days before the slot
+\end{itemize}
+\item Use EdStem as much as possible for communication.
+\begin{itemize}
+    \item EdStem is a discussion platform.
+    \item Post threads anonymously (peers can see name).
+    \item Post private threads visible only to me and Harish.
+\end{itemize}
+\item Post code; computationally not too intensive code can be run by pressing a play button.
+\begin{itemize}
+    \item Post snippets of conversations with ML chatbots for discussion.
+\end{itemize}
+\end{itemize}
+\subsection{Communication \& Support}
+\begin{itemize}
+\item ML Module -- Communication II
+\begin{itemize}
+    \item Canvas notifications used for urgent/must-not-be-missed messages.
+    \item EdStem used for all other communication.
+    \item Questions about material: ask in class, tutorial, EdStem, office hours, lecture break, or after class.
+    \item Do not send emails to Harish or instructor for material-related questions.
+    \item Comments/concerns about module: contact academic representative(s). Instructor checks in with them weekly.
+    \item Personal issues related to module (e.g., recommendation letter): send email to instructor.
+    \item Personal issues unrelated to module: contact program team.
+    \item Unable to attend lecture or submit problem set on time for health reasons or internship interviews: contact program team.
+\end{itemize}
+\end{itemize}
+\subsection{Prerequisites \& Tools}
+\begin{itemize}
+\item ML Module Prerequisites
+\begin{itemize}
+    \item Expectation, Variance, Covariance, Conditional Expectation, (Partial) Derivatives, Matrix-Vector notation, Matrix multiplication
+    \item Warning given weekend before lecture for revision if needed
+    \item Module references provided for material coverage
+    \item Week 4 assumes knowledge of first 3 lectures of Prof. Simon Quinn''s Econometrics class (OLS)
+    \item Overlap with Econometrics lectures 8-10 on maximum likelihood and neural nets
+    \item Python is the industry-standard for ML.
+    \item Python 3.13 will be used in the module.
+    \item VS Code, virtual environments, and Anaconda are required.
+    \item Laptop is required for the tutorial.
+    \item Tutorial will ensure setup for coding.
+    \item Problem set 0 is recommended for practice.
+    \item Additional practice problems are available.
+\end{itemize}
+\end{itemize}
+\subsection{Generative AI \& Class Content}
+\begin{itemize}
+\item Class content: basics underlying Generative AI (GenAI)
+\item A Diesel Engine diagram
+\item Principle of a 4-Stroke Engine
+\item Adapted from: Luc Viatour, Wikimedia Commons, CC BY-SA 3.0
+\item Image: Public Domain
+\item Class focuses on basics underlying Generative AI (GenAI)
+\item Emphasis on learning how to use GenAI effectively
+\item Topic: ChatGPT and Friends
+\item Class objective: Learn basics underlying Generative AI (GenAI)
+\item Emphasis: Importance of learning how to use GenAI effectively
+\item Note: More and less smart ways to use any tool, including GenAI
+\item Smart \& Less Smart Uses of GenAI
+\item Task: Check your work | Less Smart: Let it rip. Don''t double-check.
+\item Task: Check your work | Smart: Get suggestions with reasons, choose wisely.
+\item ML Module -- Generative AI
+\item Image shows Aunicycleman performing on unicycle, indicating skill.
+\item Most people will fall in their first attempt, even after watching others.
+\item Image is in public domain.
+\item What could possibly go wrong?
+\end{itemize}
+\subsection{Machine Learning Fundamentals}
+\begin{itemize}
+\item Machine learning is about quantification of uncertainty.
+\begin{itemize}
+    \item Neural networks will be linked to maximum likelihood estimation.
+    \item Machine learning is considered a dirty science with limited theory.
+    \item Struggles with problem 17 can be reported to Haresh via a message.
+    \item Goal: understand distribution of x; understanding is subjective.
+    \item Less discussed/studied compared to other methods.
+    \item Business decisions combine with machine learning to reduce costs and increase profit.
+    \item Slides can be referenced in Q\&A if needed.
+    \item No further comments expected on the matter.
+\end{itemize}
+\end{itemize}
+\subsection{Smart \& Less Smart Uses of GenAI}
+\begin{itemize}
+\item Less Smart: CTRL C+V, pray, CTRL C+V.
+\item Smart: Refine prompt until satisfied.
+\item Less Smart: Study?
+\item Smart: Use it to interact with material. Ask for examples, illustrations, more detail.
+\item Smart: Ask questions, make it ask you practice questions. Reason through.
+\item Smart: If you think it may make a mistake, post on EdStem.
+\item Less Smart: Blind Trust
+\item Smart: Critical Thinking
+\item Ungraded problem sets are essential for understanding material.
+\item Doing problem sets yourself prevents self-deception about ability.
+\end{itemize}
+\subsection{Assessments and Logistics}
+\begin{itemize}
+\item Problem sets are fair game for exams.
+\begin{itemize}
+    \item Good performance on problem sets can help with reference letters.
+    \item Upload solutions by Wednesday 15:00 the week after posting.
+    \item Solutions should be uploaded the day before tutorial discussion.
+    \item Assessments include in-person pen and paper exams, no books, no internet.
+    \item Midterm exam: 30\% of grade.
+    \item Midterm exam date: Friday November 6, 2026.
+    \item Midterm exam material: up to and including optimization.
+    \item Midterm study guide: lecture of Monday in week 4.
+    \item Final exam: 70\% of grade.
+    \item Final exam date: exam week January 4-8, 2027.
+    \item Final study guide: lecture of Monday in week 8 or 9.
+\end{itemize}
+\end{itemize}
+\subsection{Machine Learning Definition}
+\begin{itemize}
+\item Machine Learning definition by Samuel (1959): field of study that gives computers ability to learn without explicit programming.
+\begin{itemize}
+    \item Key terms in definition: 'to learn', 'explicitly programmed'.
+    \item Definition (Mitchell, 1997): A computer program is said to learn from experience E with respect to class of tasks T and performance measure P if its performance at tasks in T, as measured by P, improves with experience E.
+    \item Example: detecting faces in images.
+    \item Experience E (data): images (matrices of pixel values) with labels ("contains face" or "contains no face")
+    \item Task T: Predict the label only based on the image.
+    \item Performance measure P: e.g. share of correct predictions.
+    \item Machine learning is defined as a field of study that gives computers the ability to learn without being explicitly programmed.
+    \item Two key phrases in the definition: learning and not being explicitly programmed.
+    \item A computer program is said to learn from experience E with respect to a task T and performance measure P if its performance at T improves with E.
+    \item Example task: writing an exam for ETS; performance measure: number of points obtained.
+    \item Learning is demonstrated when performance at a task improves with more experience.
+    \item Example in machine learning: detecting faces in images.
+    \item Data for image detection consists of images represented as matrices of pixel values.
+    \item Labels for images: contains a face or does not contain a face.
+    \item Task: predict the label based on the picture.
+    \item Performance measure: share of correct predictions.
+\end{itemize}
+\end{itemize}
+\subsection{Explicit Programming vs. Machine Learning}
+\begin{itemize}
+\item Explicit Programming: Examples
+\begin{itemize}
+    \item 1. A child: Not explicitly programmed. Often does things not intended by the parents.
+    \item 2. Army unit with command-type tactics: Explicit programming. Performs exact sequence of steps decided in advance by commander.
+    \item 3. Army unit with mission-type tactics: No explicit programming. Chooses own method to accomplish mission and varies approach if situation changes.
+    \item 4. ELIZA (Weizenbaum, 1966): Explicit programming. Classical example of long if-else block designed by Weizenbaum.
+    \item 5. ChatGPT (Brown, 2020): Not explicitly programmed. Can extract information or statements not intended by authors.
+    \item Advantages of avoiding explicit programming: portability (similar code for very different problems).
+    \item Advantages of avoiding explicit programming: reduced reliance on experts (cost: experts are expensive).
+\end{itemize}
+\end{itemize}
+\subsection{Paradigms of Machine Learning}
+\begin{itemize}
+\item Paradigms of ML listed as:
+\begin{itemize}
+    \item Goal: predict Y (label/outcome/dependent variable) given X (feature/predictors/covariates/independent variables)
+    \item Examples: classify spam email from text
+    \item Examples: predict loan repayment from financial info
+    \item Examples: predict stock prices from indicators
+    \item Examples: classify handwritten digits from images
+    \item Examples: classify objects (human/cat) in images
+    \item Examples: recognize faces
+    \item Goal of unsupervised learning:
+    \item Examples include: recognize similar images without labels
+    \item Examples include: reduce dataset size while preserving information
+    \item Examples include: detect outliers
+    \item Example: Image Reduction
+    \item Left image: Black-white version of photograph of Queen''s Tower by Chris Sampson, Wikimedia Commons, CC BY-SA 2.0
+    \item Right image: Reduction of left image to 13\% of file size
+    \item Storage and file sharing cheaper at cost of some image quality
+    \item Reinforcement Learning goal:
+    \item Examples of Reinforcement Learning applications:
+    \item Artificial Intelligence: Turing Test 'The Imitation Game'
+    \item Illustration shows player C trying to distinguish between A (human) and B (machine)
+    \item Illustration by Juan Alberto Sánchez Margallo, CC BY 2.5
+\end{itemize}
+\end{itemize}
+\subsection{Additional points}
+\begin{itemize}
+\item Advantages of avoiding explicit programming:
+\item Disadvantages of avoiding explicit programming:
+\item Attempted to create an image of hitting a fly on a vase with a hammer, resulting in a bee and a hammer in the head.
+\item Classic dataset used for unsupervised learning.
+\item How to split a sentence into X's and y's?
+\item Supervised and unsupervised learning combined in semi-supervised learning.
+\item Reinforcement learning is needed for successful chatbots.
+\item Class schedule changes and adaptation are necessary for students.
+\end{itemize}
+\subsection{Historical Context}
+\begin{itemize}
+\item Samuel (1959) conducted early machine learning studies using checkers.
+\item Silver et al. (2016): Mastering the game of Go with deep neural networks and tree search, Nature, 529, 484--489.
+\item Vinyals et al. (2019): Grandmaster level in StarCraft II using multi-agent reinforcement learning, Nature, 575, 350--354.
+\item Weizenbaum (1966): ELIZA---a computer program for the study of natural language communication between man and machine, Communications of the ACM, 9, 36--45.
+\end{itemize}
+\subsection{References and Textbooks}
+\begin{itemize}
+\item References II listed in lecture slides.
+\item No textbook provided; references to free textbooks available.
+\item Recommended textbook: 'Introduction to Statistical Learning' (ISL), with Python code.
+\item Other textbook: 'Deep Learning' (DL), covering 1-2 chapters.
+\item References in top right corner: chapter and section numbers.
+\end{itemize}
+\subsection{Course Logistics}
+\begin{itemize}
+\item Lectures on Monday: 9-11 and 1-3, identical where possible.
+\item Tutorials on Fridays in small groups.
+\item Problem sets: first voluntary set uploaded at 4 p.m., submitted Wednesday.
+\item Solutions uploaded after last tutorial.
+\item Breaks during lecture for questions or personal needs.
+\item 5-10 minutes for Q\&A in first lecture; more effective with small groups (2-3 people).
+\item Office hours: sign up via link on slides or QR code on slides.
+\item Booking rules: book at least 2 days in advance; max 14 days in advance.
+\item Book only one meeting per week per student; avoid booking for following week.
+\item Office hours under-subscribed first few weeks; oversubscribed after week 8.
+\item Midterm may cause quieter weeks (e.g., week 4-5).
+\item Communication via platform; fewer emails preferred.
+\item Use platform for questions; assume familiarity with it.
+\item Pre-course announcements help avoid confusion; check them if unsure.
+\item Post threads to ask questions; helps peers and yourself.
+\item Post code, chatbot interactions, or other content for discussion.
+\item Private matters: send to program team, not via email or private thread.
+\item In extreme cases (e.g., instructor sick), post on canvas.
+\item Use SDM for questions, exams, etc.; also applies to office hours.
+\item Ask questions during lecture, breaks, office hours, or via stream.
+\end{itemize}
+\subsection{Prerequisites and Expectations}
+\begin{itemize}
+\item Expect knowledge of probability and statistics from last year; will review concepts.
+\item Quick refreshers in lectures; review concepts if struggling.
+\item Expectation of a random variable is a key concept to know.
+\item Variance of a random variable is a key concept to know.
+\item Covariance of a random variable and conditional expectation are key concepts to know.
+\item Partial derivatives are expected to be known.
+\item Matrices, vectors, and matrix-vector multiplication are expected to be known.
+\item Python is an industry standard; brushing up is recommended.
+\item Python will be used for applying tools in lectures, tutorials, problem sets, and exams.
+\item Numpy is essential for linear algebra and machine learning.
+\item Linear algebra and matrix-vector multiplication are foundational for machine learning.
+\item Numpy will appear in exams.
+\item First week of tutorials will focus on numpy.
+\item Laptops are required for tutorials.
+\item Problems at zero will be discussed in the first tutorial.
+\item Problems at zero is a resource to revisit basics like for loops, f blocks, and numpy.
+\end{itemize}
+\subsection{AI and Machine Learning}
+\begin{itemize}
+\item Generative AI is expected to be covered as this class is called machine learning.
+\item Colleagues expect AI usage to be taught.
+\item Generative AI's inner workings are the focus, not just its use.
+\item AI is compared to a four-stroke engine, emphasizing understanding over mere operation.
+\item Understanding AI is a different skill than using AI.
+\item A diesel engine analogy is used to explain the difference between knowing how something works and using it.
+\item AI is a tool with intelligent and less intelligent ways of use.
+\item Example of poor AI use: copying and pasting problem set solutions without critical thinking.
+\item AI can replace certain jobs, making smart AI use crucial for career success.
+\item Developing efficient AI use is key to career success in any field.
+\item Studying with AI is underutilized by students, despite its potential.
+\item AI can help break down complex concepts into simpler examples for understanding.
+\item Students should use AI to study, ask for clarification, and verify correctness.
+\item Example given of using a good tool in a bad way.
+\item Used an image generator to create an image of Homer Simpson using a hammer in a nonsensical way.
+\end{itemize}
+\subsection{Poor Instruction and AI Outputs}
+\begin{itemize}
+\item Example used to illustrate poor instruction leading to unintended output.
+\begin{itemize}
+    \item Analogy to workplace scenario: boss asks for a slide on how not to use a tool, and the output is a confusing image.
+    \item Example of AI-generated false information leading to potential nuclear conflict.
+    \item Report suggested nuclear materials on a Chinese ship heading to Iran, based on AI analysis.
+    \item AI-generated data was incorrect, leading to potential military action.
+    \item Analyst failed to verify AI-generated findings, risking escalation.
+    \item Emphasis on due diligence and critical evaluation of AI outputs.
+\end{itemize}
+\end{itemize}
+\subsection{Learning and Assessment}
+\begin{itemize}
+\item Students say they study by reading slides, which teaches recognition of material.
+\begin{itemize}
+    \item Reading slides is not sufficient for mastery, comparing to driving a unicycle.
+    \item Voluntary problem sets are the only way to learn by doing.
+    \item In-class exercises occur every 5-10 slides, stopping lecture for problem-solving.
+    \item In-class exercises involve raising hands for questions until problem is solved.
+    \item Problem sets and in-class exercises are ungraded and voluntary.
+    \item Assessment includes midterm (20\%) and final (70\%).
+    \item Midterm is at end of week five, Friday, November 6th, covering up to optimisation.
+    \item Final exam is in January 4-8, exact dates to be confirmed.
+    \item Exam content is identical to midterm but longer.
+    \item Students are not expected to bring laptops to lectures.
+    \item Exam does not require handwriting code; no code engine or compiler expected.
+    \item Exams will involve writing code and interpreting AI outputs.
+    \item Students are not expected to implement everything from scratch.
+    \item Most students will not be hired for hardcore backend coding.
+    \item Focus is on interactions between economics, finance, and data science.
+    \item Exams will provide code with no syntax errors but potential logical errors.
+    \item Students must verify if code produces correct results.
+    \item Example: Ensuring net present value is calculated correctly.
+    \item Practice involves problem sets and using AI to test code.
+    \item Students should verify if AI performs tasks as instructed.
+    \item Cheat sheet includes numpy and PyTorch commands.
+    \item Students must understand code context within a class.
+    \item Programming concepts are taught via cheat sheets and problem sets.
+    \item Functions like np.dot.max are simple and named clearly.
+    \item Students will encounter problems requiring code interpretation.
+    \item Performance measurement involves defining what 'random' means or what set is used.
+    \item Evaluate performance by randomly drawing 10 questions from 1400.
+    \item Randomness in evaluation is difficult to manage.
+    \item Studying more can improve performance, but it's unclear if it's due to learning or better question draw.
+    \item Distinguish between learning and luck in performance improvement.
+    \item Problem set one includes tasks to define E, T, P, and formulate goals at the intersection of economics, finance, and data science.
+    \item Problem set one asks to define E, P, and T for given tasks.
+    \item Discriminate in science means to tell things apart.
+    \item Discriminate between solution approaches by determining which is better.
+    \item Explicit programming is defined through examples, not formal definitions.
+    \item Explicit programming is contrasted with implicit learning in children.
+    \item Children are not explicitly programmed; they learn through experience.
+    \item Explicit programming involves a list of case-based instructions.
+    \item Explicit programming is seen in military command type tactics with step-by-step instructions.
+    \item Mission type tactics allow units to decide how to achieve a mission using available tools.
+    \item If there's an obstacle between two trees, you go around it, not through it.
+    \item The general cannot know about obstacles because they are not provided.
+    \item Soldiers/decision makers are free to make their own decisions to reach their objective.
+    \item Problem four of the problem set asks to write a chatbot.
+    \item The first chatbot was called Eliza, written in 1966.
+    \item Eliza was written during the infancy of machine learning and programming.
+    \item Eliza is essentially a long list of if-else blocks or switch statements.
+    \item Eliza is a therapist, specifically a Bulgarian therapist.
+    \item Eliza is associated with a new school of therapy that focuses on listening and interaction.
+    \item Eliza has a list of 100 queries; if a query is not in the list, it replies with a default query.
+    \item Default query for Eliza is: 'How does it make you feel?'
+\end{itemize}
+\end{itemize}
+\subsection{Eliza and the Eliza Effect}
+\begin{itemize}
+\item Eliza's responses are based on pattern matching and predefined replies.
+\begin{itemize}
+    \item Eliza was a sensation in the 1960s due to its ability to mimic a therapist.
+    \item The Eliza effect refers to attributing human emotions to a simple computer program.
+    \item People today have emotional or romantic relationships with chatbots.
+\end{itemize}
+\end{itemize}
+\subsection{AI and Explicit Programming}
+\begin{itemize}
+\item ChatGPT is not explicitly programmed, allowing extraction of unintended information.
+\begin{itemize}
+    \item Example: Asking about 'tasteless poison' yields no helpful response, but asking for slides on the topic yields helpful content.
+    \item AI can bypass academic misconduct safeguards if framed as a practice exam for double-checking.
+    \item Advantages of not explicit programming: no need to predefine all use cases, portable across problems.
+\end{itemize}
+\item AI reduces reliance on experts, lowering costs, but experts are often better than random individuals.
+\begin{itemize}
+    \item AI can outperform human experts in some domains by avoiding explicit programming.
+\end{itemize}
+\end{itemize}
+\subsection{AI and Fairness}
+\begin{itemize}
+\item Disadvantages include loss of control, similar to a child developing beyond parental expectations.
+\begin{itemize}
+    \item Fairness cannot be guaranteed with AI, unlike explicitly programmed systems like Eliza.
+    \item Explicit programming allows clear definition of behavior, e.g., in a criminal court setting.
+    \item AI can be used in criminal justice to determine guilt or innocence.
+\end{itemize}
+\item AI decisions may rely on protected characteristics like religion, sex, gender, race, or sexual identity.
+\begin{itemize}
+    \item AI may infer protected characteristics even if not explicitly provided.
+    \item AI decisions are hard to control or stop in all circumstances.
+    \item Human judges may also have biases based on protected characteristics.
+    \item AI is expected to be fair in justice systems, but it cannot achieve absolute fairness.
+    \item Techniques exist to improve AI fairness and diagnose its behavior.
+    \item Trade-offs are inherent in AI fairness and explainability.
+\end{itemize}
+\end{itemize}
+\subsection{Eliza's Decision-Making}
+\begin{itemize}
+\item Eliza, a simple AI, has clear decision-making logic with if-else structures.
+\begin{itemize}
+    \item Eliza's decisions can be directly traced to specific inputs.
+\end{itemize}
+\end{itemize}
+\subsection{ChatGPT and Decision-Making}
+\begin{itemize}
+\item ChatGPT's decisions are based on complex numerical data, hard for humans to interpret.
+\begin{itemize}
+    \item Humans are poor at parsing pixel data but good at analyzing images.
+    \item Complex tasks like reasoning require implicit programming, not explicit training.
+\end{itemize}
+\end{itemize}
+\subsection{Machine Learning Paradigms}
+\begin{itemize}
+\item Three paradigms of machine learning are discussed, with 'paradigm' meaning pillars.
+\begin{itemize}
+    \item Three types of machine learning: supervised learning, unsupervised learning, reinforcement learning.
+    \item Most people associate machine learning with supervised learning.
+    \item 70\% of the class is on reinforcement learning.
+\end{itemize}
+\end{itemize}
+\subsection{Supervised Learning}
+\begin{itemize}
+\item Supervised learning is prediction.
+\begin{itemize}
+    \item Supervised learning uses data x to predict y.
+    \item X is called features, covariates, independent variables, or predictors.
+    \item Y is the target variable to be predicted.
+    \item Example: Classify email as spam or not; x is email text, y is spam/not spam.
+    \item Example: Predict loan repayment; x is financial data, y is repayment status.
+    \item Example: Predict stock prices; x is indicators, y is stock price.
+    \item Example: Classify handwritten digits; x is image, y is digit (0-9).
+    \item Y can have multiple values (e.g., 10 labels for digits).
+    \item Examples include recognising a cat, a human, or a particular type of object.
+    \item Usage context matters: surveillance, security, detecting sleep while driving, face recognition.
+\end{itemize}
+\end{itemize}
+\subsection{mNIST Dataset}
+\begin{itemize}
+\item Dataset: mNIST, a classic machine learning dataset.
+\begin{itemize}
+    \item mNIST is based on predicting handwritten digits from images.
+    \item Historical application: sorting mail by postcode to route letters efficiently.
+    \item Postcodes in many countries are digits (e.g., US: 5 digits).
+    \item Handwriting variation makes digit recognition challenging.
+    \item Automating mail sorting was expensive and required human workers reading digits.
+    \item Standardized sizes and cameras were used to generate data for automation.
+    \item Key decision in machine learning: what data is needed for the problem.
+    \item Data must be relevant and standardized to avoid issues like predicting for pink or green envelopes.
+    \item Data format: 49x49 matrices of grayscale images.
+    \item Data preprocessing is required to handle variations in color and style.
+    \item Limited data on pink envelopes; transfer knowledge from blue/black ink data.
+\end{itemize}
+\end{itemize}
+\subsection{Unsupervised Learning}
+\begin{itemize}
+\item Unsupervised learning: no labels provided by supervisor.
+\item Without labels, aim to find similarities between images/digits.
+\item Unsupervised learning used for grouping data/digits without labels.
+\item Unsupervised methods can achieve similar results to supervised learning without human annotators.
+\end{itemize}
+\subsection{Dimensionality Reduction}
+\begin{itemize}
+\item Dimensionality reduction as machine learning problem; predict original image from reduced version.
+\begin{itemize}
+    \item Reduce dimensionality while preserving information; classical signal processing problem.
+\end{itemize}
+\end{itemize}
+\subsection{Examples of Data and Labeling}
+\begin{itemize}
+\item Examples: pixel data without labels; labels obtained from humans.
+\begin{itemize}
+    \item ChatGPT trained on internet text data; no explicit human labeling.
+    \item Example: sentence from internet with no explicit label.
+\end{itemize}
+\item Generative AI relies on blend of supervised and unsupervised methods.
+\begin{itemize}
+    \item Semi-supervised learning combines supervised and unsupervised approaches.
+    \item First good chatbots trained using this method.
+\end{itemize}
+\end{itemize}
+\subsection{Text Prediction and Chatbot Training}
+\begin{itemize}
+\item Text prediction for the next word is a key idea.
+\begin{itemize}
+    \item ChatGPT's job is to predict the next word.
+    \item Dataset consists of sentences, not connected.
+    \item Cannot directly apply chatbot training on sentence-by-sentence data.
+    \item X's and y's need to be defined; y's are not present initially.
+    \item Take a sentence with n words, mask the first n-1 words.
+    \item Predict the missing word; the truth is the masked word (y).
+    \item Example: 'Today I had a, uh, in machine learning' $\to$ predict 'lecture'.
+\end{itemize}
+\end{itemize}
+\subsection{Challenges in Text Similarity and Prediction}
+\begin{itemize}
+\item Measuring similarity between text is a good idea but challenging.
+\begin{itemize}
+    \item Correlation methods won't work due to non-linear language.
+    \item Correlations are linear and used in econometrics.
+\end{itemize}
+\end{itemize}
+\subsection{Dimensionality Reduction and Quality Trade-offs}
+\begin{itemize}
+\item Example of Queen's Tower with 97\% dimensionality reduction.
+\begin{itemize}
+    \item Reduced image looks scrambled on small phones.
+    \item Tools to reduce dimensionality without user complaints.
+    \item Cost reduction for platforms sending images/GIFs/videos; balance quality and size.
+    \item Companies often lose money initially to develop a good product.
+    \item Amazon, Uber, Tesla, and WhatsApp all lost money in their first 20 years.
+    \item User base locked in to product allows quality reduction to cut costs.
+    \item Quality reduction must not cause user switch.
+    \item WhatsApp reduced image quality over time.
+    \item People don't switch services because friends are on that service.
+    \item Most people go with defaults and don't realize alternatives.
+    \item 2\% of people who realize can send with full quality to prevent switching.
+\end{itemize}
+\end{itemize}
+\subsection{Reinforcement Learning and Dynamic Decision-Making}
+\begin{itemize}
+\item Third pillar of machine learning is reinforcement learning.
+\begin{itemize}
+    \item Reinforcement learning is like playing games: checkers, chess, go, Atari.
+    \item Games involve dynamic decision making; one move can determine outcome.
+    \item In chess, a bad move in round ten may lead to loss in round 15.
+    \item Dynamic consequences of actions affect future outcomes: studying today impacts tomorrow's understanding.
+    \item Actions have dynamic consequences; working out today makes you stronger.
+    \item Games are test environments for dynamic decision-making tools.
+    \item Dynamic decisions include allocating study time: today vs. tomorrow.
+    \item Leaving work until last moment can be a risky strategy.
+    \item Dynamic decisions made weeks prior can lead to current[unrendered CJK text].
+    \item All examples are linked to dynamic decision-making.
+    \item Atari breakout is a simple game with screen pixel input as high-dimensional data.
+    \item Goal is to maximize score, which is a performance measure.
+    \item Experience comes from playing more games, generating sensory input (screen images).
+    \item The question is: should you move left or right?
+    \item Game involves bouncing a ball to avoid hitting squares at the bottom.
+    \item Player moves a red bar left to right to prevent the ball from passing.
+    \item Agent fails initially but learns to catch the ball after two hours of training.
+    \item Dynamic decision required: current action affects future movement.
+    \item Ball bounce direction depends on where it is hit.
+    \item Agent learns to predict ball trajectory and position the bar optimally.
+    \item Training an agent takes longer than training a human.
+    \item AI can outperform humans in games like Atari.
+\end{itemize}
+\end{itemize}
+\subsection{Machine Learning and Artificial Intelligence}
+\begin{itemize}
+\item Machine learning is a subset of artificial intelligence.
+\begin{itemize}
+    \item Symbolic AI, like Eliza, is not machine learning.
+    \item Examples include AlphaGo, StarCraft II, and real-world applications in physics and biology.
+    \item Generative AI is a subset of machine learning, overlapping but not entirely the same as deep learning.
+    \item Defining intelligence is complex and could be a lecture on its own.
+\end{itemize}
+\end{itemize}
+\subsection{Turing's Imitation Game}
+\begin{itemize}
+\item Turing's Imitation Game involves a human communicating with a computer and a person trying to determine if they are interacting with a human or a machine.
+\begin{itemize}
+    \item The goal of the Imitation Game is to assess if a computer can convincingly mimic human intelligence.
+\end{itemize}
+\end{itemize}
+\subsection{Supervised Learning and Probability}
+\begin{itemize}
+\item Next week's lecture will cover supervised learning, with materials from probability and statistics.
+\begin{itemize}
+    \item Topics include conditional probability, expectations, joint distribution of two variables, and conditional expectations.
+\end{itemize}
+\end{itemize}
+\subsection{AI and Human-Machine Distinction}
+\begin{itemize}
+\item CAPTCHA systems use machine learning to distinguish humans from computers.
+\begin{itemize}
+    \item As AI improves, distinguishing humans from machines becomes harder and more costly for both humans and computers.
+    \item Future methods may include biometric verification like fingerprint recognition.
+\end{itemize}
+\end{itemize}
+\subsection{Learning Resources}
+\begin{itemize}
+\item Reading all machine learning books is recommended for mastery, though no single book covers everything.
+\begin{itemize}
+    \item Pandas are not emphasized, but numpy is used.
+\end{itemize}
+\end{itemize}
+\subsection{Lecture Logistics}
+\begin{itemize}
+\item Recording of the lecture shows the blank screen issue.
+\begin{itemize}
+    \item No presentation required from participants.
+    \item No binding requirement for slide upload.
+    \item Most participants did not upload slides.
+    \item Slides can be sent via email for inclusion.
+\end{itemize}
+\end{itemize}
+\subsection{Presentation and Pricing}
+\begin{itemize}
+\item Workplace context requires space allocation.
+\begin{itemize}
+    \item Higher end of price integral applies to presentation.
+    \item Price is more associated with presentation quality.
+    \item One month required to gather materials.
+    \item No rush is advised.
+\end{itemize}
+\end{itemize}
+\subsection{Greeting and Context}
+\begin{itemize}
+\item Greeting: Good morning, repeated twice.
+\begin{itemize}
+    \item Statement about making people forget things last minute.
+\end{itemize}
+\end{itemize}
+\end{document}

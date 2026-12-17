@@ -1,0 +1,362 @@
+[
+  {
+    "page": 1,
+    "text": "Regularization\nMachine Learning EFDS 2026\nLecture 5\n"
+  },
+  {
+    "page": 2,
+    "text": "–\nLecture Plan\nWeek\nTopic\nWeek 1\nIntroduction to module & ML\nWeek 2\nSupervised Learning I\nWeek 3\nSupervised Learning II\nWeek 4\nOptimization\nWeek 5\nRegularized Regression\nWeek 6\nPost-Selection Inference & Double Machine Learning\nWeek 7\nNeural Networks I\nWeek 8\nNeural Networks II\nWeek 9\nUnsupervised Learning & Reinforcement Learning\nWeek 10\nRevision & Mock exam\nThe revision & mock exam session may be scheduled as an 11th session if the lecture is slower than\nexpected.\n2 / 51\n"
+  },
+  {
+    "page": 3,
+    "text": "–\nOutline\nApplication of Optimization to Supervised ML\nℓp Norm\nOLS for Supervised Machine Learning\nRegularized Regression\nRidge\nRegularized Regression\nLASSO\n3 / 51\n"
+  },
+  {
+    "page": 4,
+    "text": "Notes\n"
+  },
+  {
+    "page": 5,
+    "text": "Application of Optimization to Supervised ML –\nOutline\nApplication of Optimization to Supervised ML\nℓp Norm\nOLS for Supervised Machine Learning\nRegularized Regression\nRidge\nRegularized Regression\nLASSO\n4 / 51\n"
+  },
+  {
+    "page": 6,
+    "text": "Application of Optimization to Supervised ML –\nA Specific Objective\nG objective training error\nf0(θ) = 1\nn\nn\nX\ni=1\nℓ(Yi, fθ(Xi)),\nG structure\nG linear function of ℓ(Yi, fθ(Xi))\nG gradient, Hessian etc are linear operators\n∇θf0(θ) = 1\nn\nn\n∑\ni=1\n∇θℓ(Yi, fθ(Xi))\n5 / 51\n"
+  },
+  {
+    "page": 7,
+    "text": "Application of Optimization to Supervised ML –\nStochastic Gradient Descent\nDL 8.1.3\nG evaluating ∇θℓ(Yi, fθ(Xi)) for all i = 1, . . . , n is sometimes expensive\nG training error 1\nn\nnP\ni=1\nℓ(Yi, fθ(Xi)) ≈E[ℓ(Y, fθ(X))]\nG can use a random subset B ⊂{1, . . . , n},\n1\n|B|\n|B|\nX\nb=1\nℓ(YBb, fθ(XBb)) ≈E[ℓ(Y, fθ(X))]\nG |B| is called batch size\n1. higher |B|: more accurate estimate of error\n2. lower |B|: cheaper to compute\nG in practice\nG choose |B| depending on hardware\nG sort training data randomly once, then proceed in blocks\nG only update step sizes after epoch: pass through entire training set\n6 / 51\n"
+  },
+  {
+    "page": 8,
+    "text": "Application of Optimization to Supervised ML –\nHow do you know you know?\nPublic Domain\n"
+  },
+  {
+    "page": 9,
+    "text": "Application of Optimization to Supervised ML –\nPractice: Stochastic Gradient Descent\nConsider a regression with a single constant regressor (the intercept). Our goal is to minimize the\naverage of the squared residuals\nmin\nβ∈R\n1\n3\n\u0002\n(y1 −x1β)2 + (y2 −x2β)2 + (y3 −x3β)2\u0003\n.\nThe data is (x1, y1) = (1, 3), (x2, y2) = (1, −1), (x3, y3) = (1, 5).\n1. Consider the constant step size α = 0.25 and the starting value β0 = 1.\n2. Suppose the data are already shuffled. Consider batch size |B| = 1.\n3. Compute the first SGD update.\n4. Compute the second SGD update.\n7 / 51\n"
+  },
+  {
+    "page": 10,
+    "text": "Application of Optimization to Supervised ML –\nSolution: Stochastic Gradient Descent\n8 / 51\n"
+  },
+  {
+    "page": 11,
+    "text": "Application of Optimization to Supervised ML –\nNow you know!\nPublic Domain\n"
+  },
+  {
+    "page": 12,
+    "text": "Application of Optimization to Supervised ML –\nTraining and Test Loss during Iterative Optimization\nFigure 7.3 of “Deep Learning” Book\n9 / 51\n"
+  },
+  {
+    "page": 13,
+    "text": "Application of Optimization to Supervised ML –\nEarly Stopping\nDL 7.8\nG optimization\nG is costly\nG leads to overfitting\nG “early stopping is a free lunch”\n10 / 51\n"
+  },
+  {
+    "page": 14,
+    "text": "Application of Optimization to Supervised ML –\nEarly Stopping Algorithm, Alg. 7.1 in “Deep Learning”\nInput: Initial parameters θ0, patience p, steps between evaluations n\nOutput: Best parameters θ∗, best number of training steps i∗\nθ ←θ0, i ←0, j ←0, v ←∞, θ∗←θ, i∗←i\nwhile j < p do\nUpdate θ by running the training algorithm for n steps\ni ←i + n\nv′ ←ValidationSetError(θ)\nif v′ < v then\nj ←0, θ∗←θ, i∗←i, v ←v′\nend\nelse\nj ←j + 1\nend\nend\nreturn θ∗, i∗\n11 / 51\n"
+  },
+  {
+    "page": 15,
+    "text": "Notes\n"
+  },
+  {
+    "page": 16,
+    "text": "ℓp Norm –\nOutline\nApplication of Optimization to Supervised ML\nℓp Norm\nOLS for Supervised Machine Learning\nRegularized Regression\nRidge\nRegularized Regression\nLASSO\n12 / 51\n"
+  },
+  {
+    "page": 17,
+    "text": "ℓp Norm –\nMathematical Norms\nMathematical Norm\nA norm is a function f : Rd →R such that:\n1. f(x) ≥0 for all x ∈Rd,\nnon-negativity\n2. f(x) = 0 if and only if x = 0 ∈Rd,\npoint-separation\n3. For all x ∈Rd and a ∈R, f(ax) = |a|f(x),\npositive homogeneity\n4. For all x, y ∈Rd, f(x + y) ≤f(x) + f(y).\nsubadditivity/triangle inequality\nG We use norms to define distances between two points: For x, y ∈Rd and a norm f, we define the\nf-distance between x and y as\nd(x, y) = f(x −y).\nG Intuitively, f(x) measures the distance to 0 ∈Rd because f(x) = f(x −0) = d(x, 0).\nG If f is a norm, we often write ∥x∥f := f(x).\n13 / 51\n"
+  },
+  {
+    "page": 18,
+    "text": "ℓp Norm –\nNorms and Convexity\nG You show on problem set 5 that any norm ∥·∥f : Rd →R is a convex function.\nG For x0 ∈Rd and d ≥0, we define the f-ball around x0 with radius r by\nBf(x0, d) = {x ∈Rd | ∥x −x0∥f ≤r}.\nG The convexity of a norm f implies that Bf(x0, r) is convex.\nG As we see below, a ball defined by a norm can have various shapes: It does not have to be perfectly\nround. But it has to be convex.\n14 / 51\n"
+  },
+  {
+    "page": 19,
+    "text": "ℓp Norm –\nℓp-Norm\nG For x ∈Rd and p > 0, define\nfp(x) =\n\n\nd\nX\nj=1\n|xj|p\n\n\n1\np\nG You already know this norm for p = 2: It is the Euclidian norm from high-school!\nG The p-norm is a norm when p ≥1. In this case we write ∥x∥p = fp(x).\nG When 0 < p < 1, fp is not a norm because it does not satisfy the triangle inequality. It satisfies the\nother properties and is thus called a pseudo-norm or quasi-norm. For p = 0, the formula is\nundefined; instead one defines f0(x) = Pd\nj=1 1xj̸=0, the number of non-zero entries, which also does\nnot satisfy positive homogeneity.\nG Common names\nG l1 norm (or 1-norm) is called Manhattan distance,\nG l2 norm (or 2-norm) is called Euclidian distance,\nG l∞norm is called maximum norm because\nf∞(x) = max\nj=1,...,d |xj|.\n15 / 51\n"
+  },
+  {
+    "page": 20,
+    "text": "ℓp Norm –\nVisualizing Bp(0, 1) for p ≥1\n16 / 51\n"
+  },
+  {
+    "page": 21,
+    "text": "ℓp Norm –\nVisualizing Bp(0, 1) for p < 1\n17 / 51\n"
+  },
+  {
+    "page": 22,
+    "text": "ℓp Norm –\nHow do you know you know?\nPublic Domain\n"
+  },
+  {
+    "page": 23,
+    "text": "ℓp Norm –\nPractice: ℓp norms\nConsider x = (1, −2, 3, 1, 1) and y = (1, 2, 4, 1, 3).\nG Compute ∥x∥2.\nG Compute ∥y∥1.\nG Compute ∥x −y∥∞.\nG Compute f0.5(x + y).\n18 / 51\n"
+  },
+  {
+    "page": 24,
+    "text": "ℓp Norm –\nSolution: ℓp norms\n19 / 51\n"
+  },
+  {
+    "page": 25,
+    "text": "ℓp Norm –\nNow you know!\nPublic Domain\n"
+  },
+  {
+    "page": 26,
+    "text": "Notes\n"
+  },
+  {
+    "page": 27,
+    "text": "OLS for Supervised Machine Learning –\nOutline\nApplication of Optimization to Supervised ML\nℓp Norm\nOLS for Supervised Machine Learning\nRegularized Regression\nRidge\nRegularized Regression\nLASSO\n20 / 51\n"
+  },
+  {
+    "page": 28,
+    "text": "OLS for Supervised Machine Learning –\nOLS for Nonparametric Regression\nG If E[Y|X = x] = f(x) is continuous and x ∈[a, b] then\nG we could regress Y on polynomials of X up to degree K.\nG For example for K = 3, we would regress Y on 1, X, X2, and X3.\nG We then get the estimated regression function regression function\nˆf(x) =\nK\n∑\nk=0\nˆaOLS\nk\nxk.\nG Here, the degree K is a tuning parameter: higher K leads to\nG less bias/ less underfitting, but\nG higher variance/ more overfitting.\n21 / 51\n"
+  },
+  {
+    "page": 29,
+    "text": "OLS for Supervised Machine Learning –\nWeierstraß-Theorem\nWeierstraß Universal Approximation Theorem\nLet f : [a, b] →R be a continuous function. Then for all ε > 0, there exists a K ∈N and (ak)k=0,1...,K\nsuch that\nsup\nx∈[a,b]\n\f\f\f\f\ff(x) −\nK\nX\nk=0\nakxk\n\f\f\f\f\f ≤ε.\nG Higher dimensional versions exist using the notion of compact sets (Stone-Weierstraß).\nG The more “wiggly” f, the higher K has to be.\nG The only problem of this theorem: It does not tell us what K should be for a particular ε. That\ndepends on f.\n22 / 51\n"
+  },
+  {
+    "page": 30,
+    "text": "OLS for Supervised Machine Learning –\nOLS for Nonparametric Regression: Choosing K\nFigure 5.3 of “Deep Learning”\n23 / 51\n"
+  },
+  {
+    "page": 31,
+    "text": "OLS for Supervised Machine Learning –\nOLS in high dimensions\nG n number of observations in training data\nG p number of features\nG classical regime (Econometrics 1)\nG p fixed, n →∞This means that the number of features is eventually tiny compared to the number of\nobservations.\nG Under these circumstances, OLS converges to the true parameter (consistency).\nG high-dimensional regime\nG p →∞, n →∞, p/n →∞This means that the number of features is (eventually) much larger\ncompared to the number of observations.\nG What happens to OLS? If p > n,\nG X′X no longer invertible\nG smallest eigenvalue is zero: ∃β̸ = 0 : Xβ = 0\nG 0 = minβ̸=0 β′ 1\nn X′Xβ\nG numerical instability\n24 / 51\n"
+  },
+  {
+    "page": 32,
+    "text": "OLS for Supervised Machine Learning –\nHow do you know you know?\nPublic Domain\n"
+  },
+  {
+    "page": 33,
+    "text": "OLS for Supervised Machine Learning –\nPractice: Fragility of OLS\nConsider X = (1, 2).\n1. What is n and what is p?\n2. Compute X′X.\n3. Compute (X′X)−1 using the formula\n\u0012a1,1\na1,2\na2,1\na2,2\n\u0013−1\n=\n1\na1,1a2,2 −a2,1a1,2\n\u0012 a2,2\n−a1,2\n−a2,1\na1,1\n\u0013\n.\n25 / 51\n"
+  },
+  {
+    "page": 34,
+    "text": "OLS for Supervised Machine Learning –\nSolution: Fragility of OLS\n26 / 51\n"
+  },
+  {
+    "page": 35,
+    "text": "OLS for Supervised Machine Learning –\nNow you know!\nPublic Domain\n"
+  },
+  {
+    "page": 36,
+    "text": "Notes\n"
+  },
+  {
+    "page": 37,
+    "text": "Regularized Regression –\nOutline\nApplication of Optimization to Supervised ML\nℓp Norm\nOLS for Supervised Machine Learning\nRegularized Regression\nRidge\nRegularized Regression\nLASSO\n27 / 51\n"
+  },
+  {
+    "page": 38,
+    "text": "Regularized Regression – Ridge\nEarly Stopping for OLS\nWe have learned that early stopping is a way to deal with the overfitting/underfitting trade-off. Any\nsuch method is called a regularization method. It turns out that for OLS, i.e.\nmin\nβ\n1\nn ∥Y −Xβ∥2\n2\nearly stopping almost equivalent to\nmin\nβ\n1\nn ∥Y −Xβ∥2\n2 + λ ∥β∥2\n2 .\nThis is called Ridge regression with penalty (or tuning) parameter λ ≥0. As OLS, it can be solved\nanalytically (the gradient is −2\nnX′(Y −Xβ) + 2λβ)\nˆβR =\n\u00121\nnX′X + λIp\n\u0013−1 1\nnX′y\n28 / 51\n"
+  },
+  {
+    "page": 39,
+    "text": "Regularized Regression – Ridge\nAlgebraic Interpretation of Ridge\nmin\nβ ∥v −Wβ∥2\n2\n|\n{z\n}\nRSS in adjusted OLS solved by Ridge\n= min\nβ\n1\nn\n∥y −Xβ∥2\n2\n|\n{z\n}\nRSS in original OLS\n+λ ∥β∥2\n2\n|{z}\nl2 penalty\nG Problem set 5: this is a convex problem!\nG We can think of it in terms of primal and dual problems.\nG constraint ∥β∥2\n2 ≤c\nprimal,\nG penalty λ ∥β∥2\n2\ndual.\nG If c > 0, then by Slater’s condition, we have strong duality. In particular, primal and dual are\nequivalent for some value λ = λ(c) and c = c(λ).\nG The extreme cases are\nG λ = 0 →ˆβR = ˆβOLS\nG λ = ∞→ˆβR = 0\n29 / 51\n"
+  },
+  {
+    "page": 40,
+    "text": "Regularized Regression – Ridge\nEarly Stopping\nAdapted from figure 7.4 in “Deep Learning”\n30 / 51\n"
+  },
+  {
+    "page": 41,
+    "text": "Regularized Regression – Ridge\nHow do you know you know?\nPublic Domain\n"
+  },
+  {
+    "page": 42,
+    "text": "Regularized Regression – Ridge\nPractice: Ridge Estimation\nConsider X = (1, 2).\n1. What is n and what is p?\n2. Compute X′X.\n3. Compute (X′X + 0.1 I2)−1 using the formula\n\u0012a1,1\na1,2\na2,1\na2,2\n\u0013−1\n=\n1\na1,1a2,2 −a2,1a1,2\n\u0012 a2,2\n−a1,2\n−a2,1\na1,1\n\u0013\n.\n31 / 51\n"
+  },
+  {
+    "page": 43,
+    "text": "Regularized Regression – Ridge\nSolution: Ridge Estimation\n32 / 51\n"
+  },
+  {
+    "page": 44,
+    "text": "Regularized Regression – Ridge\nNow you know!\nPublic Domain\n"
+  },
+  {
+    "page": 45,
+    "text": "Notes\n"
+  },
+  {
+    "page": 46,
+    "text": "Regularized Regression – Regularized Regression\nRegularized Regression\nG Ridge-regression is a particular instance of the regularized regression problem\nmin\nβ\n1\nn ∥Y −Xβ∥2\n2 + λP(β)\nwhere P(β) is a “penalty” term that “penalizes” model complexity.\nG Some common penalty functions are\nP(β) =\n\n\n\n\n\n\n\n\n\n\n\n\n\n∥β∥2\n2\nRidge\n∥β∥1\nLASSO\ndP\nj=1\n1βj̸=0 =: f0(β)\nSubset Selection\nα ∥β∥1 + 1−α\n2\n∥β∥2\n2\nElastic Net\nG How do (pseudo)-norms relate to machine learning?\nG β = 0 is “low complexity”.\nG idea: penalize distance to low complexity to prevent estimated parameters from “going crazy”.\n33 / 51\n"
+  },
+  {
+    "page": 47,
+    "text": "Notes\n"
+  },
+  {
+    "page": 48,
+    "text": "Regularized Regression – LASSO\nGeometry of Regularized Regression: LASSO vs Ridge\nFigure 2 of “Regression Shrinkage and Selection via the Lasso” by Tibshirani, Journal of the Royal Statistical\nSociety. Series B (Methodological), Vol. 58, No. 1 (1996)\n34 / 51\n"
+  },
+  {
+    "page": 49,
+    "text": "Regularized Regression – LASSO\nWhy l1 penalty?\nG the feasible set is diamond shaped\nG closest contour sets of OLS is likely to intersect diamond in a corner\nG corner leads to exact zeros in some components →sparsity\nG lq penalty\nG not convex if q < 1 →hard to compute\nG no “corners” if q > 1 →no sparsity\nG l1 penalty\nG convex\nG corners →sparsity\n35 / 51\n"
+  },
+  {
+    "page": 50,
+    "text": "Regularized Regression – LASSO\nStandardization\nFor implementation, it is customary to standardize y and X such that\n1\nn\nn\nX\ni=1\nyi = 0\nand for all j\n1\nn\nn\nX\ni=1\nXi,j = 0\nand\n1\nn\nn\nX\ni=1\nX2\ni,j = 1.\nBy Frisch-Waugh, this amounts to not penalizing the intercept for the demeaning constraints. The last\nconstraint is imposed to make the coeﬀicients comparable for penalization. Otherwise, scale might\nmatter.\n36 / 51\n"
+  },
+  {
+    "page": 51,
+    "text": "Regularized Regression – LASSO\nSubgradients\n37 / 51\n"
+  },
+  {
+    "page": 52,
+    "text": "Regularized Regression – LASSO\nSolving Univariate LASSO\nG objective is\nf(β) = 1\n2\n1\nn\nn\nX\ni=1\n(yi −xiβ)2 + λ |β|\nG subgradient of |β| is\n∂\n∂β |β| =\n\n\n\n\n\n1\nif β > 0\n[−1, 1]\nif β = 0\n−1\nif β < 0\nG subgradient of objective is\n∂\n∂β f(β) = 1\nn\nn\nX\ni=1\n(yi −xiβ)(−xi) + λ ∂\n∂β |β|\n38 / 51\n"
+  },
+  {
+    "page": 53,
+    "text": "Regularized Regression – LASSO\nSolving Univariate LASSO: KKT-stationarity\n0 = 1\nn\nn\nX\ni=1\n(yi −xiβ)(−xi) + λ ∂\n∂β |β|\n= −1\nn\nn\nX\ni=1\nyixi + β + λ ∂\n∂β |β|\n= −ˆβOLS + β + λ ∂\n∂β |β|\nHence\nˆβLASSO = S\n\u0010\nˆβOLS, λ\n\u0011\n:=\n\n\n\n\n\nˆβOLS −λ\nif ˆβOLS ≥λ,\n0\nif ˆβOLS ∈[−λ, λ],\nˆβOLS + λ\nif ˆβOLS ≤−λ.\n39 / 51\n"
+  },
+  {
+    "page": 54,
+    "text": "Regularized Regression – LASSO\nIllustration of Univariate LASSO\n40 / 51\n"
+  },
+  {
+    "page": 55,
+    "text": "Regularized Regression – LASSO\nIllustration of Univariate LASSO\n41 / 51\n"
+  },
+  {
+    "page": 56,
+    "text": "Regularized Regression – LASSO\nIllustration of Univariate LASSO\n42 / 51\n"
+  },
+  {
+    "page": 57,
+    "text": "Regularized Regression – LASSO\nIllustration of Univariate LASSO\n43 / 51\n"
+  },
+  {
+    "page": 58,
+    "text": "Regularized Regression – LASSO\nSolving Univariate LASSO: Soft-Thresholding\n44 / 51\n"
+  },
+  {
+    "page": 59,
+    "text": "Regularized Regression – LASSO\nSolving Univariate LASSO: Soft-Thresholding I\n45 / 51\n"
+  },
+  {
+    "page": 60,
+    "text": "Regularized Regression – LASSO\nSolving Univariate LASSO: Soft-Thresholding II\n46 / 51\n"
+  },
+  {
+    "page": 61,
+    "text": "Regularized Regression – LASSO\nHow do you know you know?\nPublic Domain\n"
+  },
+  {
+    "page": 62,
+    "text": "Regularized Regression – LASSO\nPractice: LASSO\nConsider a univariate Lasso problem after demeaning. Suppose ˆβOLS = −0.7.\n1. What is ˆβLASSO if λ = 0?\n2. What is ˆβLASSO if λ = 0.2?\n3. What is ˆβLASSO if λ = 0.5?\n4. What is ˆβLASSO if λ = 0.7?\n5. What is ˆβLASSO if λ = 1?\n47 / 51\n"
+  },
+  {
+    "page": 63,
+    "text": "Regularized Regression – LASSO\nSolution: LASSO\n48 / 51\n"
+  },
+  {
+    "page": 64,
+    "text": "Regularized Regression – LASSO\nNow you know!\nPublic Domain\n"
+  },
+  {
+    "page": 65,
+    "text": "Regularized Regression – LASSO\nSolving LASSO: Cyclic Coordinate Descent for fixed λ\nG initialize β = 0 and initialize residuals r = y −y\nG standardize Xs\nG while there is no convergence\nG loop over regressors j = 1, . . . , p\nG set r ←r + xjβj\nG regress r on xj →ˆβOLS\nj\nG set βj = S(ˆβOLS\nj\n, λ)\nG set r ←r −xjβj\nG (optional) while there is no convergence\nG loop over regressors j = 1, . . . , p with βj̸ = 0\n• set r ←r + xjβj\n• regress r on xj →ˆβOLS\nj\n• set βj = S(ˆβOLS\nj\n, λ)\n• set r ←r −xjβj\nG intercept: β0 = y (not penalized)\nG rescale: βj = βj/√n ∥xj∥2\n49 / 51\n"
+  },
+  {
+    "page": 66,
+    "text": "Notes\n"
+  },
+  {
+    "page": 67,
+    "text": "Regularized Regression – LASSO\nSummary\nG OLS fails when p is not small compared to n. This is called the high-dimensional regime.\nG Sometimes, we still want to train models with many parameters. But we don’t want these\nparameters to have “crazy” values (e.g. 3.2x1076 or −5.9x1037).This often is overfitting and leads\nto poor test performance.\nG Regularization means to change the way a model is trained to avoid such crazy parameters.\nG Penalization with ℓp norms is one effective way to achieve this. It is used for polynomial regression\nbut also in neural networks.\nG We studied regression with l2 and l1 penalty, Ridge and LASSO. LASSO leads to sparse estimates,\nRidge does not. Both are convex problems satisfying strong duality.\nG We typically work with the dual. We use cross-validation to choose the penalty parameter λ. For\nintuition, the primal problem is better.\nG LASSO “selects” parameters. Next week: What does this mean for inference?\n50 / 51\n"
+  },
+  {
+    "page": 68,
+    "text": "Regularized Regression – LASSO\nLecture Plan\nWeek\nTopic\nWeek 1\nIntroduction to module & ML\nWeek 2\nSupervised Learning I\nWeek 3\nSupervised Learning II\nWeek 4\nOptimization\nWeek 5\nRegularized Regression\nWeek 6\nPost-Selection Inference & Double Machine Learning\nWeek 7\nNeural Networks I\nWeek 8\nNeural Networks II\nWeek 9\nUnsupervised Learning & Reinforcement Learning\nWeek 10\nRevision & Mock exam\nThe revision & mock exam session may be scheduled as an 11th session if the lecture is slower than\nexpected.\n51 / 51\n"
+  },
+  {
+    "page": 69,
+    "text": "Appendix –\nOn The Appendix\nG You have reached the appendix.\nG The material here is for interested students and not examinable, i.e., I will not ask you about this\nmaterial. However, the appendix is designed to make you understand the material better which may\nhelp you perform better on the exam or in problem sets.\nG You can pick & choose whatever material you find interesting in the appendix.\nG For this lecture,\nG I show that early stopping is almost equivalent to Ridge analytically,\nG I show that Ridge can also be motivated by Bayesian estimation,\nG I show that Ridge can also be motivated by stabilizing the inverse,\nG I show that LASSO has a Bayesian interpretation,\nG I show how the sequence of λ’s which are used for LASSO are typically computed,\nG I discuss subset selection.\nA1 / 51\n"
+  },
+  {
+    "page": 70,
+    "text": "Notes\n"
+  },
+  {
+    "page": 71,
+    "text": "Appendix – 3 Ways to Motivate Ridge\nEigendecomposition of empirical Gram matrix\n1\nnX′X = QΛQt,\nwhere\nG Λ is a diagonal matrix of eigenvalues\nG Q is an orthonormal (because the empirical Gram matrix is symmetric) matrix of eigenvectors , i.e.\nG QtQ = QQt = I\nG ( 1\nn X′X)Q·,j = Λj,jQ·,j\nG\nthen\nG (X′X/n)−1 = (QΛQt)−1 = (Qt)−1Λ−1Q−1 = QΛ−1Qt.\nG (X′X/n)2 = QΛQt QΛQt = QΛ2Qt\nG (X′X/n)−2 = QΛ−1Qt QΛ−1Qt = QΛ−2Qt\nG\nsmallest eigenvalue determines invertibility:\nG\n1\nn X′X is invertible iff 0 is not an eigenvalue\nA2 / 51\n"
+  },
+  {
+    "page": 72,
+    "text": "Appendix – 3 Ways to Motivate Ridge\nStabilizing Inverse\nG An early idea: stabilize the inverse\nG even if 0 = minβ̸=0 β′ X′X\nn β\nG 0 < minβ̸=0 β′( X′X\nn\n+ λIp)β\nG idea: choose λ as small as possible to make inverse stable\nG “stable” OLS, called Ridge:\nˆβR =\n\u0012X′X\nn\n+ λI\n\u0013−1 X′y\nn\nG how can we interpret this “weird” estimator?\nG we know the OLS formula (W′W)−1W′v\nG regressors W and outcomes v\nG look for W and v\nG want W′W = X′X/n + λI and W′v = X′y\nG W =\n(X/√n\n√\nλIp\n)\n,\nv =\n(y/√n\n0p\n)\nA3 / 51\n"
+  },
+  {
+    "page": 73,
+    "text": "Appendix – 3 Ways to Motivate Ridge\nEarly Stopping\nG Can write OLS objective as\nf(β) = 1\n2(β −ˆβOLS)1\nnX′X(β −ˆβOLS) + f(ˆβ)\nG gradient ∇f = 1\nnX′X(β −ˆβOLS)\nG suppose β0 = 0 & empirical gram matrix is invertible\nG βk+1 = βk −α∇f(βk) = βk −α 1\nnX′X(βk −ˆβOLS) so that\nβk+1 −ˆβOLS =\n\u0012\nI −α1\nnX′X\n\u0013\n(βk −ˆβOLS)\n= (QQt −αQΛQt)(βk −ˆβOLS)\n= Q(I −αΛ)Qt(βk −ˆβOLS).\nA4 / 51\n"
+  },
+  {
+    "page": 74,
+    "text": "Appendix – 3 Ways to Motivate Ridge\nEarly Stopping II\nUsing the eigendecomposition, we find\nQt(βk+1 −ˆβOLS) = (I −αΛ)Qt(βk −ˆβOLS)\n= (I −αΛ)(I −αΛ)Qt(βk−1 −ˆβOLS) = . . . =\n= (I −αΛ)k+1Qt(0 −ˆβOLS).\nBringing ˆβOLS on one side gives\nQtβk+1 = Qt ˆβOLS −(I −αΛ)k+1Qt ˆβOLS\n= (I −(I −αΛ)k+1)Qt ˆβOLS\nso that\nβk+1 = Q(I −(I −αΛ)k+1)Qt ˆβOLS.\nA5 / 51\n"
+  },
+  {
+    "page": 75,
+    "text": "Appendix – 3 Ways to Motivate Ridge\nEarly Stopping III\nG after k GD steps, estimator is\nβk = Q(I −(I −αΛ)k)Qt ˆβOLS.\nG Ridge estimator is\nˆβR =\n\u0012X′X\nn\n+ λI\n\u0013−1 1\nnX′y\n=\n\u0012X′X\nn\n+ λI\n\u0013−1 \u0012X′X\nn\n\u0013 \u0012X′X\nn\n\u0013−1 1\nnX′y\n=\n\u0012X′X\nn\n+ λI\n\u0013−1 X′X\nn\nˆβOLS\n= (QΛQt + λQQt)−1QΛQt ˆβOLS\n= Q(Λ + λI)−1ΛQt ˆβOLS\n= Q(I −(Λ + λI)−1λ)Qt ˆβOLS\nA6 / 51\n"
+  },
+  {
+    "page": 76,
+    "text": "Appendix – 3 Ways to Motivate Ridge\nEarly Stopping IV\nG after k GD steps, estimator is\nβk = Q(I −(I −αΛ)k)Qt ˆβOLS.\nG Ridge estimator is\nˆβR = Q(I −(Λ + λI)−1λ)Qt ˆβOLS\nG equal if\n(I −αΛ)k = (Λ + λI)−1λ\nG taking logs & using log(1 + x) ≈x shows that Ridge and OLS with early stopping are the same (or\nvery similar) if\nλ ≈1\nkα\nA7 / 51\n"
+  },
+  {
+    "page": 77,
+    "text": "Appendix – 3 Ways to Motivate Ridge\nBayesian Statistics\nG before, β was unknown but fixed “frequentist perspective”\nG now β is random and know its distribution “Bayesian perspective”\nG prior: fβ\nG then use data to update prior using Bayes’ rule\nf(β|Y, X) = f(Y|X, β)f(β)\nf(Y)\nG works well if prior rules out “weird” cases, i.e. thinks of them as “unlikely”\nG prior can encode correct a priori information eﬀiciently\nG but what are “weird” cases?\nG there may be multiple priors\nG is there a sense for “correctness” of a prior?\nA8 / 51\n"
+  },
+  {
+    "page": 78,
+    "text": "Appendix – 3 Ways to Motivate Ridge\nBayesian Perspective of Ridge\nConsider random variables Y ∈Rn and X ∈Rn×p such that\nY|X, β ∼N(Xβ, σ2In)\nwhere β is random and assumed to follow the prior distribution\nβ ∼N(0, τ 2Ip).\nThen the Bayes estimator which maximizes the posterior likelihood solves\nmin\nβ (Y −Xβ)t(Y −Xβ) + σ2\nτ 2 ∥β∥2\n2 ,\ni.e. it is a Ridge estimator with λ = σ2\nτ 2 .\nA9 / 51\n"
+  },
+  {
+    "page": 79,
+    "text": "Appendix – 3 Ways to Motivate Ridge\nBayesian Updating\nβ\nDensity\nPrior\nLikelihood\nPosterior\nA10 / 51\n"
+  },
+  {
+    "page": 80,
+    "text": "Notes\n"
+  },
+  {
+    "page": 81,
+    "text": "Appendix – Subset Selection\nSubset Selection\nG primal problem\nmin\nβ ∥Y −Xβ∥2\n2\ns.t.\nonly k coeﬀicients are non-zero\nG RSS = ∥Y −Xβ∥2\n2 is a goodness-of–fit measure\nG if k increases, optimal objective value\nG strong duality?\nA11 / 51\n"
+  },
+  {
+    "page": 82,
+    "text": "Appendix – Subset Selection\nSubset Selection as “Holy Grail”\nG subset selection has attractive theoretical properties with respect to l2-risk, prediction risk, and\nsupport recovery, see e.g. Theorem 2 and 4 in “Minimax Rates of Estimation for High-Dimensional\nLinear Regression Over lq-Balls” by Raskutti, Wrainwright and Yu (IEEE Transactions on\nInformation Theory, Vol. 57, No. 10, October 2011)\nG but computationally challenging\nG convexity\nG objective?\nG constraint?\nA12 / 51\n"
+  },
+  {
+    "page": 83,
+    "text": "Appendix – Subset Selection\nImplementing Subset Selection for fixed λ\nmin\nβ ∥Y −Xβ∥2\n2 + λ ∥β∥0\n(1)\nG exhaustive search\nG for fixed λ, penalty is constant for fixed nonzero subset\nG can find best model of fixed size s by checking all subsets\n(p\ns\n)\nG greedy approaches\nG forward selection: start with empty model, add regressors which most reduce RSS, then select model\nwhich minimizes (1)\nG backward selection: start with all variables, delete regressors to least reduce RSS, then select model\nwhich minimizes (1)\nG bidirectional search: combination of above\nG mixed integer programming reformulates exhaustive search\nG “Best Subset Selection via a Modern Optimization Lens” by Bertsimas, King and Mazumder (Annals of\nStatistics, Vol. 44, Issue 2, April 2016)\nG better optimization →more danger of overfitting\nA13 / 51\n"
+  },
+  {
+    "page": 84,
+    "text": "Appendix – Subset Selection\nChoosing λ\nmin\nβ\n1\nn ∥Y −Xβ∥2\n2 + λ ∥β∥0\nG higher λ\n1. higher risk of underfitting, lower risk of overfitting\nG cross-validation\nG optimism correction\nG choosing k and KKT?\nG Bayesian Information Criterion n log(RSS/n) + log(n)p\nG Akaike Information Criterion (AIC) n log(RSS/n) + 2p\nG Mallow’s Cp: λ = 2 p\nn ˆσ2, where ˆσ2 = 1\nn min\nβ ∥Y −Xβ∥2\n2\nA14 / 51\n"
+  },
+  {
+    "page": 85,
+    "text": "Appendix – Subset Selection\nBayesian Interpretation\nAs for Ridge, suppose Y|X, β ∼N(Xβ, σ2In). If we have independent double-exponential priors for the\nβjs, i.e.\nf(βj) = 1\n2τ exp\n\u0012\n−|βj|\nτ\n\u0013\nthen the Bayes posterior mode minimizes\n1\n2σ2 ∥Y −Xβ∥2\n2 + 1\nτ ∥β∥1. Multiplying by 2σ2\nn , it solves\nmin\nβ\n1\nn ∥Y −Xβ∥2\n2 + 2σ2\nnτ ∥β∥1\ni.e. the LASSO for λ = 2σ2\nnτ .\nA15 / 51\n"
+  },
+  {
+    "page": 86,
+    "text": "Appendix – Subset Selection\nComparison of Bayesian Priors\nFigure 7 of “Regression Shrinkage and Selection via the Lasso” by Tibshirani, Journal of the Royal Statistical\nSociety. Series B (Methodological), Vol. 58, No. 1 (1996): Original caption: “double-exponential density —\nand normal density (- - -): the former is the implicit prior used by the lasso; the latter by ridge regression”\nA16 / 51\n"
+  },
+  {
+    "page": 87,
+    "text": "Notes\n"
+  },
+  {
+    "page": 88,
+    "text": "Appendix – LASSO: λ-sequence\nImplementation: λmax\nIf\nλ ≥λmax = max\nj=1,...,p\n\f\f\fˆβunivariate OLS\nj\n\f\f\f ,\nthen\nˆβLASSO = 0.\nIf\nλ < λmax,\nthen\nˆβLASSO̸ = 0.\nA17 / 51\n"
+  },
+  {
+    "page": 89,
+    "text": "Appendix – LASSO: λ-sequence\nSolving LASSO for sequence of λs\nG create a sequence of λs (glmnet choice)\nG compute λmax\nG define λmin = ελmax for a “small” ε, e.g. ε = 0.0001\nG take an equidistant sequence of length l from log(λmin) to log(λmax).\nG use the exponential of this sequence as the λ sequence\nG loop over λs, starting from the largest one\nG compute ˆβLASSO(λi) using CCD, starting at\nG 0 if i = 1\nG ˆβLASSO(λi−1) if i > 1.\nA18 / 51\n"
+  },
+  {
+    "page": 90,
+    "text": "Notes\n"
+  }
+]

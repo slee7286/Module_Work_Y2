@@ -1,0 +1,195 @@
+=== PHYSICAL PDF PAGE 1 ===
+Problem Set 3
+Machine Learning
+EFDS 2025
+Jonas Lieber∗& Rishindra Melanathuru†
+Discussed in week 4
+Problem 1. Consider the training data
+(X, Y ) = {(0.5, 1), (1, 0), (2, 1.5), (3, 4), (4, 3), (5, 2), (5.5, 3.5)}.
+Solve the following question by hand. You can use code to verify your solution.
+1. Plot the 1-NN regression line for x ∈[0, 6].
+2. Plot the 2-NN regression line for x ∈[0, 6].
+3. Plot the 4-NN regression line for x ∈[0, 6].
+4. Compare how the smoothness of the regression function changes with k. How many discon-
+tinuities are there as a function of k?
+∗Department of Economics & Public Policy, Imperial College London. j.lieber@imperial.ac.uk
+†Department of Mathematics, Imperial College London. venkata.melanathuru19@imperial.ac.uk
+1
+
+
+=== PHYSICAL PDF PAGE 2 ===
+Problem 2. Consider the joint distribution PX,Y = PY |XPX where PX has the linear density
+fX(x) = 2x on [0, 1] and Y is binary with
+P[Y = 1 | X = x] = 3
+4
+√x,
+x ∈[0, 1].
+Consider the following sample dataset with 8 observations.
+X
+0.05
+0.15
+0.25
+0.35
+0.50
+0.65
+0.80
+0.90
+Y
+0
+1
+0
+0
+1
+0
+1
+1
+1. Compute the training error of the 1-NN classifier for 0-1 loss estimated with this data.
+2. Compute the training error of the 7-NN classifier for 0-1 loss estimated with this data.
+3. Compute the test error of the 1-NN classifier for 0-1 loss estimated with this data.
+4. Compute the test error of the 7-NN classifier for 0-1 loss estimated with this data.
+5. Estimate the test error for each of the above classifiers using leave-one-out evaluation on the
+training sample, under 0-1 loss.
+6. Bonus: Derive the Bayes classifier for this model and its Bayes risk.
+7. Interpret the results in the context of lecture 3.
+2
+
+
+=== PHYSICAL PDF PAGE 3 ===
+Problem 3. Implement k-Nearest Neighbors for Classification
+In this exercise, you’ll implement a basic version of the k-Nearest Neighbors (k-NN) algorithm for
+classification. Given a dataset of feature-label pairs, your goal is to classify a new data point based
+on the labels of its nearest neighbors.
+You are given a training dataset (Xi, Yi) for i = 1, . . . , n, where:
+• Each input Xi ∈Rd is a d-dimensional feature vector.
+• Each label Yi ∈{0, 1, . . . , C −1} is a class label.
+Tasks:
+(a) Distance Function: Write a Python function to compute the distance between two vectors
+x and ˜x using the Euclidean distance:
+d(x, ˜x) =
+v
+u
+u
+t
+d
+X
+r=1
+(xr −˜xr)2
+(You can later extend this to other ℓp distances as a bonus.)
+(b) Nearest Neighbors: Write a function that, given a new test point x, computes its distances
+to all training points Xi, and returns the indices of the k nearest neighbors.
+(c) Majority Vote: Using the k closest training points, return the most frequent label among
+them (i.e., use majority vote).
+(d) Complete Classifier: Put everything together into a function:
+def knn_classify(X_train, Y_train, x_test, k):
+# Your code here
+pass
+This function should return the predicted label for x test.
+(e) Try It Out: Create a small 2D dataset with at least 2 classes and a few labeled points
+(e.g. 10–20). Then test your classifier with several values of k (e.g. 1, 3, 5) and visualize the
+results.
+Bonus:
+• Add a tie-breaking rule in case of equal votes.
+• Implement support for weighted voting: give more importance to nearer neighbors.
+• Extend the distance function to support different p-norms.
+3
+
+
+=== PHYSICAL PDF PAGE 4 ===
+Problem 4. Simulating a Noisy Classification Boundary and Exploring k-Nearest Neigh-
+bors
+In this question, you’ll simulate a classification problem with a smooth and noisy decision bound-
+ary, and apply k-Nearest Neighbors (k-NN) to classify new data points.
+Background: Imagine we want to predict whether a customer responds to a marketing campaign.
+Each customer is described by two features X1, X2 ∈[0, 1]. The ground truth separating responders
+and non-responders is given by a smooth function f(t) defined as:
+f(t) = 1
+3 + 1
+4 sin(3πt) + t
+4
+However, real-world data is noisy. So we simulate uncertainty in the labels using a probabilistic
+rule.
+Tasks:
+(a) Visualizing the Ground Truth Plot the function f(t) for t ∈[0, 1] using Python. Is the
+function linear or nonlinear? What does its shape suggest about the classification boundary?
+(b) Simulating Labels with Noise Define the probability of a customer responding as:
+P[Y = 1 | X1, X2] = max(1{X2 < f(X1) −α}, α)
+where α ∈[0, 0.5] is a noise parameter.
+• Explain in words what this rule does.
+• Why do we use the max function with α? What could go wrong without it?
+(c) Write a Simulation Function Write a Python function that:
+• Accepts inputs X1, X2 and a parameter α,
+• Computes P[Y = 1 | X1, X2],
+• Simulates a label Y ∈{0, 1} using that probability.
+(Hint: Use np.random.binomial or np.random.rand < prob to draw from a Bernoulli dis-
+tribution. Why are these equivalent?)
+(d) Generate Training and Test Sets
+• Generate a training dataset of n = 100 points. Let each (X1, X2) be sampled uniformly
+from [0, 1]2, and simulate labels using the function from (c).
+• Create a test grid of 200 × 200 points over the same space.
+(e) Classify with k-NN Use your k-NN classifier from Q2 with k = 1 and k = 5 to classify
+each point in the test grid based on the training data.
+(f) Plot the Results For each value of k:
+4
+
+
+=== PHYSICAL PDF PAGE 5 ===
+• Show the predicted labels on the test grid (use color and opacity).
+• Overlay the training points with their true labels (use size or shape to distinguish them).
+• Optionally, plot the true boundary f(t).
+What differences do you observe between k = 1 and k = 5? Which one seems smoother or
+more accurate?
+(g) Short Reflection In your own words, how does increasing k change the behavior of the
+classifier? How might this relate to ideas of overfitting and underfitting?
+Optional Bonus:
+• Try using other values of k, e.g., 3 or 10. Does the decision boundary change meaningfully?
+• Visualize the classification confidence, e.g., the proportion of neighbors voting for class 1.
+5
+
+
+=== PHYSICAL PDF PAGE 6 ===
+Problem 5. Cross-Validation for k-NN Classifier
+You implemented a k-nearest neighbors classifier and explored how the performance of k-NN varies
+depending on the choice of k, the size of the training dataset n, and the noise level α in the data.
+In this question, we will go one step further: rather than relying on visual inspection or manual
+tuning, we will use cross-validation to choose k automatically.
+1. Read the documentation of KFold of scikit-learn.
+2. Reuse the data-generating process from Problem 4. Generate a training set of size n = 100
+using a noise level of α = 0.2. Create a plot of this dataset.
+3. For a given k ∈{1, 3, 5, 7, 9, 11, 13, 15}, use 5-fold cross-validation to estimate the classi-
+fication error of your k-NN classifier. Use your function from problem 2 of this problem set
+or KNeighborsClassifier from scikit-learn. Plot the result.
+4. Repeat part 3. Do the 5-fold CV estimates change? Does the shape of the figure change?
+Briefly interpret.
+5. Based on your plot, which value of k minimizes the 5-fold CV error? Use this value to classify
+a dense test grid and visualize the prediction boundary (as in PS3).
+6. Repeat the process for different values of α, specifically α = 0, α = 0.1, α = 0.3 and α = 0.4.
+Does the best k change with noise? Visualize your results.
+7. Multiple Hyperparameter Tuning
+Extend your cross-validation function to evaluate multiple combinations of hyperparameters:
+• Number of neighbors: k ∈{1, 3, 5, 7, 9}
+• Distance metric: "euclidean" or "manhattan"
+Which is the best combination of parameters according to 5-fold CV? Which tuning param-
+eter seems more important, metric or number of neighbors?
+6
+
+
+=== PHYSICAL PDF PAGE 7 ===
+Problem 6. The Curse of Dimensionality
+Let p ∈N be the number of features. Consider features X ∈Rp, where for each j ∈{1, . . . , p}, the
+component Xj is uniformly distributed on the interval [0, 1]. Assume the components are mutually
+independent. We are interested in predicting the properties of a point located at the center of the
+space:
+x∗= (0.5, 0.5, . . . , 0.5) ∈Rp.
+1. Write a Python function that draws n independent samples of such feature vectors in Rp, and
+computes the number of neighbors (data points) within distance 0.3 of the fixed point x∗.
+Use the ℓ∞distance (maximum absolute coordinate difference) as measure of the distance of
+two points.
+2. Write a second function that takes as input the values n, p, and S, performs the sampling and
+counting from part 1. independently S times, and returns the average number of neighbors
+found within the specified distance.
+3. Set n = 10000 and S = 100. Create a plot with dimension p on the x-axis and the average
+number of neighbors (from part b) on the y-axis, for increasing values of p from 1 to 30.
+Interpret what you see.
+4. Explain, in your own words, what the “curse of dimensionality” is. How does your figure
+help illustrate this phenomenon?
+7

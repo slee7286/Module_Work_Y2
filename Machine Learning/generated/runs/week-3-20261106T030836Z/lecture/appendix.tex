@@ -1,0 +1,181 @@
+\subsection{Optional appendix: non-examinable theory}\label{lec:appendix}
+The following material is explicitly non-examinable. It develops the bias--variance proof, training-error optimism, degrees of freedom and the comparison between OLS and shrinkage.
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture2b.pdf}}{physical PDF p.64}
+
+\subsubsection{Proof of the bias--variance decomposition}
+Use the regression assumptions above and write $m=\mathbb E[\widehat f(X^*)\mid X^*]$, $a=\widehat f(X^*)-m$ and $b=m-f(X^*)$. Conditional on $X^*$, $b$ is fixed, $\mathbb E[a\mid X^*]=0$, and $\mathbb E[U^*\mid X^*]=0$.
+\begin{align*}
+\operatorname{MSE}(\widehat f\mid X^*)
+&:=\mathbb E[(\widehat f(X^*)-Y^*)^2\mid X^*]\\
+&=\mathbb E[(\widehat f(X^*)-\mathbb E[\widehat f(X^*)\mid X^*]
+ +\mathbb E[\widehat f(X^*)\mid X^*]-Y^*)^2\mid X^*]\\
+&=\mathbb E[(a+b-U^*)^2\mid X^*]\\
+&=\mathbb E[a^2\mid X^*]+b^2+\mathbb E[(U^*)^2\mid X^*]
+ +2b\mathbb E[a\mid X^*]\\
+&\quad-2\mathbb E[aU^*\mid X^*]-2b\mathbb E[U^*\mid X^*]\\
+&=\mathbb E[a^2\mid X^*]+b^2+\sigma^2.
+\end{align*}
+The training data, denoted $T$, are independent of the new observation. Using the Law of Iterated Expectations,
+\[
+\mathbb E[aU^*\mid X^*]
+=\mathbb E\!\left[a\,\mathbb E[U^*\mid T,X^*]\mid X^*\right]
+=\mathbb E[a\cdot0\mid X^*]=0.
+\]
+Equivalently, expanding first around $m$ gives
+\begin{align*}
+\operatorname{MSE}(\widehat f\mid X^*)
+&=\mathbb E[(\widehat f(X^*)-m)^2\mid X^*]
+ +\mathbb E[(m-Y^*)^2\mid X^*]\\
+&=\mathbb E[(\widehat f(X^*)-m)^2\mid X^*]
+ +\mathbb E[(m-f(X^*)-U^*)^2\mid X^*]\\
+&=\underbrace{\mathbb E[(\widehat f(X^*)-m)^2\mid X^*]}_{\text{variance}}
+ +\underbrace{(m-f(X^*))^2}_{\text{squared bias}}
+ +\underbrace{\sigma^2}_{\text{irreducible error}}.
+\end{align*}
+\textbf{Recap.} Prediction error combines systematic displacement, variation caused by the training sample and fresh-label noise. The mixed terms disappear because the centred estimator and new noise have zero conditional means and the new observation is independent of training.
+\sourceinfo{The source's intermediate expansion on physical p.66 (solution p.69) contains malformed mixed terms. In its first mixed term it uses $2\mathbb E[(\widehat f(X^*)-m)(\mathbb E[Y\mid X]-Y^*)\mid X^*]$ instead of the expansion's $2\mathbb E[(\widehat f(X^*)-m)(m-Y^*)\mid X^*]$. Later it prints $+\mathbb E[(m-\widehat f(X^*))(U^*)^2\mid X^*]$, whereas expanding $(m-f(X^*)-U^*)^2$ requires $-2\mathbb E[(m-f(X^*))U^*\mid X^*]$. The final squared term is labelled bias rather than squared bias. The corrected complete derivation is given above; these errors do not invalidate the final decomposition.}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture2b.pdf}}{physical PDF p.66}
+
+\subsubsection{Exercise: OLS bias and prediction variance}
+\textbf{Question.} Suppose that $n$ i.i.d. draws $(Y_i,X_i,U_i)$ have been drawn according to
+\[Y_i=X_i'\beta+U_i\]
+where
+\begin{enumerate}
+\item $\mathbb E[U_i\mid X_i]=0$ and
+\item $\mathbb E[U_i^2\mid X_i]=\sigma^2$.
+\end{enumerate}
+Then the OLS estimator is $\widehat\beta_{\mathrm{OLS}}=(X'X)^{-1}X'Y$ where $X\in\mathbb R^{n\times p}$ and $Y\in\mathbb R^n$. (We assume full rank.)
+\begin{enumerate}
+\item Show that $\mathbb E[\widehat\beta_{\mathrm{OLS}}\mid X]=\beta$.
+\item Deduce that $\mathbb E[\widehat\beta_{\mathrm{OLS}}]=\beta$.
+\item Compute $\mathbb E[(X^*\widehat\beta_{\mathrm{OLS}}-\mathbb E[X^*\widehat\beta_{\mathrm{OLS}}\mid X^*])^2\mid X^*]$. Suppose that $X$ is fixed.
+\end{enumerate}
+\textbf{Provided official answer, with the conditional step made explicit.} Here rows of $X$ are $X_i'$, $\beta\in\mathbb R^p$, $U\in\mathbb R^n$, and $X^*\in\mathbb R^{1\times p}$ is a new feature row. Full column rank ensures that $X'X$ is invertible; the expectations require the appropriate integrability.
+\begin{enumerate}
+\item Substitute $Y=X\beta+U$:
+\[
+\widehat\beta_{\mathrm{OLS}}
+=(X'X)^{-1}X'(X\beta+U)
+=\beta+(X'X)^{-1}X'U.
+\]
+Under i.i.d. sampling, $\mathbb E[U\mid X]=0$. Hence
+\[
+\mathbb E[\widehat\beta_{\mathrm{OLS}}\mid X]
+=\beta+(X'X)^{-1}X'\mathbb E[U\mid X]=\beta.
+\]
+\item The official unconditional derivation uses the Law of Iterated Expectations:
+\begin{align*}
+\mathbb E[\widehat\beta_{\mathrm{OLS}}]
+&=\mathbb E\!\left[\mathbb E[(X'X)^{-1}X'Y\mid X]\right]\\
+&=\mathbb E\!\left[\mathbb E[(X'X)^{-1}X'(X\beta+U)\mid X]\right]\\
+&=\mathbb E\!\left[\mathbb E[(X'X)^{-1}X'X\beta+(X'X)^{-1}X'U\mid X]\right]\\
+&=\mathbb E\!\left[\mathbb E[\beta+(X'X)^{-1}X'U\mid X]\right]\\
+&=\beta+\mathbb E\!\left[\mathbb E[(X'X)^{-1}X'U\mid X]\right]\\
+&=\beta+\mathbb E[(X'X)^{-1}X'\underbrace{\mathbb E[U\mid X]}_{0}]=\beta.
+\end{align*}
+\item Homoskedastic, conditionally uncorrelated errors give
+\[\operatorname{Var}(\widehat\beta_{\mathrm{OLS}}\mid X)=\sigma^2(X'X)^{-1}.
+\]
+For fixed $X$ and an independent test row,
+\begin{align*}
+\mathbb E[(X^*\widehat\beta_{\mathrm{OLS}}-\mathbb E[X^*\widehat\beta_{\mathrm{OLS}}\mid X^*])^2\mid X^*]
+&=\operatorname{Var}(X^*\widehat\beta_{\mathrm{OLS}}\mid X^*)\\
+&=X^*\operatorname{Var}(\widehat\beta_{\mathrm{OLS}}\mid X)(X^*)'\\
+&=\sigma^2X^*(X^\top X)^{-1}X^{*\top}.
+\end{align*}
+\end{enumerate}
+\textbf{Recap.} OLS has zero prediction bias when the true regression is linear and exogeneity holds. Its prediction variance remains positive and depends on the design and test features. Add $\sigma^2$ to obtain test-label MSE. Fixing $X$ matters: for a random design one must also average the appropriate design-dependent variance.
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture2b.pdf}}{physical PDF pp.68--70}
+
+\subsubsection{Optimism of the training error}
+Let $X_1,\ldots,X_n\in\mathbb R^d$ be fixed features and $P_{Y\mid X}$ a conditional label distribution. For each $X_i$, draw a training label $Y_i$ and an independent generalisation label $\widetilde Y_i$ from $P_{Y\mid X_i}$. Let $T$ denote training data, $G$ generalisation data, and fit $\widehat f(\cdot)$ on $T$ for quadratic loss. Then
+\begin{align*}
+&\frac1n\sum_{i=1}^{n}\mathbb E_T\!\left[
+\mathbb E_G\!\left[(\widetilde Y_i-\widehat f(X_i))^2\mid T\right]
+ -(Y_i-\widehat f(X_i))^2\right]\\
+&\hspace{3em}=\frac2n\sum_{i=1}^{n}\operatorname{Cov}(Y_i,\widehat f(X_i)).
+\end{align*}
+All expectations/covariances here hold the feature design fixed; equivalently condition explicitly on $X_1,\ldots,X_n$. This compares new independent labels at the \emph{same features}, not a completely new random feature design.
+\begin{itemize}
+\item A fitted value responds to its own training label: positive covariance creates optimism. For an independent evaluation label, the corresponding covariance is zero. Sample splitting removes this self-influence.
+\item \textbf{Supplementary derivation.} Set $\mu_i=\mathbb E[Y_i]$. Since $Y_i$ and $\widetilde Y_i$ have the same second moment, their squared terms cancel in the expected difference. Independence gives $\mathbb E[\widetilde Y_i\widehat f(X_i)]=\mu_i\mathbb E[\widehat f(X_i)]$. The remainder is
+\[
+2\{\mathbb E[Y_i\widehat f(X_i)]-\mu_i\mathbb E[\widehat f(X_i)]\}
+=2\operatorname{Cov}(Y_i,\widehat f(X_i)).
+\]
+\end{itemize}
+\textbf{Recap.} Training error looks too favourable because the fitted prediction has already responded to that label's noise. Independent evaluation does not reward this response.
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture2b.pdf}}{physical PDF p.73}
+
+\subsubsection{Degrees of freedom and linear smoothers}
+Under $Y=f(X)+U$, with $Y,U\in\mathbb R$, $X\in\mathbb R^d$, $f:\mathbb R^d\to\mathbb R$, $\mathbb E[U\mid X]=0$ and $\mathbb E[U^2\mid X=x]=\sigma^2>0$, consider $(X_i,Y_i,U_i)_{i=1,\ldots,n}$. Conditional on its features, define
+\[
+\operatorname{df}(\widehat f\mid X_1,\ldots,X_n)
+=\frac1{\sigma^2}\sum_{i=1}^{n}\operatorname{Cov}(Y_i,\widehat f(X_i)\mid X_1,\ldots,X_n).
+\]
+The slide suppresses the conditioning in each covariance while stating it in the definition's left-hand side. Expected optimism is consequently $2\sigma^2\operatorname{df}/n$.
+\begin{itemize}
+\item Degrees-of-freedom corrections offer an alternative to sample splitting/CV that can use the observed data efficiently. Their difficulty is computing the covariances for a complicated fitted algorithm.
+\item \textbf{Supplementary intuition: linear smoother.} For fixed features, suppose fitted values satisfy $\widehat{\boldsymbol f}=S\boldsymbol Y$, where $S$ is a fixed $n\times n$ matrix, and $\operatorname{Cov}(\boldsymbol U\mid X)=\sigma^2I_n$. Then
+\[
+\operatorname{Cov}(Y_i,\widehat f(X_i)\mid X)=\sigma^2 S_{ii},\qquad
+\operatorname{df}=\operatorname{tr}(S).
+\]
+For OLS, $S=X(X'X)^{-1}X'$ is a rank-$p$ projection, giving $\operatorname{df}=p$. This explains why the cost of fitting is not restricted to literally counting coefficients for every algorithm.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture2b.pdf}}{physical PDF p.74}
+
+\subsubsection{Gauss--Markov: optimal within a restricted class}
+\begin{itemize}
+\item Suppose $n$ i.i.d. draws satisfy $Y_i=X_i'\beta+U_i$, $\mathbb E[U_i\mid X_i]=0$, $\mathbb E[U_i^2\mid X_i]=\sigma^2$, and the full-rank conditions for OLS. Then OLS is the \textbf{best linear unbiased estimator} (BLUE) of $\beta$.
+  \begin{itemize}
+  \item ``Linear'' means linear in the observed response vector $Y$, conditional on the design. ``Best'' compares covariance matrices: no other linear unbiased estimator has a smaller variance for any linear contrast in the positive-semidefinite ordering.
+  \item It does not say that OLS has the smallest MSE among \emph{all} estimators. Biased estimators are outside this comparison.
+  \end{itemize}
+\item With only an intercept, $p=1$ and $X=1$, the optimal predictor is $\mathbb E[Y\mid X]=\mathbb E[Y]=:\mu$, estimated by
+\[\widehat\mu=\frac1n\sum_{i=1}^{n}Y_i.\]
+The sample mean is BLUE under the stated model.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture2b.pdf}}{physical PDF pp.76--77}
+
+\subsubsection{James--Stein shrinkage and a better MSE}
+For the vector-mean extension, write $\widehat\mu^{\mathrm{mean}}=n^{-1}\sum_{i=1}^{n}Y_i\in\mathbb R^d$. The positive-part estimator displayed in the slides is
+\[
+\widehat\mu_{\mathrm{positive\ part\ James\ Stein}}
+=\left(1-\frac{d-2}{n\displaystyle\sum_{j=1}^{d}(\widehat\mu^{\mathrm{mean}}_j)^2}\right)_+
+\frac1n\sum_{i=1}^{n}Y_i,
+\qquad (a)_+:=\max(a,0).
+\]
+\begin{itemize}
+\item \textbf{Necessary scope.} This formula is the unit-variance isotropic Gaussian vector-mean case: $Y_i\sim N_d(\mu,I_d)$ independently, so $\widehat\mu^{\mathrm{mean}}\sim N_d(\mu,I_d/n)$, with squared Euclidean loss. It is not a general consequence of the Gauss--Markov assumptions for arbitrary regression or error distributions.
+\item For known covariance $\sigma^2 I_d$, the equivalent factor is
+\[\left(1-\frac{(d-2)\sigma^2}{n\|\widehat\mu^{\mathrm{mean}}\|^2}\right)_+.
+\]
+At zero sample-mean norm, define the estimate to be zero rather than evaluate a division by zero.
+\item In this Gaussian mean problem, for $d\geq3$, shrinkage towards zero can dominate the sample mean in total MSE. The sample mean is admissible at $d=1,2$ in the corresponding usual normal-mean setting; this is not a distribution-free statement about every scalar/vector estimator.
+\item Shrinkage introduces bias towards zero but can achieve a larger variance reduction. The dimensions share information through the common shrinkage factor, unlike estimating each mean independently.
+\end{itemize}
+\begin{center}\includegraphics[width=.67\linewidth]{lecture/figures/james-stein-mc.png}\end{center}
+\begin{itemize}
+\item The supplied Monte Carlo plot compares average and positive-part James--Stein MSE as the true mean varies. Its MSE improvement illustrates the bias--variance trade-off; it is finite simulation evidence, not a proof of uniform dominance.
+\item Regularisation uses the same broad principle: flexible estimators can have high variance, so some bias may be worthwhile. Gauss--Markov remains valid because shrinkage is biased and therefore outside its protected class.
+\end{itemize}
+\sourceinfo{The slides move from scalar intercept regression to $d$-dimensional mean estimation without stating the normal/unit-variance assumptions needed for their James--Stein/admissibility assertions. Those assumptions are explicit above. The lecture's PS2 Problem 4 graphic is retained, but no tutorial source or supplied solution code is used here.}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture2b.pdf}}{physical PDF pp.77--79}
+
+\subsubsection{No Free Lunch and the manifold hypothesis}
+\begin{itemize}
+\item \textbf{No Free Lunch (informal statement).} Averaged over all possible distributions of $(X,Y)$, every classification algorithm has the same error rate on previously unobserved points. No algorithm is universally best without assumptions about the prediction problem.
+  \begin{itemize}
+  \item The slide contrasts $n$-NN with ``anti-$n$-NN'', which selects the less likely class, and compares 1-NN with 5-NN: their unrestricted average performance is the same in the relevant symmetric setting, not their performance on each particular distribution.
+  \item \textbf{Necessary qualification.} ``Average over all distributions'' needs a specified averaging scheme; there is no automatically defined uniform probability measure over arbitrary distributions. The standard finite-input/finite-label intuition averages symmetrically over all target labellings. This is distinct from Stone's statement that a specified procedure's risk converges for every fixed distribution in its setting.
+  \end{itemize}
+\item \textbf{Manifold hypothesis.} Useful images/text occupy a structured, much lower-dimensional subset of their ambient representation space.
+  \begin{itemize}
+  \item Almost all randomly generated pixel arrays look like noise rather than recognisable scenes. Random sequences of 50 letters/punctuation almost never form sensible English. Real scenes and language therefore have restrictions that arbitrary arrays/sequences do not.
+  \item The contrast between a random image and Waterhouse's \emph{The Lady of Shalott} illustrates structure, not a quantitative estimate of intrinsic dimension. The teaching point does not require reproducing the decorative images.
+  \item \textbf{Supplementary intuition.} A manifold is locally describable by fewer coordinates; it need not be a linear subspace. For example, a circle is one-dimensional although embedded in a two-dimensional plane. A distribution concentrated near a curved surface can have low intrinsic dimension despite many recorded features.
+  \end{itemize}
+\item \textbf{Practical consequence.} Use domain knowledge to choose inductive assumptions and methods appropriate to the task (images, text, games). There is no one-size-fits-all model, but realistic structure makes useful prediction possible.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture2b.pdf}}{physical PDF pp.81--84}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "policy": "Transcribed only. Neither supplied code nor corrected supplied code was executed. No original .py bytes or line-ending metadata exist in supplied corpus; hashes refer to the canonical UTF-8 LF transcription, not original programming-source bytes.",
+  "blocks": [
+    {
+      "id": "mock2-code",
+      "source_path": "source/exams/mock2.pdf",
+      "physical_page": 4,
+      "language": "python",
+      "canonical_text": "import numpy as np\nnp.random.seed(1)\nn = 1_000_000\nX = np.random.rand(n)\npy = X ** 2\nY = (np.random.rand(n) < py).astype(int)\nmask = X < 0.5\nresult = np.sum(Y[mask]) / n\nprint(\"Monte Carlo result:\", result)\nprint(\"Option 1:\", (1 / 3) * (1 / 2 ** 3))\nprint(\"Option 2:\", 2 * (1 / 3) * (1 / 2 ** 3))\n",
+      "line_count": 11,
+      "sha256": "d016cb3c93e7b98257bc33b089812abe5699cb196996a5498dd2b58474a186b6",
+      "source_pdf_sha256": "9e6a5235513145186f0bebb72566e8999181d24ffd0c522b8ffa2a0fe879aa76",
+      "visual_checked": true,
+      "rendered_output": "Monte Carlo result: 0.0417...\nOption 1: 0.041666...\nOption 2: 0.083333...\n",
+      "executed": false
+    },
+    {
+      "id": "mock2-correction",
+      "source_path": "source/exams/mock2_solution.pdf",
+      "physical_page": 7,
+      "language": "python",
+      "canonical_text": "result = np.sum(Y[mask]) / np.sum(mask)\n",
+      "line_count": 1,
+      "sha256": "6be7dbab02b784fcf1e52935bdfffdee6ad805b7f432c9554366aa39a9b84b38",
+      "source_pdf_sha256": "fb95ef49d530e59cccd7063f256bd79aa4c04977fd6411c5efd867bcc3abf7a3",
+      "visual_checked": true,
+      "equivalent_expression": "np.mean(Y[mask])",
+      "executed": false
+    }
+  ]
+}

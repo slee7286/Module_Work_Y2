@@ -1,0 +1,1076 @@
+\clearpage
+\section{Tutorial 7: Selection and Problem Set 6 (19 November 2026)}
+
+\label{tutorial:7}
+
+\subsection{Unassessed Problem Set 6: selection and inference}
+\sourceinfo{Week 7. Folder date 19 November 2026 (provisional); slides labelled week commencing 16 November. PS6, Machine Learning, EFDS 2025, Jonas Lieber and Rishindra Melanathuru, says ``Discussed in week 7''. No tutorial transcript is present for this week.}
+\begin{itemize}
+\item \textbf{Selection} asks whether a control belongs in the model. \textbf{Inference} asks whether an interval covers the target coefficient at its advertised rate when the entire procedure is repeated, including selection. A rule can succeed at the first task for every fixed parameter without giving reliable intervals near the selection threshold.
+\item \textbf{Notation.} In the hospital example $\alpha$ is the effect of treatment $D$ and $\beta$ is the coefficient on severity $X$. Problem 3 calls the corresponding coefficients $\beta_1$ and $\beta_2$. In the Python functions \texttt{alpha} instead denotes a significance level; \texttt{cv} in Problem 2 counts coverage, not cross-validation folds.
+\end{itemize}
+
+\Needspace{13\baselineskip}
+\subsection{Problem 1. Model Selection Consistency}
+\sourceinfo{PS6, physical p. 1.}
+\textbf{Complete question.} Suppose $\beta<0$. Further suppose that the sequence of thresholds $(c_n)$ satisfies:
+\begin{enumerate}
+\item $c_n\to\infty$ and
+\item $c_n/\sqrt n\to0$.
+\end{enumerate}
+Finally, assume that
+\[0<\sigma_{\beta,n}\to\sigma_\beta>0.\]
+\begin{enumerate}[label=(\alph*)]
+\item Show that under these assumptions
+\[
+ 1-\Phi\!\left(\frac{c_n-\sqrt n\beta}{\sigma_{\beta,n}}\right)
+ +\Phi\!\left(\frac{-c_n-\sqrt n\beta}{\sigma_{\beta,n}}\right)\to1.
+\]
+\item Interpret this result in the context of model selection.
+\end{enumerate}
+\Needspace{10\baselineskip}
+\paragraph{Supplied notebook solution: the negative tail selects the regressor.}
+Let $\Phi$ be the standard normal cumulative distribution function.
+\begin{itemize}
+\item \textbf{(a)} Factor out $\sqrt n$ before any substitution. Since $-\beta$ is fixed and positive and the denominator has a finite positive limit,
+\[
+\begin{aligned}
+ \frac{c_n-\sqrt n\beta}{\sigma_{\beta,n}}
+ &=\frac{\sqrt n}{\sigma_{\beta,n}}\left(\frac{c_n}{\sqrt n}-\beta\right)\to+\infty,\\
+ \frac{-c_n-\sqrt n\beta}{\sigma_{\beta,n}}
+ &=\frac{\sqrt n}{\sigma_{\beta,n}}\left(-\frac{c_n}{\sqrt n}-\beta\right)\to+\infty.
+\end{aligned}
+\]
+The upper-tail probability tends to $1-1=0$ and the lower-tail probability to 1. Their sum tends to 1.
+\item \textbf{(b)} For $W_n\sim\mathcal N(\sqrt n\beta,\sigma_{\beta,n}^2)$, the displayed sum equals $\Pr(W_n>c_n)+\Pr(W_n<-c_n)$. A fixed negative signal eventually crosses the lower cutoff; a fixed positive one crosses the upper cutoff. At $\beta=0$ the two tails vanish because $c_n\to\infty$. Thus the inclusion rule is consistent for fixed coefficients: the cutoff grows faster than noise but more slowly than the signal.
+\end{itemize}
+\textbf{Independent scale correction.} The notebook also defines $T_n=\sqrt n\,\hat\beta_n/\sigma_{\beta,n}$. For that standardised statistic, $|T_n|>c_n$ means $|\sqrt n\,\hat\beta_n|>c_n\sigma_{\beta,n}$, not $>c_n$. The corresponding normal tail arguments are $\pm c_n-\sqrt n\beta/\sigma_{\beta,n}$. Both versions give the same limit under the stated conditions. The probability identity uses normality; a normal approximation alone is not a finite-sample equality.
+\sourceinfo{PS6 solution notebook cell 1; compare the standardised rule on tutorial slide p. 27.}
+
+\Needspace{12\baselineskip}
+\subsection{Notebook comparison: the price of an extra control}
+\sourceinfo{PS6 solution notebook cell 2, ``Number of Regressors and Inference''. This additional calculation is not the answer to the printed coding Problem 2.}
+\textbf{Supplied calculation, with an independent scaling correction.} Consider
+\[
+ y_i=d_i\alpha+x_i\beta+u_i,\qquad (u_i\mid x_i,d_i)\sim\mathcal N(0,\sigma^2),\qquad
+ \frac{X^\top X}{n}\to Q=\begin{pmatrix}1&\rho\\\rho&1\end{pmatrix},
+\]
+where $X=(d,x)$ and $0<\rho<1$. Assume conditionally uncorrelated errors with common variance given the design. Compare the fits when $\beta=0$.
+\begin{itemize}
+\item \textbf{Restricted ($\mathcal R$).} Regress on $d$ only. Then
+\[
+ \operatorname{Var}(\hat\alpha(\mathcal R)\mid X)=\frac{\sigma^2}{d^\top d}
+ =\frac{\sigma^2}{n}\left(\frac1n\sum_{i=1}^n d_i^2\right)^{-1},\qquad
+ \operatorname{SE}(\hat\alpha(\mathcal R))\sim\frac{\sigma}{\sqrt n}.
+\]
+\item \textbf{Unrestricted ($\mathcal U$).} Include $x$. For $\hat\theta=(\hat\alpha(\mathcal U),\hat\beta(\mathcal U))^\top$,
+\[
+ n\operatorname{Var}(\hat\theta\mid X)=\sigma^2(X^\top X/n)^{-1}\to
+ \frac{\sigma^2}{1-\rho^2}\begin{pmatrix}1&-\rho\\-\rho&1\end{pmatrix}.
+\]
+Thus $\operatorname{SE}(\hat\alpha(\mathcal U))\sim\sigma/\sqrt{n(1-\rho^2)}$. The inverse of the normalised Gram matrix describes the \emph{scaled} estimator. Divide its covariance by $n$ for the unscaled coefficients; this factor is missing in intermediate notebook expressions.
+\item \textbf{Interpretation.} With $\beta=0$ the control removes variation in $d$ without explaining additional signal in $y$. Precision falls by the standard-error factor $1/\sqrt{1-\rho^2}>1$. If $\beta\ne0$, dropping the correlated control instead risks bias. The precision comparison alone cannot justify dropping a confounder.
+\end{itemize}
+
+\Needspace{14\baselineskip}
+\subsection{Problem 2. Interpret Code}
+\sourceinfo{PS6, physical pp. 2--3. The same 23 lines appear on tutorial slide p. 12.}
+\textbf{Complete question --- TUTORIAL QUESTION.} This exercise practices the interpretation of code as you encounter it in the exam. Another good way to practice this would be to revisit the code in a solution to a random coding problem. Remove the comments and see if you can understand what the code is doing both mechanically (what does each line do) and substantively (how does this relate to ML concepts?). Within the next few days, you will get a mock-exam with a full-scale example.
+
+\smallskip
+Consider the following code. The questions are below.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,numbers=left,numbersep=5pt,xleftmargin=1.7em]
+import numpy as np
+from numpy.linalg import inv
+
+np.random.seed(0)
+
+def fun(n=100, p=3, S=5000, sigma=1, alpha=0.05):
+    X = np.c_[np.ones(n), np.random.randn(n, p-1)]
+    Gi = inv(X.T @ X)
+    b = np.arange(1, p+1)
+    cv = np.zeros(p)
+
+    for _ in range(S):
+        y = X @ b + sigma * np.random.randn(n)
+        bh = Gi @ X.T @ y
+        se = np.sqrt(np.diag(Gi)) * sigma
+        cl = bh - 1.96 * se
+        ch = bh + 1.96 * se
+        cv += (b >= cl) & (b <= ch)
+
+    return cv / S
+
+print(fun(alpha=0.05))
+print(fun(alpha=0.01))
+\end{Verbatim}
+\begin{enumerate}
+\item What is the purpose of line 4?
+\item What is the dimension of $X$ created in line 7?
+\item What is the name of the matrix created in line 8?
+\item How does $b$ look as a function of $p$? What is its dimension and what are its elements?
+\item What is the dimension of \texttt{cv}?
+\item Explain in words what line 13 does.
+\item What is the dimension of $y$?
+\item What is \texttt{bh}?
+\item What is the purpose of line 15?
+\item Interpret line 16 \& 17.
+\item Mechanically, describe what \texttt{cv} does.
+\item Interpret what \texttt{cv} measures by combining the initialization and the updates in the loop.
+\item What is the function doing overall?
+\item What do you expect the output of line 22 to be?
+\item Does the function \texttt{fun} do what might a user might expect from it?
+\item What do you expect the output of line 23 to be?
+\end{enumerate}
+\Needspace{10\baselineskip}
+\subsubsection*{Supplied written solution, matched to the 16 prompts.}
+\sourceinfo{PS6 Q2 key, physical p. 1. Its 15 numbered entries match prompts 1--12 and 14--16. Prompt 13 is answered independently. The corrections to 9, 11 and 12 follow from the actual code.}
+\begin{enumerate}
+\item \textbf{Seed.} Re-running from the start under the same conditions reproduces the random sequence. It is set outside \texttt{fun}, so successive calls advance the stream rather than reset it.
+\item \textbf{Design.} \texttt{np.c\_} joins a column of ones to $p-1$ standard normal columns. $X$ is $n\times p$, by default $100\times3$.
+\item \textbf{Inverse Gram matrix.} $G^{-1}=(X^\top X)^{-1}$ is $p\times p$; this requires full column rank.
+\item \textbf{True vector.} \texttt{arange} excludes the stop value. $b=(1,2,\ldots,p)$ is a one-dimensional array of shape \texttt{(p,)}, by default $(1,2,3)$ in value.
+\item \textbf{Counts.} \texttt{cv} is a zero-filled length-$p$ array, one counter per coefficient.
+\item \textbf{Response.} Each iteration draws $y=Xb+\sigma z$, with $z\mid X\sim\mathcal N(0,I_n)$. Each noise component has variance $\sigma^2$. The design and true coefficients do not change inside the loop.
+\item \textbf{Shape.} Both the matrix-vector product and the noise have shape \texttt{(n,)}. Their sum has the same shape.
+\item \textbf{Estimate.} \texttt{bh} is $\hat b=(X^\top X)^{-1}X^\top y$, a vector of $p$ OLS coefficients.
+\item \textbf{Standard errors.} Given $X$, $\operatorname{Var}(\hat b\mid X)=\sigma^2G^{-1}$. \textbf{Independent clarification:} the square root matters; line 15 returns $\sigma\sqrt{(G^{-1})_{jj}}$, not $\sigma(G^{-1})_{jj}$. Noise scale is known here; in applications it usually needs estimating.
+\item \textbf{Endpoints.} Lines 16 and 17 form the lower and upper limits $\hat b_j\mp1.96\,\operatorname{SE}(\hat b_j)$ of a nominal two-sided 95\% interval for each $b_j$.
+\item \textbf{Update.} Add a Boolean indicator in each position. \textbf{Independent correction to items 11--12:} the comparisons use \texttt{b}, the true coefficient, not \texttt{bh}, the estimate. The estimate would always be inside its own centred interval.
+\item \textbf{Coverage.} On division by $S$, entry $j$ is
+\[\widehat C_j=\frac1S\sum_{s=1}^S\mathbf 1\{\texttt{cl}_{sj}\le b_j\le\texttt{ch}_{sj}\}.\]
+This is marginal coverage, not the chance of covering all $p$ coefficients together.
+\item \textbf{Independent practice answer.} The function runs a fixed-design Monte Carlo experiment: regenerate the responses, refit OLS, form intervals and estimate each coefficient's repeated-sampling coverage.
+\item \textbf{Line 22.} Expect three fractions near $0.95$. \textbf{Independent justification:} given full rank, Gaussian noise and known $\sigma>0$, the standardised error is exactly standard normal. Thus $2\Phi(1.96)-1\simeq0.9500$ even without a large-$n$ approximation. Increasing $S$ reduces simulation noise.
+\item \textbf{Argument ignored.} A user would expect \texttt{alpha} to change the critical value. Both endpoints hard-code $1.96$. The supplied replacement quantile is:
+\end{enumerate}
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+from scipy.stats import norm
+alpha = 0.05  # example significance level
+quantile = norm.ppf(1 - alpha/2)
+\end{Verbatim}
+Use the function argument in place of the illustrative assignment and substitute \texttt{quantile} for both occurrences of \texttt{1.96}.
+\begin{enumerate}[start=16]
+\item \textbf{Line 23.} The three entries are again near $0.95$, not $0.99$. They need not equal the first three simulated fractions: the random stream has advanced. A genuine two-sided 99\% interval would use $\Phi^{-1}(0.995)\simeq2.576$.
+\end{enumerate}
+
+\Needspace{13\baselineskip}
+\subsection{Problem 3. Post-Selection Inference and Double ML}
+\sourceinfo{PS6, physical p. 4. The sheet labels the bonus ``2 points'' within an unassessed set.}
+\textbf{Complete question.}
+\begin{enumerate}
+\item Write a function to generate data for simulation.
+\begin{enumerate}[label=(\alph*)]
+\item The function should take $n$, the number of observations, $\beta_1\in\mathbb R$ and $\beta_2\in\mathbb R$ as inputs.
+\item The function should then create $n$ i.i.d. data where:
+\begin{enumerate}[label=\roman*.]
+\item $x_2\sim\mathcal N(0,1)$, the regressor we don't care about.
+\item $v\sim\mathcal N(0,0.1)$ is a noise parameter (the ``exogenous part of $x_1$''), independent of $x_2$.
+\item $x_1=x_2+x_2^2\gamma_1+x_2^5\gamma_2+v$, the regressor we do care about.
+\item $u\sim\mathcal N(0,1)$, the ``structural error''.
+\item $y=x_1\beta_1+x_2\beta_2+x_2^2\beta_3+\sin(x_2)\beta_4+u$.
+\end{enumerate}
+\item The function should return $(y,x_1,x_2)$.
+\end{enumerate}
+\item First consider the case $\gamma_1=\gamma_2=\beta_3=\beta_4=0$. Write a function to calculate:
+\begin{enumerate}[label=(\alph*)]
+\item The estimated coefficient for $\beta_1$ of the unrestricted regression of $y$ on $x_1$ and $x_2$, along with the standard error.
+\item The estimated coefficient for $\beta_1$ of the restricted regression of $y$ on $x_1$, along with the standard error.
+\item The estimated coefficient for $\beta_1$ of the pretest regression discussed in class and by Leeb \& Pötscher (``Model Selection and Inference: Facts and Fiction,'' 2005), along with an indicator for which model was selected and the standard error for the selected model.
+\end{enumerate}
+\item Consider $n=10,100,1000,10000$. For each $n$, suppose that $\beta_1=2$ and $\beta_2=3/\sqrt n$. Then for each $s=1,\ldots,S=1000$:
+\begin{enumerate}[label=(\alph*)]
+\item Create a dataset using the function described in 1.
+\item Compute the estimators using the function described in 2, and store the results.
+\end{enumerate}
+\item To visualize the results:
+\begin{enumerate}[label=(\alph*)]
+\item Create a table with mean and variance of each of the three estimators. Briefly interpret this result. Which phenomenon discussed in class do you observe?
+\item Report the fraction of instances (out of $S$) in which the true model was selected. How does it vary with $n$? Interpret.
+\item For each method, report the fraction of instances (out of $S$) that the true coefficient is contained in the confidence interval
+\[\big[\hat\beta_1-1.96\hat\sigma_1,\hat\beta_1+1.96\hat\sigma_1\big].\]
+Also report the average length of the confidence intervals. Interpret.
+\end{enumerate}
+\item[(5)] \textbf{Bonus (2 points):} Plot the coverage probabilities for the pretest model (with ``oracle inference'') and the unrestricted regression for $n=100$ as a function of $\beta$ on a grid of at least 20 values. Display both in one plot.
+\end{enumerate}
+\Needspace{11\baselineskip}
+\paragraph{3.1. Independent practice completion: the general generator.}
+The supplied generator below specialises immediately to the linear case. To generate the full model, allow the four additional coefficients as optional inputs. Use independent standard normals and interpret $0.1$ as the variance of $v$. Here $u$ is also independent of $(x_2,v)$, as in the supplied simulation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+import numpy as np
+
+def simulate(n, beta1, beta2, *, gamma1=0., gamma2=0.,
+             beta3=0., beta4=0., seed=None):
+    rng = np.random.default_rng(seed)
+    x2, z, u = rng.standard_normal((3, n))
+    v = np.sqrt(0.1) * z
+    x1 = x2 + gamma1*x2**2 + gamma2*x2**5 + v
+    y = beta1*x1 + beta2*x2 + beta3*x2**2 + beta4*np.sin(x2) + u
+    return y, x1, x2
+\end{Verbatim}
+\Needspace{9\baselineskip}
+\paragraph{Supplied notebook solution 3.1--3.2: linear case and three fits.}
+The linear case keeps $x_1=x_2+v$ and $y=x_1\beta_1+x_2\beta_2+u$. Both regressions include an intercept. The response and each regressor are length-$n$ arrays.
+\sourceinfo{PS6, Q1 and Q3 solution notebook, cell 3 (input 6).}
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+import numpy as np
+from sklearn.linear_model import LinearRegression
+import pandas as pd
+import matplotlib.pyplot as plt
+\end{Verbatim}
+\sourceinfo{PS6, Q1 and Q3 solution notebook, cell 4 (input 7).}
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+def gen_data_simple(n, beta1=2.0, beta2=0.0, seed=None):
+    """
+    Case: gamma1=gamma2=beta3=beta4=0
+      x2 ~ N(0,1)
+      v  ~ N(0,0.1), indep of x2
+      x1 = x2 + v
+      u  ~ N(0,1)
+      y  = x1*beta1 + x2*beta2 + u
+    Returns y, x1, x2
+    """
+    rng = np.random.default_rng(seed)
+    x2 = rng.normal(0, 1, size=n)
+    v  = rng.normal(0, np.sqrt(0.1), size=n)
+    x1 = x2 + v
+    u  = rng.normal(0, 1, size=n)
+    y  = x1*beta1 + x2*beta2 + u
+    return y, x1, x2
+\end{Verbatim}
+\begin{itemize}
+\item \textbf{(a)--(b) OLS.} For a full-column-rank $n\times k$ design $Z$ with $n>k$, let $e=y-Z\hat b$. Estimate the error variance by $e^\top e/(n-k)$ and the covariance of $\hat b$ by this estimate times $(Z^\top Z)^{-1}$. The square root of diagonal entry 2 is the standard error on $x_1$, at Python index 1. The unrestricted design has $k=3$; the restricted design has $k=2$.
+\item \textbf{(c) Pretest.} Fit the unrestricted model first. If $|\hat\beta_2/\widehat{\operatorname{SE}}(\hat\beta_2)|>t_{n-3,1-\alpha/2}$ keep it; otherwise refit without $x_2$. Return the selected estimate, its within-model standard error, the model label, the test statistic and the critical value. The fallback $1.96$ approximates the 5\% two-sided cutoff only. This selection step is separate from the interval calculation.
+\end{itemize}
+\sourceinfo{PS6, Q1 and Q3 solution notebook, cell 5 (input 8).}
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+import numpy as np
+
+def ols_with_se(y, X):
+    """
+    OLS with standard errors (unbiased sigma^2 using n-k dof).
+
+    Parameters
+    ----------
+    y : (n,) array
+    X : (n, k) array, should include a column of ones for the intercept
+
+    Returns
+    -------
+    beta_hat : (k,) array
+    se_beta  : (k,) array
+    """
+    y = np.asarray(y).reshape(-1)
+    X = np.asarray(X)
+    n, k = X.shape
+
+    XtX = X.T @ X
+    XtX_inv = np.linalg.inv(XtX)
+    beta_hat = XtX_inv @ X.T @ y
+
+    resid = y - X @ beta_hat
+    sigma2_hat = (resid @ resid) / (n - k)           # unbiased residual variance
+    var_beta = sigma2_hat * XtX_inv
+    se_beta = np.sqrt(np.diag(var_beta))
+    return beta_hat, se_beta
+
+
+def unrestricted_beta1(y, x1, x2):
+    """
+    y on [1, x1, x2]. Returns (beta1_hat, se_beta1).
+    """
+    y = np.asarray(y).reshape(-1)
+    x1 = np.asarray(x1).reshape(-1)
+    x2 = np.asarray(x2).reshape(-1)
+    X = np.column_stack([np.ones_like(x1), x1, x2])
+    beta_hat, se = ols_with_se(y, X)
+    # coefficients are [intercept, beta1, beta2]
+    return beta_hat[1], se[1]
+
+
+def restricted_beta1(y, x1):
+    """
+    y on [1, x1]. Returns (beta1_hat, se_beta1).
+    """
+    y = np.asarray(y).reshape(-1)
+    x1 = np.asarray(x1).reshape(-1)
+    X = np.column_stack([np.ones_like(x1), x1])
+    beta_hat, se = ols_with_se(y, X)
+    # coefficients are [intercept, beta1]
+    return beta_hat[1], se[1]
+
+
+def pretest_beta1(y, x1, x2, alpha=0.05):
+    """
+    Pretest regression:
+      1) Fit unrestricted y ~ 1 + x1 + x2
+      2) t-test for beta2; if significant at level alpha, keep unrestricted,
+         else refit restricted y ~ 1 + x1
+    Returns
+      beta1_hat, se_beta1, selected_model_str, t_stat_x2, crit_value
+    """
+    from math import isfinite
+    try:
+        from scipy.stats import t as tdist
+        use_scipy = True
+    except Exception:
+        use_scipy = False
+
+    y = np.asarray(y).reshape(-1)
+    x1 = np.asarray(x1).reshape(-1)
+    x2 = np.asarray(x2).reshape(-1)
+    n = y.shape[0]
+
+    # Unrestricted fit
+    X_unres = np.column_stack([np.ones_like(x1), x1, x2])
+    beta_hat_u, se_u = ols_with_se(y, X_unres)
+    k_u = X_unres.shape[1]
+    df_u = n - k_u
+
+    beta2_hat = beta_hat_u[2]
+    se_beta2 = se_u[2]
+    t_stat = beta2_hat / se_beta2 if se_beta2 > 0 else np.inf
+
+    # Critical value
+    if use_scipy and df_u > 0 and isfinite(df_u):
+        from scipy.stats import t as tdist
+        crit = tdist.ppf(1 - alpha/2, df=df_u)
+    else:
+        # normal approximation fallback
+        crit = 1.96
+
+    if np.abs(t_stat) > crit:
+        # keep unrestricted
+        selected = "unrestricted"
+        beta1_hat, se_beta1 = beta_hat_u[1], se_u[1]
+    else:
+        # refit restricted
+        X_res = np.column_stack([np.ones_like(x1), x1])
+        beta_hat_r, se_r = ols_with_se(y, X_res)
+        selected = "restricted"
+        beta1_hat, se_beta1 = beta_hat_r[1], se_r[1]
+
+    return beta1_hat, se_beta1, selected, t_stat, crit
+\end{Verbatim}
+\Needspace{10\baselineskip}
+\paragraph{Supplied solution 3.3--3.4: repeat the entire selection procedure.}
+The master seed generates a different seed per replication and sample size. Within each replication all three methods see the same data. For an interval with reported standard error $s_1$, length is $3.92s_1$ and coverage is the fraction containing $2$. The variance across estimates uses denominator $S-1$. The notebook uses \texttt{display} to render its tables.
+\sourceinfo{PS6, Q1 and Q3 solution notebook, cell 6 (input 9).}
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+from collections import defaultdict
+
+S = 1000
+ns = [10, 100, 1000, 10000]
+alpha = 0.05
+true_beta1 = 2.0
+
+rng = np.random.default_rng(12345)  # master seed for reproducibility
+seeds = rng.integers(0, 2**31-1, size=len(ns)*S)
+
+all_results = {}
+
+for idx_n, n in enumerate(ns):
+    beta2 = 3.0 / np.sqrt(n)
+
+    # storage
+    recs = {
+        "unres_beta1": np.zeros(S),
+        "unres_se1":   np.zeros(S),
+        "res_beta1":   np.zeros(S),
+        "res_se1":     np.zeros(S),
+        "pre_beta1":   np.zeros(S),
+        "pre_se1":     np.zeros(S),
+        "pre_selected_unrestricted": np.zeros(S, dtype=bool),  # indicator
+        "unres_cover": np.zeros(S, dtype=bool),
+        "res_cover":   np.zeros(S, dtype=bool),
+        "pre_cover":   np.zeros(S, dtype=bool),
+        "unres_ci_len": np.zeros(S),
+        "res_ci_len":   np.zeros(S),
+        "pre_ci_len":   np.zeros(S),
+    }
+
+    for s in range(S):
+        seed = int(seeds[idx_n*S + s])
+        y, x1, x2 = gen_data_simple(n, beta1=true_beta1, beta2=beta2, seed=seed)
+
+        # Unrestricted
+        b1_u, se1_u = unrestricted_beta1(y, x1, x2)
+        recs["unres_beta1"][s] = b1_u
+        recs["unres_se1"][s]   = se1_u
+
+        # Restricted
+        b1_r, se1_r = restricted_beta1(y, x1)
+        recs["res_beta1"][s] = b1_r
+        recs["res_se1"][s]   = se1_r
+
+        # Pretest
+        b1_p, se1_p, selected, t_x2, crit = pretest_beta1(y, x1, x2, alpha=alpha)
+        recs["pre_beta1"][s] = b1_p
+        recs["pre_se1"][s]   = se1_p
+        recs["pre_selected_unrestricted"][s] = (selected == "unrestricted")
+
+        # 95% CIs and coverage
+        z = 1.96  # (we used a t critical inside pretest, but coverage check uses 1.96 for reporting)
+        ci_u = (b1_u - z*se1_u, b1_u + z*se1_u)
+        ci_r = (b1_r - z*se1_r, b1_r + z*se1_r)
+        ci_p = (b1_p - z*se1_p, b1_p + z*se1_p)
+
+        recs["unres_cover"][s] = (ci_u[0] <= true_beta1 <= ci_u[1])
+        recs["res_cover"][s]   = (ci_r[0] <= true_beta1 <= ci_r[1])
+        recs["pre_cover"][s]   = (ci_p[0] <= true_beta1 <= ci_p[1])
+
+        recs["unres_ci_len"][s] = ci_u[1] - ci_u[0]
+        recs["res_ci_len"][s]   = ci_r[1] - ci_r[0]
+        recs["pre_ci_len"][s]   = ci_p[1] - ci_p[0]
+
+    # Summaries
+    summary_table = pd.DataFrame({
+        "Estimator": ["Unrestricted", "Restricted", "Pretest"],
+        "Mean(beta1_hat)": [
+            recs["unres_beta1"].mean(),
+            recs["res_beta1"].mean(),
+            recs["pre_beta1"].mean()
+        ],
+        "Var(beta1_hat)": [
+            recs["unres_beta1"].var(ddof=1),
+            recs["res_beta1"].var(ddof=1),
+            recs["pre_beta1"].var(ddof=1)
+        ]
+    })
+
+    selection_rate = recs["pre_selected_unrestricted"].mean()
+
+    coverage_table = pd.DataFrame({
+        "Estimator": ["Unrestricted", "Restricted", "Pretest"],
+        "Coverage(95%)": [
+            recs["unres_cover"].mean(),
+            recs["res_cover"].mean(),
+            recs["pre_cover"].mean()
+        ],
+        "Avg CI length": [
+            recs["unres_ci_len"].mean(),
+            recs["res_ci_len"].mean(),
+            recs["pre_ci_len"].mean()
+        ]
+    })
+
+    all_results[n] = {
+        "beta2": beta2,
+        "summary_table": summary_table,
+        "selection_rate_unrestricted": selection_rate,
+        "coverage_table": coverage_table
+    }
+
+    # Print nicely
+    print(f"\n=== n = {n}  (beta1=2, beta2={beta2:.4f}) ===")
+    print("\nMean/Variance of beta1-hat:")
+    display(summary_table.round(4))
+    print(f"Pretest: fraction selecting the unrestricted model = {selection_rate:.3f}")
+    print("\nCoverage and CI length (nominal 95%):")
+    display(coverage_table.round(4))
+\end{Verbatim}
+\Needspace{20\baselineskip}
+\textbf{Supplied output.} The true model is unrestricted for each finite $n$ because $\beta_2=3/\sqrt n\ne0$. The four values of $\beta_2$ are $0.9487,0.3000,0.0949,0.0300$. The last column reports how often the pretest selected that model.
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\small
+\begin{tabular}{rlrrrrr}\toprule
+$n$ & Estimator & Mean & Variance & Coverage & Mean length & Select $\mathcal U$\\\midrule
+10 & Unrestricted & 1.9999 & 1.7122 & 0.899 & 4.6680 & ---\\
+ & Restricted & 2.8685 & 0.1435 & 0.315 & 1.3894 & ---\\
+ & Pretest & 2.5910 & 0.9817 & 0.337 & 1.6182 & 0.123\\
+\midrule
+100 & Unrestricted & 1.9841 & 0.1014 & 0.946 & 1.2520 & ---\\
+ & Restricted & 2.2731 & 0.0091 & 0.203 & 0.3784 & ---\\
+ & Pretest & 2.1541 & 0.0883 & 0.297 & 0.5124 & 0.161\\
+\midrule
+1000 & Unrestricted & 2.0015 & 0.0096 & 0.954 & 0.3926 & ---\\
+ & Restricted & 2.0857 & 0.0010 & 0.203 & 0.1182 & ---\\
+ & Pretest & 2.0525 & 0.0075 & 0.299 & 0.1574 & 0.143\\
+\midrule
+10000 & Unrestricted & 2.0002 & 0.0009 & 0.957 & 0.1240 & ---\\
+ & Restricted & 2.0277 & 0.0001 & 0.172 & 0.0374 & ---\\
+ & Pretest & 2.0180 & 0.0007 & 0.263 & 0.0491 & 0.135\\
+\bottomrule\end{tabular}\par
+\sourceinfo{PS6 solution notebook, cell 6. Saved mean/variance and coverage tables joined by sample size and estimator. The four selection rates and all displayed table entries also agree with a separate residualised least-squares calculation.}
+\end{minipage}\par
+\Needspace{10\baselineskip}
+\subsubsection*{Independent worked interpretation of 3.4(a)--(c).}
+\begin{itemize}
+\item \textbf{(a) Bias and variance.} The unrestricted fit is centred near 2 but uses only the part of $x_1$ not explained by $x_2$. Its variance is larger. The restricted fit is more precise about a different slope. Here $\operatorname{Var}(x_1)=1.1$, $\operatorname{Cov}(x_1,x_2)=1$, so its population slope is
+\[
+ \beta_{1,\mathcal R}=2+\frac{\operatorname{Cov}(x_1,x_2)}{\operatorname{Var}(x_1)}\beta_2
+ =2+\frac{30}{11\sqrt n}.
+\]
+At $n=100$ this predicts $2.2727$, close to the observed $2.2731$. The pretest switches using the same data. Its distribution reflects that switch; it is not an independent random choice of one of two fixed fits.
+\item \textbf{(b) Local alternatives.} Increasing $n$ also shrinks the nuisance coefficient. The regressor covariance matrix and its inverse are
+\[
+ Q=\begin{pmatrix}1.1&1\\1&1\end{pmatrix},\qquad Q^{-1}=\begin{pmatrix}10&-10\\-10&11\end{pmatrix}.
+\]
+With unit error variance, $\operatorname{SE}(\hat\beta_2)\simeq\sqrt{11/n}$. The signal measured in standard errors stays near $3/\sqrt{11}\simeq0.905$, not infinity. For the fixed-level pretest the limiting selection probability is
+\[1-\Phi(1.96-3/\sqrt{11})+\Phi(-1.96-3/\sqrt{11})\simeq0.148.\]
+The observed fractions fluctuate around this size rather than approaching one. Problem 1 instead fixes a non-zero coefficient and lets the cutoff diverge slowly.
+\item \textbf{(c) Short intervals can miss systematically.} Both the restricted bias and its standard error shrink at rate $1/\sqrt n$. Their ratio approaches $30/\sqrt{110}\simeq2.86$. Thus the restricted interval is often centred several standard errors above the target. At $n=10000$ its mean length is $0.0374$ but coverage is only $0.172$. The pretest interval ignores uncertainty from selecting on the same data and covers only $0.263$ of the time. Unrestricted coverage is $0.957$; at $n=10$ the normal critical value is too small for exact inference with estimated scale and only seven residual degrees of freedom.
+\end{itemize}
+\textbf{Why the distinction matters.} Getting closer to 2 on the raw coefficient scale does not guarantee correct coverage. The interval is also getting narrower, so bias measured in standard errors need not disappear.
+
+\Needspace{8\baselineskip}
+\paragraph{Supplied solution 3.5: coverage across a grid.}
+Vary $\beta_2$, keeping $\beta_1=2$ and $n=100$. At each of 25 points between $-0.8$ and $0.8$, use 1,000 replications. ``Oracle-style'' here means acting as if the selected model had been fixed in advance, not knowing the true model.
+\sourceinfo{PS6, Q1 and Q3 solution notebook, cell 7 (input 12).}
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+n = 100
+true_beta1 = 2.0
+S = 1000           # simulations per grid point
+beta_grid = np.linspace(-0.8, 0.8, 25)  # at least 20 values
+
+cov_unres = []
+cov_pre   = []
+
+rng_master = np.random.default_rng(2024)
+seeds = rng_master.integers(0, 2**31-1, size=S*len(beta_grid))
+
+z = 1.96  # 95% nominal
+
+for i, beta2 in enumerate(beta_grid):
+    cover_u = 0
+    cover_p = 0
+    for s in range(S):
+        seed = int(seeds[i*S + s])
+        y, x1, x2 = gen_data_simple(n, beta1=true_beta1, beta2=beta2, seed=seed)
+
+        # Unrestricted CI for beta1
+        b1_u, se1_u = unrestricted_beta1(y, x1, x2)
+        ci_u = (b1_u - z*se1_u, b1_u + z*se1_u)
+        cover_u += (ci_u[0] <= true_beta1 <= ci_u[1])
+
+        # Pretest CI for beta1 (oracle-style: CI from selected model as if fixed)
+        b1_p, se1_p,_,_,_ = pretest_beta1(y, x1, x2, alpha=0.05)
+        ci_p = (b1_p - z*se1_p, b1_p + z*se1_p)
+        cover_p += (ci_p[0] <= true_beta1 <= ci_p[1])
+
+    cov_unres.append(cover_u / S)
+    cov_pre.append(cover_p / S)
+
+# Plot
+plt.figure(figsize=(7,4.5))
+plt.plot(beta_grid, cov_unres, label='Unrestricted (95% CI)', lw=2)
+plt.plot(beta_grid, cov_pre,   label='Pretest (oracle-style 95% CI)', lw=2)
+plt.axhline(0.95, color='gray', linestyle='--', linewidth=1, label='Nominal 0.95')
+plt.xlabel(r'$\beta_2$')
+plt.ylabel('Coverage probability')
+plt.title(f'Coverage vs. $\\beta_2$ (n={n}, S={S})')
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.tight_layout()
+plt.show()
+\end{Verbatim}
+\par\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.8\linewidth]{figures/7554300a32ea10d5ca8f352146be46a93049cba6771da8a572357008d03ab8c8.pdf}\par
+{\small Nominal 95\% intervals for $\beta_1$: always fit both regressors, or pretest first.\par}
+\sourceinfo{PS6 solution notebook, saved output of cell 7.}
+\end{minipage}\par
+\textbf{Independent interpretation.} Unrestricted coverage stays near the reference line. The pretest dips on both sides of zero: intermediate effects can materially bias the restricted fit yet be hard to detect. Near zero, omission costs less; as $|\beta_2|$ grows, the test more often keeps $x_2$. The valleys show why checking coverage at the null alone is misleading.
+
+\Needspace{7\baselineskip}
+\subsection{Problem 4. Bonus: DoubleML reading}
+\sourceinfo{PS6, physical p. 5. This is a reading instruction, not a missing calculation or a supplied software exercise.}
+\textbf{Complete prompt.} Read this documentation \url{https://docs.doubleml.org/stable/index.html} for more details on doubleML alongside with code.
+
+\smallskip
+\textbf{Independent reading check.} Identify the target coefficient, the nuisance functions and the observations held out when fitting each nuisance model. Distinguish a final regression on selected controls from a regression on out-of-fold residuals. The hospital example below illustrates both approaches.
+
+\Needspace{17\baselineskip}
+\subsection{Classroom polls: tracing the coverage simulation}
+Each poll gives a short extract. The referenced line numbers refer to the complete Problem 2 listing. The choices below are independent practice answers; a response count is not a marking key.
+\sourceinfo{Tutorial 7 slides, pp. 1--17. All poll totals show zero pins. Physical p. 12 repeats the full Problem 2 listing and has no question of its own.}
+
+\Needspace{16\baselineskip}
+\textbf{Poll 1. Code question (1)}\par
+\sourceinfo{Tutorial 7 slides, physical p. 1.}
+What is the purpose of line 4?
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,numbers=left,numbersep=5pt,xleftmargin=1.7em]
+np.random.seed(0)
+\end{Verbatim}
+\begin{enumerate}[label=(\alph*)]
+\item It ensures that the same random numbers are generated every time the function \texttt{fun()} is called, regardless of any random numbers generated elsewhere in the program.
+\item It initializes the random number generator so that, when the code is run from the beginning under the same conditions, the sequence of random numbers is reproducible.
+\item It ensures that the random numbers generated by \texttt{np.random.randn()} have a mean of zero and a variance of zero.
+\item It fixes the random numbers generated inside the function \texttt{fun()} but allows random numbers generated outside the function to vary between runs.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{(b).} The seed sets a shared starting state once. Calls inside or outside the function consume draws; seeding changes neither the normal law nor its unit variance.\par
+
+\Needspace{13\baselineskip}
+\textbf{Poll 2. Code question (2)}\par
+\sourceinfo{Tutorial 7 slides, physical p. 2.}
+What is the dimension of $X$ created in line 7?
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,numbers=left,numbersep=5pt,xleftmargin=1.7em]
+X = np.c_[np.ones(n), np.random.randn(n, p-1)]
+\end{Verbatim}
+\begin{enumerate}[label=(\alph*)]
+\item $p\times n$, because \texttt{np.c\_} concatenates the columns of the two arrays and places the observations along the rows.
+\item $n\times(p-1)$, because the first column of ones is replaced by the normally distributed values.
+\item $n\times p$, because the column of ones is concatenated with $p-1$ columns of normally distributed values.
+\item $(n+1)\times p$, because \texttt{np.ones(n)} adds an additional row to the normally distributed matrix.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{(c).} The first column is added, not replaced. Each row still describes one of the $n$ observations; there are $1+(p-1)=p$ columns.\par
+
+\Needspace{13\baselineskip}
+\textbf{Poll 3. Code question (3)}\par
+\sourceinfo{Tutorial 7 slides, physical p. 3.}
+What is the name of the matrix created in line 8?
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,numbers=left,numbersep=5pt,xleftmargin=1.7em]
+Gi = inv(X.T @ X)
+\end{Verbatim}
+\begin{enumerate}[label=(\alph*)]
+\item The inverse of the variance-covariance matrix of the OLS estimator.
+\item The inverse of the Gram matrix, also known as the inverse of $X^T X$.
+\item The transpose of the design matrix multiplied by its inverse.
+\item The inverse of the projection matrix used to calculate fitted values.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{(b).} This is the inverse of a $p\times p$ cross-product, not an inverse of the generally rectangular $X$. The coefficient covariance is $\sigma^2G^{-1}$ and the projection is $XG^{-1}X^\top$.\par
+
+\Needspace{13\baselineskip}
+\textbf{Poll 4. Code question (4)}\par
+\sourceinfo{Tutorial 7 slides, physical p. 4.}
+How does $b$ look as a function of $p$? What is its dimension and what are its elements?
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,numbers=left,numbersep=5pt,xleftmargin=1.7em]
+b = np.arange(1, p+1)
+\end{Verbatim}
+\begin{enumerate}[label=(\alph*)]
+\item It is a $p\times1$ vector containing the values $0,1,\ldots,p-1$.
+\item It is a $1\times p$ vector containing the values $1,2,\ldots,p+1$.
+\item It is a one-dimensional array of length $p$, containing the values $1,2,\ldots,p$.
+\item It is a one-dimensional array of length $p+1$, containing the values $1,2,\ldots,p$.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{(c).} The lower endpoint 1 is included and the upper endpoint $p+1$ excluded. There is no second axis.\par
+
+\Needspace{11\baselineskip}
+\textbf{Poll 5. Code question (5)}\par
+\sourceinfo{Tutorial 7 slides, physical p. 5.}
+What is the dimension of \texttt{cv}?
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,numbers=left,numbersep=5pt,xleftmargin=1.7em]
+cv = np.zeros(p)
+\end{Verbatim}
+\begin{enumerate}[label=(\alph*)]
+\item It is a $p\times p$ matrix, initially containing only zeros.
+\item It is a one-dimensional array of length $p$, initially containing only zeros.
+\item It is a one-dimensional array of length $S$, initially containing only zeros.
+\item It is a scalar equal to zero, which is updated separately for each coefficient.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{(b).} Passing one integer supplies one axis. Each coefficient needs a counter; replications accumulate into these same counters.\par
+
+\Needspace{17\baselineskip}
+\textbf{Poll 6. Code question (6)}\par
+\sourceinfo{Tutorial 7 slides, physical p. 6.}
+Explain in words what line 13 does.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,numbers=left,numbersep=5pt,xleftmargin=1.7em]
+y = X @ b + sigma * np.random.randn(n)
+\end{Verbatim}
+\begin{enumerate}[label=(\alph*)]
+\item It generates the response variable by multiplying the design matrix by the true coefficient vector and adding independent Gaussian noise with standard deviation $\sigma$.
+\item It generates the response variable by multiplying the design matrix by the estimated coefficient vector and adding Gaussian noise with variance $\sigma$.
+\item It generates the response variable by adding a normally distributed random vector to the coefficient vector before multiplying by the design matrix.
+\item It generates the response variable by multiplying the design matrix by the true coefficient vector and adding Gaussian noise with standard deviation $\sigma^2$.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{(a), for $\sigma\ge0$.} The vector $b$ is fixed before simulation. Noise is added after the product. Its variance, not its standard deviation, is $\sigma^2$; at the default 1 these happen to agree numerically.\par
+
+\Needspace{16\baselineskip}
+\textbf{Poll 7. Code question (7)}\par
+\sourceinfo{Tutorial 7 slides, physical p. 7.}
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+X = (n,p-1), (p-1,), sigma =1, np.random.randn(n) = (n,)
+\end{Verbatim}
+What is the dimension of $y$?
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,numbers=left,numbersep=5pt,xleftmargin=1.7em]
+y = X @ b + sigma * np.random.randn(n)
+\end{Verbatim}
+\begin{enumerate}[label=(\alph*)]
+\item It is an $n\times p$ matrix because it is obtained by multiplying an $n\times p$ matrix by a vector of length $p$.
+\item It is a vector of length $p$, because the number of coefficients determines the dimension of the response.
+\item It is a vector of length $n$, because the matrix multiplication produces $n$ fitted values and the noise vector also has length $n$.
+\item It is a scalar, because matrix multiplication reduces the dimensions of the two inputs to a single value.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{(c).} The heading shows a shorter design and an unnamed length-$(p-1)$ vector. That pair also gives length $n$ if matched. The complete listing uses $(n,p)$ and \texttt{(p,)} after adding the intercept; mixing the shortened matrix with the full $b$ would fail.\par
+
+\Needspace{13\baselineskip}
+\textbf{Poll 8. Code question (8)}\par
+\sourceinfo{Tutorial 7 slides, physical p. 8.}
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+Gi = (X^T@X)^{-1}
+\end{Verbatim}
+What is \texttt{bh}?
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,numbers=left,numbersep=5pt,xleftmargin=1.7em]
+bh = Gi @ X.T @ y
+\end{Verbatim}
+\begin{enumerate}[label=(\alph*)]
+\item The fitted values from the OLS regression, given by $\hat y=X(X^T X)^{-1}X^T y$.
+\item The OLS estimator of the coefficient vector, given by $\hat\beta=(X^T X)^{-1}X^T y$.
+\item The true coefficient vector multiplied by the inverse of the Gram matrix.
+\item The residual vector from the OLS regression, given by $y-X(X^T X)^{-1}X^T y$.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{(b).} $X^\top y$ has $p$ entries. Premultiplying by the inverse Gram matrix estimates $p$ coefficients. Fitted values and residuals instead have $n$ entries.\par
+
+\Needspace{17\baselineskip}
+\textbf{Poll 9. Code question (9)}\par
+\sourceinfo{Tutorial 7 slides, physical p. 9.}
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+Gi = (X^T@X)^{-1}
+\end{Verbatim}
+What is the purpose of line 15?
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,numbers=left,numbersep=5pt,xleftmargin=1.7em]
+se = np.sqrt(np.diag(Gi)) * sigma
+\end{Verbatim}
+\begin{enumerate}[label=(\alph*)]
+\item It calculates the standard errors of the estimated coefficients using the diagonal elements of $(X^T X)^{-1}$, multiplied by the noise standard deviation.
+\item It calculates the variance of each estimated coefficient by taking the square root of the diagonal elements of $X^T X$.
+\item It calculates the standard deviation of the response variable by multiplying the diagonal elements of the inverse Gram matrix by $\sigma^2$.
+\item It calculates the standard errors of the estimated coefficients using the diagonal elements of $(X^T X)^{-1}$, multiplied by the noise variance.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{(a) is closest, with a necessary qualification.} Take the square roots of the diagonal elements before multiplying by $\sigma$. Multiplying the raw inverse diagonal by $\sigma^2$ would yield coefficient variances, not response or coefficient standard deviations.\par
+
+\Needspace{17\baselineskip}
+\textbf{Poll 10. Code question (10)}\par
+\sourceinfo{Tutorial 7 slides, physical p. 10.}
+Interpret line 16 \& 17.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,numbers=left,numbersep=5pt,xleftmargin=1.7em]
+cl = bh - 1.96 * se
+ch = bh + 1.96 * se
+\end{Verbatim}
+\begin{enumerate}[label=(\alph*)]
+\item They calculate the lower and upper limits of a 99\% confidence interval, using 1.96 as the critical value from the standard normal distribution.
+\item They calculate the lower and upper limits of a 95\% confidence interval for each coefficient, using 1.96 as the approximate 97.5th percentile of the standard normal distribution.
+\item They calculate the lower and upper limits of a 95\% confidence interval for the response variable, using the estimated coefficients and their standard errors.
+\item They calculate the lower and upper limits of a 95\% confidence interval for each coefficient, using 1.96 as the approximate 95th percentile of the standard normal distribution.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{(b).} Split 5\% between the two tails. The upper cutoff has cumulative probability $0.975$. These intervals surround coefficients, not responses.\par
+
+\Needspace{16\baselineskip}
+\textbf{Poll 11. Code question (11)}\par
+\sourceinfo{Tutorial 7 slides, physical p. 11.}
+Mechanically, describe what \texttt{cv} does.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,numbers=left,numbersep=5pt,xleftmargin=1.7em]
+cv += (b >= cl) & (b <= ch)
+\end{Verbatim}
+\begin{enumerate}[label=(\alph*)]
+\item It adds the estimated coefficients to \texttt{cv} whenever the estimated coefficient lies inside its own confidence interval.
+\item It adds one to every element of \texttt{cv} whenever all true coefficients lie inside their respective confidence intervals.
+\item It adds a Boolean value to each element of \texttt{cv}, indicating whether the corresponding true coefficient lies between the lower and upper confidence interval limits.
+\item It replaces each element of \texttt{cv} with one if the corresponding confidence interval contains the estimated coefficient, and zero otherwise.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{(c).} The elementwise conjunction gives one truth value per true coefficient. \texttt{+=} accumulates 1 or 0, rather than overwriting the counter or requiring a joint success.\par
+
+\sourceinfo{Tutorial 7, p. 12: full code reproduced once in Problem 2, including its two calls.}
+\Needspace{20\baselineskip}
+\subsection{Classroom polls: interpreting coverage and the unused argument}
+
+\Needspace{19\baselineskip}
+\textbf{Poll 13. Code question (12)}\par
+\sourceinfo{Tutorial 7 slides, physical p. 13.}
+Interpret what \texttt{cv} measures by combining the initialization and the updates in the loop.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,numbers=left,numbersep=5pt,xleftmargin=1.7em]
+cv = np.zeros(p)
+
+for _ in range(S):
+    ...
+    cv += (b >= cl) & (b <= ch)
+
+return cv / S
+\end{Verbatim}
+\begin{enumerate}[label=(\alph*)]
+\item It measures the average estimated coefficient across the $S$ simulations, separately for each coefficient.
+\item It measures the fraction of simulations in which the estimated coefficient is equal to the true coefficient.
+\item It measures the empirical coverage probability of the confidence intervals for each coefficient: the proportion of simulations in which the interval contains the corresponding true coefficient.
+\item It measures the proportion of simulations in which all $p$ confidence intervals simultaneously contain their true coefficients.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{(c).} Each component is a count until division by $S$. It counts inclusion of the true value, not equality with an estimate and not simultaneous coverage.\par
+
+\Needspace{16\baselineskip}
+\textbf{Poll 14. Code question (13)}\par
+\sourceinfo{Tutorial 7 slides, physical p. 14.}
+What is the function doing overall?
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,numbers=left,numbersep=5pt,xleftmargin=1.7em]
+def fun(n=100, p=3, S=5000, sigma=1, alpha=0.05):
+    ...
+    return cv / S
+\end{Verbatim}
+\begin{enumerate}[label=(\alph*)]
+\item It estimates the sampling distribution of the OLS estimator by repeatedly generating data and calculating the average estimated coefficient.
+\item It simulates repeated samples from a linear regression model and estimates the empirical coverage probability of the confidence intervals for each coefficient.
+\item It calculates the theoretical coverage probability of OLS confidence intervals using the inverse Gram matrix, without generating random data.
+\item It compares the prediction accuracy of OLS with that of a restricted regression model over $S$ simulations.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{(b).} The random responses vary at fixed $X$ within a call. No predictions are compared, and the returned values summarise random interval hits, not a theoretical formula or the individual estimates.\par
+
+\Needspace{15\baselineskip}
+\textbf{Poll 15. Code question (14)}\par
+\sourceinfo{Tutorial 7 slides, physical p. 15.}
+What do you expect the output of line 22 to be?
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,numbers=left,numbersep=5pt,xleftmargin=1.7em]
+print(fun(alpha=0.05))
+\end{Verbatim}
+\begin{enumerate}[label=(\alph*)]
+\item A vector of length $p$, with values approximately equal to 0.95, subject to some Monte Carlo variation.
+\item A vector of length $p$, with values approximately equal to 0.05, because \texttt{alpha} is the probability that the confidence interval contains the true coefficient.
+\item A scalar approximately equal to 0.95, because the function averages the coverage probabilities across all coefficients.
+\item A vector of length $S$, with values approximately equal to 0.95, because each simulation produces a separate coverage estimate.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{(a).} The approximation is to $1-0.05$, not $0.05$. The simulation axis has been averaged out, leaving the coefficient axis.\par
+
+\Needspace{17\baselineskip}
+\textbf{Poll 16. Code question (15)}\par
+\sourceinfo{Tutorial 7 slides, physical p. 16.}
+Does the function \texttt{fun} do what a user might expect from it?
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,numbers=left,numbersep=5pt,xleftmargin=1.7em]
+def fun(n=100, p=3, S=5000, sigma=1, alpha=0.05):
+    ...
+    cl = bh - 1.96 * se
+    ch = bh + 1.96 * se
+\end{Verbatim}
+\begin{enumerate}[label=(\alph*)]
+\item Yes. The function uses \texttt{alpha} to determine the critical value, so changing \texttt{alpha} automatically changes the confidence level.
+\item No. The function uses a fixed critical value of 1.96, so the confidence level does not change when the user changes \texttt{alpha}.
+\item No. The function ignores \texttt{sigma}, meaning that the standard errors are incorrect for every value of the noise standard deviation.
+\item Yes. The function calculates the correct confidence intervals for any value of \texttt{alpha}, because 1.96 is the standard critical value for all confidence levels.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{(b).} The signature accepts \texttt{alpha}, but neither endpoint reads it. In contrast, \texttt{sigma} is used for both noise generation and the standard errors.\par
+
+\Needspace{16\baselineskip}
+\textbf{Poll 17. Code question (16)}\par
+\sourceinfo{Tutorial 7 slides, physical p. 17.}
+What do you expect the output of line 23 to be?
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,numbers=left,numbersep=5pt,xleftmargin=1.7em]
+print(fun(alpha=0.01))
+\end{Verbatim}
+\begin{enumerate}[label=(\alph*)]
+\item A vector of length $p$, with values approximately equal to 0.99, because setting \texttt{alpha=0.01} produces 99\% confidence intervals.
+\item A vector of length $p$, with values approximately equal to 0.01, because the function calculates the probability that the confidence intervals fail to cover the true coefficients.
+\item A vector of length $p$, with values approximately equal to 0.95, because the function still uses the fixed critical value of 1.96 rather than adjusting it to the specified value of \texttt{alpha}.
+\item A scalar approximately equal to 0.99, because the function averages the coverage probabilities across all coefficients and adjusts for the new significance level.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{(c).} The second call still counts successes component by component using $1.96$. A different random draw is not a different confidence level.\par
+
+\Needspace{14\baselineskip}
+\subsection{Hospital study: confounding and the cost of choosing a model}
+\sourceinfo{Tutorial 7, p. 18, ``Our Problem''. The following polls use physical slide-page numbers and retain the original internal numbers, including the repeated Question 2.}
+Imagine that the hospital has data on many patients. For each patient $i$, it records:
+\begin{itemize}
+\item $Y_i$: the patient's recovery outcome;
+\item $D_i$: whether the patient received the new treatment (1 if treated, 0 otherwise);
+\item $X_i$: the patient's initial illness severity.
+\end{itemize}
+The research question is whether treatment improves recovery. The parameter of interest is $\alpha$, the treatment effect. The initial regression is
+\[Y_i=D_i\alpha+X_i\beta+\varepsilon_i.\]
+
+\Needspace{12\baselineskip}
+\textbf{Poll 19. Question 1.}\par
+\sourceinfo{Tutorial 7 slides, physical p. 19.}
+Drag the point to the correct option.\par
+In the hospital study, illness severity $X$ affects recovery and is associated with whether a patient receives treatment $D$. What is the correct description of $X$?
+\begin{enumerate}[label=\Alph*.]
+\item A confounder.
+\item The treatment-effect parameter.
+\item The nuisance function.
+\item The regression error.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{A.} Illness severity is a pre-treatment characteristic related to assignment and recovery. If sicker patients are more likely to receive the treatment and less likely to recover, an unadjusted comparison can make an effective treatment look ineffective. $X$ is the measured variable, not its effect, a function or an error.\par
+
+\sourceinfo{Tutorial 7, p. 20, ``Definition of a confounder''. The directional example is illustrative.}
+\Needspace{10\baselineskip}
+\paragraph{Our dilemma.} The researcher does not know in advance which model is appropriate. One approach is to estimate the unrestricted model and ask whether the estimated effect of illness severity is sufficiently far from zero.
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\small
+\begin{tabular}{@{}lll@{}}\toprule
+& Restricted model ($\mathcal R$) & Unrestricted model ($\mathcal U$)\\\midrule
+Regression & $Y_i=D_i\alpha+\varepsilon_i$ & $Y_i=D_i\alpha+X_i\beta+\varepsilon_i$\\
+Restriction & $\beta=0$ & $\beta$ is estimated freely\\
+Hospital interpretation & Exclude illness severity & Include illness severity\\\bottomrule
+\end{tabular}\par
+\sourceinfo{Tutorial 7, p. 21, ``Our Dilemma''.}
+\end{minipage}\par
+
+\Needspace{12\baselineskip}
+\textbf{Poll 22. Question 2.}\par
+\sourceinfo{Tutorial 7 slides, physical p. 22.}
+Drag the point to the correct option.\par
+In the hospital regression $Y_i=D_i\alpha+X_i\beta+\varepsilon_i$, why is $\beta$ called a nuisance parameter?
+\begin{enumerate}[label=\Alph*.]
+\item Because it is always equal to zero.
+\item Because the hospital does not primarily want to estimate it, although it may need to account for it to estimate $\alpha$ reliably.
+\item Because it is the standard error of the treatment-effect estimate.
+\item Because it represents the number of patients who did not receive treatment.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{B.} A nuisance parameter is not the target, but its value may affect inference on the target. It need not be zero and is neither a sample count nor an uncertainty measure.\par
+
+\Needspace{17\baselineskip}
+\textbf{Poll 23. Question.}\par
+\sourceinfo{Tutorial 7 slides, physical p. 23.}
+Drag the point to the correct option.\par
+The hospital must choose between the restricted model, which excludes illness severity $X$ and the unrestricted model, which includes it. Which statement correctly describes the consequences of the two possible model-selection mistakes?
+\begin{enumerate}[label=\Alph*.]
+\item If the true model is R but the hospital selects U, it creates omitted-variable bias. If the true model is U but the hospital selects R, it only makes the confidence interval wider.
+\item If the true model is R but the hospital selects U, it includes an unnecessary variable and may lose efficiency. If the true model is U but the hospital selects R, it may create omitted-variable bias.
+\item Both mistakes necessarily create omitted-variable bias, because both involve selecting the wrong set of regressors.
+\item If the true model is U but the hospital selects R, the treatment-effect estimate remains unbiased as long as the estimated coefficient of illness severity is small.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{B.} Including an unnecessary control can inflate variance; excluding a relevant, correlated control can shift the expected coefficient. A small estimate does not establish a small true effect. A narrower interval can therefore cover less often.\par
+
+\sourceinfo{Tutorial 7, p. 23: rightmost characters touch the edge of the embedded image. The question is unnumbered.}
+\Needspace{10\baselineskip}
+\paragraph{Omitted-variable bias.} With an intercept or centred variables, $\operatorname{Var}(D)>0$ and $\operatorname{Cov}(D,\varepsilon)=0$, the population slope from regressing $Y$ on $D$ alone is
+\[
+ \frac{\operatorname{Cov}(D,Y)}{\operatorname{Var}(D)}
+ =\alpha+\frac{\operatorname{Cov}(D,X)}{\operatorname{Var}(D)}\beta.
+\]
+For the binary treatment with both groups represented and independent sampling, the difference in mean severity between treated and untreated patients gives the same ratio. With mean-zero group errors, the corresponding bias is
+\[
+ \mathbb E[\hat\alpha(\mathcal R)]-\alpha
+ =\frac{\operatorname{Cov}(D,X)}{\operatorname{Var}(D)}\beta.
+\]
+\textbf{Independent qualification.} Without centring or an intercept, the through-origin slope instead involves $\mathbb E[DX]/\mathbb E[D^2]$. A population projection formula is not automatically an exact finite-sample expectation for arbitrary random designs. The regression coefficient has a causal interpretation only under suitable identification assumptions, including adequate control for confounding.
+\sourceinfo{Tutorial 7, p. 24, ``Omitted Variable-bias (OVB)''; derivation and intercept qualification added independently.}
+
+\Needspace{12\baselineskip}
+\textbf{Poll 25. Question 2.}\par
+\sourceinfo{Tutorial 7 slides, physical p. 25.}
+In $Y_i=D_i\alpha+X_i\beta+\varepsilon_i$, what does $\hat\beta(\mathcal U)$ represent?
+\begin{enumerate}[label=\Alph*.]
+\item The true treatment effect in the restricted model.
+\item The OLS estimate of the illness-severity coefficient in the unrestricted model.
+\item The estimated standard deviation of the regression error.
+\item The threshold used to decide whether to include illness severity.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{B.} The hat marks an estimate of $\beta$ and $\mathcal U$ labels the fit containing both $D$ and $X$. It is not another variable. The treatment estimates are $\hat\alpha(\mathcal U)$ with severity included and $\hat\alpha(\mathcal R)$ with severity excluded.\par
+
+\sourceinfo{Tutorial 7, p. 26, definition of the unrestricted severity coefficient.}
+\Needspace{14\baselineskip}
+\subsection{Hospital study: thresholding and double selection}
+\begin{itemize}
+\item \textbf{The scale of a coefficient.} For the unrestricted fit, write the asymptotic covariance of $\sqrt n(\hat\alpha(\mathcal U)-\alpha,\hat\beta(\mathcal U)-\beta)^\top$ as
+\[
+\begin{pmatrix}
+ \sigma_{\alpha,n}^2 & \rho_n\sigma_{\alpha,n}\sigma_{\beta,n}\\
+ \rho_n\sigma_{\alpha,n}\sigma_{\beta,n} & \sigma_{\beta,n}^2
+\end{pmatrix}.
+\]
+Here $\rho_n$ is the correlation of the scaled estimation errors. The standard deviation of $\sqrt n(\hat\beta(\mathcal U)-\beta)$ is asymptotically $\sigma_{\beta,n}$, so $\operatorname{SE}(\hat\beta(\mathcal U))\simeq\sigma_{\beta,n}/\sqrt n$.
+\item \textbf{Hard thresholding.} Compare the estimated severity effect to its uncertainty:
+\[
+ \widehat M=\begin{cases}
+ \mathcal U,&\dfrac{\sqrt n\,|\hat\beta(\mathcal U)|}{\sigma_{\beta,n}}>c_n,\\[5pt]
+ \mathcal R,&\dfrac{\sqrt n\,|\hat\beta(\mathcal U)|}{\sigma_{\beta,n}}\le c_n.
+ \end{cases}
+\]
+Keep $X$ for a large absolute standardised coefficient. At the cutoff the rule drops it. A small estimate can mean little information, not an absent effect.
+\end{itemize}
+\sourceinfo{Tutorial 7, pp. 27--28, ``Our Hypothesis Test'' and ``Asymptotic Standard Deviation''.}
+
+\Needspace{12\baselineskip}
+\textbf{Poll 29. Question 5.}\par
+\sourceinfo{Tutorial 7 slides, physical p. 29.}
+Drag the point to the correct option.\par
+The lecture chooses a threshold sequence satisfying $c_n\to\infty$ and $c_n/\sqrt n\to0$. What is the purpose of these two conditions?
+\begin{enumerate}[label=\Alph*.]
+\item They make the threshold fixed while the sample size grows.
+\item They ensure the restricted model is always selected for large samples.
+\item They reduce false inclusion when $\beta=0$, while still allowing a fixed non-zero $\beta$ to be detected as $n$ grows.
+\item They force the estimated coefficient $\hat\beta(\mathcal U)$ to equal zero.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{C.} Under the null the standardised noise stays bounded in probability while $c_n$ diverges. A fixed non-zero signal grows on the $\sqrt n$ scale and overtakes $c_n$. Selection does not set the original unrestricted estimate to zero.\par
+
+\textbf{Model-selection consistency} requires both
+\[
+ \Pr(\widehat M=\mathcal U\mid\mathcal U)\to1,\qquad
+ \Pr(\widehat M=\mathcal R\mid\mathcal R)\to1.
+\]
+The conditioning labels denote the two possible true models. The guarantee is pointwise, not uniform over coefficients approaching zero as in Problem 3.
+\sourceinfo{Tutorial 7, p. 30, ``Model-Selection Consistency''.}
+
+\Needspace{12\baselineskip}
+\textbf{Poll 31. Question 7.}\par
+\sourceinfo{Tutorial 7 slides, physical p. 31.}
+Drag the point to the correct option.\par
+Under the lecture’s one-confounder Double Selection rule, when is illness severity $X$ dropped?
+\begin{enumerate}[label=\Alph*.]
+\item When its estimated effect on recovery is small, even if it is strongly associated with treatment.
+\item When its association with treatment is small, even if its estimated effect on recovery is large.
+\item Only when both its estimated effect on recovery and its association with treatment are sufficiently small.
+\item Whenever its estimated effect on recovery is negative.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{C.} Check both links in omitted-variable bias. Either one being large is enough to retain severity. The sign is not a reason to drop it.\par
+
+\Needspace{9\baselineskip}
+\textbf{Double selection with one control.} Ask (1) Is the estimated effect of illness severity on recovery sufficiently small? (2) Is the association between illness severity and treatment sufficiently small? For thresholds $c_1,c_2$, drop $X$ only when
+\[
+ |\hat\beta(\mathcal U)|\le\frac{c_1\sigma_{\beta,n}}{\sqrt n}
+ \qquad\text{and}\qquad |\operatorname{Cov}(D,X)|\le\frac{c_2}{\sqrt n}.
+\]
+Keep it if it helps predict recovery \emph{or} treatment assignment. In data the unknown association must be estimated. Smallness of both factors protects against a large product; a noisy estimate of one factor alone gives weaker protection.
+\sourceinfo{Tutorial 7, p. 32, ``Double Selection''. The covariance is printed without a hat.}
+
+\Needspace{15\baselineskip}
+\subsection{Hospital study: Double LASSO and Double Machine Learning}
+
+\Needspace{12\baselineskip}
+\textbf{Poll 33. Question 9.}\par
+\sourceinfo{Tutorial 7 slides, physical p. 33.}
+Drag the point to the correct option.\par
+In the partially linear hospital model $Y_i=D_i\alpha+g(X_i)+U_i$ and $D_i=m(X_i)+V_i$, what do $g$ and $m$ represent?
+\begin{enumerate}[label=\Alph*.]
+\item The two coefficients of the restricted and unrestricted models.
+\item Flexible nuisance functions describing how patient characteristics relate to recovery and treatment assignment, respectively.
+\item The treatment and recovery variables themselves.
+\item The two threshold sequences used in model selection.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{B.} With $\mathbb E[U\mid D,X]=0$ and $\mathbb E[V\mid X]=0$, $g$ is the part of the conditional outcome mean beyond $D\alpha$, and $m(X)=\mathbb E[D\mid X]$ is the treatment probability here. In general $g(X)\ne\mathbb E[Y\mid X]$.\par
+
+\Needspace{12\baselineskip}
+\textbf{Poll 34. Question 8.}\par
+\sourceinfo{Tutorial 7 slides, physical p. 34.}
+Drag the point to correct option.\par
+In the lecture’s Double LASSO example, the outcome regression selects controls $X^0,X^1,X^3,X^{11}$, while the treatment regression selects $X^0,X^4,X^{12}$. Which controls enter the final OLS regression?
+\begin{enumerate}[label=\Alph*.]
+\item $X^0,X^1,X^3,X^4,X^{11},X^{12}$.
+\item $X^0$ only.
+\item $X^0,X^1,X^3,X^{11}$ only.
+\item $X^0,X^4,X^{12}$ only.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{A.} Use the union and include the shared $X^0$ once. B takes the intersection; C and D each discard the controls unique to one selection step.\par
+
+\Needspace{10\baselineskip}
+\subsubsection*{The Double LASSO procedure.}
+\begin{enumerate}
+\item Run LASSO of $Y$ on $D$ and the candidate controls $X$. Record the controls selected; call this set $S_Y$.
+\item Run LASSO of $D$ on the candidate controls $X$. Record the controls selected; call this set $S_D$.
+\item Take the union $S=S_Y\cup S_D$.
+\item Run a final OLS regression of $Y$ on $D$ and all controls in $S$. The coefficient on $D$ is the Double LASSO estimate of $\alpha$.
+\end{enumerate}
+\sourceinfo{Tutorial 7, p. 35, ``6.1 The Double LASSO procedure''.}
+
+\Needspace{14\baselineskip}
+\textbf{Poll 36. Question 10.}\par
+\sourceinfo{Tutorial 7 slides, physical p. 36.}
+Drag the point to the correct option.\par
+Which pairing correctly describes the two key ingredients of general Double Machine Learning?
+\begin{enumerate}[label=\Alph*.]
+\item Neyman orthogonality reduces sensitivity to nuisance-estimation errors; cross-fitting reduces overfitting bias.
+\item Neyman orthogonality selects the number of folds; cross-fitting sets nuisance functions to zero.
+\item Neyman orthogonality removes all estimation error; cross-fitting guarantees exact finite-sample confidence intervals.
+\item Neyman orthogonality chooses the treatment variable; cross-fitting chooses the outcome variable.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{A.} Orthogonality makes small nuisance errors cancel to first order in the population estimating equation. Cross-fitting predicts each observation using nuisance models trained elsewhere. Neither ingredient chooses the variables of interest or guarantees exact finite-sample inference.\par
+
+\Needspace{11\baselineskip}
+\paragraph{Independent practice explanation: why residualise twice?}
+Let $\ell(X)=\mathbb E[Y\mid X]=\alpha m(X)+g(X)$. Under the preceding mean restrictions,
+\[
+ Y-\ell(X)=\alpha(D-m(X))+U,\qquad D-m(X)=V.
+\]
+\begin{itemize}
+\item \textbf{Identification.} If $\mathbb E[V^2]>0$ and second moments exist, multiply by $V$ and take expectations. Since $\mathbb E[VU]=0$, the ratio $\mathbb E[V(Y-\ell(X))]/\mathbb E[V^2]$ recovers $\alpha$. We compare the part of treatment unexplained by $X$ with the corresponding part of recovery.
+\item \textbf{Orthogonality.} At the truth, perturb $\ell$ by $t h(X)$ and $m$ by $t k(X)$. In the mean of $(D-m)(Y-\ell-\alpha(D-m))$, the coefficient of $t$ is $\mathbb E[-kU+V(-h+\alpha k)]=0$ because $\mathbb E[U\mid X]=\mathbb E[V\mid X]=0$. Second-order errors remain.
+\item \textbf{Cross-fitting.} For each fold, train $\hat\ell$ and $\hat m$ on the other folds and form held-out residuals $\tilde Y_i=Y_i-\hat\ell_{-i}(X_i)$, $\tilde D_i=D_i-\hat m_{-i}(X_i)$, where $-i$ excludes the whole fold containing $i$. Pool the folds and use $\sum_i\tilde D_i\tilde Y_i/\sum_i\tilde D_i^2$. This limits reuse of the same noise for fitting and evaluation; it cannot repair unmeasured confounding or a lack of residual treatment variation.
+\end{itemize}
+
+\sourcecite{\detokenize{tutorials/2026-11-19_07/PS6.pdf}}{pp. 1--5}
+\sourcecite{\detokenize{tutorials/2026-11-19_07/ps6_sol_Q1_Q3.ipynb}}{cells 1--8}
+\sourcecite{\detokenize{tutorials/2026-11-19_07/ps6_sol_Q2.pdf}}{p. 1}
+\sourcecite{\detokenize{tutorials/2026-11-19_07/tutorial_7_w_c_16_11_2026.pdf}}{pp. 1--36}

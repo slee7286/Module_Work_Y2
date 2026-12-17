@@ -1,0 +1,1124 @@
+\clearpage
+\section{Tutorial 6: Regularisation and Problem Set 5 (12 November 2026)}
+
+\label{tutorial:6}
+
+\subsection{Unassessed Problem Set 5: least squares and regularisation}
+\sourceinfo{Week 6. Folder and caption filename suggest 12 November 2026; slides refer to the week commencing 9 November. The question sheet (Machine Learning, EFDS 2025; Jonas Lieber and Rishindra Melanathuru) says ``Discussed in week 6''. The supplied Q1--2 key is headed ``Solution to Problem Set 6'', ``Discussed on Thursday, November 20''. The constraints, dataset and tasks match PS5, not PS6. The notebook labels parts of Q3 as 2.x. Pairings follow the actual questions.}
+\begin{itemize}
+\item \textbf{What is being minimised?} For $X\in\mathbb R^{n\times p}$, $y\in\mathbb R^n$ and $b\in\mathbb R^p$, the residual vector is $y-Xb$. Empirical risk gives each observation mass $1/n$. Dividing the sum of squares by $n$ or taking its square root does not change the minimiser. It does change the scale of the loss and, in general, its gradient.
+  \begin{itemize}
+  \item The cross terms $y^\top Xb$ and $b^\top X^\top y$ are transposes of the same scalar. Thus
+  \[
+  \begin{aligned}
+   J(b)&=\tfrac1n\|y-Xb\|_2^2=\tfrac1n(y^\top y-2b^\top X^\top y+b^\top X^\top Xb),\\
+   \nabla J(b)&=\tfrac2n X^\top(Xb-y),\qquad H=\nabla^2 J(b)=\tfrac2n X^\top X.
+  \end{aligned}
+  \]
+  \item $v^\top H v=2\|Xv\|_2^2/n\ge0$ for all $v\in\mathbb R^p$. This is positive \emph{semidefiniteness}, not a statement about individual entries. Every local minimum is global. Uniqueness requires full column rank here; convexity alone guarantees neither uniqueness nor a fast algorithm.
+  \item \textbf{Normal equations.} Every $\hat b\in\arg\min_{b\in\mathbb R^p}J(b)$ solves $X^\top X\hat b=X^\top y$. If $X$ has full column rank, one exact Newton step $b-H^{-1}\nabla J(b)=(X^\top X)^{-1}X^\top y$ reaches it because the Hessian is constant. Solving a system costs more per step than $b\leftarrow b-\eta\nabla J(b)$; a solver need not form an explicit inverse.
+  \end{itemize}
+\item \textbf{Reading an update loop.} Annotate each array's dimensions, then ask what each line estimates. For $X$ above, \texttt{X.shape[1]} is $p$ and \texttt{np.zeros(p)} gives a length-$p$ vector. The norm of the difference from an OLS solution measures optimisation error, not error relative to the population coefficient. A loss history stores scalars; \texttt{a[:k]} contains entries $0$ through $k-1$. A maximum iteration count, a tolerance and patience stop a loop for different reasons.
+\end{itemize}
+\sourceinfo{Tutorial captions, lines 12--32, 48--270, 282--310, 324--430, 440--684 and 696--714. The discussion revisits PS4 before returning to PS5. No exam predictions are inferred.}
+
+\Needspace{12\baselineskip}
+\subsection{Problem 1. KKT conditions}
+\sourceinfo{PS5, physical p. 1.}
+\textbf{Complete question.} Consider the problem
+\[
+ \min_{x\in\mathbb R^2}(x-4)^2+(y-3)^2\qquad
+ \begin{cases}x+2y\le10,\\x^2+y\le7,\\x^2+y^2\le10.\end{cases}\tag{1}
+\]
+\begin{enumerate}
+\item Is this problem convex? Please explain.
+\item Does weak duality hold in this example? Please explain.
+\item Does strong duality hold in this example? Please explain.
+\item Write down the Lagrangian.
+\item Write down the KKT-Conditions.
+\item Solve for all solutions of the KKT-conditions. Please document your derivations.
+\item If you found a KKT solution $(x^*,\lambda^*)$, is $x^*$ optimal in (1)?
+\item If you found a KKT solution $(x^*,\lambda^*)$, please interpret $\lambda^*$.
+\end{enumerate}
+\Needspace{18\baselineskip}
+\subsubsection*{Supplied solution: the feasible point closest to $(4,3)$.}
+\par\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.76\linewidth]{figures/3c7e8dbeed4ac53af4a9545f11010e54f53171b24f4172c01a929a0bd5ebb476.pdf}\par
+{\small Level sets of squared distance and the three constraint boundaries.\par}
+\sourceinfo{PS5 supplied Q1--2 key, p. 1, Figure 1: The Problem.}
+\end{minipage}\par
+The vector denoted by $x$ under the minimum is the pair $z=(x,y)$. The smallest black circle meeting the feasible region touches the green parabola and blue circle together. The line is slack. Verify this by checking the multipliers, not just the picture.
+\begin{enumerate}
+\item \textbf{Convexity.} The objective $F(z)=(x-4)^2+(y-3)^2$ is strictly convex (Hessian $2I_2$). Write $f_1=x+2y-10$, $f_2=x^2+y-7$, $f_3=x^2+y^2-10$. Each is affine or a sum of convex squares and affine terms. The intersection of their sublevel sets $f_j\le0$ is convex.
+\item \textbf{Weak duality.} Yes, even without convexity. For any feasible $z$ and any $\lambda\ge0$, $g(\lambda)=\inf_{w\in\mathbb R^2}L(w,\lambda)\le L(z,\lambda)\le F(z)$. Thus even a non-optimal dual point supplies a lower bound that can be compared with a feasible objective.
+\item \textbf{Strong duality.} At $(0,0)$ the constraint values are $-10,-7,-10$, all strictly negative. Slater's condition and convexity give $\sup_{\lambda\ge0}g(\lambda)=\min_{z:f_j(z)\le0\ \forall j}F(z)$. Equivalently, the KKT point below certifies a zero gap.
+\item \textbf{Lagrangian.}
+\[
+\begin{aligned}
+ L(z,\lambda)={}&(x-4)^2+(y-3)^2+\lambda_1(x+2y-10)\\
+ &+\lambda_2(x^2+y-7)+\lambda_3(x^2+y^2-10).
+\end{aligned}
+\]
+\item \textbf{Karush--Kuhn--Tucker conditions.} Differentiability gives stationarity:
+\[
+\begin{aligned}
+ 0&=2(x-4)+\lambda_1+2\lambda_2x+2\lambda_3x,\\
+ 0&=2(y-3)+2\lambda_1+\lambda_2+2\lambda_3y.
+\end{aligned}
+\]
+For each $j=1,2,3$ require primal feasibility $f_j(z)\le0$, dual feasibility $\lambda_j\ge0$ and complementary slackness $\lambda_j f_j(z)=0$. A slack constraint has zero multiplier; a binding one need not have a positive multiplier.
+\end{enumerate}
+\sourceinfo{Supplied key pp. 1--2; tutorial captions lines 718--758 and 884--890 on strict feasibility, dual bounds and slackness.}
+\Needspace{10\baselineskip}
+\paragraph{6. Supplied active-set argument, with independent numerical checks.}
+An active set lists exactly the binding constraints. The eight sets, in the key's order, are $\{1,2,3\}$, $\{1,3\}$, $\{1,2\}$, $\{1\}$, $\{2,3\}$, $\{3\}$, $\{2\}$ and $\varnothing$.
+\begin{itemize}
+\item \textbf{(a)--(d): constraint 1 binds.} On $f_3=0$, substituting $x=10-2y$ gives $5y^2-40y+90=0$ with discriminant $-200$. Inside the circle, $x+2y<3\sqrt{10}<10$. Thus constraint 1 can never bind and $\lambda_1=0$.
+\item \textbf{(h): none binds.} All multipliers vanish, giving $(4,3)$, but $f_3=15>0$.
+\item \textbf{(e): both 2 and 3 bind.} Subtract $x^2+y=7$ from $x^2+y^2=10$. Then
+\[
+ y^2-y-3=0,\qquad y_\pm=\frac{1\pm\sqrt{13}}2,\qquad x=\pm\sqrt{7-y}.
+\]
+With $a=4/x-1$, stationarity requires $\lambda_2+\lambda_3=a$ and $\lambda_2+2y\lambda_3=6-2y$. Hence $\lambda_3=(6-2y-a)/(2y-1)$ and $\lambda_2=a-\lambda_3$.
+\par\smallskip
+\noindent\begin{minipage}{\linewidth}\centering
+\begin{tabular}{rrrrl}\toprule
+$x$ & $y$ & $\lambda_2$ & $\lambda_3$ & Dual feasible?\\\midrule
+$2.8815$ & $-1.3028$ & $2.6673$ & $-2.2791$ & No\\
+$-2.8815$ & $-1.3028$ & $0.6609$ & $-3.0491$ & No\\
+$2.1673$ & $2.3028$ & $0.6934$ & $0.1522$ & Yes\\
+$-2.1673$ & $2.3028$ & $-4.0216$ & $1.1760$ & No\\\bottomrule
+\end{tabular}\par\end{minipage}
+\item \textbf{(f): only 3 binds.} With $\lambda_2=0$, $(1+\lambda_3)(x,y)=(4,3)$ and $x^2+y^2=10$. Since $1+\lambda_3>0$, $(x,y)=\sqrt{2/5}\,(4,3)$, $\lambda_3=\sqrt{5/2}-1$. This violates $x^2+y\le7$: the left-hand side is $6.4+3\sqrt{2/5}\simeq8.2974$.
+\item \textbf{(g): only 2 binds.} With $\lambda_3=0$, $y=7-x^2$ and $\lambda_2=6-2y=2x^2-8$. Substitution gives $2x^3-7x-4=0$. Dual feasibility and $x(1+\lambda_2)=4$ require $x\ge2$, where the cubic is strictly increasing. Its admissible root gives $(x,y,\lambda_2)\simeq(2.1091,2.5517,0.8965)$; $x^2+y^2\simeq10.9596>10$.
+\end{itemize}
+\textbf{Independent corrections.} For the last intersection the key gives $\lambda_3\simeq-1.16$; only $\lambda_2$ is negative. In (f) test $x^2+y$ against $7$, not $x^2+y^2$ against $10$. In (g) the multiplier is twice $3-y$, not approximately $0.45$. The surviving case is unchanged.
+\sourceinfo{Supplied key pp. 2--5, cases (a)--(h). The repeated subscript for the negative root on p. 3 is distinguished by the sign of $x$.}
+\begin{enumerate}[start=7]
+\item \textbf{Optimality.} The sole KKT point has $z^*=(\sqrt{7-y_+},y_+)$ and $\lambda^*\simeq(0,0.6934,0.1522)$. Convexity makes KKT sufficient and strict convexity makes the primal optimum unique. The minimum squared distance is about $3.8449$.
+\item \textbf{Shadow prices.} If $V(b)$ is the minimum when the right-hand sides are $b=(10,7,10)$, its local sensitivity is $\partial V/\partial b_j=-\lambda_j^*$. Relaxing the line buys nothing. The same small increase in the second or third bound reduces the minimum more for the parabola than for the circle.
+\end{enumerate}
+\sourceinfo{Supplied key p. 5; objective value independently evaluated.}
+
+\Needspace{13\baselineskip}
+\subsection{Problem 2. Early Stopping}
+\sourceinfo{PS5, physical p. 2.}
+\textbf{Complete question.}
+\begin{enumerate}
+\item Implement the generic early stopping algorithm discussed in class for a generic estimator. You can adapt the pseudocode in algorithm 7.1.
+\begin{itemize}
+\item inputs should be
+\begin{itemize}
+\item a dataset
+\item a function that implements a single parameter update
+\item a function to compute the training error as a function of the data and the current parameter
+\item a function to compute the validation set error as a function of the data and the current parameter
+\begin{itemize}\item as default, use a random subset of 20\% of the training set as validation set.\end{itemize}
+\item an initial parameter, a patience parameter, the number of steps between evaluations
+\end{itemize}
+\item outputs should be
+\begin{itemize}
+\item the parameter which minimizes validation error
+\item the sequence of training errors for each parameter and the sequence of validation error for every parameter for which you evaluated it.
+\end{itemize}
+\end{itemize}
+\item Apply this algorithm
+\begin{itemize}
+\item to the dataset \texttt{ps6p2.csv},
+\item with gradient descent with a constant step size determined by you to update parameters
+\item with patience parameter 2
+\item with 0 steps between evaluations
+\item with a random subset of 20\% of the training set as validation for early stopping.
+\end{itemize}
+\item Plot the training and validation error as a function of parameter updates (epochs).
+\item Bonus: Is there $\lambda$ such that the Ridge estimate of $\beta$ that is similar to the early stopping OLS estimate? Please explain.\footnote{This uses the bonus material of lecture 6.}
+\end{enumerate}
+\Needspace{10\baselineskip}
+\paragraph{Supplied solution 2.1: save the best evaluated iterate.}
+Use one fixed split and the same loss function on the two subsets. The training set drives the updates; validation selects among them. With $K$ folds one would maintain $K$ fits. The best validation error starts at infinity so that the first finite evaluation is saved.
+\sourceinfo{Supplied Q1--2 key p. 6. The line extending beyond the right page edge is recoverable from the PDF text layer.}
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+import numpy as np
+from sklearn.model_selection import train_test_split
+
+def early_stopping(X, y,
+                   update_step_fn,
+                   error_fn,
+                   theta0,
+                   patience=1,
+                   eval_steps=1,
+                   val_fraction=0.2,
+                   maxiter=10000,
+                   random_state=0):
+    Xtrain, Xval, ytrain, yval = train_test_split(X, y, test_size=val_fraction, random_state=random_state)
+    theta = theta0.copy()
+    theta_best = theta.copy()
+    best_val = np.inf
+    train_errors = np.zeros(maxiter)
+    val_errors = np.zeros(maxiter)
+    i = 0   # total update steps
+    k = 0   # evaluation index (epoch)
+    j = 0   # patience counter
+
+    while j < patience and k < maxiter:
+        for _ in range(eval_steps):
+            theta = update_step_fn(theta, Xtrain, ytrain)
+            i += 1
+
+        train_errors[k] = error_fn(theta, Xtrain, ytrain)
+        val_errors[k] = error_fn(theta, Xval, yval)
+
+        if val_errors[k] < best_val:
+            best_val = val_errors[k]
+            theta_best = theta.copy()
+            j = 0
+        else:
+            j += 1
+
+        k += 1
+    return theta_best, train_errors[:k], val_errors[:k]
+\end{Verbatim}
+\begin{itemize}
+\item \textbf{Counter meanings.} $i$ counts updates, $k$ counts evaluations and $j$ counts successive evaluations without a strict improvement. An improvement resets $j$ and copies the parameters to prevent later updates from overwriting them. Two consecutive ties or deteriorations trigger patience 2. The cap also stops the loop. Return the best copy, not the final iterate, and only the filled portion of each array.
+\item \textbf{Independent clarification.} Zero \emph{skipped} updates means evaluate after each update: \texttt{eval\_steps=1}. The literal value zero would make \texttt{range(0)} empty; only the initial point would be scored repeatedly. With more than one update per evaluation, the listing also records training loss only at evaluations. To record every training loss, append it inside the inner loop. To allow distinct metrics, use separate training and validation callbacks in the two assignments.
+\end{itemize}
+\Needspace{8\baselineskip}
+\paragraph{Independent practice implementation: separate losses and zero skipped steps.}
+Here \texttt{skipped} counts the unevaluated updates between validation checks. The callbacks take parameters, design and response in that order. Use arrays, finite losses and integer counts. The training history includes every update, even when validation is less frequent.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+import numpy as np
+
+def stop_by_validation(X, y, update, train_loss, valid_loss, start,
+                       patience=2, skipped=0, fraction=0.2, seed=0,
+                       max_checks=20000):
+    if min(patience, max_checks) < 1 or skipped < 0:
+        raise ValueError("invalid stopping schedule")
+    cut = int(np.ceil(fraction * len(y)))
+    if not 0 < cut < len(y):
+        raise ValueError("both subsets must be nonempty")
+    order = np.random.default_rng(seed).permutation(len(y))
+    v, t = order[:cut], order[cut:]
+    theta = start.copy()
+    training, validation = [], []
+    best_score, stale = np.inf, 0
+    for check in range(max_checks):
+        for step in range(skipped + 1):
+            theta = update(theta, X[t], y[t])
+            training.append(train_loss(theta, X[t], y[t]))
+        score = valid_loss(theta, X[v], y[v])
+        if not np.isfinite(score):
+            raise ValueError("non-finite validation loss")
+        validation.append(score)
+        if score < best_score:
+            best, best_score, stale = theta.copy(), score, 0
+        else:
+            stale += 1
+            if stale == patience:
+                break
+    return best, np.array(training), np.array(validation)
+\end{Verbatim}
+For example, with validation losses $4,1,0,1,4$ and patience 2, the fourth and fifth checks fail to improve. Return the parameters from check 3, not check 5.
+
+\Needspace{9\baselineskip}
+\paragraph{Supplied solution 2.2--2.3: fixed-step least squares and error curves.}
+The first column holds $y$ and 30 further columns hold predictors. A column of ones gives 31 coefficients. The update uses the gradient of half the mean squared error. The comparison passes $10^{-5}$, overriding the update function's default $10^{-2}$.
+\sourceinfo{Supplied key pp. 7--8, including the title text beyond the printed margin. Typographic quotation marks are retained.}
+\begingroup\setmonofont{DejaVu Sans Mono}
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+import numpy as np
+from PS6_P1_early_stopping import early_stopping
+import matplotlib.pyplot as plt
+
+# OLS objective and gradient (update)
+def gd_update(theta, X, y, alpha=1e-2):
+    grad = (1/len(X)) * X.T @ (X @ theta - y)
+    return theta - alpha * grad
+
+def mse(theta, X, y):
+    return np.mean((X @ theta - y)**2)
+
+# access data
+data = np.loadtxt("ps6p2.csv", delimiter=",", skiprows=1)
+y = data[:, 0]                  # first column is y
+X = data[:, 1:]                 # remaining 30 columns are x1,...,x30
+X = np.c_[np.ones(len(X)), X]   # add intercept
+
+def comparison(X, y, n_eff, alpha=1e-5):
+    y = y[:n_eff]
+    X = X[:n_eff,]
+
+    beta_ols = np.linalg.solve(X.T @ X, X.T @ y)
+
+    beta_es, train_errs, val_errs = early_stopping(
+        X, y, update_step_fn=lambda th, X, y: gd_update(th, X, y, alpha=alpha),
+        error_fn=mse, theta0=beta0, patience = 2, eval_steps=1, maxiter=20000)
+
+    kappa = 1/(float(len(train_errs))*1*alpha)
+    beta_r = np.linalg.solve(1/n_eff * X.T @ X + kappa * np.eye(X.shape[1]), X.T @ y/n_eff)
+
+    # print objectives
+    print("MSE OLS:", mse(beta_ols, X, y))
+    print("MSE Ridge:", mse(beta_r, X, y))
+    print("OLS (early stopping):", mse(beta_es, X, y))
+
+    plt.figure(figsize=(10, 6))
+    plt.plot(train_errs, label="Training Error", linestyle=’-’, color=’blue’)
+    plt.plot(val_errs, label="Validation Error", linestyle=’--’, color=’red’)
+    plt.xlabel("Epoch")
+    plt.ylabel("MSE")
+    plt.title(f"OLS Early Stopping: Training vs Validation Error   (31 Regressors, {n_eff} Observations)")
+    plt.legend()
+    plt.grid(True)
+    plt.show()
+    return
+
+comparison(X, y, 300)
+comparison(X, y, 31)
+\end{Verbatim}
+\endgroup
+\Needspace{10\baselineskip}
+\textbf{Supplied printed output}, first for 300 observations and then for 31:
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+MSE OLS: 0.8103592946571495
+MSE Ridge: 719.5570010954997
+OLS (early stopping): 685.4055431602607
+
+
+MSE OLS: 8.544969953370721e-28
+MSE Ridge: 690.3553521725235
+OLS (early stopping): 661.2032704207863
+\end{Verbatim}
+\begin{itemize}
+\item \textbf{Interpret the curves.} The horizontal index starts at zero in the plot, but the first recorded loss follows the first update. Locate the lowest validation loss; a continuing fall in training loss need not justify continuing past that point. A square, full-rank $31\times31$ design allows full-sample OLS to interpolate, hence the tiny second OLS error. This says nothing about new observations.
+\item \textbf{Independent implementation checks.} The example requires \texttt{ps6p2.csv}, the first function saved as \texttt{PS6\_P1\_early\_stopping.py} and an initial \texttt{beta0}, which is undefined in the listing. A zero start would use \texttt{beta0 = np.zeros(X.shape[1])}. Use straight Python quotes in the two plot styles. The numbers above are supplied results, not a rerun. The CSV and the two resulting curves are unavailable here.
+\item \textbf{What is being compared?} OLS and Ridge use every row of the selected prefix, whereas the stopped fit updates on the training split. All three printed errors use the entire prefix, including validation rows. They are not independent test errors. Compare out-of-sample performance on a separate test set after fixing the tuning rules.
+\end{itemize}
+\Needspace{10\baselineskip}
+\paragraph{2.4. Supplied approximation and independent derivation.}
+The comparison takes $\kappa=1/(\eta t)$, with step size $\eta$ and $t$ the number of updates. Its code uses the length of the history, not the index of the best iterate. For the returned estimator with one update per evaluation, use $t=1+\operatorname{argmin}_k\,\text{validation loss}_k$ (first minimum, zero-based).
+\begin{itemize}
+\item \textbf{Compare on the same rows.} Write $A=X^\top X/m$, $b=X^\top y/m$ for $m$ training rows. Starting at zero, gradient descent on $\|X\beta-y\|_2^2/(2m)$ gives $\beta_{t+1}=(I-\eta A)\beta_t+\eta b$. In an eigenvector direction of $A$ with eigenvalue $s>0$, the multipliers on the corresponding OLS coordinate are
+\[
+ h_{\rm stop}(s)=1-(1-\eta s)^t,\qquad h_{\rm Ridge}(s)=\frac{s}{s+\kappa}.
+\]
+The first follows by summing the geometric series; the second follows from $(A+\kappa I)\beta=b$. The code penalises the intercept too.
+\item For $t\eta s\ll1$, both factors are approximately $t\eta s$ if $\kappa=1/(t\eta)$. A small step and early stop therefore mimic strong shrinkage. One penalty need not match every direction exactly. A comparison of objective values is weaker than a comparison of coefficient vectors.
+\end{itemize}
+\sourceinfo{Supplied key pp. 7--8 for the heuristic, cap, comparison and numbers; eigenvalue derivation and limitations are independent additions.}
+
+\Needspace{14\baselineskip}
+\subsection{Problem 3. Polynomial Regression}
+\sourceinfo{PS5, physical p. 3. Tutorial question.}
+\textbf{Complete question --- TUTORIAL QUESTION.} Consider the model:
+\[
+ Y=f(X)+U,\qquad \text{with }\mathbb E[U\mid X]=0,\qquad \mathbb E[U^2\mid X]=\sigma^2.
+\]
+Let $(X_1,Y_1),\ldots,(X_n,Y_n)$ be i.i.d. samples. Let $\hat f$ be an estimate of $f$ based on this dataset. We are interested in the mean squared error on a new sample:
+\[
+ \operatorname{MSE}(\hat f\mid X^*):=\mathbb E[(\hat f(X^*)-Y^*)^2\mid X^*].
+\]
+Recall the bias-variance decomposition:
+\[
+\begin{aligned}
+\operatorname{MSE}(\hat f\mid X^*)&=\mathbb E\!\left[(\hat f(X^*)-\mathbb E[\hat f(X^*)\mid X^*])^2\right]\\
+ &\quad+\left(\mathbb E[\hat f(X^*)\mid X^*]-f(X^*)\right)^2+\sigma^2.
+\end{aligned}
+\]
+Now suppose $f(x)=\sin(x)$ for $x\in[0,2\pi]$.
+\begin{enumerate}
+\item Write a function that creates a sample of length $n=30$ from $x\sim\mathcal U[0,2\pi]$, and $Y\mid X=x\sim\mathcal N(\sin(x),0.2)$.
+\item Plot $x$, $f(x)$ and $y$.
+\item Regress $y$ on a polynomial expansion of $x$ of degree up to $d$ (i.e., on $x^0,x^1,\ldots,x^d$) for $d=0,1,2,3,29$.
+\begin{enumerate}[label=(\alph*)]
+\item Plot the fitted polynomials $\hat f_d(x)$ along with the training data and the true function.
+\item Do you expect $\hat f_{n-1}(x)$ to fit the training data exactly? Why or why not?
+\item Does $\hat f_{29}(x)$ fit the training data exactly?
+\item Try with fewer data points and plot $\hat f_{n-1}(x)$. How do you interpret the result?
+\end{enumerate}
+\item For $d=0,1,\ldots,n-1$, compute the bias, variance, and MSE at $X^*=1.7$, averaging over 1000 samples. Plot each term as a function of $d$. Which $d$ would you choose?
+\item Which $d$ would you choose using 3-fold cross-validation?
+\item Can you approximate $x\mapsto\sin(x)$ on $[0,2\pi]$ uniformly well using a polynomial? Why or why not?
+\item Can you approximate $x\mapsto\sin(x)$ on $[0,\infty)$ uniformly well using a polynomial? Why or why not?
+\end{enumerate}
+\Needspace{10\baselineskip}
+\paragraph{Supplied notebook solution 3.1--3.2: signal and noise.}
+Draw the inputs, then add independent Gaussian noise to the conditional mean. Sorting $X$ makes the line progress from left to right. The scatter uses the original pairs.
+\sourceinfo{Notebook cells 1--4. Numbers here are one-based cell positions, not execution counts. All displayed outputs are the saved notebook outputs.}
+\sourceinfo{PS5, Q3 solution notebook, cell 2 (input 1).}
+\begingroup\setmonofont{DejaVu Sans Mono}
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+import numpy as np
+
+def generate_sample(n=30, noise_std=0.2, seed=42):
+    """
+    Generates a dataset of size n where:
+    - x ~ Uniform[0, 2π]
+    - y | x ~ N(sin(x), noise_std^2)
+    """
+    np.random.seed(seed)
+    X = np.random.uniform(0, 2 * np.pi, n)
+    Y = np.sin(X) + np.random.normal(0, noise_std, n)
+    return X, Y
+
+# Generate the sample
+X_sample, Y_sample = generate_sample()
+\end{Verbatim}
+\endgroup
+\sourceinfo{PS5, Q3 solution notebook, cell 4 (input 2).}
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+import matplotlib.pyplot as plt
+
+# True function
+def true_function(x):
+    return np.sin(x)
+
+# Sort X for smoother plotting
+X_sorted = np.sort(X_sample)
+Y_sorted = Y_sample[np.argsort(X_sample)]
+
+# Plot
+plt.figure(figsize=(8, 5))
+plt.plot(X_sorted, true_function(X_sorted), label="True function: sin(x)", color='black', linestyle='--')
+plt.scatter(X_sample, Y_sample, label="Noisy observations", color='red')
+plt.title("True Function and Observed Data")
+plt.xlabel("x")
+plt.ylabel("y")
+plt.legend()
+plt.grid(True)
+plt.show()
+\end{Verbatim}
+\par\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.71\linewidth]{figures/0c22e8cb16c4a34840edf82f8102f6a686811e3436a9025d38768d47cb61a9d5.pdf}\par
+{\small The dashed curve is $\sin x$; vertical differences from it are realised errors.\par}
+\sourceinfo{PS5 solution notebook, saved output of cell 4.}
+\end{minipage}\par
+\textbf{Independent scale check.} In the first sample and the smaller sample, $0.2$ is the \emph{standard deviation}, giving variance $0.04$. In the later simulations and the noise poll $0.2$ is the \emph{variance}. To target $\mathcal N(\sin x,0.2)$ under the variance convention, pass \texttt{np.sqrt(0.2)} as the scale. A fixed seed reproduces a sequence when reinitialised, not the same draw at every call on an advancing generator.
+
+\Needspace{9\baselineskip}
+\subsubsection*{Supplied solution 3.3(a)--(c): regression and interpolation.}
+\sourceinfo{PS5, Q3 solution notebook, cell 6 (input 3).}
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.linear_model import LinearRegression
+
+# Degrees to consider
+degrees = [0, 1, 2, 3, 29]
+
+# Create grid for smooth plotting
+x_grid = np.linspace(0, 2*np.pi, 1000).reshape(-1, 1)
+plt.figure(figsize=(10, 6))
+plt.plot(x_grid, true_function(x_grid), label="True function: sin(x)", color='black', linestyle='--')
+plt.scatter(X_sample, Y_sample, label="Training data", color='gray', alpha=0.5)
+
+# Fit and plot each polynomial
+for d in degrees:
+    poly = PolynomialFeatures(degree=d)
+    X_poly = poly.fit_transform(X_sample.reshape(-1, 1))
+    model = LinearRegression().fit(X_poly, Y_sample)
+
+    x_grid_poly = poly.transform(x_grid)
+    y_pred = model.predict(x_grid_poly)
+    plt.plot(x_grid, y_pred, label=f"Degree {d}")
+
+plt.title("Polynomial Fits of Various Degrees")
+plt.xlabel("x")
+plt.ylabel("y")
+plt.legend()
+plt.grid(True)
+plt.show()
+\end{Verbatim}
+\par\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.82\linewidth]{figures/0d6a3897c6a760b62d734c77a5e159e5b536647f1af8a24d124eb6f3e9fb262d.pdf}\par
+{\small Five polynomial fits. The scale is dominated by the right-hand end of the degree-29 curve.\par}
+\sourceinfo{PS5 solution notebook, saved output of cell 6.}
+\end{minipage}\par
+\begin{itemize}
+\item \textbf{(a) Design.} Row $i$ is $(1,x_i,\ldots,x_i^d)$. The model is nonlinear in $x$ but linear in $d+1$ coefficients. A constant feature and a fitted intercept do not give two independent constant directions.
+\item \textbf{(b) Exact arithmetic.} For distinct inputs and $d=n-1$, the square Vandermonde matrix $V$ has determinant $\prod_{i<j}(x_j-x_i)\ne0$. Every $y\in\mathbb R^n$ therefore has a unique interpolating polynomial of degree at most $n-1$. Repeated inputs with different responses would prevent this.
+\item \textbf{(c) Numerical fit.} The supplied answer expects interpolation for $n=30$ subject to numerical problems. The graph alone cannot establish zero training error. Large powers make the design ill-conditioned: a solver can discard nearly dependent directions. Check $\max_i|\hat f_{29}(x_i)-y_i|$ rather than judging a curve against a vertical scale in thousands.
+\item \textbf{Independent check, not notebook output.} For the seed-42 initial sample with standard deviation $0.2$, centring the 30 columns and retaining singular values above $30\,\epsilon_{\rm machine}$ times the largest gave seven retained directions besides the intercept. Projecting the centred response onto those directions left a maximum absolute residual of about $0.579$. Thus the mathematical interpolant exists, but this numerical rank rule does not recover it. Results depend on scaling and solver tolerance.
+\end{itemize}
+\sourceinfo{Notebook cells 5--8; determinant argument and independent centred-SVD diagnostic expand the numerical qualification.}
+\Needspace{9\baselineskip}
+\subsubsection*{Supplied solution 3.3(d): ten observations.}
+\sourceinfo{PS5, Q3 solution notebook, cell 10 (input 4).}
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+# Repeat with n = 10
+n_small = 10
+X_small = np.random.uniform(0, 2 * np.pi, n_small)
+Y_small = np.random.normal(np.sin(X_small), 0.2)
+
+# Degree 9 fit (n-1)
+poly = PolynomialFeatures(degree=n_small - 1)
+X_small_poly = poly.fit_transform(X_small.reshape(-1, 1))
+model = LinearRegression().fit(X_small_poly, Y_small)
+
+# Predict on grid
+x_grid_poly = poly.transform(x_grid)
+y_pred_small = model.predict(x_grid_poly)
+
+# Plot
+plt.figure(figsize=(8, 5))
+plt.plot(x_grid, true_function(x_grid), label="True function: sin(x)", linestyle='--', color='black')
+plt.scatter(X_small, Y_small, color='red', label="Training data (n=10)")
+plt.plot(x_grid, y_pred_small, label=f"Degree {n_small-1} fit", color='blue')
+plt.title("Interpolation with Small Sample (n = 10, degree = 9)")
+plt.xlabel("x")
+plt.ylabel("y")
+plt.legend()
+plt.grid(True)
+plt.show()
+\end{Verbatim}
+\par\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.72\linewidth]{figures/fd55d38fc17d365bfe822749f5dfee99621940c006b183b55eb7b4d060ca84e8.pdf}\par
+{\small Nine powers plus the constant, fitted to ten noisy observations.\par}
+\sourceinfo{PS5 solution notebook, saved output of cell 10.}
+\end{minipage}\par
+\textbf{Interpretation.} Even exact agreement at observed inputs leaves wide gaps unconstrained. The curve can swing sharply beyond the largest sampled input while the true sine stays between $-1$ and $1$. This is poor prediction despite low training error.
+\sourceinfo{Notebook cells 9--10.}
+
+\Needspace{11\baselineskip}
+\paragraph{Supplied solution 3.4: vary the training sample, fix the prediction point.}
+For $x^*=1.7$, let $a_s=\hat f^{(s)}_d(x^*)$ and $\bar a=S^{-1}\sum_{s=1}^S a_s$, $S=1000$. The signed bias estimate is $\bar a-\sin(x^*)$. The notebook plots its square, the variance $S^{-1}\sum_s(a_s-\bar a)^2$ and their sum plus $0.2$.
+\begin{itemize}
+\item \textbf{Independent conditioning check.} The outer expectation of the first term in the question must also hold $X^*$ fixed for a conditional MSE. Put $m=\mathbb E[\hat f(X^*)\mid X^*]$. In
+\[
+ \hat f(X^*)-Y^*=(\hat f(X^*)-m)+(m-f(X^*))-U^*,
+\]
+the first term has conditional mean zero, and fresh noise has conditional mean zero independently of the training sample. The cross terms vanish on squaring and taking conditional expectations. The three surviving terms are estimation variance, squared bias and irreducible noise.
+\end{itemize}
+\sourceinfo{PS5, Q3 solution notebook, cell 12 (input 5).}
+\begingroup\setmonofont{DejaVu Sans Mono}
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.linear_model import LinearRegression
+
+# Set random seed for reproducibility
+np.random.seed(42)
+
+# Parameters
+n = 30
+num_trials = 1000
+x_star = 1.7
+sigma_squared = 0.2
+degrees = range(n)
+
+# Arrays to store results
+bias_squared_list = []
+variance_list = []
+mse_list = []
+
+# Loop over degrees
+for d in degrees:
+    predictions = []
+
+    for _ in range(num_trials):
+        # Sample data
+        x = np.random.uniform(0, 2 * np.pi, n)
+        y = np.sin(x) + np.random.normal(0, np.sqrt(sigma_squared), n)
+
+        # Reshape for sklearn
+        x = x.reshape(-1, 1)
+        x_star_reshaped = np.array([[x_star]])
+
+        # Polynomial features
+        poly = PolynomialFeatures(degree=d)
+        X_poly = poly.fit_transform(x)
+        x_star_poly = poly.transform(x_star_reshaped)
+
+        # Fit model
+        model = LinearRegression().fit(X_poly, y)
+
+        # Predict at x*
+        y_pred_star = model.predict(x_star_poly)[0]
+        predictions.append(y_pred_star)
+
+    predictions = np.array(predictions)
+    expected_prediction = np.mean(predictions)
+    bias_squared = (expected_prediction - np.sin(x_star)) ** 2
+    variance = np.var(predictions)
+    mse = bias_squared + variance + sigma_squared
+
+    bias_squared_list.append(bias_squared)
+    variance_list.append(variance)
+    mse_list.append(mse)
+
+# Plotting
+plt.figure(figsize=(10, 6))
+plt.plot(degrees, bias_squared_list, label='Bias²', linewidth=2)
+plt.plot(degrees, variance_list, label='Variance', linewidth=2)
+plt.plot(degrees, mse_list, label='MSE', linewidth=2)
+optimal_degree = np.argmin(mse_list)
+plt.axvline(optimal_degree, color='gray', linestyle='--', label=f'Min MSE at d={optimal_degree}')
+plt.xlabel('Polynomial Degree (d)')
+plt.ylabel('Value')
+plt.title('Bias-Variance Decomposition at $X^* = 1.7$')
+plt.legend()
+plt.grid(True)
+plt.tight_layout()
+plt.show()
+\end{Verbatim}
+\endgroup
+\par\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.82\linewidth]{figures/cc91dd19d8bc464f02e8b23a3bbdc356d5f80ac87e3e0d2f09de90646a888813.pdf}\par
+{\small Pointwise MSE at $1.7$: the saved simulation marks $d=3$ as the minimum.\par}
+\sourceinfo{PS5 solution notebook, saved output of cell 12.}
+\end{minipage}\par
+\begin{itemize}
+\item \textbf{Choice: cubic.} The drop in squared bias initially outweighs the increase in variance. Sampling variability and numerical rank changes make a smooth U-shape unnecessary. The variance peak at degree 15 is not a universal threshold.
+\item \textbf{Independent signed-bias example.} With a separate seed (606), 1,000 fresh samples, variance $0.2$ and QR least squares at $d=3$, the estimated bias was $-0.0353$, variance $0.0229$ and MSE $0.2241$. For a signed-bias curve, retain \texttt{expected\_prediction - np.sin(x\_star)} at each degree before squaring.
+\end{itemize}
+\sourceinfo{Notebook cells 11--12. The opening sample and the variance simulation use different noise scales.}
+\Needspace{8\baselineskip}
+\paragraph{Additional supplied calculation: correcting training optimism.}
+This is a separate model-selection rule, not the three-fold procedure. For ordinary least squares with a fixed full-rank design, homoskedastic independent errors and fresh responses at the same inputs, add $2\sigma^2\operatorname{df}/n$ to training MSE. Here the nominal degrees of freedom are $d+1$.
+\sourceinfo{PS5, Q3 solution notebook, cell 13 (input 6).}
+\begingroup\setmonofont{DejaVu Sans Mono}
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.linear_model import LinearRegression
+
+# Setup
+np.random.seed(42)
+n = 30
+sigma_squared = 0.2
+x = np.random.uniform(0, 2 * np.pi, n)
+y = np.sin(x) + np.random.normal(0, np.sqrt(sigma_squared), n)
+
+degrees = np.arange(0, n)
+training_errors = []
+optimism_corrections = []
+estimated_test_errors = []
+
+for d in degrees:
+    poly = PolynomialFeatures(degree=d, include_bias=True)
+    X_poly = poly.fit_transform(x[:, None])
+    
+    model = LinearRegression()
+    model.fit(X_poly, y)
+    
+    # Training error (mean squared)
+    y_hat = model.predict(X_poly)
+    mse_train = np.mean((y - y_hat) ** 2)
+    
+    # Optimism correction: 2σ² * df / n
+    df = X_poly.shape[1]  # number of parameters (d + 1)
+    optimism = 2 * sigma_squared * df / n
+    
+    # Estimated test error
+    estimated_test = mse_train + optimism
+    
+    training_errors.append(mse_train)
+    optimism_corrections.append(optimism)
+    estimated_test_errors.append(estimated_test)
+
+# Plot
+plt.figure(figsize=(10, 6))
+plt.plot(degrees, estimated_test_errors, label="Estimated Test Error", color='black')
+plt.plot(degrees, training_errors, label="Training Error", linestyle='--', color='blue')
+plt.plot(degrees, optimism_corrections, label="Optimism Correction", linestyle=':', color='red')
+plt.xlabel("Polynomial Degree d")
+plt.ylabel("Error")
+plt.title("Optimism Correction for Polynomial Regression")
+plt.legend()
+plt.grid(True)
+plt.show()
+
+# Best degree based on optimism correction
+best_d = degrees[np.argmin(estimated_test_errors)]
+print(f"Best degree based on optimism correction: {best_d}")
+\end{Verbatim}
+\endgroup
+\par\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.82\linewidth]{figures/1e0c338e46af848684bdae491b7a897b42a3de9dd39a15edd189e8ca691b2b83.pdf}\par
+{\small The optimism adjustment grows with the number of fitted coefficients.\par}
+\sourceinfo{PS5 solution notebook, saved output of cell 13.}
+\end{minipage}\par
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+Best degree based on optimism correction: 3
+\end{Verbatim}
+\textbf{Independent qualification.} For the projection matrix $H$, the fitted noise is $HU$; the expected gap from reusing the same responses is $2\mathbb E[U^\top H U]/n=2\sigma^2\operatorname{tr}(H)/n$. Numerical truncation can make the effective rank smaller than $d+1$. With genuinely nested polynomial spaces and exact least squares, training loss cannot rise: the previous fit remains available with the new coefficient set to zero. The upturn is a numerical warning.
+
+\Needspace{8\baselineskip}
+\paragraph{Supplied solution 3.5: three-fold cross-validation.}
+Use the same shuffled folds for every degree. Fit on 20 rows and evaluate on the other 10, rotating the held-out fold. Average the three validation MSEs. The powers are fixed transformations, not a fitted scaling rule learnt from the validation responses.
+\sourceinfo{PS5, Q3 solution notebook, cell 15 (input 7).}
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+from sklearn.model_selection import KFold
+
+np.random.seed(42)
+n = 30
+x = np.random.uniform(0, 2 * np.pi, n)
+y = np.sin(x) + np.random.normal(0, np.sqrt(0.2), n)
+
+degrees = np.arange(0, n)
+cv_errors = []
+
+kf = KFold(n_splits=3, shuffle=True, random_state=42)
+
+for d in degrees:
+    poly = PolynomialFeatures(degree=d, include_bias=True)
+    X_poly = poly.fit_transform(x[:, None])
+    
+    fold_errors = []
+    
+    for train_index, test_index in kf.split(X_poly):
+        X_train, X_test = X_poly[train_index], X_poly[test_index]
+        y_train, y_test = y[train_index], y[test_index]
+        
+        model = LinearRegression()
+        model.fit(X_train, y_train)
+        
+        y_pred = model.predict(X_test)
+        fold_error = np.mean((y_test - y_pred)**2)
+        fold_errors.append(fold_error)
+    
+    cv_errors.append(np.mean(fold_errors))
+
+# Plotting
+plt.figure(figsize=(10, 6))
+plt.plot(degrees, cv_errors, label='3-Fold CV Error', color='purple')
+plt.xlabel('Polynomial Degree d')
+plt.ylabel('Cross-Validation Error')
+plt.title('3-Fold CV Error vs Degree')
+plt.grid(True)
+plt.legend()
+plt.show()
+
+# Best degree
+best_cv_d = degrees[np.argmin(cv_errors)]
+print(f"Best degree based on 3-fold cross-validation: {best_cv_d}")
+\end{Verbatim}
+\par\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.82\linewidth]{figures/5f7947d1d144fd3be74e6c95b246fd8d7a110ba1586d0f91b8214fd8acb69639.pdf}\par
+{\small Large high-degree validation losses obscure the low-degree differences.\par}
+\sourceinfo{PS5 solution notebook, saved output of cell 15.}
+\end{minipage}\par
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+Best degree based on 3-fold cross-validation: 3
+\end{Verbatim}
+\textbf{Choice: cubic on these folds.} The pointwise simulation averages over many training sets at one $x^*$. Cross-validation averages predictions at several held-out inputs in one sample. They need not agree. For $d\ge20$ there are more coefficients than training observations in each fold: a solver may return one solution, but the coefficients are not uniquely identified by ordinary least squares.
+\sourceinfo{Notebook cells 14--15, labelled ``Problem 2.6''; this addresses PS5 Q3.5.}
+\Needspace{10\baselineskip}
+\subsubsection*{Supplied solution 3.6--3.7: uniform approximation.}
+\begin{itemize}
+\item \textbf{On $[0,2\pi]$: yes.} By the Weierstrass approximation theorem, continuity on a closed bounded interval guarantees that for every $\epsilon>0$ some polynomial $p$ satisfies $\sup_{x\in[0,2\pi]}|\sin x-p(x)|<\epsilon$. This is an existence result, not a guarantee about fitting noisy observations.
+\item \textbf{On $[0,\infty)$: no.} Every non-constant polynomial becomes unbounded in absolute value, but sine remains bounded. \textbf{Independent completion:} a constant $c$ is bounded, yet its maximum error is at least $\max\{|1-c|,|-1-c|\}\ge1$ because sine attains both extremes. No polynomial gets below error 1 uniformly on this half-line.
+\end{itemize}
+\sourceinfo{Notebook cell 16, labelled 2.7 and 2.8. The constant case qualifies the statement about unbounded polynomials.}
+
+\Needspace{12\baselineskip}
+\subsection{Problem 4. Bonus: screening variables in the weighted LASSO}
+\sourceinfo{PS5, physical p. 4. No corresponding supplied solution.}
+\textbf{Complete question.} Consider the following variant of the LASSO problem with parameter-specific penalties
+\[
+ \min_{\beta\in\mathbb R^p}\ \frac12\|y-X\beta\|_2^2+\sum_{j=1}^p\lambda_j|\beta_j|\tag{2}
+\]
+where $X\in\mathbb R^{n\times p}$, $y\in\mathbb R^n$, and $\lambda_j>0$ for all $j$.
+\begin{enumerate}
+\item We derive something similar to the dual of the LASSO. Recall that to derive the dual, we normally start from the primal problem with a constraint. Here, we simplify this a little bit by supposing that the primal problem is the unconstrained problem (2).
+\begin{enumerate}[label=(\alph*)]
+\item As a further simplification, introduce the residual $r=y-X\beta$ and rewrite (2) in terms of $(r,\beta)$ with the constraints $r=y-X\beta$. This trick will make the derivations easier.
+\item Form the Lagrangian using $u$ as symbol for the Lagrange multiplier. What is the dimension of $u$?
+\item Minimize the Lagrangian over $r$ and simplify the resulting expression.
+\item Minimize the Lagrangian over $\beta$ and simplify the resulting expression.
+\item Write down the dual function and dual problem along with the dual-feasibility condition.
+\end{enumerate}
+\item We now use the dual function we've found to learn something interesting about the LASSO. Let $(\beta^\star,r^\star)$ and $u^\star$ be primal and dual optimal solutions.
+\begin{enumerate}[label=(\alph*)]
+\item Show that at optimality we must have $r^\star=u^\star$.
+\item Use the subgradient optimality condition with respect to $\beta_j$ to show that for each $j$,
+\[x_j^\top r^\star\in\lambda_j\,\partial|\beta_j^\star|.\]
+Deduce that
+\[\beta_j^\star=0\quad\Rightarrow\quad|x_j^\top r^\star|\le\lambda_j,\]
+and that if $\beta_j^\star\ne0$ then $x_j^\top r^\star=\lambda_j\operatorname{sign}(\beta_j^\star)$.
+\item Suppose we know an dual feasible point $\hat u$ and a scalar $R>0$ such that the optimal dual solution $u^\star$ lies in the ball
+\[\mathcal B=\{u:\|u-\hat u\|_2\le R\}.\]
+Show that for any feature $j$,
+\[\sup_{u\in\mathcal B}|x_j^\top u|\le |x_j^\top\hat u|+R\,\|x_j\|_2.\]
+(Hint: Add a suitable 0, use the triangle-inequality for the absolute value. Finally, look up the Cauchy--Schwarz inequality and use it appropriately.)
+\item Conclude that if for some $j$,
+\[|x_j^\top\hat u|+R\,\|x_j\|_2<\lambda_j,\]
+then $\beta_j^\star=0$.
+\end{enumerate}
+\item What properties would a ``good'' $\hat u$ and $R$ have in this context?
+\item Briefly interpret this result for cyclic coordinate descent assuming that suitable $\hat u$ and $R$ are available.
+\end{enumerate}
+\Needspace{10\baselineskip}
+\paragraph{Independent worked practice answer --- not a supplied solution.}
+Let $x_j\in\mathbb R^n$ denote column $j$ of $X$, and write $P(\beta)$ for the objective in (2).
+\begin{itemize}
+\item \textbf{1(a)--(b).} The equivalent constrained problem and its Lagrangian are
+\[
+\begin{aligned}
+ &\min_{\substack{r\in\mathbb R^n,\ \beta\in\mathbb R^p\\y-X\beta-r=0}}
+ \left\{\tfrac12\|r\|_2^2+\sum_{j=1}^p\lambda_j|\beta_j|\right\},\\
+ L(r,\beta,u)&=\tfrac12\|r\|_2^2+\sum_{j=1}^p\lambda_j|\beta_j|+u^\top(y-X\beta-r).
+\end{aligned}
+\]
+There is one unrestricted multiplier per equality, so $u\in\mathbb R^n$. The sign convention matters for identifying the dual variable with the residual.
+\item \textbf{1(c).} Complete the square: $\tfrac12\|r\|^2-u^\top r=\tfrac12\|r-u\|^2-\tfrac12\|u\|^2$. The minimum occurs at $r=u$, leaving
+\[y^\top u-\tfrac12\|u\|_2^2+\sum_{j=1}^p\big(\lambda_j|\beta_j|-(x_j^\top u)\beta_j\big).\]
+\item \textbf{1(d)--(e).} If $|x_j^\top u|\le\lambda_j$ the $j$th term is non-negative and zero at $\beta_j=0$. Otherwise send $\beta_j$ to infinity in magnitude with the sign of $x_j^\top u$; the term tends to $-\infty$. Thus
+\[
+ g(u)=\begin{cases}y^\top u-\tfrac12\|u\|_2^2,&|x_j^\top u|\le\lambda_j\quad\forall j,\\-\infty,&\text{otherwise},\end{cases}
+\]
+\[
+ \max_{\substack{u\in\mathbb R^n\\|x_j^\top u|\le\lambda_j,\ j=1,\ldots,p}}
+ \left(y^\top u-\tfrac12\|u\|_2^2\right).
+\]
+\item \textbf{2(a)--(b).} The convex objective is finite everywhere and the affine equality is feasible (take $r=y$, $\beta=0$), so strong duality applies. At a saddle point, stationarity in $r$ gives $r^\star=u^\star$; in coordinate $j$ it gives
+\[
+ 0\in\lambda_j\partial|\beta_j^\star|-x_j^\top u^\star,\qquad
+ \partial|t|=\begin{cases}\{\operatorname{sign}(t)\},&t\ne0,\\{[-1,1]},&t=0.\end{cases}
+\]
+Thus a zero coefficient permits any correlation in $[-\lambda_j,\lambda_j]$, whereas a non-zero one forces $x_j^\top r^\star=\lambda_j\operatorname{sign}(\beta_j^\star)$.
+\item \textbf{2(c)--(d).} For every $u\in\mathcal B$ the triangle inequality followed by Cauchy--Schwarz gives
+\[
+\begin{aligned}
+ |x_j^\top u|&\le|x_j^\top\hat u|+|x_j^\top(u-\hat u)|\\
+ &\le|x_j^\top\hat u|+\|x_j\|_2\|u-\hat u\|_2\le|x_j^\top\hat u|+R\|x_j\|_2.
+\end{aligned}
+\]
+The bound is independent of $u$, so it also bounds the supremum. If it is strictly below $\lambda_j$, $u^\star$ cannot meet the equality required for a non-zero coefficient. Equality in the bound is inconclusive.
+\item \textbf{3. A useful ball} is inexpensive, certified to contain $u^\star$ and small. For example, for any primal candidate $\beta$ and dual-feasible $\hat u$, take $R=\sqrt{2(P(\beta)-g(\hat u))}$. Indeed, the dual maximises $\|y\|^2/2-\|y-u\|^2/2$ over a convex set. At its maximiser, $(y-u^\star)^\top(\hat u-u^\star)\le0$. Expanding squares gives $\|u^\star-\hat u\|^2/2\le g(u^\star)-g(\hat u)\le P(\beta)-g(\hat u)$.
+\item \textbf{4. Cyclic coordinate descent.} Set every certified coefficient to zero, adjust the running residual if necessary and skip these columns on later sweeps for the same problem. Retest the others as the ball shrinks. A failed screen means ``undecided'', not ``non-zero''. The certificate saves work because no feasible optimum inside the ball could use a discarded feature.
+\end{itemize}
+
+\Needspace{9\baselineskip}
+\subsection{Notebook extension: batch size and the OLS benchmark}
+\textbf{Additional supplied code.} The experiment changes batch size, not the polynomial degree or the LASSO penalty. It compares a stochastic gradient iterate to the full-sample least-squares vector, not to the coefficient used to generate $Y$.
+\sourceinfo{PS5 Q3 solution notebook, final additional experiment. This is not a solution to the Q4 screening bonus.}
+\sourceinfo{PS5, Q3 solution notebook, cell 17 (input 8).}
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+import numpy as np
+import matplotlib.pyplot as plt
+
+# 1. Data Generating Process
+np.random.seed(42)
+n, p = 100, 10
+X = np.random.uniform(0, 1, (n, p))
+true_beta = np.arange(1, p + 1)
+U = np.random.normal(0, 1, n)
+Y = X @ true_beta + U
+
+# Closed-form OLS solution
+beta_ols = np.linalg.inv(X.T @ X) @ X.T @ Y
+
+# 2. Stochastic Gradient Descent implementation
+def sgd(X, Y, batch_size, tol=0.1, max_epochs=200, eta_0=0.1):
+    n, p = X.shape
+    beta = np.zeros(p)
+    epoch_errors = []
+    steps = 0
+
+    for epoch in range(max_epochs):
+        indices = np.random.permutation(n)
+        X_shuffled = X[indices]
+        Y_shuffled = Y[indices]
+
+        for i in range(0, n, batch_size):
+            end = min(i + batch_size, n)
+            X_batch = X_shuffled[i:end]
+            Y_batch = Y_shuffled[i:end]
+
+            grad = -2 * X_batch.T @ (Y_batch - X_batch @ beta) / len(X_batch)
+            step_size = eta_0 / (1 + steps)  # diminishing step size
+            beta -= step_size * grad
+            steps += 1
+
+        error = np.linalg.norm(X @ beta - Y) ** 2
+        epoch_errors.append(error)
+
+        if np.linalg.norm(beta - beta_ols) < tol:
+            break
+
+    return beta, epoch_errors
+
+# 3. Run SGD for different batch sizes
+batch_sizes = [1, 2, 5, 10, 100]
+error_histories = {}
+
+for B in batch_sizes:
+    _, errors = sgd(X, Y, batch_size=B)
+    error_histories[B] = errors
+
+# Plot training errors
+plt.figure(figsize=(10, 6))
+for B, errors in error_histories.items():
+    plt.plot(errors, label=f"Batch size {B}")
+plt.xlabel("Epoch")
+plt.ylabel("Training Error")
+plt.title("Training Error vs Epoch for Different Batch Sizes")
+plt.legend()
+plt.grid(True)
+plt.tight_layout()
+plt.show()
+\end{Verbatim}
+\par\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.82\linewidth]{figures/d906f10480411707766ce118b19f5cbcc8983841c0561f7c9ea13068ef99f5e3.pdf}\par
+{\small Full-sample residual sum of squares after each pass, for five batch sizes.\par}
+\sourceinfo{PS5 solution notebook, saved output of cell 17.}
+\end{minipage}\par
+\begin{itemize}
+\item \textbf{Independent reading.} The permutation keeps rows of $X$ paired with components of $Y$. Each gradient uses the mean squared error in that batch. The graph records $\|X\beta-Y\|^2$, not its mean. The global update count, not the epoch count, shrinks the step size.
+\item A batch of 100 makes one update per pass; a batch of one makes 100. The horizontal axis therefore compares equal passes, not equal update counts. The tolerance uses the known OLS benchmark, with a cap of 200 epochs; no validation set or patience rule is used.
+\end{itemize}
+
+\Needspace{14\baselineskip}
+\subsection{Classroom polls: regularisation and model choice}
+The poll answers are independent practice, not an official key. The poll numbers below follow page order; the question numbers printed within them restart or skip numbers.
+\sourceinfo{Tutorial 6, pp. 1--17. Each response display shows zero pins. Pages 1--5 ask for a single best answer.}
+
+\Needspace{11\baselineskip}
+\textbf{Poll 1. Question 1: Why OLS can fail when $p>n$}\par
+\sourceinfo{Tutorial 6 slides, physical p. 1.}
+A regression has $n=12$ observations and $p=18$ explanatory variables. The design matrix $X$ has full row rank. Which statement best explains why the usual OLS formula $(X^\top X)^{-1}X^\top Y$ is unavailable?
+\begin{enumerate}[label=\Alph*.]
+\item $X^\top X$ is invertible because it has more columns than rows in $X$.
+\item The residual vector has negative dimension because $p>n$.
+\item $X^\top X$ is an $18\times18$ matrix, but its rank is at most 12, so it is singular.
+\item OLS requires $X$ to be square, so it fails whenever $p\ne n$.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{C.} $X$ and $X^\top X$ have the same null space. Full row rank gives rank 12, not 18. Residuals have length 12; a square design is not required. Least-squares minimisers exist but are not unique.\par
+
+\Needspace{11\baselineskip}
+\textbf{Poll 2. Question 2: The role of the regularisation parameter}\par
+\sourceinfo{Tutorial 6 slides, physical p. 2.}
+Consider the Ridge objective
+\[\min_\beta\ \frac1n\|Y-X\beta\|_2^2+\lambda\|\beta\|_2^2.\]
+Which interpretation of $\lambda$ is most accurate?
+\begin{enumerate}[label=\Alph*.]
+\item It determines the number of observations used to estimate each coefficient.
+\item It controls the trade-off between training fit and the size of the coefficients.
+\item It changes the polynomial degree but leaves the coefficient penalty unchanged.
+\item It is the variance of the regression error and must equal $\sigma^2$.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{B.} Increasing $\lambda$ charges more for a large squared norm; it changes neither sample size nor basis and need not equal the noise variance.\par
+
+\Needspace{11\baselineskip}
+\textbf{Poll 3. Question 4: Extreme values of $\lambda$ in Ridge}\par
+\sourceinfo{Tutorial 6 slides, physical p. 3.}
+For Ridge regression with a positive-definite regularised matrix, which statement correctly describes the limiting behaviour as $\lambda$ changes?
+\begin{enumerate}[label=\Alph*.]
+\item Increasing $\lambda$ leaves the coefficient estimates unchanged but increases the training RSS.
+\item At $\lambda=0$ Ridge reduces to OLS; as $\lambda\to\infty$, the penalised slope coefficients approach zero.
+\item As $\lambda\to\infty$, Ridge retains the OLS coefficient signs and magnitudes but changes the intercept.
+\item At $\lambda=0$ all coefficients are zero; as $\lambda\to\infty$, Ridge converges to OLS.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{B.} The penalty vanishes at zero. For a positive eigenvalue $s$ of $X^\top X/n$ the shrinkage factor $s/(s+\lambda)$ tends to zero. An unpenalised intercept is exempt. Unchanged fitted values could not increase training RSS.\par
+
+\Needspace{11\baselineskip}
+\textbf{Poll 4. Question 5: Why the Lasso can produce sparse estimates}\par
+\sourceinfo{Tutorial 6 slides, physical p. 4.}
+In the two-coefficient geometric picture, why does an $L_1$ constraint often produce estimates with one or more coefficients exactly equal to zero?
+\begin{enumerate}[label=\Alph*.]
+\item The $L_1$ penalty makes every coefficient have the same absolute value.
+\item The $L_1$ penalty is non-convex, so optimisation is attracted to coordinate axes.
+\item The diamond-shaped constraint region has corners on the coordinate axes, where an OLS loss contour can first touch it.
+\item The circular constraint region has a flat edge along each coordinate axis, forcing the coefficients to zero.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{C.} The convex diamond has a range of supporting slopes at each corner. One coordinate is exactly zero there. A circle has no such corners, and equal coefficient magnitudes are not required.\par
+
+\Needspace{11\baselineskip}
+\textbf{Poll 5. Question 10: Choosing $\lambda$}\par
+\sourceinfo{Tutorial 6 slides, physical p. 5.}
+You have several candidate values of $\lambda$ for a Lasso model. Which procedure best matches the lecture’s recommendation for selecting the tuning parameter?
+\begin{enumerate}[label=\Alph*.]
+\item Select the value that minimises training error, without using held-out observations.
+\item Select the largest candidate because stronger regularisation always gives the best test performance.
+\item Select the value that sets every coefficient to zero, because this is the sparsest model.
+\item Use cross-validation and select the value with the lowest average validation error.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{D.} Keep folds fixed across candidates and compare held-out losses. Training error favours little penalty; maximal shrinkage or sparsity can underfit.\par
+
+\Needspace{19\baselineskip}
+\subsection{Classroom polls: reading the polynomial code}
+
+\Needspace{16\baselineskip}
+\textbf{Poll 6. Sampling noise}\par
+\sourceinfo{Tutorial 6 slides, physical p. 6.}
+Drag the point to where you think the conceptual bug is?
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,numbers=left,numbersep=5pt,xleftmargin=1.7em]
+import numpy as np
+import matplotlib.pyplot as plt
+
+def generate_sample(n=30, seed=None):
+    rng = np.random.default_rng(seed)
+    X = rng.uniform(0, 2*np.pi, n)
+    U = rng.normal(0, 0.2,n)
+    Y = np.sin(X) + U
+    return X, Y
+\end{Verbatim}
+\par\textbf{Independent practice answer.} \textbf{Line 7 if $0.2$ denotes variance.} NumPy uses a standard deviation, so this gives $0.2^2=0.04$; use \texttt{np.sqrt(0.2)} for variance $0.2$. If $0.2$ already denotes standard deviation, that line is correct. A generator with \texttt{seed=None} is valid but does not fix a reproducible stream.\par
+
+\Needspace{19\baselineskip}
+\textbf{Poll 7. Which option is correct}\par
+\sourceinfo{Tutorial 6 slides, physical p. 7.}
+What does \texttt{X.shape()} return?, Hence, or otherwise what is the dimension of Y
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,numbers=left,numbersep=5pt,xleftmargin=1.7em]
+import numpy as np
+import matplotlib.pyplot as plt
+
+def generate_sample(n=30, seed=None):
+    rng = np.random.default_rng(seed)
+    X = rng.uniform(0, 2*np.pi, n)
+    U = rng.normal(0, 0.2,n)
+    Y = np.sin(X) + U
+    return X, Y
+\end{Verbatim}
+\begin{enumerate}[label=(\arabic*)]
+\item \texttt{X.shape() == (n,1)}
+\item \texttt{X.reshape(-1,1) == (1,n)}
+\item \texttt{X.shape() == (n,)}
+\item shape is not callable.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{(4) literally.} The tuple \texttt{X.shape} is not callable. With the parentheses removed, (3) gives the intended shape. Both $X$ and $U$ have shape \texttt{(n,)}, so $Y$ does too. Reshaping to a column gives \texttt{(n,1)}, not a row.\par
+
+\Needspace{17\baselineskip}
+\textbf{Poll 8. Select the correct option?}\par
+\sourceinfo{Tutorial 6 slides, physical p. 8.}
+What is a numerically stable alternative to line 3?
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,numbers=left,numbersep=5pt,xleftmargin=1.7em]
+def polynomial_regression(X,Y,d):
+    X_poly = polynomial_regression_matrix(X,d)
+    beta_hat = np.linalg.lstsq(X_poly, Y, rcond=None)[0]
+    return beta_hat
+\end{Verbatim}
+\begin{enumerate}[label=(\arabic*)]
+\item \texttt{np.linalg.inv(X.T@X)@X.T@Y}
+\item \texttt{np.linalg.solve(X.T@X, X.T@Y)}
+\item \texttt{np.min(np.norm(Y - X@}$\beta$\texttt{))}
+\item[(3)] \texttt{np.linalg.inv(X@X.T)@X.T@Y}
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{None as written.} The fit uses \texttt{X\_poly}, not raw \texttt{X}. If $X$ is shorthand for the full-column-rank design, (2) solves the normal equations without forming the inverse in (1). It still squares the condition number and is not generally as stable as direct least squares. The first (3) neither uses \texttt{np.linalg.norm} nor optimises over $\beta$; the second (3) has incompatible dimensions for a rectangular design. Keep the direct least-squares solve or use a QR or singular value decomposition.\par
+
+\Needspace{11\baselineskip}
+\textbf{Poll 9. Select the correct option}\par
+\sourceinfo{Tutorial 6 slides, physical p. 9.}
+In the context of polynomial regression, suppose we have a polynomial of degree $d$, and we have $n$ number of observations. Suppose $p\ll n$, then which of the following bias-variance relationships do we have?
+\begin{enumerate}[label=(\arabic*)]
+\item High bias and low variance
+\item Low bias and high variance
+\item Low bias and low variance
+\item High bias and high variance
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{Insufficient information.} If $p=d+1$ is small and the design is well behaved, variance is often low. A basis too simple for the signal suggests (1); a correctly specified low-degree polynomial suggests (3). Poor conditioning or extrapolation can still give high variance. The dimension ratio alone determines neither quantity.\par
+
+\Needspace{21\baselineskip}
+\textbf{Poll 10. Choosing a degree}\par
+\sourceinfo{Tutorial 6 slides, physical p. 10.}
+Drag the point to which value of d (x-axis) we should select?
+\par\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.78\linewidth]{figures/61e2ac250c0fe337a3b00392626f8d7d4705d30f576b643b91d570416f3b35db.pdf}\par
+{\small Bias Variance Tradeoff: squared bias, variance and MSE against $d$.\par}
+\sourceinfo{Tutorial 6, p. 10, original chart. Its higher-degree results differ from notebook cell 12.}
+\end{minipage}\par
+\par\textbf{Independent practice answer.} \textbf{About $d=3$.} Read the minimum of the green MSE curve, not the minimum of the variance or squared bias alone. The plotted risk at larger degrees rises even when one of its components is small.\par
+
+\Needspace{15\baselineskip}
+\subsection{Classroom polls: interpolation and prediction risk}
+
+\Needspace{14\baselineskip}
+\textbf{Poll 11. Question 1.}\par
+\sourceinfo{Tutorial 6 slides, physical p. 11.}
+Why is polynomial regression still considered a linear regression model, even though it can represent a nonlinear relationship between $X$ and $Y$?
+\begin{enumerate}[label=\Alph*)]
+\item Because the least-squares objective is quadratic in the coefficients, which makes the fitted relationship linear in the raw input $X$.
+\item Because the model is linear in the unknown coefficients, even though it contains nonlinear transformations such as $X^2$ and $X^3$.
+\item Because the powers of $X$ are fixed transformations, so their associated coefficients do not need to be estimated.
+\item Because the error enters additively, which by itself is sufficient to make any regression model linear.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{B.} The powers are known features, but their coefficients are estimated. Neither a quadratic loss nor additive noise makes the fitted curve a straight line in $X$.\par
+
+\Needspace{14\baselineskip}
+\textbf{Poll 12. Question 2.}\par
+\sourceinfo{Tutorial 6 slides, physical p. 12.}
+Suppose we have $n$ observations with distinct values of $X$, and fit a polynomial of degree $n-1$. Why can this polynomial interpolate all $n$ observations?
+\begin{enumerate}[label=\Alph*)]
+\item The Vandermonde determinant is non-zero whenever every $X_i$ is non-zero, even if some input values are repeated.
+\item OLS has zero training error whenever the number of observations is at least as large as the polynomial degree.
+\item A degree-$(n-1)$ polynomial has $n-1$ coefficients because the intercept is determined by the sample mean and does not count as an estimated parameter.
+\item The polynomial has $n$ coefficients, and the resulting $n\times n$ Vandermonde matrix is invertible when the $X_i$ values are distinct.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{D.} Include the constant. Distinctness, not non-zero inputs, makes the determinant non-zero. Extra observations generally impose extra restrictions, not automatic interpolation.\par
+
+\Needspace{14\baselineskip}
+\textbf{Poll 13. Question 3.}\par
+\sourceinfo{Tutorial 6 slides, physical p. 13.}
+A degree-29 polynomial fits all 30 training observations exactly. Which statement best explains why this does not mean that the true regression function has been recovered?
+\begin{enumerate}[label=\Alph*)]
+\item Since $E[U\mid X]=0$, each realised training error must be zero whenever the fitted values equal the observations.
+\item Two continuous functions that agree at the 30 observed input values must agree throughout $[0,2\pi]$.
+\item The polynomial can fit both the underlying relationship and the random noise in the observed outcomes, so it may predict new observations poorly.
+\item Interpolation removes the effect of the realised noise from the fitted coefficients, so predictions at new inputs recover the conditional mean.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{C.} A zero residual is not a zero noise draw. One can add a non-zero multiple of $\prod_i(x-X_i)$ to a continuous fit without changing any of those 30 values.\par
+
+\Needspace{14\baselineskip}
+\textbf{Poll 14. Question 5.}\par
+\sourceinfo{Tutorial 6 slides, physical p. 14.}
+In Problem 4, why do we generate 1,000 independent training datasets and fit the same polynomial degree to each one when estimating bias and variance at $X^*=1.7$?
+\begin{enumerate}[label=\Alph*)]
+\item To evaluate the same fitted model on 1,000 test sets while keeping its training sample fixed.
+\item To reduce the data-generating noise variance from $\sigma^2$ to $\sigma^2/1000$ in each individual observation.
+\item To ensure that $X^*=1.7$ appears among the sampled training inputs in every replication.
+\item To approximate how the fitted prediction at $X^*=1.7$ varies across repeated training samples; one dataset gives only one realised fitted prediction.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{D.} Refitting varies the estimator. The point is for evaluation, not a required training row; the underlying observation variance stays fixed.\par
+\sourceinfo{The printed ``Problem 4 in this poll matches PS5 Q3, part 4, not the LASSO bonus.}
+
+\Needspace{14\baselineskip}
+\textbf{Poll 15. Question 6.}\par
+\sourceinfo{Tutorial 6 slides, physical p. 15.}
+The data-generating process is $Y=f(X)+U$, with $E[U\mid X]=0$ and $\operatorname{Var}(U\mid X)=0.2$. Why does the prediction MSE include an additional $0.2$ term, even if the true function $f$ were known exactly?
+\begin{enumerate}[label=\Alph*)]
+\item Because $0.2$ is the standard deviation of $U^*$, so the irreducible contribution is its square root.
+\item Because a new outcome contains random noise $U^*$, whose conditional variance is $0.2$, even when the prediction of the conditional mean is exact.
+\item Because $E[U^*\mid X^*]=0$ implies that the realised noise contribution to squared prediction error is zero when $f$ is known.
+\item Because the uncertainty from estimating the regression coefficients is fixed at $0.2$, independently of the polynomial degree.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{B.} Perfect knowledge leaves error $-U^*$ and conditional mean square $0.2$. This is a variance, not coefficient uncertainty or a standard deviation.\par
+
+\Needspace{14\baselineskip}
+\textbf{Poll 16. Question 8.}\par
+\sourceinfo{Tutorial 6 slides, physical p. 16.}
+In 3-fold cross-validation with 30 observations, why is a degree-29 polynomial not suitable for ordinary, uniquely identified OLS fitting within each training fold?
+\begin{enumerate}[label=\Alph*)]
+\item The full dataset has 30 observations, so the degree-29 model remains uniquely identified even after the data are split into folds.
+\item Because the intercept is unpenalised, it is excluded from the rank calculation; the remaining 29 slope coefficients can therefore be identified separately from the 20 training observations.
+\item The validation fold has 10 observations, and OLS requires the validation set to contain at least as many observations as there are coefficients.
+\item Each training fold has 20 observations, but a degree-29 polynomial has 30 coefficients; the training design matrix therefore has more columns than rows and cannot have full column rank.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{D.} Rank is at most 20. Only the training rows identify the fit; the intercept counts, and there is no corresponding minimum validation size for computing loss.\par
+
+\Needspace{14\baselineskip}
+\textbf{Poll 17. Question 10.}\par
+\sourceinfo{Tutorial 6 slides, physical p. 17.}
+Could a degree-29 polynomial interpolate all 30 training observations exactly but have a higher test MSE than a degree-3 polynomial?
+\begin{enumerate}[label=\Alph*)]
+\item Yes. The degree-29 polynomial may fit random noise in the training sample and have high variance, while the lower-degree polynomial may capture the main relationship more reliably and predict new observations better.
+\item No. Because polynomial model spaces are nested, the model with the smallest training residual sum of squares must also have the smallest test residual sum of squares.
+\item No. Once two models are fitted to the same observations, their predictions at unseen inputs differ only by numerical rounding, not by model complexity.
+\item Yes, but only if the degree-3 polynomial also has zero training error; otherwise the degree-29 model’s exact interpolation guarantees a lower test error.
+\end{enumerate}
+\par\textbf{Independent practice answer.} \textbf{A.} Nesting orders the minimum training RSS only. A cubic can accept non-zero training error in exchange for less variable predictions on new inputs.\par
+
+\sourcecite{\detokenize{tutorials/2026-11-12_06/Machine Learning Tutorial (11-12)_Captions_English (United Kingdom).txt}}{lines 1--975}
+\sourcecite{\detokenize{tutorials/2026-11-12_06/PS5.pdf}}{pp. 1--4}
+\sourcecite{\detokenize{tutorials/2026-11-12_06/PS5_sol_Q1_Q2.pdf}}{pp. 1--8}
+\sourcecite{\detokenize{tutorials/2026-11-12_06/ps5_sol_Q3.ipynb}}{cells 1--17}
+\sourcecite{\detokenize{tutorials/2026-11-12_06/tutorial_6_-_ml_w_c_09_11_2026.pdf}}{pp. 1--17}

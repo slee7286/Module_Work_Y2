@@ -1,0 +1,1130 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Machine Learning}
+\fancyhead[R]{\small Study notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{gray}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{gray}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\LARGE\bfseries Machine Learning: Neural networks and Problem Set 7\par}
+  \vspace{0.6cm}
+  {\large Machine Learning\par}
+  \vspace{0.3cm}
+  {\large 2026--27\par}
+  \vfill
+  {\small CITATION-FREE STUDY NOTES: content not independently fact-checked\par}
+\end{titlepage}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\clearpage
+\section{Tutorial 8: Neural networks and Problem Set 7 (26 November 2026)}
+
+\label{tutorial:8}
+
+\subsection{Unassessed Problem Set 7: reusing intermediate results}
+
+\subsubsection{Problem 1. Fibonacci and Backpropagation}
+\textbf{Complete question.} Consider the following sequence:
+\[
+ a_0=0,\quad a_1=1,\quad a_{i+2}=a_{i+1}+a_i,\quad i\in\mathbb{N}.
+\]
+We will compare two ways of implementing this recursion, \texttt{Fibonacci1} and \texttt{Fibonacci2}.
+\begin{enumerate}
+\item Implement \texttt{Fibonacci1} and \texttt{Fibonacci2}.
+\item Verify that $\texttt{Fibonacci1}(10)=\texttt{Fibonacci2}(10)=55$.
+\item Run both functions for $n=1,2,3,\ldots,40$ and record the runtime. Plot the runtimes for both functions in a separate figure. Plot the ratio of runtimes of \texttt{Fibonacci1} and \texttt{Fibonacci2}. Which function is faster?
+\item Why is this function faster?
+\item How many additions are performed in \texttt{Fibonacci2} as a function of $n$? How many additions are performed in \texttt{Fibonacci1} as a function of $n$?
+\item Explain the analogy between these two algorithms for computing the Fibonacci numbers and the backpropagation algorithm to compute the gradient of a neural network.
+\end{enumerate}
+
+\Needspace{11\baselineskip}
+\textbf{Algorithm 1: Fibonacci1}
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={}]
+Require: Nonnegative integer n
+if n = 0 then
+    return 0
+else if n = 1 then
+    return 1
+else
+    return Fibonacci1(n-1) + Fibonacci1(n2)
+end if
+\end{Verbatim}
+\Needspace{15\baselineskip}
+\textbf{Algorithm 2: Fibonacci2}
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={}]
+Require: Nonnegative integer n
+if n = 0 then
+    return 0
+else if n = 1 then
+    return 1
+end if
+Initialize a vector v of length n+1.
+Set v(1) = 0.
+Set v(2) = 1.
+for i = 3 : (n+1) do
+    Set v(i) = v(i1) + v(i2).
+end for
+Return v(n+1).
+\end{Verbatim}
+
+\Needspace{10\baselineskip}
+\paragraph{Supplied solution --- implementations and timing code (parts 1--3).}
+\textbf{Index correction.} Read \texttt{n2}, \texttt{i1} and \texttt{i2} as $n-2$, $i-1$ and $i-2$. This follows from the recurrence: in the one-based table, $v(i)=a_{i-1}$. The supplied Python keeps just the last two values rather than the whole table.
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={}]
+import time
+import matplotlib.pyplot as plt
+
+# Naive recursive Fibonacci (exponential time)
+def Fibonacci1(n):
+    if n <= 1:
+        return n
+    return Fibonacci1(n - 1) + Fibonacci1(n - 2)
+
+# Efficient iterative Fibonacci (linear time)
+def Fibonacci2(n):
+    if n <= 1:
+        return n
+    a, b = 0, 1   # fixed line
+    for _ in range(2, n + 1):
+        a, b = b, a + b
+    return b
+
+# Verify values
+assert Fibonacci1(10) == 55
+assert Fibonacci2(10) == 55
+
+# Runtime experiment
+ns = list(range(1, 41))
+times1 = []
+times2 = []
+
+for n in ns:
+    start = time.time()
+    Fibonacci1(n)
+    times1.append(time.time() - start)
+
+    start = time.time()
+    Fibonacci2(n)
+    times2.append(time.time() - start)
+\end{Verbatim}
+
+\Needspace{8\baselineskip}
+\textbf{Supplied plots: Python instructions.}
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={}]
+# Plot runtimes
+plt.figure()
+plt.plot(ns, times1, label="Fibonacci1 (naive recursive)")
+plt.plot(ns, times2, label="Fibonacci2 (iterative)")
+plt.xlabel("n")
+plt.ylabel("Runtime (seconds)")
+plt.legend()
+plt.title("Runtime Comparison")
+plt.grid(True)
+
+# Plot ratio
+ratio = [t1 / t2 if t2 > 0 else float('inf') for t1, t2 in zip(times1, times2)]
+
+plt.figure()
+plt.plot(ns, ratio)
+plt.xlabel("n")
+plt.ylabel("Runtime Ratio: Fibonacci1 / Fibonacci2")
+plt.title("Runtime Ratio")
+plt.grid(True)
+
+plt.show()
+\end{Verbatim}
+
+\Needspace{17\baselineskip}
+\paragraph{Independent timing check --- not supplied output.}\mbox{}\par\nobreak
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.95\linewidth]{figures/363754aa136bf50bbb9cc3f5b43fecc9000e4cd5088ccbbe0cbe42a89c31890f.pdf}\par
+{\small\textit{Measured times and their ratio for every integer from 1 to 40.}\par}
+
+\end{minipage}\par\smallskip
+
+\begin{itemize}
+\item \textbf{Values.} Starting with $0,1$, the next nine values are $1,2,3,5,8,13,21,34,55$. The two implementations agreed for every $n$ tested, including $n=10$ and $n=40$ ($102{,}334{,}155$).
+\item \textbf{Interpretation.} A ratio above one favours iteration. At $n=10$ the times were about $6.35$ and $0.41$ microseconds. At $n=40$ they were $12.03$ seconds and $1.62$ microseconds, a ratio of about $7.43$ million. Fixed overhead can dominate at very small $n$.
+  \begin{itemize}
+  \item The independent check averages repeated short calls with a high-resolution timer. A single measured duration of zero would explain the supplied code's \texttt{inf}; that value would reflect timer resolution, not infinite speed.
+  \end{itemize}
+\end{itemize}
+
+
+\Needspace{10\baselineskip}
+\paragraph{Supplied solution --- speed, counts and the analogy (parts 3--6).}
+\begin{itemize}
+\item \textbf{Why does iteration win?} Expanding $a_n$ calls $a_{n-2}$ directly and again through $a_{n-1}$. Each repetition spawns the same subtree. Iteration evaluates each new number once, then shifts the pair forward. Storing all $n+1$ entries needs linear space; retaining two numbers takes a constant number of slots.
+\item \textbf{Count additions of sequence values}, not index increments. Iteration makes one addition for each $k=2,\ldots,n$, hence $n-1$ for $n\geq1$ and none for $n=0$. Naive recursion makes $a_{n+1}-1$ additions, of order $\Theta(\varphi^n)$ for $\varphi=(1+\sqrt{5})/2\simeq1.618$, compared with linear work for iteration under unit-cost arithmetic.
+\item \textbf{Backpropagation is dynamic programming on a computation graph.} Dynamic programming means keeping a subproblem's result for reuse. Expanding the chain rule separately along every path repeats work. Cache the forward values, then combine the sensitivities from all successors before moving backwards through each operation. The calculation is shared even when several parameters affect the same downstream quantity.
+\end{itemize}
+
+\Needspace{9\baselineskip}
+\paragraph{Independent derivation of the recursive count.}
+Let $A_n$ count the additions. Every non-base call adds its two answers once, so
+\[
+ A_0=A_1=0,\qquad A_n=A_{n-1}+A_{n-2}+1\quad(n\geq2).
+\]
+Put $C_n=A_n+1$. Then $C_0=C_1=1$ and $C_n=C_{n-1}+C_{n-2}$, exactly the sequence $a_{n+1}$. Thus $A_n=a_{n+1}-1$. At $n=10$ this gives 88 rather than 9 additions; at $n=40$, $165{,}580{,}140$ rather than 39. Reusing a result removes a whole repeated branch, not merely one addition.
+
+\Needspace{14\baselineskip}
+\subsubsection{Problem 2. Feedforward Neural Network}
+\textbf{Tutorial question.}
+
+\begin{enumerate}
+\item Implement activation functions. The function should take as inputs:
+  \begin{itemize}
+  \item a vector $x\in\mathbb{R}^n$ --- the point at which to evaluate the activation function,
+  \item a string \texttt{type} --- the type of activation function (either ``sigmoid'' or ``ReLU''),
+  \end{itemize}
+  and output the vector of length $n$ with the componentwise application of the activation function. If you use R or Python, do not use a loop over the elements of $x$. Write a vectorized function. Plot the ``sigmoid'' and ``ReLU'' activation functions for $x\in[-5,5]$ in one plot.
+\item Write a function that takes as input:
+  \begin{itemize}
+  \item $n_l$, an integer --- the number of layers in the neural network,
+  \item $n_h$, an integer vector of length $n_l$ --- the number of neurons in each layer,
+  \item $act$, a string vector of length $n_l$ --- the activation function used in each layer (e.g. ``ReLU'', ``sigmoid'', ``tanh'', etc.),
+  \item $layer$, a string vector of length $n_l$ --- the type of each layer (for now ``FC'', meaning ``fully connected''),
+  \item $weights$, a list of length $n_l$, where element $l$ is a matrix of weights used in layer $l$,
+  \item $biases$, a list of length $n_l$, where element $l$ is a vector of biases used in layer $l$,
+  \item an input vector $x$,
+  \end{itemize}
+  and outputs the predicted value of the neural network for the input $x$.
+\item Consider a network with:
+\[
+\begin{aligned}
+ n_l&=5,\qquad n_h=(5,4,3,5,1),\\
+ act&=(\mathrm{ReLU},\mathrm{sigmoid},\mathrm{ReLU},\mathrm{sigmoid},\mathrm{ReLU}),\\
+ layer&=(\mathrm{FC},\mathrm{FC},\mathrm{FC},\mathrm{FC},\mathrm{FC}),
+\end{aligned}
+\]
+  and the weights and biases provided on Insendi. Consider the input:
+  \[x=(0.1,-0.2,0.3,-0.4,0.5).\]
+  What is the predicted value of the network? Suppose that $y=4$.
+\item Before we use backpropagation to compute the derivative of a neural network exactly, let's look at an alternative: numeric approximation of derivatives. For example, for a function $f:\mathbb{R}\to\mathbb{R}$, the derivative at $x$ can be approximated by
+  \[f'(x)\approx\frac{f(x+h)-f(x)}{h}\quad\text{or}\quad f'(x)\approx\frac{f(x+h)-f(x-h)}{2h},\]
+  where $h>0$ is a ``small'' number (e.g. $h=0.01$). Use numerical differentiation to compute the partial derivative of the loss function with respect to $W^1_{i,j}$, i.e., the weight parameters in the first layer. Report the results in a matrix with the same dimensions as $W^1$.
+\item Implement the backpropagation algorithm and apply it to this network. Report the results for the derivative of the loss function with respect to $W^1_{i,j}$, i.e., the weight parameters in the first layer. Report the results in a matrix with the same dimensions as $W^1$.
+\end{enumerate}
+\Needspace{14\baselineskip}
+\paragraph{Part 1. Supplied solution --- vectorised activations.}
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={}]
+import numpy as np
+
+
+# Activation helper
+def activation(x, type):
+    if type == "sigmoid":
+        return 1 / (1 + np.exp(-x))
+    elif type == "ReLU":
+        return np.maximum(0, x)
+    elif type == "tanh":
+        return np.tanh(x)
+    else:
+        raise ValueError("Unknown activation type.")
+\end{Verbatim}
+
+\Needspace{15\baselineskip}
+\textbf{Independent plot and interpretation.}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.79\linewidth]{figures/c6770172536d3b6d1b9da8cd704b08bda30ddcec5e01b0a202394d16dfbb4162.pdf}\par
+{\small\textit{Two elementwise functions on the same input interval.}\par}
+
+\end{minipage}\par\smallskip
+
+For one coordinate $z$, sigmoid is $\sigma(z)=1/(1+e^{-z})$ and ReLU is $\max(0,z)$. At zero their values are $1/2$ and $0$; for large positive $z$, sigmoid approaches 1 while ReLU grows with $z$. Both preserve the input shape. \texttt{np.max} would instead reduce over entries.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={}]
+import matplotlib.pyplot as plt
+u = np.linspace(-5, 5, 501)
+plt.plot(u, activation(u, "sigmoid"), label="sigmoid")
+plt.plot(u, activation(u, "ReLU"), label="ReLU")
+plt.xlabel("z"); plt.ylabel("Activation value"); plt.legend(); plt.show()
+\end{Verbatim}
+
+\Needspace{10\baselineskip}
+\paragraph{Part 2. Supplied solution --- the fully connected pass.}
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={}]
+# Feedforward network
+def feedforward(nl, nh, act, layer, weights, biases, x):
+    """
+    Feedforward evaluation of a multi-layer neural network.
+    
+    Parameters
+    ----------
+    nl : int
+        Number of layers.
+    nh : list or array of ints
+        Number of neurons in each layer.
+    act : list of strings
+        Activation function names for each layer.
+    layer : list of strings
+        Type of each layer ("FC" for fully connected).
+    weights : list of numpy arrays
+        weights[l] is the weight matrix for layer l, shape (nh[l], nh[l-1]).
+    biases : list of numpy arrays
+        biases[l] is the bias vector for layer l, shape (nh[l],).
+    x : numpy array
+        Input vector (dimension nh[0]).
+    """
+
+    a = x   # activation of the current layer
+
+    for l in range(nl):
+        if layer[l] == "FC":
+            z = weights[l] @ a + biases[l]      # linear transformation
+            a = activation(z, act[l])           # apply activation
+        else:
+            raise ValueError(f"Unknown layer type: {layer[l]}")
+    
+    return a
+\end{Verbatim}
+
+\Needspace{8\baselineskip}
+\textbf{Supplied two-layer example.}
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={}]
+nl = 2
+nh = [3, 2]                     # 3 neurons in L1, 2 in L2
+act = ["ReLU", "sigmoid"]
+layer = ["FC", "FC"]
+
+weights = [
+    np.random.randn(3, 2),      # layer 1: 3x2 matrix
+    np.random.randn(2, 3)       # layer 2: 2x3 matrix
+]
+
+biases = [
+    np.random.randn(3),
+    np.random.randn(2)
+]
+
+x = np.array([1.0, -1.0])       # input vector of length 2
+
+output = feedforward(nl, nh, act, layer, weights, biases, x)
+print(output)
+\end{Verbatim}
+
+\begin{itemize}
+\item \textbf{Independent dimension check.} Set $a^0=x$ and let $d_0=\dim(x)$; $d_\ell$ is the width of layer $\ell$. For $\ell=1,\ldots,n_l$,
+\[
+ W^\ell\in\mathbb R^{d_\ell\times d_{\ell-1}},\quad b^\ell\in\mathbb R^{d_\ell},\quad
+ z^\ell=W^\ell a^{\ell-1}+b^\ell,\qquad a^\ell=g^\ell(z^\ell).
+\]
+The loop runs over layers, not coordinates. For a NumPy vector, use a one-dimensional bias: adding a column bias to a flat vector can produce an unintended matrix by broadcasting.
+\item \textbf{Docstring correction.} In the example $2\to3\to2$, the first weight matrix is $3\times2$. Its column count is \texttt{len(x)}, not in general \texttt{nh[0]} or \texttt{nh[-1]}. The latter happens to be 2 here. The function accepts \texttt{nh} but does not use it to check shapes. The random example has no fixed numerical output.
+\end{itemize}
+
+\Needspace{10\baselineskip}
+\paragraph{Part 3. Supplied solution --- read the weights and biases.}
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={}]
+import pandas as pd
+
+
+def load_layers(nl):
+    weights = []
+    biases = []
+
+    for l in range(1, nl + 1):
+        filename = f"layer{l}.csv"
+        df = pd.read_csv(filename)
+
+        # Last column is bias, others are weights
+        W = df.iloc[:, :-1].to_numpy()
+        b = df.iloc[:, -1].to_numpy()
+
+        weights.append(W)
+        biases.append(b)
+
+    return weights, biases
+
+
+# --- Network specification ---
+nl = 5
+nh = [5, 4, 3, 5, 1]
+act = ["ReLU", "sigmoid", "ReLU", "sigmoid", "ReLU"]
+layer = ["FC"] * 5
+
+weights, biases = load_layers(nl)
+
+x = np.array([0.1, -0.2, 0.3, -0.4, 0.5])
+
+y_pred = feedforward(nl, nh, act, layer, weights, biases, x)
+print("Predicted value:", y_pred)
+\end{Verbatim}
+
+\Needspace{10\baselineskip}
+\paragraph{Supplied parameters, in file order.}
+Each row consists of the incoming weights of one neuron, followed by its bias $b$. The rows of $W^1,\ldots,W^5$ number $5,4,3,5,1$; the column counts \emph{excluding} $b$ are $5,5,4,3,5$. A wrapped line continues the same CSV record.
+
+\Needspace{14\baselineskip}
+\textbf{\texttt{layer1.csv}}\par
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakafter={,},breaksymbolleft={}]
+"w1","w2","w3","w4","w5","b"
+-0.0626453810742332,-0.0820468384118015,0.151178116845085,-0.00449336090152309,0.0918977371608218,-0.00561287395290008
+0.0183643324222082,0.0487429052428485,0.0389843236411431,-0.00161902630989461,0.0782136300731067,-0.0155795506705329
+-0.0835628612410047,0.0738324705129217,-0.0621240580541804,0.0943836210685299,0.00745649833651906,-0.147075238389927
+0.159528080213779,0.0575781351653492,-0.22146998871775,0.0821221195098089,-0.198935169586337,-0.047815005510862
+0.0329507771815361,-0.0305388387156356,0.112493091814311,0.0593901321217509,0.061982574789471,0.0417941560199702
+\end{Verbatim}
+\Needspace{12\baselineskip}
+\textbf{\texttt{layer2.csv}}\par
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakafter={,},breaksymbolleft={}]
+"w1","w2","w3","w4","w5","b"
+0.135867955152904,-0.137705955682861,0.110002537198388,0.0696963375404737,0.036458196213683,0.0398105880367068
+-0.0102787727342996,-0.041499456329968,0.0763175748457544,0.0556663198673657,0.0768532924515416,-0.0612026393250771
+0.0387671611559369,-0.0394289953710349,-0.0164523596253587,-0.068875569454952,-0.0112346212150228,0.0341119691424425
+-0.00538050405829051,-0.00593133967111857,-0.0253361680136508,-0.070749515696212,0.0881107726454215,-0.112936309608079
+\end{Verbatim}
+\Needspace{10\baselineskip}
+\textbf{\texttt{layer3.csv}}\par
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakafter={,},breaksymbolleft={}]
+"w1","w2","w3","w4","b"
+0.143302370170104,-0.104413462631653,0.240161776050478,0.00280021587806661,-0.180495862889104
+0.198039989850586,0.0569719627442413,-0.00392400027331692,-0.0743273208882405,0.146555486156289
+-0.0367221476466509,-0.0135054603880824,0.0689739362450777,0.0188792299514343,0.0153253338211898
+\end{Verbatim}
+\Needspace{14\baselineskip}
+\textbf{\texttt{layer4.csv}}\par
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakafter={,},breaksymbolleft={}]
+"w1","w2","w3","b"
+0.217261167036215,-0.12536334002391,-0.0589520946188072,0.0593946187628422
+0.0475509528899663,0.0291446235517463,-0.0568668732818502,0.0332950371213518
+-0.0709946430921815,-0.0443291873218433,-0.0135178615123832,0.106309983727636
+0.0610726353489055,0.000110535163162413,0.11780869965732,-0.0304183923634301
+-0.0934097631644252,0.00743413241516641,-0.152356680042976,0.0370018809916288
+\end{Verbatim}
+\Needspace{6\baselineskip}
+\textbf{\texttt{layer5.csv}}\par
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakafter={,},breaksymbolleft={}]
+"w1","w2","w3","w4","w5","b"
+0.0267098790772231,-0.054252003099165,0.120786780598317,0.116040261569495,0.0700213649514998,0.158683345454085
+\end{Verbatim}
+
+\Needspace{16\baselineskip}
+\paragraph{Independent numerical answer --- forward pass.}
+For example, the first neuron takes the dot product of the first five entries of the first row with $x$ and adds the sixth entry. This gives $z^1_1\simeq0.097632>0$, so ReLU leaves it unchanged. Continuing without rounding intermediate values gives
+{\small
+\[
+\begin{aligned}
+\ell=1&:\quad z^1\simeq(0.097632, 0.027958, -0.222860, -0.242135, 0.092180)^\top,\\
+&\phantom{:}\quad a^1\simeq(0.097632, 0.027958, 0, 0, 0.092180)^\top,\\[2pt]
+\ell=2&:\quad z^2\simeq(0.052586, -0.056282, 0.035759, -0.105505)^\top,\\
+&\phantom{:}\quad a^2\simeq(0.513144, 0.485933, 0.508939, 0.473648)^\top,\\[2pt]
+\ell=3&:\quad z^3\simeq(-0.034145, 0.238661, 0.033964)^\top,\\
+&\phantom{:}\quad a^3\simeq(0, 0.238661, 0.033964)^\top,\\[2pt]
+\ell=4&:\quad z^4\simeq(0.027473, 0.038319, 0.095271, -0.026391, 0.033601)^\top,\\
+&\phantom{:}\quad a^4\simeq(0.506868, 0.509579, 0.523800, 0.493403, 0.508400)^\top,\\[2pt]
+\ell=5&:\quad z^5\simeq0.300697563845809,\qquad \boxed{\hat y=a^5\simeq0.300697563845809}.
+\end{aligned}
+\]}
+The target $y$ does not enter the prediction. For parts 4 and 5 use the supplied code's \textbf{half-squared loss} $L=\tfrac12(\hat y-4)^2\simeq6.842419257068167$. Using the full square instead would double every gradient.
+
+\Needspace{10\baselineskip}
+\paragraph{Part 4. Supplied solution --- central differences.}
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={}]
+def numeric_gradient_W1(feedforward, weights, biases, x, y, h=1e-4):
+    W1 = weights[0]
+    grad = np.zeros_like(W1)
+
+    for i in range(W1.shape[0]):
+        for j in range(W1.shape[1]):
+            
+            # Save original weight
+            original = W1[i,j]
+            
+            # Evaluate L(W1 + h)
+            W1[i,j] = original + h
+            y_pred_plus = feedforward(5, nh, act, layer, weights, biases, x)
+            L_plus = 0.5 * (y_pred_plus - y)**2
+            
+            # Evaluate L(W1 - h)
+            W1[i,j] = original - h
+            y_pred_minus = feedforward(5, nh, act, layer, weights, biases, x)
+            L_minus = 0.5 * (y_pred_minus - y)**2
+            
+            # Central difference
+            grad[i,j] = (L_plus - L_minus) / (2*h)
+            
+            # Restore original weight
+            W1[i,j] = original
+
+    return grad
+
+
+grad_W1 = numeric_gradient_W1(feedforward, weights, biases, x, y=4)
+print(grad_W1)
+\end{Verbatim}
+
+\Needspace{14\baselineskip}
+\paragraph{Independent numerical answer --- first-layer finite differences.}
+Let $E_{ij}$ be a $5\times5$ matrix with a single one in position $(i,j)$ and zeros elsewhere. For each entry take
+\[
+ H_{ij}=\frac{L(W^1+hE_{ij})-L(W^1-hE_{ij})}{2h},\qquad h=10^{-4}.
+\]
+Holding the other parameters fixed gives $L_+\simeq6.842419257681077$ and $L_-\simeq6.842419256455256$ at $(1,1)$. The resulting $H$ is approximately
+\[
+10^{-6}\!\begin{pmatrix}
+6.129106 & -12.258208 & 18.387314 & -24.516416 & 30.645522\\
+-6.719096 & 13.438179 & -20.157271 & 26.876368 & -33.595460\\
+0 & 0 & 0 & 0 & 0\\
+0 & 0 & 0 & 0 & 0\\
+1.248353 & -2.496710 & 3.745066 & -4.993428 & 6.241772
+\end{pmatrix}.
+\]
+
+\begin{itemize}
+\item \textbf{Cost.} Two evaluations per entry require 50 forward passes. Restore the changed weight after each pair: otherwise the next derivative is evaluated at a different network.
+\item \textbf{Implementation qualification.} The supplied helper assumes five layers and reads \texttt{nh}, \texttt{act} and \texttt{layer} from the surrounding scope. A single output still has array shape \texttt{(1,)}; in NumPy versions that reject assigning a vector to a scalar entry, use this independent replacement:
+\end{itemize}
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={}]
+grad[i, j] = ((L_plus - L_minus) / (2*h)).item()
+\end{Verbatim}
+
+\Needspace{13\baselineskip}
+\paragraph{Part 5. Supplied solution --- store the forward values, then go backwards.}
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={}]
+def activation_derivative(x, type):
+    if type == "sigmoid":
+        s = 1 / (1 + np.exp(-x))
+        return s * (1 - s)
+    elif type == "ReLU":
+        return (x > 0).astype(float)
+    elif type == "tanh":
+        return 1 - np.tanh(x)**2
+    else:
+        raise ValueError("Unknown activation type.")
+    
+
+def backpropagation(nl, nh, act, layer, weights, biases, x, y):
+    # ---- FORWARD PASS (store z and a for each layer) ----
+    a = [None] * (nl + 1)
+    z = [None] * nl
+
+    a[0] = x
+
+    for l in range(nl):
+        z[l] = weights[l] @ a[l] + biases[l]
+        a[l+1] = activation(z[l], act[l])
+
+    # Loss = 0.5 * (a[L] - y)^2
+    # dL/da = a[L] - y
+    dL_da = a[-1] - y
+
+    # ---- BACKWARD PASS ----
+    grad_W = [None] * nl
+    grad_b = [None] * nl
+
+    # Start with output layer
+    delta = dL_da * activation_derivative(z[-1], act[-1])
+
+    for l in reversed(range(nl)):
+        grad_W[l] = np.outer(delta, a[l])   # (nh[l] x nh[l-1])
+        grad_b[l] = delta                   # (nh[l])
+
+        if l > 0:
+            # Propagate delta backward
+            delta = (weights[l].T @ delta) * activation_derivative(z[l-1], act[l-1])
+
+    return grad_W, grad_b
+\end{Verbatim}
+
+\Needspace{14\baselineskip}
+\textbf{Supplied application to the five layers.}
+
+\begingroup\setmonofont{DejaVu Sans Mono}
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={}]
+grad_W, grad_b = backpropagation(
+    nl=5,
+    nh=[5, 4, 3, 5, 1],
+    act=["ReLU", "sigmoid", "ReLU", "sigmoid", "ReLU"],
+    layer=["FC"] * 5,
+    weights=weights,
+    biases=biases,
+    x=x,
+    y=4
+)
+
+grad_W1 = grad_W[0]     # This is ∂L/∂W¹, a 5×5 matrix
+print("Backprop gradient W1:")
+print(grad_W1)
+\end{Verbatim}
+\endgroup
+
+\Needspace{13\baselineskip}
+\paragraph{Independent derivation and numerical answer --- backpropagation.}
+\begin{itemize}
+\item \textbf{Start at the output.} Define $\delta^\ell=\partial L/\partial z^\ell$ as a column vector. Then $\delta^5=(\hat y-y)(g^5)'(z^5)\simeq-3.699302436$. The output ReLU is active. Use $\sigma'(z)=\sigma(z)(1-\sigma(z))$ and the convention $\mathrm{ReLU}'(z)=\mathbf{1}\{z>0\}$, taking zero at the kink.
+\item \textbf{Pass the gradient back.} With $\odot$ denoting componentwise multiplication, for $\ell=4,3,2,1$ use
+\[
+ \delta^\ell=\bigl((W^{\ell+1})^\top\delta^{\ell+1}\bigr)\odot (g^\ell)'(z^\ell).
+\]
+Each $z_i^\ell=\sum_j W^\ell_{ij}a^{\ell-1}_j+b^\ell_i$ varies with its own weight at rate $a^{\ell-1}_j$ and with its own bias at rate 1. Thus, for every layer including the output,
+\[
+ \frac{\partial L}{\partial W^\ell}=\delta^\ell(a^{\ell-1})^\top,\qquad
+ \frac{\partial L}{\partial b^\ell}=\delta^\ell.
+\]
+\item \textbf{Read the rows.} Here $\delta^1\simeq10^{-5}(6.129104,-6.719091,0,0,1.248355)^\top$. The third and fourth pre-activations are negative, so their derivatives vanish. The first-layer gradient $\delta^1x^\top$ is approximately
+\end{itemize}
+\[
+10^{-6}\!\begin{pmatrix}
+6.129104 & -12.258209 & 18.387313 & -24.516418 & 30.645522\\
+-6.719091 & 13.438183 & -20.157274 & 26.876366 & -33.595457\\
+0 & 0 & 0 & 0 & 0\\
+0 & 0 & 0 & 0 & 0\\
+1.248355 & -2.496710 & 3.745065 & -4.993420 & 6.241775
+\end{pmatrix}.
+\]
+
+The largest absolute entrywise difference from $H$ is about $7.70\times10^{-12}$. One backward sweep shares the sensitivity of each neuron across all incoming weights. That is why a single pass yields all 25 entries, and indeed the other layers' derivatives as well.
+
+
+\subsection{Tutorial 8: tracing a small network by hand}
+
+\begin{itemize}
+\item \textbf{Our problem.} In this example $L=2$ counts hidden layers, $n_0=d=2$, $n_1=n_2=2$ and $n_o=1$. The input is $h^0=x$. The output layer is distinct from the hidden layers.
+\[
+\begin{aligned}
+ x&=\binom{1}{2},& W^1&=\begin{pmatrix}1&1\\1&-1\end{pmatrix},& b^1&=\binom{0}{0},\\
+ W^2&=\begin{pmatrix}1&-1\\1&1\end{pmatrix},& b^2&=\binom{0}{-4},& W^o&=\begin{pmatrix}2&1\end{pmatrix},\qquad b^o=0.
+\end{aligned}
+\]
+Both hidden layers use $g^1(z)=g^2(z)=\max(z,0)$ componentwise and $g^o(z)=z$. Take $y=4$ and, unless stated otherwise, \textbf{full squared loss} $L(y,\hat y)=(\hat y-y)^2$ with no factor $1/2$. Here $L(y,\hat y)$ denotes loss, not depth. Set the ReLU derivative to $\mathbf{1}\{z>0\}$, including zero at $z=0$.
+\item \textbf{Dimensions before values.} The width $n_\ell$ counts neurons in layer $\ell$. For $\ell=1,\ldots,L$,
+\[
+ \begin{aligned}
+ z^\ell&=W^\ell h^{\ell-1}+b^\ell, &h^\ell&=g^\ell(z^\ell),\\
+ z^o&=W^oh^L+b^o,&\hat y&=g^o(z^o).
+ \end{aligned}
+\]
+Thus $W^\ell\in\mathbb R^{n_\ell\times n_{\ell-1}}$, $b^\ell,z^\ell,h^\ell\in\mathbb R^{n_\ell}$ and $\hat y\in\mathbb R^{n_o}$. The input is a vector of features. Every trainable weight and bias counts as a parameter, but the activations are calculated, not estimated separately.
+\item \textbf{Parameter count.} Each neuron uses one weight per input plus one bias. Including the output layer gives
+\[
+ \sum_{\ell=1}^{L} n_\ell(n_{\ell-1}+1)+n_o(n_L+1),\qquad n_0=d.
+\]
+Here the counts are $6+6+3=15$.
+\end{itemize}
+
+\Needspace{18\baselineskip}
+\subsubsection{Poll: compatible dimensions}
+
+A fully connected feedforward network has input dimension $n_0=d=2$, two hidden layers of widths $n_1=n_2=2$, and a scalar output of dimension $n_o=1$. The layer equations are
+\[
+ \begin{aligned}
+ z^1&=W^1x+b^1,& h^1&=g^1(z^1),& z^2&=W^2h^1+b^2,& h^2&=g^2(z^2),\\
+ z^o&=W^oh^2+b^o,& \hat y&=g^o(z^o).
+ \end{aligned}
+\]
+Which option correctly gives the dimensions of the weight matrices, bias vectors, input, hidden representations and output?
+\begin{enumerate}[label=\Alph*.]
+\item $W^1,W^2\in\mathbb R^{2\times2}$; $W^o\in\mathbb R^{1\times2}$; $b^1,b^2\in\mathbb R^2$; $b^o\in\mathbb R$; $x,h^1,h^2\in\mathbb R^2$; $\hat y\in\mathbb R$.
+\item $W^1,W^2\in\mathbb R^{2\times2}$; $W^o\in\mathbb R^{2\times1}$; $b^1,b^2\in\mathbb R^2$; $b^o\in\mathbb R^2$; $\hat y\in\mathbb R^2$.
+\item $W^1\in\mathbb R^{2\times2}$; $W^2\in\mathbb R^{1\times2}$; $W^o\in\mathbb R^{1\times1}$; all three bias terms are scalars.
+\item $W^1,W^2,W^o\in\mathbb R^{2\times2}$; all bias vectors are in $\mathbb R^2$; $x\in\mathbb R^2$ and $\hat y\in\mathbb R^2$.
+\end{enumerate}
+\textbf{Independent practice answer: A.} Two hidden outputs require two rows each. The output takes two numbers to one, so it has one row and one bias. B transposes the output map; C narrows the second hidden layer; D gives two outputs.
+
+\Needspace{17\baselineskip}
+\subsubsection{Forward pass: what to keep}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.9\linewidth]{figures/089ea6083c3ca9d4fdf674f9c3721464ca38954b54cd8239dd2741f6982ca670.pdf}\par
+{\small\textit{The active paths for this input are in green. Grey units have zero activation.}\par}
+
+\end{minipage}\par\smallskip
+
+\begin{itemize}
+\item \textbf{Independent worked example.} Start with $h^0=x$, apply the affine map, then the activation. Store both $z^\ell$ and $h^\ell$ for reuse. Here $z^1=(3,-1)^\top$, so $h^1=(3,0)^\top$. Then $z^2=(3,3-4)^\top$ and $h^2=(3,0)^\top$. A neuron with $z^\ell_j\leq0$ is off for this input, not necessarily for the whole dataset.
+\item \textbf{Finish at the specified output.} The linear activation gives $\hat y=2(3)+1(0)=6$ and full squared loss $(6-4)^2=4$.
+\end{itemize}
+\Needspace{9\baselineskip}
+\paragraph{MCQ 1 --- What is the network's prediction?}
+
+For this question, use $x=1$, $W^1=2$, $W^o=3$, $b^1=b^o=0$, a ReLU hidden activation $g^1(z)=\max(z,0)$ and a linear output activation $g^o(z)=z$. Which value does the forward pass produce for $\hat y$?
+\par A. $\hat y=6$\qquad B. $\hat y=3$\qquad C. $\hat y=2$\qquad D. $\hat y=12$.
+\par\textbf{Independent practice answer: A.} The hidden value is $\max(2\cdot1,0)=2$, not the final answer. Multiplying by 3 gives 6; neither the output weight alone nor a second multiplication by 2 is required.
+
+\Needspace{10\baselineskip}
+\subsubsection{Weight-space symmetry and the backward pass}
+
+\begin{itemize}
+\item \textbf{Relabelling is not retraining.} Reorder the $n_\ell$ neurons of a hidden layer using a permutation matrix $P$. Permute the corresponding rows of $W^\ell$, entries of $b^\ell$ and columns of the next matrix (use $W^o$ at the last hidden layer):
+\[
+  W^\ell\mapsto PW^\ell,\qquad b^\ell\mapsto Pb^\ell,\qquad W^{\ell+1}\mapsto W^{\ell+1}P^\top.
+\]
+For identical componentwise activations, $h^\ell$ becomes $Ph^\ell$ and $P^\top P=I$ cancels the swap. There are $n_\ell!$ permutations, though coincident neurons need not give distinct parameter values. The function need not identify unique weights. No scaling or sign symmetry is needed.
+\item \textbf{Backpropagation computes derivatives; it does not update parameters.}
+  \begin{enumerate}
+  \item Store the forward pass. For the full square and a linear output, $\partial L/\partial z^o=\partial L/\partial\hat y=2(\hat y-y)$.
+  \item At each hidden layer form $\delta^\ell=(\partial L/\partial h^\ell)\odot(g^\ell)'(z^\ell)$. The derivative through the activation acts coordinate by coordinate.
+  \item The weight gradient is the outer product $\delta^\ell(h^{\ell-1})^\top$, the bias gradient is $\delta^\ell$, and $\partial L/\partial h^{\ell-1}=(W^\ell)^\top\delta^\ell$. Repeat towards the input.
+  \end{enumerate}
+\item \textbf{Independent check on the two-hidden-layer example.} The output sensitivity is 4. Multiplying by $(W^o)^\top$ gives $(8,4)^\top$, which the ReLU mask changes to $\delta^2=(8,0)^\top$. The next transpose gives $(8,-8)^\top$, so $\delta^1=(8,0)^\top$. Consequently
+\[
+ \frac{\partial L}{\partial W^o}=(12,0),\quad
+ \frac{\partial L}{\partial W^2}=\begin{pmatrix}24&0\\0&0\end{pmatrix},\quad
+ \frac{\partial L}{\partial W^1}=\begin{pmatrix}8&16\\0&0\end{pmatrix}.
+\]
+The three bias gradients are the corresponding sensitivities. A zero hidden output removes an outgoing weight's contribution to this example's gradient.
+\end{itemize}
+
+\Needspace{13\baselineskip}
+\subsubsection{Full-batch versus mini-batch gradient descent}
+
+For parameters $\theta$, learning rate $\alpha>0$, per-observation loss $L_i$ and mini-batch $\mathcal B$ of size $B$, the update is
+\[
+ \theta\leftarrow\theta-\alpha\frac{1}{B}\sum_{i\in\mathcal B}\nabla_\theta L_i.
+\]
+\begin{itemize}
+\item \textbf{Full-batch GD} uses every training observation. Each update usually costs more, but for a fixed dataset and deterministic model the gradient has no batch-sampling noise. The path follows the full objective.
+\item \textbf{SGD} uses one observation when $B=1$; mini-batch SGD averages a subset. More frequent, cheaper updates can move the parameters quickly, but the direction fluctuates across batches.
+\item \textbf{Step size.} Too small a rate slows progress; too large a rate can destabilise either method. Batch noise also matters when choosing the learning rate.
+\end{itemize}
+\Needspace{10\baselineskip}
+\paragraph{MCQ 2 --- What are the weights after one SGD step?}
+
+For this question, the initial weights are $W^1=2$ and $W^o=3$. The gradients are $\partial L/\partial W^1=-12$ and $\partial L/\partial W^o=-8$, and the learning rate is $\alpha=0.01$. Use $W_{\rm new}=W_{\rm old}-\alpha(\partial L/\partial W)$. Which ordered pair $(W^1_{\rm new},W^o_{\rm new})$ is obtained?
+\par A. $(2.12,\ 3.08)$\quad B. $(1.88,\ 2.92)$\quad C. $(2.12,\ 2.92)$\quad D. $(1.88,\ 3.08)$
+\par\textbf{Independent practice answer: A.} Subtracting two negative gradients raises both weights: $2-0.01(-12)=2.12$, $3-0.01(-8)=3.08$. B decreases both, while C and D decrease one. Use the gradients specified here. Recomputing them at the scalar example's prediction of 6 with $y=4$ and the full square would instead give $+12,+8$.
+
+\subsection{Tutorial 8: completing the NumPy code}
+
+
+\Needspace{16\baselineskip}
+\paragraph{Sigmoid branch}
+
+In the PS7 solution, the activation helper receives a NumPy vector \texttt{x} and the string \texttt{type}. For the sigmoid branch, the required elementwise activation is $\sigma(x)=1/(1+e^{-x})$. Complete the return statement:
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={}]
+if type == "sigmoid":
+    return ______
+
+A. 1 / (1 + np.exp(-x))
+B. 1 / (1 + np.exp(x))
+C. np.exp(-x) / (1 + np.exp(-x))**2
+D. np.maximum(0, x)
+\end{Verbatim}
+Your answer: A $\square$\quad B $\square$\quad C $\square$\quad D $\square$\par
+\textbf{Independent practice answer: A.} The negative sign in the exponent makes sigmoid increasing. B evaluates $\sigma(-x)$, C is $\sigma'(x)$ and D is ReLU.
+
+\Needspace{16\baselineskip}
+\paragraph{Componentwise ReLU}
+
+The same activation helper must apply ReLU componentwise to a NumPy vector \texttt{x}. The lecture defines $g(z)=\max(z,0)$. Complete the return statement:
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={}]
+elif type == "ReLU":
+    return ______
+
+A. np.minimum(0, x)
+B. np.maximum(0, x)
+C. (x > 0).astype(float)
+D. np.max(x, axis=0)
+\end{Verbatim}
+\textbf{Independent practice answer: B.} For $(-2,0,3)$ the answer is $(0,0,3)$. A keeps the negative side, C gives the derivative mask $(0,0,1)$ and D returns the scalar 3.
+
+\Needspace{16\baselineskip}
+\paragraph{Affine transformation}
+
+In the PS7 feedforward function, the current activation vector is \texttt{a}. For a fully connected layer $\ell$, the weight matrix has shape $(n_\ell,n_{\ell-1})$ and the bias vector has shape $(n_\ell,)$. The pre-activation is $z^\ell=W^\ell a+b^\ell$. Complete the line:
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={}]
+if layer[l] == "FC":
+    z = ______
+
+A. weights[l] @ a + biases[l]
+B. weights[l].T @ a + biases[l]
+C. weights[l] @ (a + biases[l])
+D. weights[l] + a + biases[l]
+\end{Verbatim}
+\textbf{Independent practice answer: A.} The matrix first maps the input to the correct output length. B reverses the dimensions; C moves an output bias into input space and would multiply it by the weights. D adds instead of taking dot products. A square layer can conceal these mistakes.
+
+\Needspace{16\baselineskip}
+\paragraph{Activation after the affine map}
+
+Immediately after a fully connected layer computes its pre-activation vector \texttt{z}, the PS7 feedforward function must apply the activation function whose name is stored in \texttt{act[l]}. Complete the line:
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={}]
+z = weights[l] @ a + biases[l]
+a = ______
+
+A. activation(z, act[l-1])
+B. activation_derivative(z, act[l])
+C. activation(z, act[l])
+D. activation(a, act[l])
+\end{Verbatim}
+\textbf{Independent practice answer: C.} Use this layer's function on its newly computed input. A uses the preceding index (the last entry if \texttt{l=0}), B returns a slope, and D skips the affine map.
+
+\Needspace{16\baselineskip}
+\paragraph{Initialising the gradient}
+
+In the PS7 numerical-gradient function, \texttt{W1 = weights[0]} is the first-layer weight matrix. The gradient matrix must have exactly the same shape as \texttt{W1}, with every entry initially equal to zero. Complete the line:
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={}]
+W1 = weights[0]
+grad = ______
+
+A. np.zeros_like(W1)
+B. np.zeros(W1.shape[1])
+C. np.ones_like(W1)
+D. np.zeros_like(weights[1])
+\end{Verbatim}
+\textbf{Independent practice answer: A.} This matches both axes and the floating-point type. B creates a vector; C fills with ones; D matches the second layer, $4\times5$ instead of $5\times5$.
+
+\Needspace{16\baselineskip}
+\paragraph{Central difference}
+
+For one entry $W^1_{ij}$, the PS7 code evaluates $L_+=L(W^1_{ij}+h)$ and $L_-=L(W^1_{ij}-h)$, keeping all other parameters fixed. The central-difference approximation is required. Complete the gradient assignment:
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={}]
+L_plus = ...
+L_minus = ...
+grad[i, j] = ______
+
+A. (L_plus + L_minus) / (2*h)
+B. (L_plus - L_minus) / (2*h)
+C. (L_plus - L_minus) / h
+D. (L_minus - L_plus) / (2*h)
+\end{Verbatim}
+\textbf{Independent practice answer: B.} The endpoints are $2h$ apart. A adds the levels, C doubles the slope and D reverses its sign. This is the mathematical expression; use a scalar loss or extract its single element for scalar array assignment.
+
+\Needspace{16\baselineskip}
+\paragraph{Restoring the weight}
+
+The numerical-gradient routine temporarily changes one entry of \texttt{W1} to \texttt{original + h} and then to \texttt{original - h}. After calculating the central difference for this entry, the code must restore the parameter before moving to the next matrix entry. Complete the restoration line:
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={}]
+# Restore original weight
+W1[i, j] = ______
+
+A. original
+B. original + h
+C. original - h
+D. W1[i, j] + original
+\end{Verbatim}
+\textbf{Independent practice answer: A.} The array is shared with the network. B and C leave a perturbation in place; D produces twice the old value minus $h$, not the old value in general.
+
+\Needspace{16\baselineskip}
+\paragraph{ReLU derivative}
+
+The PS7 activation-derivative helper uses the lecture convention $g'(z)=\mathbf{1}\{z>0\}$, with derivative zero at $z=0$. For a NumPy vector \texttt{x}, complete the ReLU derivative branch:
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={}]
+elif type == "ReLU":
+    return ______
+
+A. np.maximum(0, x)
+B. (x >= 0).astype(float)
+C. (x > 0).astype(float)
+D. (x < 0).astype(float)
+\end{Verbatim}
+\textbf{Independent practice answer: C.} The strict inequality excludes zero. A is the value rather than its derivative; B assigns one at the kink; D activates on the wrong side. The derivative at zero is a convention because the ordinary two-sided derivative does not exist there.
+
+\Needspace{16\baselineskip}
+\paragraph{Derivative at the output}
+
+In the PS7 backpropagation function, the loss is explicitly defined as $L=\tfrac12(a[-1]-y)^2$, where \texttt{a[-1]} is the scalar prediction and \texttt{y} is the target. Therefore $\partial L/\partial a[-1]$ is required. Complete the line:
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={}]
+# Loss = 0.5 * (a[-1] - y)**2
+# dL/da = ...
+dL_da = ______
+
+A. a[-1] - y
+B. 2 * (a[-1] - y)
+C. y - a[-1]
+D. 0.5 * (a[-1] - y)
+\end{Verbatim}
+\textbf{Independent practice answer: A.} The power rule cancels the half. B would fit the full square, C reverses the sign and D omits the factor of two from differentiating the square.
+
+\Needspace{27\baselineskip}
+\paragraph{The three operations in a backward step}
+
+In the PS7 backward loop, \texttt{delta} is $\partial L/\partial z^\ell$, \texttt{a[l]} is the activation entering layer $\ell$, and the layer is fully connected. The code must (i) form the weight gradient, (ii) form the bias gradient, and (iii) propagate the gradient to the previous layer when $l>0$. Which three-line block is correct?
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={}]
+A. grad_W[l] = np.outer(delta, a[l-1])
+   grad_b[l] = activation_derivative(z[l], act[l])
+   delta = weights[l].T @ delta
+
+B. grad_W[l] = np.outer(a[l], delta)
+   grad_b[l] = delta
+   delta = (weights[l] @ delta) * activation_derivative(z[l-1], act[l-1])
+
+C. grad_W[l] = delta * a[l]
+   grad_b[l] = delta
+   delta = (weights[l-1].T @ delta) * activation_derivative(z[l], act[l])
+D. grad_W[l] = np.outer(delta, a[l])
+   grad_b[l] = delta
+   delta = (weights[l].T @ delta) * activation_derivative(z[l-1],
+   act[l-1])
+\end{Verbatim}
+\textbf{Independent practice answer: D.} Apply the last line only under \texttt{if l > 0}. The gradient needs one row per current unit and one column per incoming activation. A uses the wrong stored activation, replaces the bias derivative and misses the previous slope. B reverses the outer product and omits the transpose. C uses an elementwise product, the preceding weight matrix and the current rather than the preceding slope.
+
+\subsection{PyTorch reference: training a FashionMNIST classifier}
+\textbf{Supplied companion code, not a solution to the five-layer exercise.} Here one observation is a grey-scale clothing image and the objective is to classify it into one of ten categories. The code below is a reference listing; its accuracy comments are examples, not new measurements.
+
+
+\Needspace{13\baselineskip}
+\subsubsection{Environment, tensors and differentiation}
+\textbf{Supplied environment file.} The versions in the comment describe the example environment; the requirements themselves are not pinned.
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={}]
+# Libraries for cheatsheet.py, tested with Python 3.12, torch 2.15 and torchvision 0.29.
+# Create a virtual environment .venv in this folder and install them (no activation needed):
+#   Windows:      py -m venv .venv
+#                 .venv\Scripts\python -m pip install -r requirements.txt
+#   macOS/Linux:  python3 -m venv .venv
+#                 .venv/bin/python -m pip install -r requirements.txt
+# Then choose .venv as the Python interpreter in your editor (VS Code: "Python: Select Interpreter").
+torch
+torchvision
+numpy
+ipykernel  # lets VS Code run the # %% cells
+\end{Verbatim}
+
+\Needspace{9\baselineskip}
+\textbf{Supplied setup and tensor examples.}
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={}]
+"""
+PyTorch cheatsheet: train a neural network on FashionMNIST
+Based on the PyTorch quickstart: https://docs.pytorch.org/tutorials/beginner/basics/quickstart_tutorial.html
+Install: pip install -r requirements.txt (that file also shows how to set up a virtual environment)
+Run it cell by cell (the # %% markers, in VS Code, Spyder or PyCharm), line by line, or all at once.
+"""
+
+# %% Setup
+import numpy as np
+import torch
+from torch import nn
+from torch.utils.data import DataLoader, TensorDataset
+from torchvision import datasets
+from torchvision.transforms import v2
+
+torch.manual_seed(0)                                # same random numbers in every run
+device = torch.accelerator.current_accelerator().type if torch.accelerator.is_available() else "cpu"
+print("Using", device)                              # "cuda" (NVIDIA GPU), "mps" (Apple GPU) or "cpu"
+
+# %% Tensors: numpy arrays that can run on a GPU and compute gradients
+a = torch.tensor([[1.0, 2.0], [3.0, 4.0]])
+a.shape, a.dtype                                    # torch.Size([2, 2]), torch.float32 (numpy: float64)
+torch.zeros(2, 3), torch.ones(2, 3), torch.rand(2, 3), torch.arange(5)
+a @ a, a * a, a.T, a.sum(dim=0)                     # as in numpy, but dim= instead of axis=
+torch.from_numpy(np.ones(3)), a.numpy()             # numpy -> torch, torch -> numpy (GPU: a.cpu().numpy())
+a.sum().item()                                      # 1-element tensor -> Python number
+a = a.to(device)                                    # move to the GPU (if any): .to() returns the moved tensor
+\end{Verbatim}
+
+\begin{itemize}
+\item \textbf{Independent check.} For the displayed matrix $a$, \texttt{@} takes row-by-column products, while \texttt{*} multiplies corresponding entries:
+\[
+ a\,a=\begin{pmatrix}7&10\\15&22\end{pmatrix},\qquad
+ a\odot a=\begin{pmatrix}1&4\\9&16\end{pmatrix},\qquad
+ \texttt{a.sum(dim=0)}=(4,6).
+\]
+\item \textbf{Device and shape.} Keep inputs and parameters on the same device. Use \texttt{.item()} for a single number; for a tensor tracked by autograd, use \texttt{.detach().cpu().numpy()} before reporting an array.
+\end{itemize}
+\Needspace{14\baselineskip}
+\textbf{Supplied scalar gradient example.}
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={}]
+# %% Autograd: .backward() computes gradients and ADDS them to .grad
+w = torch.tensor(2.0, requires_grad=True)           # requires_grad: record all operations on w
+L = (w - 5) ** 2                                    # forward pass
+L.backward()                                        # backward pass: dL/dw = 2(w - 5) = -6
+print(w.grad)                                       # tensor(-6.)
+((w - 5) ** 2).backward()                           # a second backward pass ...
+print(w.grad)                                       # tensor(-12.) ... is ADDED to the first gradient!
+w.grad.zero_()                                      # reset to 0 (optimizer.zero_grad() does this for all weights)
+\end{Verbatim}
+
+For $L(w)=(w-5)^2$, $L'(2)=-6$. Recomputing the loss and differentiating again adds another $-6$ to the same stored gradient, giving $-12$ without changing $w$. Reset before starting a new independent update.
+
+\Needspace{10\baselineskip}
+\subsubsection{From a loader to ten scores}
+\textbf{Supplied dataset and loader alternatives.}
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={}]
+# %% Data: 28x28 grey-scale images of clothes in 10 classes (the first run downloads 30 MB into ./data)
+# A DataLoader cuts a dataset into mini-batches. Two kinds of dataset (both work with train() and test()):
+# (a) A Dataset returns one example at a time, read and converted when needed. The standard route, and the
+#     one to use for data that is too big for memory, stored as files, or transformed example by example.
+to_tensor = v2.Compose([v2.ToImage(), v2.ToDtype(torch.float32, scale=True)])  # image -> tensor in [0, 1]
+training_data = datasets.FashionMNIST(root="data", train=True, download=True, transform=to_tensor)  # 60,000
+test_data = datasets.FashionMNIST(root="data", train=False, download=True, transform=to_tensor)     # 10,000
+classes = ["T-shirt/top", "Trouser", "Pullover", "Dress", "Coat",
+           "Sandal", "Shirt", "Sneaker", "Bag", "Ankle boot"]
+
+batch_size = 64
+train_dataloader = DataLoader(training_data, batch_size=batch_size, shuffle=True)  # reshuffled every epoch
+test_dataloader = DataLoader(test_data, batch_size=batch_size)
+X, y = next(iter(train_dataloader))                 # one mini-batch
+print(X.shape, y.shape)                             # [64, 1, 28, 28] = [N, channels, height, width], [64]
+
+# (b) A TensorDataset pairs X[i] with y[i] for data that is already in memory as tensors (e.g. your own
+#     numpy/pandas data): simpler and usually faster. Here: all 60,000 training images at once.
+#     From numpy, convert with torch.from_numpy(X_np).float() and torch.from_numpy(y_np).long(): layers need
+#     float32 (numpy gives float64) and nn.CrossEntropyLoss needs int64 labels.
+X_all, y_all = training_data.data / 255, training_data.targets   # [60000, 28, 28] in [0, 1] and [60000]
+tensor_dataloader = DataLoader(TensorDataset(X_all, y_all), batch_size=batch_size, shuffle=True)
+\end{Verbatim}
+
+\begin{itemize}
+\item \textbf{One example at a time.} The first loader uses a transform to produce floating-point pixels in $[0,1]$ and an explicit channel dimension. Shuffling the training set changes the batches each epoch.
+\item \textbf{Data already in memory.} The tensor route pairs matching first indices. Its images lack the singleton channel axis but both routes flatten to 784 features per observation. Class-index labels are integers, not probability vectors.
+\end{itemize}
+\Needspace{10\baselineskip}
+\textbf{Supplied model and loss choices.}
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={}]
+# %% Model: 784 inputs -> 512 ReLU -> 512 ReLU -> 10 outputs
+class NeuralNetwork(nn.Module):
+    def __init__(self, softmax_output=False):
+        super().__init__()
+        self.flatten = nn.Flatten()                 # [N, 1, 28, 28] -> [N, 784]
+        self.linear_relu_stack = nn.Sequential(
+            nn.Linear(28 * 28, 512), nn.ReLU(),     # hidden layer 1: h1 = ReLU(W1 x + b1)
+            nn.Linear(512, 512), nn.ReLU(),         # hidden layer 2: h2 = ReLU(W2 h1 + b2)
+            nn.Linear(512, 10),                     # z^o = W^o h2 + b^o, one entry per class
+            nn.LogSoftmax(dim=1) if softmax_output else nn.Identity(),  # output activation g^o
+        )
+
+    def forward(self, x):                           # the forward pass, run by model(x)
+        return self.linear_relu_stack(self.flatten(x))
+
+# %% Output layer and loss: always choose them together
+# y            output layer         model returns   loss
+# K classes    linear               z^o             nn.CrossEntropyLoss()  (applies the softmax itself)
+# K classes    softmax, in logs     log(y_hat)      nn.NLLLoss()
+# binary       linear, 1 unit       z^o             nn.BCEWithLogitsLoss() (applies the sigmoid itself)
+# real number  linear, 1 unit       y_hat           nn.MSELoss()
+# Both K-class rows give the same model. Use log-softmax, not log(nn.Softmax(dim=1)): log(0) = -inf if a
+# probability rounds to 0. Never use nn.Softmax with nn.CrossEntropyLoss (that applies the softmax twice).
+softmax_output = False                              # <- switch: True = softmax, False = linear output layer
+model = NeuralNetwork(softmax_output).to(device)    # .to(device): move all weights and biases to the GPU/CPU
+loss_fn = nn.NLLLoss() if softmax_output else nn.CrossEntropyLoss()
+print(model)
+print(sum(p.numel() for p in model.parameters()))   # number of parameters: 669,706
+\end{Verbatim}
+
+\begin{itemize}
+\item \textbf{Independent parameter check.} Including a bias per neuron gives $512(784+1)+512(512+1)+10(512+1)=669{,}706$. Flattening and activations do not add parameters.
+\item \textbf{Logits} are raw class scores $z_k$. Cross-entropy with correct class $y$ is $-z_y+\log\sum_k e^{z_k}$. This is precisely the negative log-probability of $y$ after log-softmax. Use logits with \texttt{CrossEntropyLoss} or log-probabilities with \texttt{NLLLoss}, not probabilities as if they were raw scores.
+\end{itemize}
+
+\Needspace{10\baselineskip}
+\subsubsection{When to update and when to evaluate}
+\textbf{Supplied training loop.}
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={}]
+# %% Training: forward pass -> loss -> backward pass -> update -> reset the gradients
+# Since .backward() ADDS to W.grad, we decide how often to update and reset:
+#   accum_steps=1: update and reset after every mini-batch = mini-batch SGD (the standard)
+#   accum_steps=4: accumulate the gradients of 4 mini-batches = SGD with batch size 4 * 64
+#   accum_steps=len(train_dataloader): accumulate over all data = gradient descent, 1 update per epoch
+# Computing the loss on all data at once, loss_fn(model(X_all), y_all), is also gradient descent:
+# torch.optim.SGD is only stochastic if you feed it mini-batches (train_dataloader or tensor_dataloader).
+optimizer = torch.optim.SGD(model.parameters(), lr=0.01)   # update rule W <- W - lr * W.grad
+
+def train(dataloader, model, loss_fn, optimizer, accum_steps=1):
+    model.train()                                   # training mode (matters for dropout)
+    for batch, (X, y) in enumerate(dataloader):
+        X, y = X.to(device), y.to(device)           # data and model must be on the same device
+        loss = loss_fn(model(X), y)                 # forward pass: average loss over the mini-batch
+        (loss / accum_steps).backward()             # backward pass: ADDS the gradients to W.grad
+        if (batch + 1) % accum_steps == 0 or batch + 1 == len(dataloader):
+            optimizer.step()                        # update all weights and biases using W.grad
+            optimizer.zero_grad()                   # reset W.grad, otherwise the gradients keep adding up
+        if batch % 100 == 0:
+            print(f"batch {batch:3d}/{len(dataloader)}: loss {loss.item():.4f}")
+\end{Verbatim}
+
+\begin{itemize}
+\item \textbf{What accumulates?} Calling \texttt{backward()} adds a gradient; \texttt{step()} changes parameters. Dividing each batch mean by $m$ and taking one step after $m$ equally sized batches produces the mean of those gradients at a common parameter value. It is not $m$ successive updates.
+\item \textbf{Independent qualification: an incomplete group.} The $60{,}000$ images make 937 batches of 64 and a last batch of 32. With \texttt{accum\_steps=4} the last group contains two batches, yet the code still divides both means by four. With a full epoch of accumulation, equal weighting of batch means overweights the 32-image batch per observation.
+  \begin{itemize}
+  \item To obtain an exact per-image mean, accumulate each mean loss multiplied by its batch size. Divide the accumulated gradients by the actual number of images in that group before stepping. Clear the gradients at the start and after each update.
+  \end{itemize}
+\end{itemize}
+\Needspace{10\baselineskip}
+\textbf{Supplied testing and epoch loop.}
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={}]
+def test(dataloader, model, loss_fn):
+    model.eval()                                    # evaluation mode (matters for dropout)
+    loss, correct = 0, 0
+    with torch.no_grad():                           # no gradients needed: faster
+        for X, y in dataloader:
+            X, y = X.to(device), y.to(device)
+            out = model(X)
+            loss += loss_fn(out, y).item() * len(y)
+            correct += (out.argmax(dim=1) == y).sum().item()   # predicted class = largest output
+    n = len(dataloader.dataset)
+    print(f"test accuracy {100 * correct / n:.1f}%, test loss {loss / n:.4f}")
+
+epochs = 10                                         # about 84% test accuracy; if you have time, try 30 (87%)
+for t in range(epochs):                             # 1 epoch = 1 pass through the training data
+    print(f"Epoch {t + 1}")
+    train(train_dataloader, model, loss_fn, optimizer)   # try accum_steps=4
+    test(test_dataloader, model, loss_fn)
+\end{Verbatim}
+
+The test calculation multiplies each mean loss by the number of labels in that batch before dividing by the total. This gives the small final batch its proper weight. \texttt{eval()} changes the behaviour of layers such as dropout; \texttt{no\_grad()} separately disables gradient recording. For model selection, use a validation split and keep final test performance separate.
+
+\Needspace{13\baselineskip}
+\textbf{Supplied save, reload, prediction and optional components.}
+
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true,breaksymbolleft={}]
+# %% Save and load the trained weights and biases
+torch.save(model.state_dict(), "model.pth")
+model = NeuralNetwork(softmax_output).to(device)    # new model with random weights ...
+model.load_state_dict(torch.load("model.pth", weights_only=True))   # ... replaced by the saved ones
+
+# %% Predict
+model.eval()
+x, y = test_data[0]                                 # first test image, shape [1, 28, 28], and its label
+with torch.no_grad():
+    out = model(x.unsqueeze(0).to(device))          # models expect a batch: shape [1, 1, 28, 28]
+y_hat = out.exp() if softmax_output else out.softmax(dim=1)   # predicted probabilities (sum to 1)
+print(f"predicted: {classes[y_hat.argmax()]}, actual: {classes[y]}")
+
+# %% More building blocks
+nn.Dropout(p=0.2)                                   # dropout layer, e.g. after each nn.ReLU()
+nn.Sigmoid(), nn.Tanh()                             # other activation functions
+torch.optim.SGD(model.parameters(), lr=1e-3, momentum=0.9, weight_decay=1e-4)  # momentum, L2 penalty
+torch.optim.Adam(model.parameters(), lr=1e-3)       # Adam: SGD with adaptive step sizes
+\end{Verbatim}
+
+\begin{itemize}
+\item \textbf{Reconstruct the same model} before loading its parameter dictionary. For one image add a leading batch dimension. Exponentiate log-probabilities, or apply softmax once to logits. Either way the largest class score picks the predicted label.
+\item \textbf{Optional changes.} Dropout randomly masks activations during training. Momentum incorporates earlier gradients; weight decay penalises large weights. Adam uses running estimates of first and second gradient moments to adapt updates. Merely constructing these objects does not change the preceding trained model.
+\end{itemize}
+\end{document}

@@ -1,0 +1,391 @@
+\clearpage
+\section{Lecture 6: Post-selection inference and double machine learning (9 November 2026)}
+
+\label{lecture:6}
+
+\subsection{Why choosing the model changes inference}
+\begin{itemize}
+\item \textbf{Identification, estimation and inference answer different questions.}
+  \begin{itemize}
+  \item Identification: if the population distribution were known, what would we predict? Under squared loss it is the conditional mean; under zero--one loss it is a most probable class given the features.
+  \item Estimation: how do we learn from a finite sample? Choosing a model, regularising, tuning and optimising are part of this step.
+  \item Inference: how much would the estimate vary if we repeated the experiment? If we chose the regressors using the data, repeating the experiment also means repeating the choice. Treating the chosen model as fixed can give misleading confidence intervals, just as reporting the lowest validation error after tuning can give an optimistic estimate of test error.
+  \end{itemize}
+\item \textbf{Schooling and earnings.} A policy might change years of schooling $D$. We want the effect on earnings $Y$ of changing $D$, holding other things fixed. An underlying aptitude $X$ might affect both education and earnings. It matters for the comparison even if its own coefficient is not the policy question.
+  \begin{itemize}
+  \item The effect of interest is the \emph{target}. A quantity needed to estimate it, but not itself the target, is a \emph{nuisance parameter}. A nuisance function can depend on many controls: for binary treatment the propensity score is $x\mapsto\mathbb P(D=1\mid X=x)$.
+  \item Double machine learning (DML) addresses errors from learning these functions. It cannot establish that all relevant confounders were observed or that a regression coefficient has a causal interpretation. Those are identification questions.
+  \end{itemize}
+\end{itemize}
+\sourceinfo{Lecture 6, 9 November 2026. Both dated recordings concern inference after the midterm. Physical pages refer to the solution deck; the question deck has the same pagination. A denotes the unsuffixed captions, B the file marked (1). Pages 1--4, 22; A lines 25--80, 231--260; B lines 21--126.}
+
+\subsection{Normal distributions and the central limit theorem}
+\begin{itemize}
+\item \textbf{Standardisation.} A standard normal variable $Z\in\mathbb R$ has density $\phi$ and cumulative distribution function (CDF) $\Phi$:
+\[
+  \phi(z)=\frac{1}{\sqrt{2\pi}}\exp\!\left(-\frac{z^2}{2}\right),\qquad
+  \Phi(t)=\mathbb P(Z\le t)=\int_{-\infty}^{t}\phi(z)\,dz.
+\]
+For $\mu\in\mathbb R$, $\sigma\ge0$, write $X=\mu+\sigma Z\sim N(\mu,\sigma^2)$. The second argument is the \emph{variance}. For $\sigma>0$, $\mathbb P(X\le t)=\Phi((t-\mu)/\sigma)$. If $\sigma=0$, $X=\mu$ with probability one: a degenerate distribution (point mass), not a bell curve with an ordinary density.
+\end{itemize}
+\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.49\linewidth]{figures/e56b14eee7bac9f79b717cd734637fce9db09620c51e71f5ed386ca2e095b81e.pdf}\hfill
+\includegraphics[width=.49\linewidth]{figures/df761a6c4f03737420d5f15f27b2f592610a692fcc93802984326cc5b4314bc1.pdf}\par
+\small Density on the left; accumulated probability on the right.
+\sourceinfo{Lecture 6, pp. 9--10. The right graph's broadest curve is yellow, despite the key; it corresponds to variance 5.}
+\end{minipage}
+\begin{itemize}
+\item \textbf{Read the graphs together.} For each threshold $t$ the area under the density to its left is the height of the CDF at $t$. The normal density peaks at its mean, where the CDF crosses $1/2$. The green curve has mean $-2$ and variance $0.5$. At mean zero, increasing the variance from $0.2$ to $1$ to $5$ spreads out the same unit area, lowering the peak and flattening the CDF near zero.
+\item \textbf{Multivariate normal.} $X\in\mathbb R^d$ is normal with mean $\mu\in\mathbb R^d$ and symmetric positive semidefinite covariance $\Sigma\in\mathbb R^{d\times d}$ if, for \emph{every} fixed $v\in\mathbb R^d$,
+\[
+  v^\top X=\sum_{j=1}^d v_jX_j\sim N(v^\top\mu,\,v^\top\Sigma v).
+\]
+This includes zero-variance combinations. Choosing a unit coordinate vector extracts one coefficient; e.g.\ $v=(0,1,1)^\top$ instead extracts the sum of the last two of three, with variance $\Sigma_{22}+2\Sigma_{23}+\Sigma_{33}$.
+\item \textbf{Central limit theorem (CLT).} Let $X_1,\ldots,X_n$ be i.i.d.\ with common expectation $\mu$ and $0<\sigma^2=\operatorname{Var}(X_i)<\infty$. As $n\to\infty$,
+\[
+ T_n=\sqrt n\left(\frac{n^{-1}\sum_{i=1}^n X_i-\mu}{\sigma}\right)
+ =\frac{1}{\sqrt n}\sum_{i=1}^n\frac{X_i-\mu}{\sigma}
+ \xrightarrow{d}N(0,1).
+\]
+  \begin{itemize}
+  \item Convergence in distribution here means $\mathbb P(T_n\le t)\to\Phi(t)$ for every $t\in\mathbb R$. The observations themselves need not be normal.
+  \item The law of large numbers says $\bar X_n-\mu$ shrinks towards zero. Its standard deviation is $\sigma/\sqrt n$. Multiplying by $\sqrt n$ keeps the fluctuations visible instead of giving a point mass at zero. Dividing by $\sigma$ makes the variance one.
+  \end{itemize}
+\end{itemize}
+\sourceinfo{Lecture 6, pp. 7--10; A lines 81--120, 651--669; B lines 127--250, 370--410.}
+
+\subsubsection{Practice: Central Limit Theorem}
+\textbf{Question.} Consider a sequence of i.i.d.\ random variables $(X_i)$ distributed according to $U[0,1]$.
+\begin{enumerate}
+\item What is the expectation $\mu$?
+\item What is the variance $\sigma^2$?
+\item What is $\displaystyle\lim_{n\to\infty}\mathbb P\!\left[\frac{1}{\sqrt n}\sum_{i=1}^n(X_i-\mu)\le0.1\right]$?
+\end{enumerate}
+\textbf{Supplied written answer.}
+\begin{enumerate}
+\item The density is one on the unit interval, so $\mu=\int_0^1 x\,dx=1/2$.
+\item $\sigma^2=\mathbb E[X_i^2]-\mu^2=\int_0^1 x^2\,dx-1/4=1/3-1/4=1/12$. The squared mean is the quantity \emph{subtracted}, not the variance.
+\item Divide both sides of the inequality by $\sigma=1/\sqrt{12}>0$, so the direction stays the same:
+\[
+\begin{aligned}
+\mathbb P\!\left[\frac1{\sqrt n}\sum_{i=1}^n(X_i-\mu)\le0.1\right]
+ &=\mathbb P\!\left[\frac1{\sqrt n}\sum_{i=1}^n\frac{X_i-\mu}{\sigma}\le\frac{0.1}{\sigma}\right]\\
+ &\longrightarrow\Phi(0.1\sqrt{12})\approx\Phi(0.35)\approx0.64.
+\end{aligned}
+\]
+\end{enumerate}
+\sourceinfo{Lecture 6, pp. 12--13; A lines 121--160; B lines 251--316.}
+
+\subsection{Inference for ordinary least squares}
+\begin{itemize}
+\item \textbf{Setup.} For $i=1,\ldots,n$ let $(y_i,x_i,u_i)$ be i.i.d.\ across observations, $x_i\in\mathbb R^p$, $y_i=x_i^\top\beta+u_i$. Assume $x_i$ and $u_i$ are uncorrelated, $\mathbb E[u_i]=0$, and $\mathbb E[u_i^2\mid x_i]=\sigma^2$ (constant conditional second moment; with zero conditional mean this is homoskedasticity). Let $X\in\mathbb R^{n\times p}$ have rows $x_i^\top$, $Q_n=X^\top X/n$ and $Q=\mathbb E[x_ix_i^\top]$. Assume finite second moments and nonsingular $Q$; use a full-rank design for the sample inverse.
+\item \textbf{Large-sample result.} For fixed $p$,
+\[
+\begin{aligned}
+\sqrt n(\widehat\beta_{\rm OLS}-\beta)
+ &=Q_n^{-1}\frac1{\sqrt n}\sum_{i=1}^n x_iu_i
+ \xrightarrow{d}N\!\left(0,\sigma^2\mathbb E[x_ix_i^\top]^{-1}\right).
+\end{aligned}
+\]
+  \begin{itemize}
+  \item \emph{Why this works.} Substitute $y=X\beta+u$ in $(X^\top X)^{-1}X^\top y$. The sum has mean zero since $\mathbb E[x_iu_i]=0$; each summand has covariance $\mathbb E[x_ix_i^\top\mathbb E(u_i^2\mid x_i)]=\sigma^2Q$ by the Law of Iterated Expectations.
+  \item The CLT applies to each linear combination of the sum. Since $Q_n\to Q$ in probability, the limiting covariance is $Q^{-1}(\sigma^2Q)Q^{-1}=\sigma^2Q^{-1}$. Thus both noise and the geometry of the regressors determine precision.
+  \end{itemize}
+\item \textbf{Exact conditional result.} If also $u_i\mid x_i\sim N(0,\sigma^2)$, then, even for finite $n$,
+\[
+ \sqrt n(\widehat\beta_{\rm OLS}-\beta)\mid X\sim N\!\left(0,\sigma^2\left(\frac1n X^\top X\right)^{-1}\right).
+\]
+Conditional on $X$ this is a linear transformation of normal errors. For the \emph{unscaled} estimator divide the covariance by $n$, not $\sqrt n$. With known $\sigma$ a two-sided $95\%$ confidence interval for $v^\top\beta$ is
+\[
+ v^\top\widehat\beta_{\rm OLS}\ \pm\ \Phi^{-1}(0.975)\,\sigma\sqrt{v^\top Q_n^{-1}v/n}.
+\]
+The signed standardised error already gives both tails. Squaring it discards the sign and would require quantiles of its squared distribution instead.
+\end{itemize}
+\sourceinfo{Lecture 6, p. 15; A lines 161--200; B lines 317--360, 855--885. The expansion of the OLS error explains the covariance formula.}
+
+\subsubsection{Practice: Inference for OLS}
+\textbf{Question.} Suppose that $u_i\mid x_i\sim N(0,4)$, that $\beta_2=-2$ and that for $n=100$,
+\[
+ \left(\frac1nX^\top X\right)^{-1}=\begin{pmatrix}2&-1&1\\-1&5&1\\1&1&5\end{pmatrix}.
+\]
+\begin{enumerate}
+\item Express $\mathbb P[\widehat\beta_2\le t\mid X]$ in terms of $\Phi$.
+\item Find $\underline b,\overline b$ to minimise $\overline b-\underline b$ subject to $\mathbb P[\underline b\le\widehat\beta_2\le\overline b\mid X]\ge0.95$ using the quantiles of the standard normal distribution.
+\end{enumerate}
+\textbf{Supplied written answer, with the lecturer's projection step.}
+\begin{enumerate}
+\item Here $p=3$. With $v=(0,1,0)^\top$, $v^\top\widehat\beta=\widehat\beta_2$. Right multiplication by $v$ selects column two, $Q_n^{-1}v=(-1,5,1)^\top$; left multiplication by $v^\top$ picks out its second entry, $5$. Thus
+\[
+ \sqrt n(\widehat\beta_2-\beta_2)\mid X\sim N(0,4\cdot5),\qquad
+ \widehat\beta_2\mid X\sim N(-2,20/100)=N(-2,0.2).
+\]
+Consequently
+\[
+ \mathbb P[\widehat\beta_2\le t\mid X]
+ =\mathbb P\!\left[\left.\frac{\widehat\beta_2+2}{\sqrt{0.2}}\le\frac{t+2}{\sqrt{0.2}}\,\right|X\right]
+ =\Phi\!\left(\frac{t+2}{\sqrt{0.2}}\right).
+\]
+\item A normal density is symmetric and decreases away from its peak. For any given length, centring the interval at the mean includes the most mass. Leave $0.025$ in each tail, so $\Phi^{-1}(0.975)\approx1.96$:
+\[
+ [\underline b,\overline b]\approx[-2-1.96\sqrt{0.2},\,-2+1.96\sqrt{0.2}]\approx[-2.88,-1.12].
+\]
+\end{enumerate}
+\textbf{Interpretation.} These are fixed bounds for the random estimate when the truth is $-2$. A confidence interval for an unknown coefficient instead has random endpoints centred at the observed estimate. Coverage refers to how often those intervals contain the fixed truth across repeated samples.
+\sourceinfo{Lecture 6, pp. 17--18; A lines 201--234; B lines 351--548.}
+
+\subsection{One confounder: precision versus omitted variable bias}
+\begin{itemize}
+\item \textbf{Leeb and Pötscher's setting.} Let $y_i=d_i\alpha+x_i\beta+\varepsilon_i$. The $n$ pairs $(d_i,x_i)$ are fixed, $X=[d\ \ x]$ has two linearly independent columns and $\varepsilon_i$ are i.i.d.\ $N(0,\sigma^2)$ with $\sigma^2$ known. Only $\alpha$ is of interest. For the two-coefficient regression assume
+\[
+\begin{aligned}
+ \sigma^2\left(\tfrac1nX^\top X\right)^{-1}
+ &=\begin{pmatrix}\sigma_{\alpha,n}^2&\sigma_{\alpha,\beta,n}\\
+ \sigma_{\alpha,\beta,n}&\sigma_{\beta,n}^2\end{pmatrix}
+ =\begin{pmatrix}\sigma_{\alpha,n}^2&\rho_n\sigma_{\alpha,n}\sigma_{\beta,n}\\
+ \rho_n\sigma_{\alpha,n}\sigma_{\beta,n}&\sigma_{\beta,n}^2\end{pmatrix}\\
+ &\longrightarrow\begin{pmatrix}\sigma_{\alpha,\infty}^2&\rho\sigma_{\alpha,\infty}\sigma_{\beta,\infty}\\
+ \rho\sigma_{\alpha,\infty}\sigma_{\beta,\infty}&\sigma_{\beta,\infty}^2\end{pmatrix}.
+\end{aligned}
+\]
+Take the limiting covariance to be nonsingular. These are variances and correlations of the $\sqrt n$-scaled estimation errors. In particular $\rho_n$ is not the correlation of the two regressors.
+\item \textbf{Which model is needed?} Both include $d$. The most parsimonious correct model is
+\[
+ M_0(\alpha,\beta)=\begin{cases}U&\beta\ne0\quad\text{(unrestricted: regress on $d,x$)},\\
+ R&\beta=0\quad\text{(restricted: regress on $d$ only)}.\end{cases}
+\]
+OLS gives $\widehat\alpha(U),\widehat\beta(U)$ or $\widehat\alpha(R)$. Even when $\beta=0$, a noisy $\widehat\beta(U)$ is almost never exactly zero. For $c>0$ define
+\[
+ T=\frac{\sqrt n\,\widehat\beta(U)}{\sigma_{\beta,n}},\qquad
+ \widehat M(\widehat\alpha(U),\widehat\beta(U))=\begin{cases}U&|T|>c,\\R&|T|\le c.\end{cases}
+\]
+  \begin{itemize}
+  \item \emph{Hard thresholding}: set a small estimate to zero and refit without $x$; leave a retained estimate unchanged. Large negative coefficients count too.
+  \item \emph{Soft thresholding}: in the one-coordinate, suitably normalised LASSO calculation, a value $b$ becomes $\operatorname{sign}(b)\max\{|b|-\lambda,0\}$. With $\lambda=c\sigma_{\beta,n}/\sqrt n$, the zero region matches, but the retained coefficient also shrinks.
+  \end{itemize}
+\end{itemize}
+\sourceinfo{Lecture 6, pp. 22--25; A lines 235--358; B lines 545--640.}
+
+\subsubsection{What does the shorter regression buy?}
+\begin{itemize}
+\item \textbf{If the restriction is correct}, both models are correctly specified. Define $r=d^\top x/\sqrt{(d^\top d)(x^\top x)}$, the sample correlation for centred columns. The two-by-two inverse gives
+\[
+ \operatorname{Var}(\widehat\alpha(R))=\frac{\sigma^2}{d^\top d},\qquad
+ \operatorname{Var}(\widehat\alpha(U))=\frac{\sigma^2}{d^\top d\,(1-r^2)}.
+\]
+  \begin{itemize}
+  \item Only variation in $d$ left after projecting it on $x$ distinguishes the two effects. If $r=0$, the variances coincide; otherwise estimating an unnecessary coefficient costs precision. OLS does not literally allocate half the observations to each coefficient.
+  \item With either model fixed in advance, the appropriate normal interval covers $\alpha$ in $95\%$ of samples. A wider interval for a more variable estimate is \emph{inefficient}, not automatically conservative. Conditional on selecting $U$, coverage can even fall below $95\%$: large $|\widehat\beta(U)|$ can select unusually large errors in $\widehat\alpha(U)$ when the two estimates are correlated.
+  \end{itemize}
+\item \textbf{If the restriction is false}, a prespecified $U$ still gives exact inference. Dropping $x$ gives
+\[
+ \widehat\alpha(R)=\frac{d^\top y}{d^\top d}
+ =\alpha+\underbrace{\frac{d^\top x}{d^\top d}\beta}_{\text{omitted variable bias}}+\frac{d^\top\varepsilon}{d^\top d}.
+\]
+  \begin{itemize}
+  \item With centred columns, $\mathbb E[\widehat\alpha(R)]-\alpha=\{\widehat{\operatorname{Cov}}(d,x)/\widehat{\operatorname{Var}}(d)\}\beta$. The ratio is the slope from regressing $x$ on $d$; its population counterpart is $\operatorname{Cov}(D,X)/\operatorname{Var}(D)$.
+  \item Both links matter. If $x$ does not affect $y$ given $d$, or is orthogonal to $d$, the bias is zero. Otherwise the interval is centred on a noisy estimate of the wrong quantity. Bias large relative to the standard error can drive coverage close to zero.
+  \end{itemize}
+\end{itemize}
+\sourceinfo{Lecture 6, pp. 26, 39; A lines 359--410; B lines 635--680, 761--866, 1101--1128. The written qualification on p. 26 resolves the spoken suggestion of higher coverage. The variance ratio follows by inversion.}
+
+\subsubsection{Practice: Length of CIs}
+\textbf{Question.} Suppose that $\sigma^2=2$ and that
+\[
+ \frac1n X^\top X=\begin{pmatrix}1&-1/\sqrt2\\-1/\sqrt2&1\end{pmatrix}.
+\]
+\begin{enumerate}
+\item Can you tell how many observations there are?
+\item Can you tell how many features there are?
+\item What is the asymptotic variance of an appropriately rescaled $\beta_1$ in a regression on all features?
+\item What is the asymptotic variance of an appropriately rescaled $\beta_1$ in a regression on just the first feature?
+\end{enumerate}
+\textbf{Supplied written answer.} The random quantity being rescaled is the estimation error $\widehat\beta_1-\beta_1$.
+\begin{enumerate}
+\item No. The entries are averages, not counts; duplicating all rows would leave the matrix unchanged.
+\item Yes. $(p\times n)(n\times p)$ gives a $p\times p$ matrix, so $p=2$.
+\item The determinant is $1-1/2=1/2$. Therefore
+\[
+ Q_n^{-1}=2\begin{pmatrix}1&1/\sqrt2\\1/\sqrt2&1\end{pmatrix},\qquad
+ \operatorname{Avar}\!\left[\sqrt n(\widehat\beta_1-\beta_1)\right]=\sigma^2\cdot2=4.
+\]
+\item Assuming $\beta_2=0$, first remove row and column two of $Q_n$, \emph{then} invert. The remaining entry is $1$, whose reciprocal is $1$, so the scaled variance is $2\cdot1=2$. The unrestricted interval is $\sqrt{4/2}=\sqrt2\approx1.41$ times as long.
+\end{enumerate}
+\textbf{Why the factor matters.} Halving the variance here is like doubling $n$ at the original design moments. It does not halve the standard error. The factor depends on the correlation: replacing $-1/\sqrt2$ by $-1/3$ would give a variance ratio of $1/(1-1/9)=9/8$ instead.
+\sourceinfo{Lecture 6, pp. 28--29; A lines 411--476; B lines 681--760, 796--860. The last ratio works through the suggested variation.}
+
+\subsection{Choosing a consistent threshold}
+\begin{itemize}
+\item \textbf{Model selection consistency.} For every fixed parameter pair we want $\mathbb P(\widehat M=U\mid U)\to1$ and $\mathbb P(\widehat M=R\mid R)\to1$. Here ``given $U$'' means sampling under a non-zero $\beta$, not conditioning on which model the sample selected.
+\item \textbf{Compute both tails.} Write $a_n=\sqrt n\,\beta/\sigma_{\beta,n}$ and $Z=\sqrt n(\widehat\beta(U)-\beta)/\sigma_{\beta,n}\sim N(0,1)$. Since $T=Z+a_n$,
+\[
+\begin{aligned}
+ \mathbb P(\widehat M=U)&=\mathbb P(|T|>c_n)\\
+ &=\mathbb P(T>c_n)+\mathbb P(-T>c_n)\\
+ &=\mathbb P(Z>c_n-a_n)+\mathbb P(Z<-c_n-a_n)\\
+ &=1-\Phi\!\left(c_n-\frac{\sqrt n\,\beta}{\sigma_{\beta,n}}\right)
+ +\Phi\!\left(-c_n-\frac{\sqrt n\,\beta}{\sigma_{\beta,n}}\right).
+\end{aligned}
+\]
+Multiplication by $-1$ reverses the second inequality. Normality gives equality here, not just a CLT approximation.
+\item \textbf{Two restrictions on one sequence.}
+  \begin{itemize}
+  \item If $\beta=0$, false inclusion has probability $1-\Phi(c_n)+\Phi(-c_n)=2[1-\Phi(c_n)]\to0$ when $c_n\to\infty$. A fixed critical value leaves a fixed false inclusion probability.
+  \item If $\beta\ne0$ is fixed, $|a_n|$ grows like $\sqrt n$. Take $c_n/\sqrt n\to0$. For $\beta>0$ the first tail tends to one and the second to zero. For $\beta<0$ the second tends to one and the first to zero.
+  \end{itemize}
+\item \textbf{In words.} The threshold grows in standard errors but shrinks in coefficient units. It eventually rejects pure noise without suppressing any fixed non-zero signal. For example, $c_n=n^{1/4}$ satisfies both conditions.
+\end{itemize}
+\sourceinfo{Lecture 6, pp. 31--34; A lines 477--572; B lines 913--1008. The two signs and example sequence spell out the limits.}
+
+\subsection{Why correct selection in the limit is not enough}
+\begin{itemize}
+\item \textbf{Oracle versus feasible estimator.} An oracle knows whether $\beta=0$ before fitting. It uses $\widehat\alpha(M_0)$. Naive inference reports the usual interval for $\widehat\alpha(\widehat M)$ as though that model had been given in advance.
+  \begin{itemize}
+  \item \emph{Pointwise:} fix $(\alpha,\beta)$ and increase $n$. The chosen and oracle estimates and intervals are identical whenever $\widehat M=M_0$. Differences in their coverage probabilities are bounded by $\mathbb P(\widehat M\ne M_0)\to0$. Pointwise coverage therefore tends to $0.95$.
+  \item \emph{Uniformly:} we would need the worst coverage error over parameter values to vanish. For the naive interval $I_n$, this would mean
+  \[
+   \sup_{(\alpha,\beta)\in\mathbb R^2}
+    \left|\mathbb P_{\alpha,\beta}(\alpha\in I_n)-0.95\right|\longrightarrow0.
+  \]
+  The worst case can change with $n$. One sequence of parameter values on which coverage fails disproves this stronger conclusion.
+  \end{itemize}
+\item \textbf{Local alternatives.} Let $\beta_n=t/\sqrt n$. This compares different data-generating processes at different sample sizes. Greater precision is matched by a smaller coefficient, mimicking an estimate whose interval only just includes zero. A lack of statistical significance does not establish an exact zero.
+  \begin{itemize}
+  \item With fixed $t\ne0$, the shift $a_n=t/\sigma_{\beta,n}$ stays bounded. For $c_n\to\infty$ the rule selects $R$ with probability tending to one. Write $q_n=d^\top x/(d^\top d)\to q$. The omitted effect $q_n\beta_n$ vanishes, but on the inference scale it is $q_nt\to qt$.
+  \item \emph{Distinguish two regimes.} In this particular diverging-threshold case the limiting error is a shifted normal if $q t\ne0$ (the restricted normal noise plus $qt$). More generally, if selection remains random, the selected error can have a non-normal distribution with greater dispersion. A non-degenerate limit simply means the error has not collapsed to a constant.
+  \end{itemize}
+\item \textbf{A sequence with coverage tending to zero.} Choose $0<\epsilon<1$, $t_n=\epsilon\sigma_{\beta,n}c_n$ and $\beta_n=t_n/\sqrt n$. Then $\beta_n\ne0$ but $\beta_n\to0$. With $a_n=\epsilon c_n$,
+\[
+ \mathbb P_{\beta_n}(\widehat M=U)=1-\Phi((1-\epsilon)c_n)+\Phi(-(1+\epsilon)c_n)\longrightarrow0.
+\]
+  \begin{itemize}
+  \item The model should include $x$, yet the signal sits below the moving threshold. Inverting the two-column Gram matrix gives $q_n=-\rho_n\sigma_{\alpha,n}/\sigma_{\beta,n}$, so for $\rho\ne0$ the limiting slope $q$ is non-zero. The magnitude of the scaled bias $|q_n t_n|$ grows like $c_n\to\infty$ while the scaled interval width stays bounded. The probability that the interval covers $\alpha$ therefore tends to zero.
+  \item \textbf{Estimation versus inference.} The estimate can still converge to $\alpha$: the unscaled bias goes to zero. The problem is that the interval shrinks even faster. Consistency alone does not justify the reported precision.
+  \end{itemize}
+\end{itemize}
+\sourceinfo{Lecture 6, pp. 35--39; A lines 573--680; B lines 1009--1120. The explicit fixed-$t$ calculation separates the stated threshold sequence from more general selection limits.}
+
+\subsection{Double selection: guard both factors of the bias}
+\begin{itemize}
+\item \textbf{Why look at treatment as well as outcome?} Dropping $x$ is dangerous if its effect on $y$ is missed \emph{and} $x$ is related to $d$. A weak estimated effect on the outcome alone is not enough reason to drop it. Define
+\[
+ \widehat C=\widehat{\operatorname{Cov}}(d,x)=\frac1n\sum_{i=1}^n(d_i-\bar d)(x_i-\bar x).
+\]
+For thresholds $c_1,c_2>0$, the double-selection rule is
+\[
+ \widehat M^{\rm dML}(\widehat\alpha(U),\widehat\beta(U))=
+ \begin{cases}
+ U&|T|>c_1\ \text{or}\ \sqrt n\,|\widehat C|>c_2,\\
+ R&|T|\le c_1\ \text{and}\ \sqrt n\,|\widehat C|\le c_2.
+ \end{cases}
+\]
+  \begin{itemize}
+  \item Keep the control if \emph{either} test selects it. To exclude it requires \emph{both} $|\widehat\beta(U)|\le c_1\sigma_{\beta,n}/\sqrt n$ and $|\widehat C|\le c_2/\sqrt n$.
+  \item The first inequality may hold by mistake because of estimation noise. The second concerns the design itself if $d,x$ are fixed. In a random design the sample covariance is also estimated, typically with error of order $1/\sqrt n$ under suitable moment conditions.
+  \end{itemize}
+\item \textbf{Where the product appears.} Write $\overline{ab}=n^{-1}\sum_i a_i b_i$ and suppose $\bar d=\bar x=0$, $\overline{d^2}=1$. Including $x$ uses the unrestricted fit, potentially at a cost in precision. If $x$ is dropped, the restricted formula gives
+\[
+\begin{aligned}
+ \widehat\alpha(R)&=\overline{dy}=\overline{d^2}\alpha+\overline{dx}\beta+\overline{d\varepsilon}
+ =\alpha+\widehat C\beta+\overline{d\varepsilon},\\
+ \sqrt n(\widehat\alpha(R)-\alpha)&=\sqrt n\,\widehat C\beta
+       +\frac1{\sqrt n}\sum_{i=1}^n d_i\varepsilon_i.
+\end{aligned}
+\]
+The last term is normal with mean zero and variance $\sigma^2\overline{d^2}=\sigma^2$ under the fixed-design assumptions, before conditioning on a selection event. It is the usual sampling noise. The first term threatens inference.
+\item \textbf{Bound the critical term.} Consider a true coefficient at the detection boundary, $|\beta|=c_3/\sqrt n$. On exclusion,
+\[
+ |\sqrt n\,\widehat C\beta|\le\sqrt n\,\frac{c_2}{\sqrt n}\frac{c_3}{\sqrt n}
+ =\frac{c_2c_3}{\sqrt n}\longrightarrow0
+ \quad\text{if } c_2c_3/\sqrt n\to0.
+\]
+  \begin{itemize}
+  \item For fixed constants the bias itself is now of order $1/n$, smaller than the $1/\sqrt n$ noise. The second screen protects us precisely when the first screen is unreliable.
+  \item The bound on $\widehat\beta$ is \emph{not} a deterministic bound on $\beta$. The calculation explains how uniform inference becomes possible under appropriate rate and design conditions. It does not promise exact conditional coverage after selection or the shortest possible interval for every model.
+  \end{itemize}
+\end{itemize}
+\sourceinfo{Lecture 6, pp. 39--42, double selection of Belloni, Chernozhukov and Hansen (2014); A lines 670--771, 801--810; B lines 1101--1186.}
+
+\subsection{Partially linear models and double LASSO}
+\begin{itemize}
+\item \textbf{Model.} Allow $X_i$ to contain many controls and let
+\[
+ Y_i=D_i\alpha+g(X_i)+U_i,\qquad D_i=m(X_i)+V_i.
+\]
+Only the treatment effect enters linearly. $g$ describes how the controls enter the outcome at fixed treatment; $m$ describes how they predict treatment. These nuisance functions need not be linear. With $\mathbb E[U_i\mid D_i,X_i]=0$ and $\mathbb E[V_i\mid X_i]=0$, $m(X_i)=\mathbb E[D_i\mid X_i]$ and $V_i$ is the unexplained part of treatment. We need variation in this part to separate $\alpha$ from $g$.
+\item \textbf{Why not simply report the first fitted coefficient?} Regularising a rich polynomial approximation to $g$ can shrink or remove controls related to $D$. Even if $D$ is never penalised, its coefficient can absorb part of their effects. Prediction may be good while inference about $\alpha$ is poor.
+\item \textbf{Post-double-selection procedure.}
+  \begin{enumerate}
+  \item Regress $Y$ on $D$ and candidate functions of $X$ using LASSO on the controls. Keep $D$ unpenalised. Record the selected controls $S_Y$.
+  \item Regress $D$ on the same dictionary using LASSO. Record the selected controls $S_D$.
+  \item Run \emph{unpenalised OLS} of $Y$ on $D$ and every control in $S_Y\cup S_D$, counting each once. Read off $\widehat\alpha$ on $D$. An intersection would discard controls strongly related to treatment but weak in the outcome equation.
+  \end{enumerate}
+\end{itemize}
+\sourceinfo{Lecture 6, p. 45; A lines 805--870; B lines 1184--1220, 1233--1244. Conditional means and residual variation make explicit the identifying assumptions for the interpretation used here.}
+
+\subsubsection{Practice: Double LASSO}
+\textbf{Question.} Consider the partially linear model
+\[
+ Y_i=D_i\alpha+g(X_i)+U_i,\qquad D_i=m(X_i)+V_i,
+\]
+where $X_i$ is univariate and we approximate $g$ and $m$ as polynomials of degree up to 20, i.e.
+\[
+ g(x)\approx\sum_{j=0}^{20}x^j\alpha_j^g,\qquad m(x)\approx\sum_{j=0}^{20}x^j\alpha_j^m.
+\]
+Suppose a LASSO-regularised regression of
+\begin{itemize}
+\item $Y$ on $D$ and $X^0,\ldots,X^{20}$ selects $D,X^0,X^1,X^3,X^{11}$.
+\item $D$ on $X^0,\ldots,X^{20}$ selects $X^0,X^4,X^{12}$.
+\end{itemize}
+Which LASSO-regularised regression would produce the double-ML estimate?
+
+\textbf{Supplied written answer.} Run an $\ell_1$-regularised regression of $Y$ on $D,\allowbreak X^0,\allowbreak X^1,\allowbreak X^3,\allowbreak X^4,\allowbreak X^{11},\allowbreak X^{12}$.
+
+\textbf{Lecturer's selection reasoning.} $X^0=1$ occurs twice but is included once. $X^1,X^3,X^{11}$ enter through the outcome; $X^4,X^{12}$ enter through treatment. $X^2$ appears in neither list, so it stays out.
+
+\textbf{Important distinction about the final fit.} The exercise calls the last regression regularised, whereas the post-double-selection procedure specifies OLS. The regressor list agrees. To implement that procedure, use this list in an \emph{unpenalised} final regression. Applying a further positive penalty can shrink the controls again and need not yield the same treatment coefficient.
+\sourceinfo{Lecture 6, pp. 45, 48--49; B lines 1229--1279. The penalty discrepancy is present in the written question and answer, not a difference in the selected union.}
+
+\subsection{General double machine learning}
+\noindent\begin{minipage}{\linewidth}
+\centering\includegraphics[width=.86\linewidth]{figures/3f792711ea996aa9fee08a48b57cad339edae36066bd9344a0ad0f2a6e30482d.pdf}\par
+\small Sampling errors with $n=500$, $p=20$. Blue bars: simulation. Red curves: normal benchmarks.
+\sourceinfo{Lecture 6, p. 46, reproducing Figure 1 of Chernozhukov, Chetverikov, Demirer, Duflo, Hansen, Newey and Robins (2018).}
+\end{minipage}
+\begin{itemize}
+\item \textbf{Left: direct substitution.} The simulated errors are approximately bell-shaped but shifted right of zero and more dispersed than the reference curve. Plugging in an ML estimate of the nuisance function can leave bias large relative to the standard error. A bell shape alone does not validate a confidence interval.
+\item \textbf{Right: orthogonalised estimation.} The centre and spread now agree much more closely with the normal approximation. Beyond sparse polynomial regression we can use regularised estimators, trees, random forests or neural networks. Two ideas do different jobs.
+  \begin{itemize}
+  \item \emph{Neyman orthogonality}: choose an estimating equation whose population expectation has zero first derivative with respect to the nuisance functions at the truth. Small errors in those functions then have no first-order effect on the moment used to estimate $\alpha$.
+  \item \emph{Cross-fitting}: divide observations into $K$ folds. Fit the nuisance functions on all folds except $k$, predict them on fold $k$, and repeat until every observation has out-of-fold predictions. Combine the resulting estimating equations. With two folds, train on the first and predict the second, then swap. Unlike cross-validation for selecting $\lambda$, the goal here is to keep an observation's own noise out of its nuisance fit, reducing overfitting bias.
+  \end{itemize}
+\end{itemize}
+\sourceinfo{Lecture 6, pp. 46, 53; A lines 861--930; B lines 1221--1229, 1277--1300.}
+
+\subsubsection{Supplementary calculation: why a derivative can vanish}
+\begin{itemize}
+\item Under the conditional means above, define the population moment for a candidate coefficient $a$ by
+\[
+ M(a,g,m)=\mathbb E[(D-m(X))(Y-Da-g(X))].
+\]
+At the truth $M(\alpha,g,m)=\mathbb E[VU]=0$. The slope in $a$ is $-\mathbb E[VD]=-\mathbb E[V^2]$, so the target is identified when $\mathbb E[V^2]>0$.
+\item Perturb $g,m$ by $s h,s k$, respectively, for square-integrable functions $h,k$ of $X$. Suppressing the argument $X$,
+\[
+\begin{aligned}
+ M(\alpha,g+sh,m+sk)&=\mathbb E[(V-sk)(U-sh)]\\
+ &=\mathbb E[VU]-s\mathbb E[Vh+kU]+s^2\mathbb E[kh]\\
+ &=s^2\mathbb E[kh].
+\end{aligned}
+\]
+The Law of Iterated Expectations gives $\mathbb E[Vh(X)]=\mathbb E[h(X)\mathbb E(V\mid X)]=0$, and similarly for $k(X)U$. Thus the derivative at $s=0$ is zero.
+\item \textbf{In words.} A mistake in just one of the two functions has no linear effect on this population equation. What remains is a product of errors, as in double selection. Their product must still be small enough on the $1/\sqrt n$ scale; cross-fitting alone cannot rescue arbitrarily poor nuisance estimates.
+\end{itemize}
+\sourceinfo{Illustrative derivation of the idea on p. 53, not a supplied exercise solution. The lecture points to the Python package DoubleML and its worked documentation.}
+
+\textbf{Revision emphasis.} Be able to explain why a vanishing bias can still spoil inference, why the two control sets are combined by a union, and how cross-fitting differs from tuning. The emphasis is on the reasoning rather than reproducing every technical proof. For code interpretation, practise inferring the purpose of an unfamiliar block from its operations rather than relying on a stated algorithm name.
+\sourceinfo{A lines 931--960; B lines 29--40, 1301--1320.}
+
+\sourcecite{\detokenize{lectures/2026-11-09_06/MS Machine Learning ASL-04-402 2026-11-09_Captions_English (United Kingdom)(1).txt}}{lines 1--1703}
+\sourcecite{\detokenize{lectures/2026-11-09_06/MS Machine Learning ASL-04-402 2026-11-09_Captions_English (United Kingdom).txt}}{lines 1--1309}
+\sourcecite{\detokenize{lectures/2026-11-09_06/lecture6 _sol.pdf}}{pp. 1--55}
+\sourcecite{\detokenize{lectures/2026-11-09_06/lecture6.pdf}}{pp. 1--55}

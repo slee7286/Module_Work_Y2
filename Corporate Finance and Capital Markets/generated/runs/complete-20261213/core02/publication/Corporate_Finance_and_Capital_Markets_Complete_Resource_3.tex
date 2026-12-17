@@ -1,0 +1,246 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\usepackage{multirow,tikz}
+
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\allowdisplaybreaks[1]
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\definecolor{deep}{HTML}{153249}
+\definecolor{sea}{HTML}{006965}
+\hypersetup{bookmarksdepth=3,bookmarksopen=true,bookmarksopenlevel=1,linktoc=all,pdfauthor={BUSI50004 study notes},pdftitle={Corporate Finance and Capital Markets}}
+\setcounter{tocdepth}{1}
+\setlength{\parskip}{3pt plus 0.5pt minus 1pt}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4.4pt}
+\raggedbottom
+\widowpenalty=6000\clubpenalty=6000
+\makeatletter
+\renewcommand\section{\clearpage\@startsection{section}{1}{\z@}{-2.0ex}{1.7ex}{\normalfont\Large\sffamily\bfseries\color{deep}\raggedright}}
+\renewcommand\subsection{\Needspace{6\baselineskip}\@startsection{subsection}{2}{\z@}{-2.3ex plus -.6ex minus -.2ex}{.8ex}{\normalfont\large\bfseries\color{sea}\raggedright}}
+\renewcommand\subsubsection{\Needspace{5\baselineskip}\@startsection{subsubsection}{3}{\z@}{-2ex plus -.6ex minus -.2ex}{.55ex}{\normalfont\normalsize\bfseries\color{deep}\raggedright}}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{deep}Corporate Finance and Capital Markets}
+\fancyhead[R]{\small\sffamily\color{sea}BUSI50004}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\fontsize{8.5}{10.2}\selectfont\textcolor{black!62}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\fontsize{8.5}{10.2}\selectfont\textcolor{black!62}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+\raggedright\sffamily
+{\large\color{sea}\bfseries BUSI50004\hfill 2026--27\par}
+\vspace{9pt}{\color{sea}\hrule height 1.1pt}
+\vspace{36mm}
+{\fontsize{33}{40}\selectfont\bfseries\color{deep}Corporate Finance\\and Capital Markets\par}
+\vspace{7mm}{\Large\color{sea}Complete study notes\par}\hypersetup{pdfsubject={Bonds and shares}}
+\vspace{12mm}{\large\rmfamily\color{deep}Theory and applications\enspace /\enspace Tutorials and problem sets\\[3pt]Formula guide\enspace /\enspace Worked examinations\enspace /\enspace Reading notes\par}
+\vfill
+{\color{sea}\hrule height .8pt}\vspace{7pt}
+{\small Corporate Finance and Capital Markets\par}
+{\footnotesize\rmfamily CITATION-FREE STUDY NOTES: content not independently fact-checked\par}
+\end{titlepage}
+\pagenumbering{roman}\begingroup\setlength{\parskip}{0pt}
+\tableofcontents\endgroup
+\clearpage
+\pagenumbering{arabic}
+\section{Section 3: Bonds and shares (15 October 2026)}
+
+\label{section:3}
+
+\Needspace{6\baselineskip}
+\subsection{Present value, market price and arbitrage}
+A security gives its owner a claim to future cash. A level payment of \$10 forever, starting next year, is worth \$100 at 10\%: a deposit of \$100 funds that payment without using any principal. Use the annuity factor if the payments stop, or a growing perpetuity if growth is sustainable. In each case check the date of the first payment.
+
+\Needspace{6\baselineskip}
+\subsubsection{Wensum Bridge Company}
+\textbf{Example 1.} A company called the Wensum Bridge Company is to be formed at the end of 20X0 for the sole purpose of building a bridge across the river Wensum. The contract for the construction of the bridge involves the Wensum Bridge Company receiving payments from the local township of \$1,089,000 at the end of 20X1 and \$1,320,000 at the end of 20X2, at which time the bridge will be finished and the company liquidated. The firm must pay out a total of \$630,000 at the end of 20X1 for materials and to its employees for building the bridge. Similarly, at the end of 20X2 it must pay out \$780,000. After the 20X1 and 20X2 payments for materials and to employees the remaining cash flow will be paid out in dividends. All cash flows occur with certainty. Investors' opportunity cost of capital is 10\%. If there are 10,000 shares, what is the price of each share at the end of 20X0?
+
+\textbf{Supplied worked answer.} The final distribution exhausts the firm's value. No additional resale price belongs at date 2.
+\[
+\begin{array}{lrrr}
+ \text{Dollars}&20\mathrm{X}0&20\mathrm{X}1&20\mathrm{X}2\\\hline
+ \text{Township receipts}&0&1{,}089{,}000&1{,}320{,}000\\
+ \text{Construction costs}&0&-630{,}000&-780{,}000\\
+ \text{Dividends}&0&459{,}000&540{,}000\\
+ \text{Dividend per share}&0&45.90&54.00\\
+ \text{PV of total dividends}&0&417{,}273&446{,}281
+\end{array}
+\]
+\[
+ V_0=\frac{459{,}000}{1.10}+\frac{540{,}000}{1.10^2}\simeq\$863{,}554,\qquad
+ P_0=\frac{V_0}{10{,}000}\simeq\$86.36.
+\]
+\textbf{Arithmetic check.} The alternative total \$863,534 is a transcription slip: the two discounted receipts sum to \$863,553.72 before rounding.
+
+\begin{itemize}
+\item \textbf{Question.} Suppose these shares were being sold in the market at a price of \$80. What would you do?
+
+\textbf{Supplied answer.} Borrow \$80 at 10\% and buy one share, with no net outlay. Use dividends first to service the debt:
+\begin{align*}
+ \text{Debt after first dividend}&=80(1.10)-45.90=42.10,\\
+ \text{Debt just before liquidation}&=42.10(1.10)=46.31,\\
+ \text{Surplus at liquidation}&=54-46.31=7.69,\\
+ \text{Surplus today}&=7.69/1.10^2\simeq\$6.36.
+\end{align*}
+Discounting already allows for financing at the opportunity cost. The gain is simply $PV-P$. Purchases bid the price up.
+\item \textbf{Question.} If the price of the stock is \$90 and you own some, what should you do? If you don't own the stock how could you make money?
+
+\textbf{Supplied answer.} Sell: the proceeds exceed the value of holding for the dividends. A non-owner could short sell, borrowing a share, selling it and later buying it back to return it. Selling pressure reduces the price.
+
+\textbf{Cash-flow check.} A short seller must cover distributions owed to the lender. With no borrowing fees, invest the \$90 proceeds, pay \$45.90 after a year and \$54 at liquidation. The balance is $(90\times1.1-45.9)1.1-54=\$4.41$, or about \$3.64 today. No uncertain resale gain is needed.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\paragraph{What the argument establishes.}
+\begin{itemize}
+\item \textbf{Arbitrage} here is a trade requiring no net investment that locks in a positive surplus without risk. If both directions of trade are available at common rates, neither $P<PV$ nor $P>PV$ can persist. Thus $P=PV$ in equilibrium. The efficient-pricing benchmark is that prices reflect the value of the cash flows given the information available.
+\item This proof uses certainty. In a crisis an investor may have to liquidate before a suspected undervaluation disappears. The distressed-asset example contrasts a forced sale at 20 cents on the dollar with the position of a buyer able to wait. Information collection also costs money: apparent gross trading gains may just compensate analysts for uncovering the information that moves prices towards value.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsection{Bond prices, coupons and yields}
+A bond pays contractual interest (the coupon $C$) and repays principal $F$ at maturity $T$. Its \textbf{coupon rate} is $C/F$. Its \textbf{yield to maturity} $y$ is the single discount rate implicit in the price and promised payments. For a two-year bond with annual coupons and then for $T$ years,
+\[
+ P_2^{\mathrm{bond}}=\frac C{1+y}+\frac C{(1+y)^2}+\frac F{(1+y)^2},\qquad
+ P_T^{\mathrm{bond}}=C\,AF(T,y)+\frac F{(1+y)^T}.
+\]
+Here the subscript denotes maturity, not the valuation date. To price the bond use the current yield on comparable debt. A higher yield reduces the PV of every positive payment. Default can make actual returns differ from promised yield; holding to maturity alone does not remove default risk.
+
+\textbf{Example 2.} The Buggy Company has just issued a seven-year \$1,000 bond. Interest payments of \$80 are made at the end of each year, and the \$1,000 principal must be paid at the end of the seventh year. If similar bonds are now yielding 6\%, what price will the bond sell for? What do you think there would be if the bond sold at a price different from \$1,111.56?
+
+\textbf{Supplied worked answer.} The last payment is \$1,080. The rate on face value is 8\%, but the market now discounts at 6\%. With the supplied three-decimal factors,
+\[
+ P=80(5.582)+1{,}000(0.665)=446.56+665=\$1{,}111.56.
+\]
+\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=.67cm,y=.005cm,font=\small]
+\draw[->](0,650)--(15.5,650) node[right] {Yield (\%)};
+\draw[->](0,650)--(0,1460) node[above] {Price (\$)};
+\draw[dashed] (0,1000) node[left] {$1{,}000$}--(8,1000)--(8,650) node[below] {$8$};
+\draw[dotted] (0,1111.65) node[left] {$1{,}111.65$}--(6,1111.65)--(6,650) node[below] {$6$};
+\draw[thick,blue!60!black] plot[smooth] coordinates {(2,1388.32)(4,1240.08)(6,1111.65)(8,1000)(10,902.63)(12,817.45)(14,742.70)};
+\fill (6,1111.65) circle (1.8pt);\fill (8,1000) circle (1.8pt);
+\node[above right] at (8,1000) {At par};\node[above right] at (6,1111.65) {Premium};
+\end{tikzpicture}\par
+\small Price of the seven-year bond at different market yields, calculated before rounding the factors.
+\end{minipage}
+
+The bond sells above par because the coupon rate exceeds the required yield. A material price difference for identical, certain payments allows arbitrage against the replicating cash flows.
+
+\textbf{Rounding check.} Using $AF(7,6\%)=5.582381\ldots$ and $DF(7,6\%)=0.665057\ldots$ gives \$1,111.65. The nine-cent difference is rounding, not an arbitrage opportunity.
+
+\Needspace{6\baselineskip}
+\subsection{Equity value and the timing of dividends}
+Let $P_t$ denote the ex-dividend share price at date $t$, $D_t=\mathrm{DIV}_t$ the dividend per share and $r$ the opportunity cost on comparable securities. The one-period payoff is $D_1+P_1$; the gain relative to the purchase price is $D_1+(P_1-P_0)$. Under certainty and a constant rate,
+\begin{align*}
+ P_0&=\frac{D_1+P_1}{1+r},& P_1&=\frac{D_2+P_2}{1+r},\\
+ P_0&=\frac{D_1}{1+r}+\frac{D_2}{(1+r)^2}+\frac{P_2}{(1+r)^2}.
+\end{align*}
+Each substitution replaces the sale price by the next dividend and a later sale price. After $H$ periods,
+\[
+ P_0=\sum_{t=1}^H\frac{D_t}{(1+r)^t}+\frac{P_H}{(1+r)^H}.
+\]
+Provided $\lim_{H\to\infty}P_H/(1+r)^H=0$, the dividend discount model follows:
+\[
+ P_0=\sum_{t=1}^{\infty}\frac{D_t}{(1+r)^t}.
+\]
+The resale price stands for distributions beyond the sale date. Adding it to \emph{all} future dividends would count those distributions twice.
+
+\begin{itemize}
+\item Zero dividends today need not imply a worthless company. A young firm may retain earnings for profitable investments and distribute cash later, as in the examples of Microsoft and Apple. A takeover may instead deliver a single liquidating payout. If shareholders never receive anything, including on liquidation, the fundamental value in this model is zero.
+\item At constant growth $D_t=D_1(1+g)^{t-1}$ for $t\ge1$, giving $P_0=D_1/(r-g)$ when $-1<g<r$. Rapid early growth, even 50\%, cannot ordinarily continue indefinitely. A mature company may slow, shrink or fail. Use explicit near-term forecasts before applying a sustainable terminal growth rate.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Two growth stages}
+\textbf{Example 3.} Suppose stock A has $\mathrm{DIV}_1=\$10$ at date 1. This grows at $g_1=20\%$ for two years and $g_2=5\%$ forever thereafter. What is the current price at date 0 if the discount rate, $r$, is 0.10?
+
+\textbf{Supplied worked answer.} Two increases apply to the first dividend: $D_2=12$, $D_3=14.40$. Then $D_4=15.12$. The sequence starting at date 3 grows at 5\%, so its \textbf{terminal value} or horizon value belongs at date 2:
+\begin{align*}
+ P_2&=\frac{D_3}{r-g_2}=\frac{14.40}{0.10-0.05}=288,\\
+ P_0&=\frac{D_1}{1+r}+\frac{D_1(1+g_1)}{(1+r)^2}
+       +\frac{D_1(1+g_1)^2}{(r-g_2)(1+r)^2}\\
+ &=\frac{10}{1.1}+\frac{12}{1.1^2}+\frac{288}{1.1^2}=\$257.02\simeq\$257.
+\end{align*}
+Do not include $D_3$ separately or discount the terminal value for three years. For more stages, value each finite block, then the final perpetual block, all at the same reference date.
+
+\textbf{Extension: a finite growing block.} For payments $D_1,\ldots,D_1(1+g)^{N-1}$, summing the geometric series gives
+\[
+ V_0=\frac{D_1}{1+r}\sum_{j=0}^{N-1}\left(\frac{1+g}{1+r}\right)^j
+ =\frac{D_1}{r-g}\left[1-\left(\frac{1+g}{1+r}\right)^N\right]\quad(r\ne g).
+\]
+Finite blocks allow $g>r$; if $g=r$ each discounted term is $D_1/(1+r)$.
+
+\Needspace{6\baselineskip}
+\subsubsection{Just paid or about to be paid?}
+\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.75\linewidth]{figures/74768e1d71d81629406ecfb56e3e6e68a0a4d7e56fd03f958752dd6943ecb150.png}\par
+\small Constant dividends under certainty. Each vertical fall is the cash distribution leaving the share.
+\end{minipage}
+\begin{itemize}
+\item \emph{Just paid}: $D_0$ belongs to the previous holder. $P_0=D_1/(1+r)+D_2/(1+r)^2+\cdots$. If growth is constant, $D_1=D_0(1+g)$.
+\item \emph{Just about to be paid}: the buyer receives $D_0$ immediately, so $P_0^*=D_0+P_0$. All else equal, the ex-dividend price falls by $D_0$; the holder now has cash as well as a less valuable share. Between payments the next receipt draws nearer.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsection{Earnings, reinvestment and the price/earnings ratio}
+Earnings per share (EPS) include retained profits; dividends are payments to shareholders. Assume for this model that EPS accurately measures the cash the existing plant can generate indefinitely. If it pays out everything, $D_t=E=\mathrm{EPS}$, so $P_0=E/r$ and $P_0/E=1/r$. A multiple of 20 then implies 5\%. This inference needs the no-growth assumption.
+
+\Needspace{6\baselineskip}
+\paragraph{Proof with a second plant.}
+Invest the entire first year's earnings $E$ at date 1. The old plant continues to earn $E$; the new one adds $E_N$ per period from date 2. Thus $D_1=0$ and $D_t=E+E_N$ for $t\ge2$. Add and subtract the missing first dividend:
+\begin{align*}
+ P_0&=\sum_{t=2}^\infty\frac{E+E_N}{(1+r)^t}\\
+ &=\sum_{t=1}^\infty\frac{E}{(1+r)^t}
+ +\underbrace{\left[-\frac E{1+r}+\sum_{t=2}^\infty\frac{E_N}{(1+r)^t}\right]}_{\mathrm{NPV}_1\text{ in date-0 dollars}}\\
+ &=\frac E r+\frac{-E+E_N/r}{1+r}.
+\end{align*}
+The retained dividend is an investment cost. Growth creates value only if the new output is worth more than that cost. Investing half the earnings instead subtracts $0.5E/(1+r)$ and uses the smaller plant's receipts. A date-2 investment contributes its own date-0 NPV. Summing these contributions gives the net present value of growth opportunities, NPVGO:
+\[
+ P_0=\frac{E}{r}+\mathrm{NPVGO},\qquad
+ \frac{P_0}{E}=\frac1r+\frac{\mathrm{NPVGO}}{E}\quad(E\ne0).
+\]
+For positive earnings and positive NPVGO, $P_0/E$ overstates $1/r$, and the earnings yield $E/P_0$ understates $r$.
+
+\Needspace{6\baselineskip}
+\paragraph{Choosing between two shares.}
+\textbf{Question.} Firms A and B have the following stock prices, earnings per share and price/earnings ratios.
+\[
+\begin{array}{lrrr}
+ &\text{Price}&\text{EPS}&\text{Price/EPS}\\\hline
+ \text{Firm A}&\$100&\$10&10\\
+ \text{Firm B}&\$100&\$5&20
+\end{array}
+\]
+There is no uncertainty associated with either stock. Which stock(s) would you buy? It seems as though Firm A is the better buy since you get \$10 earnings for every \$100 invested whereas with Firm B you get only \$5 for every \$100 invested. Is this argument correct?
+
+\textbf{Supplied answer.} No. In competitive equilibrium, certainty implies the same capitalisation rate for both. Otherwise arbitrage changes prices until discounted payoffs match prices. At these prices the two are equally good buys. Firm B has the larger component attributable to growth opportunities. With risk, restrict this comparison to securities of equivalent risk.
+
+\begin{itemize}
+\item \emph{Numerical illustration.} At a common 10\%, A's existing earnings are worth $10/0.10=100$, leaving zero NPVGO. B's are worth $5/0.10=50$, leaving \$50 NPVGO. B's lower current earnings yield is not a lower total return.
+\item A low multiple can describe an income stock; a high multiple can reflect growth. A research-stage biotechnology firm can have positive value with zero current earnings. The multiple is then undefined, sometimes described as infinite. Different accounting conventions can also change EPS without changing the cash available.
+\item Buying low multiples is a form of value investing, not a riskless trade. Its relative performance has varied, including poor performance during the technology boom. The comparison between anticipated demand for computing power and intense competition facing established carmakers illustrates why current earnings alone cannot capture future investment opportunities.
+\end{itemize}
+\end{document}

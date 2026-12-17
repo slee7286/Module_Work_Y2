@@ -1,0 +1,349 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\usepackage{multirow,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\allowdisplaybreaks[1]
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\definecolor{deep}{HTML}{153249}
+\definecolor{sea}{HTML}{006965}
+\hypersetup{bookmarksdepth=3,bookmarksopen=true,bookmarksopenlevel=1,linktoc=all,pdfauthor={BUSI50004 study notes},pdftitle={Corporate Finance and Capital Markets}}
+\setcounter{tocdepth}{1}
+\setlength{\parskip}{3pt plus 0.5pt minus 1pt}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4.4pt}
+\raggedbottom
+\widowpenalty=6000\clubpenalty=6000
+\makeatletter
+\renewcommand\section{\clearpage\@startsection{section}{1}{\z@}{-2.0ex}{1.7ex}{\normalfont\Large\sffamily\bfseries\color{deep}\raggedright}}
+\renewcommand\subsection{\Needspace{6\baselineskip}\@startsection{subsection}{2}{\z@}{-2.3ex plus -.6ex minus -.2ex}{.8ex}{\normalfont\large\bfseries\color{sea}\raggedright}}
+\renewcommand\subsubsection{\Needspace{5\baselineskip}\@startsection{subsubsection}{3}{\z@}{-2ex plus -.6ex minus -.2ex}{.55ex}{\normalfont\normalsize\bfseries\color{deep}\raggedright}}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{deep}Corporate Finance and Capital Markets}
+\fancyhead[R]{\small\sffamily\color{sea}BUSI50004}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\fontsize{8.5}{10.2}\selectfont\textcolor{black!62}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\fontsize{8.5}{10.2}\selectfont\textcolor{black!62}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+\raggedright\sffamily
+{\large\color{sea}\bfseries BUSI50004\hfill 2026--27\par}
+\vspace{9pt}{\color{sea}\hrule height 1.1pt}
+\vspace{36mm}
+{\fontsize{33}{40}\selectfont\bfseries\color{deep}Corporate Finance\\and Capital Markets\par}
+\vspace{7mm}{\Large\color{sea}Complete study notes\par}\hypersetup{pdfsubject={Discount factors and forward rates and Problem Set 2}}
+\vspace{12mm}{\large\rmfamily\color{deep}Theory and applications\enspace /\enspace Tutorials and problem sets\\[3pt]Formula guide\enspace /\enspace Worked examinations\enspace /\enspace Reading notes\par}
+\vfill
+{\color{sea}\hrule height .8pt}\vspace{7pt}
+{\small Corporate Finance and Capital Markets\par}
+{\footnotesize\rmfamily FULL VERSION: source citations and review information included\par}
+\end{titlepage}
+\pagenumbering{roman}\begingroup\setlength{\parskip}{0pt}
+\tableofcontents\endgroup
+\clearpage
+\pagenumbering{arabic}
+\section{Tutorial 2: Discount factors and forward rates and Problem Set 2 (15--16 October 2026)}
+
+\label{tutorial:2}
+
+\Needspace{6\baselineskip}
+\subsection{In class: pricing dated cash flows}
+\subsubsection{Discount factors, replication and interest-rate risk}
+Work at discrete dates $0,1,\ldots$ with known amounts and dates, one currency and rates quoted for the cash-flow periods. Use annual compounding unless specified. Value default-free payments at default-free spot rates matched to maturity. Assume divisible positions, borrowing and lending, no taxes or transaction costs, and no arbitrage. These assumptions let us replicate a stream and compare costs on the same date.\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/UG_CMCF_week2_tutorial.pdf}}{pp. 3--4}
+
+\textbf{Why can present values at different dates be added?} \textbf{Supplied answer and proof.} First move all payments to date 0.
+\begin{itemize}
+\item A zero-coupon bond costs $P(0,T)$ today, pays nothing at intermediate dates and returns face value $F$ at $T$. At the $T$-year spot rate $r_T$, investing $DF_T$ today buys one unit at $T$:
+\[
+ DF_T(1+r_T)^T=1,\qquad DF_T=\frac{1}{(1+r_T)^T},\qquad P(0,T)=F\,DF_T.
+\]
+The unit bond must cost $DF_T$ by the law of one price: otherwise buy the cheaper payoff and sell the identical dearer one.
+\item Hold $C_t$ units of the date-$t$ unit bond at each maturity. The portfolio exactly replicates the stream, hence
+\[
+ PV(C_t)=C_tDF_t,\qquad PV=\sum_{t=1}^T C_tDF_t=\sum_{t=1}^T\frac{C_t}{(1+r_t)^t}.
+\]
+At a constant rate replace each $r_t$ by $r$. For an infinite stream the upper bound is $\infty$ and the series must converge. The costs add because all the bonds are bought today.\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/UG_CMCF_week2_tutorial.pdf}}{pp. 4--6, 26--28}
+\end{itemize}
+
+\textbf{Interest-rate risk.} The term structure is the set of spot rates $r_1,r_2,\ldots$ across maturities. For $C_t>0$, $t>0$ and $1+r_t>0$,
+\[
+ \frac{\partial DF_t}{\partial r_t}=-t(1+r_t)^{-t-1}<0,\qquad
+ \frac{\partial(C_tDF_t)}{\partial r_t}=-tC_t(1+r_t)^{-t-1}<0.
+\]
+Since $DF_t^{-1}\partial DF_t/\partial r_t=-t/(1+r_t)$, a later payment has greater proportional sensitivity at the same rate: discounting applies over more periods.\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/UG_CMCF_week2_tutorial.pdf}}{pp. 5, 29}
+
+\Needspace{6\baselineskip}
+\subsubsection{Locking in a forward rate}
+\begin{itemize}
+\item \textbf{Type I arbitrage:} pay nothing or receive money today, never lose in future and receive a strictly positive payoff in at least one future outcome.
+\item \textbf{Type II arbitrage:} receive money today with no negative future payoff. Even zero in every future outcome suffices since the initial gain is certain.\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/UG_CMCF_week2_tutorial.pdf}}{p. 7}
+\end{itemize}
+Invest one unit until $t$ or invest until $s$ and lock in the reinvestment rate $f_{s,t}$ for the remaining $t-s$ periods, $0<s<t$. The two default-free terminal receipts must coincide; otherwise finance the better strategy by reversing the worse:
+\[
+ (1+r_t)^t=(1+r_s)^s(1+f_{s,t})^{t-s},\qquad
+ 1+f_{s,t}=\left[\frac{(1+r_t)^t}{(1+r_s)^s}\right]^{1/(t-s)}.
+\]
+Set $s=t-1$ for a one-period forward. In particular $(1+r_1)(1+r_{1,2})=(1+r_2)^2$. Sell the shorter zero and buy the longer for equal amounts today to lock in lending.\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/UG_CMCF_week2_tutorial.pdf}}{pp. 7, 26, 30}
+
+\textbf{Is $f_{1,2}$ the one-year spot rate that will prevail next year?} \textbf{Supplied answer.} Not necessarily. It fixes the price of borrowing or lending between dates 1 and 2 \emph{today}; next year's spot rate may differ.\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/UG_CMCF_week2_tutorial.pdf}}{p. 27}
+
+\Needspace{6\baselineskip}
+\paragraph{Supplied arbitrage example: an 8\% forward offer.}
+With $r_1=5\%$ and $r_2=6\%$, a zero-cost contract offers 8\% on lending from date 1 to 2. The fair rate is $f^*_{1,2}=1.06^2/1.05-1=7.0095\%$. Borrow synthetically at the lower rate and lend under the contract. The two bond prices match: $100/1.05\simeq107.0095/1.06^2\simeq\pounds95.2381$.
+\[
+\begin{array}{lrrr}
+ \text{Position (\pounds)}&0&1&2\\\hline
+ \text{Buy one-year zero}&-95.2381&+100&0\\
+ \text{Short two-year zero}&+95.2381&0&-107.0095\\
+ \text{Forward lending}&0&-100&+108\\\hline
+ \text{Net}&0&0&+0.9905
+\end{array}
+\]
+This is Type I: no capital and a sure future gain. Reverse all positions if the quoted forward rate is below the fair rate and the opposite trade is available.\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/UG_CMCF_week2_tutorial.pdf}}{pp. 31--32}
+
+\Needspace{6\baselineskip}
+\subsubsection{Payment timing: perpetuities and annuities}
+Put $v=(1+r)^{-1}$. The identity $\sum_{k=0}^{\infty}x^k=1/(1-x)$ for $|x|<1$ gives, for payments continuing forever,
+\[
+\begin{aligned}
+ \text{Level, first at 1:}\quad PV&=C\sum_{t=1}^{\infty}v^t=\frac{Cv}{1-v}=\frac{C}{r},\quad r>0,\\
+ \text{Growing, first at 1:}\quad PV&=\frac{C}{1+r}\sum_{k=0}^{\infty}\left(\frac{1+g}{1+r}\right)^k=\frac{C}{r-g},\quad r>g,\\
+ \text{Level, dates }m,2m,\ldots:\quad PV&=C\sum_{k=1}^{\infty}v^{km}=\frac{Cv^m}{1-v^m}=\frac{C}{(1+r)^m-1}.
+\end{aligned}
+\]
+Match the effective rate to the payment interval. The growing formula assumes positive gross rates and a convergent geometric series.\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/UG_CMCF_week2_tutorial.pdf}}{pp. 8, 33}
+
+\textbf{What changes when the first payment occurs today?} \textbf{Supplied answer.} Add today's $C$ separately. A level perpetuity due is $C+C/r$; a growing one is $C+C(1+g)/(r-g)$ since the next payment is already larger.\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/UG_CMCF_week2_tutorial.pdf}}{pp. 26--27}
+
+\textbf{Ordinary annuity.} Equal payments at equal intervals end at $T$. For a unit payment at dates $1,\ldots,T$, the annuity factor is the sum of discount factors:
+\[
+\begin{aligned}
+ S&=v+v^2+\cdots+v^T, & vS&=v^2+\cdots+v^{T+1},\\
+ S-vS&=v-v^{T+1}, & S&=\frac{v(1-v^T)}{1-v}=\frac{1-(1+r)^{-T}}{r}=AF(T,r).
+\end{aligned}
+\]
+Thus $PV=C\,AF(T,r)$. Subtraction leaves just the endpoints; as $T\to\infty$ with $r>0$, $AF\to1/r$. For \pounds1,000 each year-end for five years at 6\%, $PV=1{,}000(4.21236)=\pounds4{,}212.36$.\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/UG_CMCF_week2_tutorial.pdf}}{pp. 5, 9, 34}
+
+\Needspace{6\baselineskip}
+\paragraph{What does more frequent compounding change?}
+\textbf{Supplied answer.} With rate $i$ per period, $A_{n+1}=A_n+iA_n=A_n(1+i)$, so $A_n=A_0(1+i)^n$. Interest earns interest. With nominal annual rate $r$, $q$ periods per year and $t$ years, $i=r/q$ and $n=qt$:
+\[
+ A(t)=A_0(1+r/q)^{qt},\qquad r_{\mathrm{eff}}=(1+r/q)^q-1.
+\]
+For $r>0$ the effective annual rate rises with $q$ towards $e^r-1$.\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/UG_CMCF_week2_tutorial.pdf}}{pp. 10, 27, 35}
+
+\Needspace{6\baselineskip}
+\subsubsection{Exercise 1: inferring a rate from a price}
+\textbf{Question.} The present value of \$800 paid two years from now is \$700.
+\begin{enumerate}
+\item[(a)] What is the two-year discount factor?
+\item[(b)] What is the implied annual interest rate, assuming the same rate in both years?\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/UG_CMCF_week2_tutorial.pdf}}{p. 11}
+\end{enumerate}
+\textbf{Supplied tutorial solution.} (a) $700=800/(1+r)^2$, so $DF_2=700/800=0.875$. (b) $(1+r)^2=800/700\simeq1.1429$, giving $r=\sqrt{800/700}-1\simeq6.90\%$ per year. Check: $800(0.875)=700$ and $800/1.069^2\simeq700$.\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/UG_CMCF_week2_tutorial.pdf}}{p. 12}
+
+\Needspace{6\baselineskip}
+\subsubsection{Exercise 2: discounting by two routes}
+\textbf{Question.} The 1-year rate is $r_1=4\%$ and the 2-year rate is $r_2=5\%$ (both per annum).
+\begin{enumerate}
+\item[(a)] What reinvestment rate $r_{1,2}$ for the second year (between dates 1 and 2) can be locked in now?
+\item[(b)] What is the present value of \$500 paid at date 2? Show that you get the same answer using $r_{1,2}$ (Method 1) and using $r_2$ (Method 2).\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/UG_CMCF_week2_tutorial.pdf}}{p. 13}
+\end{enumerate}
+\textbf{Supplied tutorial solution.} (a) Sell a one-year zero and buy a two-year zero. Then $1+r_{1,2}=1.05^2/1.04\simeq1.0601$, so $r_{1,2}\simeq6.01\%$. (b) Both accumulation factors agree:
+\[
+ \underbrace{\frac{500}{(1+r_1)(1+r_{1,2})}}_{\text{Method 1}}\simeq\frac{500}{1.04(1.0601)}\simeq\$453.51,
+ \qquad\underbrace{\frac{500}{(1+r_2)^2}}_{\text{Method 2}}=\frac{500}{1.05^2}\simeq\$453.51.
+\]
+\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/UG_CMCF_week2_tutorial.pdf}}{p. 14}
+
+\Needspace{6\baselineskip}
+\subsubsection{Exercise 3: investing in year four}
+\textbf{Question.} A firm wants to lock in a reinvestment rate $r_{3,4}$ now for the fourth year (between dates 3 and 4).
+\begin{enumerate}
+\item[(a)] How can it do this using a 3-year and a 4-year zero coupon bond?
+\item[(b)] If $r_3=4\%$ and $r_4=5\%$, what rate is locked in?\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/UG_CMCF_week2_tutorial.pdf}}{p. 15}
+\end{enumerate}
+\textbf{Supplied tutorial solution.} (a) Trade one unit of market value on each side.
+\[
+\begin{array}{lrrrrr}
+ &0&1&2&3&4\\\hline
+ \text{Sell three-year zero}&+1&0&0&-(1+r_3)^3&0\\
+ \text{Buy four-year zero}&-1&0&0&0&+(1+r_4)^4\\\hline
+ \text{Portfolio}&0&0&0&-(1+r_3)^3&+(1+r_4)^4
+\end{array}
+\]
+(b) Nothing is paid today. The date-4 receipt divided by the date-3 outlay fixes $1+r_{3,4}=(1+r_4)^4/(1+r_3)^3=1.05^4/1.04^3\simeq1.0806$. The rate is \textbf{8.06\%}.\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/UG_CMCF_week2_tutorial.pdf}}{p. 16}
+
+\Needspace{6\baselineskip}
+\subsubsection{Exercise 4: the first rent date}
+\textbf{Question.} A landlord expects rent of \$12,000, with the rent growing by 4\% a year forever. The discount rate is 9\%.
+\begin{enumerate}
+\item[(a)] What is the PV if the first rent is received one year from now?
+\item[(b)] What is the PV if the first rent of \$12,000 is received today?\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/UG_CMCF_week2_tutorial.pdf}}{p. 17}
+\end{enumerate}
+\textbf{Supplied tutorial solution.}
+\begin{enumerate}
+\item[(a)] $r>g$ and the first payment is at date 1: $PV=12{,}000/(0.09-0.04)=\$240{,}000$.
+\item[(b)] Date 1 now pays $12{,}000(1.04)=\$12{,}480$. The future rents are worth $12{,}480/0.05=\$249{,}600$ today. Add today's rent: $PV=12{,}000+249{,}600=\$261{,}600$. Check: move every rent in (a) one year earlier, $240{,}000(1.09)=261{,}600$.\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/UG_CMCF_week2_tutorial.pdf}}{pp. 18--19}
+\end{enumerate}
+
+\Needspace{6\baselineskip}
+\subsubsection{Exercise 5: a payment every second year}
+\textbf{Question.} A perpetuity pays \$100 every second year, with the first payment two years from now (dates $2,4,6,\ldots$). The interest rate is 8\% per year.
+\begin{enumerate}
+\item[(a)] Use the subtraction trick from the lecture to derive the PV in terms of $C$ and $r$.
+\item[(b)] What is the PV?\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/UG_CMCF_week2_tutorial.pdf}}{p. 20}
+\end{enumerate}
+\textbf{Supplied tutorial solution.} (a) Shift by two years so that the tails match:
+\[
+\begin{aligned}
+ PV&=\frac{C}{(1+r)^2}+\frac{C}{(1+r)^4}+\frac{C}{(1+r)^6}+\cdots,\\
+ (1+r)^2PV&=C+\frac{C}{(1+r)^2}+\frac{C}{(1+r)^4}+\cdots,\\
+ [(1+r)^2-1]PV&=C\quad\Longrightarrow\quad PV=\frac{C}{(1+r)^2-1}.
+\end{aligned}
+\]
+(b) $PV=100/(1.08^2-1)=100/0.1664\simeq\$600.96$. Equivalently, use a level perpetuity with the two-year rate of 16.64\%.\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/UG_CMCF_week2_tutorial.pdf}}{p. 21}
+
+\Needspace{6\baselineskip}
+\subsubsection{Exercise 6: the graduate's loan}
+\textbf{Question.} A graduate borrows \$30,000 at an interest rate of 6\% per year, to be repaid in 10 equal annual instalments, the first one year from now.
+\begin{enumerate}
+\item[(a)] What is the amount of each instalment?
+\item[(b)] Immediately after paying the 4th instalment, how much does she still owe?\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/UG_CMCF_week2_tutorial.pdf}}{p. 22}
+\end{enumerate}
+\textbf{Supplied tutorial solution.} Assume a fixed rate, end-of-year instalments, no fees and no prepayments.
+\begin{enumerate}
+\item[(a)] $30{,}000=C\,AF(10,6\%)\simeq7.3601C$. Thus $C\simeq\$4{,}076.04$ (\$4,076 to the nearest dollar).
+\item[(b)] Six payments remain, so at date 4, $B_4=C\,AF(6,6\%)\simeq4{,}076.04(4.9173)\simeq\$20{,}043$. Alternatively accumulate both the original loan and the payments:
+\[
+ B_4=30{,}000(1.06)^4-C\frac{1.06^4-1}{0.06}\simeq37{,}874.31-17{,}831.10\simeq\$20{,}043.
+\]
+Using unrounded factors gives \$20,043.20. The same loan denominated in pounds gives \pounds4,076.04 per year and a \pounds20,043.20 balance.\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/UG_CMCF_week2_tutorial.pdf}}{pp. 10, 23--24}
+\end{enumerate}
+\textbf{Supplied general proof.} For principal $L$ and $T$ payments,
+\[
+\begin{aligned}
+ L&=\sum_{t=1}^T\frac{C}{(1+r)^t}=C\,AF(T,r),\qquad C=\frac{L}{AF(T,r)},\\
+ B_k&=\sum_{j=1}^{T-k}\frac{C}{(1+r)^j}=C\,AF(T-k,r),\\
+ B_k(1+r)&=C+\sum_{j=1}^{T-k-1}\frac{C}{(1+r)^j}=C+B_{k+1},\quad 0\le k<T.
+\end{aligned}
+\]
+Hence $B_{k+1}=B_k(1+r)-C$. Adding interest and subtracting the next payment leaves exactly the value of the payments still due.\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/UG_CMCF_week2_tutorial.pdf}}{p. 36}
+
+\Needspace{6\baselineskip}
+\paragraph{Calculator equations.}
+Select \texttt{SOLVE} (\texttt{\{NEW\} FOR NEW EQUATION}), use \texttt{NEW} to enter an equation and \texttt{INPUT} to save it. Save the discount factor first, then use \texttt{NEW} again for the annuity factor. With $R$ the periodic rate in decimals and $T$ the number of periods, enter:
+\begin{itemize}
+\item \texttt{DF = 1÷((1+R)\textasciicircum T)}.
+\item \texttt{AF = (1÷R)×(1-(1÷((1+R)\textasciicircum T)))}.
+\end{itemize}
+The saved-equation menu offers \texttt{CALC}, \texttt{EDIT}, \texttt{DELET} and \texttt{NEW}. Use \texttt{EDIT} with the cursor, \texttt{DEL} and \texttt{ALPHA} to amend an entry.\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/UG_CMCF_week2_tutorial.pdf}}{pp. 37--38}
+
+\Needspace{6\baselineskip}
+\subsection{Problem Set 2: discount factors, forwards and savings}
+\textit{Section 2. Total: 13 points. Due Wednesday 21 October 2026 at 9:00.}\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/EFDS-Autumn26-Problem Set 2.pdf}}{p. 1}
+
+\Needspace{6\baselineskip}
+\subsubsection{Problem 1: one-year discount factor}
+\textbf{Question (1 point).} If the present value of \$320 paid one year from now at date 1 is \$290, what is the one-year discount factor?\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/EFDS-Autumn26-Problem Set 2.pdf}}{p. 1, Q1}
+
+\textbf{Supplied solution.} $290=320/(1+r)$, hence $DF_1=1/(1+r)=290/320=0.90625\simeq0.906$.\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/EFDS-PS2-SOLS26.pdf}}{p. 1, Q1}
+
+\Needspace{6\baselineskip}
+\subsubsection{Problem 2: second-year reinvestment rate}
+\textbf{Question (2 points).} If the 1-year rate of interest, $r_1$, is 6\% per year and the 2-year rate of interest, $r_2$, is 7\% per annum what is the reinvestment rate of interest, $r_{1,2}$, during the second year (i.e., between dates 1 and 2) that can be locked in now?\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/EFDS-Autumn26-Problem Set 2.pdf}}{p. 1, Q2}
+
+\textbf{Supplied solution.} $1+r_{1,2}=(1+r_2)^2/(1+r_1)=1.07^2/1.06\simeq1.080$, so $r_{1,2}\simeq8.0\%$.\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/EFDS-PS2-SOLS26.pdf}}{p. 1, Q2}
+
+\Needspace{6\baselineskip}
+\subsubsection{Problem 3: locking in the third year}
+\textbf{Question (2 points).} How can a firm lock in a reinvestment rate $r_{2,3}$ now for the third year (i.e., between dates 2 and 3) using a 2-year zero coupon bond and a 3-year zero coupon bond?\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/EFDS-Autumn26-Problem Set 2.pdf}}{p. 1, Q3}
+
+\textbf{Supplied solution.} Sell the two-year zero and buy the three-year zero with the proceeds.\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/EFDS-PS2-SOLS26.pdf}}{p. 1, Q3}
+\[
+\begin{array}{lrrrr}
+ &0&1&2&3\\\hline
+ \text{Sell two-year zero}&+1&0&-(1+r_2)^2&0\\
+ \text{Buy three-year zero}&-1&0&0&+(1+r_3)^3\\\hline
+ \text{Portfolio}&0&0&-(1+r_2)^2&+(1+r_3)^3
+\end{array}
+\]
+\textbf{Check.} The zero initial cost and fixed future legs give $1+r_{2,3}=(1+r_3)^3/(1+r_2)^2$.
+
+\Needspace{6\baselineskip}
+\subsubsection{Problem 4: growing perpetuity due}
+\textbf{Question (2 points).} Consider a growing perpetuity that has an initial payment today of \$100. After that the annual payment increases by 5\% a year forever. The discount rate is 10\%. What is the PV of the growing perpetuity?\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/EFDS-Autumn26-Problem Set 2.pdf}}{p. 1, Q4}
+
+\textbf{Supplied solution.} The first future payment is $C(1+g)$, not $C$. Add today's payment separately:
+\[
+ PV=C+\frac{C(1+g)}{r-g}=100+\frac{100(1.05)}{0.10-0.05}=\$2{,}200.
+\]
+\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/EFDS-PS2-SOLS26.pdf}}{p. 1, Q4}
+
+\Needspace{6\baselineskip}
+\subsubsection{Problem 5: choosing the growing-annuity formula}
+\textbf{Question (2 points).} What is the formula for finding the value of a $t$-year growing annuity with growth rate $g$ with the first payment of $C$ one period from now?\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/EFDS-Autumn26-Problem Set 2.pdf}}{p. 1, Q5}
+\[
+\begin{aligned}
+ \mathrm{A.}\quad &\frac{C}{r}\left(1-\frac{1}{(1+r)^t}\right)\\
+ \mathrm{B.}\quad &\frac{C}{r-g}\left(1-\frac{(1+g)^t}{(1+r)^t}\right)\\
+ \mathrm{C.}\quad &\frac{C}{r-g}\left(1-\frac{1}{(1+r)^t}\right)
+\end{aligned}
+\]
+\textbf{Supplied solution: B.} Shift the finite discounted sum one term, then subtract:
+\[
+\begin{aligned}
+ PV&=\frac{C}{1+r}+\frac{C(1+g)}{(1+r)^2}+\frac{C(1+g)^2}{(1+r)^3}+\cdots+\frac{C(1+g)^{t-1}}{(1+r)^t},\\
+ \frac{1+r}{1+g}PV&=\frac{C}{1+g}+\frac{C}{1+r}+\cdots+\frac{C(1+g)^{t-2}}{(1+r)^{t-1}},\\
+ \left(\frac{1+r}{1+g}-1\right)PV&=\frac{C}{1+g}-\frac{C(1+g)^{t-1}}{(1+r)^t},\\
+ [1+r-(1+g)]PV&=C\left[1-\left(\frac{1+g}{1+r}\right)^t\right].
+\end{aligned}
+\]
+Only the first and last terms survive; divide by $r-g$ to obtain B.\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/EFDS-PS2-SOLS26.pdf}}{pp. 1--2, Q5}
+
+\textbf{Independent check.} At $g=0$ this becomes A. If $r=g$, do not divide by zero: all $t$ discounted payments equal $C/(1+r)$, so $PV=tC/(1+r)$. A finite sum does not require $r>g$.
+
+\Needspace{6\baselineskip}
+\subsubsection{Problem 6 (examination question): saving for a car}
+\textbf{Question (4 points).} Sonia Sopwith has set her heart on buying a car. She plans to do this 5 years from now at which time she expects the car to cost \$9,475. The rate of interest at the bank she uses is expected to remain constant at 8 percent per year throughout the next five years. Two years from now, her mother has promised to give \$2,500 to her which she can put in the bank to help pay for the car. Assuming she saves the same amount out of her salary each year, how much must she save at the end of years 1--5 if she wishes to have enough money to buy the car five years from now?\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/EFDS-Autumn26-Problem Set 2.pdf}}{p. 1, Q6}
+
+\textbf{Supplied solution.} In the car fund, let $X$ be each deposit:
+\[
+\begin{array}{lrrrrrr}
+ \text{Year}&0&1&2&3&4&5\\\hline
+ \text{Car}&0&0&0&0&0&-9{,}475\\
+ \text{Gift}&0&0&+2{,}500&0&0&0\\
+ \text{Salary savings}&0&X&X&X&X&X
+\end{array}
+\]
+Savings must cover the present value of the car less that of the gift:
+\[
+ X\,AF(5,8\%)=\frac{9{,}475}{1.08^5}-\frac{2{,}500}{1.08^2},\qquad X\simeq\$1{,}078.
+\]
+\sourcecite{\detokenize{sources/tutorials/2026-10-16_02/EFDS-PS2-SOLS26.pdf}}{pp. 2--3, Q6}
+\textbf{Independent check on rounding.} $AF=3.992710\ldots$ gives $X=\$1{,}078.2598\ldots$. At date 5, $X(1.08^5-1)/0.08+2{,}500(1.08)^3=9{,}475$. Save \$1,078.26 to the cent or \$1,079 in whole dollars: exactly \$1,078 annually would leave a shortfall of about \$1.52.
+\end{document}

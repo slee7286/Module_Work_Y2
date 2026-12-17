@@ -1,0 +1,240 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\usepackage{multirow,tikz}
+
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\allowdisplaybreaks[1]
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\definecolor{deep}{HTML}{153249}
+\definecolor{sea}{HTML}{006965}
+\hypersetup{bookmarksdepth=3,bookmarksopen=true,bookmarksopenlevel=1,linktoc=all,pdfauthor={BUSI50004 study notes},pdftitle={Corporate Finance and Capital Markets}}
+\setcounter{tocdepth}{2}
+\setlength{\parskip}{3pt plus 0.5pt minus 1pt}
+\newcommand{\studygroup}[1]{\par\Needspace{6\baselineskip}\addvspace{.8em}{\color{sea}\sffamily\bfseries #1\par}\nobreak\vspace{3pt}\hrule\nobreak}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4.4pt}
+\raggedbottom
+\widowpenalty=6000\clubpenalty=6000
+\makeatletter
+\let\oldtocsection\l@section
+\renewcommand*\l@section[2]{\Needspace{3.35\baselineskip}\oldtocsection{#1}{#2}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.55em}{3.15em}}
+\renewcommand\section{\clearpage\@startsection{section}{1}{\z@}{-2.0ex}{1.7ex}{\normalfont\Large\sffamily\bfseries\color{deep}\raggedright}}
+\renewcommand\subsection{\Needspace{6\baselineskip}\@startsection{subsection}{2}{\z@}{-2.3ex plus -.6ex minus -.2ex}{.8ex}{\normalfont\large\bfseries\color{sea}\raggedright}}
+\renewcommand\subsubsection{\Needspace{5\baselineskip}\@startsection{subsubsection}{3}{\z@}{-2ex plus -.6ex minus -.2ex}{.55ex}{\normalfont\normalsize\bfseries\color{deep}\raggedright}}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{deep}Corporate Finance and Capital Markets}
+\fancyhead[R]{\small\sffamily\color{sea}BUSI50004}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{black!62}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{black!62}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+\raggedright\sffamily
+{\large\color{sea}\bfseries BUSI50004\hfill 2026--27\par}
+\vspace{9pt}{\color{sea}\hrule height 1.1pt}
+\vspace{36mm}
+{\fontsize{33}{40}\selectfont\bfseries\color{deep}Corporate Finance\\and Capital Markets\par}
+\vspace{7mm}{\Large\color{sea}Complete study notes\par}\hypersetup{pdfsubject={Market efficiency}}
+\vspace{12mm}{\large\rmfamily\color{deep}Theory and applications\enspace /\enspace Tutorials and problem sets\\[3pt]Formula guide\enspace /\enspace Worked examinations\enspace /\enspace Reading notes\par}
+\vfill
+{\color{sea}\hrule height .8pt}\vspace{7pt}
+{\small Corporate Finance and Capital Markets\par}
+{\footnotesize\rmfamily FULL VERSION: source citations and review information included\par}
+\end{titlepage}
+\pagenumbering{roman}\begingroup\setlength{\parskip}{0pt}
+\addtocontents{toc}{\protect\studygroup{Theory and applications}}
+\tableofcontents\endgroup
+\clearpage
+\pagenumbering{arabic}
+\section{Section 8: Market efficiency (3 November 2026)}
+
+\label{section:8}
+
+\Needspace{6\baselineskip}
+\subsection{Market efficiency and the value of a share}
+A firm choosing how to finance a given investment needs to know what buyers will pay for its securities. The efficient markets hypothesis (EMH) links the market value of a claim to its expected cash flows discounted at the appropriate opportunity cost of capital. If competitive investors have already acted on information $\mathcal I_0$, buying at the prevailing price has zero NPV on that information. Zero NPV allows a normal return for time and risk.\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{pp. 2--5}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{p. 12}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/CF and CM Slides 2026 - Lecture 8-03Nov26.pdf}}{pp. 1--6}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/MS Corporate Finance and Capital Markets ACEX-04-455 2026-11-03_Captions_English (United Kingdom).txt}}{lines 255--335}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/MS Corporate Finance and Capital Markets ICBS-01-100 2026-11-03_Captions_English (United Kingdom).txt}}{lines 277--353}
+
+\Needspace{6\baselineskip}
+\subsubsection{Example 1: trading against discounted cash flow}
+\textbf{Question.} Consider a firm which for simplicity only lasts for two periods and that has per share cash flows which are paid out to shareholders as follows: $C_1=1.25$, $C_2=1.40$. The opportunity cost of capital is 10 percent. What would happen if the stock was selling in the market at 2.00? How could investors make money? Suppose the price was 2.35 what should somebody who owns the stock do?\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{pp. 4--5}
+
+\textbf{Supplied answer.} Discount each payment separately:
+\[
+ P_0^*=\frac{1.25}{1.10}+\frac{1.40}{1.10^2}=2.29339\simeq2.29.
+\]
+\begin{itemize}
+\item At 2.00, borrow the purchase price and buy. The first payment leaves debt of $2(1.1)-1.25=0.95$. At date 2 repay $0.95(1.1)=1.045$, leaving $1.40-1.045=0.355$. Its present value is $0.355/1.1^2\simeq0.29$. Buying pushes the price up.
+\item At 2.35, sell: this exceeds the value of holding by about 0.06. Selling pushes the price down. With the payments and financing terms fixed as assumed, both incentives disappear at $P_0^*$.\sourcecite{\detokenize{sources/lectures/2026-11-03_08/CF and CM Slides 2026 - Lecture 8-03Nov26.pdf}}{p. 5}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{p. 5}
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\paragraph{Limits to arbitrage.}
+Correct valuation need not imply profitable trading before a position has to be closed. A short seller anticipating a fall in internet stocks after the 1996 warning about exuberance could face rising prices and margin calls until the peak in March 2000. In the opposite direction, leveraged buyers of apparently undervalued mortgage assets in 2007--09 could be forced to sell as prices fell. Investors with limited capital cannot necessarily absorb the market imbalance. Prices can depart from fundamentals in either direction.\sourcecite{\detokenize{sources/lectures/2026-11-03_08/CF and CM Slides 2026 - Lecture 8-03Nov26.pdf}}{p. 6}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{pp. 5--6}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/MS Corporate Finance and Capital Markets ACEX-04-455 2026-11-03_Captions_English (United Kingdom).txt}}{lines 333--387}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/MS Corporate Finance and Capital Markets ICBS-01-100 2026-11-03_Captions_English (United Kingdom).txt}}{lines 339--412}
+
+\Needspace{6\baselineskip}
+\subsection{Which information is already in the price?}
+The information sets are nested. Efficiency rules out systematic excess returns after allowing for risk and costs using the specified information, not occasional gains.\sourcecite{\detokenize{sources/lectures/2026-11-03_08/CF and CM Slides 2026 - Lecture 8-03Nov26.pdf}}{pp. 7--9}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{pp. 6--7}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/MS Corporate Finance and Capital Markets ACEX-04-455 2026-11-03_Captions_English (United Kingdom).txt}}{lines 401--488}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/MS Corporate Finance and Capital Markets ICBS-01-100 2026-11-03_Captions_English (United Kingdom).txt}}{lines 421--529}
+\begin{itemize}
+\item \textbf{Weak form:} the history of prices. Technical analysis looks for recurring trading patterns. If a recognisable trough reliably precedes a rise, buying at the trough brings the rise forward until only a normal return remains.
+\item \textbf{Semi-strong form:} all public information, including past prices, accounts and announcements. Reading that Microsoft had a good quarter in the financial press gives no automatic advantage if the announcement is already priced in.
+\item \textbf{Strong form:} all information, including private facts and information uncovered through detailed fundamental research. Even superior access would then earn no systematic abnormal return. This is the most contentious version.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{A random walk can look cyclical}
+News changes prices because it changes expected payments or required returns. The predictable part of tomorrow's news should already affect today's price. In the simple random-walk illustration a fair coin moves a \$1 share up or down 10\% independently at each toss. Let $Z_{t+1}=1$ for heads and $-1$ for tails. Then\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{pp. 7--9}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/MS Corporate Finance and Capital Markets ICBS-01-100 2026-11-03_Captions_English (United Kingdom).txt}}{lines 431--504}
+\[
+ P_{t+1}=P_t(1+0.10Z_{t+1}),\quad
+ E[P_{t+1}\mid\mathcal I_t]=P_t,\quad
+ E\!\left[\frac{P_{t+1}-P_t}{P_t}\,\middle|\,\mathcal I_t\right]=0.
+\]
+After one toss the prices are 1.10 and 0.90. After two, HH pays 1.21, HT and TH each give 0.99, TT gives 0.81. A rise and fall do not cancel in percentage terms. A simulation can generate H H H T T H T H H T T T T without a predictable cycle. Zero drift here is an assumption; a 10\% drift would give a 10\% expected return. Efficiency does not require a zero expected return.\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{pp. 8--10}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/MS Corporate Finance and Capital Markets ACEX-04-455 2026-11-03_Captions_English (United Kingdom).txt}}{lines 409--469}
+
+\par\smallskip
+\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.31\linewidth]{figures/42026fe1150b2eacc01d5b0edb82e9734de75fc26adcc48b56878492fc165c6c.png}\hfill
+\includegraphics[width=.31\linewidth]{figures/f9e7948688a6bd14581cb5d2fa689eb18ac50d498cd410a44a8da40d2a1d1f13.png}\hfill
+\includegraphics[width=.31\linewidth]{figures/7853656f4a674df89c132049c6e885a7de5c6fccedeaa4db095ae120cc85de7c.png}\par\small
+A smooth price cycle and two successive-change plots: cyclical and random. Axes in the scatter plots are the changes on adjacent days. \sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{pp. 9--10}\par
+\end{minipage}\par\smallskip
+
+\textbf{Question.} How can we test to see whether prices are random or do follow cycles? What would you get if you plotted this on our scatter diagram?\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{pp. 9--10}
+
+\textbf{Supplied answer.} Compare the signs of consecutive changes. Rising and falling stretches give many $(+,+)$ and $(-,-)$ pairs. Peaks give $(+,-)$ and troughs $(-,+)$. Random changes instead scatter across all quadrants. The broad evidence of little serial correlation, $\operatorname{Corr}(R_t,R_{t+1})\simeq0$, supports weak-form efficiency. \textbf{Qualification:} zero linear correlation alone does not prove independence or rule out nonlinear strategies.\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{pp. 10--11}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/CF and CM Slides 2026 - Lecture 8-03Nov26.pdf}}{p. 9}
+
+\Needspace{6\baselineskip}
+\subsubsection{Tests and apparent exceptions}
+\begin{itemize}
+\item \textbf{Price history and the calendar.} Keim's January effect involved buying small shares and shorting large ones in the first few trading days of January. Other calendar patterns and the persistence of paid technical analysis challenge the simplest view. A pattern must survive risk adjustment, implementation costs and imitation before it constitutes a usable trading rule.\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{pp. 14--15}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/MS Corporate Finance and Capital Markets ACEX-04-455 2026-11-03_Captions_English (United Kingdom).txt}}{lines 743--781}
+\item \textbf{Public accounts.} Kaplan and Roll examined firms switching from accelerated to straight-line depreciation for published accounts whilst retaining accelerated depreciation for tax. Lower early reported depreciation raises earnings but leaves tax and cash flow unchanged.
+  \begin{itemize}
+  \item A small positive reaction to preliminary earnings could precede disclosure of the accounting change. Within three months the change looked more like a sign of weakness; movements were too small to exploit after costs.\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{pp. 11--12}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/MS Corporate Finance and Capital Markets ACEX-04-455 2026-11-03_Captions_English (United Kingdom).txt}}{lines 493--578}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/MS Corporate Finance and Capital Markets ICBS-01-100 2026-11-03_Captions_English (United Kingdom).txt}}{lines 533--607}
+  \item Against immediate adjustment, Jaffe found abnormal returns from following \emph{published} directors' trades. Acting on public filings tests semi-strong efficiency, not access to undisclosed inside information. Post-earnings-announcement drift means prices keep moving with the surprise after publication.\sourcecite{\detokenize{sources/lectures/2026-11-03_08/CF and CM Slides 2026 - Lecture 8-03Nov26.pdf}}{p. 9}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{p. 14}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/MS Corporate Finance and Capital Markets ACEX-04-455 2026-11-03_Captions_English (United Kingdom).txt}}{lines 783--837}
+  \end{itemize}
+\item \textbf{Research and private information.} Over the 30 years in Carhart's study, roughly half the mutual funds lagged the market; adjusting for risk did not rescue the general result. Expenses reduced performance relative to suitable benchmarks. Tkac found more international managers beating their indices. Less liquid, less researched markets may differ from the US. Buffett's success in a widely followed stock such as Coca-Cola and exceptional hedge fund fortunes raise questions, but selecting winners afterwards cannot by itself establish repeatable skill.\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{p. 12}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{p. 24}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/MS Corporate Finance and Capital Markets ACEX-04-455 2026-11-03_Captions_English (United Kingdom).txt}}{lines 821--947}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/MS Corporate Finance and Capital Markets ICBS-01-100 2026-11-03_Captions_English (United Kingdom).txt}}{lines 637--806}
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\paragraph{Fees and passive investment.}
+One basis point is 0.01 percentage points. A manager charging 100--150 basis points must recover much more than an index tracker charging about seven in the Vanguard illustration. Dimensional Fund Advisors illustrates the value of low execution costs. A hedge fund's illustrative ``two and twenty'' contract charges 2\% of assets plus 20\% of eligible profits: \$10 billion in such profits generates \$2 billion in performance fees. The manager's gain need not equal the client's risk-adjusted outperformance.\sourcecite{\detokenize{sources/lectures/2026-11-03_08/MS Corporate Finance and Capital Markets ACEX-04-455 2026-11-03_Captions_English (United Kingdom).txt}}{lines 681--733}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/MS Corporate Finance and Capital Markets ICBS-01-100 2026-11-03_Captions_English (United Kingdom).txt}}{lines 791--822}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{p. 14}
+
+\Needspace{6\baselineskip}
+\subsubsection{Implications for corporate decisions}
+\begin{enumerate}
+\item Cosmetic earnings changes cannot create a claim to more cash. Distinguish an accounting choice that really changes tax payments.
+\item Markets have no useful memory in the simple model. A succession of rises alone does not identify a good time to issue or sell.
+\item For a continuing share with a constant appropriate rate $r$ and vanishing discounted terminal price,
+\[
+ P_0=\sum_{t=1}^{\infty}\frac{E[D_t\mid\mathcal I_0]}{(1+r)^t}.
+\]
+A block sale need not change dividends. If buyers believe the seller has no adverse private information, the market can absorb a large block. Scholes found a small average decline on secondary offerings that varied little with the amount sold.
+\item Use market prices as a benchmark when the relevant information is widely available. The presumption that most investors cannot consistently beat that benchmark does not make every observed price correct.\sourcecite{\detokenize{sources/lectures/2026-11-03_08/CF and CM Slides 2026 - Lecture 8-03Nov26.pdf}}{p. 8}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{pp. 13--14}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/MS Corporate Finance and Capital Markets ACEX-04-455 2026-11-03_Captions_English (United Kingdom).txt}}{lines 589--677}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/MS Corporate Finance and Capital Markets ICBS-01-100 2026-11-03_Captions_English (United Kingdom).txt}}{lines 823--885}
+\end{enumerate}
+
+\Needspace{6\baselineskip}
+\subsection{Bubbles, credit and delegated investment}
+\par\smallskip
+\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.48\linewidth]{figures/a26c041fdca7e8af7d1909d82992f22a615f083e24cd9b8b44cd85653603098d.png}\hfill
+\includegraphics[width=.48\linewidth]{figures/3fe12afba064cfaa5b351d81b6d8001a49c98f3fd740f1182961d883e7fb3b8c.png}\par\small
+US valuations and technology booms. Financial Times charts; the sector panels use different vertical scales. \sourcecite{\detokenize{sources/lectures/2026-11-03_08/CF and CM Slides 2026 - Lecture 8-03Nov26.pdf}}{pp. 3--4}\par
+\end{minipage}\par\smallskip
+
+A positive bubble is a price above the discounted expected payoff. The cyclically adjusted price/earnings ratio compares price with smoothed earnings; market capitalisation relative to GDP compares an asset value with a year's output. The UK railway boom, US dotcom boom and rise in AI-related shares show how investment can concentrate in a new technology. High ratios alone cannot distinguish mispricing from genuine improvements in expected future profitability. Data-centre spending, for example, requires sufficiently large future benefits to justify its cost.\sourcecite{\detokenize{sources/lectures/2026-11-03_08/MS Corporate Finance and Capital Markets ACEX-04-455 2026-11-03_Captions_English (United Kingdom).txt}}{lines 99--253}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/MS Corporate Finance and Capital Markets ICBS-01-100 2026-11-03_Captions_English (United Kingdom).txt}}{lines 111--280}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{p. 3}
+
+\begin{itemize}
+\item \textbf{Changing fundamentals:} investors revise unusually optimistic growth expectations when new information arrives. A crash need not imply that the old price was irrational given what was known then.
+\item \textbf{Resale expectations:} Keynes's beauty contest rewards forecasting what others will favour. An investor may buy in anticipation of resale rather than for cash flows. Behavioural explanations associated with Shiller and Thaler differ from Fama's emphasis on efficiency. Econometric tests, including methods associated with Hansen, matter because the fundamental itself must be estimated.\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{p. 3}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{p. 15}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{pp. 23--24}
+\item \textbf{Agency problems:} someone investing another person's money can rationally accept risks that the owner would refuse. This can sustain a high price without requiring mistaken beliefs about payoffs.\sourcecite{\detokenize{sources/lectures/2026-11-03_08/CF and CM Slides 2026 - Lecture 8-03Nov26.pdf}}{pp. 10--16}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{pp. 18--23}
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Motivation example: real estate in fixed supply}
+\textbf{Question.} At $t=0$, each unit invested in the safe asset pays 1.5 at $t=1$. One unit of real estate costs $P$ and pays $Y=1$ with probability 0.75 or $Y=6$ with probability 0.25. Its expected payoff is 2.25. All investors are risk neutral so there is no risk premium. What is the price of the risky asset? Can the price of the risky asset be above 2.25? For example, could it be 3?\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{p. 2}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{p. 18}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/CF and CM Slides 2026 - Lecture 8-03Nov26.pdf}}{p. 2}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/CF and CM Slides 2026 - Lecture 8-03Nov26.pdf}}{p. 10}
+
+\textbf{Supplied answer.} With own funds, no. With unobservable investment of borrowed funds and limited liability, yes. If both investments are held by investors using their own unit of wealth, equal expected gross returns require
+\[
+ \frac{E[Y]}{P_F}=\frac{0.75(1)+0.25(6)}{P_F}=1.5
+ \quad\Longrightarrow\quad P_F=\frac{2.25}{1.5}=1.5.
+\]
+This is the fundamental price. A price above 1.5 already constitutes a bubble in this model, even if it is below 2.25.\sourcecite{\detokenize{sources/lectures/2026-11-03_08/CF and CM Slides 2026 - Lecture 8-03Nov26.pdf}}{p. 11}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{pp. 18--19}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/MS Corporate Finance and Capital Markets ACEX-04-455 2026-11-03_Captions_English (United Kingdom).txt}}{lines 1041--1104}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/MS Corporate Finance and Capital Markets ICBS-01-100 2026-11-03_Captions_English (United Kingdom).txt}}{lines 1053--1118}
+
+\Needspace{6\baselineskip}
+\paragraph{Can the fundamental price survive intermediation?}
+\textbf{Question.} Investors have no wealth of their own. They may borrow at most 1 at $33\tfrac13\%$. The lender can recover only what the borrower has and cannot observe the investment. Can $P=1.5$ be the equilibrium price? What is the equilibrium price of the risky asset given this agency problem?\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{pp. 19--20}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/CF and CM Slides 2026 - Lecture 8-03Nov26.pdf}}{pp. 12--14}
+
+\textbf{Supplied answer.} Write the promised repayment as $D=4/3$ (the displayed 1.33 is rounded). From a gross payoff $V$ the borrower receives $\max(V-D,0)$, the lender $\min(V,D)$. At $P=1.5$, borrowing 1 buys $1/P=2/3$ units of real estate.\sourcecite{\detokenize{sources/lectures/2026-11-03_08/MS Corporate Finance and Capital Markets ACEX-04-455 2026-11-03_Captions_English (United Kingdom).txt}}{lines 1105--1259}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/MS Corporate Finance and Capital Markets ICBS-01-100 2026-11-03_Captions_English (United Kingdom).txt}}{lines 1111--1226}
+\[
+\begin{array}{l|ccc}
+ &E[\text{borrower}] &E[\text{lender}]&E[\text{total}]\\\hline
+ \text{Safe}&1.5-4/3=1/6&4/3&1.5\\
+ \text{Risky}&\tfrac14(4-4/3)=2/3&\tfrac14(4/3)+\tfrac34(2/3)=5/6&1.5
+\end{array}
+\]
+In the bad state the lender takes the whole $2/3$; the borrower gets zero. The borrower gains $2/3-1/6=0.5$ in expectation at the lender's expense without creating any extra output. This is \emph{risk shifting}. Borrowers bid up the fixed supply. If the safe investment remains in use and $1/P<D<6/P$, indifference requires
+\[
+ \frac14\left(\frac6P-\frac43\right)+\frac34(0)=\frac32-\frac43=\frac16
+ \quad\Longrightarrow\quad \frac6P=2\quad\Longrightarrow\quad P=3.
+\]
+At 3 the bad payoff is $1/3$, the good payoff 2, verifying the default pattern. The borrower values the upside after repayment and does not pay the full downside.\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{p. 20}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/CF and CM Slides 2026 - Lecture 8-03Nov26.pdf}}{pp. 13--14}
+
+\Needspace{6\baselineskip}
+\paragraph{More dispersion at the same mean.}
+\textbf{Question.} Keep the safe payoff, borrowing terms and probabilities, but replace the risky payoffs 1 and 6 with 0 and 9. What happens to the price?\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{p. 21}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/CF and CM Slides 2026 - Lecture 8-03Nov26.pdf}}{p. 14}
+
+\textbf{Supplied answer.} $E[Y]=0.75(0)+0.25(9)=2.25$ as before. Yet
+\[
+ \tfrac14(9/P-4/3)=1/6\quad\Longrightarrow\quad P=9/2=4.5.
+\]
+The fundamental stays at 1.5. The larger upside raises borrowers' bids because losses in default fall on lenders. The mechanism predicts particularly large distortions in volatile segments, such as internet shares or property in Las Vegas, Los Angeles and Miami.\sourcecite{\detokenize{sources/lectures/2026-11-03_08/MS Corporate Finance and Capital Markets ACEX-04-455 2026-11-03_Captions_English (United Kingdom).txt}}{lines 1261--1304}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/MS Corporate Finance and Capital Markets ICBS-01-100 2026-11-03_Captions_English (United Kingdom).txt}}{lines 1343--1385}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{p. 21}
+
+\Needspace{6\baselineskip}
+\paragraph{Who ultimately bears the loss?}
+\textbf{Question.} Why would banks be willing to lend to people who might invest in this way? Return to $P=3$ with the original payoffs. Total risky supply is 1 and total bank loans are 10.\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{pp. 21--22}
+
+\textbf{Supplied answer.} Buying the risky supply uses 3 of the 10, leaving 7 for the safe asset. Each risky borrower buys $1/3$ of a unit. Expected bank receipts per unit lent are
+\[
+ 0.30\left[0.25\left(\frac43\right)+0.75\left(\frac13\right)\right]
+ +0.70\left(\frac43\right)=\frac{133}{120}\simeq1.11.
+\]
+Competitive banks pass this expected payoff to depositors. Market segmentation is essential: if depositors or banks could buy the safe investment directly, they would prefer 1.5. Depositors bear the agency cost. This explains why the bank example cannot simply assume unrestricted access to both investment opportunities.\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{pp. 22--23}
+
+\Needspace{6\baselineskip}
+\subsubsection{How a financial boom reaches the real economy}
+\begin{enumerate}
+\item Liberalisation or loose credit permits more borrowing against property and shares. Rising collateral values support further lending and can direct investment towards overpriced assets.
+\item A reversal can take days in securities markets or much longer in property. Falling collateral exposes highly leveraged borrowers.
+\item Defaults damage banks, can trigger currency crises and restrict credit to productive firms. Lay-offs and weak investment can persist long after prices fall.\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{p. 3}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{pp. 16--17}
+\end{enumerate}
+Japan illustrates this sequence. Liberalisation and support for the dollar accompanied credit growth. The Nikkei 225 rose from about 10,000 in 1985 to about 38,916 in December 1989. Policy tightened and the index reached 20,222 by 1 October 1990. Property fell too; defaults and bank retrenchment accompanied weak growth in the 1990s.\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{p. 17}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/MS Corporate Finance and Capital Markets ACEX-04-455 2026-11-03_Captions_English (United Kingdom).txt}}{lines 1321--1411}
+
+\begin{itemize}
+\item Historical cases include Dutch tulips in the 1630s, the South Sea and Mississippi episodes in 1720 and the 1929 crash. British restrictions on joint-stock finance and US securities regulation illustrate how crises can change access to capital. The 2007--09 crisis prompted Dodd--Frank and regulatory reform elsewhere.\sourcecite{\detokenize{sources/lectures/2026-11-03_08/CF and CM Slides 2026 - Lecture 8-03Nov26.pdf}}{p. 15}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{pp. 15--16}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/MS Corporate Finance and Capital Markets ICBS-01-100 2026-11-03_Captions_English (United Kingdom).txt}}{lines 921--959}
+\item Other examples include Nordic credit cycles, crises in Latin America and Asia, the 1997 Asian crisis, the dotcom collapse in 2000, Irish, Spanish and US housing, Chinese shares in 2014--16 and later Chinese real estate. A fall in technology shares need not damage banks as much as a collapse in widely pledged housing collateral.\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{p. 3}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{p. 16}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/MS Corporate Finance and Capital Markets ACEX-04-455 2026-11-03_Captions_English (United Kingdom).txt}}{lines 87--152}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/MS Corporate Finance and Capital Markets ICBS-01-100 2026-11-03_Captions_English (United Kingdom).txt}}{lines 1395--1489}
+\end{itemize}
+Fund managers also face asymmetric rewards. Success attracts funds and fees; failure may cost a job or reputation, while clients bear much of the capital loss. Collateral, law and reputation usually limit this incentive. At high uncertainty the gains from shifting risk may outweigh these restraints. Sanctions for default pose a trade-off: deterring reckless borrowing can also deter worthwhile entrepreneurial risk. This is one account of exceptional departures from discounted value, not a rule for identifying a peak or a guaranteed timetable for convergence.\sourcecite{\detokenize{sources/lectures/2026-11-03_08/CF and CM Slides 2026 - Lecture 8-03Nov26.pdf}}{p. 16}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/UG-CF and CM-Week-5-Lecture-8.pdf}}{pp. 23--24}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/MS Corporate Finance and Capital Markets ACEX-04-455 2026-11-03_Captions_English (United Kingdom).txt}}{lines 1423--1547}\sourcecite{\detokenize{sources/lectures/2026-11-03_08/MS Corporate Finance and Capital Markets ICBS-01-100 2026-11-03_Captions_English (United Kingdom).txt}}{lines 1251--1334}
+\end{document}

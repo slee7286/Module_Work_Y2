@@ -1,0 +1,469 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\usepackage{multirow,tikz}
+
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\allowdisplaybreaks[1]
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\definecolor{deep}{HTML}{153249}
+\definecolor{sea}{HTML}{006965}
+\hypersetup{bookmarksdepth=3,bookmarksopen=true,bookmarksopenlevel=1,linktoc=all,pdfauthor={BUSI50004 study notes},pdftitle={Corporate Finance and Capital Markets}}
+\setcounter{tocdepth}{1}
+\setlength{\parskip}{3pt plus 0.5pt minus 1pt}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4.4pt}
+\raggedbottom
+\widowpenalty=6000\clubpenalty=6000
+\makeatletter
+\renewcommand\section{\clearpage\@startsection{section}{1}{\z@}{-2.0ex}{1.7ex}{\normalfont\Large\sffamily\bfseries\color{deep}\raggedright}}
+\renewcommand\subsection{\Needspace{6\baselineskip}\@startsection{subsection}{2}{\z@}{-2.3ex plus -.6ex minus -.2ex}{.8ex}{\normalfont\large\bfseries\color{sea}\raggedright}}
+\renewcommand\subsubsection{\Needspace{5\baselineskip}\@startsection{subsubsection}{3}{\z@}{-2ex plus -.6ex minus -.2ex}{.55ex}{\normalfont\normalsize\bfseries\color{deep}\raggedright}}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{deep}Corporate Finance and Capital Markets}
+\fancyhead[R]{\small\sffamily\color{sea}BUSI50004}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\fontsize{8.5}{10.2}\selectfont\textcolor{black!62}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\fontsize{8.5}{10.2}\selectfont\textcolor{black!62}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+\raggedright\sffamily
+{\large\color{sea}\bfseries BUSI50004\hfill 2026--27\par}
+\vspace{9pt}{\color{sea}\hrule height 1.1pt}
+\vspace{36mm}
+{\fontsize{33}{40}\selectfont\bfseries\color{deep}Corporate Finance\\and Capital Markets\par}
+\vspace{7mm}{\Large\color{sea}Complete study notes\par}\hypersetup{pdfsubject={Payout and leverage and Problem Set 7}}
+\vspace{12mm}{\large\rmfamily\color{deep}Theory and applications\enspace /\enspace Tutorials and problem sets\\[3pt]Formula guide\enspace /\enspace Worked examinations\enspace /\enspace Reading notes\par}
+\vfill
+{\color{sea}\hrule height .8pt}\vspace{7pt}
+{\small Corporate Finance and Capital Markets\par}
+{\footnotesize\rmfamily CITATION-FREE STUDY NOTES: content not independently fact-checked\par}
+\end{titlepage}
+\pagenumbering{roman}\begingroup\setlength{\parskip}{0pt}
+\tableofcontents\endgroup
+\clearpage
+\pagenumbering{arabic}
+\section{Tutorial 7: Payout and leverage and Problem Set 7 (19--20 November 2026)}
+
+\label{tutorial:7}
+
+\Needspace{6\baselineskip}
+\subsection{Tutorial 7: payout policy and capital structure}
+\Needspace{6\baselineskip}
+\subsubsection{Section 10: cash distributions and investor preferences}
+\textbf{How much cash should a firm pay out to its shareholders? Should cash be redistributed by paying dividends or repurchasing shares? Can total equity value be increased holding total payouts constant but changing from dividends to repurchases?}
+
+\textbf{Supplied tutorial framework.} Hold investment fixed to separate payout from the choice of projects. At required equity return \(r\), the total-payout valuation is
+\[
+\begin{aligned}
+ V_{\rm equity}&=\sum_{t=1}^{\infty}\frac{\text{Total equity payouts}_t}{(1+r)^t},\\
+ \text{Total equity payouts}_t&=\text{Dividends}_t+\text{Share repurchases}_t.
+\end{aligned}
+\]
+\begin{itemize}
+\item \textbf{Dividends} are cash payments proportional to shares held. The sequence here is declaration date, ex-dividend date, record date, payment date. A buyer from the ex-dividend date does not acquire the impending dividend.
+\item \textbf{Repurchases} buy shares back from holders through the open market, tender offers, Dutch auctions or direct negotiation.
+\item \textbf{Modigliani and Miller (MM) dividend irrelevance.} With perfect capital markets, no taxes and fixed investment, changing payout policy does not create value. Investors can sell or buy shares to adjust their own cash receipts. Taxes, transaction costs, information asymmetry and agency problems can change this conclusion.
+ \begin{itemize}
+ \item \textbf{Leftist:} when dividends face heavier tax than gains, lower dividends and tax-efficient repurchases can raise value.
+ \item \textbf{Middle:} investors choose a payout clientele suited to their taxes. Once each clientele is served, switching payout policy need not change price.
+ \item \textbf{Rightist:} higher dividends can signal financial strength and raise value, especially when outsiders know little about prospects.
+ \end{itemize}
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\paragraph{Why are dividends `sticky'?}
+\textbf{Supplied tutorial answer.} Managers focus on changes rather than levels. Last period's dividend sets a benchmark; once a regular dividend is established, managers are reluctant to cut or eliminate it.
+
+\Needspace{6\baselineskip}
+\paragraph{What is the `bird in hand' view of dividends, and do you agree?}
+\textbf{Supplied tutorial answer.} ``A bird in hand is worth two in the bush'': some investors see cash received now as safe and capital gains as risky. The objection is that higher risk can be compensated by higher expected return. The preference for cash alone does not establish that a larger dividend creates value.
+
+\Needspace{6\baselineskip}
+\paragraph{Do repurchases affect EPS?}
+\textbf{Supplied tutorial answer.} Yes. Earnings per share (EPS) rise if net income is unchanged and the same earnings are divided among fewer outstanding shares.
+
+\Needspace{6\baselineskip}
+\paragraph{How might the life cycle stage of a firm affect its payout plan?}
+\textbf{Supplied tutorial answer.} Young firms tend to conserve cash for growth opportunities. Mature firms often generate more than they can reinvest, so they pay regular dividends and use repurchases to distribute temporary surpluses.
+
+\Needspace{6\baselineskip}
+\subsubsection{Section 11: leverage, required returns and value}
+\textbf{What choice of debt and equity should be used to finance the firm's assets? Does using different types of security create value?}
+
+\textbf{Supplied tutorial framework.} Let \(D,E\) denote market values of debt and equity and \(V=D+E\) total value. Debt-to-equity \(D/E\) measures borrowing per unit of equity; debt-to-value \(D/V\) and equity-to-value \(E/V\) are financing weights summing to one. A debt weight of 40\%, for instance, means \(D/E=0.4/0.6\), not 0.4. Let \(r_A,r_D,r_E\) denote the asset, debt and equity costs of capital.
+
+\Needspace{6\baselineskip}
+\paragraph{MM without taxes: why equity becomes riskier.}
+The split of risk changes even when total asset risk is fixed.\par
+\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.64\linewidth]{figures/089838db0a1061473b6c23b6b6058dcc20c696c342ad4737fb0971b062412597.png}\par
+\small Required returns against \(D/E\). While debt is risk-free, \(r_D\) is flat. Once lenders share more risk, \(r_D\) rises and \(r_E\) rises more slowly.
+\end{minipage}
+
+\begin{itemize}
+\item Assume perfect capital markets, no taxes, bankruptcy costs or agency costs, and symmetric information. \textbf{MM I:} levered and unlevered firms holding the same assets are worth the same: \(V_L=V_U=D+E\).
+\item \textbf{MM II:} the firm's operating cash flows remunerate both creditors and owners. Equate expected dollar returns, then isolate \(r_E\) for \(E>0\):
+\end{itemize}
+\[
+\begin{aligned}
+ r_A V_U&=r_E E+r_D D,\qquad r_A(D+E)=r_E E+r_D D,\\
+ r_A&=\frac{E}{D+E}r_E+\frac{D}{D+E}r_D,\\
+ r_A-\frac{D}{D+E}r_D&=\frac{E}{D+E}r_E,\\
+ \frac{D+E}{E}r_A-\frac{D+E}{E}\frac{D}{D+E}r_D&=\frac{D+E}{E}\frac{E}{D+E}r_E,\\
+ \left(\frac{D}{E}+1\right)r_A-\frac{D}{E}r_D&=r_E,\\
+ r_E&=\frac{D}{E}r_A+r_A-\frac{D}{E}r_D=r_A+\frac{D}{E}(r_A-r_D).
+\end{aligned}
+\]
+The same weighting gives the risk--leverage relationship:
+\[
+ \beta_A=\frac{D}{D+E}\beta_D+\frac{E}{D+E}\beta_E
+ \quad\Longrightarrow\quad
+ \beta_E=\beta_A+\frac{D}{E}(\beta_A-\beta_D).
+\]
+\textbf{Interpretation.} Business risk comes from operations, not financing. Debt has priority. More debt leaves equity a smaller residual claim bearing more risk per pound, raising its required return. In this setting the weighted average cost of capital (WACC) stays at \(r_A\): changing who gets paid first does not change the underlying risky cash flows.
+
+\Needspace{6\baselineskip}
+\paragraph{Corporate taxes and financial distress.}
+Tax relief and distress affect the cash left for investors in opposite directions.\par
+\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.49\linewidth]{figures/55b63fad3802c2f57dca350442e87b7242a7329737045fe7a85958c841ff4e24.png}\par
+\small The tax shield adds to all-equity value. Expected distress costs open a gap between that upper curve and firm value.
+\end{minipage}
+
+With perpetual debt, corporate tax rate \(t=T_c\) and tax shields as risky as the interest generating them, deductible interest reduces tax and increases cash available to investors. Before distress costs,
+\[
+\begin{aligned}
+ \text{MM I:}\quad V_L&=V_U+T_cD,\\
+ \mathrm{WACC}&=\frac{D}{D+E}r_D(1-t)+\frac{E}{D+E}r_E,\\
+ \text{MM II:}\quad r_E&=r_A+\frac{D}{E}(r_A-r_D)(1-t).
+\end{aligned}
+\]
+With distress, the trade-off becomes
+\[
+ V_L=V_U+PV(\text{tax shield})-PV(\text{costs of financial distress}).
+\]
+Both the probability of distress and the size of direct and indirect costs matter. At an interior optimum the marginal tax benefit equals the marginal expected distress cost.
+
+\Needspace{6\baselineskip}
+\subsubsection{Worked examples: undoing a firm's financial choices}
+\Needspace{6\baselineskip}
+\paragraph{Homemade dividends: MNL.}
+MNL company has excess cash (in excess of the cash required for operations) and is considering two different dividend policies. Following Policy 1, the firm would pay out dividends of \$4 per share, whereas under Policy 2, the payout would be \$8 per share. MNL’s current share price is \$20. Alternatively, MNL could invest all the excess cash in a new project and stop paying out dividends. The project costs \$10 million today and generates cash flows of \$6 million and \$5 million in one and two years, respectively. The appropriate discount rate is 10\%, MNL has no debt, and there are 1 million shares outstanding. There are no taxes.
+\begin{itemize}
+\item[(a)] Show how an investor with 20 shares can replicate Policy 2 should MNL adopt Policy 1, and vice-versa. (If necessary, you can trade parts of a share, e.g. one-third of a share)
+\item[(b)] Would this investor prefer MNL to invest in the new project instead of following payout policies 1 or 2? Comment on your results by showing the effect of the project on the wealth of this investor.
+\end{itemize}
+
+\textbf{Supplied tutorial answer.} \textbf{(a)} Start with \(20(\$20)=\$400\). After a dividend \(d\), the ex-dividend price is \(20-d\). Trade at that price, not at \$20.
+\begin{itemize}
+\item \textbf{Firm chooses Policy 1, investor wants Policy 2.} Receive \(20(4)=\$80\), but want \(20(8)=\$160\). Sell \(80/(20-4)=5\) shares at \$16, leaving 15. Total wealth is \(80+80+15(16)=80+80+240=\$400\).
+\item \textbf{Firm chooses Policy 2, investor wants Policy 1.} Receive \$160 but want only \$80. Reinvest \$80 at \$12, buying \(80/12=6\tfrac23\) shares. Hold \(26\tfrac23\) shares. Total wealth is \(160-80+(26\tfrac23)(12)=160-80+320=\$400\).
+\end{itemize}
+The investor selects the desired split between cash and shares without changing total wealth.
+
+\textbf{(b)} In millions of dollars,
+\[
+ \mathrm{NPV}=-I_0+\sum_{t=1}^{2}\frac{CF_t}{(1+r)^t}
+ =-10+\frac{6}{1.10}+\frac{5}{1.10^2}\simeq-0.41.
+\]
+Divide by one million shares: a fall of about \$0.41 per share. With rounded inputs, \(20(20-0.41)=\$391.80\), down about \$8.20. Prefer either payout to this negative-NPV investment. MM dividend irrelevance holds investment fixed; accepting the project changes investment.
+
+\textbf{Independent precision check.} The signed price change is negative: \(-\$0.413223\ldots\) per share. Rounding only at the end gives wealth of \$391.74 and a loss of \$8.26.
+
+\Needspace{6\baselineskip}
+\paragraph{Homemade leverage: MNL.}
+MNL company is considering converting its all-equity capital structure to one that is 40\% debt. Currently, there are 200 shares outstanding and the share price is \$10. Earnings Before Interest and Taxes (EBIT) are expected to remain at \$500 forever. The interest rate on new debt is 10\% and there are no taxes. You own 20 shares of equity in MNL. Suppose MNL does convert to the proposed capital structure with 40\% debt. Assume all earnings are paid as dividends in both alternatives. Show how you could unlever your shares to recreate the original all-equity capital structure. Comment on your results.
+
+\textbf{Supplied tutorial answer.} The original all-equity firm is worth \(200(\$10)=\$2{,}000\). Borrow \(0.40(2{,}000)=\$800\) and repurchase \(800/10=80\) shares, leaving 120 shares worth \$1,200. Interest is \(0.10(800)=\$80\); net income falls from \$500 to \$420. With 100\% payout, dividends per share equal EPS.
+\[
+\begin{array}{lrr}
+\text{Amounts in dollars unless stated}&\text{All equity}&\text{40\% debt}\\\hline
+\text{Assets}&2{,}000&2{,}000\\
+\text{Debt}&0&800\\
+\text{Equity}&2{,}000&1{,}200\\
+\text{Interest rate available}&10\%&10\%\\
+\text{Market price per share}&10&10\\
+\text{Shares outstanding}&200&120\\
+\text{EBIT}&500&500\\
+\text{Interest}&0&80\\
+\text{Net income}&500&420\\
+\text{Payout ratio}&100\%&100\%\\
+\text{EPS and dividend per share}&500/200=2.50&420/120=3.50\\\hline
+\text{Initial shares owned}&20&20\\
+\text{Shares sold}&0&8\\
+\text{Shares kept}&20&12\\
+\text{Dividends received}&50&42\\
+\text{Interest from lending}&0&8\\
+\text{Total cash flow}&50&50
+\end{array}
+\]
+Keeping 20 shares raises expected dividends from \(20(2.50)=\$50\) to \(20(3.50)=\$70\), at higher risk. Undo the leverage: sell 40\% of the shares, lend \(8(10)=\$80\) at 10\% and keep 12 shares. Annual cash flow is \(80(0.10)+12(3.50)=8+42=\$50\). Holding the firm's debt and equity proportions personally restores the original asset exposure.
+
+\Needspace{6\baselineskip}
+\subsubsection{Tutorial exercises: clienteles, refinancing and debt risk}
+\Needspace{6\baselineskip}
+\paragraph{Exercise 1: who sets the price?}
+Consider an economy with three types of investor. There are individuals who are taxed at high rates on dividend income and low effective rates on capital gains, corporations that pay a high effective tax rate on capital gains and a low rate on dividends and institutions that pay no taxes on dividends or capital gains. There are three types of stock in this economy and the before-tax payouts on each are as follows.
+\[\begin{array}{lrrr}\text{Before-tax payoffs per period}&\text{Low Payout}&\text{Medium Payout}&\text{High Payout}\\\hline
+\text{Dividends}&\$5&\$5&\$30\\\text{Capital Gains}&\$15&\$5&\$0\end{array}\]
+These payoffs are expected to persist in perpetuity. The tax rates of the three types of investor for dividends and capital gains are as shown below. There is \$100 billion of the low payout stock, \$50 billion of the medium payout stock, and \$120 billion of the high payout stock. The total holdings of stock of individuals is \$80 billion and the total holdings of stock by corporations is \$10 billion. The remainder is held by the institutions. All three groups are risk neutral and choose the stocks they invest in to maximize their after-tax income.
+\[\begin{array}{lrrr}\text{Tax rate on}&\text{Individuals}&\text{Corporations}&\text{Institutions}\\\hline
+\text{Dividends}&50\%&5\%&0\%\\\text{Capital Gains}&15\%&35\%&0\%\end{array}\]
+\begin{itemize}
+\item[(a)] Which is the marginal group in this economy that determines the prices of the stocks?
+\item[(b)] Suppose the after-tax opportunity cost of capital for this marginal group is 12 percent what are the prices of the low, medium and high payout stocks?
+\item[(c)] Give a table showing the after-tax payoffs (i.e. including after-tax dividends and after-tax capital gains) as a percentage of price of the three types of stock for the three groups.
+\item[(d)] Give a table showing the dollar amounts of low, medium and high payout stock held by each of the three groups.
+\end{itemize}
+
+\textbf{Supplied tutorial answer.}
+\begin{itemize}
+\item[(a)] The \textbf{marginal investor} is one whose willingness to trade at the market price helps determine that price. Individuals prefer low payouts, corporations high. Together they can invest only \$90bn, insufficient even to absorb either the \$100bn low-payout or the \$120bn high-payout supply. Institutions must hold some of both and all the medium-payout stock. They are marginal in all three, so each must offer their required return.
+\item[(b)] The tax-exempt institutions receive dividend \(d\) plus capital gain \(g\). For the level perpetual payoff, \(r=(d+g)/P\), so
+\[
+ P_L=\frac{5+15}{0.12}\simeq\$166.67,\quad
+ P_M=\frac{5+5}{0.12}\simeq\$83.33,\quad
+ P_H=\frac{30+0}{0.12}=\$250.
+\]
+\item[(c)] For dividend and gains tax rates \(t_d,t_g\), the after-tax return is
+\[
+ r_{\rm after}=\frac{d(1-t_d)+g(1-t_g)}{P}.
+\]
+For individuals use \((1-t_d,1-t_g)=(0.50,0.85)\); for corporations use \((0.95,0.65)\). Thus the after-tax dollar numerators are
+\[
+\begin{array}{lrrr}&L&M&H\\\hline
+\text{Individuals}&2.50+12.75&2.50+4.25&15+0\\
+\text{Corporations}&4.75+9.75&4.75+3.25&28.50+0\\
+\text{Institutions}&5+15&5+5&30+0\end{array}
+\]
+Dividing each column by its unrounded price gives
+\[
+\begin{array}{lrrr}&\text{Low payout}&\text{Medium payout}&\text{High payout}\\\hline
+\text{Individuals}&9.15\%&8.10\%&6.00\%\\
+\text{Corporations}&8.70\%&9.60\%&11.40\%\\
+\text{Institutions}&12\%&12\%&12\%\end{array}
+\]
+\item[(d)] Each taxable group chooses its highest after-tax rate. Institutions absorb what remains:
+\[
+\begin{array}{lrrr}\text{Holdings (\$bn)}&\text{Low}&\text{Medium}&\text{High}\\\hline
+\text{Individuals}&80&0&0\\
+\text{Corporations}&0&0&10\\
+\text{Institutions}&100-80=20&50&120-10=110\end{array}
+\]
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\paragraph{Exercise 2: XS corporation.}
+The XS corporation operates in a world with no taxes and perfect capital markets. It currently has \$1.5 billion of equity and \$0.3 billion of debt. Its debt is risk free and has a beta of 0. The firm plans to issue another \$0.4 billion of debt to retire \$0.4 billion of equity. This debt will also be risk free. The CAPM holds. The beta of the firm’s assets is 1.2. The risk-free rate is 5\%. The expected return on the market portfolio is 14\%.
+\begin{itemize}
+\item[(a)] What is the expected return on the firm’s equity before the refinancing?
+\item[(b)] What is the expected return on the firm’s equity after the refinancing? Comment on the results.
+\item[(c)] Nikhil’s optimal portfolio contains \$500,000 of XS’s equity before the refinancing. How much is his optimal holding of the firm’s equity after the refinancing?
+\item[(d)] Suppose that after the refinancing the firm makes an unanticipated announcement that it will undertake an investment project with a cost of \$90 million and an NPV of \$20 million. It issues \$60 million in equity and \$30 million in debt to finance the project. What is the value of the firm’s equity after this?
+\end{itemize}
+
+\textbf{Supplied tutorial answer.} Use \(\beta_E=\beta_A+(D/E)(\beta_A-\beta_D)\) then \(r_E=r_f+\beta_E(r_M-r_f)\). Monetary values in the calculations below are billions of dollars unless stated otherwise.
+\begin{itemize}
+\item[(a)] Before refinancing, \(E=1.5\), \(D=0.3\), \(\beta_D=0\). Hence
+\[
+ \beta_E=1.2+\frac{0.3}{1.5}(1.2-0)=1.44,\qquad
+ r_E=5\%+1.44(14\%-5\%)=17.96\%.
+\]
+\item[(b)] After refinancing, \(E=1.5-0.4=1.1\), \(D=0.3+0.4=0.7\). Hence
+\[
+ \beta_E=1.2+\frac{0.7}{1.1}(1.2-0)\simeq1.9636,\qquad
+ r_E\simeq5\%+1.9636(14\%-5\%)\simeq22.67\%.
+\]
+\item[(c)] Preserve Nikhil's fraction of equity. Convert \$500,000 to \$0.0005bn before comparing it with the firm's total equity:
+\[
+ \frac{0.0005}{1.5}=\frac{x}{1.1}\quad\Rightarrow\quad
+ x=\frac{0.0005}{1.5}(1.1)=3.6666\ldots\times10^{-4}\text{ billion}\simeq\$366{,}667.
+\]
+\item[(d)] Add the new equity contribution and the unanticipated project NPV to post-refinancing equity:
+\[
+ E'=1.1+60\times10^6\times10^{-9}+20\times10^6\times10^{-9}=\$1.18\text{bn}.
+\]
+The \$30m debt contribution comes with an equal new debt claim.
+\end{itemize}
+\textbf{Independent correction and comment.} The last line of (b) labels 22.67\% ``before'' refinancing; it is the \emph{after} rate. Raising debt changes neither the assets nor their beta. It concentrates the same market risk in less equity, so the higher expected equity return is compensation for risk. Nikhil can preserve the same exposure with less equity and put the difference in the risk-free asset.
+
+\Needspace{6\baselineskip}
+\paragraph{Exercise 3: SI corporation.}
+SI corporation operates in an economy with no taxes and perfect capital markets, so there are no costs of bankruptcy or any other kind of friction. It has an expected operating income of \$100 million per year. The expected amount paid to debtholders is \$40 million per year and the expected amount paid to equityholders is \$60 million per year. The debt of the firm is a perpetuity. The expected rate of return on the firm’s assets is 12\%. The CAPM holds. The rate of return on the market portfolio is 16\% and the risk-free rate is 6\%. The firm’s debt currently has a beta of 0.4. The firm has decided to change its debt/equity ratio by issuing equity and using the funds to repurchase debt. After this change in capital structure, the remaining debt will be risk free and have a beta of 0 and the expected amount going to debt will be \$20 million per year.
+\begin{itemize}
+\item[(a)] Before the change in capital structure, what is the total value of the firm’s (i) debt (ii) equity?
+\item[(b)] After the change in capital structure, what is the total value of the firm’s (i) debt (ii) equity?
+\item[(c)] What is the expected return on the equity of the firm after it changes its capital structure?
+\end{itemize}
+
+\textbf{Supplied tutorial answer.} Treat the expected operating income as a level perpetuity. Values are millions of dollars.
+\begin{itemize}
+\item[(a)] \(V=100/0.12=833.33\ldots\). Debt is initially risky, so \(r_D=6\%+0.4(16\%-6\%)=10\%\).
+ \begin{itemize}
+ \item[(i)] \(D=40/0.10=400\).
+ \item[(ii)] \(E=833.33\ldots-400=433.33\ldots\).
+ \end{itemize}
+\item[(b)] MM I leaves total value at \(833.33\ldots\), but the remaining debt is risk-free.
+ \begin{itemize}
+ \item[(i)] \(D'=20/0.06=333.33\ldots\).
+ \item[(ii)] \(E'=833.33\ldots-333.33\ldots=500\).
+ \end{itemize}
+\item[(c)] Equity now receives \(100-20=80\) annually. Solve \(500=80/r_E\), giving \(r_E=80/500=16\%\). Check with CAPM:
+\[
+\begin{aligned}
+ 12\%&=6\%+\beta_A(16\%-6\%)\quad\Rightarrow\quad\beta_A=0.6,\\
+ \beta_E&=0.6+\frac{333.33\ldots}{500}(0.6-0)=1,\\
+ r_E&=6\%+1(16\%-6\%)=16\%.
+\end{aligned}
+\]
+\end{itemize}
+The perpetuity calculation and the risk-based calculation agree: after the swap, all market exposure sits in equity, which now has the market's beta.
+
+\Needspace{6\baselineskip}
+\subsubsection{Discussion: a temporary increase in oil profits}
+The \emph{Financial Times} article ``European oil majors lift buybacks as Iran war drives bumper profits'' links disruption to profits approaching 2022 levels. Shell's chief executive warned against letting surplus cash ``burn a hole in our pockets''. 
+\begin{itemize}
+\item Shell increased quarterly buybacks from \$3bn to \$5bn.
+\item TotalEnergies raised its dividend by 6\% year on year and buybacks from \$1.5bn to \$2.5bn in each of the next two quarters.
+\item Repsol announced €950m of new buybacks after €850m since March, and an 8\% year-on-year dividend increase.
+\end{itemize}
+\textbf{Assume oil prices return to normal next year. How might the companies' payout policies change?}
+
+\textbf{Independent discussion answer.} If the extra cash disappears, reducing or suspending the extra buybacks is easier than reversing a regular dividend increase. Shell can scale back purchases; TotalEnergies and Repsol may try to maintain the new dividend level while slowing its growth. A cut becomes more plausible if normal cash flows cannot support that dividend after worthwhile investment. The distinction is between a temporary surplus and sustainable earnings.
+
+\Needspace{6\baselineskip}
+\subsection{Problem Set 7: payout policy, dividends and tax clienteles}
+\textbf{20 points. Due Wednesday 25 November 2026 at 9:00.}
+
+\Needspace{6\baselineskip}
+\subsubsection{Distributions and homemade dividends}
+
+\Needspace{6\baselineskip}
+\paragraph{Question 1: cash dividends.}
+Which of the following statements is/are correct?
+\begin{itemize}
+\item[A.] If a dividend is unlikely to be repeated in the future, it is usually called a ``special'' dividend
+\item[B.] Dividends are sent to all stockholders who are registered on the record date
+\item[C.] If a firm fixes its investment and borrowing policy additional cash dividends can only come from the sale of shares
+\item[D.] Other things equal, a high tax rate on dividends means that investors expect a lower rate of return on stocks
+\item[E.] None of the above
+\end{itemize}
+
+\textbf{Supplied worked answer (3 points).} \textbf{A, B and C.}
+\begin{itemize}
+\item A special dividend is normally reserved for a payment unlikely to recur. Payment goes to holders registered on the specified record date.
+\item With borrowing and investment \emph{including investment in cash} fixed, the only source of extra cash for dividends is a share issue.
+\item D reverses the sign. For a given opportunity cost, a higher dividend tax requires a \emph{higher} pre-tax return to compensate.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\paragraph{Question 2: assumptions of irrelevance.}
+Which of the assumptions below are not necessary for MM's ``dividend irrelevance'' argument?
+\begin{itemize}
+\item[A.] That future stock prices are certain
+\item[B.] That there are no taxes on dividends
+\item[C.] That there are no issue costs
+\item[D.] None of the above
+\end{itemize}
+
+\textbf{Supplied worked answer (1 point).} \textbf{A.} MM assume no issue costs and no dividend taxes in this argument. They need not assume certainty of future share prices.
+
+\Needspace{6\baselineskip}
+\paragraph{Question 3: a fair-price repurchase.}
+A firm has \$1 per share in cash, which it will use either to repurchase shares, or to pay a cash dividend. Share price is \$20. Other things equal, what will the share price after a repurchase at \$20 be if MM holds?
+
+\textbf{Supplied worked answer (2 points).} \textbf{\$20.} The cash distributed is \(1/20=5\%\) of initial equity value. At the fair price, the share count also falls by 5\%. For \(N\) initial shares,
+\[
+ P_{\rm after}=\frac{20N-N}{N-N/20}=\frac{19N}{0.95N}=\$20.
+\]
+
+\Needspace{6\baselineskip}
+\paragraph{Question 4: Tar Heel Shoe.}
+You own 500 shares of Tar Heel Shoe, paying an annual dividend of \$2 per share and currently selling at \$35 per share (before the dividend). You depend on the dividend to pay the rent. Suppose the firm eliminates the dividend and repurchases shares at \$35 instead. What will you be able to do to replace next year's dividend check? Assume you pay no taxes and the middle-of-the-roader's theory holds.
+
+\textbf{Supplied worked answer (2 points).} The annual dividend represented \(2/35\) of the holding's value. Sell that fraction of the shares:
+\[
+ \frac{2}{35}(500)=\frac{1{,}000}{35}\simeq28.6\text{ shares}.
+\]
+At \$35 per share the exact fractional sale replaces the \(500(\$2)=\$1{,}000\) cheque.
+
+\Needspace{6\baselineskip}
+\subsubsection{Examination questions: taxes and equilibrium holdings}
+
+\Needspace{6\baselineskip}
+\paragraph{Question 5: Cannon and Dorkus.}
+On January 1, X8 Timothy bought 200 shares of Cannon and 200 shares of Dorkus. Both cost \$20 per share at that time. He sold 50 of each on December 31, X8 and received \$22 per share for Cannon and \$21.75 per share for Dorkus. He sold the remaining shares of both corporations on December 31, X9 and received \$24 per share for Cannon and \$23 per share for Dorkus. Cannon paid no dividends at all during the time he held it. Dorkus paid an annual dividend of \$0.75 per share on December 31 every year he held them and he received the full dividend before he sold them. Timothy was in the 28 percent tax bracket in both years and paid the same tax rate on dividends and realized capital gains.
+\begin{itemize}
+\item[(a)] What were the total cash receipts after taxes from each stock on December 31, X8 and December 31, X9?
+\item[(b)] Suppose Timothy's after tax opportunity cost of capital is 15 percent. Did he do better on his Cannon stock or his Dorkus stock?
+\end{itemize}
+
+\textbf{Supplied worked answer (6 points).} \textbf{(a)} Tax applies to realised gains and dividends, not the return of original principal. Retain \(1-0.28=0.72\) of taxable cash. Dorkus pays on 200 shares before the first sale and 150 before the last. All amounts below are dollars.\par
+\[
+\begin{array}{lrr}&\text{31 Dec X8}&\text{31 Dec X9}\\\hline
+\text{Cannon: capital gain}&50(2)&150(4)\\
+\text{Gain after tax}&72&432\\
+\text{Principal}&1{,}000&3{,}000\\
+\text{Total receipts}&1{,}072&3{,}432\\\hline
+\text{Dorkus: capital gain}&50(1.75)&150(3)\\
+\text{Gain after tax}&63&324\\
+\text{Dividend after tax}&200(0.75)(0.72)=108&150(0.75)(0.72)=81\\
+\text{Principal}&1{,}000&3{,}000\\
+\text{Total receipts}&1{,}171&3{,}405\end{array}
+\]
+\textbf{(b)} Each initial holding cost \(200(20)=\$4{,}000\). Discount the after-tax receipts at 15\%:
+\[
+\begin{aligned}
+ \mathrm{DCF}_{\rm Cannon}&=-4{,}000+\frac{1{,}072}{1.15}+\frac{3{,}432}{1.15^2}\simeq-\$472.74,\\
+ \mathrm{DCF}_{\rm Dorkus}&=-4{,}000+\frac{1{,}171}{1.15}+\frac{3{,}405}{1.15^2}\simeq-\$407.07.
+\end{aligned}
+\]
+Timothy did better on \textbf{Dorkus}. Neither met his opportunity cost, but Dorkus had the higher net present value.
+
+\Needspace{6\baselineskip}
+\paragraph{Question 6: tax clienteles in equilibrium.}
+Consider an economy with three types of investors. There are individuals who are taxed at high rates on dividend income and low effective rates on capital gains, corporations who pay a high effective tax rate on capital gains and a low rate on dividends and institutions that pay no taxes on dividends or capital gains. There are three types of stock in this economy, low payout, medium payout and high payout. The before and after tax total payoffs (i.e. including dividends and capital gains) on these three types of stock for the three groups are as follows.
+\[\begin{array}{lrrr}\text{Stock}&\text{Low Payout}&\text{Medium Payout}&\text{High Payout}\\\hline
+\text{Before-tax Payoffs}&\$25&\$25&\$25\\\text{After-tax Payoffs for}\\
+\quad\text{Individuals}&\$18&\$16&\$12\\\quad\text{Corporations}&\$17&\$19&\$21\\\quad\text{Institutions}&\$25&\$25&\$25\end{array}\]
+The total amount of low, medium and high payout stock in the economy is \$750 million, \$900 million and \$1,400 million respectively. Individuals’ and corporations’ total holdings of stock are \$600 million and \$400 million respectively. All three groups are risk neutral and choose the stocks they invest in to maximize their after-tax income.
+\begin{itemize}
+\item[(a)] Give a table showing the equilibrium holdings of individuals, corporations and institutions of low, medium and high payout stocks respectively.
+\item[(b)] If the price of the medium payout stock is \$48 per share, what are the prices of the low and high payout stocks respectively? Explain briefly why they must take on these values.
+\end{itemize}
+
+\textbf{Supplied worked answer (6 points).} \textbf{(a)} Individuals receive the most after tax from low payout, corporations from high payout. Institutions are tax-exempt and absorb the remainder:
+\[
+\begin{array}{lrrr}
+\text{Holdings (\$m)}&\text{Low}&\text{Medium}&\text{High}\\\hline
+\text{Individuals}&600&0&0\\
+\text{Corporations}&0&0&400\\
+\text{Institutions}&150&900&1{,}000\\\hline
+\text{Total}&750&900&1{,}400
+\end{array}
+\]
+\textbf{(b)} \(P_{\rm low}=P_{\rm high}=\$48\) per share. Institutions must hold all three and receive \$25 from each. If low payout cost less than \$48, it would offer them a higher return. They would not willingly hold all \$900m of medium payout, nor would demand clear the high-payout supply. Equal prices make these marginal holders indifferent and clear all three markets.
+\end{document}

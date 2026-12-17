@@ -1,0 +1,305 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\usepackage{multirow,tikz}
+
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\allowdisplaybreaks[1]
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\definecolor{deep}{HTML}{153249}
+\definecolor{sea}{HTML}{006965}
+\hypersetup{bookmarksdepth=3,bookmarksopen=true,bookmarksopenlevel=1,linktoc=all,pdfauthor={BUSI50004 study notes},pdftitle={Corporate Finance and Capital Markets}}
+\setcounter{tocdepth}{2}
+\setlength{\parskip}{3pt plus 0.5pt minus 1pt}
+\newcommand{\studygroup}[1]{\par\Needspace{6\baselineskip}\addvspace{.8em}{\color{sea}\sffamily\bfseries #1\par}\nobreak\vspace{3pt}\hrule\nobreak}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4.4pt}
+\raggedbottom
+\widowpenalty=6000\clubpenalty=6000
+\makeatletter
+\let\oldtocsection\l@section
+\renewcommand*\l@section[2]{\Needspace{3.35\baselineskip}\oldtocsection{#1}{#2}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.55em}{3.15em}}
+% Keep a numbered topic's destination inside its heading box. Otherwise a
+% figure can push the heading to the next page without moving the anchor.
+\def\study@move@subsection{1}
+\def\study@move@subsubsection{1}
+\let\study@hyperstep\hyper@refstepcounter
+\def\hyper@refstepcounter#1{%
+  \ifcsname study@move@#1\endcsname
+    \hyper@makecurrent{#1}%
+  \else\study@hyperstep{#1}\fi}
+\protected\def\study@anchor#1{\Hy@raisedlink{\hyper@anchorstart{#1}\hyper@anchorend}}
+\let\study@number\@seccntformat
+\def\@seccntformat#1{%
+  \ifcsname study@move@#1\endcsname\study@anchor{\@currentHref}\fi
+  \study@number{#1}}
+\renewcommand\section{\clearpage\@startsection{section}{1}{\z@}{-2.0ex}{1.7ex}{\normalfont\Large\sffamily\bfseries\color{deep}\raggedright}}
+\renewcommand\subsection{\Needspace{6\baselineskip}\@startsection{subsection}{2}{\z@}{-2.3ex plus -.6ex minus -.2ex}{.8ex}{\normalfont\large\bfseries\color{sea}\raggedright}}
+\renewcommand\subsubsection{\Needspace{5\baselineskip}\@startsection{subsubsection}{3}{\z@}{-2ex plus -.6ex minus -.2ex}{.55ex}{\normalfont\normalsize\bfseries\color{deep}\raggedright}}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{deep}Corporate Finance and Capital Markets}
+\fancyhead[R]{\small\sffamily\color{sea}BUSI50004}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{black!62}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{black!62}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+\raggedright\sffamily
+{\large\color{sea}\bfseries BUSI50004\hfill 2026--27\par}
+\vspace{9pt}{\color{sea}\hrule height 1.1pt}
+\vspace{36mm}
+{\fontsize{33}{40}\selectfont\bfseries\color{deep}Corporate Finance\\and Capital Markets\par}
+\vspace{7mm}{\Large\color{sea}Complete study notes\par}\hypersetup{pdfsubject={Capital structure}}
+\vspace{12mm}{\large\rmfamily\color{deep}Theory and applications\enspace /\enspace Tutorials and problem sets\\[3pt]Formula guide\enspace /\enspace Worked examinations\enspace /\enspace Reading notes\par}
+\vfill
+{\color{sea}\hrule height .8pt}\vspace{7pt}
+{\small Corporate Finance and Capital Markets\par}
+{\footnotesize\rmfamily CITATION-FREE STUDY NOTES: content not independently fact-checked\par}
+\end{titlepage}
+\pagenumbering{roman}\begingroup\setlength{\parskip}{0pt}
+\addtocontents{toc}{\protect\studygroup{Theory and applications}}
+\tableofcontents\endgroup
+\clearpage
+\pagenumbering{arabic}
+\section{Section 11: Capital structure (17 and 24 November 2026)}
+
+\label{section:11}
+
+\Needspace{6\baselineskip}
+\subsection{Saw Company: can borrowing make shareholders richer?}
+Capital structure is the mix of claims on a firm's assets. Write \(D\) for the market value of debt, \(E\) for that of equity and \(V=D+E\). The debt ratio is \(D/V\); leverage measured as \(D/E\) has a different denominator. A firm financed entirely by equity is \emph{unlevered}. To isolate the effect of financing, keep its assets and operating policy fixed.
+
+\Needspace{6\baselineskip}
+\subsubsection{Earnings per share and the crossover point}
+\textbf{Question.} Saw pays no taxes, operates in perfect capital markets and distributes all operating income as dividends when unlevered. It has 100 shares at \$20, no debt and a level expected earnings stream in perpetuity. Operating income may be \$100, \$250 (the expected outcome) or \$300. Mr Modigliani proposes to borrow \$1,000 at the risk-free borrowing and lending rate of 10\% and buy back 50 shares. He argues:
+\begin{quote}
+It can be seen from this diagram that the effect of leverage depends on the company's operating income. If this is greater than \$200, the EPS are increased by leverage and our shareholders are better off. If it is less than \$200, the EPS are reduced by leverage. Our capital structure decision, therefore, depends on what we think operating income will be. Since on average we expect operating income to be \$250 which is above the critical level of \$200, the shareholders will be better off with levered capital structure.
+\end{quote}
+Is this argument correct do you think?
+
+\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.75\linewidth]{figures/8e7d2db9efbdd174b23f433a383f730ee0b7f34078b0732d3c9d404f3366d91e.png}\par
+\small Saw's annual earnings per share (EPS) against operating income. The steeper line is the proposed financing mix.
+\end{minipage}
+
+\textbf{Supplied worked answer (Ms Miller).} No. His calculation of expected EPS is right, but an investor can obtain precisely these payoffs without the company borrowing. First, the firm starts with \(V=100(20)=\$2,000\). Annual interest after the repurchase is \(0.10(1,000)=\$100\). For operating income \(X\) in the stated range,
+\[
+ \mathrm{EPS}_U=\frac{X}{100},\qquad \mathrm{EPS}_L=\frac{X-100}{50},\qquad
+ \frac{X}{100}=\frac{X-100}{50}\ \Longleftrightarrow\ X=200.
+\]
+\begin{center}\small
+\begin{tabular}{lrrr}
+\hline
+Operating income (\$) & 100 & 250 (expected) & 300\\ \hline
+All equity: EPS (\$) & 1 & 2.50 & 3\\
+Return on equity & 5\% & 12.5\% & 15\%\\
+With debt: interest (\$) & 100 & 100 & 100\\
+Earnings for 50 shares (\$) & 0 & 150 & 200\\
+EPS with debt (\$) & 0 & 3 & 4\\
+Return on equity & 0\% & 15\% & 20\%\\
+Return on debt & 10\% & 10\% & 10\%\\ \hline
+\end{tabular}
+\end{center}
+Here the annual equity return is EPS divided by \$20, since earnings are paid out and there is no anticipated growth. The \$250 is a given expectation, not an instruction to weight the three columns equally.
+
+\begin{itemize}
+\item \textbf{Homemade leverage.} Buy two unlevered shares for \$40 and borrow \$20 personally at 10\%. The investor commits \$20. In the three cases, respectively,
+\[
+  (2,5,6)-(2,2,2)=(0,3,4),\qquad
+  \frac{(0,3,4)}{20}=(0\%,15\%,20\%).
+\]
+\item These are the cash flows of one levered share in \emph{each} state. Equal payoffs must have equal prices: otherwise buy the cheaper claim and sell the dearer one. Thus \(P_L=2(20)-20=\$20\). After the repurchase \(V_L=50(20)+1,000=\$2,000=V_U\).
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\paragraph{Undoing leverage.}
+\textbf{Question.} Continuing with our Saw example, suppose the firm was levered to start with and had fifty percent debt and fifty percent equity. How could somebody create the equivalent of unlevered equity using levered equity and debt? Consider the following strategy. Buy 1 levered share at \$20. Lend \$20 at 10\%. Invest \$40 in total. What is the payoff to this strategy?
+
+\textbf{Supplied worked answer.} Add the interest back: \((0,3,4)+(2,2,2)=(2,5,6)\). Dividing by \$40 gives \((5\%,12.5\%,15\%)\), exactly the returns on two unlevered shares. For one, buy half a levered share and lend \$10. Investors can undo a change that takes them away from their preferred leverage.
+
+\Needspace{6\baselineskip}
+\subsection{Modigliani and Miller: value, return and risk}
+\begin{itemize}
+\item \textbf{Proposition I.} With perfect capital markets and no taxes, total firm value is independent of capital structure. Investors have equal access to borrowing and lending on the same terms. Trading, information and contracting frictions do not obstruct replication.
+\item A cost reduction that raises operating income can create value. Merely dividing it among fewer shares cannot. If a corporation can pledge collateral individuals cannot, or financing determines whether an otherwise worthwhile investment goes ahead, the replication argument needs reconsideration. The same test applies to corporate hedging: what can the firm do that its investors cannot do for themselves?
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Proposition II: the required return on levered equity}
+Let \(r_A,r_D,r_E\) be expected returns on assets, debt and equity. For Saw's level perpetuity, \(r_A=\mathrm{E}[X]/V=250/2,000=12.5\%\). Operating risk determines the return investors require on the assets. Buying \emph{all} the debt and equity recovers the assets' cash flow: the interest deducted from shareholders' receipts goes to the same portfolio as interest received. Therefore, for \(E>0\),
+\[
+\begin{aligned}
+ r_A &= \frac{D}{D+E}r_D+\frac{E}{D+E}r_E,\\
+ E r_E &=(D+E)r_A-D r_D,\\
+ r_E &= r_A+\frac{D}{E}(r_A-r_D).
+\end{aligned}
+\]
+This identity lets us infer \(r_A\) from securities, not set it by choosing weights. Borrowing half of \(V\) makes \(D/E=1\). Equity earns the asset return plus the spread on an equal sum borrowed: \(0.125+1(0.125-0.10)=0.15\).
+
+\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.75\linewidth]{figures/ee6bb6c9e00926c4cb4b1d4e03b0cf47e8f1d0fc54df15afd52e7de4436d7903.png}\par
+\small Required returns as the market debt-to-equity ratio rises, without taxes or distress costs.
+\end{minipage}
+\begin{itemize}
+\item With risk-free debt, \(r_D=r_f\). The equity line has intercept \(r_A\) and slope \(r_A-r_f\).
+\item Once lenders bear some business risk in default, a positive debt beta raises their expected return. The spread \(r_A-r_D\) narrows and the equity curve flattens relative to its original straight line. Asset risk is unchanged.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Why a higher expected return does not raise value}
+Moving from the low to the high outcome increases operating income by \$200 under either policy. The change per share doubles from \(200/100=\$2\) to \(200/50=\$4\); the return range doubles from 10 to 20 percentage points. For systematic risk, let \(\beta_i=\operatorname{Cov}(R_i,R_M)/\operatorname{Var}(R_M)\), where \(R_M\) is the market return. Apply the same portfolio argument:
+\[
+ \beta_A=\frac{D\beta_D+E\beta_E}{D+E},\qquad
+ \beta_E=\beta_A+\frac{D}{E}(\beta_A-\beta_D).
+\]
+Saw always pays interest in the stated outcomes, so \(\beta_D=0\). With \(D/E=1\), \(\beta_{E,L}=2\beta_A=2\beta_{E,U}\). Shareholders require a higher return because a smaller equity base bears the same business risk. Neither EPS nor return on equity alone identifies the best capital structure.
+
+\Needspace{6\baselineskip}
+\subsection{Interest deductions and the value of debt}
+\Needspace{6\baselineskip}
+\subsubsection{Corporate taxes: who gets the saving?}
+Interest normally reduces taxable corporate income; dividends do not. Take two otherwise identical firms with certain perpetual annual operating income of \$100, a 10\% discount rate and corporate tax rate \(T_c=30\%\). U has no debt; L owes \$200 perpetually at 10\%.
+\begin{center}\small
+\begin{tabular}{lrr}
+\hline
+Annual income and capital values (\$) & U & L\\ \hline
+Operating income & 100 & 100\\
+Interest & 0 & 20\\
+Taxable income & 100 & 80\\
+Tax at 30\% & 30 & 24\\
+Net income to shareholders & 70 & 56\\ \hline
+Equity value (net income divided by 0.10) & 700 & 560\\
+Debt value & 0 & 200\\
+Total value & 700 & 760\\ \hline
+\end{tabular}
+\end{center}
+The \emph{interest tax shield} saves \(30-24=\$6\) annually. Its present value is \(6/0.10=\$60\). Pay the \$200 borrowing proceeds to the original shareholders: they have \$560 of shares plus \$200 cash rather than \$700 of shares. The lenders bought a claim worth what they paid; shareholders capture the gain.
+
+\Needspace{6\baselineskip}
+\paragraph{Risky or finite debt.}
+MM with corporate taxes gives \(V_L=V_U+\mathrm{PV}(\text{tax shields})\). With fixed debt \(D\), interest \(r_DD\), full use of deductions and shields of the same risk as interest, discount at \(r_D\):
+\[
+ \mathrm{PV}(\text{shields})=\sum_{t=1}^{\infty}\frac{T_c r_D D}{(1+r_D)^t}
+ =\frac{T_c r_DD}{r_D}=T_cD.
+\]
+\begin{itemize}
+\item A permanent or continually renewed \$1 billion loan creates \$300 million of shield value at 30\%, or \$250 million at 25\%. A \$1,000 loan at 10\% saves \$30 \emph{per year} at 30\%, not \$300 per year.
+\item \textbf{Qualification.} A loss-making firm may service debt yet lack taxable profits. The risk match is approximate. For \(N\) equal year-end shields only, the same sum stops at \(N\); summing it gives \(T_cD[1-(1+r_D)^{-N}]\), so the rate no longer cancels completely.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Personal taxes: match receipts and discount rates}
+\textbf{Question.} Income from equity and bonds is taxed at the same personal rate of 25\%. Suppose the tax shield is expected to persist in perpetuity as before. How should we value the tax shield? We know that individuals can earn 10 percent before tax on investments with similar riskiness. Should we discount at this rate?
+
+\textbf{Supplied worked answer.} No. Before personal tax, total annual receipts are \(70\) for U and \(56+20=76\) for L. After personal tax these become \(0.75(70)=52.50\) and \(0.75(76)=57\). The incremental \$4.50 must be valued at the investor's after-tax alternative return:
+\[
+ \frac{57-52.50}{(1-0.25)0.10}
+ =\frac{(1-0.25)6}{(1-0.25)0.10}=\frac{4.50}{0.075}=\$60.
+\]
+Equal personal rates cancel. If a repurchase or retained earnings lets investors defer capital gains tax until sale, effective equity taxation can fall below that on interest. This partly offsets the corporate bias towards debt. Individual holding periods and tax positions differ, so valuations commonly use corporate tax alone, potentially overstating the net advantage. Closely held firms may have enough information to refine it.
+
+\Needspace{6\baselineskip}
+\subsection{Default, financial distress and the trade-off theory}
+A tax-only rule suggests borrowing until interest exhausts taxable income. Yet the typical industrial debt ratio discussed is around 30--40\%. To understand the gap, distinguish a transfer to creditors from a loss of total firm value.
+
+\Needspace{6\baselineskip}
+\subsubsection{Bankruptcy with and without costs}
+News changes expected cash flows or discount rates. MM compares financing policies \emph{given the same news}; it does not say that a firm's value is fixed over time. For debt due of \(F\) and assets worth \(V\), creditors receive \(\min(F,V)\) and limited-liability shareholders receive \(\max(V-F,0)\).
+\begin{center}\small
+\begin{tabular}{lrrr}\hline
+ & Original & Good news & Bad news\\ \hline
+Total value before any costs & 100 & 120 & 60\\
+Debt, equity if \(F=50\) & 50, 50 & 50, 70 & 50, 10\\
+Debt, equity if \(F=70\) & 70, 30 & 70, 50 & 60, 0\\ \hline
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item With 50 due, equity absorbs every change. With 70 due, bad news wipes out equity and costs creditors 10. The business can still operate. Relaunch it overnight with 30 of new equity and 30 of new debt; all 60 goes to the original creditors. Default redistributes the 60 without destroying it.
+\item If lawyers and bankers take 15 to reorganise it, only \(60-15=45\) remains. The extra 15 is a financing cost. Creditors can price default risk in advance; pricing a transfer does not eliminate real resources lost in reorganisation.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Choosing a long-run debt ratio}
+\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.75\linewidth]{figures/3f1545d16e4ccf48488c15f5c153e8af7a2e04180e24820502f405ec554a5adb.png}\par
+\small Firm value and the market debt ratio \(D/(D+E)\). The vertical gap between the two curves is the present value of expected distress costs.
+\end{minipage}
+\[
+ V_L=V_U+\mathrm{PV}(\text{tax shields})-\mathrm{PV}(\text{costs of financial distress}).
+\]
+\begin{itemize}
+\item At low debt levels, interest deductions save tax with little danger of distress. At higher levels a recession can leave less income to shield. Expected distress costs reflect both the probability of distress and the loss conditional on it. Costs can arise before formal default.
+\item Maximise \(V_L\). At a smooth interior maximum the extra expected cost of a little more debt equals its extra tax benefit. Maximising the shield alone ignores the widening gap.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\paragraph{Direct and indirect bankruptcy costs.}
+\begin{itemize}
+\item \textbf{Direct:} legal, administrative, advisory and liquidation fees. Warner's 11 railroad bankruptcies averaged \$2 million, 5.3\% of market debt plus equity immediately before bankruptcy but 1.4\% measured five years earlier. Some railroad cases lasted over 20 years. Fixed costs make smaller failures proportionately more expensive.
+\item \textbf{Indirect:} court approval delays investment and other major decisions while competitors carry on. Airlines can keep flying through a lengthy reorganisation yet lose operating flexibility. Disruption may be comparable to a strike. Neither category on its own appears large enough relative to the tax advantage to explain observed borrowing.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsection{Agency costs: shareholders and lenders want different investments}
+\Needspace{6\baselineskip}
+\subsubsection{Risk shifting: accepting a negative-NPV project}
+\textbf{Question.} A firm has \$1,000 cash the day before \$5,000 face value of bonds falls due. What should the equity holders do? Compare doing nothing with a project costing \$1,000 that pays \$20,000 with probability 0.02 and zero with probability 0.98. Ignore discounting.
+
+\textbf{Supplied worked answer.} Doing nothing gives bondholders \$1,000 and shareholders zero. The project's expected gross payoff is \(0.02(20,000)+0.98(0)=400\); its NPV is \(-1,000+400=-\$600\).
+\begin{center}\small
+\begin{tabular}{lrrr}\hline
+Claim (\$) & Success & Failure & Expected value\\ \hline
+Bonds & 5,000 & 0 & \(0.02(5,000)=100\)\\
+Equity & 15,000 & 0 & \(0.02(15,000)=300\)\\ \hline
+\end{tabular}
+\end{center}
+Shareholders prefer the gamble: they gain 300 in expectation and cannot lose more than their already worthless equity. Creditors lose 900 relative to doing nothing. The net change is \(300-900=-600\). This is the incentive behind the casino analogy and the early Federal Express example: a lucky outcome does not make a gamble a good investment.
+
+\Needspace{6\baselineskip}
+\subsubsection{Debt overhang: rejecting a positive-NPV project}
+\textbf{Question.} A firm has no cash or other assets left and debt with face value \$10,000. If it does nothing it will go bankrupt. An investment of \$2,000 yields \$11,000 with certainty. Is it worth the firm doing it? How can it fund the investment? Ignore discounting.
+
+\textbf{Supplied worked answer.} The investment creates \(11,000-2,000=\$9,000\). But an equity injection gives shareholders only \(11,000-10,000=1,000\) after paying existing creditors. Their net payoff is \(-2,000+1,000=-\$1,000\). They refuse. Creditors gain most and could finance it, but may be unable to distinguish this safe project from the previous gamble. Refusal by both sides leaves the gain unrealised. Restructuring or selling the opportunity in bankruptcy can release it from old claims. The same reluctance to finance worthwhile activity can deepen a financial crisis.
+
+\Needspace{6\baselineskip}
+\paragraph{Debt capacity in practice.}
+\begin{itemize}
+\item Collateral gives a lender something to recover. Covenants can cap further borrowing, require financial ratios or shift control after a breach. Reputation may deter risk taking; convertibles give creditors some upside. None guarantees good choices. Excessively severe penalties can deter innovation, while option-based pay can magnify the attraction of risk.
+\item Property businesses can pledge buildings. Many technology businesses have few saleable assets and investment risks outsiders struggle to assess, although building data centres changes the collateral available. Manufacturers with plant and equipment often fall between these cases.
+\item Estimate unlevered value by discounting operating cash flows and shields by discounting annual tax savings. Indirect and agency costs are much harder to measure. Use the firm's historical mix and comparable firms in a competitive industry as guides: managers learn by trial and error, and better policies tend to survive. Neither benchmark proves optimality.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsection{Short-term financing when insiders know more}
+\textbf{Question.} Outsiders value an acquisition at 100; managers know that restructuring can make it worth 200. Suppose the firm has funds of 10 and must raise 90 to finance the acquisition. For simplicity, assume the acquisition is the only thing the firm is thinking of doing. Two possible strategies: issue debt of 90 or equity of 90. Which of these is best?
+
+\textbf{Supplied worked answer.} Ignore interest over this interval.
+\begin{itemize}
+\item Debt leaves the acquirer \(200-90=110\) once the value becomes known.
+\item Equity buyers require \(90/100=90\%\) at the market valuation. The acquirer retains just \(0.10(200)=20\). These are final holdings, before subtracting the same original 10 in each case.
+\end{itemize}
+Debt preserves the gain when the market undervalues the opportunity. An overvalued issuer has the opposite incentive: new shareholders share the loss. Investors may therefore interpret a seasoned equity issue as bad news unless there is another evident reason, such as a regulatory requirement. Leveraged buyouts can start with high debt and repay it quickly once the information gap closes, returning towards the long-run trade-off.
+\end{document}

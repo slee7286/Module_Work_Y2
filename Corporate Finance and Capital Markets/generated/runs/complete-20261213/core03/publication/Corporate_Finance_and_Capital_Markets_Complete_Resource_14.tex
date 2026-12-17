@@ -1,0 +1,315 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\usepackage{multirow,tikz}
+
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\allowdisplaybreaks[1]
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\definecolor{deep}{HTML}{153249}
+\definecolor{sea}{HTML}{006965}
+\hypersetup{bookmarksdepth=3,bookmarksopen=true,bookmarksopenlevel=1,linktoc=all,pdfauthor={BUSI50004 study notes},pdftitle={Corporate Finance and Capital Markets}}
+\setcounter{tocdepth}{1}
+\setlength{\parskip}{3pt plus 0.5pt minus 1pt}
+\newcommand{\studygroup}[1]{\par\addvspace{1.25em}{\color{sea}\sffamily\bfseries #1\par}\nobreak\vspace{3pt}\hrule\nobreak}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4.4pt}
+\raggedbottom
+\widowpenalty=6000\clubpenalty=6000
+\makeatletter
+\renewcommand\section{\clearpage\@startsection{section}{1}{\z@}{-2.0ex}{1.7ex}{\normalfont\Large\sffamily\bfseries\color{deep}\raggedright}}
+\renewcommand\subsection{\Needspace{6\baselineskip}\@startsection{subsection}{2}{\z@}{-2.3ex plus -.6ex minus -.2ex}{.8ex}{\normalfont\large\bfseries\color{sea}\raggedright}}
+\renewcommand\subsubsection{\Needspace{5\baselineskip}\@startsection{subsubsection}{3}{\z@}{-2ex plus -.6ex minus -.2ex}{.55ex}{\normalfont\normalsize\bfseries\color{deep}\raggedright}}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{deep}Corporate Finance and Capital Markets}
+\fancyhead[R]{\small\sffamily\color{sea}BUSI50004}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{black!62}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{black!62}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+\raggedright\sffamily
+{\large\color{sea}\bfseries BUSI50004\hfill 2026--27\par}
+\vspace{9pt}{\color{sea}\hrule height 1.1pt}
+\vspace{36mm}
+{\fontsize{33}{40}\selectfont\bfseries\color{deep}Corporate Finance\\and Capital Markets\par}
+\vspace{7mm}{\Large\color{sea}Complete study notes\par}\hypersetup{pdfsubject={Risk management and derivative pricing}}
+\vspace{12mm}{\large\rmfamily\color{deep}Theory and applications\enspace /\enspace Tutorials and problem sets\\[3pt]Formula guide\enspace /\enspace Worked examinations\enspace /\enspace Reading notes\par}
+\vfill
+{\color{sea}\hrule height .8pt}\vspace{7pt}
+{\small Corporate Finance and Capital Markets\par}
+{\footnotesize\rmfamily CITATION-FREE STUDY NOTES: content not independently fact-checked\par}
+\end{titlepage}
+\pagenumbering{roman}\begingroup\setlength{\parskip}{0pt}
+\tableofcontents\endgroup
+\clearpage
+\pagenumbering{arabic}
+\section{Section 14: Risk management and derivative pricing (8 December 2026)}
+
+\label{section:14}
+
+\Needspace{6\baselineskip}
+\subsection{Why hedge an exposure that shareholders can manage themselves?}
+A derivative is a security whose payoff depends on an underlying price or rate, such as a share price, exchange rate or interest rate. A hedge reduces an existing exposure. Speculation takes on exposure. The same contract can do either: a dollar put protects an exporter with dollar receipts, but a trader without those receipts is taking a view on the dollar. Look at the combined position.
+
+\Needspace{6\baselineskip}
+\subsubsection{Why demand for derivatives grew}
+\begin{itemize}
+\item The post-war Bretton Woods system limited exchange-rate movements between occasional realignments. Its breakdown in the early 1970s exposed exporters selling in one currency and producing in another to frequent changes in their margins.
+\item As inflation rose, monetary authorities put greater emphasis on controlling money growth and allowed interest rates to fluctuate. Banks and savings institutions that funded long, fixed-rate mortgages with short deposits could face funding costs above their locked-in lending rates. Rate hedges matter to banks, insurers and other intermediaries.
+\item Commodity futures and bespoke contracts long predated these changes. Organised financial markets expanded in Chicago, London and Tokyo. The Chicago Board Options Exchange opened in 1973 and by 1984 ranked behind only the New York Stock Exchange by average daily volume in the comparison given.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\paragraph{Which contract changes which risk?}
+\begin{itemize}
+\item A \textbf{forward} fixes the price for a future transaction by agreement with a counterparty. A \textbf{future} also commits the parties, but is traded on an exchange with standardised terms and margin requirements. Locking the rate removes favourable as well as unfavourable changes.
+\item A \textbf{swap} exchanges streams of payments, for example quarterly yen for dollars at agreed terms, or fixed for floating interest. Over-the-counter contracts can be tailored bilaterally.
+\item An \textbf{option} gives its buyer a right, not an obligation. A call permits purchase and a put permits sale at a pre-agreed exercise price (strike). The writer receives a premium and must perform if the holder exercises. The exercise window depends on the contract: at maturity only, or on or before maturity.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\paragraph{Modigliani--Miller benchmark.}
+With no taxes and perfect capital markets, risk management by the firm leaves total value unchanged. Shareholders can make the same trades themselves, just as they can create homemade leverage. A smoother profit stream is not by itself a gain. In practice a hedge may prevent bankruptcy, reduce agency problems or alter taxes. The first two are particularly important here: investors hedging privately cannot restore cash to the company precisely when it needs to pay its bills.
+
+\Needspace{6\baselineskip}
+\subsection{Nippon Auto: insuring dollar sales against a stronger yen}
+\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.65\linewidth]{figures/fd29a4fe657b4e002077e4f0b61d042964aee26ffe9d6aa88c738efef2ef4790.png}\par
+\small Possible yen receipts per dollar. A fall in yen per dollar means that the yen strengthens and the exporter receives fewer yen.
+\end{minipage}
+
+\textbf{Question.} Nippon Auto expects to sell 100,000 cars in the US at \$20,000 each. It therefore has revenue of \(100,000\times\$20,000=\$2\) billion. The exchange rate is currently 100 yen per dollar. There is a \(1/3\) probability the exchange rate rises to 110, a \(1/3\) probability it stays at 100 and a \(1/3\) probability it falls to 90. Nippon Auto needs 190 billion yen to cover its costs. How can it avoid bankruptcy in the low state? How can the puts be used to hedge Nippon Auto's foreign exchange exposure? What about the cost of the puts? Assume risk neutrality, a 10\% risk-free rate and 1.5 billion puts, each giving the right to sell \$1 at 100 yen.
+
+\textbf{Supplied worked answer.} Write \(X\) for the Date 1 exchange rate in yen per dollar. Although \(\mathrm{E}[X]=100\), unhedged receipts of \(2X\) billion yen can fall to 180. A good average does not cover a 10 billion shortfall in that state.
+
+\Needspace{6\baselineskip}
+\subsubsection{The price and payoff of one put}
+\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.48\linewidth]{figures/6215f85cc4cb1d01e592709266045e6b938368fc24fe0faa404e258d0cfe660b.png}\hfill
+\includegraphics[width=.48\linewidth]{figures/a6c97949c6e2e36d0191e37ce60d37c891f68e1385a5fdbb5a799a5e2482b269.png}\par
+\small Net Date 1 payoffs in yen per dollar: holder (left) and writer (right). The premium is expressed in Date 1 yen.
+\end{minipage}
+\begin{itemize}
+\item The buyer's gross payoff is \(\max(100-X,0)\). At 90, a dollar bought for 90 can be sold for 100, a gain of 10. At 100 the buyer is indifferent; at 110 selling on the spot market is better. The writer's gross payoff is the negative of the buyer's.
+\item With risk-neutral participants the premium \(\pi\) equals the discounted expected gross payoff:
+\[
+ \pi=\frac{\tfrac13(10)+\tfrac13(0)+\tfrac13(0)}{1.10}
+ =3.0303\ldots,\qquad 1.10\pi=3.3333\ldots\ .
+\]
+The buyer's net Date 1 payoff is \(\max(100-X,0)-1.10\pi\), about \(+6.67\) at 90 and \(-3.33\) at 100 or 110. The writer receives the exact opposite. The strike determines exercise; the buyer's break-even exchange rate is lower, at \(100-3.33\simeq96.67\). The premium is sunk by the exercise date.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{How many puts cover the shortfall?}
+\begin{center}\small
+\begin{tabular}{lrrr}\hline
+Date 1 amounts (billion yen) & \(X=90\) & \(X=100\) & \(X=110\)\\ \hline
+Car receipts \(2X\) & 180 & 200 & 220\\
+Surplus before hedging, net of 190 & \(-10\) & 10 & 30\\
+Gross proceeds of 1.5 billion puts & 15 & 0 & 0\\
+Receipts including puts & 195 & 200 & 220\\
+Date 1 cost of premiums & 5 & 5 & 5\\ \hline
+Surplus after costs and premiums & 0 & 5 & 25\\ \hline
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item At 90, exercise. The puts pay \(1.5(100-90)=15\) billion yen. Total receipts of 195 cover both manufacturing costs of 190 and the future value of the premiums of 5. The company just breaks even. It retains upside at 110.
+\item At Date 0, in billions of yen,
+\[
+ \text{Premiums}=1.5\pi=4.54545\ldots,\qquad
+ \mathrm{PV}(\text{expected gross payoff})=\frac{(1/3)15}{1.10}=4.54545\ldots\ .
+\]
+The options have zero expected \emph{net} present value under the pricing assumption, not a zero premium. The positive contribution to firm value is the cost of distress avoided. An ex post loss on the hedge in the favourable states does not establish that buying it was a mistake. If the net cost of insurance exceeded the expected benefit, do not hedge on this rationale.
+\end{itemize}
+
+\textbf{Independent sizing check.} If \(n\) is billions of puts, the low state requires \(180+10n\geq190+(10/3)n\), or \(n\geq1.5\). At 100 or 110, 1.5 also leaves enough to meet all costs. Buying one billion puts would cover the unhedged shortfall only before paying for protection. The guarantee applies to these three states, not every possible exchange rate.
+
+\Needspace{6\baselineskip}
+\paragraph{Alternatives to options.}
+Nippon could lock in the dollar conversion with forwards or futures, swap a sequence of receipts, or borrow dollars today, convert the proceeds into yen and repay from dollar sales. Producing in the US matches costs to revenues for the plant's life, potentially decades rather than the few years easily covered by financial contracts. Compare operating costs, production quality, transaction costs and the value of retaining upside. A firm with little distress exposure may rationally leave the risk with investors.
+
+\Needspace{6\baselineskip}
+\subsection{Stock options: gross exercise value and net profit}
+At Date 0 let \(S\) be the share price, \(C\) the premium of a call, \(\pi\) that of a put and \(r_f\) the one-period risk-free rate. Both options have strike \(K\) (also written \(EX\)) and expire at Date 1 when the stock price is \(S_1\). The buyer decides whether to exercise. A call insures someone who needs to buy against a price rise; a put protects an existing holding against a fall.
+
+\Needspace{6\baselineskip}
+\subsubsection{Calls: the right to buy}
+\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.46\linewidth]{figures/045acbe7476d79159924e66c4c6a820d33613479fadcc858dac004eca63a844a.png}\hfill
+\includegraphics[width=.46\linewidth]{figures/59e0fefec550325fe88e257ab60dcb84a7b933e8d74b692e6811fef8f235b805.png}\par
+\small Call buyer at expiry: gross (left), net (right). Only the net graph includes the cost of the option.
+\end{minipage}
+
+\textbf{Question.} If the exercise price is \$10, would you exercise a call if the market share price was \$9? If the exercise price was \$10 but the share price was \$11, would you exercise?
+
+\textbf{Supplied worked answer.} At \$9, no: buy more cheaply in the market. At \$11, yes: pay \$10 for an asset worth \$11. At \$12 the exercise gain is \$2. Beyond the strike, each extra dollar raises the gross payoff by one dollar. Net profit can still be negative after exercise.
+
+\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.46\linewidth]{figures/31a8e473272e11d17bffa897786a5325154e980951ef115f1a42a3769dc5ac40.png}\hfill
+\includegraphics[width=.46\linewidth]{figures/bf4a5f66da55049a95006d41a3097698e179e1b5b1b17b28929be67ab843f671.png}\par
+\small Call writer at expiry: gross (left), net (right). Above the strike both slopes are \(-1\).
+\end{minipage}
+\[
+\begin{array}{lll}
+ &\text{Gross payoff}&\text{Net payoff at Date 1}\\
+ \text{Buy call}&\max(S_1-K,0)&\max(S_1-K,0)-(1+r_f)C\\
+ \text{Sell call}&-\max(S_1-K,0)&(1+r_f)C-\max(S_1-K,0)
+\end{array}
+\]
+The writer keeps the premium if the option expires worthless but must deliver at \(K\) if exercised. The buyer breaks even at \(S_1=K+(1+r_f)C\); the writer's profit is its mirror image.
+
+\Needspace{6\baselineskip}
+\subsubsection{Puts: the right to sell}
+\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.48\linewidth]{figures/5bbb708a2e4d8941c26c238aa26bed1bcf3e11de65a76d830dae722682cad7e9.png}\hfill
+\includegraphics[width=.48\linewidth]{figures/e2f55df675004e4039118c22f7ec9c726675b203188623b2634d2bebd615851b.png}\par
+\small Put buyer (left) and writer (right). Solid lines show gross payoffs, broken lines include the premium.
+\end{minipage}
+\[
+\begin{array}{lll}
+ &\text{Gross payoff}&\text{Net payoff at Date 1}\\
+ \text{Buy put}&\max(K-S_1,0)&\max(K-S_1,0)-(1+r_f)\pi\\
+ \text{Sell put}&-\max(K-S_1,0)&(1+r_f)\pi-\max(K-S_1,0)
+\end{array}
+\]
+At \(K=\$10\), a \$9 share can be sold for \$10, so the put pays \$1. At \$11 it pays nothing. A share plus a put delivers \(S_1+\max(K-S_1,0)=\max(K,S_1)\): a floor before insurance cost. The gross payoff, rather than net profit, is the amount to replicate when pricing the contract.
+
+\Needspace{6\baselineskip}
+\subsection{Pricing by no arbitrage: the one-period binomial model}
+When investors are risk averse, a risky option's actual expected payoff need not be worth that expectation discounted at the risk-free rate. Instead, combine the stock and option to eliminate uncertainty. A certain payoff must have the same price as the matching risk-free investment.
+
+\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.61\linewidth]{figures/b37a7372e6ccb4092ef4d20a98dc98401d0793e6b101ebbe5664144b8e5705d4.png}\par
+\small Stock and call payoffs in the same two states. The call premium shown is the no-arbitrage price to be derived.
+\end{minipage}
+
+\textbf{Question.} A share costs \$100 and will be worth \$125 with probability 0.8 or \$75 with probability 0.2. A call on it has exercise price \$100. The risk-free rate is 6\%. What is the way of combining the options and the stock to get a riskless investment? Suppose we bought a share for \$100 and sold two call options for \(C\) each. What's the payoff? What's the PV of this? What would happen if \(C=15\)?
+
+\textbf{Supplied worked answer.}
+\begin{enumerate}
+\item The expected stock price is \(0.8(125)+0.2(75)=115\), so its expected return is \(115/100-1=15\%\). A call pays \(\max(125-100,0)=25\) up and \(\max(75-100,0)=0\) down. One share and two written calls cost \(100-2C\).
+\item The hedge receives \(125-2(25)=75\) up and \(75-2(0)=75\) down. This is a synthetic bond. With no arbitrage,
+\[
+ 100-2C=\frac{75}{1.06}=70.7547\ldots,\qquad
+ C=\frac12\left(100-\frac{75}{1.06}\right)=\boxed{\$14.62\text{ approximately}}.
+\]
+\item At \(C=15\) the portfolio costs only \(100-30=70\) but is worth 70.7547. Borrow 70 to finance it. Pay back \(70(1.06)=74.20\) and keep \$0.80 in either state at Date 1, with zero net outlay today. Equivalently, borrow the full present value of 75 and keep the difference today. Reverse the trades if the hedge is overpriced.
+\end{enumerate}
+
+\Needspace{6\baselineskip}
+\subsubsection{Finding the hedge ratio rather than guessing it}
+\textbf{Question.} In our example the hedge ratio was 2. Where did this number come from? In other words, in general, in the simple 2-state case, how do you find the hedge ratio?
+
+\textbf{Supplied derivation.} Denote the current stock price by \(P\) (the same as \(S\) above). Its two next values are \(U>D\); here \(D\) means the down-state price, not debt. A call expiring next period pays \(C_U=\max(0,U-K)\) and \(C_D=\max(0,D-K)\). Define \(m\) as the number of calls \emph{sold per share purchased}, not shares purchased per call. Equate the two payoffs:
+\[
+\begin{aligned}
+ U-mC_U&=D-mC_D,\\
+ m(C_U-C_D)&=U-D,\\
+ m&=\frac{U-D}{C_U-C_D}=\frac{125-75}{25-0}=2.
+\end{aligned}
+\]
+Discount either identical payoff, equate it to the cost of the hedge and solve for \(C\):
+\[
+ P-mC=\frac{D-mC_D}{1+r_f},\qquad
+ \boxed{C=\frac{1}{m}\left(P-\frac{D-mC_D}{1+r_f}\right)}.
+\]
+The calls remove exactly the share's additional gain in the up state. Since the resulting cash flow is certain, neither the physical probabilities nor the expected stock return enters the pricing formula. If \(C_U=C_D\), the claim itself is riskless: discount that common value directly instead of dividing by zero.
+
+\Needspace{6\baselineskip}
+\subsection{Two periods: rebalancing the hedge}
+\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.65\linewidth]{figures/2d9c0c97c1a679deb820bc5b0cea400fbff595725cb0896e10a0b01f0920c9cc.png}\par
+\small Recombining stock-price tree. The two routes to 54 share the same terminal call payoff. Solve parts 2U and 2D before part 1.
+\end{minipage}
+
+\textbf{Question.} At \(t=0\) the stock starts at a price of 50. During the first period one possibility is that the price goes to 60. If it does this, then during the second period it can go up to 72 or down to 54. The other possibility is that the stock price falls during the first period to 45. In this case it can go to 54 or 40.5 in the second period. The exercise price of the call is 55 and the risk free rate is 10\%. Value the call at \(t=0\). Would it be worth exercising at Date 1?
+
+\textbf{Supplied worked answer (rounded hedge ratios).} An up move multiplies price by 1.2, a down move by 0.9. The payoffs at Date 2 are \(17,0,0\) at \(72,54,40.5\). Work backwards one period at a time.
+\begin{enumerate}
+\item \textbf{Part 2U, share at 60:}
+\[
+ m_U=\frac{72-54}{17-0}\simeq1.06,\qquad
+ C_{1U}\simeq\frac{1}{1.06}\left(60-\frac{54-1.06(0)}{1.10}\right)=10.29\text{ (rounded)}.
+\]
+Exercise would give \(60-55=5\); selling the option for 10.29 is better.
+\item \textbf{Part 2D, share at 45:} even the next up price of 54 is below 55. Both terminal payoffs are zero, so \(C_{1D}=0\). There is no positive exercise value.
+\item \textbf{Part 1, share at 50:} the next option values are 10.29 and 0, not the Date 1 immediate exercise payoffs of 5 and 0. Hence
+\[
+ m_0=\frac{60-45}{10.29-0}\simeq1.46,\qquad
+ C_0\simeq\frac{1}{1.46}\left(50-\frac{45-1.46(0)}{1.10}\right)\simeq\boxed{6.23}.
+\]
+\end{enumerate}
+\textbf{Independent precision check.} Retaining \(m_U=18/17\) gives \(C_{1U}=10.30303\ldots\), \(m_0=15/C_{1U}=1.45588\ldots\) and \(C_0=6.24426\ldots\), or \(6.24\). The one-cent difference arises from rounding the hedge ratios at intermediate steps.
+
+\Needspace{6\baselineskip}
+\subsubsection{Dynamic trading and the exercise decision}
+\begin{itemize}
+\item Start with about 1.46 written calls per share. At 60 adjust to about 1.06. At 45 the option is worthless. The same static hedge cannot cover every node. The portfolio is a pricing device, not a claim about the best investment for a particular investor.
+\item With no dividends and non-negative rates, exercising a call early gives up remaining protection and brings forward payment of the strike. A dividend can change the comparison: the stock may fall below the strike on going ex-dividend and the unexercised call earns no dividend. Compare continuation value with immediate exercise rather than automatically exercising an in-the-money call.
+\item More, shorter time steps allow more terminal prices. Under suitable assumptions the continuous-time limit leads to a no-arbitrage differential equation, as in the Black--Scholes model. The 1973 work of Black, Scholes and Merton combined replication with dynamic trading. Scholes and Merton received the 1997 Nobel prize; Black had died.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsection{Put--call parity and financial engineering}
+\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.46\linewidth]{figures/4ca7a3f40c696e217265beb43cd3183e0555787287f11e8d7d470c8770506026.png}\hfill
+\includegraphics[width=.46\linewidth]{figures/7e983b895f767ba73e6a2a8142446170bd758b2bf20f73604a204a8964abb874.png}\par
+\small Combined gross payoffs: buy a call and write a put (left); buy the share and borrow the discounted strike (right). Both cross zero at \(EX=K\).
+\end{minipage}
+
+\textbf{Question.} How can we price puts?
+
+\textbf{Supplied derivation.} Match the underlying asset, strike and maturity. For European options on a non-dividend-paying share, let \(S_T\) be the share price at expiry and \(\mathrm{PV}(K)=K/(1+r_f)^T\) for a constant per-period risk-free rate over \(T\) periods.
+\begin{center}\small
+\begin{tabular}{lccc}\hline
+Position & Cost today & \(S_T<K\) & \(S_T\geq K\)\\ \hline
+Buy call & \(C\) & 0 & \(S_T-K\)\\
+Write put & \(-\pi\) & \(-(K-S_T)\) & 0\\
+Combined & \(C-\pi\) & \(S_T-K\) & \(S_T-K\)\\ \hline
+Buy share & \(S\) & \(S_T\) & \(S_T\)\\
+Borrow discounted strike & \(-\mathrm{PV}(K)\) & \(-K\) & \(-K\)\\
+Combined & \(S-\mathrm{PV}(K)\) & \(S_T-K\) & \(S_T-K\)\\ \hline
+\end{tabular}
+\end{center}
+Identical terminal receipts require identical costs. Thus
+\[
+ C-\pi=S-\mathrm{PV}(K),\qquad
+ \boxed{\pi=C-[S-\mathrm{PV}(K)]}.
+\]
+\textbf{Independent application.} For the one-period \$100 stock and strike, \(\pi=14.62264-100+100/1.06\simeq\$8.96\). Equivalently, a share protected by a put costs the same as a call plus a bond paying the strike.
+
+\Needspace{6\baselineskip}
+\paragraph{What can be manufactured by trading?}
+At a two-branch node, stock and a riskless bond offer two independent payoff patterns. For desired next-period receipts \(Y_U,Y_D\), holding \(h\) shares and investing \(B\) at the risk-free rate requires
+\[
+ hU+B(1+r_f)=Y_U,\qquad hD+B(1+r_f)=Y_D.
+\]
+\textbf{Algebraic illustration.} Subtraction gives \(h=(Y_U-Y_D)/(U-D)\) and then \(B=(Y_D-hD)/(1+r_f)\). For the call, \(h=1/m\) when the payoff difference is non-zero. Repeating the construction at every node synthesises more complicated claims. It assumes the trades can actually be executed. Portfolio insurance sought to create a synthetic put and guarantee a floor; during the 1987 crash some required trades could not be made. A replication argument does not remove liquidity risk.
+
+\textbf{Exam practice.} Problem Set 9 is for exam preparation, not submission.
+
+\addtocontents{toc}{\protect\clearpage \protect\studygroup{Tutorials and problem sets}}
+\end{document}

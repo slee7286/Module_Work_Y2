@@ -1,0 +1,129 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setmonofont[Scale=.94]{Liberation Mono}
+\setsansfont{Liberation Sans}
+\usepackage{multirow,tikz}
+
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\allowdisplaybreaks[1]
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\definecolor{deep}{HTML}{153249}
+\definecolor{sea}{HTML}{006965}
+\hypersetup{bookmarksdepth=3,bookmarksopen=true,bookmarksopenlevel=1,linktoc=all,pdfauthor={BUSI50004 study notes},pdftitle={Valuing DV Press | Section 13}}
+\setcounter{tocdepth}{2}
+\setlength{\parskip}{3pt plus 0.5pt minus 1pt}
+\newcommand{\studygroup}[1]{\par\Needspace{6\baselineskip}\addvspace{.8em}{\color{sea}\sffamily\bfseries #1\par}\nobreak\vspace{3pt}\hrule\nobreak}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4.4pt}
+\raggedbottom
+\widowpenalty=6000\clubpenalty=6000
+\makeatletter
+\let\oldtocsection\l@section
+\renewcommand*\l@section[2]{\Needspace{3.35\baselineskip}\oldtocsection{#1}{#2}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.55em}{3.15em}}
+% Keep a numbered topic's destination inside its heading box. Otherwise a
+% figure can push the heading to the next page without moving the anchor.
+\def\study@move@subsection{1}
+\def\study@move@subsubsection{1}
+\let\study@hyperstep\hyper@refstepcounter
+\def\hyper@refstepcounter#1{%
+  \ifcsname study@move@#1\endcsname
+    \hyper@makecurrent{#1}%
+  \else\study@hyperstep{#1}\fi}
+\protected\def\study@anchor#1{\Hy@raisedlink{\hyper@anchorstart{#1}\hyper@anchorend}}
+\let\study@number\@seccntformat
+\def\@seccntformat#1{%
+  \ifcsname study@move@#1\endcsname\study@anchor{\@currentHref}\fi
+  \study@number{#1}}
+\renewcommand\section{\clearpage\@startsection{section}{1}{\z@}{-2.0ex}{1.7ex}{\normalfont\Large\sffamily\bfseries\color{deep}\raggedright}}
+\renewcommand\subsection{\Needspace{6\baselineskip}\@startsection{subsection}{2}{\z@}{-2.3ex plus -.6ex minus -.2ex}{.8ex}{\normalfont\large\bfseries\color{sea}\raggedright}}
+\renewcommand\subsubsection{\Needspace{5\baselineskip}\@startsection{subsubsection}{3}{\z@}{-2ex plus -.6ex minus -.2ex}{.55ex}{\normalfont\normalsize\bfseries\color{deep}\raggedright}}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{deep}%%MODULE%%}
+\fancyhead[R]{\small\sffamily\color{sea}BUSI50004}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{black!62}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{black!62}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\newcommand{\where}[1]{\par\smallskip{\small\sffamily\color{sea}\bfseries #1\par}\smallskip}
+\newcommand{\ask}[1]{\par\smallskip\noindent\colorbox{sea!7}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{3pt}\raggedright\color{deep}\sffamily\small\textbf{Try it first.} #1\par\vspace{3pt}}}\par\medskip}
+\newcommand{\stephead}[1]{\par\medskip{\color{deep}\sffamily\bfseries #1\par}\nobreak}
+\newcommand{\cellref}[1]{\textcolor{sea}{\texttt{#1}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+\sffamily\raggedright
+{\large\color{sea}\bfseries BUSI50004\hfill %%DATE%%\par}
+\vspace{9pt}{\color{sea}\hrule height 1.1pt}
+\vspace{30mm}
+{\large\color{sea}\bfseries SECTION 13\enspace /\enspace WORKED EXCEL CASE\par}
+\vspace{6mm}
+{\fontsize{34}{40}\selectfont\bfseries\color{deep}Valuing DV Press\par}
+\vspace{8mm}
+{\LARGE\rmfamily Would you pay \$50 a share?\par}
+\vspace{12mm}
+\begin{minipage}{.83\linewidth}\large\rmfamily
+A printer has ten years of forecasts and five divisions it could sell. Work out what an owner would receive by keeping the business intact, then compare that value with the prices buyers have paid for similar firms.
+\end{minipage}
+\vfill
+{\color{sea}\bfseries Workbook\par}
+{\large\ttfamily DV\_Press\_Section\_13.xlsx\par}
+\vspace{3mm}
+{\rmfamily Start on \textbf{Practice}. The \$50 bid is a new exercise, not a reported transaction.\par}
+\vspace{14mm}
+{\color{sea}\hrule height .8pt}\vspace{7pt}
+{\small %%MODULE%%\par}
+{\footnotesize\rmfamily %%EDITION%%\par}
+\hypersetup{pdfsubject={%%TITLE%%}}
+\end{titlepage}
+\pagenumbering{roman}\begingroup\setlength{\parskip}{0pt}
+
+\tableofcontents\endgroup
+\vspace{11mm}
+\stephead{How to use the case}
+\begin{enumerate}[itemsep=7pt]
+\item Save a working copy of the workbook. Read \textbf{Inputs} and \textbf{Accounts}, then enter numbers or formulas in the gold cells on \textbf{Practice}. Use the hints before opening the worked tabs.
+\item Check one group of answers at a time. The page numbers below are the printed numbers in this guide. The address before the exclamation mark names the worksheet, so \cellref{Flows!H6} means column H, row 6 on Flows.
+\item Finish the base case before changing a blue input. The spreadsheet checks your answers against the live model. This guide keeps the original settings throughout unless it explicitly asks for a change.
+\end{enumerate}
+\medskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\textbf{Practice cells} & \textbf{Worked tabs} & \textbf{Page}\\\midrule
+B6 & Accounts and Flows & 1\\
+B7:B12 & Inputs and DCF & 2\\
+What-if exercise & Scenarios & 3\\
+B13:B15 & Comps & 4\\
+B16:B17 & Bid & 5\\\bottomrule
+\end{tabular*}
+\stephead{If your answer differs}
+Keep the full rate in your formula. Type a percentage with its \% sign. Money is in thousands of dollars on Flows and DCF, millions on the deal and division tables, and dollars for each share. A dash in a numeric result represents zero.
+
+Clear only \cellref{Practice!B6:B17} to try again. To restore the assumptions, paste values from Inputs column C into B6:B11 and B13:B20. Leave B12 as a formula. If you edited the underlying accounts, reopen an untouched copy.
+\stephead{Course material and independent work}
+The case data and four valuation methods come from Section 13 of the module (study PDF pages 72--76; cited PDF pages 91--96). The cell layout, questions, scenario tests and bid are independent teaching material. The edition with sources gives the original file and cell references.
+\clearpage
+\pagenumbering{arabic}
+\setcounter{section}{12}
+%%BODY%%
+\end{document}

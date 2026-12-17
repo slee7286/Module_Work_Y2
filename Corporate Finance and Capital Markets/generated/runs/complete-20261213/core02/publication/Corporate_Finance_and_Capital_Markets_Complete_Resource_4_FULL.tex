@@ -1,0 +1,221 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\usepackage{multirow,tikz}
+
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\allowdisplaybreaks[1]
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\definecolor{deep}{HTML}{153249}
+\definecolor{sea}{HTML}{006965}
+\hypersetup{bookmarksdepth=3,bookmarksopen=true,bookmarksopenlevel=1,linktoc=all,pdfauthor={BUSI50004 study notes},pdftitle={Corporate Finance and Capital Markets}}
+\setcounter{tocdepth}{1}
+\setlength{\parskip}{3pt plus 0.5pt minus 1pt}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4.4pt}
+\raggedbottom
+\widowpenalty=6000\clubpenalty=6000
+\makeatletter
+\renewcommand\section{\clearpage\@startsection{section}{1}{\z@}{-2.0ex}{1.7ex}{\normalfont\Large\sffamily\bfseries\color{deep}\raggedright}}
+\renewcommand\subsection{\Needspace{6\baselineskip}\@startsection{subsection}{2}{\z@}{-2.3ex plus -.6ex minus -.2ex}{.8ex}{\normalfont\large\bfseries\color{sea}\raggedright}}
+\renewcommand\subsubsection{\Needspace{5\baselineskip}\@startsection{subsubsection}{3}{\z@}{-2ex plus -.6ex minus -.2ex}{.55ex}{\normalfont\normalsize\bfseries\color{deep}\raggedright}}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{deep}Corporate Finance and Capital Markets}
+\fancyhead[R]{\small\sffamily\color{sea}BUSI50004}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\fontsize{8.5}{10.2}\selectfont\textcolor{black!62}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\fontsize{8.5}{10.2}\selectfont\textcolor{black!62}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+\raggedright\sffamily
+{\large\color{sea}\bfseries BUSI50004\hfill 2026--27\par}
+\vspace{9pt}{\color{sea}\hrule height 1.1pt}
+\vspace{36mm}
+{\fontsize{33}{40}\selectfont\bfseries\color{deep}Corporate Finance\\and Capital Markets\par}
+\vspace{7mm}{\Large\color{sea}Complete study notes\par}\hypersetup{pdfsubject={Investment criteria}}
+\vspace{12mm}{\large\rmfamily\color{deep}Theory and applications\enspace /\enspace Tutorials and problem sets\\[3pt]Formula guide\enspace /\enspace Worked examinations\enspace /\enspace Reading notes\par}
+\vfill
+{\color{sea}\hrule height .8pt}\vspace{7pt}
+{\small Corporate Finance and Capital Markets\par}
+{\footnotesize\rmfamily FULL VERSION: source citations and review information included\par}
+\end{titlepage}
+\pagenumbering{roman}\begingroup\setlength{\parskip}{0pt}
+\tableofcontents\endgroup
+\clearpage
+\pagenumbering{arabic}
+\section{Section 4: Investment criteria (20 and 22 October 2026)}
+
+\label{section:4}
+
+\Needspace{6\baselineskip}
+\subsection{Discounted cash flow and the internal rate of return}
+Let $C_t$ be the incremental cash flow at date $t$, $i$ a trial discount rate and $r$ the opportunity cost of capital. A one-period investment has $C_0<0$, $C_1>0$ and
+\[
+ 1+R=\frac{C_1}{-C_0}\quad\Longleftrightarrow\quad C_0+\frac{C_1}{1+R}=0.
+\]
+For several periods, use the second form. For $i>-1$ define
+\[
+ \mathrm{DCF}(i)=C_0+\frac{C_1}{1+i}+\frac{C_2}{(1+i)^2}+\cdots+\frac{C_T}{(1+i)^T}.
+\]
+\begin{itemize}
+\item \textbf{NPV} is the height $\mathrm{DCF}(r)$ at the market rate. It measures money gained today relative to the best comparable alternative.
+\item An \textbf{internal rate of return} is a root $i^*$ satisfying $\mathrm{DCF}(i^*)=0$. It is a break-even rate implied by the project, not a market input. There may be several such rates or none.\sourcecite{\detokenize{sources/lectures/2026-10-20_04/CF and CM Slides 2026 - Lecture 4 - 20Oct26.pdf}}{pp. 1--4}\sourcecite{\detokenize{sources/lectures/2026-10-20_04/UG-CF and CM-Week-3-Lecture-4-Part 1.pdf}}{pp. 2--4}\sourcecite{\detokenize{sources/lectures/2026-10-20_04/MS Corporate Finance and Capital Markets ACEX-04-455 2026-10-20_Captions_English (United Kingdom).txt}}{lines 40--92, 264--336}\sourcecite{\detokenize{sources/lectures/2026-10-20_04/MS Corporate Finance and Capital Markets ICBS-01-100 2026-10-20_Captions_English (United Kingdom).txt}}{lines 66--104, 288--350}
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Two projects with the same IRR and opposite decisions}
+\textbf{Examples 1 and 2.} Consider $(C_0,C_1)=(-1,+1.10)$ and $(+1,-1.10)$. Find the IRR. When does the rule ``accept if IRR is above the opportunity cost of capital'' agree with NPV? Compare opportunity costs of 5\% and 15\%.\sourcecite{\detokenize{sources/lectures/2026-10-20_04/UG-CF and CM-Week-3-Lecture-4-Part 1.pdf}}{pp. 4--9}
+
+\textbf{Supplied worked answer.} The first project lends 1 and the second borrows 1. Reversing all the cash flows reverses the DCF, leaving its zero unchanged.
+
+\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=.53cm,y=16cm,font=\small]
+\draw[->] (0,0)--(18,0) node[right] {$i$ (\%)};
+\draw[->] (0,-.115)--(0,.13) node[above] {DCF};
+\draw[dotted] (5,-.06)--(5,.06);\draw[dotted] (15,-.06)--(15,.06);
+\draw[thick] plot[smooth] coordinates {(0,.1)(5,.04762)(10,0)(15,-.04348)(17,-.05983)} node[right] {Lend};
+\draw[thick,dashed] plot[smooth] coordinates {(0,-.1)(5,-.04762)(10,0)(15,.04348)(17,.05983)} node[right] {Borrow};
+\node[left] at (0,.1) {$0.10$};\node[left] at (0,-.1) {$-0.10$};
+\node at (5,-.082) {$5$};\node at (15,-.082) {$15$};\node at (10,-.032) {$10$};
+\fill (10,0) circle (1.5pt);
+\end{tikzpicture}\par
+\small Both rates are 10\%. The positive side of the crossing depends on who receives the first payment.\sourcecite{\detokenize{sources/lectures/2026-10-20_04/CF and CM Slides 2026 - Lecture 4 - 20Oct26.pdf}}{pp. 5--6}
+\end{minipage}
+\[
+\begin{array}{lrrrr}
+ i&0\%&5\%&10\%&15\%\\\hline
+ -1+1.1/(1+i)&0.1000&0.0476&0&-0.0435\\
+ +1-1.1/(1+i)&-0.1000&-0.0476&0&0.0435
+\end{array}
+\]
+\begin{itemize}
+\item \textbf{Rule 1: lending.} On a downward-sloping profile accept if $\mathrm{IRR}>r$. Earn 10\% rather than 5\%; reject if 15\% is available elsewhere.
+\item \textbf{Rule 2: distinguish borrowing from lending.} Keep Rule 1 for a falling profile but reverse it for a rising profile: accept if $\mathrm{IRR}<r$. Borrowing at 10\% when the alternative costs 5\% destroys wealth. Borrowing at 10\% instead of 15\% saves money. At equality NPV is zero.\sourcecite{\detokenize{sources/lectures/2026-10-20_04/MS Corporate Finance and Capital Markets ACEX-04-455 2026-10-20_Captions_English (United Kingdom).txt}}{lines 336--528}\sourcecite{\detokenize{sources/lectures/2026-10-20_04/MS Corporate Finance and Capital Markets ICBS-01-100 2026-10-20_Captions_English (United Kingdom).txt}}{lines 350--552}\sourcecite{\detokenize{sources/lectures/2026-10-20_04/UG-CF and CM-Week-3-Lecture-4-Part 1.pdf}}{pp. 5--9}
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\paragraph{Why the usual test works for conventional investments.}
+If $C_0<0$, $C_t\ge0$ for every $1\le t\le T$ and at least one future receipt is positive, then
+\[
+ \frac{d\,\mathrm{DCF}(i)}{di}=-\sum_{t=1}^T\frac{tC_t}{(1+i)^{t+1}}<0\quad(i>-1).
+\]
+The function is continuous, tends to $+\infty$ as $i\downarrow-1$ and approaches $C_0<0$ as $i\to\infty$. It has exactly one root on this domain. That root is positive only if $\mathrm{DCF}(0)>0$. Increasing the rate reduces every receipt without affecting the initial cost. A later negative cash flow reverses the effect for that term: its discounted burden falls as the rate rises. That removes the guarantee, but need not make the entire profile upward sloping.\sourcecite{\detokenize{sources/lectures/2026-10-20_04/CF and CM Slides 2026 - Lecture 4 - 20Oct26.pdf}}{p. 7}\sourcecite{\detokenize{sources/lectures/2026-10-20_04/UG-CF and CM-Week-3-Lecture-4-Part 1.pdf}}{pp. 9--10}\sourcecite{\detokenize{sources/lectures/2026-10-20_04/MS Corporate Finance and Capital Markets ICBS-01-100 2026-10-20_Captions_English (United Kingdom).txt}}{lines 552--626}
+
+\Needspace{6\baselineskip}
+\subsection{A clean-up obligation and two break-even rates}
+\textbf{Question.} Consider a project with the following cash flows:
+\[
+\begin{array}{crrr}
+ C_0&C_1&C_2&C_3\\\hline
+ -925&+1{,}000&+1{,}400&-1{,}500\\
+ \text{Initial investment}&&&\text{Clean-up costs}
+\end{array}
+\]
+Internal rate of return $=4.6\%$. Opportunity cost of capital $=10\%$. Should we accept this project?\sourcecite{\detokenize{sources/lectures/2026-10-20_04/CF and CM Slides 2026 - Lecture 4 - 20Oct26.pdf}}{p. 2}\sourcecite{\detokenize{sources/lectures/2026-10-20_04/UG-CF and CM-Week-3-Lecture-4-Part 1.pdf}}{p. 2}
+
+\textbf{Supplied worked answer.} Accept. A requirement to restore a site at the end of its life produces a second outflow. At 10\%,
+\[
+ \mathrm{NPV}=-925+\frac{1{,}000}{1.1}+\frac{1{,}400}{1.1^2}-\frac{1{,}500}{1.1^3}=14.14>0.
+\]
+\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=.30cm,y=.091cm,font=\small]
+\draw[->](0,-27)--(0,22) node[above] {DCF};\draw[->](0,0)--(34,0) node[right] {$i$ (\%)};
+\draw[dotted] (0,14.144) node[left] {$14.14$}--(10,14.144)--(10,0) node[below] {$10$};
+\draw[dotted] (30,0) node[above] {$30$}--(30,-10.116)--(0,-10.116) node[left] {$-10.12$};
+\draw[thick,blue!60!black] plot[smooth] coordinates {(0,-25)(2,-12.455)(4,-2.577)(4.621,0)(6,4.962)(8,10.452)(10,14.144)(12,16.258)(14,16.99)(16,16.511)(18,14.969)(20,12.5)(22,9.219)(24,5.231)(26.255,0)(28,-4.514)(30,-10.116)(32,-16.118)};
+\node[left] at (0,-25) {$-25$};\fill (10,14.144) circle (1.7pt);
+\fill (4.621,0) circle (1.7pt) node[above left] {$4.62$};
+\fill (26.255,0) circle (1.7pt) node[below left] {$26.25$};
+\node at (16,6.4) {Accept};
+\end{tikzpicture}\par
+\small The project adds wealth only between the two crossings. Values are calculated from the four dated cash flows.\sourcecite{\detokenize{sources/lectures/2026-10-20_04/CF and CM Slides 2026 - Lecture 4 - 20Oct26.pdf}}{pp. 8--11}\sourcecite{\detokenize{sources/lectures/2026-10-20_04/UG-CF and CM-Week-3-Lecture-4-Part 1.pdf}}{pp. 10--13}
+\end{minipage}
+
+\begin{itemize}
+\item At zero interest the sum is $-25$. Initially, discounting the distant clean-up cost raises DCF substantially. At 10\% the contribution is positive. At 30\% it falls to $-10.1161$: the positive receipts now lose more present value at the margin than the saving on the distant obligation. The first crossing is borrowing-like and the second lending-like.\sourcecite{\detokenize{sources/lectures/2026-10-20_04/MS Corporate Finance and Capital Markets ACEX-04-455 2026-10-20_Captions_English (United Kingdom).txt}}{lines 566--762}\sourcecite{\detokenize{sources/lectures/2026-10-20_04/MS Corporate Finance and Capital Markets ICBS-01-100 2026-10-20_Captions_English (United Kingdom).txt}}{lines 608--892}
+\item \textbf{Check against the bank.} Depositing 925 gives $925(1.1)^3=1{,}231.175$ at date 3. Taking the project and reinvesting its receipts gives
+\[
+ 1{,}000(1.1)^2+1{,}400(1.1)-1{,}500=1{,}210+1{,}540-1{,}500=1{,}250.
+\]
+The difference is $18.825$ (about 19). Discounting the \emph{unrounded} gain gives $18.825/1.1^3=14.1435$. Rounding both future values to whole units before discounting needlessly changes the result.\sourcecite{\detokenize{sources/lectures/2026-10-20_04/CF and CM Slides 2026 - Lecture 4 - 20Oct26.pdf}}{p. 9}\sourcecite{\detokenize{sources/lectures/2026-10-20_04/UG-CF and CM-Week-3-Lecture-4-Part 1.pdf}}{p. 11}\sourcecite{\detokenize{sources/lectures/2026-10-20_04/MS Corporate Finance and Capital Markets ICBS-01-100 2026-10-20_Captions_English (United Kingdom).txt}}{lines 768--842}
+\item \textbf{Calculator procedure.} In the cash-flow menu clear old data, start at flow zero and enter $-925,1000,1400,-1500$ in order, each occurring once. A frequency of three would mean three consecutive equal flows, not three payments on one date. For NPV enter 10 in a percentage field, not 0.10. Use four decimal places. For IRR, a low starting guess such as 0 or 10\% leads here to 4.6211\%; a guess of 30\% gives 26.2545\%. A numerical search returning one root does not establish uniqueness.\sourcecite{\detokenize{sources/lectures/2026-10-20_04/MS Corporate Finance and Capital Markets ACEX-04-455 2026-10-20_Captions_English (United Kingdom).txt}}{lines 116--242, 716--802}\sourcecite{\detokenize{sources/lectures/2026-10-20_04/MS Corporate Finance and Capital Markets ICBS-01-100 2026-10-20_Captions_English (United Kingdom).txt}}{lines 154--252, 890--918}
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{How many rates can a project have?}
+Put $x=1/(1+i)>0$. The equation for this example is
+\[
+ -925+1{,}000x+1{,}400x^2-1{,}500x^3=0.
+\]
+\textbf{Qualification to the sign-change test.} Ignoring zeros, Descartes' rule of signs bounds the number of \emph{positive} polynomial roots, counted with multiplicity, by the number of coefficient sign changes. The difference is even. It does not guarantee that every change gives a root, nor that all such roots have $i>0$, which additionally requires $x<1$. Here two sign changes allow at most two positive $x$ roots. The two observed changes of DCF sign on $[0,0.10]$ and $[0.10,0.30]$ establish both by continuity.\sourcecite{\detokenize{sources/lectures/2026-10-20_04/MS Corporate Finance and Capital Markets ACEX-04-455 2026-10-20_Captions_English (United Kingdom).txt}}{lines 802--828}\sourcecite{\detokenize{sources/lectures/2026-10-20_04/MS Corporate Finance and Capital Markets ICBS-01-100 2026-10-20_Captions_English (United Kingdom).txt}}{lines 912--946}
+
+\textbf{Rule 3.} With a single crossing use Rule 2. With two distinct crossings $i_1<i_2$:
+\begin{itemize}
+\item An inverted U rises through $i_1$ and falls through $i_2$: accept for $i_1<r<i_2$.
+\item A U falls through $i_1$ and rises through $i_2$: accept for $r<i_1$ or $r>i_2$.
+\item At a root the firm is indifferent. A repeated root can touch zero without changing the sign. Refurbishments in a long-lived plant can generate several sign changes and many possible intervals. Evaluate $\mathrm{DCF}(r)$ directly rather than reconstructing all of them.\sourcecite{\detokenize{sources/lectures/2026-10-20_04/CF and CM Slides 2026 - Lecture 4 - 20Oct26.pdf}}{pp. 11--12}\sourcecite{\detokenize{sources/lectures/2026-10-20_04/UG-CF and CM-Week-3-Lecture-4-Part 1.pdf}}{pp. 12--14}\sourcecite{\detokenize{sources/lectures/2026-10-20_04/MS Corporate Finance and Capital Markets ACEX-04-455 2026-10-20_Captions_English (United Kingdom).txt}}{lines 822--918}
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsection{Mutually exclusive investments: scale and the crossover rate}
+Two replacement machines may both be attractive but only one can occupy a production line. That physical restriction differs from a shortage of finance. When only one investment can be undertaken, compare value added in money, including the option to do neither when available.\sourcecite{\detokenize{sources/lectures/2026-10-20_04/CF and CM Slides 2026 - Lecture 4 - 20Oct26.pdf}}{pp. 13--14}\sourcecite{\detokenize{sources/lectures/2026-10-20_04/MS Corporate Finance and Capital Markets ACEX-04-455 2026-10-20_Captions_English (United Kingdom).txt}}{lines 1072--1136}\sourcecite{\detokenize{sources/lectures/2026-10-20_04/MS Corporate Finance and Capital Markets ICBS-01-100 2026-10-20_Captions_English (United Kingdom).txt}}{lines 1130--1182}
+
+\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.45\linewidth]{figures/f6af544acd0503dd237c296ff28ddee9bb11941ef99d341b82802a8bbc4de4a1.png}\hfill
+\includegraphics[width=.45\linewidth]{figures/5d4371ebf84a0d7c04a46abc43c86519be9ff63bd740b0385bbc9396e904fdb7.png}\par
+\small Left: B dominates at the rates shown. Right: B has a higher IRR but A has a higher NPV below $i^*$. These are schematic profiles, not plots to the numerical scale below.\sourcecite{\detokenize{sources/lectures/2026-10-20_04/UG-CF and CM-Week-3-Lecture-4-Part 1.pdf}}{p. 15}
+\end{minipage}
+
+\textbf{Question.} Which is superior, A or B? The projects are mutually exclusive. A costs 1,000 and pays 1,200 in a year; B costs 10 and pays 30. Compare IRRs and NPVs at 10\% and 20\%. When will the naive rule of choosing the highest IRR fail?\sourcecite{\detokenize{sources/lectures/2026-10-20_04/UG-CF and CM-Week-3-Lecture-4-Part 1.pdf}}{pp. 14--16}
+
+\textbf{Supplied worked answer.} B has the highest percentage return. A nevertheless creates more wealth at 10\%.
+\[
+\begin{array}{crrrr}
+ &\mathrm{IRR}&\mathrm{NPV}(10\%)&\mathrm{NPV}(20\%)\\\hline
+ A&1{,}200/1{,}000-1=20\%&-1{,}000+1{,}200/1.10=90.91&0\\
+ B&30/10-1=200\%&-10+30/1.10=17.27&15
+\end{array}
+\]
+One cannot buy 100 copies of B. The ranking reverses where the two NPVs coincide. Above that rate B wins, subject to yielding a non-negative NPV if investment is optional.\sourcecite{\detokenize{sources/lectures/2026-10-20_04/CF and CM Slides 2026 - Lecture 4 - 20Oct26.pdf}}{p. 14}\sourcecite{\detokenize{sources/lectures/2026-10-20_04/MS Corporate Finance and Capital Markets ACEX-04-455 2026-10-20_Captions_English (United Kingdom).txt}}{lines 1134--1186}\sourcecite{\detokenize{sources/lectures/2026-10-20_04/MS Corporate Finance and Capital Markets ICBS-01-100 2026-10-20_Captions_English (United Kingdom).txt}}{lines 1180--1218}
+
+\textbf{Derivation of the crossover.} Moving from B to A uses another 990 to receive another 1,170. Therefore
+\[
+ \mathrm{NPV}_A-\mathrm{NPV}_B=-990+\frac{1{,}170}{1+r},\qquad
+ i^*=\frac{1{,}170}{990}-1=18.18\%.
+\]
+The incremental return beats 10\% but not 20\%. This is why two conventional projects can pass the individual IRR test yet be ranked incorrectly by it.\sourcecite{\detokenize{sources/lectures/2026-10-20_04/UG-CF and CM-Week-3-Lecture-4-Part 1.pdf}}{p. 16}
+
+\Needspace{6\baselineskip}
+\paragraph{Finance constraints and alternative criteria.}
+Capital rationing limits the affordable set even when projects are physically compatible. Select a feasible combination rather than assuming that all positive-NPV projects can be financed. A profitability index relates discounted benefits to outlay, payback asks how soon the outlay is recovered, and book return uses accounting earnings and book investment. These measures need not capture the total discounted gain: ratios obscure scale, simple payback ignores later cash and accounting profit is not cash flow.\sourcecite{\detokenize{sources/lectures/2026-10-20_04/UG-CF and CM-Week-3-Lecture-4-Part 1.pdf}}{p. 17}\sourcecite{\detokenize{sources/lectures/2026-10-20_04/CF and CM Slides 2026 - Lecture 4 - 20Oct26.pdf}}{p. 15}\sourcecite{\detokenize{sources/lectures/2026-10-20_04/MS Corporate Finance and Capital Markets ICBS-01-100 2026-10-20_Captions_English (United Kingdom).txt}}{lines 1216--1232}
+
+\Needspace{6\baselineskip}
+\subsubsection{Extending the comparison to unequal service lives}
+The same exclusivity test applies to machines that wear out at different dates. Equal output \emph{per year} permits a comparison of costs only after equalising the years of service. Comparing one two-year A with one one-year B omits the second year of output from B. Replace B after one year, or convert each cost stream to its equivalent annual cost. The practical application below derives both calculations.\sourcecite{\detokenize{sources/lectures/2026-10-22_05/CF and CM Slides 2026 - Lecture 5 - 22Oct26.pdf}}{pp. 13--14}\sourcecite{\detokenize{sources/lectures/2026-10-22_05/MS Corporate Finance and Capital Markets ASL-04-402 2026-10-22_Captions_English (United Kingdom).txt}}{lines 1332--1402}\sourcecite{\detokenize{sources/lectures/2026-10-22_05/MS Corporate Finance and Capital Markets SHER-03-323 2026-10-22_Captions_English (United Kingdom).txt}}{lines 1188--1216}\sourcecite{\detokenize{sources/lectures/2026-10-22_05/UG-CF and CM-Week-3-Lecture-4-Part 2 and Lecture 5.pdf}}{pp. 14--16}
+
+\Needspace{6\baselineskip}
+\paragraph{From supplied flows to accounting figures.}
+An investment criterion is only as reliable as the inputs. For example, if a company has \$1,000 of taxable operating income before a \$100 depreciation allowance, at 35\% its tax falls from \$350 to \$315. The cash benefit is \$35, even though the reported profit falls by the deduction before tax. This distinction explains why the next decision, whether to build Pierpont's plant, cannot be settled by looking at its positive net income alone.\sourcecite{\detokenize{sources/lectures/2026-10-20_04/CF and CM Slides 2026 - Lecture 4 - 20Oct26.pdf}}{pp. 16--18}\sourcecite{\detokenize{sources/lectures/2026-10-20_04/MS Corporate Finance and Capital Markets ACEX-04-455 2026-10-20_Captions_English (United Kingdom).txt}}{lines 1208--1438}\sourcecite{\detokenize{sources/lectures/2026-10-20_04/MS Corporate Finance and Capital Markets ICBS-01-100 2026-10-20_Captions_English (United Kingdom).txt}}{lines 1232--1456}
+\end{document}

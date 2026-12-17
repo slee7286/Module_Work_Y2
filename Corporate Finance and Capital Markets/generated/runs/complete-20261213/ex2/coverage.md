@@ -1,0 +1,7 @@
+# Example Final Exam 2 — physical pages
+
+Paper s007 / supplied key s008 (both hashes matched sources.json). Instructions p. 1. Q1(a i–iii, b i–ii) 1 → 1–2 including both consumption methods; Q2(a,b) 2 → 3–4; Q3(a–c) 2 → 5; Q4(a i–ii, b, c i–iii) 3 → 6–7; Q5(a–d) 4 → 8. Rendered and inspected every source page. All timelines, data, cash-flow, return and allocation tables native. No full-page reproductions.
+
+Original SML diagram (page drawings/text, no PDF Form): s008 p. 7 PyMuPDF 4× crop (378,64,552,216) top-left points → extwo-sml.png, SHA-256 23a6cbacd05effe7bfbf79e263d3b47e1d4fa0aed6134019f2b9617c607f08f6. Visually checked A, B, C and axes; slopes also native.
+
+Checks: instructions, prompts, data and marks match pdftotext -layout after removing layout, TeX, folios and labels and normalising apostrophes/whitespace; separately matched ordered part labels and marks. Five ordered question/solution pairs, 20 marks each, 100 total. Static TeX balance and table-column checks passed; no standalone build. Recomputed all NPVs, IRRs, savings, dividend blocks, plant timings and WACC, portfolio weights/payoffs and tax-clientele allocations. Q1 consumption $65,402; note duplicate (ii), extra zero, date slips and IRR domain. Q2 use unrounded D6 for D11, price $253.83. Q3 invalid X1 date corrected; rent X0–X3; 9.998% exact WACC vs 10% rounded, both positive NPVs. Q4(a) numbering and (c) $0.08 payoff, not a rate. Paper marks prevail over key discrepancies in Q1(b)(ii), Q2(b), Q3(b).

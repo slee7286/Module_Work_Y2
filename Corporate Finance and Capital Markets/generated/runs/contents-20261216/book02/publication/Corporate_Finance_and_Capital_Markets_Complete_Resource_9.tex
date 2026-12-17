@@ -1,0 +1,307 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\usepackage{multirow,tikz}
+
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\allowdisplaybreaks[1]
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\definecolor{deep}{HTML}{153249}
+\definecolor{sea}{HTML}{006965}
+\hypersetup{bookmarksdepth=3,bookmarksopen=true,bookmarksopenlevel=1,linktoc=all,pdfauthor={BUSI50004 study notes},pdftitle={Corporate Finance and Capital Markets}}
+\setcounter{tocdepth}{2}
+\setlength{\parskip}{3pt plus 0.5pt minus 1pt}
+\newcommand{\studygroup}[1]{\par\Needspace{6\baselineskip}\addvspace{.8em}{\color{sea}\sffamily\bfseries #1\par}\nobreak\vspace{3pt}\hrule\nobreak}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4.4pt}
+\raggedbottom
+\widowpenalty=6000\clubpenalty=6000
+\makeatletter
+\let\oldtocsection\l@section
+\renewcommand*\l@section[2]{\Needspace{3.35\baselineskip}\oldtocsection{#1}{#2}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.55em}{3.15em}}
+% Keep a numbered topic's destination inside its heading box. Otherwise a
+% figure can push the heading to the next page without moving the anchor.
+\def\study@move@subsection{1}
+\def\study@move@subsubsection{1}
+\let\study@hyperstep\hyper@refstepcounter
+\def\hyper@refstepcounter#1{%
+  \ifcsname study@move@#1\endcsname
+    \hyper@makecurrent{#1}%
+  \else\study@hyperstep{#1}\fi}
+\protected\def\study@anchor#1{\Hy@raisedlink{\hyper@anchorstart{#1}\hyper@anchorend}}
+\let\study@number\@seccntformat
+\def\@seccntformat#1{%
+  \ifcsname study@move@#1\endcsname\study@anchor{\@currentHref}\fi
+  \study@number{#1}}
+\renewcommand\section{\clearpage\@startsection{section}{1}{\z@}{-2.0ex}{1.7ex}{\normalfont\Large\sffamily\bfseries\color{deep}\raggedright}}
+\renewcommand\subsection{\Needspace{6\baselineskip}\@startsection{subsection}{2}{\z@}{-2.3ex plus -.6ex minus -.2ex}{.8ex}{\normalfont\large\bfseries\color{sea}\raggedright}}
+\renewcommand\subsubsection{\Needspace{5\baselineskip}\@startsection{subsubsection}{3}{\z@}{-2ex plus -.6ex minus -.2ex}{.55ex}{\normalfont\normalsize\bfseries\color{deep}\raggedright}}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{deep}Corporate Finance and Capital Markets}
+\fancyhead[R]{\small\sffamily\color{sea}BUSI50004}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{black!62}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{black!62}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+\raggedright\sffamily
+{\large\color{sea}\bfseries BUSI50004\hfill 2026--27\par}
+\vspace{9pt}{\color{sea}\hrule height 1.1pt}
+\vspace{36mm}
+{\fontsize{33}{40}\selectfont\bfseries\color{deep}Corporate Finance\\and Capital Markets\par}
+\vspace{7mm}{\Large\color{sea}Complete study notes\par}\hypersetup{pdfsubject={Issuing securities}}
+\vspace{12mm}{\large\rmfamily\color{deep}Theory and applications\enspace /\enspace Tutorials and problem sets\\[3pt]Formula guide\enspace /\enspace Worked examinations\enspace /\enspace Reading notes\par}
+\vfill
+{\color{sea}\hrule height .8pt}\vspace{7pt}
+{\small Corporate Finance and Capital Markets\par}
+{\footnotesize\rmfamily CITATION-FREE STUDY NOTES: content not independently fact-checked\par}
+\end{titlepage}
+\pagenumbering{roman}\begingroup\setlength{\parskip}{0pt}
+\addtocontents{toc}{\protect\studygroup{Theory and applications}}
+\tableofcontents\endgroup
+\clearpage
+\pagenumbering{arabic}
+\section{Section 9: Issuing securities (5 November 2026)}
+
+\label{section:9}
+
+\Needspace{6\baselineskip}
+\subsection{The claims firms can sell}
+A financing decision allocates cash flows, control and losses. The distinction between a promised payment and a discretionary one matters most when cash is scarce.
+\begin{itemize}
+\item \textbf{Ordinary shares (common stock).} Owners have the residual claim. They normally elect the board in person or by proxy; the board sets discretionary dividends. Pre-emption rights can protect their interest when more shares are sold.
+\item \textbf{Long-term debt.} The contract specifies interest, principal and maturity. Failure to pay as agreed constitutes default and can trigger legal action. Bondholders rank ahead of both classes of shareholder. Interest is normally deductible for corporate tax in the model. High-yield bonds are also called junk bonds.
+\item \textbf{Preference shares.} These promise a stipulated dividend, generally not tax-deductible. Missing it is not itself bankruptcy. In the arrangement considered, preference dividends must be met before ordinary dividends. Preference shares rank between debt and ordinary equity in liquidation and are common in some venture financings.
+\end{itemize}
+The illustrative split of US funds raised is 80\% debt, 15\% equity and 5\% other. Across typical years the estimates vary: debt 80--95\%, common equity 5--20\%, preferred about 5\% or less. These are flows of new finance, not the market-value weights in the firm's capital structure.
+
+\Needspace{6\baselineskip}
+\subsubsection{Conversion rights and warrants}
+\begin{itemize}
+\item A convertible bond gives its holder the choice to exchange debt for a preset number $k$ of shares. At a final conversion decision compare $kP$ with the debt payoff. With ten shares per bond the share component is $10P$. The investor accepts a lower coupon in exchange for upside. A growing firm saves cash now but shares future success with new equity holders.
+\item A bank's contingent convertible (CoCo) can instead convert on a distress trigger. Replacing debt with equity then increases the loss-absorbing cushion. This is different from voluntary conversion after a share price rise.
+\item A warrant is a long-dated option issued by the firm to purchase its stock at a specified exercise price before expiry. A warrant attached to a bond may be separated and traded: exercise involves paying for shares, whereas ordinary conversion surrenders the debt claim.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsection{Private funding and the first public sale}
+\Needspace{6\baselineskip}
+\subsubsection{Google's financing sequence}
+\begin{itemize}
+\item \textbf{Development and licensing.} Larry Page and Sergey Brin met at Stanford in 1995 and developed search technology in 1996--97. Excite declined a \$1.6 million proposal; Yahoo also declined. Developing the business themselves required capital.
+\item \textbf{Angels.} In 1998 Sun co-founder Andy Bechtolsheim invested \$100,000. Investors including Jeff Bezos added almost another \$1 million. The approximately \$1 million seed figure is an order of magnitude for this stage.
+\item \textbf{Venture capital.} In 1999 Sequoia and Kleiner Perkins led a \$25 million round on a quoted \$100 million valuation. Their experience included Yahoo, AOL and Excite. Michael Moritz and John Doerr joined the board. A precise ownership percentage requires knowing whether a valuation is before or after the new money.
+\item \textbf{Public markets.} Google used an auction rather than conventional book-building for its 2004 initial public offering (IPO). Public companies can return for seasoned equity, straight bonds or convertible debt. Alphabet later used debt to fund AI investment.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Matching investors to the stage of the firm}
+Private equity here means equity outside the US public registration process. Angels invest their own money, often combine operating experience with a board seat and tend to be less visible in statistics. Leveraged buyout funds such as KKR instead acquire control of mature firms using substantial borrowing.
+\begin{itemize}
+\item Venture capital partnerships pool individual and institutional money, often \$100 million or more, across early-stage businesses. They stage commitments and advise management. Many investments yield nothing; a few large gains can justify the portfolio. Technology examples include Apple, Intel, Oracle, Sun, Facebook and Google. Historically preferential capital-gains taxation helped attract individual capital. Professional managers now also invest for institutions.
+\item In a private placement, the firm deals with a few sophisticated institutions such as insurers and pension funds. Those able to tolerate illiquidity can accept bespoke covenants. Avoiding public registration saves costs, and renegotiating with a few creditors after default is easier than coordinating thousands.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsection{IPOs, underwriting and the cost of public finance}
+\par\smallskip
+\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.59\linewidth]{figures/5282c89adb53c8038eba2500da00dc163d87d8f2ef4763f2781c5185499f1a7a.png}\par\small
+Average initial IPO returns by market. A first-day rise is a gain to an investor who received an allocation at the offer price. \par
+\end{minipage}\par\smallskip
+
+An IPO is the first, or unseasoned, public equity issue. Subsequent public equity issues are seasoned. For $N$ new shares offered at $P_o$ with first-day market price $P_1$,
+\[
+ u=\frac{P_1-P_o}{P_o},\qquad
+ \text{money left with initial buyers}=N(P_1-P_o)=uNP_o.
+\]
+The illustrative US mean of 15\% transfers \$150,000 per \$1 million raised. It is neither a guaranteed gain nor a return a buyer entering after trading begins can obtain. Qatar, the UAE, Saudi Arabia and China have much larger sample averages. A small number of flotations can heavily influence a national mean.
+
+\Needspace{6\baselineskip}
+\paragraph{Why accept a discount?}
+One explanation is signalling: a successful first issue may make subsequent fundraising easier. Allocation also creates a conflict if a bank rewards prospective corporate clients with profitable allotments. The issuing company's forgone proceeds are distinct from the explicit fee paid to the bank.
+
+\Needspace{6\baselineskip}
+\subsubsection{Choosing a bank and assigning sale risk}
+\begin{itemize}
+\item \textbf{Competitive bid:} invite banks to bid for a block and take the best terms. Banks can value a large familiar issuer without expensive new research.
+\item \textbf{Negotiated deal:} retain one bank or a syndicate. An unfamiliar issuer may need valuation work that competing banks would not undertake without a mandate.
+  \begin{itemize}
+  \item \emph{Underwritten:} the bank guarantees proceeds and bears the resale price risk, for example a price fall after interest rates rise.
+  \item \emph{Best efforts:} the bank tries to place the issue but does not guarantee the amount raised. The issuer bears the shortfall.
+  \end{itemize}
+\end{itemize}
+The first distinction is how the mandate is awarded; the second is who absorbs losses during distribution.
+
+\Needspace{6\baselineskip}
+\paragraph{Commercial and investment banking.}
+A universal bank lends and helps issue securities. A lender with adverse information could arrange an issue to repay its own loan, transferring losses to public buyers. This conflict motivated US separation under Glass--Steagall in the 1930s. Later relaxation allowed combinations familiar in Europe and Asia. The 2007--09 crisis also exposed the funding disadvantages of stand-alone investment banks without comparable access to central bank liquidity.
+
+\begin{center}\begin{minipage}{.97\linewidth}\centering\small
+\textbf{Global fee income, 1 January--1 October 2026}\par\smallskip
+\begin{tabular}{lrrrrrr}
+\hline
+Bank & Fees (\$m)& Change & M\&A & Equity & Bonds & Loans\\\hline
+JP Morgan &10,028.95&+28&32&17&23&28\\
+Goldman Sachs &8,210.13&+27&48&20&20&13\\
+Morgan Stanley &6,919.36&+29&43&23&25&10\\
+BofA Securities &5,632.18&+11&22&17&31&29\\
+Citi &4,788.15&+13&25&19&31&25\\
+Barclays &3,319.80&+16&33&14&34&18\\
+Wells Fargo &3,003.52&+26&16&13&35&37\\
+Jefferies &2,578.36&+18&58&26&7&10\\
+BNP Paribas &2,192.28&+2&13&9&48&30\\
+RBC Capital Markets &2,171.92&+7&24&13&34&29\\\hline
+Market total &116,583.27&+10&31&16&32&21\\\hline
+\end{tabular}\par
+Change and product shares in per cent; shares rounded. The market total covers more than the ten banks shown. Financial Times league table.
+\end{minipage}\end{center}
+The largest total need not imply the most reliance on merger advice. Compare JP Morgan's 32\% M\&A share with Jefferies' 58\%. Loan fees and bond fees are distinct sources of income.
+
+\Needspace{6\baselineskip}
+\subsubsection{Registration, the prospectus and shelf issues}
+US reforms after the 1929 crash sought to improve disclosure and deter fraud. Registration is not a regulator's endorsement of the investment. The traditional procedure below is a historical teaching example, not a current filing checklist.
+\begin{enumerate}
+\item File a registration statement describing the business, history, plans and proposed uses of proceeds. In the example the filing precedes the public offer by at least 20 days. The Securities and Exchange Commission (SEC) can delay the sale for deficiencies.
+\item During the waiting period distribute a preliminary prospectus, the \emph{red herring}. The red notice says the information may change and the securities cannot yet be sold. Appoint a registrar and check state ``blue sky'' requirements.
+\item Zipcar's Form S-1 under the Securities Act of 1933 illustrates this. The 1 June 2010 preliminary prospectus left the final price and amounts blank. A \$75 million maximum offering estimate and \$5,348 registration fee are not final sale proceeds. The proposed Nasdaq symbol was ZIP. New shares raise money for Zipcar; proceeds on existing shares go to selling shareholders. Goldman Sachs and J.P. Morgan were named underwriters, with provision for additional shares.
+\end{enumerate}
+The shelf procedure under Rule 415, introduced in 1982, allows financing plans covering up to three years in the illustration. Disclose a total and draw it down in successive offerings as needed. More limited reforms following the 1998 proposal allowed a switch towards a public sale if demand proved strong or towards a private placement if weak. The Wirecard episode illustrates a separate enforcement problem: suspicions about critical reporting can divert attention from the issuer's accounts.
+
+\Needspace{6\baselineskip}
+\subsubsection{Explicit costs and scale}
+\begin{center}\begin{minipage}{.97\linewidth}\centering\small
+\begin{tabular}{llrr}
+\hline
+Security & Issuer & \$m & Spread (\%)\\\hline
+IPO & Rivian &11,934&1.4\\
+IPO & Corebridge Financial &1,680&4.0\\
+IPO & Ispire Technology &19&6.0\\
+IPO & Fitell Corporation &14&7.0\\
+IPO & Structure Therapeutics &19&7.0\\
+IPO & Neuraxis &6&7.0\\
+Seasoned & Colfax Corp. &644&3.9\\
+Seasoned & Cannae Holdings &413&4.0\\
+Seasoned & Harrow Health &56&6.0\\\hline
+5.2\% senior 2033 & Southern Company &749&0.65\\
+4.45\% note 2026 & FPL &500&0.35\\
+7.25\% senior 2030 & ATI &425&1.125\\
+2\% convertible 2026 & Intercept Pharmaceuticals &200&2.75\\\hline
+\end{tabular}\par
+Gross underwriting spreads as percentages of gross proceeds.
+\end{minipage}\end{center}
+A spread $s$ on gross proceeds $G$ costs $sG$ and leaves $(1-s)G$ before other expenses. For example, Rivian's 1.4\% costs about \$167.08 million; Fitell's 7\% costs \$0.98 million. Common shares generally involve greater administrative expense and underwriting risk than bonds. Fixed costs favour fewer, larger issues, other things equal.
+
+\Needspace{6\baselineskip}
+\subsection{Rights issues and the protection of existing owners}
+A general cash offer sells at a fixed price to investors at large. It dominates debt sales and is common for US equity; about 90\% of the cash offers in the illustration are underwritten. Rights issues are more common in Europe and Asia. Pre-emption prevents managers from transferring value by placing cheap shares with favoured outsiders.
+
+\begin{itemize}
+\item \textbf{Rights-on:} each old share carries the entitlement to a right. A specified number of rights plus the subscription price buys a new share. The owner can exercise or sell transferable rights.
+\item \textbf{Ex-rights:} once the right detaches, the buyer of an old share no longer receives it. The shares trade at the ex-rights price; rights trade separately until expiry.
+\item \textbf{Illustrative timetable:} prepare and register three weeks before issue, correct deficiencies two weeks before, set price the afternoon before. At issue complete the amendment, obtain listing and distribute rights. Rights expire three weeks later; payment and delivery follow in week four.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Crown Corporation: one new share for four old shares}
+\textbf{Question.} Crown is considering a rights offering to raise \$5 million. It has no debt, 1,000,000 shares outstanding, market price \$25 and total equity value \$25 million. The subscription price is \$20. The new investment has zero NPV. How does a rights issue affect the stock price? Consider a stockholder who owned four shares just prior to the issue. Suppose she uses her four rights to purchase a new share at \$20. What about the value of her holdings?
+
+\textbf{Supplied answer.} A price of \$24 would leave the issue exposed to a fall in the share price to \$23. At \$20 the intended issue is $5{,}000{,}000/20=250{,}000$ shares. One million rights give four per new share. With no debt, equity value equals firm value.
+\[
+\begin{aligned}
+ P_{\rm ex}&=\frac{25{,}000{,}000+5{,}000{,}000}{1{,}000{,}000+250{,}000}=\$24,\\
+ R&=P_{\rm on}-P_{\rm ex}=25-24=\$1,\qquad 20+4R=24.
+\end{aligned}
+\]
+\begin{itemize}
+\item Exercise: $4/1{,}000{,}000=5/1{,}250{,}000$. The original \$100 plus \$20 invested buys a \$120 holding. A new investor pays \$4 for the rights and \$20 to subscribe.
+\item Sell: $4(24)+4(1)=\$100$, preserving wealth without contributing cash. Letting the rights lapse would leave only \$96 at this price.
+\end{itemize}
+For positive NPV, an efficient market adds the project's NPV to the rights-on value at announcement. Do not add it again when the rights detach.
+
+\Needspace{6\baselineskip}
+\paragraph{Does the subscription price matter?}
+\textbf{Question.} Instead of a one-for-four issue at \$20, could Crown raise the same sum through a one-for-two issue at \$10? Who benefits if some owners do not exercise?
+
+\textbf{Supplied answer.} Full subscription gives the same wealth, although the number of shares changes.
+\[
+\begin{array}{l|cc}
+ &1\text{ for }4&1\text{ for }2\\\hline
+ \text{New shares sold}&250{,}000&500{,}000\\
+ \text{Cash raised}&\$5\text{m}&\$5\text{m}\\
+ \text{New investment by four-share owner}&1(20)=20&2(10)=20\\
+ \text{Shares after exercise}&5&6\\
+ \text{Ex-rights price}&120/5=24&120/6=20\\
+ \text{Value per right}&25-24=1&25-20=5
+\end{array}
+\]
+\textbf{General check.} For $k$ old shares per new share at subscription price $S$, full take-up and no costs imply $P_{\rm ex}=(kP_{\rm on}+S)/(k+1)$ and $R=(P_{\rm on}-S)/(k+1)$. If rights lapse through absence or misunderstanding, subscribers secure a larger fraction of the firm. A larger discount can then increase the transfer from non-participants.
+
+\Needspace{6\baselineskip}
+\subsubsection{Example 2: Pinkhampton and incomplete take-up}
+\textbf{Question.} Pinkhampton Inc. needs to raise \$10M in new equity by means of a rights offering with an issue price of \$100 per share. The stock currently sells for \$200 per share and there are 1M shares outstanding.
+\begin{itemize}
+\item[(a)] How many new shares will Pinkhampton issue?
+\item[(b)] How many rights will be required to buy one share?
+\item[(c)] What is the ex-rights price if the issue is fully subscribed to?
+\item[(d)] Suppose 5\% of the rights issued are not exercised. What is the ex-rights price then?
+\item[(e)] Suppose the firm anticipated that 5\% of the rights issued won't be exercised. What number of rights should the firm require for the purchase of one share at the issue price of \$100 assuming it wants the issue to succeed in raising \$10M? What would be the ex-rights price in this case?
+\end{itemize}
+\textbf{Supplied solution.}
+\begin{itemize}
+\item[(a)] $10{,}000{,}000/100=100{,}000$ new shares.
+\item[(b)] $1{,}000{,}000/100{,}000=10$ rights per new share.
+\item[(c)] Post-issue value is \$210 million spread over 1.1 million shares, giving $210/1.1=\$190.91$.
+\item[(d)] Sell $0.95(100{,}000)=95{,}000$ shares. Raise \$9.5 million, leaving $209.5/1.095=\$191.32$ per share. The higher ex-rights price accompanies a funding shortfall.
+\item[(e)] Offer $X$ such that $0.95X(100)=10{,}000{,}000$, so $X\simeq105{,}263$ and $1{,}000{,}000/X=9.5$ rights per share, equivalently 19 for two. Actual sales of 100,000 restore $210/1.1=\$190.91$. The calculation abstracts from rounding of allotments.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsection{Token sales and sustainable finance}
+\Needspace{6\baselineskip}
+\subsubsection{Initial coin offerings}
+An ICO sells tokens to fund a business. Promoters publish a white paper describing a technology, answer questions, sell tokens and use the proceeds to complete the platform. Tokens may buy services or trade against conventional currencies on exchanges, with transactions recorded on a blockchain. A service token need not carry an equity dividend.
+\begin{itemize}
+\item The historical comparison is 18 offerings a month and \$3.7 billion in 2017 versus 99 a month and \$17 billion through July 2018, followed by contraction as regulation tightened. Global access, lower issuance costs and earlier liquidity than an IPO or takeover are potential benefits. Thin oversight and limited recourse against promoters are hazards.
+\item \textbf{Streamr:} CHF 30 million funded a market for streaming data such as financial feeds. Users buy data with a fixed supply of DATAcoins, earned by supplying data rather than mining. Competitive prices allocate data. In the proposed autonomous network, token appreciation rather than an equity income stream motivates completion.
+\item In the cited sample 51\% excluded some jurisdictions and 80\% did not state regulatory status. Streamr excluded US, Japanese and Finnish participants among others. Responses included bans in China and South Korea, warnings in several markets, UK sandbox trials and a more permissive Swiss approach. A US SEC investigation in July 2017 treated a blockchain token as a security requiring registration. These are historical examples, not rules applying to every token today.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{What does a green financing contract change?}
+\par\smallskip
+\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.76\linewidth]{figures/c26b32a3fc449c085100f9ecae912bfe8f37d299c9f9e24edec3ca1b435bcfb9.png}\par\small
+Corporate sustainable debt issuance, 2013--23 (US\$ billions). Barbalau and Zeni. \par
+\end{minipage}\par\smallskip
+
+The series grew rapidly to 2021 and then fell. Separate the uses of the money from the incentives in the contract.
+\begin{itemize}
+\item \textbf{Green loan or bond:} proceeds fund a certified project. Classification is contentious. Nuclear power has low operating carbon emissions but creates waste; gas can displace coal but still emits carbon dioxide. Greenwashing means overstating environmental benefits.
+\item \textbf{Sustainability-linked debt:} interest depends on performance. Lower emissions can reduce interest costs. The incentive depends on credible measurement of emissions and meaningful targets.
+\item \textbf{Equity and legal pressure:} Engine No. 1 used a \$40 million holding (about 0.02\%) and a \$12.5 million proxy campaign to secure three ExxonMobil board seats. In the Dutch Shell litigation the first-instance order sought a 45\% emissions reduction by 2030 relative to 2019. This describes that stage of the case, not the final legal position.
+\end{itemize}
+\end{document}

@@ -1,0 +1,249 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\usepackage{multirow,tikz}
+
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\allowdisplaybreaks[1]
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\definecolor{deep}{HTML}{153249}
+\definecolor{sea}{HTML}{006965}
+\hypersetup{bookmarksdepth=3,bookmarksopen=true,bookmarksopenlevel=1,linktoc=all,pdfauthor={BUSI50004 study notes},pdftitle={Corporate Finance and Capital Markets}}
+\setcounter{tocdepth}{1}
+\setlength{\parskip}{3pt plus 0.5pt minus 1pt}
+\newcommand{\studygroup}[1]{\par\addvspace{1.25em}{\color{sea}\sffamily\bfseries #1\par}\nobreak\vspace{3pt}\hrule\nobreak}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4.4pt}
+\raggedbottom
+\widowpenalty=6000\clubpenalty=6000
+\makeatletter
+\renewcommand\section{\clearpage\@startsection{section}{1}{\z@}{-2.0ex}{1.7ex}{\normalfont\Large\sffamily\bfseries\color{deep}\raggedright}}
+\renewcommand\subsection{\Needspace{6\baselineskip}\@startsection{subsection}{2}{\z@}{-2.3ex plus -.6ex minus -.2ex}{.8ex}{\normalfont\large\bfseries\color{sea}\raggedright}}
+\renewcommand\subsubsection{\Needspace{5\baselineskip}\@startsection{subsubsection}{3}{\z@}{-2ex plus -.6ex minus -.2ex}{.55ex}{\normalfont\normalsize\bfseries\color{deep}\raggedright}}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{deep}Corporate Finance and Capital Markets}
+\fancyhead[R]{\small\sffamily\color{sea}BUSI50004}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{black!62}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{black!62}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+\raggedright\sffamily
+{\large\color{sea}\bfseries BUSI50004\hfill 2026--27\par}
+\vspace{9pt}{\color{sea}\hrule height 1.1pt}
+\vspace{36mm}
+{\fontsize{33}{40}\selectfont\bfseries\color{deep}Corporate Finance\\and Capital Markets\par}
+\vspace{7mm}{\Large\color{sea}Complete study notes\par}\hypersetup{pdfsubject={Present values and interest rates}}
+\vspace{12mm}{\large\rmfamily\color{deep}Theory and applications\enspace /\enspace Tutorials and problem sets\\[3pt]Formula guide\enspace /\enspace Worked examinations\enspace /\enspace Reading notes\par}
+\vfill
+{\color{sea}\hrule height .8pt}\vspace{7pt}
+{\small Corporate Finance and Capital Markets\par}
+{\footnotesize\rmfamily FULL VERSION: source citations and review information included\par}
+\end{titlepage}
+\pagenumbering{roman}\begingroup\setlength{\parskip}{0pt}
+\tableofcontents\endgroup
+\clearpage
+\pagenumbering{arabic}
+\section{Section 2: Present values and interest rates (13 October 2026)}
+
+\label{section:2}
+
+\Needspace{6\baselineskip}
+\subsection{When shareholders disagree: conclusion of Section 1}
+The bank stands for financial markets. With a common opportunity cost of capital, each shareholder can use those markets to tailor consumption after the firm has maximised NPV. A personal stake of 1\%, 3\% or 30\% scales both cost and payoff by the same fraction. It does not change the return. Two periods allow a diagram; certainty avoids having to price risk. Neither simplification explains why the budget lines are parallel.\sourcecite{\detokenize{sources/lectures/2026-10-13_02/CF and CM Slides 2026 - Lecture 2 - 13Oct26.pdf}}{pp. 1--5}\sourcecite{\detokenize{sources/lectures/2026-10-13_02/MS Corporate Finance and Capital Markets ACEX-04-455 2026-10-13_Captions_English (United Kingdom).txt}}{lines 10--204, 248--304, 372--426}\sourcecite{\detokenize{sources/lectures/2026-10-13_02/MS Corporate Finance and Capital Markets ICBS-01-100 2026-10-13_Captions_English (United Kingdom).txt}}{lines 12--200, 240--300}
+
+\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[->](0,0)--(8,0) node[right] {$C_Y$};\draw[->](0,0)--(0,4.1) node[above] {$C_{OA}$};
+\draw[thick] (0,3.4)--(4,2)--(6,0);
+\draw[dashed,gray] (2.1,3.9)--(4,2)--(7.8,.67);
+\draw[dotted] (4,0) node[below] {$W-I$}--(4,2)--(0,2) node[left] {$F(I)$};
+\fill (4,2) circle (2pt) node[above right] {Production};
+\node[anchor=west] at (.25,3.85) {Lend at $r_L$};
+\node[anchor=west] at (5.7,1.85) {Borrow at $r_B$};
+\end{tikzpicture}\par
+\small A spread $r_B>r_L$ creates a kink at the chosen production point. Only the solid segments are attainable on the boundary.\sourcecite{\detokenize{sources/lectures/2026-10-13_02/CF and CM Slides 2026 - Lecture 2 - 13Oct26.pdf}}{pp. 6--8}\sourcecite{\detokenize{sources/lectures/2026-10-13_02/MS Corporate Finance and Capital Markets ICBS-01-100 2026-10-13_Captions_English (United Kingdom).txt}}{lines 302--424}
+\end{minipage}
+
+\begin{enumerate}
+\item \textbf{No frictions.} Brokerage charges, fixed fees and different loan and deposit rates break the common exchange rate. With production $(W-I,F(I))$, the budget boundary becomes
+\[
+ C_{OA}=F(I)+\begin{cases}
+ (1+r_L)(W-I-C_Y),&C_Y\le W-I,\\
+ (1+r_B)(W-I-C_Y),&C_Y>W-I.
+ \end{cases}
+\]
+\begin{itemize}
+\item A net saver forgoes the deposit rate and favours investment up to that lower hurdle. A borrower must beat the higher loan rate and favours less investment. Someone with intermediate tastes may consume at the kink. Extending the cheap rate to borrowing would overstate the feasible set.
+\item \emph{Illustration.} An investment of 100 returning 108 beats depositing at 5\% but fails to cover a loan at 10\%. The two comparisons are $108-105=3$ and $108-110=-2$ at maturity.
+\end{itemize}
+\sourcecite{\detokenize{sources/lectures/2026-10-13_02/MS Corporate Finance and Capital Markets ACEX-04-455 2026-10-13_Captions_English (United Kingdom).txt}}{lines 428--556}\sourcecite{\detokenize{sources/lectures/2026-10-13_02/MS Corporate Finance and Capital Markets ICBS-01-100 2026-10-13_Captions_English (United Kingdom).txt}}{lines 300--424}
+\item \textbf{Common information.} An owner unaware of the bank chooses directly on the production frontier; an informed owner can trade along a line through it. The financial system includes thousands of securities and complex derivatives. Knowing that markets exist need not mean knowing how to reproduce a particular payoff.\sourcecite{\detokenize{sources/lectures/2026-10-13_02/CF and CM Slides 2026 - Lecture 2 - 13Oct26.pdf}}{p. 9}\sourcecite{\detokenize{sources/lectures/2026-10-13_02/MS Corporate Finance and Capital Markets ACEX-04-455 2026-10-13_Captions_English (United Kingdom).txt}}{lines 586--652}\sourcecite{\detokenize{sources/lectures/2026-10-13_02/MS Corporate Finance and Capital Markets ICBS-01-100 2026-10-13_Captions_English (United Kingdom).txt}}{lines 424--498}
+\item \textbf{Competitive capital markets.} If investment itself raises the market rate, the new line rotates as well as shifting. A saver may benefit while a borrower loses. A large copper producer in a small economy such as Chile illustrates the concern. Distinguish one technology company taking rates as given from an entire industry financing data centres at once.\sourcecite{\detokenize{sources/lectures/2026-10-13_02/CF and CM Slides 2026 - Lecture 2 - 13Oct26.pdf}}{p. 10}\sourcecite{\detokenize{sources/lectures/2026-10-13_02/MS Corporate Finance and Capital Markets ACEX-04-455 2026-10-13_Captions_English (United Kingdom).txt}}{lines 654--790}\sourcecite{\detokenize{sources/lectures/2026-10-13_02/MS Corporate Finance and Capital Markets ICBS-01-100 2026-10-13_Captions_English (United Kingdom).txt}}{lines 502--608}
+\end{enumerate}
+
+\Needspace{6\baselineskip}
+\paragraph{Governance consequences.}
+\begin{itemize}
+\item Where disagreement persists, shareholders may need to monitor decisions and vote. One share, one vote is common, but founders may retain control through shares with extra votes. Internal incentives include bonuses, promotion, shares and options; external pressure comes from takeovers and activist investors seeking changes to the board.\sourcecite{\detokenize{sources/lectures/2026-10-13_02/MS Corporate Finance and Capital Markets ACEX-04-455 2026-10-13_Captions_English (United Kingdom).txt}}{lines 196--252, 550--584}\sourcecite{\detokenize{sources/lectures/2026-10-13_02/MS Corporate Finance and Capital Markets ICBS-01-100 2026-10-13_Captions_English (United Kingdom).txt}}{lines 144--180, 376--398}
+\item Large investors and institutions such as pension funds and managers of exchange-traded funds often face smaller spreads and better information than individual households. This makes common discount rates a more plausible approximation and allows households to diversify without running each firm. Where access is poor, concentrated family ownership can reduce the need to reconcile many conflicting objectives.\sourcecite{\detokenize{sources/lectures/2026-10-13_02/MS Corporate Finance and Capital Markets ACEX-04-455 2026-10-13_Captions_English (United Kingdom).txt}}{lines 274--330, 786--900}\sourcecite{\detokenize{sources/lectures/2026-10-13_02/MS Corporate Finance and Capital Markets ICBS-01-100 2026-10-13_Captions_English (United Kingdom).txt}}{lines 610--750}
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsection{Discount factors and the term structure}
+A discount factor is today's price of a unit payable at a specified future date. Draw the timeline first. Add values only once they refer to the same date: \$100 today plus \$60 today is \$160, but \$60 next year is worth less at a positive rate. For an effective rate $r$ constant across dates,
+\[
+ DF(t,r)=\frac{1}{(1+r)^t},\qquad PV=\sum_{t=1}^{T}C_t DF(t,r),\qquad \mathrm{NPV}=C_0+PV.
+\]
+The \textbf{term structure} plots today's annualised zero-coupon rates $r_t$ against maturity $t$. If it is not flat, match each cash flow to its own spot rate:
+\[
+ PV=\frac{C_1}{1+r_1}+\frac{C_2}{(1+r_2)^2}+\cdots+\frac{C_T}{(1+r_T)^T},\quad
+ \mathrm{NPV}=C_0+\sum_{t=1}^{T}\frac{C_t}{(1+r_t)^t}.
+\]
+\sourcecite{\detokenize{sources/lectures/2026-10-13_02/CF and CM Slides 2026 - Lecture 2 - 13Oct26.pdf}}{pp. 11--14, 21}\sourcecite{\detokenize{sources/lectures/2026-10-13_02/UG-CF and CM-Week-2-Lecture-2.pdf}}{pp. 2--4, 7--9}\sourcecite{\detokenize{sources/lectures/2026-10-13_02/MS Corporate Finance and Capital Markets ACEX-04-455 2026-10-13_Captions_English (United Kingdom).txt}}{lines 902--1008}
+
+\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=2cm,y=.86cm,font=\small]
+\draw[->](0,0)--(4.6,0) node[right] {Years};\draw[->](0,0)--(0,3.7) node[above] {Spot rate};
+\draw[dashed] (0,1) node[left] {$5\%$}--(1,1)--(1,0) node[below] {$1$};
+\draw[dashed] (0,2) node[left] {$6\%$}--(2,2)--(2,0) node[below] {$2$};
+\draw[thick] (.55,.32) .. controls (1,1.14) and (1.58,1.66) .. (2,2) .. controls (2.64,2.53) and (3.55,2.82) .. (4,2.93);
+\fill (1,1) circle (2pt);\fill (2,2) circle (2pt);
+\end{tikzpicture}\par
+\small Illustrative upward-sloping term structure. The two-year quote applies per year over both years.\sourcecite{\detokenize{sources/lectures/2026-10-13_02/CF and CM Slides 2026 - Lecture 2 - 13Oct26.pdf}}{p. 14}
+\end{minipage}
+
+Expected inflation, concerns about repayment and expected monetary policy can all affect yields. An inverted curve may accompany expectations of recession and lower policy rates. Government strips separate individual payments and provide zero-coupon prices; yields on ordinary coupon bonds are only approximations. A flat rate is often a serviceable corporate approximation, not an identity.\sourcecite{\detokenize{sources/lectures/2026-10-13_02/MS Corporate Finance and Capital Markets ICBS-01-100 2026-10-13_Captions_English (United Kingdom).txt}}{lines 774--946, 1360--1398}\sourcecite{\detokenize{sources/lectures/2026-10-13_02/MS Corporate Finance and Capital Markets ACEX-04-455 2026-10-13_Captions_English (United Kingdom).txt}}{lines 1000--1056, 1460--1498}\sourcecite{\detokenize{sources/lectures/2026-10-13_02/UG-CF and CM-Week-2-Lecture-2.pdf}}{pp. 7--9}
+
+\Needspace{6\baselineskip}
+\subsubsection{Locking in an interest rate between two future dates}
+\textbf{Question.} Suppose a firm sells a one-year and buys a two-year zero-coupon bond. What are the net cash flows? How can it lock in a borrowing rate from date 1 to date 2 instead?\sourcecite{\detokenize{sources/lectures/2026-10-13_02/UG-CF and CM-Week-2-Lecture-2.pdf}}{pp. 5--6}\sourcecite{\detokenize{sources/lectures/2026-10-13_02/CF and CM Slides 2026 - Lecture 2 - 13Oct26.pdf}}{pp. 17--19}
+
+\textbf{Supplied worked answer.} A zero pays only at maturity. Normalise each purchase price to one. Buying the $t$-year zero costs one now and pays $(1+r_t)^t$ at maturity; selling reverses every sign. Thus a three-year purchase, for example, gives $(-1,0,0,(1+r_3)^3)$.
+\[
+\begin{array}{lrrr}
+ &0&1&2\\\hline
+ \text{Sell one-year zero}&+1&-(1+r_1)&0\\
+ \text{Buy two-year zero}&-1&0&+(1+r_2)^2\\\hline
+ \text{Net: forward lending}&0&-(1+r_1)&+(1+r_2)^2\\
+ \text{Reverse: forward borrowing}&0&+(1+r_1)&-(1+r_2)^2
+\end{array}
+\]
+The date-1 outflow buys the date-2 inflow with no net cost today. The ratio fixes the forward or reinvestment rate $r_{1,2}$:
+\[
+ 1+r_{1,2}=\frac{(1+r_2)^2}{1+r_1},\qquad
+ \underbrace{\frac{C_2}{(1+r_1)(1+r_{1,2})}}_{\text{successive periods}}
+ =\underbrace{\frac{C_2}{(1+r_2)^2}}_{\text{two-year spot rate}}.
+\]
+If a different guaranteed rate were available on identical terms, borrow by the cheaper method and lend by the dearer one. The two routes must agree in the absence of arbitrage. The rate quoted \emph{next year} for a new one-year deposit need not equal today's forward rate.\sourcecite{\detokenize{sources/lectures/2026-10-13_02/CF and CM Slides 2026 - Lecture 2 - 13Oct26.pdf}}{pp. 15--19}\sourcecite{\detokenize{sources/lectures/2026-10-13_02/MS Corporate Finance and Capital Markets ACEX-04-455 2026-10-13_Captions_English (United Kingdom).txt}}{lines 1130--1410}\sourcecite{\detokenize{sources/lectures/2026-10-13_02/MS Corporate Finance and Capital Markets ICBS-01-100 2026-10-13_Captions_English (United Kingdom).txt}}{lines 1020--1326, 1450--1524}
+
+\begin{itemize}
+\item With $r_1=10\%$ and $r_2=7.24\%$, the portfolio invests 1.10 at date 1 and receives $1.0724^2\simeq1.15$ at date 2, so $r_{1,2}\simeq4.55\%$.\sourcecite{\detokenize{sources/lectures/2026-10-13_02/CF and CM Slides 2026 - Lecture 2 - 13Oct26.pdf}}{p. 18}\sourcecite{\detokenize{sources/lectures/2026-10-13_02/MS Corporate Finance and Capital Markets ACEX-04-455 2026-10-13_Captions_English (United Kingdom).txt}}{lines 1302--1348}
+\item \textbf{Question.} Suppose the one-year rate $r_1=5\%$ and the two-year rate $r_2=6\%$. (i) What is the reinvestment rate from date 1 to date 2, i.e.\ $r_{1,2}$? (ii) What is the PV of 100 at date 2 using Method 1? (iii) What is the PV of 100 at date 2 using Method 2?\sourcecite{\detokenize{sources/lectures/2026-10-13_02/UG-CF and CM-Week-2-Lecture-2.pdf}}{pp. 6--7}
+
+\textbf{Supplied answer.} (i) $1.06^2/1.05-1=7.01\%$ to two decimal places. (ii) $100/(1.05\times1.0701)\simeq89.00$. (iii) $100/1.06^2\simeq89.00$. The second route requires no intermediate rounding.\sourcecite{\detokenize{sources/lectures/2026-10-13_02/CF and CM Slides 2026 - Lecture 2 - 13Oct26.pdf}}{p. 20}\sourcecite{\detokenize{sources/lectures/2026-10-13_02/MS Corporate Finance and Capital Markets ICBS-01-100 2026-10-13_Captions_English (United Kingdom).txt}}{lines 1324--1378}
+\item \textbf{Question.} What is the NPV of the following cash flows: $-63{,}234$ at $t=0$, $-21{,}230$ at $t=1$, and $+134{,}632$ at $t=2$ if the one- and two-year rates of interest are $r_1=7\%$ and $r_2=8\%$, respectively? If this was a project, should we accept it?\sourcecite{\detokenize{sources/lectures/2026-10-13_02/UG-CF and CM-Week-2-Lecture-2.pdf}}{p. 9}
+
+\textbf{Supplied answer.} Yes. Investment may extend beyond date zero:
+\[
+ -63{,}234-\frac{21{,}230}{1.07}+\frac{134{,}632}{1.08^2}=32{,}350\quad\text{(rounded)}.
+\]
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsection{Level and growing payments: where the formulae come from}
+Use a constant rate per payment period. Each formula values the stream \emph{one period before its first payment}; a payment today must be counted separately.\sourcecite{\detokenize{sources/lectures/2026-10-13_02/CF and CM Slides 2026 - Lecture 2 - 13Oct26.pdf}}{pp. 22--23}\sourcecite{\detokenize{sources/lectures/2026-10-13_02/MS Corporate Finance and Capital Markets ACEX-04-455 2026-10-13_Captions_English (United Kingdom).txt}}{lines 1500--1578}\sourcecite{\detokenize{sources/lectures/2026-10-13_02/MS Corporate Finance and Capital Markets ICBS-01-100 2026-10-13_Captions_English (United Kingdom).txt}}{lines 1396--1450}
+
+\Needspace{6\baselineskip}
+\subsubsection{Perpetuities}
+For $r>0$, a level perpetuity pays $C$ at dates $1,2,\ldots$ without an end date. Shift the series forward by one period:
+\[
+ V=\frac C{1+r}+\frac C{(1+r)^2}+\cdots,\qquad (1+r)V=C+V.
+\]
+All later terms cancel on subtraction, so $V=C/r$. A fund of this size earns exactly the payment each period without running down principal. British consols consolidated public debt into perpetual promises; the remaining issues were redeemed in 2015.\sourcecite{\detokenize{sources/lectures/2026-10-13_02/UG-CF and CM-Week-2-Lecture-2.pdf}}{pp. 10--11, 17}
+
+\textbf{Question.} Suppose there is a consol paying £5 per annum and the interest rate is 10\%. What's the value of the consol?
+
+\textbf{Supplied answer.} $5/0.10=\text{£}50$.\sourcecite{\detokenize{sources/lectures/2026-10-13_02/UG-CF and CM-Week-2-Lecture-2.pdf}}{p. 11}
+
+For a \textbf{growing perpetuity}, the first payment is $C$, the second $C(1+g)$ and payment $t$ is $C(1+g)^{t-1}$. For $-1<g<r$, the ratio $(1+g)/(1+r)$ is less than one. Hence
+\[
+ V=\sum_{t=1}^{\infty}\frac{C(1+g)^{t-1}}{(1+r)^t},\qquad
+ \frac{1+r}{1+g}V=\frac{C}{1+g}+V
+ \quad\Longrightarrow\quad V=\frac C{r-g}.
+\]
+Growth offsets part of discounting. If $g\ge r$ the positive payments do not have a finite present value; a negative denominator is not a valuation.\sourcecite{\detokenize{sources/lectures/2026-10-13_02/UG-CF and CM-Week-2-Lecture-2.pdf}}{pp. 11--12, 18}
+
+\textbf{Question.} Suppose we have a growing perpetuity initially paying £5 with a growth rate of $g=5\%$ and interest rate $r=10\%$.
+
+\textbf{Supplied answer.} $5/(0.10-0.05)=\text{£}100$. The numerator is the first future payment.\sourcecite{\detokenize{sources/lectures/2026-10-13_02/UG-CF and CM-Week-2-Lecture-2.pdf}}{p. 12}
+
+\Needspace{6\baselineskip}
+\subsubsection{Annuities and mortgages}
+An ordinary annuity pays $C$ at dates $1,\ldots,T$. Subtract from a perpetuity the stream starting at $T+1$, worth $C/r$ at $T$:
+\[
+ \sum_{t=1}^{T}\frac C{(1+r)^t}=\frac Cr-\frac{C/r}{(1+r)^T}
+ =C\,AF(T,r),\qquad AF(T,r)=\frac{1-(1+r)^{-T}}r.
+\]
+The subtraction removes precisely the unwanted payments. For $r=0$ sum directly to obtain $TC$. Moving all payments one period earlier multiplies the ordinary value by $1+r$.\sourcecite{\detokenize{sources/lectures/2026-10-13_02/UG-CF and CM-Week-2-Lecture-2.pdf}}{pp. 12--13, 19}\sourcecite{\detokenize{sources/lectures/2026-10-13_02/CF and CM Slides 2026 - Lecture 2 - 13Oct26.pdf}}{p. 23}
+
+\begin{itemize}
+\item \textbf{Question.} Somebody tells you she has a 10\%, 30 year mortgage and her annual payment is \$6,000 per annum. What is the value of her mortgage?
+
+\textbf{Supplied answer.} $AF(30,10\%)\simeq9.427$, giving $6{,}000(9.427)=\$56{,}562$. Using the unrounded factor gives \$56,561.49.\sourcecite{\detokenize{sources/lectures/2026-10-13_02/UG-CF and CM-Week-2-Lecture-2.pdf}}{p. 13}
+\item \textbf{Question.} Suppose you want to find the annual payment on a 30 year, 10\% mortgage of \$100,000.
+
+\textbf{Supplied answer.} Invert the same formula: $C=100{,}000/9.427\simeq\$10{,}608$ per annum. This level payment includes interest and principal.\sourcecite{\detokenize{sources/lectures/2026-10-13_02/UG-CF and CM-Week-2-Lecture-2.pdf}}{pp. 13--14}\sourcecite{\detokenize{sources/lectures/2026-10-13_02/MS Corporate Finance and Capital Markets ACEX-04-455 2026-10-13_Captions_English (United Kingdom).txt}}{lines 1556--1580}
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Funding a pension at a common valuation date}
+\textbf{Question.} Jacqui wants to retire twenty years from now. She wants to save enough so that she can have a pension of \$10,000 a year for ten years. How much must she save each year, denoted $S$, during the first twenty years to achieve her goal if the interest rate is 5\%? Assume all cash flows occur at the end of the year so that it is possible to use the standard formulas. The first date at which $S$ is saved is date 1 and the first date at which the \$10,000 pension is received is date 21.\sourcecite{\detokenize{sources/lectures/2026-10-13_02/UG-CF and CM-Week-2-Lecture-2.pdf}}{p. 14}
+
+\textbf{Supplied worked answer.} Choose date 20, immediately after the last deposit and one year before the first pension payment.
+\[
+\begin{array}{c|ccccccccc}
+ t&0&1&2&\cdots&20&21&22&\cdots&30\\\hline
+ \text{Savings}& &S&S&\cdots&S&&&&\\
+ \text{Pension}& &&&&&10{,}000&10{,}000&\cdots&10{,}000
+\end{array}
+\]
+\begin{align*}
+ V_{20}(\text{pension})&=10{,}000\,AF(10,5\%)\simeq10{,}000(7.722)=77{,}220,\\
+ V_0(\text{savings})&=S\,AF(20,5\%)\simeq12.462S,\\
+ V_{20}(\text{savings})&=S\,AF(20,5\%)(1.05)^{20}\simeq33.066S,\\
+ S&\simeq77{,}220/33.066\simeq\$2{,}335\text{ a year}.
+\end{align*}
+The last deposit earns no interest before retirement. Equating $12.462S$ to $77{,}220$ would compare different dates. The full-precision annual amount is about \$2,335.25.\sourcecite{\detokenize{sources/lectures/2026-10-13_02/UG-CF and CM-Week-2-Lecture-2.pdf}}{pp. 14--16}
+
+\Needspace{6\baselineskip}
+\subsection{Compounding more frequently than once a year}
+For a quoted annual rate $r$ compounded $q$ times a year, each subperiod earns $r/q$. After $t$ years,
+\[
+ C_t=PV\left(1+\frac rq\right)^{qt},\qquad
+ r_{\mathrm{effective}}=\left(1+\frac rq\right)^q-1.
+\]
+At a quoted 10\%, one dollar becomes $1.05^2=1.1025$ with semi-annual compounding or $1.025^4\simeq1.1038$ with quarterly compounding. Later interest accrues on earlier interest. Match the discount rate to the spacing of the payments.\sourcecite{\detokenize{sources/lectures/2026-10-13_02/UG-CF and CM-Week-2-Lecture-2.pdf}}{p. 16}
+\end{document}

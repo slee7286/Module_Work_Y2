@@ -1,0 +1,6 @@
+# Tutorial 6 and Problem Set 6
+s100 pp. 1–5 EMH/CAPM, 6–14 Q1–4, 15–19 recap and Q5 + 47–48 bubble handout, 20–24 issues and Q6, 25–33 timeline/Crown and Q7–9, 34–36 recap/dividers, 37–39 five discussions, 40–45 A1–3, 46 and 49 options, 50–51 references. Heading gives November 2026, folder 13 Nov. PS6 due 23 Nov: s098 p. 1 Q1–2, p. 2 Q3–5, p. 3 Q6; s099 p. 1 Q1–2, pp. 1–2 Q3, p. 2 Q4–5, pp. 2–3 Q6. All 6 paired. SHA256 verified. Reviewed slides and PS6 equations visually; recomputed prices, loans, wealth, B–S table (3/52 yr), rounding. PS6 Q4 A* has no attached qualification; Q6 prices rounded. No compilation. Original charts (no standalone PDF Forms):
+- t6alpha.png: s100 p. 5, 5× render crop [252, 45, 444, 143] pt, SHA256 112887d774fe704775bea30f7cbff2de4f8c116d8ec9996cf23bf28d8d810cf7.
+- t6car.png: s100 p. 11, 5× render crop [276, 33, 424, 151] pt, SHA256 295cce3c0eb867f0df3b71b782ed4f6ed379d3fd179d47deaf232c8b244c4370.
+- t6payoff.png: s100 p. 17, 5× render crop [292, 42, 436, 172] pt, SHA256 48df858ff3ef933e70440aa99e0310c68215742e999420849a2563822570409b.
+- t6timeline.png: s100 p. 25, 5× render crop [15, 86, 445, 196] pt, SHA256 286153ce190726d3d7b0ff72a0e86a23c65e98c66db576fa3b3af3db49f991e5.

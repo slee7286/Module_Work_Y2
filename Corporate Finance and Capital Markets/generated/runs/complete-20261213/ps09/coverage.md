@@ -1,0 +1,3 @@
+s108 (physical pages; all seven rendered and inspected). Section 13 Q1, Q2(a–c): questions p.1 → supplied solutions p.4. Section 14 Q3–4: p.2 → p.5 (six payoff panels redrawn natively in TikZ, no crops); Q5–6: p.2 → p.6 including the covered-call and put follow-up, and the missing E label in Q6. Q7–8: p.3 → p.6; Q9(i–ii): p.3 → pp.6–7. Not for submission. No separate case text in s108.
+
+Recomputed after-tax cash flows, WACCs, NPVs, two-state and parity values. Q2 10% illustration distinguished from WACC; -4.434478m vs supplied -4.435m. Q8 formula gives $8.89, not keyed C $8.88; both readings retained. No external assets.

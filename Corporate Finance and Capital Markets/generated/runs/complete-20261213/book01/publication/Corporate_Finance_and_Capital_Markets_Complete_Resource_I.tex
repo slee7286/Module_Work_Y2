@@ -1,0 +1,617 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\usepackage{multirow,tikz}
+
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\allowdisplaybreaks[1]
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\definecolor{deep}{HTML}{153249}
+\definecolor{sea}{HTML}{006965}
+\hypersetup{bookmarksdepth=3,bookmarksopen=true,bookmarksopenlevel=1,linktoc=all,pdfauthor={BUSI50004 study notes},pdftitle={Corporate Finance and Capital Markets}}
+\setcounter{tocdepth}{1}
+\setlength{\parskip}{3pt plus 0.5pt minus 1pt}
+\newcommand{\studygroup}[1]{\par\addvspace{1.25em}{\color{sea}\sffamily\bfseries #1\par}\nobreak\vspace{3pt}\hrule\nobreak}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4.4pt}
+\raggedbottom
+\widowpenalty=6000\clubpenalty=6000
+\makeatletter
+\renewcommand\section{\clearpage\@startsection{section}{1}{\z@}{-2.0ex}{1.7ex}{\normalfont\Large\sffamily\bfseries\color{deep}\raggedright}}
+\renewcommand\subsection{\Needspace{6\baselineskip}\@startsection{subsection}{2}{\z@}{-2.3ex plus -.6ex minus -.2ex}{.8ex}{\normalfont\large\bfseries\color{sea}\raggedright}}
+\renewcommand\subsubsection{\Needspace{5\baselineskip}\@startsection{subsubsection}{3}{\z@}{-2ex plus -.6ex minus -.2ex}{.55ex}{\normalfont\normalsize\bfseries\color{deep}\raggedright}}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{deep}Corporate Finance and Capital Markets}
+\fancyhead[R]{\small\sffamily\color{sea}BUSI50004}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{black!62}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{black!62}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+\raggedright\sffamily
+{\large\color{sea}\bfseries BUSI50004\hfill 2026--27\par}
+\vspace{9pt}{\color{sea}\hrule height 1.1pt}
+\vspace{36mm}
+{\fontsize{33}{40}\selectfont\bfseries\color{deep}Corporate Finance\\and Capital Markets\par}
+\vspace{7mm}{\Large\color{sea}Complete study notes\par}\hypersetup{pdfsubject={Value, risk, funding and capital structure}}
+\vspace{12mm}{\large\rmfamily\color{deep}Theory and applications\enspace /\enspace Tutorials and problem sets\\[3pt]Formula guide\enspace /\enspace Worked examinations\enspace /\enspace Reading notes\par}
+\vfill
+{\color{sea}\hrule height .8pt}\vspace{7pt}
+{\small Corporate Finance and Capital Markets\par}
+{\footnotesize\rmfamily CITATION-FREE STUDY NOTES: content not independently fact-checked\par}
+\end{titlepage}
+\pagenumbering{roman}\begingroup\setlength{\parskip}{0pt}
+\tableofcontents\endgroup
+\clearpage
+\pagenumbering{arabic}
+\section{Reading I: Value, risk, funding and capital structure (BMAE 2025, Chapters 1--18)}
+
+\label{reading:I}
+
+\Needspace{6\baselineskip}
+\subsection{Chapter 1: Introduction to Corporate Finance}
+\Needspace{6\baselineskip}
+\subsubsection{Who supplies the cash and who uses it?}
+\begin{itemize}
+\item \textbf{Investment} acquires real assets: a factory is tangible; research, a brand and the organisation needed to sell a product are intangible. Investing also includes maintaining an asset, running it down or selling it. \textbf{Financing} creates or retires financial claims on the cash those assets generate. A factory financed by a bond entails two decisions. Retaining earnings is also financing: shareholders forgo a distribution they could have invested themselves.
+\item A corporation can own property, contract and incur debts separately from its owners. Transferable shares allow it to survive a change of owners. Limited liability caps shareholders' loss on fully paid shares; it does not protect the company's assets from creditors.
+\begin{itemize}
+\item A sole trader or general partner risks personal assets. In a limited partnership the general partner manages and bears unlimited liability; the limited partners risk their contributions. Liability and tax treatment are separate choices: the US examples include pass-through taxation, under which partners pay tax on their shares of income.
+\item Funds flow from investors to the firm, into operations, then back into assets or out to investors. This cash cycle explains the two sides of the balance sheet: uses of funds on the left, claims on the right.
+\end{itemize}
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Why owners with different horizons can agree}
+\noindent\begin{minipage}{\linewidth}
+\centering\includegraphics[width=.60\linewidth]{figures/93911a17290a1bcda98dfa3142584aeee19ee49fc11b610e59d0afad271ca798.png}\par
+\small Consumption today and next year: the business expands the feasible set (Figure 1A.1).
+\end{minipage}
+
+\textbf{Worked application.} In thousands of dollars, let $c_0,c_1$ denote spending now and next year. With 100 today and unrestricted saving and borrowing at 10\%, the budget frontier is $c_1=110-1.10c_0$. Investing 100 in a business paying a certain 121 moves it to $c_1=121-1.10c_0$. The gain is $121/1.10-100=10$ today. Y, who wants future spending, takes 121. O, who wants current spending, borrows 110 and repays 121. The borrowing illustration names Y in one sentence; O is the immediate spender. Both owners want the same investment; each chooses consumption separately. If O cannot borrow against the proceeds, this argument no longer establishes unanimity.
+
+\Needspace{6\baselineskip}
+\subsubsection{Where the objective stops working}
+\begin{itemize}
+\item Compare the return with that available to owners at \emph{similar risk}, not the cheapest borrowing rate. Maximising today's value includes distant cash flows; sacrificing customer trust to increase current earnings can destroy value. Volkswagen's emissions scandal illustrates how reputational losses can accompany legal costs. Unpriced harm to third parties is an externality: even a correctly calculated private gain may be a social loss.
+\item Managers act as agents for owners. Agency cost includes both the loss from self-interested choices and the expense of monitoring and constraining them. Boards and disclosure requirements make self-dealing harder. A less visible loss arises when managers fail to close a bad division or launch a good product. Asking who decides, who bears downside risk and what outsiders can verify helps distinguish an agency problem from an honestly bad outcome.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsection{Chapter 2: How to Calculate Present Values}
+\Needspace{6\baselineskip}
+\subsubsection{Locate the value before moving it to today}
+\begin{itemize}
+\item A discount factor is today's price of a unit delivered on a specified date, given its risk. Compare the asset with the alternative investment forgone. A sure sale price and an equally large \emph{expected} sale price need not command the same value. For constant appropriate rate $r$, add signed present values $C_t/(1+r)^t$ including the initial outlay $C_0$; a deferred construction bill is not a cost at date zero.
+\item A perpetuity paying $C$ first at date $k+1$ is worth $C/r$ \emph{at date $k$} ($r>0$). Subtract one starting at $n+1$ from one starting at 1. The result prices $n$ end-of-period receipts, and accumulating it to date $n$ gives their future value:
+\[
+ a_n(r)=\frac{1-(1+r)^{-n}}{r},\qquad PV=C a_n(r),\qquad FV_n=C\frac{(1+r)^n-1}{r}.
+\]
+At zero interest both values equal $nC$. Paying in advance shifts every receipt one period earlier, multiplying the ordinary present value by $1+r$.
+\end{itemize}
+\textbf{Free credit or a price reduction?} Gamma asks for \$8,000 now and \$12,000 in two years; Delta offers the same car for \$19,000 now. At 10\%, Gamma costs $8{,}000+12{,}000/1.10^2=\$17{,}917.36$ in today's money. The deferral more than offsets the lost discount. In a spreadsheet the ordinary NPV function assumes the first entry comes one period ahead: add the initial payment separately.
+
+\textbf{Lease versus loan.} Omega's five annual aircraft rentals of \$5m cost $5a_5(0.07)=20.501$ million dollars today in arrears, but $21.936$ million in advance. For a fully amortising loan, reverse the calculation. On \$250,000 at 12\% with 30 annual instalments, the payment is $250{,}000/a_{30}(0.12)=\$31{,}036$ to the nearest dollar. First-year interest is \$30,000, so only \$1,036 reduces principal. After payment $j$ the balance equals the value then of the remaining $30-j$ payments; lower interest on that balance leaves more of the next payment for principal.
+
+\Needspace{6\baselineskip}
+\subsubsection{Growing payments and continuous receipts}
+For $C_t=C_1(1+g)^{t-1}$, $t=1,\ldots,n$, the discounted terms have ratio $q=(1+g)/(1+r)$. Summing the geometric series gives, for $r,g>-1$,
+\[
+ PV=\frac{C_1}{1+r}\sum_{j=0}^{n-1}q^j=
+ \begin{cases} C_1(1-q^n)/(r-g),&r\ne g,\\ nC_1/(1+r),&r=g.\end{cases}
+\]
+Growth can exceed the discount rate for a finite spell. Only for $g<r$ does the infinite stream converge to $C_1/(r-g)$: discounting must eventually overcome growth.
+
+A quoted annual rate $j$ compounded $m$ times gives effective annual return $(1+j/m)^m-1$, approaching $e^j-1$. Continuous \emph{receipts} are a separate assumption. For a shop generating $C$ dollars per year evenly for $T$ years at continuous discount rate $j>0$, $PV=\int_0^T Ce^{-jt}\,dt=C(1-e^{-jT})/j$. End-year bunching undervalues these receipts because most arrive earlier.
+
+\Needspace{6\baselineskip}
+\subsection{Chapter 3: Valuing Bonds}
+\Needspace{6\baselineskip}
+\subsubsection{Yield is a price convention; duration measures exposure}
+For face value $F$, annual coupon rate $c$, $m$ equal coupons per year and $n$ payments remaining, use per-period yield $i=y/m$ for a nominal annual quote $y$. Just after a coupon, $P=(cF/m)a_n(i)+F(1+i)^{-n}$. Between dates distinguish the quoted price from the amount including accrued interest. The yield solves a promised-payment calculation. A sale before maturity exposes the investor to a new price; achieving the same compound return on accumulated wealth also requires reinvesting coupons at that yield.
+
+With annual payments $C_t$, the Macaulay duration $D$ is a weighted mean of payment dates. Differentiating the price gives modified duration:
+\[
+ w_t=\frac{C_t(1+y)^{-t}}{P},\qquad D=\sum_{t=1}^n t w_t,
+ \qquad -\frac{1}{P}\frac{dP}{dy}=\frac{D}{1+y}.
+\]
+\textbf{Worked sensitivity.} The seven-year 9\% bond pays \$90 annually plus \$1,000 at maturity. At 4\% it costs \$1,300.10; the last payment supplies about 64\% of value and $D=5.69$ years. A fall to 3\% predicts a rise of $5.69(0.01)/1.04=5.47\%$. Repricing gives \$1,373.82, up 5.67\%. Positive curvature makes the tangent underestimate the gain. A zero has $D=n$; a high coupon pulls duration forward, so longer maturity alone need not mean greater sensitivity.
+
+\Needspace{6\baselineskip}
+\subsubsection{What can be inferred from an upward yield curve?}
+\begin{itemize}
+\item A strip is one separated government payment. Let $d_t=(1+s_t)^{-t}$ be the price of one unit at $t$ using the spot rate $s_t$. Matching each payment with strips forces $P=\sum_{t=1}^n C_t d_t$ by the law of one price. For a two-year bond, $d_2=(P-C_1d_1)/C_2$: recover the later discount factor after pricing the near coupon. Two bonds of the same maturity can have different yields because they weight the dates differently.
+\item \textbf{Illustration.} One- and two-year spots of 3\% and 5\% imply a locked second-year rate $f=d_1/d_2-1=1.05^2/1.03-1=7.04\%$. No arbitrage fixes that forward rate. Interpreting it as the expected short rate requires an expectations hypothesis: investors may demand compensation for resale-price or inflation risk. Even negative rates need not allow arbitrage if storing, securing and moving cash is costly.
+\item With inflation $\pi$, realised real return is $(1+y_{\rm nominal})/(1+\pi)-1$, taking $y_{\rm nominal}$ as the realised nominal return. Indexation adjusts principal and hence coupons. Fisher's argument links higher expected inflation to higher nominal rates at an unchanged real rate; inflation risk complicates reading expectations from yield gaps.
+\item A corporate spread over government debt partly covers expected losses, not just a reward for bearing risk. Ratings classify credit quality, not price stability. Sovereigns borrowing in foreign currency cannot print the promised currency; ability to issue domestic money may instead expose holders to loss of purchasing power.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsection{Chapter 4: Valuing Stocks}
+\Needspace{6\baselineskip}
+\subsubsection{What is being priced?}
+\begin{itemize}
+\item An existing share traded on the secondary market changes owners without raising cash for the company. The same company may list abroad as well as at home; electronic networks can also connect traders directly. Compare a quote per share with book equity \emph{per share}, not total assets. Book value records past transactions; it can miss valuable brands and future investments.
+\item \textbf{Comparables.} Multiply the target's earnings by a comparable price/earnings ratio only if earnings definitions, leverage, risk and growth prospects are similar. An enterprise multiple pairs a value for all capital providers with income before interest. Even a perfectly measured multiple imports any mispricing of the peer group.
+\item \textbf{Dividend valuation.} Earning required return $r$ means $P_0=(D_1+P_1)/(1+r)$ in expected terms. Substitution through horizon $H$ gives
+\[
+ P_0=\sum_{t=1}^{H}\frac{D_t}{(1+r)^t}+\frac{P_H}{(1+r)^H},
+ \qquad P_H=\frac{D_{H+1}}{r-g}
+\]
+where the second equality needs stable growth $g<r$ \emph{after} $H$. The sale price capitalises later dividends; do not count both. With a stable firm, reversing this calculation gives $r=D_1/P_0+g$. Utility regulators can estimate a fair equity return from comparable water companies, but a temporary growth spurt must be modelled separately rather than capitalised forever.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Growth in earnings versus wealth created}
+\textbf{Establishment Electronics.} Keep the return on new book equity at 25\% and retain fraction $b=0.40$ of earnings. Growth is $g=b\,ROE=10\%$. With $D_1=\$5$ and $r=15\%$, $P_0=5/(0.15-0.10)=\$100$. Distributing all sustainable earnings instead gives $EPS_1/r=(5/0.60)/0.15=\$55.56$. Thus \$44.44 is the present value of growth opportunities (PVGO).
+
+\textbf{Check by valuing the investments.} At date one the firm retains about \$3.33 per share. Its first investment's NPV then is $3.33(0.25/0.15-1)\simeq\$2.22$ if the incremental income lasts for ever. Such NPVs grow at 10\%, giving $2.22/(0.15-0.10)\simeq\$44.4$ now. At $ROE=r$ each NPV would be zero despite growing earnings. Hence $EPS_1/P_0$ understates $r$ when PVGO is positive.
+
+\Needspace{6\baselineskip}
+\subsubsection{Audit the terminal value}
+Free cash flow is the amount left after paying operating costs and taxes and funding required investment. Value the operating business, then allow for non-operating assets and prior claims to reach equity. In the all-equity Concatenator example, explicit flows contribute only \$0.9m. Discounted horizon estimates of \$13.5m and \$14.1m using earnings and book multiples give \$14.4m and \$15.0m respectively. If faster perpetual growth raises value, first check that reinvestment rose too; then identify what keeps returns on that investment above the cost of capital after competition arrives.
+
+\Needspace{6\baselineskip}
+\subsection{Chapter 5: Net Present Value and Other Investment Criteria}
+\Needspace{6\baselineskip}
+\subsubsection{Why rankings disagree}
+\begin{itemize}
+\item NPV values the entire incremental cash stream at market opportunity costs and is additive. Adding a poor investment to a good one cannot improve the total. This property matters when judging proposals packaged together.
+\item Payback gives no credit for cash after its cutoff and ordinary payback treats early and late dollars alike. Discounted payback cures only the second defect. Accounting return replaces cash with profit and initial cost with an accounting base. Spiral's average profit of \$7,000 on average book investment of \$50,000 gives 14\%; it is sensitive to depreciation policy and is not a compound return on the unrecovered outlay.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Read the NPV profile before using an internal rate}
+\noindent\begin{minipage}{\linewidth}
+\centering\includegraphics[width=.75\linewidth]{figures/8667c704732ead87e5e4c1cfaaa8aab19ca275094967386650ded3300d4f8b69.png}\par
+\small Helmsley Iron: two break-even discount rates (Figure 5.4).
+\end{minipage}
+
+\textbf{Worked application.} The mine costs A\$30bn, earns A\$10bn at each of dates 1 to 9 and requires A\$65bn to restore the site at date 10. In billions,
+\[
+ NPV(r)=-30+10a_9(r)-65(1+r)^{-10}.
+\]
+It is negative at zero, positive by 10\% (about 2.53), then negative again above 19.54\%. The other root is 3.50\%. Initially discounting helps by reducing the distant clean-up liability; eventually it wipes out most operating receipts too. Sign changes allow multiple roots but do not guarantee them. Some profiles never cross zero.
+\begin{itemize}
+\item For cash received first and repaid later, a lower IRR is a cheaper \emph{borrowing} cost. For two mutually exclusive investments, subtract the smaller from the larger. Apply the usual IRR rule to the difference only for a conventional investment stream with a suitable single hurdle rate. A high percentage on a small base can conceal a larger dollar gain forgone.
+\item With different spot rates by maturity, discount each payment separately. One IRR no longer has an obvious single comparator. Comparing NPVs does not require guessing the rate at which managers will actually reinvest interim receipts.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Who imposes the capital limit?}
+For a single scarce budget the profitability index here is $NPV/\text{outlay}$; the benefit--cost ratio is one higher. In millions, A costs 8 and creates 18, B costs 5 and creates 16, C costs 5 and creates 12. With 10 available, choose B and C for 28. If B and C require the same site, choose A for 18. Ratios can fail with indivisibilities or additional constraints. For indivisible choices $x_j$ and date-specific cash requirements $I_{tj}$ solve
+\[
+ \max_{x\in\{0,1\}^J}\sum_{j=1}^J x_jNPV_j
+ \quad\text{subject to}\quad \sum_{j=1}^J I_{tj}x_j\le B_t\ \text{for each }t,\quad x_B+x_C\le1
+\]
+when that site restriction applies. A soft limit is an internal control that may be renegotiated; a hard limit prevents access to outside funds. Under hard rationing, relaxing the budget may itself create value by admitting otherwise excluded projects.
+
+\Needspace{6\baselineskip}
+\subsection{Chapter 6: Making Investment Decisions with the Net Present Value Rule}
+\Needspace{6\baselineskip}
+\subsubsection{Build a cash forecast by comparing two businesses}
+Compare the firm \emph{with} and \emph{without} the proposal at each date. Lost sales elsewhere matter only if they would otherwise survive. Charge land at the after-tax proceeds sacrificed, not its historical cost. Ignore sunk studies and allocated overhead that would continue anyway. Include additional overhead, complementary sales and eventual clean-up. Forecast price changes item by item: general inflation does not guarantee constant relative prices. Match nominal cash with nominal rates, or deflate both consistently.
+
+For incremental revenue $S$, cash costs $K$, tax depreciation $D$, marginal tax rate $T$, capital expenditure $I$ and operating working capital $W$,
+\[
+ FCF_t=(S_t-K_t)(1-T)+TD_t-I_t-(W_t-W_{t-1})+\text{after-tax disposal receipts}_t.
+\]
+\begin{itemize}
+\item Tax operating profit, then add back depreciation. A sale at $L$ with tax book value $B$ nets $L-T(L-B)$ if gains and losses have immediate symmetric tax effects. If losses have to be carried forward, date the saving when usable. Do not assume the tax authority pays cash on a stand-alone loss.
+\item Inventory and receivables absorb funds; supplier credit releases them. Recover only realisable balances at closure. Interest, principal and borrowing belong to the financing analysis, not these all-equity operating flows.
+\end{itemize}
+\textbf{IM\&C's fertiliser plant.} In millions of dollars, six straight-line deductions on 12 give annual tax savings $2(0.21)=0.42$. At 20\% these are worth $0.42a_6(0.20)=1.397$. Immediate full expensing gives 2.520 now. Hence NPV rises from 3.806 to $3.806+2.520-1.397=4.929$ without changing physical production. This uses the example's tax regime and sufficient taxable profits.
+
+\Needspace{6\baselineskip}
+\subsubsection{Four alternatives to a simple accept or reject decision}
+\begin{itemize}
+\item \textbf{Wait.} Maximise purchase-date NPV discounted to today. In the computer example the reported gains in years 3, 4 and 5 give $34/1.1^3=25.54$, $37/1.1^4=25.27$ and $39/1.1^5=24.22$, favouring year 3. \textbf{Data discrepancy:} the last row prints savings 70 and cost 21. Taken literally, the gain is 49, worth 30.43 today, and year 5 wins. The stated gain of 39 requires cost 31.
+\item \textbf{Repeat unequal lives.} For identical service and repeatable real costs, equivalent annual cost is $PV(\text{costs})/a_n(r)$. In thousands, A costs $15/a_3(0.06)+5=10.61$ per year versus B's $10/a_2(0.06)+6=11.45$. Choose A despite its higher initial cost. Rework the replacement sequence if technology improves or the service need ends.
+\item \textbf{Replace.} Keep an old machine another year if its extra operating cost plus lost resale value and interest on the sale forgone are below the equivalent annual cost of the new service. Compare amounts at the same date.
+\item \textbf{Use spare capacity.} Advancing a continuing replacement cycle by one year brings the first annual cost forward from year 5 to year 4. The incremental charge is $118{,}700/1.06^4\simeq\$94{,}000$ now, not zero or the entire system cost. Consider stopping the new use when existing capacity runs out.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsection{Chapter 7: Introduction to Risk, Diversification and Portfolio Selection}
+\Needspace{6\baselineskip}
+\subsubsection{Which average answers the question?}
+\begin{itemize}
+\item A realised compound rate $[\prod_{t=1}^n(1+R_t)]^{1/n}-1$ reproduces terminal wealth. The historical US equity example turns one dollar into 69,754 in 121 years, about 9.7\% compounded versus an arithmetic mean of 11.5\%. The arithmetic mean estimates a one-period expectation if the distribution is stable. For example, $+20\%$ then $-20\%$ has mean zero but leaves only 96 cents per dollar.
+\item Today's required return is forward-looking. Adding a representative \emph{premium} to today's safe rate avoids importing the whole historical level of interest rates. Sampling error, changing risk and unusually successful national markets still limit that inference. Use either real returns throughout or nominal returns throughout.
+\item \textbf{Two-coin game.} The equally likely returns $40,10,10,-20$ in percentage points average 10. Variance is $(30^2+0+0+30^2)/4=450$ squared percentage points, so standard deviation is 21.21 points. These are known probabilities; for a historical sample estimating its own mean the usual sample variance instead divides by $n-1$. Volatility itself changes over time.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{The covariance that survives diversification}
+Izy's Ice Cream returns 14\% in sunshine and 6\% in rain. Ursula's Umbrellas returns 8\% and 16\%, respectively. Equal weights earn 11\% in either state. This exact hedge depends on the two-state assumption; it does not insure both firms against a recession.
+
+With $N$ equal weights, mean individual variance $\bar v$ and mean off-diagonal covariance $\bar c$, the portfolio variance is
+\[
+ \sigma_p^2=\frac{N\bar v+N(N-1)\bar c}{N^2}=\bar c+\frac{\bar v-\bar c}{N}.
+\]
+There are many more covariance terms than variances. With volatility 20\% each and pairwise correlation 0.25, $\bar c=0.01$. A hundred holdings still give $\sqrt{0.01+0.03/100}=10.15\%$ volatility, close to the 10\% limit. Spreading investments removes firm-specific surprises, not common shocks.
+
+\Needspace{6\baselineskip}
+\subsubsection{Select the risky fund, then choose exposure}
+\noindent\begin{minipage}{\linewidth}
+\centering\includegraphics[width=.69\linewidth]{figures/66660c376bce6eead6412de3277e82125c9c8f30ecb837bc34e1ae4a0c3771c2.png}\par
+\small Risk-free lending and borrowing with risky portfolios (Figure 7.15).
+\end{minipage}
+
+For expected returns $\mu$ and covariance matrix $\Sigma$, one way to trace the frontier for target return $u$ is
+\[
+ \min_{w\in\mathbb R^N}w^\top\Sigma w\quad\text{subject to}\quad
+ \mathbf 1^\top w=1,\quad\mu^\top w\ge u
+\]
+with $w_i\ge0$ added if short sales are forbidden. This is quadratic programming. The curve gives the best risky combinations, but at a common lending and borrowing rate $r_f$, the steepest feasible line touches it at T. Its slope is the maximum Sharpe ratio $(E[R_T]-r_f)/\sigma_T$. A higher raw fund return alone need not indicate skill.
+
+Putting fraction $x\ge0$ in T gives volatility $x\sigma_T$ and expected return $r_f+x(E[R_T]-r_f)$; $x>1$ means borrowing. Common beliefs and opportunities give the same T for everyone, so market clearing identifies T with the market. Investors can diversify their own holdings: a conglomerate needs a benefit beyond simply combining unrelated earnings streams.
+
+\Needspace{6\baselineskip}
+\subsection{Chapter 8: The Capital Asset Pricing Model}
+\Needspace{6\baselineskip}
+\subsubsection{Which risk earns a premium?}
+Let $R_M$ be the market return and $R_i$ the security return. The regression slope, not its correlation alone, measures the security's contribution to market risk:
+\[
+ \beta_i=\frac{\operatorname{Cov}(R_i,R_M)}{\operatorname{Var}(R_M)}
+ =\rho_{iM}\frac{\sigma_i}{\sigma_M},\qquad \beta_p=\sum_i w_i\beta_i.
+\]
+A volatile share with little covariance can have low beta. Newmont is the example: dangerous alone but a relatively small contributor to market risk. The Amazon estimate 1.55 means a two-percentage-point market movement corresponds to 3.1 points along the fitted line, not a certain outcome. The market has beta one; an index used to estimate it is only a proxy for all risky wealth.
+
+\textbf{Why this slope matters.} Shift weight $x$ from the safe asset to $i$, starting with one unit of the market. The resulting variance is $\sigma_M^2+2x\operatorname{Cov}(R_i,R_M)+x^2\sigma_i^2$. At $x=0$ the marginal standard deviation is $\operatorname{Cov}(R_i,R_M)/\sigma_M$. At an unconstrained tangency, extra expected return per marginal risk must match the market Sharpe ratio. Hence
+\[
+ E[R_i]-r_f=\frac{E[R_M]-r_f}{\sigma_M}\frac{\operatorname{Cov}(R_i,R_M)}{\sigma_M}
+ =\beta_i(E[R_M]-r_f).
+\]
+Specific variance enters only at second order. The security market line therefore prices \emph{any} asset by beta; the capital market line uses total volatility for efficient combinations only. A share above the security line offers too much expected return for its beta: buying raises its price and reduces the prospective return. Negative beta can merit a return below the safe rate because it delivers insurance in bad states.
+
+\Needspace{6\baselineskip}
+\subsubsection{Evidence and an alternative pricing restriction}
+\begin{itemize}
+\item Historical returns have shown a flatter beta relation than predicted. Borrowing constraints can raise demand for high-beta shares as substitutes for leverage. Size and book-to-market patterns also challenge a single-factor explanation. A test uses realised rather than expected returns and an imperfect market proxy.
+\item Arbitrage pricing theory (APT) allows exposure to several common surprises. For diversified portfolios, matching factor exposures but different expected returns would permit a long--short trade with vanishing residual risk. Thus expected excess return takes the form $\sum_{k=1}^K b_{ik}\lambda_k$, with factor loadings $b_{ik}$ and premia $\lambda_k$. APT does not itself name the factors.
+\end{itemize}
+\textbf{Three-factor application.} Use the market excess return, small minus large and high minus low book-to-market portfolio returns. A loading measures co-movement rather than the company's own size or ratio. For oil and gas, Table 8.5 gives positive loadings on all three. In percentage points,
+\[
+ 2+1.17(7)+0.49(3.1)+0.90(4)=15.309,
+\]
+versus 11.0\% under the separate CAPM regression. \textbf{Sign discrepancy:} the line beneath the table subtracts the last term. That would give a premium of 6.109\%, not 13.3\%. Addition agrees with the table, the value-stock explanation and the reported total.
+
+\Needspace{6\baselineskip}
+\subsection{Chapter 9: Risk and the Cost of Capital}
+\Needspace{6\baselineskip}
+\subsubsection{Assign the hurdle rate to the use of funds}
+In a no-tax benchmark with debt $D$ and equity $E$ at market values, $V=D+E$. Holding all claims gives the operating assets, so
+\[
+ r_A=\frac D V r_D+\frac E V r_E,\qquad
+ \beta_A=\frac D V\beta_D+\frac E V\beta_E.
+\]
+Here $r_D$ is the expected debt return, not necessarily the promised yield. With interest relief the after-tax financing calculation changes. A firm-wide rate is appropriate for average-risk expansion with a matching financing policy. One cut-off for every division rejects some safer positive-NPV uses and accepts riskier negative-NPV uses, gradually changing the firm itself.
+\begin{itemize}
+\item \textbf{Estimate.} Regress historical returns, not price levels, against an index using matching dates. The slope measures exposure; its standard error indicates precision, while $R^2$ measures the share of variation explained. A long sample reduces sampling noise but can mix old and new businesses. Match the risk-free rate and premium to a consistent benchmark.
+\item \textbf{Transfer.} Look for comparable single-business firms, strip out the financial gearing of each, then pool asset betas. The CSX example uses railroads rather than treating a noisy single-share estimate as exact. Check that the new service faces similar demand cyclicality and fixed commitments.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Equal mean cash flows need not have equal value}
+\textbf{Stamboard.} Equally likely boom and slump sales are 200 and 100 million dollars. Technology A incurs costs of 90\% of sales and generates 20 or 10. B has fixed costs of 135 and generates 65 or $-35$. Each averages 15, yet B pays much less in a slump. Fixed costs behave like a prior claim on revenues, increasing operating leverage. If costs move proportionally with sales and fixed commitments have zero beta, value weighting gives
+\[
+ \beta_{\rm asset}=\beta_{\rm revenue}
+ \left(1+\frac{PV(\text{fixed costs})}{PV(\text{operating asset})}\right).
+\]
+The key is sensitivity to the economy, not the frequency of bad news in isolation.
+
+\Needspace{6\baselineskip}
+\subsubsection{Revise biased cash flows before pricing risk}
+A most likely receipt of \$1m is not an expectation if technical failure can leave nothing. Probability-weight the zero too. A diversifiable failure reduces expected cash without demanding a further market premium. Similarly, high local volatility abroad need not all survive international diversification. A blanket rate surcharge also penalises distant receipts more heavily even if uncertainty resolves early.
+
+A certainty equivalent $CE_t$ is a sure receipt worth as much as the risky flow. For constant rates satisfying the valuation,
+\[
+ \frac{CE_t}{(1+r_f)^t}=\frac{E[C_t]}{(1+r)^t},\qquad
+ CE_t=E[C_t]\left(\frac{1+r_f}{1+r}\right)^t.
+\]
+An expected \$800,000 sale discounted at 12\% is worth \$714,286; at 7\% safe interest a guaranteed \$764,286 next year has the same value. Discounting that guarantee at 12\% would charge twice. For a one-period CAPM valuation the deduction from the expected payoff is $\operatorname{Cov}(C_1,R_M)(E[R_M]-r_f)/\sigma_M^2$: market covariance, not total uncertainty, sets the haircut.
+
+\Needspace{6\baselineskip}
+\subsection{Chapter 10: Project Analysis}
+\Needspace{6\baselineskip}
+\subsubsection{When would better information change the decision?}
+\begin{itemize}
+\item Otobai's electric scooter has NPV of 2.02 billion yen at 20\%. Recalculate one input at a time: varying cost of goods sold between 30\% and 70\% of sales gives NPVs of 14.75 and $-10.71$ billion yen. A tornado diagram ranks these ranges, not the probability of losses. A narrow range may just reflect an overconfident forecast.
+\item A scenario combines linked changes, such as price cuts, market share gains and increased working capital. A stress test asks whether an adverse combination is survivable. Information matters if it changes an action. For a simplified accept/reject decision with comparable state NPVs $X$, perfect advance information is worth $E[\max(X,0)]-\max(E[X],0)$ under simple probability weighting: reject the losers before committing. An imperfect study cannot justify a higher fee on the same assumptions.
+\item \textbf{Testing versus fixing.} A machine fault has probability 0.10 and would cut Otobai's NPV by 2.50 billion yen to $-0.48$. The pretest costs 0.10 billion and allows the fault to be corrected, yielding $0.10(2.50)-0.10=0.15$ billion net. If the test only revealed the fault and allowed cancellation, the gross gain would instead be $0.10(0.48)=0.048$ billion, too little to justify testing.
+\item The financial break-even value sets NPV to zero, covering the required return. Accounting break-even merely covers cash costs and depreciation. With sales $S$, variable cost fraction $v$, fixed costs including depreciation $F$ and profit $P=(1-v)S-F$, the elasticity of profit to volume at fixed prices is
+\[
+ DOL=\frac{(1-v)S}{P}=1+\frac{F}{P}.
+\]
+Otobai's year-two figures give approximately $1+(4.5+1.5)/1.72\simeq4.5$. Near zero profit this percentage measure becomes unstable. High fixed costs magnify business-cycle exposure if sales are cyclical.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Value the action available after the news}
+\noindent\begin{minipage}{\linewidth}
+\centering\includegraphics[width=.57\linewidth]{figures/9858a162f6a5283f0b387d4abd88d14311f748de6ded7ecb257c2cd560f8c931.png}\par
+\small Squares are decisions; circles reveal demand. Outboard-engine technologies (Figure 10.2).
+\end{minipage}
+
+Custom machinery A returns 24 or 16 million dollars in year-one value. Standard machinery B looks inferior at 22.5 or 15 if always operated. In poor demand sell it after earning 1.5: $1.5+17=18.5$, a gain of 3.5 over continuation. In strong demand retain it since $22.5>3+17$. Flexibility changes the bad-state payoff, not both payoffs indiscriminately. Other real options include reserving deck space for expansion, programmable knitting equipment to switch products and waiting for information at the cost of early sales.
+
+\textbf{Staged investment.} Work backwards. In millions, after a successful two-year first stage, three possible commercial values $V=700,300,100$ occur with conditional probabilities $0.25,0.50,0.25$. A further 130 buys an 80\% chance of launch three years later. Using the example's 9.6\% rate, the continuation NPVs are $-130+0.8V/1.096^3$, approximately $295,52,-69$. Cancel in the last state. With 44\% first-stage success, the initial decision is
+\[
+ -18+\frac{0.44[0.25(295)+0.50(52)+0.25(0)]}{1.096^2}\simeq\$19\text{m}.
+\]
+Take the maximum at a decision and average at a chance node. Using the mean commercial value before deciding would discard the right to stop. A tree clarifies timing but cannot by itself justify a common discount rate for branches with different systematic risks.
+
+\Needspace{6\baselineskip}
+\subsection{Chapter 11: How to Ensure That Projects Truly Have Positive NPVs}
+\Needspace{6\baselineskip}
+\subsubsection{Identify the bet and its market price}
+\begin{itemize}
+\item \textbf{Optimism} shifts the expected outcome up; \textbf{overconfidence} makes the interval too narrow. A manager can exhibit either without the other. Headquarters sees proposals that have survived internal competition, so even unbiased individual estimation errors can favour projects whose benefits happened to be overstated. Compare actual outcomes of similar ventures and challenge the assumptions behind unusually high margins.
+\item \textbf{Clothing store.} Split the proposal into a property owner and a retailer. Make the retailer pay a competitive rent. A positive combined appraisal based on land appreciation is no reason to run a store unable to cover that rent: the firm could hold the property and let it to somebody else. Apply the same test to premises already owned.
+\item \textbf{Gold mine.} Suppose gold pays no income, storage complications are negligible and output is fixed at 100,000 ounces annually for ten years. The current \$1,500 spot price already values a future ounce under these assumptions. At \$1,150 extraction cost per ounce, a 10\% rate for costs and \$500m initial investment, in millions,
+\[
+ NPV=-500+1{,}500-115a_{10}(0.10)\simeq293.
+\]
+Do not discount today's gold price again. Output flexibility would add a separate operating option. For commodities with material carrying benefits or costs, use delivery-specific market prices where possible.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Find the scarce resource that earns the rent}
+Let $V_{t-1}$ and $V_t$ be opening and closing economic asset values and $C_t$ the cash distributed. Economic income is $C_t+V_t-V_{t-1}$; rent is what remains after charging $rV_{t-1}$. Accounting depreciation is not economic depreciation. Positive NPV requires rents: ask what competitors cannot replicate and for how long. In the polyzone proposal, allowing the product spread to fall to the entrant's break-even \$0.95 per pound by year 5 turns NPV negative. Rapid growth in car demand likewise did not protect all manufacturers from exit.
+
+\Needspace{6\baselineskip}
+\subsubsection{Marvin Enterprises: compare the right counterfactual}
+Quantity demanded in millions is $80(10-p)$ at price $p$. A pioneer can install 100 million units of new capacity. The marginal old plant can be sold for 2.50 per unit and costs 5.50 to run, so at 20\% it exits below $5.50+0.20(2.50)=6$. This supports a price of 6 with quantity 320. After five years rivals can copy the new process; free entry at capital cost 10 and running cost 3 sets price $3+0.20(10)=5$ and quantity 400. Even fully depreciated old equipment has an opportunity cost if sale is possible.
+\begin{itemize}
+\item The new plant alone creates $100[-10+3a_5(0.20)+(2/0.20)/1.20^5]\simeq299$ million dollars. But the immediate price drop from 7 to 6 costs existing capacity $24a_5(0.20)\simeq72$ million. Rival entry after year 5 occurs either way. The incremental gain is therefore 227 million. Expanding further can reduce the price on \emph{all} units; the preferred scale is 200 million units, not the illustrative 100 million or the eventual industry expansion of 280 million. At 280 million the new capacity just breaks even and losses on old plant pull total NPV down to $-144$ million.
+\item The stock-market calculation answers a different question. Existing plant is worth 252 million under the new price path, so total value becomes $252+299=551$ million. Pre-announcement value was 460 million, including 40 million for anticipated growth. The surprise is 91 million, not the project's standalone or incremental NPV.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsection{Chapter 12: Efficient Markets and Behavioural Finance}
+\Needspace{6\baselineskip}
+\subsubsection{A financing NPV is measured from the issuer's side}
+Issuing a fairly priced security raises cash equal to the value of the promises made. Competitors can usually copy a financing design more easily than a productive advantage. GENZ can borrow for ten years at 7\%. On a \$1,000 par bond the annual coupon is \$70. New York's offer of 3\% if GENZ locates there creates value of $40a_{10}(0.07)=\$280.94$ per bond, or about \$28.09m on \$100m. The discount rate stays at 7\% because the comparable risk has not changed. Compare this saving with any loss from siting the factory there. A subsidised loan is not evidence that investors generally misprice bonds.
+
+\Needspace{6\baselineskip}
+\subsubsection{Efficiency is relative to information available at the trade}
+\begin{itemize}
+\item \textbf{Weak form:} past prices and trading history are reflected. A repeatable rise known in advance attracts buying before it occurs, erasing the pattern. Unpredictable news can coexist with a positive expected return; a random walk with drift does not mean that every investment is equally risky. Medium-term momentum and longer-term reversals complicate this view. Neither is riskless: in March--May 2009 past losers gained 163\% against winners' 8\%, disastrous for a long-winner, short-loser position.
+\item \textbf{Semistrong form:} all public information is reflected. Test the response to \emph{surprises}, not the reported level of profits. Estimate a normal risk-adjusted return, compute abnormal return $AR_t=R_t-\widehat R_t^{\,\rm normal}$ and sum it across an event window. A takeover target's price jumps around announcement; a run-up beforehand may reflect anticipation. Continued drift in the direction of an earnings surprise after disclosure is harder to reconcile. A bad benchmark can also produce apparent abnormal returns.
+\item \textbf{Strong form:} even private information is reflected. The superior trading results of informed insiders count against this strongest proposition; they do not refute prompt adjustment to \emph{public} releases.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Why a mistaken price might survive}
+\begin{itemize}
+\item Investors may hold losers to avoid realising losses, extrapolate a run of good news or respond too slowly to contrary evidence. Common sentiment can move demands together. A pattern found after searching many data series needs an out-of-sample test; a correlation with weather is not itself a profitable strategy.
+\item Even closely matched claims need not converge on the trader's timetable. Royal Dutch and Shell had a 60:40 economic split, implying a relative total value of 1.5. Buying the cheap side and shorting the expensive side exposed investors to an even wider discrepancy, funding calls and forced closure. Short sales require borrowed stock; mark-to-market losses can end the trade before eventual convergence.
+\item Incentives can transmit errors: loan originators earning fees can pass default exposure to purchasers of packaged mortgages, while issuer-paid ratings may weaken independent scrutiny. A need to sell or delegate can matter as much as a mistaken forecast.
+\end{itemize}
+For managers, learn from a share-price reaction: outsiders may know more about customers and competitors. Separate genuine cash-flow changes from cosmetic accounting and do not assume market timing is a free source of funding. For savers, compare an active manager with a diversified low-cost benchmark after risk and fees, not with cash alone.
+
+\Needspace{6\baselineskip}
+\subsection{Chapter 13: An Overview of Corporate Financing}
+\Needspace{6\baselineskip}
+\subsubsection{Flows, outstanding claims and control}
+\begin{itemize}
+\item Internal funds include earnings retained rather than distributed and the add-back of non-cash charges. The flow of net new equity can be negative when repurchases exceed issues, even if young companies sell shares and existing equity is valuable. A year's borrowing is not a leverage ratio. Specify whether debt includes short maturities, whether liquidity is netted off, and whether the denominator uses market equity, book equity or all assets before comparing firms.
+\item Common shareholders receive the residual after prior claims and normally elect directors. Small shareholders may each leave monitoring to others. A controlling block can overcome that collective-action problem, but unequal voting rights can give control out of proportion to cash invested. Listed partnership units and real estate investment trusts show that a tradable equity interest need not be an ordinary corporate share.
+\item Preference shares rank ahead of ordinary shares for dividends but behind creditors. Omitted cumulative dividends build up before ordinary distributions can resume; non-payment is not the same as default on debt. A bondholder's contractual priority limits upside as well as protecting downside unless the bond embeds an equity conversion right.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Identify obligations by what the firm must pay}
+Compare a floating-rate bank loan with a fixed-rate public bond by maturity, repricing, currency, seniority, security and restrictions on further borrowing. A secured claim has recourse to specified collateral; a subordinated one stands behind specified senior claims. A callable bond gives the issuer, not the investor, the choice to retire it on agreed terms. Trade credit and unavoidable lease payments can impose debt-like commitments even if omitted from a narrow borrowing figure.
+
+\textbf{Illustration.} With 60 of debt, 140 of equity and fixed lease payments worth 20 already reflected in the equity price, reported $D/(D+E)=30\%$. Treating the lease as financing raises the ratio to $(60+20)/(60+20+140)=36.36\%$. Do not add a lease already counted as debt. This is a reclassification, not a new inflow of cash.
+
+\Needspace{6\baselineskip}
+\subsubsection{Follow a saver's pound to the final borrower}
+\begin{itemize}
+\item Markets transfer spending power through time, settle payments, pool risks and reveal prices. A mutual fund pools securities for investors who bear portfolio fluctuations. A bank instead issues a deposit claim and holds less liquid loans. Insurers pool contingencies; pension funds channel long-term savings; investment banks arrange issues. The 2007--09 crisis illustrates why loan losses, a breakdown in trust and impaired intermediation can contract real spending together.
+\item Cross-country differences in household portfolios can reflect indirect ownership through institutions. Where outside financing is difficult, a conglomerate such as a Korean chaebol can move funds between affiliated businesses through an internal capital market. Access to capital then depends partly on group decisions rather than external security prices.
+\item \textbf{Financial technology.} Digital payments change settlement, peer-to-peer platforms match borrowers to lenders, and automated scoring uses borrower data to estimate default risk. A distributed ledger shares a transaction record; it does not establish the economic rights attached to a token. PT Motion Works sought crowdfunding via convertible preference shares. Wootrade sold tokens offering trading-fee reductions and resale opportunities. Only the former instrument expressly offered a route to share ownership.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsection{Chapter 14: How Corporations Issue Securities}
+\Needspace{6\baselineskip}
+\subsubsection{Staged finance changes bargaining power}
+A venture capitalist can supply expertise and board oversight as well as cash. Releasing funds in stages preserves the right to stop after a missed milestone and lets a successful founder sell the next shares at a higher valuation. Venture funds themselves usually have limited partners supplying capital and general partners selecting and supervising investments, with an eventual sale or flotation providing an exit.
+
+\textbf{Marvin's down round.} Selling \$4m of convertible preferred stock at \$0.80 per underlying share adds five million shares on conversion. Without protection, the early investor and founders each have \$0.8m of a \$5.6m business, about 14.3\% apiece rather than 50\%. An anti-dilution clause lowers the early investor's conversion price, shifting more of the dilution to the unprotected holders. It cannot restore the underlying business value.
+
+\Needspace{6\baselineskip}
+\subsubsection{Distinguish the costs of going public}
+\begin{itemize}
+\item Liquidity, access to capital and a quoted acquisition currency come at the price of disclosure, issue costs and possible loss of control. In bookbuilding, underwriters collect indications of demand, set price and allocate stock. A firm commitment transfers unsold inventory risk to the syndicate; a best-efforts arrangement does not. Registration and a prospectus disclose risks, not regulatory endorsement.
+\item \textbf{Read the prospectus cash flows.} Marvin offers 900,000 shares at \$80; only 500,000 are new. The other 400,000 sell existing holdings. A \$5.60 spread is 7\% and pays underwriters \$5.04m. Before other expenses, the firm receives $500{,}000(74.40)=\$37.2$ million and selling holders \$29.76m. After its allocated \$455,555 expenses, the firm retains \$36,744,445, not the \$72m gross offer. Check the intended plant and working-capital uses, dividend covenant and overallotment option separately.
+\item \textbf{Underpricing} is an indirect cost. Airbnb closed at \$144.71 after a \$68 offer, a 112.8\% first-day gain. It was not available on demand: informed bidders concentrate orders in attractive offers, so uninformed buyers can receive disproportionate allocations in poor issues (the winner's curse). Underpricing can induce participation and reward truthful information during bookbuilding. Hot issue periods and later performance are separate empirical questions; a first-day gain is not a long-run return.
+\end{itemize}
+A direct listing can let existing holders trade without the traditional allocation. In an auction, order bids from highest down until supply is covered. Successful bidders pay their bids under discriminatory pricing or a common clearing price under uniform pricing. A merger with a listed special-purpose acquisition company offers another route to trading.
+
+\Needspace{6\baselineskip}
+\subsubsection{Rights, public offers and private placements}
+\textbf{Marks \& Spencer.} One new share at £1.85 for every five worth £2.57 gives theoretical ex-rights price $(5\times2.57+1.85)/6=£2.45$, ignoring costs and news. The entitlement to buy one is worth £0.60, or £0.12 per old share. Exercise and own £14.70 after paying £1.85, or sell the entitlement and retain $5(\text{£}2.45)+\text{£}0.60=\text{£}12.85$. A discount need not hurt an owner who acts; letting valuable rights lapse does.
+
+A seasoned public offer can use shelf registration to shorten the delay to sale. A negative equity announcement reaction may reflect outsiders inferring overvaluation, not mechanical dilution. A private placement limits the buyer group and can save registration costs and ease negotiation, but reduced resale liquidity may raise the required return.
+
+\Needspace{6\baselineskip}
+\subsection{Chapter 15: Payout Policy}
+\Needspace{6\baselineskip}
+\subsubsection{Separate the amount distributed from the method}
+\begin{itemize}
+\item Directors declare the dividend. The record date identifies registered recipients; the ex-dividend date is the first trading date on which a buyer misses this dividend. Cash moves on the payment date. Reinvestment plans turn eligible cash dividends into shares. A proportional stock dividend splits the same equity value into more units, rather than sending cash out.
+\item Repurchases can take place in the market, through a tender at a stated price, by auction over a price range or by negotiation with a particular holder. Announcing a programme does not commit the firm to completing it. Managers tend to smooth regular dividends towards sustainable earnings and resist cuts. Buybacks are easier to vary with temporary cash surpluses. News about either policy can convey management's expectations without the payout mechanism itself creating value.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Rational Demiconductor: keep assets and borrowing fixed}
+Assume fair prices, no taxes or trading costs and unchanged operating policy. A million shares have aggregate value \$11m including \$1m surplus. A \$1 dividend leaves shares worth \$10 each. Alternatively, spending \$1m at \$11 buys about 90,909 shares; the \$10m remaining belongs to about 909,091 shares worth \$11 each. The printed division on p.\ 472 drops a zero from the numerator: remaining equity is \$10m, not \$1m. Someone needing cash can sell a proportion of the holding. Extra dividends financed by a fair new issue transfer a matching part of the business to new investors. There is no gain from simply changing the number of shares.
+
+\textbf{Does the dividend discount model still work?} Start just after the dividend at \$10 per share. Aggregate earnings of \$1m continue indefinitely. Paying them entirely as dividends gives $1/0.10=\$10$. Instead split payout equally. Next dividend is \$0.50 and the other \$500,000 buys about 47,619 shares at the next ex-dividend price of \$10.50. With constant aggregate earnings and this continuing policy, dividends per remaining share grow by 5\%:
+\[
+ \frac{1{,}000{,}000}{1{,}000{,}000-47{,}619}-1\simeq0.05,
+ \qquad P_0=\frac{0.50}{0.10-0.05}=\$10.
+\]
+The repurchase changes the denominator. Do not add a buyback yield again to a dividend model that already incorporates this growth.
+
+\Needspace{6\baselineskip}
+\subsubsection{When investors and boards care}
+\begin{itemize}
+\item A trust may prefer spendable dividend income while taxable investors may value deferring a capital gain. Clienteles can sort into existing shares; that alone does not prove an unmet demand for another high-payout firm. Tax comparisons must include timing, credits and the marginal holder, not just headline rates.
+\item In the Australian imputation example, A\$70 cash carries A\$30 credit. Tax is assessed on 100. At 47\% the holder pays another 17 and keeps 53; at 15\% a refund of 15 leaves 85. The credit prevents charging the same corporate tax twice for an eligible holder.
+\item Apple had about \$100bn in cash and long-term securities by early 2012; even large distributions need not reduce balances if operations replenish them. Check that free cash is reliably positive after good investments, debt is manageable and reserves or unused credit can absorb surprises. Once all three hold, payout can limit waste and protect outside owners against diversion of idle cash.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsection{Chapter 16: Does Debt Policy Matter?}
+\Needspace{6\baselineskip}
+\subsubsection{Replicate the payoff, not the accounting ratio}
+Hold investment fixed. In a competitive market without taxes, transaction costs or distress losses, suppose investors can trade and borrow on the terms needed to reproduce corporate financing. Modigliani and Miller (MM) Proposition 1 says $V_L=D+E=V_U$, where $L$ denotes a levered firm and $U$ its otherwise identical unlevered counterpart. Buying fraction $x$ of both debt and equity buys fraction $x$ of the business. Conversely, with safe debt, buying $x$ of the unlevered business and borrowing $xD$ reproduces the levered equity payoff. A price difference would let investors buy the cheaper package and sell the dearer. For risky debt the replication must match default payoffs too.
+
+Conservation of value applies to recombining claims as well as splitting them. A refinancing can still shift value from pre-existing creditors to shareholders if it makes outstanding bonds riskier. A shareholder gain from such a transfer is not an increase in total value.
+
+\Needspace{6\baselineskip}
+\subsubsection{Macbeth Spot Removers: how EPS rises without a gain}
+A thousand \$10 shares initially divide operating income $X$. Borrow \$5,000 at 10\% and retire 500 shares. The two earnings per share are
+\[
+ EPS_U=\frac{X}{1{,}000},\qquad EPS_L=\frac{X-500}{500}.
+\]
+They cross at $X=\$1{,}000$. At expected income \$1,500, EPS increases from \$1.50 to \$2; below the crossing it falls. To replicate one levered share, buy two unlevered shares for \$20 with \$10 borrowed. Net annual income is $2X/1{,}000-1$, precisely $EPS_L$. The share still costs \$10; its expected return rises from 15\% to 20\% because shareholders bear more risk.
+
+Rearranging the weighted average return and beta yields Proposition 2 and its risk counterpart:
+\[
+ r_E=r_A+(r_A-r_D)\frac DE,\qquad
+ \beta_E=\beta_A+(\beta_A-\beta_D)\frac DE.
+\]
+As borrowing becomes risky, creditors bear part of business risk; extrapolating a straight equity-return line at constant safe $r_D$ exaggerates the rise. Business risk comes from the assets, financial risk from how much of their variability is concentrated on equity.
+
+\Needspace{6\baselineskip}
+\subsubsection{Hidden borrowing and limits of the benchmark}
+\begin{itemize}
+\item \textbf{Reeby Sports.} In thousands, $-1{,}000+260a_5(0.10)=-14.4$ for the shoe launch. Substituting five annual payments of 122 for 500 up front appears to give $-500+138a_5(0.10)=23.1$. But the instalments are loan payments. Discount them at 7\%: $500-122a_5(0.07)\simeq0$ after rounding. Fair supplier credit has not rescued the project.
+\item With 97--98\% debt against book assets, a bank can lose its equity cushion after only a 2--3\% asset loss. Guarantees, regulation and access to funding matter. Financial innovation can help where a group cannot reproduce a desired payoff cheaply, but an easily copied security is unlikely to command a permanent premium.
+\item \textbf{CSX.} Debt weight 22\% and required debt and equity returns of 3.4\% and 10.3\% give $r_A=8.782\%$. At corporate tax 21\%, tax-adjusting only interest gives $0.22(3.4\%)(0.79)+0.78(10.3\%)\simeq8.6\%$. This after-tax weighted average cost of capital (WACC) includes interest relief; it is not the pre-tax-shield asset return.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsection{Chapter 17: How Much Should a Corporation Borrow?}
+\Needspace{6\baselineskip}
+\subsubsection{Who gets the interest tax shield?}
+Interest on fixed debt $D$ at rate $r_D$ saves $T_c r_D D$ each year at marginal corporate tax rate $T_c$ if fully deductible. On \$1,000 at 8\% and 21\% tax that is \$16.80 per year, worth $16.80/0.08=\$210$ for perpetual debt if the shield has debt risk. This is an asset in an expanded market balance sheet. If new debt is fairly priced, original shareholders capture the additional value, even if the company distributes the borrowing proceeds. The formula $T_cD$ fails if debt falls, deductions are delayed or the shield has a different risk.
+
+Per dollar of operating income, compare an interest payment taxed at personal rate $T_{pD}$ with equity income taxed first at company level and then at effective personal rate $T_{pE}$. Debt has a tax advantage when
+\[
+ \frac{1-T_{pD}}{(1-T_c)(1-T_{pE})}>1.
+\]
+Equal personal rates restore the corporate advantage; deferral of capital gains can reduce it. For example, at $T_c=21\%$, $T_{pE}=10\%$ and $T_{pD}=35\%$ the ratio is only 0.914. Higher personal tax on interest more than offsets interest relief in this illustration.
+
+\Needspace{6\baselineskip}
+\subsubsection{Default redistributes wealth; distress can destroy it}
+With limited liability, terminal assets $A$ and promised repayment $F$, equity receives $\max(A-F,0)$ and creditors $\min(A,F)$ before costs. The sum is still $A$. The cost of bankruptcy is not the entire shortfall: a hotel short of guests loses value before any filing. Legal fees are direct costs; lost customers, departures of skilled employees, disrupted supply and forced sales can occur well before filing. A hotel may transfer intact; a business dependent on staff and trust may not.
+
+\textbf{Circular File.} Assets worth 30 back debt with face value 50 but market value 27, leaving equity worth 3. Compare two alternative decisions using the illustrative market revaluations, not the debt's face value.
+\begin{itemize}
+\item \textbf{Risk shifting.} Spend 10 on a gamble paying 120 with probability 0.10 and zero otherwise. With assumed NPV $-2$, total value falls to 28. If debt falls to 22, equity rises to 6. Shareholders gain 3 at a cost of 5 to creditors. The gamble's expected payoff alone does not determine its NPV.
+\item \textbf{Debt overhang.} Instead, investing 10 of new owner funds in an asset worth 15 raises total value to 45. Debt rises to 35 and equity to 10. Owners gain 7 in gross share value for a contribution of 10, so may refuse a project creating 5 of value.
+\item Extracting cash before default, delaying settlement and issuing more debt after promising restraint also redistribute wealth. Creditors anticipate these incentives in pricing and covenants. Monitoring and lost flexibility are themselves costly; a reputation for fair dealing can lower future financing costs.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{A target ratio or a financing hierarchy?}
+\noindent\begin{minipage}{\linewidth}
+\centering\includegraphics[width=.60\linewidth]{figures/723b4538ae7bffabdc4ed637744e05a4091f7439f5ac57154b92ecc34588384e.png}\par
+\small The incremental shield eventually fails to cover additional expected distress costs (Figure 17.4).
+\end{minipage}
+
+\begin{itemize}
+\item \textbf{Trade-off.} Maximise $V_U+PV(\text{tax shields})-PV(\text{distress costs})$. At an interior optimum the marginal effects offset. Stable taxable earnings and saleable assets favour debt. Adjustment costs allow actual ratios to drift; consider both the probability of trouble and what would be lost in trouble.
+\item \textbf{Pecking order.} Better-informed managers resist selling undervalued shares. Outsiders infer that a willing issuer may be overvalued, so the issue itself can depress price. Use internal funds first, then relatively safe debt, riskier or hybrid claims, and equity last. With sticky dividends, profitable firms can borrow less precisely because they generate more cash. Unused credit and cash protect investment opportunities, but excess slack can finance perks or empire building.
+\item Collateral patterns fit the trade-off, while low borrowing by profitable firms favours a financing hierarchy. Issuing shares after price rises can also reflect market timing. Observing a low debt ratio alone does not identify its cause.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsection{Chapter 18: Financing and Valuation}
+\Needspace{6\baselineskip}
+\subsubsection{Match the claim, cash flow and financing policy}
+\begin{itemize}
+\item \textbf{Enterprise valuation.} Forecast free cash flow to all investors as though financed entirely with equity: after-tax operating profit plus depreciation, less capital expenditure and increases in operating working capital. Do not deduct interest. For debt $D$, equity $E$, $V=D+E$ and tax rate $T_c$, use market-value target weights:
+\[
+ WACC=r_D(1-T_c)\frac DV+r_E\frac EV.
+\]
+Interest relief is in the rate. The firm's rate applies to a project of matching operating risk that supports the same debt proportion and can use the tax relief. Financing the first cheque entirely by borrowing does not make the project 100\% debt-financed for valuation purposes.
+\item \textbf{Equity valuation.} Alternatively subtract after-tax interest from free cash flow and add net new borrowing, including repayments with a minus sign. Discount this residual at $r_E$, not WACC. Changing leverage can require a new equity rate each period. Keep recurring short-term funding in financing if it permanently supports assets; do not also deduct it in operating working capital. Add a separate weighted cost for preference capital if material.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Change the debt ratio without changing the business}
+Sangria has \$500m debt and 100m shares at \$7.50, so $D/V=0.40$. At $r_D=6\%$, $r_E=12.5\%$ and $T_c=21\%$, WACC is 9.396\%, rounded to 9.4\%. To change to 20\% debt under proportional rebalancing:
+\begin{enumerate}
+\item Remove financing effects: $r_A=0.40(0.06)+0.60(0.125)=9.9\%$. This is the business return before allowing for interest shields.
+\item Re-estimate borrowing cost at the new leverage. Here it remains 6\%. With $D/E=0.20/0.80=0.25$, $r_E'=0.099+(0.099-0.06)0.25=10.875\%$.
+\item Reweight: $WACC'=0.20(0.06)(0.79)+0.80(0.10875)=9.648\%$. Rounding the equity cost to 10.9\% first gives 9.668\%, explaining the quoted 9.7\%. Holding the old equity cost fixed would miss the reduction in financial risk.
+\end{enumerate}
+\textbf{Beta cross-check.} With $\beta_D=0.135$ and $\beta_E=1.07$, $\beta_A=0.40(0.135)+0.60(1.07)=0.696$. Rearranging $V\beta_A=D\beta_D+E\beta_E$ gives
+\[
+ \beta_E'=\beta_A+(\beta_A-\beta_D')\frac{D'}{E'}=0.696+(0.696-0.135)0.25\simeq0.836.
+\]
+\textbf{Correction:} the derivation on p.\ 566 prints equity beta rather than debt beta in the parentheses. The portfolio identity and worked result require the debt beta. For a different business start again with its own asset beta. Division H's 1.25, a 3\% safe rate and a 6\% premium imply $r_A=10.5\%$. At one-third debt costing 4\%, $r_E=13.75\%$ and with 25\% tax its WACC is about 10.17\%.
+
+\Needspace{6\baselineskip}
+\subsubsection{Rio: reconcile the forecast, the terminal business and the share price}
+In millions of dollars, six explicit cash flows $5.3,5.2,5.5,8.0,8.3,8.2$ contribute about 29 in present value at 9.4\%. Year 7 begins stable 3\% growth. Slower sales growth releases some investment, so use the forecast year-7 flow of 8.5 rather than mechanically inflating year 6.
+\[
+ V_6=\frac{FCF_7}{WACC-g}\simeq\frac{8.5}{0.094-0.03},\qquad
+ V_0=\sum_{t=1}^{6}\frac{FCF_t}{1.094^t}+\frac{V_6}{1.094^6}.
+\]
+The reported horizon value of 132.7 contributes 77.4 today; the displayed rounded inputs give 132.81. Using the reported totals, enterprise value is 106.4. Subtract 42.6 of debt and divide 63.8 by 1.5 million shares for about \$42.53 each. A comparable multiple of 4.8 times next year's EBITDA of 23.3 gives 111.8 for the \emph{business}, not its equity. Compare net liquidation proceeds if assets might be worth more separately than in continuing operation.
+
+\Needspace{6\baselineskip}
+\subsubsection{Adjusted present value makes the debt policy explicit}
+Adjusted present value (APV) adds the present value of financing side effects to all-equity NPV. Sangria's perpetual crusher costs 12.5 million dollars and produces 1.175 million annually after operating tax. The WACC calculation gives $-12.5+1.175/0.094=0$. Before financing effects, $-12.5+1.175/0.099\simeq-0.63$. Debt of 5 initially saves $0.21(0.06)(5)=0.063$ annually.
+\begin{itemize}
+\item \textbf{Continuously reset to 40\% of value.} The shield moves with project value, so under the example's assumptions discount it at $r_A$. Its PV is $0.063/0.099\simeq0.64$; APV is approximately zero, allowing for rounding. A finite project would require forecasting how debt follows remaining value. With \emph{annual} resetting, next year's interest is already set. The Miles--Ezzell rate is $r_A-(D/V)r_DT_c(1+r_A)/(1+r_D)$ instead.
+\item \textbf{Fix the debt at 5 permanently.} With usable shields of debt risk, their PV is $0.063/0.06=1.05$. APV is now $-0.63+1.05=0.42$. Deduct incremental issue costs of 0.53 and 0.10 and APV becomes $-0.21$. The difference is economic, not a choice of arithmetic. For level perpetual operating flows and fixed perpetual debt the corresponding MM rate is $r_A(1-T_cD/V)$, not a general rate for amortising debt.
+\item \textbf{Scheduled borrowing or limited relief.} A leveraged buyout, international financing package or subsidised loan may have a predetermined repayment path. Value each incremental shield, subsidy or fee separately. If deductible interest is always capped at 30\% of operating profit before interest and tax (EBIT), extra debt alone may save nothing, while extra EBIT unlocks deductions. With enough otherwise disallowed interest, the incremental shield is $0.30T_c\,\Delta EBIT$ and carries EBIT risk. The cap here is a case assumption, not a universal tax rule.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Appendix: a safe nominal commitment can displace borrowing}
+A manufacturer lends 100 thousand dollars for five years at 5\%, principal due at maturity. Comparable bank debt costs 13\%; full interest deductibility at 21\% gives an opportunity rate of $0.13(0.79)=10.27\%$. The annual after-tax payment excluding principal is 3.95. The financing gain, in thousands, is
+\[
+ 100-3.95a_5(0.1027)-\frac{100}{1.1027^5}=23.79.
+\]
+Use an effective machine price of 76.21 or add the subsidy to APV, never both. The after-tax borrowing rate applies here because a fixed obligation replaces debt service dollar for dollar, not because the machine's operating returns are safe.
+
+\textbf{Consistency check and numerical discrepancy.} For a certain after-tax receipt $C$ in one year supporting debt equal to its full present value $X$, APV gives
+\[
+ X=\frac{C}{1+r_D}+\frac{T_c r_D X}{1+r_D}
+ \quad\Longrightarrow\quad X=\frac{C}{1+r_D(1-T_c)}.
+\]
+At 8\% and 21\% tax, the appendix begins with a \$1m gross payment, implying $C=\$790{,}000$ and $X\simeq\$743{,}040$. The continuation switches to $C=\$650{,}000$, which gives its printed \$611,362. The algebra agrees with 100\% debt-weight WACC in either case; the two receipts cannot be used interchangeably.
+\end{document}

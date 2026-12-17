@@ -1,0 +1,621 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\usepackage{multirow,tikz}
+
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\allowdisplaybreaks[1]
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\definecolor{deep}{HTML}{153249}
+\definecolor{sea}{HTML}{006965}
+\hypersetup{bookmarksdepth=3,bookmarksopen=true,bookmarksopenlevel=1,linktoc=all,pdfauthor={BUSI50004 study notes},pdftitle={Corporate Finance and Capital Markets}}
+\setcounter{tocdepth}{2}
+\setlength{\parskip}{3pt plus 0.5pt minus 1pt}
+\newcommand{\studygroup}[1]{\par\Needspace{6\baselineskip}\addvspace{.8em}{\color{sea}\sffamily\bfseries #1\par}\nobreak\vspace{3pt}\hrule\nobreak}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4.4pt}
+\raggedbottom
+\widowpenalty=6000\clubpenalty=6000
+\makeatletter
+\let\oldtocsection\l@section
+\renewcommand*\l@section[2]{\Needspace{3.35\baselineskip}\oldtocsection{#1}{#2}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.55em}{3.15em}}
+\renewcommand\section{\clearpage\@startsection{section}{1}{\z@}{-2.0ex}{1.7ex}{\normalfont\Large\sffamily\bfseries\color{deep}\raggedright}}
+\renewcommand\subsection{\Needspace{6\baselineskip}\@startsection{subsection}{2}{\z@}{-2.3ex plus -.6ex minus -.2ex}{.8ex}{\normalfont\large\bfseries\color{sea}\raggedright}}
+\renewcommand\subsubsection{\Needspace{5\baselineskip}\@startsection{subsubsection}{3}{\z@}{-2ex plus -.6ex minus -.2ex}{.55ex}{\normalfont\normalsize\bfseries\color{deep}\raggedright}}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{deep}Corporate Finance and Capital Markets}
+\fancyhead[R]{\small\sffamily\color{sea}BUSI50004}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{black!62}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{black!62}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+\raggedright\sffamily
+{\large\color{sea}\bfseries BUSI50004\hfill 2026--27\par}
+\vspace{9pt}{\color{sea}\hrule height 1.1pt}
+\vspace{36mm}
+{\fontsize{33}{40}\selectfont\bfseries\color{deep}Corporate Finance\\and Capital Markets\par}
+\vspace{7mm}{\Large\color{sea}Complete study notes\par}\hypersetup{pdfsubject={Efficiency and rights issues and Problem Set 6}}
+\vspace{12mm}{\large\rmfamily\color{deep}Theory and applications\enspace /\enspace Tutorials and problem sets\\[3pt]Formula guide\enspace /\enspace Worked examinations\enspace /\enspace Reading notes\par}
+\vfill
+{\color{sea}\hrule height .8pt}\vspace{7pt}
+{\small Corporate Finance and Capital Markets\par}
+{\footnotesize\rmfamily FULL VERSION: source citations and review information included\par}
+\end{titlepage}
+\pagenumbering{roman}\begingroup\setlength{\parskip}{0pt}
+\addtocontents{toc}{\protect\studygroup{Theory and applications}}
+\tableofcontents\endgroup
+\clearpage
+\pagenumbering{arabic}
+\section{Tutorial 6: Efficiency and rights issues and Problem Set 6 (November 2026)}
+
+\label{tutorial:6}
+
+\Needspace{6\baselineskip}
+\subsection{Tutorial 6: market efficiency and the information in prices}
+\textbf{Part A (Lecture 8).} The efficient markets hypothesis (EMH) values shares at the discounted value of expected cash flows. An investor cannot systematically earn positive alpha (a return above the risk-adjusted benchmark) from information already in the price.\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{pp. 1--4}
+\begin{itemize}
+\item \textbf{Competition.} Below present value, borrow and buy; demand bids up the price. This is riskless only for certain or fully hedged cash flows. Above present value, holders sell and the price falls. Few arbitrageurs, or short sellers forced to close before the correction, can allow mispricing to persist.
+\item \textbf{Information sets.} Weak form: all past prices. Semi-strong: all public information. Strong: private information too. Each stronger form implies the weaker ones.
+\item \textbf{Implications.} No financial illusions: changing the presentation of unchanged cash flows should not create value. Markets have no memory in the sense that past price patterns offer no abnormal profit. Value depends on cash flows rather than daily supply (Scholes); use market prices as the benchmark.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Testing the benchmark}
+\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.51\linewidth]{figures/112887d774fe704775bea30f7cbff2de4f8c116d8ec9996cf23bf28d8d810cf7.png}\par
+\small Alpha is the vertical gap from the security market line. Buying A raises its price and reduces its prospective return.\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{p. 5}
+\end{minipage}
+
+Regress monthly stock excess returns on market excess returns:
+\[
+ r_{i,t}-r_{f,t}=\alpha_i+\beta_i(r_{m,t}-r_{f,t})+\varepsilon_{i,t}.
+\]
+The slope measures market risk, the intercept the average unexplained return, and the residual the remaining shock. Efficiency together with CAPM implies \(\alpha_i=0\). A \(t\)-test rejecting this restriction rejects the \emph{pair}: either prices are inefficient or the normal-return model is wrong. This is the \textbf{joint-hypothesis problem}. With unique risk, positive alpha is a risky bet, not an arbitrage.\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{pp. 5, 34}
+
+\Needspace{6\baselineskip}
+\paragraph{Q1: Making money from a mispriced share.}
+A firm lasts two periods. It pays certain per-share cash flows of \$2.00 at \(t=1\) and \$2.42 at \(t=2\). Investors can borrow and lend at 10\%, which is also the opportunity cost of capital.\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{p. 6}
+\begin{itemize}
+\item[(a)] What is the value of the share under the efficient markets hypothesis?
+\item[(b)] The share trades at \$3.50. Describe a trade that makes money. Show the loan balance at each date.
+\item[(c)] What is your profit in date-0 dollars? What happens to the price if many investors do this?
+\item[(d)] What should a current shareholder do if the price is instead \$4.00?
+\end{itemize}
+
+\textbf{Supplied tutorial answer.}\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{p. 7}
+\begin{itemize}
+\item[(a)] \(PV=2.00/1.1+2.42/1.1^2=1.818\ldots+2=\$3.818\ldots\).
+\item[(b)] Borrow \$3.50, buy one share and repay from each cash flow.
+\[
+\begin{array}{lrrr}\text{Dollars}&t=0&t=1&t=2\\\hline
+\text{Debt with interest}&3.50&3.50(1.1)=3.85&1.85(1.1)=2.035\\
+\text{Less cash flow}&\text{--}&-2.00&-2.42\\
+\text{Closing debt}&3.50&1.85&-0.385\end{array}
+\]
+\item[(c)] Negative debt is a surplus. Its present value is \(0.385/1.1^2=\$0.318\ldots=PV-\$3.50\). Competing buyers bid the price up to \$3.818 (approximately).
+\item[(d)] Sell: \$4 exceeds the holding value. Selling pushes the price down to the same benchmark. At that price a purchase or sale has zero net present value (NPV).
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\paragraph{Q2: Which form of efficiency would be violated?}
+For each finding, say which form of market efficiency (weak, semi-strong, strong) it contradicts, or whether it is consistent with all three.\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{p. 8}
+\begin{itemize}
+\item[(a)] Buying stocks after three consecutive daily falls earns returns above the risk-adjusted benchmark.
+\item[(b)] Buying a stock the morning after a good earnings report appears in the Financial Times earns abnormal returns.
+\item[(c)] A CEO earns abnormal returns trading on unannounced merger talks.
+\item[(d)] Copying directors’ trades after they are publicly reported earns abnormal returns (Jaffe). \emph{[optional]}
+\item[(e)] After fees, about half of mutual funds underperform risk-adjusted benchmarks (Lecture 8: Carhart). \emph{[optional]}
+\item[(f)] Firms switch from accelerated to straight-line depreciation for reporting only. Reported EPS rises, the price edges up, then falls back within three months; the moves are too small to trade on after costs (Kaplan–Roll). \emph{[optional]}
+\item[(g)] Buying small stocks and shorting large stocks in the first few days of January earns abnormal returns (Keim). \emph{[optional]}
+\item[(h)] After a positive earnings surprise, prices keep drifting up for weeks (Bernard–Thomas). \emph{[optional]}
+\end{itemize}
+
+\textbf{Supplied tutorial answer.}\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{p. 9}
+The verdicts identify the weakest form contradicted, conditional on a valid normal-return benchmark.
+\begin{itemize}
+\item[(a)] \textbf{Weak, hence all three.} Only past prices are used.
+\item[(b)] \textbf{Semi-strong.} The report is already public.
+\item[(c)] \textbf{Strong only.} Neither weaker form covers inside information.
+\item[(d)] \textbf{Semi-strong.} Reported trades are public even if the directors' original information was private.
+\item[(e)] \textbf{None.} Consistent with, not proof of, strong efficiency: research does not on average beat the benchmark after costs. International funds do better in Tkac's comparison.
+\item[(f)] \textbf{None on the interpretation given.} At first investors did not know of the reporting switch. Within three months the price reflected it; the moves did not cover trading costs.
+\item[(g)] \textbf{At least semi-strong.} Size and calendar are public. Some treatments classify seasonality as weak-form. CAPM may miss small-stock risk, so apparent alpha need not mean inefficiency.
+\item[(h)] \textbf{Semi-strong.} Public earnings surprises should be incorporated at once rather than predict weeks of drift.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\paragraph{Q3: Testing semi-strong efficiency: an event study.}
+A firm with \(\beta=1.5\) (estimated by the CAPM regression on earlier data) announces a large new contract. The risk-free rate is 1\% a month.\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{p. 10}
+\begin{itemize}
+\item[(a)] In the announcement month the market returns 3\% and the stock 9\%. What return did CAPM predict? What is the abnormal return?
+\item[(b)] Next month the market returns 1\% and the stock 1\%. What is the abnormal return?
+\item[(c)] What does this pattern say about semi-strong efficiency? What pattern would contradict it?
+\item[(d)] A study finds abnormal returns keep coming for months after announcements like this. Does that prove the market is inefficient? \emph{[optional]}
+\end{itemize}
+
+\textbf{Supplied tutorial answer.}\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{p. 11}
+\par\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.40\linewidth]{figures/295cce3c0eb867f0df3b71b782ed4f6ed379d3fd179d47deaf232c8b244c4370.png}\par
+\small Cumulative abnormal return (CAR), the sum of abnormal returns through each month. Solid: immediate adjustment. Dashed: drift.\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{p. 11}
+\end{minipage}
+\begin{itemize}
+\item[(a)] CAPM predicts \(1\%+1.5(3\%-1\%)=4\%\); the abnormal return is \(9\%-4\%=5\%\).
+\item[(b)] The benchmark is \(1\%+1.5(1\%-1\%)=1\%\); the abnormal return is \(1\%-1\%=0\).
+\item[(c)] The immediate jump and no subsequent drift fit semi-strong efficiency. One later positive surprise would not refute it. Systematic, predictable abnormal returns after many announcements would: their conditional mean should be zero under the correct benchmark.
+\item[(d)] No. Slow adjustment and a misspecified CAPM benchmark are competing explanations.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\paragraph{Q4: Efficiency and martingales.}
+Intuition: if you could predict next period's excess return from what you know today, you would trade on it until the prediction disappeared. This question makes that precise. Let \(I_t\) be investors' information at date \(t\), with \(E_t[\cdot]=E[\,\cdot\mid I_t]\). A share pays dividend \(D_t\) and has price \(P_t\). Its expected total return is a constant \(r\): \(E_t[P_{t+1}+D_{t+1}]=(1+r)P_t\).\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{p. 12}
+\begin{itemize}
+\item[(a)] Let \(X_t=P_t/(1+r)^t+\sum_{s\le t}D_s/(1+r)^s\), the discounted value of holding the share, dividends included. Show that \(E_t[X_{t+1}]=X_t\). (Hint: anything known at \(t\) comes out of \(E_t\).)
+\item[(b)] Let \(R_{t+1}=(P_{t+1}+D_{t+1})/P_t-1\). Show that \(E_t[R_{t+1}-r]=0\). Why can no trading rule based on \(I_t\) earn abnormal returns?
+\item[(c)] How do the weak, semi-strong and strong forms of efficiency differ in this framework?
+\item[(d)] When is the price \(P_t\) itself a martingale? Relate this to Lecture 8's ``random walk with no drift''.
+\item[(e)] If \(r\) is not constant, does efficiency still require discounted prices to be a martingale? \emph{[optional]}
+\item[(f)] Can the price chart show apparent cycles? What should a test of weak-form efficiency look at? \emph{[optional]}
+\end{itemize}
+\textbf{Supplied tutorial answer.}\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{pp. 13--14}
+\begin{itemize}
+\item[(a)] Dividends already received are known, so
+\[
+\begin{aligned}
+ E_t[X_{t+1}]&=\frac{E_t[P_{t+1}+D_{t+1}]}{(1+r)^{t+1}}+\sum_{s\le t}\frac{D_s}{(1+r)^s}\\
+ &=\frac{(1+r)P_t}{(1+r)^{t+1}}+\sum_{s\le t}\frac{D_s}{(1+r)^s}=X_t.
+\end{aligned}
+\]
+This is the martingale property: today's value is the conditional forecast of tomorrow's value.
+\item[(b)] \(E_t[R_{t+1}]=E_t[P_{t+1}+D_{t+1}]/P_t-1=r\). For a position \(w_t\) chosen using only \(I_t\),
+\[
+ E_t[w_t(R_{t+1}-r)]=w_t E_t[R_{t+1}-r]=0.
+\]
+Excess returns form a fair game: they are uncorrelated with known variables, including past returns, where the relevant moments exist.
+\item[(c)] Change only \(I_t\): past prices; all public information; all information including private. Larger sets rule out more trading rules.
+\item[(d)] With \(r=0\) and no dividends, \(E_t[P_{t+1}]=P_t\), as in the no-drift coin example. The fair-game condition does not require independent increments.
+\item[(e)] Not at a constant discount rate under actual probabilities. Risk aversion can produce time-varying required premia. Test abnormal returns relative to the correct conditional benchmark, again a joint hypothesis.
+\item[(f)] Yes. Levels cumulate changes, so unpredictable changes can produce long swings and runs. Test changes, not the appearance of levels: with constant required return look for serial correlation in returns.
+\end{itemize}
+\textbf{Interpretation.} Discounting removes the constant required return and adding dividends prevents payouts looking like losses. More generally it is the \emph{unexpected} part of return that should not be predictable. In (d) the general condition for the price alone is \(E_t[D_{t+1}]=rP_t\), obtained by subtracting expected dividends.
+
+\Needspace{6\baselineskip}
+\subsubsection{Part B: bubbles and shifting risk to lenders}
+\textbf{Lecture example.} Risk-neutral investors require no risk premium. The safe investment turns 1 into 1.5. A fixed-supply risky asset pays 1 with probability 0.75 or 6 with probability 0.25, giving a mean of 2.25. Own-money investors require \(2.25/P_F=1.5\), hence fundamental price \(P_F=1.5\).\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{pp. 15--16}
+\begin{itemize}
+\item Borrow at most 1 at \(33\tfrac13\%\); the lender cannot observe the investment and takes everything on default. Limited liability leaves the borrower only the upside. If both assets are used, expected amounts \emph{retained} must match:
+\[
+ 0.25\left(\frac6P-\frac43\right)=1.5-\frac43\quad\Rightarrow\quad P=3.
+\]
+\item Price doubles relative to fundamental. With the same mean but outcomes 0 and 9, \(0.25(9/P-4/3)=1.5-4/3\) gives \(P=4.5\). Risk raises the value of the option to default. Depositors bear losses; they must lack direct access to the assets (segmented markets).
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\paragraph{Q5: Pricing a bubble.}
+All investors are risk neutral. The two assets are shown on the right; the risky asset has a fixed supply of 1 unit and price \(P\).\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{p. 17}
+\par\noindent\begin{minipage}{\linewidth}\raggedleft
+\includegraphics[width=.36\linewidth]{figures/48df858ff3ef933e70440aa99e0310c68215742e999420849a2563822570409b.png}\par
+\small Safe: 1 pays 1.5. Risky: \(P\) buys a payoff of 12 with probability 0.2 or 2 with probability 0.8.\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{p. 17}
+\end{minipage}
+\begin{itemize}
+\item[(a)] Investors invest their own wealth. What is the fundamental price \(P_F\)?
+\item[(b)] Now investors have no wealth. Each can borrow at most 1 at 25\% (repay 1.25, or everything they have if less). Lenders cannot observe how the loan is invested. There are many such borrowers, more than enough to buy the whole risky supply. Show that \(P=P_F\) cannot be an equilibrium.
+\item[(c)] Find the equilibrium price \(P\). How big is the bubble?
+\end{itemize}
+
+\textbf{Supplied tutorial answer.}\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{p. 18}
+\begin{itemize}
+\item[(a)] \(E[X]=0.8(2)+0.2(12)=4\). Thus \(4/P_F=1.5\), or \(P_F=8/3\simeq2.67\).
+\item[(b)] A loan of 1 buys \(1/P_F=0.375\) units. In the bad state \(0.375(2)=0.75<1.25\); the borrower defaults and keeps nothing. Safe investment leaves \(1.5-1.25=0.25\). Risky investment leaves an expected \(0.2[0.375(12)-1.25]=0.65\). All borrowers want the risky asset, so demand exceeds supply.
+\item[(c)] Enough borrowers remain in the safe asset to enforce indifference:
+\[
+ 0.2(12/P-1.25)=0.25\quad\Rightarrow\quad 12/P=2.5\quad\Rightarrow\quad P=4.80.
+\]
+Bad-state proceeds \(2/4.80\simeq0.42<1.25\) confirm default. The bubble is \(4.80-2.67\simeq2.13\), or 80\% above the exact fundamental. The lender absorbs the shortfall.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\paragraph{Three explanations of a rise, a crash and its aftermath.}
+A rise followed by a fall does not identify its cause. Ask what starts and sustains the rise, what constrains arbitrage, and who loses.\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{pp. 19, 47--48}
+\begin{itemize}
+\item \textbf{Efficient fundamental pricing.} Good payoff news, followed by more good news, raises rational estimates of discounted cash flows. Credit is not the cause. Bad news or higher discount rates reverse the rise. Holders lose despite having paid fair prices; defaults reflect weak fundamentals.
+  \begin{itemize}
+  \item No mispricing to arbitrage and no predictable abnormal reversal. Financial externalities could still justify intervention. Japan, 1985--90: growth optimism revised down in 1990.
+  \end{itemize}
+\item \textbf{Behavioural (Shleifer after Kindleberger).} Real advances, such as a new technology, start the rise. Positive-feedback traders extrapolate; informed traders buy ahead to resell. ``New era'' stories, expert endorsement and issuance waves sustain it. Credit helps but is not essential.
+  \begin{itemize}
+  \item Noise-trader risk, short horizons and costly shorting deter arbitrage. Sentiment reverses; sophisticated investors sell first. Late buyers bear losses; banks are less central. Expect momentum then reversal, heavy trading and issues near the peak. Protect investors and counter excessive sentiment. Japan: ``new era'' optimism.
+  \end{itemize}
+\item \textbf{Rational risk shifting (Allen and Gale, 2000).} Liberalisation or central-bank credit expansion finances limited-liability borrowers. Actual and expected credit growth sustain prices. Credit is essential: with own wealth prices equal fundamentals. Monitoring limits and segmentation prevent correction.
+  \begin{itemize}
+  \item Tightening (Bank of Japan, 1990) or real shocks (Norwegian oil) trigger defaults, banking and currency crises and prolonged weak growth. Lenders and depositors lose. Look for the largest bubbles where lending and risk are highest, then crashes after tightening. Control credit expansion and bank risk-taking. Japan: liberalisation and credit to support the dollar, then tightening.
+  \end{itemize}
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsection{Tutorial 6: issuing securities and valuing rights}
+\Needspace{6\baselineskip}
+\subsubsection{Part C (Lecture 9): claims, issuance and price risk}
+In liquidation, \textbf{debt} ranks ahead of \textbf{preferred stock}, which ranks ahead of \textbf{common stock}. Debt promises fixed payments and accounts for 80--95\% of US issuance in the tutorial figures. Preferred shares promise fixed dividends but can defer payment. Common shareholders own the residual, elect the board and receive discretionary dividends. A convertible bond can become shares. A warrant is a call issued by the firm on new shares: exercise brings in cash and dilutes existing holdings.\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{pp. 20--21}
+\begin{itemize}
+\item \textbf{Life cycle (e.g. Google):} angel funding, venture capital (VC), initial public offering (IPO), subsequent seasoned issues and bonds.
+\item \textbf{Public issue:} competitive bidding for the largest firms or a negotiated deal. Register with the US Securities and Exchange Commission (SEC); the preliminary prospectus is the ``red herring''. Rule 415 allows shelf registration for later offerings. Issuing equity generally costs more than issuing debt.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\paragraph{Q6: The issue process: quick-fire questions.}
+\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{p. 22}
+\begin{itemize}
+\item[(a)] A firm sells 10 million shares in its IPO at \$20. The shares close the first day at \$23. What is the first-day return? How much value went to IPO buyers rather than the firm (“money left on the table”)?
+\item[(b)] Interest rates jump while the shares are being sold. Who bears the loss under a best-efforts deal? Under an underwritten deal?
+\item[(c)] A firm expects to need \$50m a year for the next three years. Why might it raise \$150m now (or use a shelf registration) instead of three \$50m issues? \emph{[optional]}
+\item[(d)] Give two reasons a small firm might prefer a private placement of bonds to a public issue. Who buys these bonds, and why do they accept the illiquidity? \emph{[optional]}
+\item[(e)] Preferred stock and debt both promise fixed payments. What is the key difference for the firm if it misses a payment? \emph{[optional]}
+\end{itemize}
+
+\textbf{Supplied tutorial answer.}\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{pp. 23--24}
+\begin{itemize}
+\item[(a)] \((23-20)/20=15\%\), close to the US first-day average used here. IPO buyers receive \(10\text{m}\times\$3=\$30\text{m}\) at the original owners' expense.
+ \begin{itemize}
+ \item \textbf{Signalling:} good firms deliberately leave a favourable impression and hope to sell later issues at higher prices.
+ \item \textbf{Winner's curse (Rock, 1986):} informed investors choose good issues. Uninformed investors receive disproportionately many bad issues. Underpricing compensates them enough to keep them participating.
+ \end{itemize}
+\item[(b)] Best efforts: the issuer raises less. Underwriting: the bank guarantees proceeds and bears the loss, though book-building gauges demand before pricing and limits exposure. Underpricing costs the firm money; underwriting insures price risk during sale.
+\item[(c)] Documents, registration and legal work have substantial fixed costs. A large issue spreads them further. A shelf registers up to three years of issues in advance so sales can proceed quickly as cash is needed.
+\item[(d)] Private placement avoids SEC registration cost, permits tighter covenants with sophisticated buyers and makes renegotiation with a few holders easier. Life insurers and pension funds have long-term liabilities and less need for liquidity.
+\item[(e)] Missing debt service means default, legal action and possible bankruptcy. A missed preferred dividend is not default but blocks common dividends; cumulative preferred arrears must be paid first. Contracts may also confer extra rights such as votes.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Rights issues: what trades, when and at what value?}
+\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.94\linewidth]{figures/286153ce190726d3d7b0ff72a0e86a23c65e98c66db576fa3b3af3db49f991e5.png}\par
+\small From announcement to payment and delivery. Rights trade separately for about three weeks before expiry.\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{p. 25}
+\end{minipage}
+
+\begin{itemize}
+\item A \textbf{general cash offer} sells to all investors at a fixed price. Nearly all debt is sold this way; about 90\% of cash offers are underwritten. A \textbf{rights issue} offers new shares to existing holders, common in Europe but rare in the US outside financial firms.
+\item Give one right per old share. Surrender \(k\) rights and pay the subscription price \(S\) for one new share. Set \(S\) below market to reduce failure risk. Let \(N\) be old shares, \(n\) new shares sold and \(F\) cash raised. With efficient pricing, the rights-on price \(P_{\rm on}\) already includes the project's NPV. At full exercise,\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{pp. 25--26, 33--34}
+\end{itemize}
+\[
+ n=F/S,\quad k=N/n,\quad P_{\rm ex}=\frac{NP_{\rm on}+F}{N+n},\qquad
+ V_R=P_{\rm on}-P_{\rm ex}=\frac{P_{\rm on}-S}{k+1}=\frac{P_{\rm ex}-S}{k}.
+\]
+With lapses, keep the \emph{contractual} \(k\) in the last expression; use actual proceeds and shares in \(P_{\rm ex}\). The price drop need not equal the value of one right.
+
+\textbf{Crown example.} One million shares at \$25, raising \$5m at \$20: \(n=5{,}000{,}000/20=250{,}000\), so \(k=4\). Ex-rights value \(=\$30\text{m}/1.25\text{m}=\$24\); each right is worth \(\$25-\$24=\$1\), checked by \(5/(4+1)=1\). With full take-up, holders who exercise or sell suffer no loss simply from a low issue price.\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{p. 26}
+
+\Needspace{6\baselineskip}
+\paragraph{Q7: A rights issue at Thornbury plc.}
+Thornbury plc has 2 million shares outstanding at £40 and no debt. It plans a rights issue to raise £12m at a subscription price of £30. The project financed has NPV = 0. All shareholders other than Olivia (below) exercise their rights. Rights not exercised simply lapse: nobody sells them on the holder’s behalf, and there is no underwriter.\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{p. 27}
+\begin{itemize}
+\item[(a)] How many new shares will be issued?
+\item[(b)] How many rights are needed to buy one new share?
+\item[(c)] What is the ex-rights share price?
+\item[(d)] What is the value of one right? Check your answer two ways.
+\item[(e)] Olivia owns 500 shares and £3,000 in cash. She is small, so take the ex-rights price in (c) as given. Compare her wealth after the issue if she (i) exercises all her rights, (ii) sells all her rights, (iii) does nothing and lets the rights lapse.
+\end{itemize}
+
+\textbf{Supplied tutorial answer.}\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{pp. 28--29}
+\begin{itemize}
+\item[(a)] \(n=12{,}000{,}000/30=400{,}000\).
+\item[(b)] \(k=2{,}000{,}000/400{,}000=5\): a 1-for-5 issue.
+\item[(c)] \(P_{\rm ex}=[2\text{m}(40)+12\text{m}]/2.4\text{m}=92/2.4\simeq\text{£}38.33\).
+\item[(d)] \(V_R=40-38.33\simeq\text{£}1.67\). Formula check: \((40-30)/(5+1)=5/3\). An outsider pays \(30+5(5/3)=38\tfrac13=P_{\rm ex}\) via rights.
+\item[(e)] Olivia starts with \(500(40)+3{,}000=\text{£}23{,}000\). Figures below are rounded to pounds.
+\end{itemize}
+\[
+\begin{array}{lrrrr}&\text{Shares}&\text{Share value}&\text{Cash}&\text{Wealth}\\\hline
+\text{(i) Exercise}&600&23{,}000&3{,}000-3{,}000=0&23{,}000\\
+\text{(ii) Sell}&500&19{,}167&3{,}000+833=3{,}833&23{,}000\\
+\text{(iii) Lapse}&500&19{,}167&3{,}000&22{,}167
+\end{array}
+\]
+Exercise and sale are equivalent. The zero-NPV project creates no value. Letting rights lapse transfers about \(500(5/3)=\text{£}833.33\) to exercising holders.
+
+\Needspace{6\baselineskip}
+\paragraph{Q8: When some rights lapse.}
+Same issue as Q7 (£30 subscription price, 5 rights per new share). As in the lecture notes, about 95\% of rights are exercised and 5\% lapse. Lapsed rights are not sold on holders’ behalf, unsubscribed shares are not issued, and there is no underwriter. Take £40 as the share’s value before the issue.\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{p. 30}
+\begin{itemize}
+\item[(a)] How much is raised, and what is the ex-rights price? What is a right worth in the rights market?
+\item[(b)] Who gains and who loses from the lapsed rights, and by how much? Compute Olivia’s gain if she exercises.
+\item[(c)] Thornbury still needs exactly £12m. How many rights per new share should it require? What is the ex-rights price then? \emph{[optional]}
+\end{itemize}
+
+\textbf{Supplied tutorial answer.}\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{p. 31}
+\begin{itemize}
+\item[(a)] Sell \(0.95(400{,}000)=380{,}000\) shares and raise £11.4m, short of the target.
+\[
+ P_{\rm ex}=\frac{80+11.4}{2.38}\simeq\text{£}38.40,\qquad V_R=\frac{P_{\rm ex}-30}{5}\simeq\text{£}1.68.
+\]
+Five rights plus £30 buy one share, yet the share price falls only about £1.60.
+\item[(b)] Owners of \(0.05(2\text{m})=100{,}000\) old shares lose about £160,000. Exercising holders gain the same amount across 1.9m old shares, about £0.084 each. Olivia gains \(500(0.084)\simeq\text{£}42\). Check: \(600(38.403\ldots)\simeq\text{£}23{,}042\), versus £23,000 before. Selling gives the same: \(500(P_{\rm ex}+V_R)+3{,}000\).
+\item[(c)] Offer \(X\) shares with \(0.95X(30)=12{,}000{,}000\), so \(X\simeq421{,}053\) and \(2{,}000{,}000/X=4.75\) rights per new share (compare Pinkhampton's 9.50). Selling 400,000 shares restores \(P_{\rm ex}\simeq\text{£}38.33\).
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\paragraph{Q9: A positive-NPV project.}
+Return to Q7 (£30 subscription price, 1-for-5, all rights exercised), but the project now has an NPV of £4m. The market believes the announcement.\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{p. 32}
+\begin{itemize}
+\item[(a)] What happens to the share price when the project is announced, before the rights are issued?
+\item[(b)] What are the ex-rights price and the value of a right?
+\item[(c)] Who receives the £4m NPV?
+\end{itemize}
+
+\textbf{Supplied tutorial answer.}\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{p. 33}
+\begin{itemize}
+\item[(a)] \(P_{\rm on}=(80+4)/2=\text{£}42\) immediately.
+\item[(b)] \(P_{\rm ex}=(84+12)/2.4=\text{£}40\); \(V_R=42-40=(42-30)/6=\text{£}2\).
+\item[(c)] Old shareholders receive \(2\text{m}\times\text{£}2=\text{£}4\text{m}\) on announcement. New investors pay fair value and get none. This assumes the financing choice reveals nothing else about the firm.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Discussion: token offerings, green finance and bubbles}
+\Needspace{6\baselineskip}
+\paragraph{1. Compared with venture capital followed by an IPO, what do ICOs offer founders and investors?}
+\textbf{Supplied discussion.} An initial coin offering (ICO) allows low-cost global sales. Exchange-traded tokens can give investors a liquid secondary market earlier than VC followed by flotation.\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{pp. 37--38}
+
+\Needspace{6\baselineskip}
+\paragraph{2. What is the main risk to investors? Why have many ICOs excluded US investors?}
+\textbf{Supplied discussion.} During the late-2010s boom, limited oversight meant little legal recourse. In 2017 the SEC found The DAO's tokens were securities, requiring registration unless exempt. Avoiding those obligations plausibly explains exclusions such as Streamr's.\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{pp. 37--38}
+
+\Needspace{6\baselineskip}
+\paragraph{3. How does a green bond differ from a sustainability-linked bond? What is the main weakness of each?}
+\textbf{Supplied discussion.} A green bond earmarks proceeds for eligible projects. Certification is used, but external review is voluntary in practice; contested definitions (nuclear, gas) allow greenwashing. A sustainability-linked bond ties interest to performance. Lower emissions can mean lower interest; typically the coupon steps up if targets are missed. Measuring performance credibly is difficult.\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{pp. 37--38}
+
+\Needspace{6\baselineskip}
+\paragraph{4. How did Engine No. 1 change ExxonMobil's board while owning only 0.02\% of its shares?}
+\textbf{Supplied discussion.} A proxy fight enlisted other shareholders' votes. About \$12.5m was spent and three board seats were won.\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{pp. 37--38}
+
+\Needspace{6\baselineskip}
+\paragraph{5. Fama won a Nobel for efficient markets, Shiller for bubbles. Using Parts A and B, when would you expect each view to fit best?}
+\textbf{Supplied discussion.}\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{pp. 37, 39, 50--51}
+\begin{itemize}
+\item One hypothesis, not a settled result, is long-run reversion to discounted payoffs but potentially large short-run deviations, especially with high risk and borrowed money.
+\item Shiller (1981) finds greater price volatility than subsequent dividends appear to justify. Fama's response is that discount rates may vary: the joint hypothesis again. Greenwood, Shleifer and You (2019) find crashes unusually frequent after sharp industry run-ups.
+\item Keynes's beauty contest needs no irrationality: caring about others' future bids gives public news extra weight (Allen, Morris and Shin, 2006). Behavioural accounts (Shiller, Thaler) instead allow departures from full rationality.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Optional tutorial exercises and extensions}
+
+\Needspace{6\baselineskip}
+\paragraph{A1: Pricing a bubble: more risk, and who pays \emph{[optional]}.}
+Use the set-up of Q5.\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{p. 40}
+\begin{itemize}
+\item[(a)] The risky payoff changes to 0 (prob. 0.8) or 20 (prob. 0.2). Is the mean the same? What is the new equilibrium price?
+\item[(b)] Back to the payoffs in Q5. Banks make loans totalling 20, funded by deposits, and are competitive. What does each unit deposited earn? Why do depositors not simply buy the safe asset?
+\end{itemize}
+
+\textbf{Supplied tutorial answer.}\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{p. 41}
+\begin{itemize}
+\item[(a)] \(0.8(0)+0.2(20)=4\), so \(P_F\simeq2.67\) still. Now \(0.2(20/P-1.25)=0.25\), giving \(P=8\). Greater risk at unchanged mean increases the bubble.
+\item[(b)] The risky asset absorbs \(4.80/20=24\%\) of loans. A risky loan pays the bank \(0.2(1.25)+0.8(2/4.80)=0.5833\ldots\) in expectation; a safe loan pays 1.25. Competition passes the average to depositors:
+\[
+ 0.24(0.5833\ldots)+0.76(1.25)=0.14+0.95=1.09.
+\]
+All risky loans finance the same asset. The deposit pays 1.05 in the bad state and 1.25 in the good: \(0.8(1.05)+0.2(1.25)=1.09\). Compare the lecture case of 30\% risky lending and 1.11. Since the safe asset pays 1.5, this requires segmentation: depositors cannot buy it directly.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\paragraph{A2: Does the subscription price matter? \emph{[optional]}.}
+Thornbury (Q7) raises the same £12m, but sets the subscription price at £20 instead of £30. All other shareholders exercise.\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{p. 42}
+\begin{itemize}
+\item[(a)] Find the number of new shares, the rights needed per new share, the ex-rights price and the value of a right.
+\item[(b)] Is Olivia (500 shares, £3,000 cash) better or worse off than in Q7 if she exercises? If she lets her rights lapse?
+\end{itemize}
+
+\textbf{Supplied tutorial answer.}\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{p. 43}
+For (a) and (b), the post-issue equity is £92m either way. Values use unrounded prices.
+\[
+\begin{array}{lrr}&\text{£30 issue}&\text{£20 issue}\\\hline
+\text{New shares}&400{,}000&12\text{m}/20=600{,}000\\
+\text{Rights per share}&5\ (1\text{ for }5)&2/0.6=10/3\ (3\text{ for }10)\\
+P_{\rm ex}\ (\text{£})&92/2.4\simeq38.33&92/2.6\simeq35.38\\
+V_R\ (\text{£})&1.67&40-35.38\simeq4.62\\
+\text{Olivia's new shares}&100&150\\
+\text{Wealth on exercise (£)}&600(92/2.4)=23{,}000&650(92/2.6)=23{,}000\\
+\text{Loss on lapse (£)}&833&500(4.615\ldots)\simeq2{,}308
+\end{array}
+\]
+At the lower price she receives more shares, exactly offsetting the lower ex-rights price. The market price is less likely to fall below the subscription price, reducing failure risk, but letting the rights lapse is more costly.
+
+\Needspace{6\baselineskip}
+\paragraph{A3: Timing the market \emph{[optional]}.}
+\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{p. 44}
+\begin{itemize}
+\item[(a)] Firms tend to issue equity after their share price has risen, and issuers then underperform similar firms over the next few years. Is that evidence that markets are inefficient?
+\item[(b)] Thornbury’s shares trade at £40, but suppose the true value is £35. It raises £12m either by a general cash offer at £40, or by the Q7 rights issue (£30, 1-for-5), with every existing shareholder exercising their own rights. Under each method, who gains and who loses from the overpricing?
+\end{itemize}
+
+\textbf{Supplied tutorial answer.}\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{p. 45}
+\begin{itemize}
+\item[(a)] Efficient interpretation: in good times adverse selection is weaker, more firms issue and required returns may be lower. Inefficient interpretation: managers knowingly sell overpriced equity. Subsequent underperformance favours the latter, but normal returns must be modelled to judge it.
+\item[(b)] True equity value starts at \(2\text{m}\times\text{£}35=\text{£}70\text{m}\) and rises to £82m.
+ \begin{itemize}
+ \item \textbf{Cash offer:} sell \(12\text{m}/40=300{,}000\) shares. Each is worth \(82/2.3\simeq\text{£}35.65\). Outsiders pay £12m for \(0.3(82/2.3)\simeq\text{£}10.70\text{m}\). They lose £1.30m; existing owners gain it.
+ \item \textbf{Pro rata rights:} sell 400,000 shares. True value is \(82/2.4\simeq\text{£}34.17\) each. A holder with five pays £30 for one more and ends with \(6(82/2.4)=\text{£}205=5(\text{£}35)+\text{£}30\). Overpricing persists proportionally but transfers nothing between holders.
+ \end{itemize}
+\end{itemize}
+Under efficient pricing issue costs matter; with mispricing, the method also determines who gains.
+
+\Needspace{6\baselineskip}
+\paragraph{Is a right just a call option? (Optional)}
+\textbf{Supplied tutorial comparison.}\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{p. 46}
+\begin{itemize}
+\item \textbf{Call:} buy for a premium from another investor. Existing shares change hands; the firm gets no cash and suffers no dilution. Maturities range from weeks to years; the strike may be in or out of the money.
+\item \textbf{Warrant:} issued by the firm, bought separately or attached to bonds, typically lasting years with strike above the initial share price. Exercise creates shares, brings in cash and dilutes ownership.
+\item \textbf{Right:} a short-lived, deep-in-the-money warrant issued free, one per existing share, normally lasting about three weeks. New shares mean cash and dilution. At Thornbury five rights plus £30 buy a £38.33 share, so five rights are worth £8.33, not \(40-30=\text{£}10\).
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\paragraph{Beyond the course: the option adjustment.}
+\textbf{Supplied extension.} In Black--Scholes with no dividends during the rights period, let \(C(P_{\rm on},S,T,r,\sigma)\) be a call with time to expiry \(T\), risk-free rate \(r\), and volatility \(\sigma\) of the pre-money firm value per old share. Adjust for dilution (Galai and Schneller, 1978):\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{pp. 49--50}
+\[
+ V_R=\frac1k\frac{N}{N+n}C(P_{\rm on},S,T,r,\sigma),\qquad k=N/n.
+\]
+As \(T\to0\), \(C\to\max(P_{\rm on}-S,0)\). In the money with full exercise, \(V_R\to(P_{\rm on}-S)/(N/n+1)=P_{\rm on}-P_{\rm ex}\).
+\[
+\begin{array}{lrrr}\text{Thornbury}&\sigma&r&\text{£ per right}\\\hline
+\text{Simple price difference}& & &1.667\\
+\text{3 weeks}&30\%&0&1.667\\
+\text{3 weeks}&30\%&5\%&1.681\\
+\text{3 weeks}&60\%&5\%&1.688\\
+\text{1 year}&60\%&5\%&2.50\\
+\text{3 weeks, ignoring dilution}&30\%&5\%&2.02
+\end{array}
+\]
+At three weeks and 30\% volatility the 5\% rate creates a gap of about 1\% from the simple rule, mainly interest on \(S\). Ignoring dilution overstates value by about 20\%.
+
+\Needspace{6\baselineskip}
+\subsection{Problem Set 6: market efficiency and security issues}
+\textbf{27 points. Due Monday 23 November 2026 at 9:00.}\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/EFDS-Autumn26-Problem Set 6.pdf}}{p. 1}
+
+\Needspace{6\baselineskip}
+\subsubsection{Section 8: market efficiency}
+
+\Needspace{6\baselineskip}
+\paragraph{Question 1: market efficiency.}
+Which of the following statements is/are correct?\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/EFDS-Autumn26-Problem Set 6.pdf}}{p. 1}
+\begin{itemize}
+\item[A.] The weak form of the efficient market theory implies that security prices reflect all the information contained in past security prices
+\item[B.] There is considerable evidence that successive share price changes are highly correlated
+\item[C.] The weak form of the efficient market theory implies that technical analysis is valueless
+\item[D.] If the strong form of the efficient market theory is correct the weak form of the theory must also be correct but the reverse is not true
+\item[E.] The evidence suggests that many professionally managed US funds do consistently outperform the market
+\item[F.] None of the above
+\end{itemize}
+
+\textbf{Supplied worked answer (3 points).}\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/EFDS-PS6-SOLS26.pdf}}{p. 1} \textbf{A, C and D.}
+
+\textbf{Explanation.} Past prices alone cannot yield persistent risk-adjusted gains if weak efficiency holds. Strong efficiency covers that information and more. Neither highly correlated successive changes nor consistent professional outperformance is the pattern described here.\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{pp. 4, 8--9, 14}
+
+\Needspace{6\baselineskip}
+\subsubsection{Examination questions: Section 8}
+
+\Needspace{6\baselineskip}
+\paragraph{Question 2: Texas Oil.}
+Texas oil is all equity financed and has 100 shares, each worth \$100. There are no corporate or personal taxes and there is no discounting. For each of the events described, give the numerical impact on share price. Assume that markets are semi-strong efficient.\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/EFDS-Autumn26-Problem Set 6.pdf}}{p. 1}
+\begin{itemize}
+\item[(a)] At \(t=0\), oil is struck off the coast of New Jersey. This strike is not anticipated by investors. The oil well is expected to be worth \$100 in total. This information is not made public at this time.
+\item[(b)] At \(t=1\), a press release is made informing the public of the find.
+\item[(c)] At \(t=2\) it is announced that dividends of \$1 per share will be paid in 3 weeks. (The dividend for the past six years has been \$1 per share.)
+\item[(d)] At \(t=3\), \$1 per share is paid out in dividends.
+\item[(e)] It is known by investors that Texas Oil is drilling in Nova Scotia. The expected value of the field is \$200 in total. At \(t=4\), it is announced the field is dry and has no expected value.
+\end{itemize}
+
+\textbf{Supplied worked answer (5 points).}\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/EFDS-PS6-SOLS26.pdf}}{p. 1} One point per event. Price only the surprise; distinguish a cash distribution from news about it.
+\begin{itemize}
+\item[(a)] \(t=0\): private information, no change; \$100.
+\item[(b)] \(t=1\): public news adds \(\$100/100=\$1\) per share; \$101.
+\item[(c)] \(t=2\): six years at \$1 make this announcement unsurprising; still \$101.
+\item[(d)] \(t=3\): the dividend removes \$1 per share; price falls to \$100.
+\item[(e)] \(t=4\): the existing valuation included \$200 for the field. Remove \(\$200/100=\$2\) per share; \$98.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\paragraph{Question 3: intermediated investment.}
+Consider the following situation.
+\[\begin{array}{lll}&t=0\text{ investment}&t=1\text{ payoffs}\\\hline
+\text{Safe asset}&\text{For each 1 invested}&1.25\\
+\text{Risky asset}&\text{Fixed supply: 1}&1\text{ with prob. }0.75\\
+\text{(real estate)}&\text{Price }P&3\text{ with prob. }0.25\\
+&&\text{Expected payoff}=1.5\end{array}\]
+All investors are risk neutral so there is no risk premium.\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/EFDS-Autumn26-Problem Set 6.pdf}}{p. 2}
+\begin{itemize}
+\item[(a)] What is the price of the risky asset in the case where markets are efficient and everybody invests their own wealth?
+\item[(b)] People put their money in banks and this is then lent to investors at a rate of 10 percent. Investors in the safe asset and risky can borrow 1 and must pay back 1.1 if they are able to. What is the price of the risky asset in this intermediated case?
+\end{itemize}
+
+\textbf{Supplied worked answer (5 points).}\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/EFDS-PS6-SOLS26.pdf}}{pp. 1--2} 
+\begin{itemize}
+\item[(a)] With own wealth, equate expected gross returns:
+\[
+ \frac{0.75(1)+0.25(3)}{P}=\frac{1.25}{1}\quad\Rightarrow\quad P=1.5/1.25=1.2.
+\]
+\item[(b)] A unit loan buys \(1/P\) units of real estate. Bankruptcy in the low state leaves the borrower zero. No bankruptcy in the high state leaves \(3/P-1.1\). Equate expected amounts left after servicing the loan:
+\[
+ 0.25(3/P-1.1)+0.75(0)=1.25-1.1\quad\Rightarrow\quad P=3/1.7\simeq1.765.
+\]
+\end{itemize}
+\textbf{Independent check.} At this price \(1/P=1.7/3<1.1\) and \(3/P=1.7>1.1\), as required. The lender bears the downside, so the borrower bids more than 1.2.
+
+\Needspace{6\baselineskip}
+\subsubsection{Section 9: securities and subscription prices}
+
+\Needspace{6\baselineskip}
+\paragraph{Question 4: issuing securities.}
+Which of the following statements is/are correct?\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/EFDS-Autumn26-Problem Set 6.pdf}}{p. 2}
+\begin{itemize}
+\item[A.] Large companies can file a shelf registration covering financing plans up to three years in the future
+\item[B.] The preliminary prospectus is known as a ``tombstone''
+\item[C.] It is generally less expensive to issue stock than to issue the same amount of debt
+\item[D.] Shelf registration allows the firm to file a registration statement with the SEC to cover a series of subsequent stock or debt issues
+\item[E.] The issue price is largely irrelevant in a rights offering as long as the rights are exercised
+\item[F.] Rights issues are generally cheaper than cash offers, and yet many corporations avoid rights issues
+\item[G.] Venture capital money is typically advanced in stages with some startups going through several stages before their IPO
+\item[H.] None of the above
+\end{itemize}
+
+\textbf{Supplied worked answer (5 points).}\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/EFDS-PS6-SOLS26.pdf}}{p. 2} \textbf{A*, D, E, F and G.}
+
+\textbf{Clarification.} The key marks A with an unexplained asterisk. The tutorial uses up to three years for shelf registration. The preliminary prospectus is a ``red herring'', not a tombstone, and equity typically costs more to issue than debt. Full exercise protects shareholders from the mechanical dilution of a discounted subscription.\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/UG_CFCM_Tutorial_6.pdf}}{pp. 21, 24, 26}
+
+\Needspace{6\baselineskip}
+\paragraph{Question 5: Upas Drug Company.}
+The Upas Drug Company is making a rights issue at \$15 of one new share for every four shares currently held. If the stock price before the issue was \$20, what is the likely ex-rights price?\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/EFDS-Autumn26-Problem Set 6.pdf}}{p. 2}
+
+\textbf{Supplied worked answer (3 points).}\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/EFDS-PS6-SOLS26.pdf}}{p. 2} With \(X\) existing shares the company issues \(0.25X\). Divide total equity after the issue by the total number of shares:
+\[
+ P_{\rm ex}=\frac{X(\$20)+0.25X(\$15)}{X+0.25X}=\$19.
+\]
+
+\Needspace{6\baselineskip}
+\subsubsection{Examination question: Section 9}
+
+\Needspace{6\baselineskip}
+\paragraph{Question 6: Western Airline.}
+Western Airline has decided to raise \$5M in new equity by means of a rights offering. They have decided to issue 50,000 new shares. The stock currently sells for a rights-on price of \$150 per share. If the ex-rights price is expected to be \$133.33 per share, answer the following questions assuming all the rights are exercised unless otherwise stated.\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/EFDS-Autumn26-Problem Set 6.pdf}}{p. 3}
+\begin{itemize}
+\item[(a)] What is the issue price?
+\item[(b)] How many shares are currently outstanding (before the rights issue)?
+\item[(c)] What percentage of the rights were actually exercised if the ex-rights price turns out to be \$135.71?
+\item[(d)] Suppose the firm anticipates that 30\% of the rights will not be exercised. What should the issue price be if the other issue terms stay the same and the firm wants to raise the same amount of money?
+\end{itemize}
+
+\textbf{Supplied worked answer (6 points).}\sourcecite{\detokenize{sources/tutorials/2026-11-13_06/EFDS-PS6-SOLS26.pdf}}{pp. 2--3} 
+\begin{itemize}
+\item[(a)] \(50{,}000S=\$5{,}000{,}000\), so the issue price is \(S=\$100\).
+\item[(b)] For \(N\) old shares, \(150N+5{,}000{,}000\simeq133.33(N+50{,}000)\); the intended count is \(N=100{,}000\).
+\item[(c)] Let \(n\) be actual shares issued. Then
+\[
+ 100{,}000(150)+100n\simeq135.71(100{,}000+n).
+\]
+The intended issue is 40,000 shares, hence the exercise rate equals \(40{,}000/50{,}000=80\%\).
+\item[(d)] Exercise of 70\% gives 35,000 shares. For the same proceeds \(35{,}000S=5{,}000{,}000\), so \(S\simeq\$142.86\).
+\end{itemize}
+\textbf{Independent rounding check.} The prices are rounded to cents: \(20{,}000{,}000/150{,}000=133.333\ldots\) and \(19{,}000{,}000/140{,}000=135.714\ldots\). Treating the printed decimals as exact gives approximately 99,970 and 40,017 shares respectively, not the counts used to set the problem.
+\end{document}

@@ -1,0 +1,420 @@
+\Needspace{6\baselineskip}
+\subsection{In class: discounted cash-flow analysis}
+\subsubsection{From incremental earnings to unlevered free cash flow}
+\begin{itemize}
+\item \textbf{Set the baseline and draw the timeline.} Compare the project with the best feasible alternative. Assume known cash flows and accurate inflation forecasts. A small competitive firm takes market prices and required returns as given; investors can trade to adjust consumption and risk.
+\item \textbf{Separate investment from financing.} Assume positive-NPV projects can be funded on fair terms. Value operating cash flows before interest, dividends, borrowing and repayments. The discount rate already compensates providers of capital.
+\item \textbf{Include what changes.} Count incremental revenue, expenses, incidental effects and opportunity costs. Exclude sunk costs and allocations of unchanged overhead.
+\begin{itemize}
+\item Cash invested forgoes the return on a comparable-risk alternative: use that return as the discount rate.
+\item Existing land or equipment may sacrifice sale proceeds or rental income: include these in incremental flows. New equipment requires a cash purchase: record capital expenditure when paid.
+\end{itemize}
+\end{itemize}
+\sourcecite{\detokenize{sources/tutorials/2026-10-30_04/UG-CFCM-Tutorial 4.pdf}}{pp. 3--5}
+
+Let $R_t$ denote revenue, $C_t$ cash costs such as wages, materials and maintenance, $D_t$ nominal depreciation and $t_c$ the constant corporate tax rate. Assume deductions and losses immediately reduce tax elsewhere. Taxable operating profit $Y_t$ is measured before interest:
+\[
+\begin{aligned}
+ Y_t&=R_t-C_t-D_t, & \mathrm{Tax}_t&=t_cY_t,\\
+ OCF_t&=(1-t_c)Y_t+D_t &&=(1-t_c)(R_t-C_t)+t_cD_t.
+\end{aligned}
+\]
+Depreciation is not a cash payment. Adding it back leaves the tax saving $t_cD_t$, called the depreciation tax shield. Deduct fixed investment and increases in working capital; add net disposal proceeds:
+\[
+\begin{aligned}
+ FCF_t&=(R_t-C_t)(1-t_c)+t_cD_t-\mathrm{CapEx}_t-\Delta WC_t+A_t,\\
+ \Delta WC_t&=WC_t-WC_{t-1},\qquad A_t=S_t-t_c(S_t-B_t),\\
+ B_t&=B_0-tD\quad\text{under straight-line depreciation of }D\text{ per year}.
+\end{aligned}
+\]
+Here $B_0$ is original capital expenditure, $B_t$ is book value and $S_t$ is the sale price. Selling below book value makes the tax adjustment a saving if losses are usable. The resulting free cash flow is \emph{unlevered}: it is available before financing payments.\sourcecite{\detokenize{sources/tutorials/2026-10-30_04/UG-CFCM-Tutorial 4.pdf}}{pp. 4--5}
+
+\Needspace{6\baselineskip}
+\paragraph{Inflation and the choice of rule.}
+Deflation changes purchasing-power units; discounting values timing and risk. For inflation $\pi$, the Fisher equation gives
+\[
+ 1+r_{\rm nom}=(1+r_{\rm real})(1+\pi),\qquad
+ FCF_t^{\rm real}=\frac{FCF_t^{\rm nom}}{(1+\pi)^t}.
+\]
+Therefore, including date 0,
+\[
+ \mathrm{NPV}=\sum_{t=0}^{T}\frac{FCF_t^{\rm nom}}{(1+r_{\rm nom})^t}
+ =\sum_{t=0}^{T}\frac{FCF_t^{\rm real}}{(1+r_{\rm real})^t}.
+\]
+Calculate the nominal tax shield first. If working in real terms, deflate the shield as well as the other cash flows.\sourcecite{\detokenize{sources/tutorials/2026-10-30_04/UG-CFCM-Tutorial 4.pdf}}{pp. 4--6}
+\begin{itemize}
+\item Accept a standalone investment or replacement if incremental NPV is positive. For mutually exclusive finite strategies choose the highest comparable NPV.
+\item For ongoing service with identical replacement, compare replacement chains or equivalent annual values. For a life of $n$ years use $\mathrm{NPV}/AF(n,r)$, where $AF(n,r)=[1-(1+r)^{-n}]/r$ and $DF(n,r)=(1+r)^{-n}$.
+\item For timing choices compare every strategy at date 0, including never investing.\sourcecite{\detokenize{sources/tutorials/2026-10-30_04/UG-CFCM-Tutorial 4.pdf}}{p. 7}
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Example 4: Imperial Olympics Corporation}
+\textbf{Problem: project overview and timeline.}
+\begin{itemize}
+\item Current Date: 12/31/X5. Building a new bakery to make cherry pies over two years.
+\item Production Period: Starts 1/1/X8 and ceases 12/31/X9 (2 years of operation).
+\item Initial Outlay: \$2.5M on 12/31/X5, depreciated straight-line over the 2 production years.
+\item Salvage Value: \$800,000 on 12/31/X9.
+\item Opportunity Cost (Land Rental): Could be rented out for \$200,000/year before taxes for the 4 years (12/31/X5--12/31/X9), paid at the end of each year (starting at date 1).
+\end{itemize}
+\textbf{Operations, working capital and financial parameters.}
+\begin{itemize}
+\item Production Volume \& Price: 1.2 million pies/year sold at \$7 per pie.
+\item Operating Costs: Raw materials at \$1.20/pie; total labor costs of \$420,000/year.
+\item Working Capital (WC): \$300,000 required on 12/31/X7; increases by 10\% for the second year (12/31/X8); 100\% recovered when production ceases on 12/31/X9.
+\item Tax Rate \& Cost of Capital: Corporate tax rate $t_c=35\%$; opportunity cost of capital $r=12\%$ (all equity financed; profitable ongoing operations).\sourcecite{\detokenize{sources/tutorials/2026-10-30_04/UG-CFCM-Tutorial 4.pdf}}{p. 8}
+\end{itemize}
+\textbf{Supplied tutorial solution.} Use \$ millions at 31 December of each year. Operating costs are shown as amounts to subtract. The land cannot be rented out even in the two years before production.\sourcecite{\detokenize{sources/tutorials/2026-10-30_04/UG-CFCM-Tutorial 4.pdf}}{p. 9}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\hline
+Item & X5 & X6 & X7 & X8 & X9\\\hline
+1. Investment &$-2.5$& & & &\\
+2. Salvage & & & & &0.8\\
+3. Depreciation tax shield & & & &0.2975&0.2975\\
+4. After-tax rent forgone & &$-0.13$&$-0.13$&$-0.13$&$-0.13$\\
+5. Revenue & & & &8.4&8.4\\
+6. Materials & & & &1.44&1.44\\
+7. Labour & & & &0.42&0.42\\
+8. Pre-tax margin (5 less 6 and 7) & & & &6.54&6.54\\
+9. After-tax margin & & & &4.251&4.251\\
+10. Working capital required &0&0&0.30&0.33&0\\
+11. Working capital cash flow &0&0&$-0.30$&$-0.03$&$+0.33$\\\hline
+12. Free cash flow &$-2.5$&$-0.13$&$-0.43$&4.3885&5.5485\\\hline
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item In X8 and X9 the shield is $0.35(2.5-0.8)/2=0.2975$. Forgone rent costs $0.65(0.2)=0.13$ after tax each year from X6.
+\item Sales are $7(1.2)=8.4$ and materials cost $1.20(1.2)=1.44$. Thus $0.65(8.4-1.44-0.42)=4.251$. Add rows 1--4, 9 and 11, not the intermediate subtotals again.
+\end{itemize}
+\[
+ \mathrm{NPV}=-2.5-\frac{0.13}{1.12}-\frac{0.43}{1.12^2}+\frac{4.3885}{1.12^3}+\frac{5.5485}{1.12^4}
+ \simeq\$3.69\text{ million}.
+\]
+\textbf{Check.} $-0.30-0.03+0.33=0$: all working capital is released. The positive NPV justifies investment.\sourcecite{\detokenize{sources/tutorials/2026-10-30_04/UG-CFCM-Tutorial 4.pdf}}{p. 9}
+
+\Needspace{6\baselineskip}
+\subsubsection{Example 5: Nippon Auto}
+\textbf{Problem: mutually exclusive plant replacement options (nominal terms).}
+\begin{itemize}
+\item \textbf{Plan A (Indiana -- Existing Site).}
+\begin{itemize}
+\item Land: Currently owned; could be sold now for \$10M after tax. Can be sold in 15 years for \$12M after tax.
+\item Plant Cost \& Life: \$100M paid now; 15-year life; \$25M salvage value.
+\item Operations: Revenues = \$30M/year; Costs = \$6M/year (constant for 15 years).
+\end{itemize}
+\item \textbf{Plan B (Alabama -- New Site).}
+\begin{itemize}
+\item Land: Buy now for \$10M after tax. Can be sold in 10 years for \$10M after tax.
+\item Plant Cost \& Life: \$70M paid now; 10-year life; \$0 salvage value.
+\item Operations: Revenues = \$27M/year; Costs = \$6M/year (constant for 10 years).
+\end{itemize}
+\item Straight-line depreciation; corporate tax rate $t_c=35\%$; opportunity cost of capital $r=12\%$.
+\end{itemize}
+Which plant should be chosen if replaced repeatedly with identical cash flows for the foreseeable future?\sourcecite{\detokenize{sources/tutorials/2026-10-30_04/UG-CFCM-Tutorial 4.pdf}}{p. 10}
+
+\textbf{Supplied tutorial solution.} Since lives differ, compare equivalent annual NPVs. In \$ millions, the land costs 10 for either plan: a forgone sale for A, a cash purchase for B. Each middle column gives the amount \emph{per year}.\sourcecite{\detokenize{sources/tutorials/2026-10-30_04/UG-CFCM-Tutorial 4.pdf}}{p. 11}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr|rrr@{}}
+ &\multicolumn{3}{c|}{A: Indiana}&\multicolumn{3}{c}{B: Alabama}\\
+Year&0&1--14&15&0&1--9&10\\\hline
+Land &$-10$& &12&$-10$& &10\\
+Plant and salvage &$-100$& &25&$-70$& &0\\
+Depreciation tax shield & &1.75&1.75& &2.45&2.45\\
+After-tax operating margin & &15.60&15.60& &13.65&13.65\\\hline
+Free cash flow &$-110$&17.35&54.35&$-80$&16.10&26.10\\\hline
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item A: $0.35(100-25)/15=1.75$ shield and $0.65(30-6)=15.60$ after-tax margin.
+\item B: $0.35(70)/10=2.45$ shield and $0.65(27-6)=13.65$ after-tax margin.
+\end{itemize}
+\[
+\begin{aligned}
+ \mathrm{NPV}_A&=-110+37\,DF(15,12\%)+17.35\,AF(15,12\%)\simeq14.93,\\
+ \mathrm{NPV}_B&=-80+10\,DF(10,12\%)+16.10\,AF(10,12\%)\simeq14.19,\\
+ \mathrm{EANPV}_A&\simeq\frac{14.93}{AF(15,12\%)}\simeq2.19,\qquad
+ \mathrm{EANPV}_B\simeq\frac{14.19}{AF(10,12\%)}\simeq2.51.
+\end{aligned}
+\]
+Choose \textbf{B}. Although A creates more value in one cycle, B creates more value per equivalent year of repeated operation.\sourcecite{\detokenize{sources/tutorials/2026-10-30_04/UG-CFCM-Tutorial 4.pdf}}{p. 11}
+
+\Needspace{6\baselineskip}
+\subsubsection{Example 6: Kannon Textile}
+\textbf{Problem: project timing alternatives (real terms).}
+\begin{itemize}
+\item Capacity \& Site: 5,000 garments/year on currently unused land owned by the firm.
+\item Option 1 (Build Immediately): Cost = \$150,000 (real) on 12/31/X5; production starts 1/1/X6.
+\item Option 2 (Wait 1 Year): New equipment costs \$100,000 (real) on 12/31/X6; production starts 1/1/X7.
+\item Plant Life \& Salvage: Both plants operate for 5 years and have a salvage value of \$50,000 (real).
+\item Garment Price \& Cost: Price = \$40 (real) per garment; Labor \& materials = \$12 (real) per garment (unchanged in real terms over the life of either plant).
+\item Opportunity Cost of Land: Neighboring firm offered to rent the land for \$120,000 (real) per year.
+\item Taxes, Inflation \& Discount Rate: Tax rate $t_c=40\%$; straight-line depreciation; expected inflation = 6\%; real discount rate $r_{\rm real}=8\%$.\sourcecite{\detokenize{sources/tutorials/2026-10-30_04/UG-CFCM-Tutorial 4.pdf}}{p. 12}
+\end{itemize}
+
+\textbf{Supplied tutorial solution.} Measure each alternative relative to renting out the land. Each production year generates $0.60(40-12)5{,}000=\$84{,}000$ after tax but displaces $0.60(120{,}000)=\$72{,}000$ after-tax rent. The net real margin is \$12,000. Nominal depreciation creates a fixed nominal shield, so its purchasing power falls over time.\sourcecite{\detokenize{sources/tutorials/2026-10-30_04/UG-CFCM-Tutorial 4.pdf}}{pp. 13--14}
+
+\Needspace{6\baselineskip}
+\paragraph{Option 1: build now.}
+The supplied figures use nominal salvage $50{,}000(1.06)^5\simeq66{,}900$, annual depreciation $(150{,}000-66{,}900)/5=16{,}620$ and nominal shield $0.4(16{,}620)=6{,}648$. Divide by $1.06^t$ at dates 1--5. The table uses the supplied rounded shields; amounts are real dollars.\sourcecite{\detokenize{sources/tutorials/2026-10-30_04/UG-CFCM-Tutorial 4.pdf}}{p. 13}
+\begin{center}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+Date&0&1&2&3&4&5\\\hline
+Plant and salvage &$-150{,}000$& & & & &50,000\\
+Operating margin & &84,000&84,000&84,000&84,000&84,000\\
+Rent forgone & &$-72{,}000$&$-72{,}000$&$-72{,}000$&$-72{,}000$&$-72{,}000$\\
+Tax shield & &6,270&5,917&5,582&5,266&4,968\\\hline
+Cash flow &$-150{,}000$&18,270&17,917&17,582&17,266&66,968\\\hline
+\end{tabular}
+\end{center}
+The supplied NPV calculation, with $TS_t$ the real tax shield, is
+\[
+\begin{aligned}
+ \mathrm{NPV}_{\rm now}&=-150{,}000+12{,}000\,AF(5,8\%)+50{,}000\,DF(5,8\%)\\
+ &\quad+\sum_{t=1}^5 TS_t\,DF(t,8\%)\qquad\text{(reported: }-\$45{,}472\text{)}.
+\end{aligned}
+\]
+\sourcecite{\detokenize{sources/tutorials/2026-10-30_04/UG-CFCM-Tutorial 4.pdf}}{p. 13}
+
+\Needspace{6\baselineskip}
+\paragraph{Option 2: wait one year.}
+Nominal cost is $100{,}000(1.06)=106{,}000$ at date 1; nominal salvage at date 6 is $50{,}000(1.06)^6\simeq70{,}926$. Thus $D=(106{,}000-70{,}926)/5\simeq7{,}015$ and $0.4D\simeq2{,}806$. Real shields are $2{,}806/1.06^t$ for $t=2,\ldots,6$. There is no date-0 outlay. The land can still earn rent in year 1.\sourcecite{\detokenize{sources/tutorials/2026-10-30_04/UG-CFCM-Tutorial 4.pdf}}{p. 14}
+\begin{center}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+Date&1&2&3&4&5&6\\\hline
+Plant and salvage &$-100{,}000$& & & & &50,000\\
+Margin net of rent & &12,000&12,000&12,000&12,000&12,000\\
+Real tax shield & &2,497&2,356&2,223&2,097&1,978\\\hline
+Cash flow &$-100{,}000$&14,497&14,356&14,223&14,097&63,978\\\hline
+\end{tabular}
+\end{center}
+The supplied date-0 PV of the tax shields is \$8,319. Discount the annual operating margin first to date 1 and then to date 0:
+\[
+\begin{aligned}
+ \mathrm{NPV}_{\rm wait}&=-100{,}000\,DF(1,8\%)+12{,}000\,AF(5,8\%)DF(1,8\%)\\
+ &\quad+50{,}000\,DF(6,8\%)+8{,}319\simeq-\$8{,}402.
+\end{aligned}
+\]
+\textbf{Supplied shortcut and decision.} Discount the nominal shield at the nominal rate: $6{,}648\,AF(5,r_{\rm nom})$ if building now, or $2{,}806\,AF(5,r_{\rm nom})DF(1,r_{\rm nom})$ if waiting. The worked shortcut quotes 14.46\% and \$8,319 for the delayed shield. Both NPVs are negative: \textbf{rent out the land} rather than build at either date.\sourcecite{\detokenize{sources/tutorials/2026-10-30_04/UG-CFCM-Tutorial 4.pdf}}{p. 14}
+
+\textbf{Independent numerical correction.} $1.08(1.06)-1=14.48\%$, not 14.46\%. For building now the exact nominal salvage is \$66,911.28, the nominal shield is \$6,647.10 and its PV is \$22,559.21. The unrounded NPV is $-\$45{,}499.11$; even the displayed real cash flows give about $-\$45{,}497$ rather than $-\$45{,}472$. Waiting gives a shield PV of \$8,318.37 and NPV of $-\$8{,}402.30$ using unrounded inputs. The decision is unchanged.
+
+\Needspace{6\baselineskip}
+\subsection{Problem Set 4: capital budgeting}
+\textit{Section 5. Total: 17 points. Due Wednesday 4 November 2026 at 9:00. Problems 4--6 are examination questions.}\sourcecite{\detokenize{sources/tutorials/2026-10-30_04/EFDS-Autumn26-Problem Set 4.pdf}}{pp. 1--3}
+
+\Needspace{6\baselineskip}
+\subsubsection{Problem 1: equivalent annual lighting costs}
+\textbf{Question (2 points).} The Follies Company needs to replace some of their lighting equipment. They can either purchase lights from GE or from Philips. The GE equipment lasts for four years while the Philips equipment lasts for three. The discount rate for this type of project is 10\%. The performance of the two types of light is the same. The after tax costs (i.e. all the figures below are negative) at each date are as follows.
+\[
+\begin{array}{lrrrrr}
+ t&0&1&2&3&4\\\hline
+ \text{GE}&50&5&10&15&20\\
+ \text{Philips}&30&5&5&15&
+\end{array}
+\]
+Which is the equipment with the lowest equivalent annual cost?\sourcecite{\detokenize{sources/tutorials/2026-10-30_04/EFDS-Autumn26-Problem Set 4.pdf}}{p. 1, Q1}
+
+\textbf{Supplied solution.} Express each stream as a level annual cost with the same present value, taking account of the time value of money. Use positive cost magnitudes throughout:
+\[
+\begin{aligned}
+ PV_{\rm GE}&=50+\frac{5}{1.1}+\frac{10}{1.1^2}+\frac{15}{1.1^3}+\frac{20}{1.1^4}\simeq87.74,\\
+ EAC_{\rm GE}&=PV_{\rm GE}/AF(4,10\%)\simeq87.74/3.170\simeq27.68,\\
+ PV_{\rm Philips}&=30+\frac{5}{1.1}+\frac{5}{1.1^2}+\frac{15}{1.1^3}\simeq49.95,\\
+ EAC_{\rm Philips}&=PV_{\rm Philips}/AF(3,10\%)\simeq49.95/2.487\simeq20.08.
+\end{aligned}
+\]
+Choose \textbf{Philips} for the lower annual cost of identical service.\sourcecite{\detokenize{sources/tutorials/2026-10-30_04/EFDS-PS4-SOLS26.pdf}}{p. 1, Q1}
+
+\Needspace{6\baselineskip}
+\subsubsection{Problem 2: choosing the investment date}
+\textbf{Question (2 points).} A firm has a choice of undertaking a project now or next year. The cash flows in the two cases are as follows.
+\[
+\begin{array}{lrrrr}
+ t&0&1&2&3\\\hline
+ \text{Start now}&-10&12&18&0\\
+ \text{Start next year}&0&-8&13&17
+\end{array}
+\]
+When should the firm undertake the project if the discount rate is 5 percent?\sourcecite{\detokenize{sources/tutorials/2026-10-30_04/EFDS-Autumn26-Problem Set 4.pdf}}{p. 1, Q2}
+
+\textbf{Supplied solution.} Express both strategies in today's dollars:
+\[
+\begin{aligned}
+ \mathrm{NPV}_{\rm now}&=-10+\frac{12}{1.05}+\frac{18}{1.05^2}\simeq17.76,\\
+ \mathrm{NPV}_{\rm next\ year}&=-\frac{8}{1.05}+\frac{13}{1.05^2}+\frac{17}{1.05^3}\simeq18.86.
+\end{aligned}
+\]
+Start \textbf{next year}. The delayed initial outlay is also discounted.\sourcecite{\detokenize{sources/tutorials/2026-10-30_04/EFDS-PS4-SOLS26.pdf}}{p. 1, Q2}
+
+\Needspace{6\baselineskip}
+\subsubsection{Problem 3: ITT's working capital}
+\textbf{Question (2 points).} ITT is building a new plant to make telephones in South Carolina. The initial working capital needs of the plant to finance inventory, payroll and so forth are \$5M. Each year these needs are expected to increase by 5 percent. After five years the plant will be closed and the working capital recovered. In undertaking a capital budgeting exercise to see whether or not to build the plant, what are the cash flows that should be included to take account of the working capital?\sourcecite{\detokenize{sources/tutorials/2026-10-30_04/EFDS-Autumn26-Problem Set 4.pdf}}{p. 1, Q3}
+
+\textbf{Supplied solution.} Record only the negative of the change in working capital. While operating, $WC_t=5(1.05)^t$ million for $t=0,\ldots,4$. At date 5 inventory can be liquidated and payroll ceases, so working capital falls to zero.\sourcecite{\detokenize{sources/tutorials/2026-10-30_04/EFDS-PS4-SOLS26.pdf}}{pp. 1--2, Q3}
+\[
+\begin{array}{lrrrrrr}
+ \text{Date}&0&1&2&3&4&5\\\hline
+ \text{Needs (\$m)}&5&5.25&5.51&5.79&6.08&0\\
+ -\Delta WC\ (\$\mathrm{m})&-5&-0.25&-0.26&-0.28&-0.29&+6.08
+\end{array}
+\]
+\textbf{Check.} The undiscounted flows sum to zero. Their PV is negative at a positive discount rate because funds are tied up before recovery.
+
+\Needspace{6\baselineskip}
+\subsubsection{Problem 4: wooden cabinet manufacturing}
+\textbf{Question (3 points).} You are asked to evaluate the following wooden cabinet manufacturing project for a corporation. Develop a table showing the annual cash flows and calculate the NPV of this project at an 8\% discount rate. All figures are given in nominal terms.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+ &20X6&20X7&20X8\\\hline
+Physical Production (cabinets)&3,150&3,750&3,800\\
+Labor Input (hours)&26,000&30,000&31,000\\
+Wood (physical units)&550&630&650
+\end{tabular}
+\end{center}
+The required investment on 12/31/X5 is \$800,000. The firm faces a 34\% income tax rate, and uses straight-line depreciation. The salvage value of the investment which will be received on 12/31/X8 will be one fifth of the initial investment. The price of cabinets on 12/31/X5 will be \$250 each and will remain constant in the foreseeable future. Labor costs will be \$15 per hour on 12/31/X5 and will increase at 5\% per year. The cost for the wood will be \$200 per physical unit on 12/31/X5 and will increase at 2\% per year. Revenue is received and costs are paid at year's end (i.e. use year-end prices in calculating revenues and costs so, for example, use the 12/31/X6 prices for calculating 19X6 revenues and costs). The firm has profitable ongoing operations so that any losses for tax purposes from the project can be offset against these.\sourcecite{\detokenize{sources/tutorials/2026-10-30_04/EFDS-Autumn26-Problem Set 4.pdf}}{pp. 1--2, Q4}
+
+\textbf{Supplied solution.} Treat X6 as the first production year (the example's ``19X6'' refers to the X6 column). Use year-end prices $15(1.05)^t$ per hour and $200(1.02)^t$ per unit of wood for $t=1,2,3$. Keep prices unrounded when multiplying by input quantities. Salvage is $800{,}000/5=160{,}000$. Annual depreciation is $(800{,}000-160{,}000)/3$, giving a tax shield of about \$72,533.\sourcecite{\detokenize{sources/tutorials/2026-10-30_04/EFDS-PS4-SOLS26.pdf}}{p. 2, Q4}
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+31 December (\$ unless stated)&X5&X6&X7&X8\\\hline
+Investment &$-800{,}000$& & &\\
+Cabinets & &3,150&3,750&3,800\\
+Price &250&250&250&250\\
+Revenue & &787,500&937,500&950,000\\
+Labour hours & &26,000&30,000&31,000\\
+Hourly wage &15&15.75&16.54&17.36\\
+Labour cost & &409,500&496,125&538,296\\
+Wood units & &550&630&650\\
+Wood price &200&204&208&212\\
+Wood cost & &112,200&131,090&137,957\\\hline
+Pre-tax margin & &265,800&310,285&273,747\\
+After-tax margin ($\times0.66$) & &175,428&204,788&180,673\\
+Salvage & & & &160,000\\
+Depreciation & &213,333&213,333&213,333\\
+Depreciation tax shield & &72,533&72,533&72,533\\\hline
+After-tax cash flow &$-800{,}000$&247,961&277,321&413,207\\\hline
+\end{tabular}
+\end{center}
+\[
+ \mathrm{NPV}\simeq-800{,}000+\frac{247{,}961}{1.08}+\frac{277{,}321}{1.08^2}
+ +\frac{413{,}207}{1.08^3}\simeq-\$4{,}631.
+\]
+\textbf{Check.} Add the shield, not depreciation, to the after-tax cash margin. The final book value equals salvage, so there is no additional disposal tax. The negative NPV implies rejection.\sourcecite{\detokenize{sources/tutorials/2026-10-30_04/EFDS-PS4-SOLS26.pdf}}{p. 2, Q4}
+
+\Needspace{6\baselineskip}
+\subsubsection{Problem 5: Northwestern Railroad Company}
+\textbf{Question (3 points).} The Northwestern Railroad Company is thinking of replacing a locomotive that it purchased 8 years ago. At that time the projected life of the locomotive was 20 years. It cost \$1,325,000 and was expected to have a salvage value of \$230,000. It can currently be sold for \$745,000. Maintenance costs for the old machine were \$133,000 during the last year and are expected to grow at 5\% per year. The new locomotive they are thinking of buying has a life of 15 years. It costs \$1,640,000 and has an expected salvage value of \$195,000. The maintenance costs are expected to be \$96,000 during the first year and to grow at 4\% thereafter. Both locomotives are expected to generate the same revenues. The firm has a tax rate of 37\%. It has profitable ongoing operations and can offset all the costs for tax purposes. It uses straight line depreciation. Assume all cash flows occur at the end of the year. The firm's discount rate for decisions of this type is 12\%. Should Northwestern replace the locomotive?
+
+\textit{Hint: Solve in two parts. Treat the opportunity cost of the old locomotive like a purchase price.}\sourcecite{\detokenize{sources/tutorials/2026-10-30_04/EFDS-Autumn26-Problem Set 4.pdf}}{p. 2, Q5}
+
+\textbf{Supplied solution.} Work in \$ thousands. Revenues cancel. Compare signed costs over the remaining 12 years of the old engine and the full 15 years of the new one.\sourcecite{\detokenize{sources/tutorials/2026-10-30_04/EFDS-PS4-SOLS26.pdf}}{pp. 2--4, Q5}
+\begin{itemize}
+\item \textbf{Old.} Annual depreciation $D_o=(1{,}325-230)/20=54.75$. After eight years book value is $1{,}325-8(54.75)=887$. Retaining it forgoes both the sale and the tax relief on the book loss, $0.37(887-745)=52.54$. The annual shield is $0.37D_o\simeq20.258$. Last year's maintenance must grow once: $0.63(133)(1.05)\simeq87.980$ after tax in year 1.
+\item \textbf{New.} The annual shield is $0.37(1{,}640-195)/15\simeq35.643$. The quoted 96 is already the first year's cost: $0.63(96)=60.480$ after tax.
+\end{itemize}
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+Signed flows (\$000)&Old, $n=12$&New, $n=15$\\\hline
+Sale forgone or purchase, date 0 &$-745$&$-1{,}640$\\
+Tax saving forgone, date 0 &$-52.540$&0\\
+Maintenance, $t=1,\ldots,n$ &$-87.980(1.05)^{t-1}$&$-60.480(1.04)^{t-1}$\\
+Tax shield, $t=1,\ldots,n$ &$+20.258$&$+35.643$\\
+Salvage, date $n$ &$+230$&$+195$\\\hline
+\end{tabular}
+\end{center}
+Maintenance is a growing annuity; the shields are level. Discount each stream over its own life:
+\[
+\begin{aligned}
+ PV_o&\simeq-745-52.540+\frac{230}{1.12^{12}}
+ -\frac{87.980}{0.12-0.05}\left[1-\left(\frac{1.05}{1.12}\right)^{12}\right]\\
+ &\quad+\frac{20.258}{0.12}\left[1-\frac{1}{1.12^{12}}\right]\simeq-1{,}291,\\
+ EAC_o&\simeq-1{,}291/AF(12,12\%)\simeq-208,\\[3pt]
+ PV_n&\simeq-1{,}640+\frac{195}{1.12^{15}}
+ -\frac{60.480}{0.12-0.04}\left[1-\left(\frac{1.04}{1.12}\right)^{15}\right]\\
+ &\quad+\frac{35.643}{0.12}\left[1-\frac{1}{1.12^{15}}\right]\simeq-1{,}869,\\
+ EAC_n&\simeq-1{,}869/AF(15,12\%)\simeq-274.
+\end{aligned}
+\]
+\textbf{Keep the old locomotive.} Its annual cost is approximately \$208,000 versus \$274,000. Attribute the forgone sale and lost tax saving to the old engine: putting either into the new engine's calculation would spread a 12-year opportunity cost over 15 years.\sourcecite{\detokenize{sources/tutorials/2026-10-30_04/EFDS-PS4-SOLS26.pdf}}{pp. 3--4, Q5}
+
+\Needspace{6\baselineskip}
+\subsubsection{Problem 6: Hasung Jang's vegetable farm}
+\textbf{Question (5 points).} Hasung Jang is thinking of setting up a vegetable farm on 31/12/X0, which he intends to run for 5 years. The land needed for the project can be purchased on 31/12/X0 for \$500,000 (nominal) and it is expected it can be sold on 31/12/X5 for \$500,000 (real). The land cannot be depreciated; gains and losses on the land are not subject to taxation. The equipment needed can be purchased on 31/12/X0 for \$150,000 (nominal). It has an expected life of five years and its salvage value is expected to be \$25,000 (real). The equipment is depreciated on a straight line basis.
+
+The output of the farm is expected to be 0.85 tons of vegetables per year. The price of vegetables on 31/12/X0 is expected to be \$200,000 per ton (nominal) and is expected to grow at 4 percent per year in real terms. The total annual costs at 31/12/X0 prices are \$50,000 (nominal) and are expected to increase at 8 percent per year in real terms. The total working capital needs are expected to remain constant at \$100,000 (nominal) throughout the five years. The working capital is recovered at the end of the project. The rate of inflation over the next five years is expected to be 5 percent per year. The nominal discount rate for this type of project is 10 percent per year. The tax rate for the farm is 34 percent. Assume all cash flows occur at the end of the year and all losses can be offset against other income.
+\begin{enumerate}
+\item[(i)] Develop a table showing the annual nominal cash flows and calculate the nominal NPV of the project on 31/12/X0.
+\item[(ii)] Develop a table showing the annual real cash flows and calculate the real NPV of the project on 31/12/X0. How does the real NPV compare with the nominal NPV calculated in (i)?\sourcecite{\detokenize{sources/tutorials/2026-10-30_04/EFDS-Autumn26-Problem Set 4.pdf}}{pp. 2--3, Q6}
+\end{enumerate}
+
+\textbf{Supplied solution (i): nominal dollars.} Convert the real terminal prices to money at date 5. The land fetches $500{,}000(1.05)^5\simeq638{,}141$, the equipment $25{,}000(1.05)^5\simeq31{,}907$. Only the latter enters depreciation. For $t=1,\ldots,5$,
+\[
+\begin{aligned}
+ t_cD&=0.34\frac{150{,}000-25{,}000(1.05)^5}{5}\simeq8{,}030,\\
+ R_t^{\rm nom}&=0.85(200{,}000)[1.04(1.05)]^t,\\
+ C_t^{\rm nom}&=50{,}000[1.08(1.05)]^t,\\
+ \text{After-tax cash margin}_t&=0.66(R_t^{\rm nom}-C_t^{\rm nom}).
+\end{aligned}
+\]
+The row labelled ``Depreciation'' in the worked tables is the \emph{tax saving}, not the full depreciation charge. Add the shield to the margin, then include asset trades and working capital. Costs below are shown with their cash-flow signs.\sourcecite{\detokenize{sources/tutorials/2026-10-30_04/EFDS-PS4-SOLS26.pdf}}{p. 5, Q6i}
+\begin{center}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+Nominal (\$)&0&1&2&3&4&5\\\hline
+Land &$-500{,}000$& & & & &638,141\\
+Equipment &$-150{,}000$& & & & &31,907\\
+Tax shield & &8,030&8,030&8,030&8,030&8,030\\
+Revenue & &185,640&202,719&221,369&241,735&263,975\\
+Cost & &$-56{,}700$&$-64{,}298$&$-72{,}914$&$-82{,}684$&$-93{,}764$\\
+After-tax margin & &85,100&91,358&97,981&104,974&112,339\\
+$-\Delta WC$ &$-100{,}000$&0&0&0&0&100,000\\\hline
+Cash flow &$-750{,}000$&93,131&99,388&106,011&113,004&890,417\\
+$DF$ (10\%) &1&0.90909&0.82645&0.75132&0.68301&0.62092\\
+PV &$-750{,}000$&84,664&82,139&79,648&77,183&552,879\\\hline
+\end{tabular}
+\end{center}
+\[
+ \mathrm{NPV}_{\rm nom}=-750{,}000+\sum_{t=1}^5\frac{FCF_t^{\rm nom}}{1.10^t}\simeq\$126{,}513.
+\]
+\sourcecite{\detokenize{sources/tutorials/2026-10-30_04/EFDS-PS4-SOLS26.pdf}}{p. 5, Q6i}
+
+\Needspace{6\baselineskip}
+\paragraph{Supplied solution (ii): real dollars.}
+Use the real growth rates for sales and costs and deflate the shield at each date:
+\[
+\begin{aligned}
+ R_t^{\rm real}&=0.85(200{,}000)(1.04)^t,\qquad C_t^{\rm real}=50{,}000(1.08)^t,\\
+ OCF_t^{\rm real}&=0.66(R_t^{\rm real}-C_t^{\rm real})+\frac{0.34D}{1.05^t},\\
+ r_{\rm real}&=\frac{1.10}{1.05}-1=4.7619\ldots\%\simeq4.8\%.
+\end{aligned}
+\]
+The final land and equipment receipts are already quoted in real terms. Working capital is fixed in \emph{nominal} dollars, so the real recovery is $100{,}000/1.05^5\simeq78{,}353$.\sourcecite{\detokenize{sources/tutorials/2026-10-30_04/EFDS-PS4-SOLS26.pdf}}{pp. 6--7, Q6ii}
+\begin{center}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+Real (\$)&0&1&2&3&4&5\\\hline
+Land &$-500{,}000$& & & & &500,000\\
+Equipment &$-150{,}000$& & & & &25,000\\
+Tax shield & &7,648&7,284&6,937&6,607&6,292\\
+Revenue & &176,800&183,872&191,227&198,876&206,831\\
+Cost & &$-54{,}000$&$-58{,}320$&$-62{,}986$&$-68{,}024$&$-73{,}466$\\
+After-tax margin & &81,048&82,864&84,639&86,362&88,021\\
+WC cash flow &$-100{,}000$&0&0&0&0&78,353\\\hline
+Cash flow &$-750{,}000$&88,696&90,148&91,576&92,969&697,665\\
+$DF$ (real) &1&0.95455&0.91116&0.86974&0.83021&0.79247\\
+PV &$-750{,}000$&84,664&82,139&79,648&77,183&552,879\\\hline
+\end{tabular}
+\end{center}
+\[
+ \mathrm{NPV}_{\rm real}=-750{,}000+\sum_{t=1}^5\frac{FCF_t^{\rm real}}{(1.10/1.05)^t}\simeq\$126{,}513.
+\]
+\sourcecite{\detokenize{sources/tutorials/2026-10-30_04/EFDS-PS4-SOLS26.pdf}}{pp. 6--7, Q6ii}
+\textbf{Independent check.} Retain the exact real rate rather than discounting at the rounded 4.8\%. Each date's PV agrees since $(FCF_t^{\rm nom}/1.05^t)/(1.10/1.05)^t=FCF_t^{\rm nom}/1.10^t$. Using unrounded inputs both methods give \$126,513.05. Small differences when adding displayed rows arise from rounding.

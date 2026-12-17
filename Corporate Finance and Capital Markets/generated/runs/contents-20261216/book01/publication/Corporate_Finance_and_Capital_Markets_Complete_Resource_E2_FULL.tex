@@ -1,0 +1,540 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\usepackage{multirow,tikz}
+
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\allowdisplaybreaks[1]
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\definecolor{deep}{HTML}{153249}
+\definecolor{sea}{HTML}{006965}
+\hypersetup{bookmarksdepth=3,bookmarksopen=true,bookmarksopenlevel=1,linktoc=all,pdfauthor={BUSI50004 study notes},pdftitle={Corporate Finance and Capital Markets}}
+\setcounter{tocdepth}{2}
+\setlength{\parskip}{3pt plus 0.5pt minus 1pt}
+\newcommand{\studygroup}[1]{\par\Needspace{6\baselineskip}\addvspace{.8em}{\color{sea}\sffamily\bfseries #1\par}\nobreak\vspace{3pt}\hrule\nobreak}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4.4pt}
+\raggedbottom
+\widowpenalty=6000\clubpenalty=6000
+\makeatletter
+\let\oldtocsection\l@section
+\renewcommand*\l@section[2]{\Needspace{3.35\baselineskip}\oldtocsection{#1}{#2}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.55em}{3.15em}}
+\renewcommand\section{\clearpage\@startsection{section}{1}{\z@}{-2.0ex}{1.7ex}{\normalfont\Large\sffamily\bfseries\color{deep}\raggedright}}
+\renewcommand\subsection{\Needspace{6\baselineskip}\@startsection{subsection}{2}{\z@}{-2.3ex plus -.6ex minus -.2ex}{.8ex}{\normalfont\large\bfseries\color{sea}\raggedright}}
+\renewcommand\subsubsection{\Needspace{5\baselineskip}\@startsection{subsubsection}{3}{\z@}{-2ex plus -.6ex minus -.2ex}{.55ex}{\normalfont\normalsize\bfseries\color{deep}\raggedright}}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{deep}Corporate Finance and Capital Markets}
+\fancyhead[R]{\small\sffamily\color{sea}BUSI50004}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{black!62}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{black!62}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+\raggedright\sffamily
+{\large\color{sea}\bfseries BUSI50004\hfill 2026--27\par}
+\vspace{9pt}{\color{sea}\hrule height 1.1pt}
+\vspace{36mm}
+{\fontsize{33}{40}\selectfont\bfseries\color{deep}Corporate Finance\\and Capital Markets\par}
+\vspace{7mm}{\Large\color{sea}Complete study notes\par}\hypersetup{pdfsubject={Questions and worked solutions}}
+\vspace{12mm}{\large\rmfamily\color{deep}Theory and applications\enspace /\enspace Tutorials and problem sets\\[3pt]Formula guide\enspace /\enspace Worked examinations\enspace /\enspace Reading notes\par}
+\vfill
+{\color{sea}\hrule height .8pt}\vspace{7pt}
+{\small Corporate Finance and Capital Markets\par}
+{\footnotesize\rmfamily FULL VERSION: source citations and review information included\par}
+\end{titlepage}
+\pagenumbering{roman}\begingroup\setlength{\parskip}{0pt}
+\addtocontents{toc}{\protect\studygroup{Theory and applications}}
+\tableofcontents\endgroup
+\clearpage
+\pagenumbering{arabic}
+\section{Paper E2: Example exam 2 with worked solutions (2026--27)}
+
+\label{paper:E2}
+
+\Needspace{6\baselineskip}
+\noindent\textbf{IMPERIAL BUSINESS SCHOOL} \hfill Franklin Allen\\
+\textbf{Corporate Finance and Capital Markets --- Example Final Exam 2} \hfill 100 marks
+
+\textbf{Instructions:} You have 2 hours to answer all five questions. If anything is unclear, please state carefully any assumptions you make. This is a closed book exam.
+\sourcecite{\detokenize{sources/exams/CFCM-Ex-Exam-2-2026-27.pdf}}{p. 1}
+
+\Needspace{6\baselineskip}
+\subsection{Question 1: Bubble.com, consumption and internal rates of return}
+\textbf{(20 marks)}
+
+\textbf{(a)} Consider a world with three dates \(t=0,1,\) and 2, perfect capital markets and no uncertainty. Haiman has just inherited \$0.5 million. She has decided to set up a corporation called Bubble.com. This will manufacture and sell kits of liquid soap and wire frames that will allow children and adults to blow soap bubbles. These kits will be marketed over the internet. Suppose initially she can lend and borrow at the bank at 6 percent per period. Bubble.com has the following projects available.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Project & Cost at \(t=0\) & Revenue at \(t=1\) & Revenue at \(t=2\)\\
+\midrule
+Large bubble kit & \$325,000 & \$130,000 & \$260,000\\
+Medium bubble kit & \$255,000 & \$128,000 & \$140,000\\
+Small bubble kit & \$430,000 & \$220,000 & \$270,000\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{(2 marks)} What simple instructions can Haiman give to ensure that the managers she hires create as much wealth as possible for her?
+\item \textbf{(4 marks)} Which projects should the managers choose to undertake?
+\item \textbf{(4 marks)} What is the most Haiman can consume at date \(t=2\) given she wishes to consume \$0.3 million at date \(t=0\) and \$0.2 million at date \(t=1\)?
+\end{enumerate}
+
+\textbf{(b)} Consider a project with the following cash flows.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\(C_0\) & \(C_1\) & \(C_2\) & \(C_3\)\\
+\midrule
+\(-850\) & \(+5{,}000\) & \(-1{,}400\) & \(-1{,}500\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{(5 marks)} What, if any, is/are the IRR(s) of this project between 0 and 50 percent?
+\item \textbf{(5 marks)} What is the NPV of the project at 10 percent?
+\end{enumerate}
+\sourcecite{\detokenize{sources/exams/CFCM-Ex-Exam-2-2026-27.pdf}}{p. 1, Q1}
+
+\Needspace{6\baselineskip}
+\subsubsection{Supplied worked solution: Question 1}
+\paragraph{(a)(i) Investment instruction.}
+\textbf{Maximise net present value (NPV).} Haiman can use the bank to move wealth between dates at the same 6 percent rate in either direction. Managers need not know her consumption plans to choose the investments.
+
+\Needspace{6\baselineskip}
+\paragraph{(a)(ii) Project selection.}
+Let \(C_t\) be the signed cash flow at date \(t\). Discount the two receipts at 6 percent to find NPV. The internal rate of return (IRR) is the rate \(r\) at which the NPV is zero:
+\[
+ \mathrm{NPV}(r)=C_0+\frac{C_1}{1+r}+\frac{C_2}{(1+r)^2}.
+\]
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Kit (\$) & \(C_0\) & \(C_1\) & \(C_2\) & NPV at 6\% & IRR\\
+\midrule
+Large & \(-325{,}000\) & 130,000 & 260,000 & 29,041 & 11.65\%\\
+Medium & \(-255{,}000\) & 128,000 & 140,000 & \(-9{,}646\) & 3.33\%\\
+Small & \(-430{,}000\) & 220,000 & 270,000 & 17,846 & 8.85\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+Choose the \textbf{large and small kits}. Both have positive NPVs and IRRs above 6 percent. The medium kit destroys value. The combined outlay can exceed the inheritance because borrowing is available.
+\sourcecite{\detokenize{sources/exams/CFCM-Ex-Exam-2-Solutions-2026-27.pdf}}{p. 1, Q1(a)(i)--(ii)}
+
+\Needspace{6\baselineskip}
+\paragraph{(a)(iii) Method 1: equate the present values of wealth and consumption.}
+The projects add their NPVs, not their gross receipts, to Haiman's inheritance. Using the rounded dollar figures, her wealth is \(W_0\simeq500{,}000+29{,}041+17{,}846=\$546{,}887\). Let \(X\) denote the maximum date-2 consumption. At the maximum she uses all available wealth:
+\[
+\begin{aligned}
+ W_0&=300{,}000+\frac{200{,}000}{1.06}+\frac{X}{1.06^2},\\
+ X&=\left(W_0-300{,}000-\frac{200{,}000}{1.06}\right)1.06^2
+ \simeq\$65{,}402.
+\end{aligned}
+\]
+\sourcecite{\detokenize{sources/exams/CFCM-Ex-Exam-2-Solutions-2026-27.pdf}}{p. 1, Q1(a), Method 1}
+
+\Needspace{6\baselineskip}
+\paragraph{(a)(iii) Method 2: borrow and repay date by date.}
+\begin{itemize}
+\item \textbf{Date 0.} Buying both projects and consuming \$300,000 leaves
+\[
+ 500{,}000-325{,}000-430{,}000-300{,}000=-555{,}000.
+\]
+Borrow \$555,000. The debt due at date 1 is \(555{,}000(1.06)=\$588{,}300\).
+\item \textbf{Date 1.} Collect the two receipts, repay the debt and consume \$200,000:
+\[
+ 130{,}000+220{,}000-588{,}300-200{,}000=-438{,}300.
+\]
+Borrow \$438,300. The debt due at date 2 is \(438{,}300(1.06)=\$464{,}598\).
+\item \textbf{Date 2.} The final receipts less the loan repayment leave
+\(260{,}000+270{,}000-464{,}598=\$65{,}402\) to consume.
+\end{itemize}
+\sourcecite{\detokenize{sources/exams/CFCM-Ex-Exam-2-Solutions-2026-27.pdf}}{p. 2, Q1(a), Method 2}
+
+\Needspace{6\baselineskip}
+\paragraph{(b)(i) IRRs and (ii) NPV.}
+The supplied IRRs are \(-22.97\%\) and \(452.65\%\). There is \textbf{no IRR between 0 and 50 percent}. This does not imply that the project has a negative NPV. At 10 percent,
+\[
+ \mathrm{NPV}=-850+\frac{5{,}000}{1.1}-\frac{1{,}400}{1.1^2}-\frac{1{,}500}{1.1^3}
+ \simeq\$1{,}411.
+\]
+\sourcecite{\detokenize{sources/exams/CFCM-Ex-Exam-2-Solutions-2026-27.pdf}}{p. 2, Q1(b)}
+
+\Needspace{6\baselineskip}
+\paragraph{Independent check: ruling out every rate in the interval.}
+With more than one sign change, checking the NPV only at the endpoints need not suffice. Put \(x=1+r\). For \(0\leq r\leq0.50\), multiplying NPV by \(x^3>0\) gives
+\[
+ f(x)=-850x^3+5{,}000x^2-1{,}400x-1{,}500,\qquad 1\leq x\leq1.5.
+\]
+On this interval,
+\[
+\begin{aligned}
+ f'(x)&=-2{,}550x^2+10{,}000x-1{,}400\\
+ &\geq -2{,}550(1.5)^2+10{,}000-1{,}400=2{,}862.5>0.
+\end{aligned}
+\]
+Since \(f(1)=1{,}250>0\), there is no zero on this interval. The third algebraic root has \(1+r<0\), so is not a conventional IRR. At 10 percent the NPV before whole-dollar rounding is \$1,411.46.
+
+\Needspace{6\baselineskip}
+\paragraph{Independent corrections to labels and dates.}
+The key labels the consumption calculation (ii) again; it answers (iii). Method 2 uses \$200,000 at date 1 (printed as ``200,0000''), with \$464,598 due and the final project receipts arriving at date 2. The paper gives (b)(ii) 5 marks, not the key's 3 points.
+\sourcecite{\detokenize{sources/exams/CFCM-Ex-Exam-2-2026-27.pdf}}{p. 1, Q1(a)(iii) and (b)(ii)}\sourcecite{\detokenize{sources/exams/CFCM-Ex-Exam-2-Solutions-2026-27.pdf}}{pp. 1--2, Q1}
+
+\Needspace{6\baselineskip}
+\subsection{Question 2: Retirement savings and multistage dividend growth}
+\textbf{(20 marks)}
+
+\textbf{(a) (10 marks)} Srikant is planning his retirement. The rate of interest that he can lend and borrow at the bank is 6 percent. He would like to retire 20 years from now. He currently has \$125,000 in the bank. He intends to buy a car 3 years from now. He estimates it will cost \$55,000 then. He would like to buy his mother a house 10 years from now. He estimates it will cost \$230,000 then. Srikant wants to have a fixed pension of \$100,000 a year with the first payment being 21 years from now and the last being 40 years from now. What is the constant amount he needs to save each year assuming the first time he puts away money is 1 year from now and the last time is 20 years from now?
+
+\textbf{(b) (10 marks)} Sandy is valuing the Halloween Company. It is \underline{just about} to pay a dividend of \$10 per share. This dividend is expected to grow at 15 percent per year for five years and then at 10 percent for the following five years. After that it will grow at 4 percent in perpetuity. What is the current value of a share if the opportunity cost of capital for this type of firm is 12 percent?
+\sourcecite{\detokenize{sources/exams/CFCM-Ex-Exam-2-2026-27.pdf}}{p. 2, Q2}
+
+\Needspace{6\baselineskip}
+\subsubsection{Supplied worked solution: Question 2}
+\paragraph{(a) Srikant's savings.}
+Let \(S\) be the annual deposit. The account receives deposits in years 1--20, including the years of the car and house purchases. Each entry in a range applies to every year in that range.
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Year & 0 & 1--2 & 3 & 4--9 & 10 & 11--20 & 21--40\\
+\midrule
+In bank (\$) & 125,000 & & & & & & \\
+Car (\$) & & & \(-55{,}000\) & & & & \\
+House (\$) & & & & & \(-230{,}000\) & & \\
+Pension (\$) & & & & & & & \(-100{,}000\)\\
+Savings (\$) & & \(S\) & \(S\) & \(S\) & \(S\) & \(S\) & \\
+\bottomrule
+\end{tabular}
+\end{center}
+At 6 percent the 20-year annuity factor is \(a=[1-1.06^{-20}]/0.06\simeq11.4699\). The first pension payment is one year after date 20, so \(100{,}000a\) values the pension at date 20. Discount that amount another 20 years to compare all flows at date 0:
+\[
+\begin{aligned}
+ 125{,}000+Sa&=\frac{55{,}000}{1.06^3}+\frac{230{,}000}{1.06^{10}}+\frac{100{,}000a}{1.06^{20}},\\
+ S&\simeq\frac{46{,}179.06+128{,}430.80+357{,}637.57-125{,}000}{11.4699}\\
+ &\simeq\$35{,}506\text{ a year}.
+\end{aligned}
+\]
+\sourcecite{\detokenize{sources/exams/CFCM-Ex-Exam-2-Solutions-2026-27.pdf}}{p. 3, Q2(a)}
+
+\Needspace{6\baselineskip}
+\paragraph{(b) Halloween Company's share value.}
+The share is valued immediately \emph{before} the \$10 dividend. It belongs to the buyer and is not discounted. Write \(D_t\) for the dividend at date \(t\).
+\begin{center}
+\begin{tabular}{@{}lllr@{}}
+\toprule
+Payment dates & Growth & First dividend in block & Value date of block\\
+\midrule
+0 & --- & \(D_0=10\) & 0\\
+1--5 & 15\% & \(D_1=10(1.15)=11.50\) & 0\\
+6--10 & 10\% & \(D_6=11.50(1.15)^4(1.10)\simeq22.125\) & 5\\
+11 onwards & 4\% & \(D_{11}=D_6(1.10)^4(1.04)\simeq33.689\) & 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sourcecite{\detokenize{sources/exams/CFCM-Ex-Exam-2-Solutions-2026-27.pdf}}{p. 3, Q2(b) timeline}
+The growing annuity factor gives the value one period before the first of \(n\) payments, per dollar of that first payment. At discount rate \(r\) and growth rate \(g\ne r\),
+\[
+ \mathrm{GAF}(n,g,r)=\sum_{j=1}^{n}\frac{(1+g)^{j-1}}{(1+r)^j}
+ =\frac{1-[(1+g)/(1+r)]^n}{r-g}.
+\]
+For the two five-year blocks the factors are \(\mathrm{GAF}(5,15\%,12\%)\simeq4.7099\) and \(\mathrm{GAF}(5,10\%,12\%)\simeq4.3077\). The final perpetuity is worth \(D_{11}/(0.12-0.04)\) at date 10. Discounting the three blocks from their respective value dates gives
+\[
+\begin{aligned}
+ P_0&=10+D_1\,\mathrm{GAF}(5,15\%,12\%)+\frac{D_6\,\mathrm{GAF}(5,10\%,12\%)}{1.12^5}
+       +\frac{D_{11}}{1.12^{10}(0.12-0.04)}\\
+ &\simeq10+11.50(4.7099)+\frac{22.125(4.3077)}{1.12^5}
+       +\frac{33.689}{1.12^{10}(0.08)}=\$253.83\ \text{(rounded)}.
+\end{aligned}
+\]
+Growth can exceed the discount rate in a finite block. Only the perpetual tail requires \(g<r\), which holds here.
+\sourcecite{\detokenize{sources/exams/CFCM-Ex-Exam-2-Solutions-2026-27.pdf}}{pp. 3--4, Q2(b)}
+
+\Needspace{6\baselineskip}
+\paragraph{Independent check: dividend precision and marks.}
+The timeline prints \(22.12(1.10)^4(1.04)\), which would give \(33.6813\), not \(33.689\). Retaining \(D_6=22.1249290625\) gives \(D_{11}\simeq33.688833\) and confirms \textbf{\$253.83} per share. The paper allocates 10 marks to (b); the key prints 13 points.
+\sourcecite{\detokenize{sources/exams/CFCM-Ex-Exam-2-2026-27.pdf}}{p. 2, Q2(b)}\sourcecite{\detokenize{sources/exams/CFCM-Ex-Exam-2-Solutions-2026-27.pdf}}{p. 3, Q2(b)}
+
+\Needspace{6\baselineskip}
+\subsection{Question 3: Billagong's plant, incremental cash flows and WACC}
+\textbf{(20 marks)} Over the last five years the Billagong Company has spent \$25 million developing a new product called bings. It is considering whether to build a plant in California that will manufacture bings. The current date is 31/12/X0. The cost of the plant is \$10 million to be paid now. It will take one year to build. The plant will start producing on 1/1/X2 and the first revenues and costs will be received and paid on 31/12/X2. The plant is expected to produce for three years. It will produce 3 million bings a year. The plant can be depreciated over the three years it is in production. The plant has zero salvage value. The company can sell each bing for \$5, and the raw materials will cost \$2 per bing in all three years bings are produced. The total labour costs for the first year of production will be \$1.5 million (i.e. on 31/12/X2) and these are expected to grow at a rate of 4 percent per year. The land the plant will be built on could be rented out for \$500,000 a year with the rent being paid each year at the beginning of the year. The firm already owns some of the machines that it will use for producing the bings. These cost \$1 million ten years ago. The \$10 million cost of the plant mentioned initially does not include the cost of these machines. These machines are currently fully depreciated and have no market value at all. All figures are in nominal terms and are stated in before tax terms unless otherwise indicated. The firm uses straight-line depreciation and has a tax rate of 35 percent. It has profitable ongoing operations and an opportunity cost of capital for this type of project of 10 percent. The firm’s required return on equity is 13.63 percent. The nominal debt rate is 7 percent. The target debt ratio for the firm is 40 percent. Assume all cash flows occur at year’s end and that the firm has profitable ongoing operations.
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{(14 marks)} Give a table of cash flows with one column for each year’s end.
+\item \textbf{(4 marks)} What is the firm’s weighted average cost of capital?
+\item \textbf{(2 marks)} Calculate the plant’s NPV using the weighted average cost of capital?
+\end{enumerate}
+\sourcecite{\detokenize{sources/exams/CFCM-Ex-Exam-2-2026-27.pdf}}{p. 2, Q3}
+
+\Needspace{6\baselineskip}
+\subsubsection{Supplied worked solution: Question 3}
+\paragraph{(a) Incremental after-tax cash flows.}
+Use nominal \$ millions. The company occupies the site for one construction year and three production years. Each beginning-of-year rent forgone is entered at the preceding year-end, so the first loss of rent occurs now and the last at the end of X3.
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Year-end & 31/12/X0 & 31/12/X1 & 31/12/X2 & 31/12/X3 & 31/12/X4\\
+\midrule
+(i) Plant & \(-10.0000\) & 0 & 0 & 0 & 0\\
+(ii) Depreciation tax shield & 0 & 0 & 1.1667 & 1.1667 & 1.1667\\
+(iii) Sales less materials, net & 0 & 0 & 5.8500 & 5.8500 & 5.8500\\
+(iv) Labour, net & 0 & 0 & \(-0.9750\) & \(-1.0140\) & \(-1.0546\)\\
+(v) Rent forgone, net & \(-0.3250\) & \(-0.3250\) & \(-0.3250\) & \(-0.3250\) & 0\\
+\midrule
+Total cash flow & \(-10.3250\) & \(-0.3250\) & 5.7167 & 5.6777 & 5.9621\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item \textbf{Investment and tax relief.} The plant costs 10 now. The annual depreciation charge is \((10-0)/3\) in X2--X4. Only the tax saving, \(0.35(10/3)\simeq1.1667\), enters cash flow. Profits elsewhere let the firm use the deductions.
+\item \textbf{Production.} The after-tax margin before labour is \(0.65(5-2)3=5.85\) a year. Labour costs \(-0.65(1.5)=-0.975\) after tax in X2, then \(-0.975(1.04)=-1.014\) and \(-1.014(1.04)=-1.05456\).
+\item \textbf{Opportunity costs and sunk costs.} The land could earn \(0.5\) before tax each year, so the project sacrifices \(0.65(0.5)=0.325\) per year. The \$25 million development expenditure cannot be recovered by rejecting the plant. The old machines cost \$1 million in the past but have no resale value or remaining depreciation. With no alternative use specified, their opportunity cost is zero.
+\end{itemize}
+\sourcecite{\detokenize{sources/exams/CFCM-Ex-Exam-2-Solutions-2026-27.pdf}}{p. 5, Q3(a) and notes (i)--(ii)}
+
+\Needspace{6\baselineskip}
+\paragraph{(b) Weighted average cost of capital.}
+Let \(D\) and \(E\) be the target market values of debt and equity, \(r_D\) and \(r_E\) their required returns and \(T_c\) the corporate tax rate. Apply the interest tax benefit to the debt component only:
+\[
+\begin{aligned}
+ r_{\mathrm{WACC}}&=\frac{D}{D+E}(1-T_c)r_D+\frac{E}{D+E}r_E\\
+ &=0.4(1-0.35)(0.07)+0.6(0.1363)\simeq 10\%.
+\end{aligned}
+\]
+\Needspace{6\baselineskip}
+\paragraph{(c) Net present value.}
+Interest is reflected in the discount rate, so do not deduct it from the operating cash flows as well. At the supplied rounded WACC, in \$ millions,
+\[
+ \mathrm{NPV}=-10.325-\frac{0.325}{1.1}+\frac{5.7167}{1.1^2}
+             +\frac{5.6777}{1.1^3}+\frac{5.9621}{1.1^4}\simeq 2.442.
+\]
+The positive NPV favours building the plant.
+\sourcecite{\detokenize{sources/exams/CFCM-Ex-Exam-2-Solutions-2026-27.pdf}}{p. 5, Q3(b)--(c)}
+
+\Needspace{6\baselineskip}
+\paragraph{Independent corrections and precision check.}
+The key's second date, ``12/32/X1'', means 31/12/X1. The paper assigns (b) 4 marks, not the key's 5 points. The inputs give \(r_{\mathrm{WACC}}=0.09998=9.998\%\) exactly. Using unrounded operating cash flows gives \$2.442673 million at 9.998\%, against \$2.441977 million at 10\%. The investment decision is unchanged.
+\sourcecite{\detokenize{sources/exams/CFCM-Ex-Exam-2-2026-27.pdf}}{p. 2, Q3}\sourcecite{\detokenize{sources/exams/CFCM-Ex-Exam-2-Solutions-2026-27.pdf}}{p. 5, Q3}
+
+\Needspace{6\baselineskip}
+\subsection{Question 4: The capital market line, the market portfolio and arbitrage}
+\textbf{(20 marks)}
+
+(Parts (a), (b) and (c) are separate so you cannot use information from one in any other.)
+
+\textbf{(a) (6 marks)} Suppose the capital asset pricing model holds. The market portfolio has an expected return of 15 percent and a standard deviation of 20 percent. The risk free rate is 5 percent.
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{(3 marks)} How would you construct a portfolio on the capital market line (i.e. consisting of the market portfolio and the risk free asset) with a standard deviation of 65 percent?
+\item \textbf{(3 marks)} What is the expected return on this portfolio?
+\end{enumerate}
+
+\textbf{(b) (6 marks)} Suppose there are only two risky firms in an economy. The total value of the shares of firm A is \$5 billion and the total value of the shares of firm B is \$7 billion. For firm A the standard deviation of the returns on its shares is 20 percent and the expected return is 12 percent. For firm B the standard deviation is 30 percent and the expected return is 16 percent. There is also a risk free asset with a rate of return of 5 percent and total value of \$5 billion. The assumptions of the CAPM are satisfied. What is the expected return on a portfolio consisting of 50 percent in the risk free asset and fifty percent in the market portfolio?
+
+\textbf{(c) (8 marks)} Suppose the assumptions of the CAPM are satisfied. You have discovered three well-diversified portfolios with no unique risk. They have the following characteristics.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Portfolio & Expected Return & Beta\\
+\midrule
+A & 6\% & 0\\
+B & 14\% & 0.8\\
+C & 22\% & 1.2\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{(2 marks)} Can these three investments lie on the security market line?
+\item \textbf{(4 marks)} Give a zero-investment, zero-risk portfolio with positive expected return that has either \(+\$1\) or \(-\$1\) invested in portfolio A.
+\item \textbf{(2 marks)} What is the expected payoff on this portfolio?
+\end{enumerate}
+\sourcecite{\detokenize{sources/exams/CFCM-Ex-Exam-2-2026-27.pdf}}{p. 3, Q4}
+
+\Needspace{6\baselineskip}
+\subsubsection{Supplied worked solution: Question 4}
+\paragraph{(a)(i) Portfolio construction.}
+Let \(\pi\) be the fraction of initial wealth invested in the market. The risk-free position adds no variance. On the upward-sloping capital market line, \(\pi\geq 0\), so
+\[
+ \sigma_p=\pi\sigma_M,\qquad 0.65=\pi(0.20),\qquad \pi=3.25.
+\]
+Borrow \(2.25\) times initial wealth at the risk-free rate and invest the proceeds together with all initial wealth in the market. The risk-free weight is \(1-3.25=-2.25\).
+
+\Needspace{6\baselineskip}
+\paragraph{(a)(ii) Expected return.}
+The market has beta one and risk-free borrowing has beta zero, so \(\beta_p=\pi\). The expected return is
+\[
+ \mathrm{E}[r_p]=0.05+3.25(0.15-0.05)=0.375=\mathbf{37.5\%}.
+\]
+\sourcecite{\detokenize{sources/exams/CFCM-Ex-Exam-2-Solutions-2026-27.pdf}}{p. 6, Q4(a)}
+
+\Needspace{6\baselineskip}
+\paragraph{(b) Value-weight the risky assets first.}
+The risky market portfolio contains \$12 billion of shares. The \$5 billion risk-free asset is held separately. The weights are \(w_A=5/12\simeq0.4167\) and \(w_B=7/12\simeq0.5833\). Standard deviations do not determine these weights.
+\[
+\begin{aligned}
+ \mathrm{E}[r_M]&=\frac{5}{12}(0.12)+\frac{7}{12}(0.16)\simeq0.1433,\\
+ \mathrm{E}[r_p]&=0.5\,\mathrm{E}[r_M]+0.5(0.05)\simeq0.0967=\mathbf{9.67\%}.
+\end{aligned}
+\]
+\sourcecite{\detokenize{sources/exams/CFCM-Ex-Exam-2-Solutions-2026-27.pdf}}{p. 6, Q4(b)}
+
+\Needspace{6\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\textbf{(c)(i) Security market line.}\par
+\centering
+\includegraphics[width=.28\linewidth]{figures/23a6cbacd05effe7bfbf79e263d3b47e1d4fa0aed6134019f2b9617c607f08f6.png}\par
+\small\textbf{Expected return against beta.} A, B and C would have to lie on a single straight line. The intercept here is A's 6 percent, not the rate in the other parts.
+\sourcecite{\detokenize{sources/exams/CFCM-Ex-Exam-2-Solutions-2026-27.pdf}}{p. 7, Q4(c)(i) diagram}
+\end{minipage}
+
+The risk premium per unit of beta differs between the two pairs:
+\[
+ \text{Slope of AB}=\frac{0.14-0.06}{0.8-0}=0.10,\qquad
+ \text{Slope of AC}=\frac{0.22-0.06}{1.2-0}\simeq0.1333.
+\]
+\textbf{No.} A mix of A and C earns more than B at the same beta.
+
+\Needspace{6\baselineskip}
+\paragraph{(c)(ii) Zero investment and zero risk.}
+Let \(\pi_A,\pi_B,\pi_C\) denote signed dollar positions. With no unique risk, cancelling the exposure to the market cancels all risk. The two restrictions are
+\[
+ \underbrace{\pi_A\beta_A+\pi_B\beta_B+\pi_C\beta_C=0}_{\text{zero market exposure}},\qquad
+ \underbrace{\pi_A+\pi_B+\pi_C=0}_{\text{zero initial investment}}.
+\]
+Take \(\pi_A=1\). Then \(\pi_B=-(1+\pi_C)\). Substituting into the first restriction gives
+\[
+ -0.8(1+\pi_C)+1.2\pi_C=0
+ \quad\Rightarrow\quad \pi_C=\frac{0.8}{0.4}=2,\qquad \pi_B=-3.
+\]
+Short \$3 of B to buy \$1 of A and \$2 of C. The short sale pays for the entire long position, and the two sides have equal market exposure.
+
+\Needspace{6\baselineskip}
+\paragraph{(c)(iii) Expected payoff.}
+The initial principals cancel, so the expected net payoff is
+\[
+ 1(0.06)-3(0.14)+2(0.22)=\mathbf{\$0.08}>0.
+\]
+\sourcecite{\detokenize{sources/exams/CFCM-Ex-Exam-2-Solutions-2026-27.pdf}}{p. 7, Q4(c)(i)--(iii)}
+
+\Needspace{6\baselineskip}
+\paragraph{Independent clarification.}
+The key's (a)(iii) answers (a)(ii). In (c) the key denotes the result by an expected return of \(0.08\). It is \emph{eight cents}, not an 8 percent return on capital: a percentage return on the zero net investment is undefined. The arbitrage contradicts CAPM equilibrium.
+\sourcecite{\detokenize{sources/exams/CFCM-Ex-Exam-2-2026-27.pdf}}{p. 3, Q4}\sourcecite{\detokenize{sources/exams/CFCM-Ex-Exam-2-Solutions-2026-27.pdf}}{pp. 6--7, Q4}
+
+\Needspace{6\baselineskip}
+\subsection{Question 5: Dividend tax clienteles, prices and shareholdings}
+\textbf{(20 marks)} Consider an economy with three types of investors. There are individuals who are taxed at high rates on dividend income and low effective rates on capital gains, corporations that pay a high effective tax rate on capital gains and a low rate on dividends and institutions that pay no taxes on dividends or capital gains. There are three types of stock in this economy and the before-tax payouts on each are as follows.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+& Low payout & Medium payout & High payout\\
+\midrule
+\multicolumn{4}{@{}l}{Before-tax payoffs per period are:}\\
+Dividends & \$5 & \$5 & \$30\\
+Capital Gains & \$15 & \$5 & \$0\\
+\bottomrule
+\end{tabular}
+\end{center}
+These payoffs are expected to persist in perpetuity. The tax rates of the three types of investors for dividends and capital gains are as shown below.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+& Individuals & Corporations & Institutions\\
+\midrule
+\multicolumn{4}{@{}l}{Tax rate on:}\\
+Dividends & 50\% & 5\% & 0\%\\
+Capital Gains & 15\% & 35\% & 0\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+There is \$100 billion of the low payout stock, \$50 billion of the medium payout stock, and \$120 billion of the high payout stock. The total holdings of stock of individuals is \$80 billion and the total holdings of stock by corporations is \$10 billion. The remainder is held by the institutions. All three groups are risk neutral and choose the stocks they invest in to maximize their after-tax income.
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{(2 marks)} Which is the marginal group in this economy that determines the prices of the stocks?
+\item \textbf{(6 marks)} Suppose the after-tax opportunity cost of capital for this marginal group is 12 percent what are the prices of the low, medium and high payout stocks?
+\item \textbf{(6 marks)} Give a table showing the after-tax payoffs (i.e. including after-tax dividends and after-tax capital gains) \textbf{as a percentage of price} of the three types of stock for the three groups.
+\item \textbf{(6 marks)} Give a table showing the dollar amounts of low, medium and high payout stock held by each of the three groups.
+\end{enumerate}
+\sourcecite{\detokenize{sources/exams/CFCM-Ex-Exam-2-2026-27.pdf}}{p. 4, Q5}
+
+\Needspace{6\baselineskip}
+\subsubsection{Supplied worked solution: Question 5}
+\paragraph{(a) Marginal investors.}
+\textbf{Institutions} determine the prices. Individuals prefer capital gains to dividends, whereas corporations prefer dividends. Each can invest its entire holding in its preferred stock without absorbing the whole supply. Institutions hold the balance, \(100+50+120-80-10=180\) billion dollars. Since they hold all three stocks, their after-tax returns must be equal. The allocations in (d) verify this pricing assumption.
+
+\Needspace{6\baselineskip}
+\paragraph{(b) Prices.}
+Institutions pay no tax, so each price equals the full per-period payoff divided by 12 percent. For low, medium and high payout stocks respectively,
+\[
+ P_L=\frac{5+15}{0.12}\simeq\$166.67,\qquad
+ P_M=\frac{5+5}{0.12}\simeq\$83.33,\qquad
+ P_H=\frac{30+0}{0.12}=\$250.
+\]
+\sourcecite{\detokenize{sources/exams/CFCM-Ex-Exam-2-Solutions-2026-27.pdf}}{p. 8, Q5(a)--(b)}
+
+\Needspace{6\baselineskip}
+\paragraph{(c) After-tax payoffs as percentages of price.}
+For a stock paying a dividend \(D\) and capital gain \(G\), apply the investor's two tax rates \(t_D\) and \(t_G\) separately and then divide by the stock price \(P\):
+\[
+ r_{\mathrm{after\ tax}}=\frac{(1-t_D)D+(1-t_G)G}{P}.
+\]
+For example, an individual keeps \(0.50(5)+0.85(15)=\$15.25\) on the low payout stock. The return is \(15.25/P_L=9.15\%\). The corresponding calculations for all nine combinations are:
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& Low & Medium & High\\
+\midrule
+Individuals & \(\dfrac{0.50(5)+0.85(15)}{P_L}\) & \(\dfrac{0.50(5)+0.85(5)}{P_M}\) & \(\dfrac{0.50(30)}{P_H}\)\\[4pt]
+& \textbf{9.15\%} & 8.10\% & 6.00\%\\[4pt]
+Corporations & \(\dfrac{0.95(5)+0.65(15)}{P_L}\) & \(\dfrac{0.95(5)+0.65(5)}{P_M}\) & \(\dfrac{0.95(30)}{P_H}\)\\[4pt]
+& 8.70\% & 9.60\% & \textbf{11.40\%}\\[4pt]
+Institutions & \(20/P_L=12\%\) & \(10/P_M=12\%\) & \(30/P_H=12\%\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sourcecite{\detokenize{sources/exams/CFCM-Ex-Exam-2-Solutions-2026-27.pdf}}{p. 8, Q5(c)}
+
+\Needspace{6\baselineskip}
+\paragraph{(d) Equilibrium holdings.}
+Individuals put their \$80 billion in the low payout stock, which gives them the highest after-tax return. Corporations put their \$10 billion in the high payout stock. Institutions are indifferent and hold the residual in each column.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Holdings (\$ billions) & Low & Medium & High & Total\\
+\midrule
+Individuals & 80 & 0 & 0 & 80\\
+Corporations & 0 & 0 & 10 & 10\\
+Institutions & \(100-80=20\) & 50 & \(120-10=110\) & 180\\
+\midrule
+Total & 100 & 50 & 120 & 270\\
+\bottomrule
+\end{tabular}
+\end{center}
+The columns exhaust the supplies and each row matches the group's available funds. Institutions hold a positive amount of every stock, as required in (a).
+\sourcecite{\detokenize{sources/exams/CFCM-Ex-Exam-2-Solutions-2026-27.pdf}}{p. 8, Q5(d)}
+\end{document}

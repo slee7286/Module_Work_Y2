@@ -1,0 +1,124 @@
+\subsection{The five questions: what to practise together}
+The examination is closed book, with the supplied formula sheet, and lasts two hours. Answer all five questions. The distribution below groups the taught sections, not necessarily the running order or mark allocation of a particular paper. \sourcecite{\detokenize{sources/exams/EFDS-CF-and CM-Exam-Structure-Dec26.pdf}}{p. 1}
+\begin{center}\small\begin{tabular}{@{}p{.19\linewidth}p{.43\linewidth}p{.29\linewidth}@{}}\toprule
+Questions & Sections and decisions & BMAE chapters\\\midrule
+One & S1, S4: wealth, investment criteria and mutually exclusive choices & 1, 5\\[3pt]
+One & S2, S3: rates, dated cash flows, bonds and shares & 2, 3, 4\\[3pt]
+One & S5, S12, S13: project cash flow, financing and company valuation & 6, 18\\[3pt]
+Two & S6--S11, S14: portfolios, risk pricing, efficiency, issuance, payout, leverage and derivatives & 7, 8, 12--17, 21, 22\\\bottomrule
+\end{tabular}\end{center}
+\begin{itemize}
+\item \textbf{Official preparation advice.} Start with the economic ideas, then the lecture notes and reading. Redo problem sets and practise fresh problems. Attempt the four examples and the review paper, at least two under the full two-hour closed-book conditions with just the supplied formula sheet. The explanations below go beyond that sheet. \sourcecite{\detokenize{sources/exams/EFDS-CF-and CM-Exam-Structure-Dec26.pdf}}{p. 1}
+\item \textbf{Suggested timing, not a rule.} On a 100-mark paper use 110 minutes for answers and ten to check signs, units and unanswered parts. That is 22 minutes for 20 marks. Write any necessary assumption at the step where it changes the answer.
+\item \textbf{After marking.} Classify each error as cash-flow selection, timing, risk, financing, tax or numerical execution. A correct formula applied to the wrong claim is a valuation error. For example, discounting free cash flow to the whole firm at the cost of equity penalises debt-financed assets for equity risk.
+\end{itemize}
+
+\Needspace{10\baselineskip}
+\subsection{Time value: price a dated claim before using a shortcut}
+Let $C_t$ denote the signed cash flow at date $t$ and $r_t$ the annualised spot rate to that date. Put $C_0$ outside the discounting sum. At a flat effective rate $r$, with $n$ whole payment intervals,
+\[
+ PV=\sum_{t=1}^{n}\frac{C_t}{(1+r_t)^t},\quad DF(n,r)=(1+r)^{-n},\quad FV(n,r)=(1+r)^n,
+ \qquad AF(n,r)=\frac{1-DF(n,r)}r.
+\]
+For first payment $C$ one period from now and constant growth $g$, the shortcut prices are
+\[
+ \begin{array}{c|cc}
+ &\text{level}&\text{growing}\\ \hline
+ n\text{ payments}&C\,AF(n,r)&\displaystyle\frac{C}{r-g}\left[1-\left(\frac{1+g}{1+r}\right)^n\right]\\[7pt]
+ \text{perpetual}&C/r& C/(r-g)
+ \end{array}
+\]
+The level perpetuity needs $r>0$ and the usual growing perpetuity requires $r>g$ with $g>-1$. For a finite stream $g$ may exceed $r$; at $r=g$ use $nC/(1+r)$. At $r=0$ the level annuity factor is $n$. Price a delayed stream one period before its first payment, then discount that price to today. \sourcecite{\detokenize{sources/exams/CF-CM-2026-27-Exam-Formula-Sheet.pdf}}{p. 1}
+
+\paragraph{Rate conversions.} For nominal annual rate $j$ compounded $q$ times per year, $C_t=PV(1+j/q)^{qt}$. For continuous rate $r_c$, $PV=C_te^{-r_ct}$, $r_c=\ln(1+r)$ and $r=e^{r_c}-1$. No-arbitrage implies
+\[
+ 1+r_{1,2}=\frac{(1+r_2)^2}{1+r_1},\qquad
+ 1+f_{a,b}=\left(\frac{(1+r_b)^b}{(1+r_a)^a}\right)^{1/(b-a)},\quad b>a.
+\]
+The second expression is an \emph{annual} forward growth factor. Raising it to $b-a$ gives the gross return over the entire forward interval. \sourcecite{\detokenize{sources/exams/CF-CM-2026-27-Exam-Formula-Sheet.pdf}}{p. 1}\sourcecite{\detokenize{sources/exams/CFCM-Review-Session-Exam-2026-27.pdf}}{p. 2, Q2}
+
+\paragraph{Stock price.} If the discounted resale term tends to zero and the required return is constant, $P_0=\sum_{t\ge1}DIV_t/(1+r)^t$. For constant growth, $P_0=DIV_1/(r-g)$, $r>g$. Add $DIV_0$ if the buyer also receives a dividend immediately. A terminal price at date $n$ uses $DIV_{n+1}$, not $DIV_n$. \sourcecite{\detokenize{sources/exams/CF-CM-2026-27-Exam-Formula-Sheet.pdf}}{p. 2}
+
+\subsection{Investment rules, price levels and state probabilities}
+\begin{itemize}
+\item \textbf{IRR} solves $0=C_0+\sum_{t=1}^n C_t/(1+IRR)^t$. For mutually exclusive projects compare NPVs; a crossover is an IRR of the difference. Test both sides of any root and include the option to do nothing.
+\item \textbf{Profitability index} here means $NPV/I_0$ for initial investment $I_0>0$, not the ratio of gross benefit to cost. \textbf{Payback} is the first period by which cumulative undiscounted inflows recover the initial investment. It ignores the remaining tail.
+\item \textbf{Inflation} $i$: $r_{\rm real}=(1+r_{\rm nom})/(1+i)-1$, $C_t^{\rm nom}=C_t^{\rm real}(1+i)^t$, and $C_t^{\rm real}=C_t^{\rm nom}/(1+i)^t$. Convert each item from its own base date. A nominal receipt already specified for year 2 needs no further inflation to reach year 2.
+\end{itemize}
+\sourcecite{\detokenize{sources/exams/CF-CM-2026-27-Exam-Formula-Sheet.pdf}}{p. 2}
+For states $j=1,\dots,n$ with $p_j\ge0$ and $\sum_jp_j=1$, define $\mu_X=E[X]$:
+\begin{align*}
+ \mu_X&=\sum_jp_jx_j,& E[f(X)]&=\sum_jp_jf(x_j),\\
+ E[aX]&=aE[X],&E[X+Y]&=E[X]+E[Y],\\
+ \sigma_X^2&=E[(X-\mu_X)^2]=\sum_jp_j(x_j-\mu_X)^2,&\sigma_X&=\sqrt{\operatorname{Var}X},\\
+ \sigma_{XY}&=\sum_jp_j(x_j-\mu_X)(y_j-\mu_Y),&\rho_{XY}&=\frac{\sigma_{XY}}{\sigma_X\sigma_Y}.
+\end{align*}
+Here $a$ is constant. Linearity of expectation needs no independence. For non-linear payoffs, compute the payoff in each state \emph{before} averaging. \sourcecite{\detokenize{sources/exams/CF-CM-2026-27-Exam-Formula-Sheet.pdf}}{pp. 2--3}
+
+\Needspace{10\baselineskip}
+\subsection{Portfolios, beta and certainty equivalents}
+For weights $w,1-w$ in assets $A,B$ with returns $R_A,R_B$,
+\begin{align*}
+ E[R_p]&=wE[R_A]+(1-w)E[R_B],\\
+ \sigma_p^2&=w^2\sigma_A^2+(1-w)^2\sigma_B^2+2w(1-w)\rho_{AB}\sigma_A\sigma_B.
+\end{align*}
+For $N$ assets with $\sum_i w_i=1$ and market return $R_M$,
+\begin{align*}
+ E[R_p]&=\sum_iw_iE[R_i],& \sigma_p^2&=\sum_iw_i^2\sigma_i^2+2\sum_{i<j}w_iw_j\sigma_{ij},\\
+ \beta_i&=\frac{\operatorname{Cov}(R_i,R_M)}{\operatorname{Var}(R_M)},&\beta_p&=\sum_iw_i\beta_i.
+\end{align*}
+\begin{itemize}
+\item \textbf{Capital market line.} With weight $x$ in the market and $1-x$ in the risk-free asset, $\beta_p=x$ and $\sigma_p=|x|\sigma_M$. On the usual efficient branch $x\geq0$. More generally, when residual risk is negligible, $\sigma_p\simeq|\beta_p|\sigma_M$. The sheet's positive-beta version does not assign negative volatility to a hedge.
+\item \textbf{Security market line.} CAPM gives $r_i=r_f+\beta_i(E[R_M]-r_f)$. The price of risk is per unit of market beta, not per unit of total standard deviation. \sourcecite{\detokenize{sources/exams/CF-CM-2026-27-Exam-Formula-Sheet.pdf}}{p. 3}
+\item \textbf{Certainty equivalent.} For expected cash flow $C_t$ with appropriate constant risk-adjusted rate $r$, set $CEQ_t=a_tC_t$ with $a_t=[(1+r_f)/(1+r)]^t$. Then $PV=CEQ_t/(1+r_f)^t=C_t/(1+r)^t$. Correct the amount or the rate, not both. \sourcecite{\detokenize{sources/exams/CF-CM-2026-27-Exam-Formula-Sheet.pdf}}{p. 4}
+\end{itemize}
+
+\subsection{Rights, leverage and the appropriate discount rate}
+\paragraph{Rights.} Share price equals equity value divided by shares outstanding. With $n$ existing shares at $P_0$ and $m$ new shares at subscription price $K$, the theoretical ex-rights price is $(nP_0+mK)/(n+m)$ if the cash raised adds its face amount and nothing else changes. The right attached to one old share is worth $P_0-P_{\rm ex}$; the rights needed for a whole new share are together worth $P_{\rm ex}-K$. \sourcecite{\detokenize{sources/exams/CF-CM-2026-27-Exam-Formula-Sheet.pdf}}{p. 4}
+
+\paragraph{Capital structure.} Let $D,E$ be market values, $L=D/E$ and $T_c$ the marginal corporate tax rate. In perfect capital markets with no taxes, changing the debt split does not change firm value (MM I). Equity becomes riskier (MM II):
+\[
+ r_E=r_A+L(r_A-r_D),\qquad \beta_E=\beta_A+L(\beta_A-\beta_D).
+\]
+With taxes and costly distress, $V_L=V_U+PV(\text{tax shields})-PV(\text{distress costs})$ when these are the only financing effects. The after-tax financing rate is
+\[
+ r_{\rm WACC}=\frac{D}{D+E}(1-T_c)r_D+\frac{E}{D+E}r_E.
+\]
+Use it for unlevered operating cash flows with matching risk and target leverage; do not also add the shield separately. \sourcecite{\detokenize{sources/exams/CF-CM-2026-27-Exam-Formula-Sheet.pdf}}{p. 4}
+
+\paragraph{Unlevering a comparable.} The two versions of the asset beta are
+\begin{align*}
+ \text{No tax: }\beta_A&=\frac{E\beta_E+D\beta_D}{E+D}=\frac{\beta_E+L\beta_D}{1+L},\\
+ \text{Tax adjustment: }\beta_A&=\frac{E\beta_E+(1-T_c)D\beta_D}{E+(1-T_c)D}=\frac{\beta_E+(1-T_c)L\beta_D}{1+(1-T_c)L}.
+\end{align*}
+The latter uses the sheet's tax-shield convention. Unlever with the comparable's capital structure and relever with the target's, using a consistent convention. A riskless debt assumption sets $\beta_D=0$, not $r_D=0$. \sourcecite{\detokenize{sources/exams/CF-CM-2026-27-Exam-Formula-Sheet.pdf}}{p. 5}
+
+\subsection{Option prices: check the direction of the hedge}
+Write $P$ for the stock price now, $U,D$ for its up and down \emph{prices} next period and $C_U,C_D$ for the corresponding call payoffs. Long one share and short $m$ calls. Matching the two payoffs gives $U-mC_U=D-mC_D$ and hence
+\[
+ m=\frac{U-D}{C_U-C_D},\qquad C=\frac{1}{m}\left[P-\frac{D-mC_D}{1+r_f}\right].
+\]
+This $m$ is calls sold per share; $1/m$ is shares per call. If $C_U=C_D$ simply discount the certain payoff. For European options with the same strike $K$ and expiry on a non-dividend-paying stock,
+\[
+ \text{Put}=C-[P-PV(K)],\qquad PV(K)=K/(1+r_f)^t\quad\text{or}\quad Ke^{-r_ct}.
+\]
+The share plus put and the call plus a safe claim to $K$ both pay $\max(S_t,K)$. This is why parity works. Interim dividends or early exercise require a fresh comparison. \sourcecite{\detokenize{sources/exams/CF-CM-2026-27-Exam-Formula-Sheet.pdf}}{p. 5}
+
+\Needspace{9\baselineskip}
+\subsection{Review discussion: when does a hedge add value?}
+\begin{itemize}
+\item \textbf{Pricing first.} A forward is linear in the underlying; a call has a kink at the strike. The long call pays $(S_T-K)^+$, the long put $(K-S_T)^+$, where $x^+=\max(x,0)$. Profit at expiry also subtracts the accumulated premium. The put is insurance against low states. \sourcecite{\detokenize{sources/lectures/2026-12-10_15/MS Corporate Finance and Capital Markets SHER-03-324 2026-12-10_Captions_English (United Kingdom).txt}}{lines 36--94}\sourcecite{\detokenize{sources/lectures/2026-12-10_15/MS Corporate Finance and Capital Markets SHER-03-324 2026-12-11_Captions_English (United Kingdom).txt}}{lines 76--136}
+\item \textbf{Spanning versus pricing.} If the matrix of traded payoffs has full row rank, every state payoff can be replicated. A square full-rank system gives unique holdings. With redundant assets, holdings need not be unique but the law of one price still fixes the cost. A regression analogy works only if the residual is zero in every state. \sourcecite{\detokenize{sources/lectures/2026-12-10_15/MS Corporate Finance and Capital Markets SHER-03-324 2026-12-10_Captions_English (United Kingdom).txt}}{lines 150--278}\sourcecite{\detokenize{sources/lectures/2026-12-10_15/MS Corporate Finance and Capital Markets SHER-03-324 2026-12-11_Captions_English (United Kingdom).txt}}{lines 148--170, 236--300}
+\item \textbf{Exercise.} Work backwards. A European option continues until expiry. At each eligible American exercise date take the larger of intrinsic and continuation value. The American value is at least, not necessarily strictly above, the European one. European parity generally becomes bounds. \sourcecite{\detokenize{sources/lectures/2026-12-10_15/MS Corporate Finance and Capital Markets SHER-03-324 2026-12-10_Captions_English (United Kingdom).txt}}{lines 82--146}\sourcecite{\detokenize{sources/lectures/2026-12-10_15/MS Corporate Finance and Capital Markets SHER-03-324 2026-12-11_Captions_English (United Kingdom).txt}}{lines 172--230, 580--592}
+\item \textbf{Extension: finer trees.} In the Cox--Ross--Rubinstein construction with horizon $T$, $n$ steps and $h=T/n$, take $u=e^{\sigma\sqrt h}$, $d=1/u$, $q=(e^{r_ch}-d)/(u-d)$ for a non-dividend payer. Under the usual diffusion assumptions the scaled sum of independent log moves approaches a normal law. The European price approaches the Black--Scholes value, not necessarily monotonically: the strike can sit differently between adjacent terminal nodes. In the illustration prices fluctuated around 10.45 with errors roughly proportional to $1/n$. This is intuition for convergence, not a universal error guarantee. \sourcecite{\detokenize{sources/lectures/2026-12-10_15/MS Corporate Finance and Capital Markets SHER-03-324 2026-12-10_Captions_English (United Kingdom).txt}}{lines 96--120}\sourcecite{\detokenize{sources/lectures/2026-12-10_15/MS Corporate Finance and Capital Markets SHER-03-324 2026-12-11_Captions_English (United Kingdom).txt}}{lines 136--146, 188--232}
+\end{itemize}
+
+\paragraph{Corporate use.} A fair hedge has zero initial NPV in a frictionless market. Removing volatility alone is not a shareholder gain. Ask which states are costly and whether the cash delivered there avoids a loss. \sourcecite{\detokenize{sources/lectures/2026-12-10_15/MS Corporate Finance and Capital Markets SHER-03-324 2026-12-10_Captions_English (United Kingdom).txt}}{lines 280--346}
+\begin{enumerate}
+\item \textbf{Costly external finance.} A cash shortfall may force an issue at unfavourable terms or the loss of a positive-NPV investment. Internal funds, then relatively information-insensitive debt, then equity are the pecking-order benchmark. Hedge the funding gap, not necessarily all revenue.
+\item \textbf{Distress.} A hedge that delivers cash near default may avoid disruption. Compare the fall in expected deadweight costs with hedging costs rather than treating every transfer to creditors as a social gain.
+\item \textbf{Managerial exposure.} Managers may have undiversified employment or wealth at stake. A preference for hedging may explain observed use without establishing that it maximises shareholder value.
+\end{enumerate}
+\paragraph{Interpreting evidence.} Distinguish the desire to hedge from the capacity to post collateral or pay a premium. Large firms may hedge more even if small firms need protection more. In the airline example, firms hedged about one third of next year's fuel use on average, and less when net worth was low. A useful empirical test relates hedging intensity to separate proxies for funding costs, distress and managerial exposure. Check size and liquidity as alternative explanations; a correlation does not isolate the causal channel. \sourcecite{\detokenize{sources/lectures/2026-12-10_15/MS Corporate Finance and Capital Markets SHER-03-324 2026-12-10_Captions_English (United Kingdom).txt}}{lines 334--414, 444--468}
+
+\addtocontents{toc}{\protect\studygroup{Practice papers}}

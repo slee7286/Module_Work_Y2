@@ -1,0 +1,264 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\usepackage{multirow,tikz}
+
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\allowdisplaybreaks[1]
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\definecolor{deep}{HTML}{153249}
+\definecolor{sea}{HTML}{006965}
+\hypersetup{bookmarksdepth=3,bookmarksopen=true,bookmarksopenlevel=1,linktoc=all,pdfauthor={BUSI50004 study notes},pdftitle={Corporate Finance and Capital Markets}}
+\setcounter{tocdepth}{1}
+\setlength{\parskip}{3pt plus 0.5pt minus 1pt}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4.4pt}
+\raggedbottom
+\widowpenalty=6000\clubpenalty=6000
+\makeatletter
+\renewcommand\section{\clearpage\@startsection{section}{1}{\z@}{-2.0ex}{1.7ex}{\normalfont\Large\sffamily\bfseries\color{deep}\raggedright}}
+\renewcommand\subsection{\Needspace{6\baselineskip}\@startsection{subsection}{2}{\z@}{-2.3ex plus -.6ex minus -.2ex}{.8ex}{\normalfont\large\bfseries\color{sea}\raggedright}}
+\renewcommand\subsubsection{\Needspace{5\baselineskip}\@startsection{subsubsection}{3}{\z@}{-2ex plus -.6ex minus -.2ex}{.55ex}{\normalfont\normalsize\bfseries\color{deep}\raggedright}}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{deep}Corporate Finance and Capital Markets}
+\fancyhead[R]{\small\sffamily\color{sea}BUSI50004}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\fontsize{8.5}{10.2}\selectfont\textcolor{black!62}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\fontsize{8.5}{10.2}\selectfont\textcolor{black!62}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+\raggedright\sffamily
+{\large\color{sea}\bfseries BUSI50004\hfill 2026--27\par}
+\vspace{9pt}{\color{sea}\hrule height 1.1pt}
+\vspace{36mm}
+{\fontsize{33}{40}\selectfont\bfseries\color{deep}Corporate Finance\\and Capital Markets\par}
+\vspace{7mm}{\Large\color{sea}Complete study notes\par}\hypersetup{pdfsubject={The capital asset pricing model}}
+\vspace{12mm}{\large\rmfamily\color{deep}Theory and applications\enspace /\enspace Tutorials and problem sets\\[3pt]Formula guide\enspace /\enspace Worked examinations\enspace /\enspace Reading notes\par}
+\vfill
+{\color{sea}\hrule height .8pt}\vspace{7pt}
+{\small Corporate Finance and Capital Markets\par}
+{\footnotesize\rmfamily CITATION-FREE STUDY NOTES: content not independently fact-checked\par}
+\end{titlepage}
+\pagenumbering{roman}\begingroup\setlength{\parskip}{0pt}
+\tableofcontents\endgroup
+\clearpage
+\pagenumbering{arabic}
+\section{Section 7: The capital asset pricing model (29 October 2026)}
+
+\label{section:7}
+
+\Needspace{6\baselineskip}
+\subsection{From diversification to a common risky fund}
+\par\smallskip
+\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.39\linewidth]{figures/a05f1c2fb5420f0f79e579254c846eee6847380635d185632929027b3fcf3b3b.png}\par\small
+Portfolio mean (vertical) against standard deviation (horizontal) as correlation varies. \par
+\end{minipage}\par\smallskip
+
+For the two stocks with means 2.5 and 3.5 and common variance 1.25, let $\pi$ be the weight in A. With $0<\pi<1$,
+\[
+ \sigma_P^2=1.25[1-2\pi(1-\pi)(1-\rho)],\qquad
+ \frac{\partial\sigma_P^2}{\partial\rho}=2(1.25)\pi(1-\pi)>0.
+\]
+The endpoints stay fixed. At $\rho=-1$, the 25:75 mix has mean 3.25 and standard deviation 0.56; at $+1$ there is no reduction. With many stocks, look for the efficient boundary of all the mixtures rather than the best single stock.
+
+\begin{itemize}
+\item For a well-diversified portfolio positively correlated almost perfectly with the market $M$, $\sigma_P\simeq\sum_i\pi_i\beta_i\sigma_M$. Stock $i$ contributes through its weight and its market sensitivity. For the market itself the weights are relative market values and $\beta_M=1$. With a total market value of 10 trillion, companies worth 50 and 90 billion receive weights $50/10{,}000=0.5\%$ and $90/10{,}000=0.9\%$, respectively.
+\item Demand for necessities such as food, electricity or medicines is relatively stable: a low positive beta is plausible. Households can postpone replacing a car, so durable goods makers tend to have higher betas. A beta of 2 means a one percentage point market move is associated on average with a two percentage point move in the stock, not that each observation lies on the fitted line.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{A risk-free asset changes the investment opportunity set}
+With risky funds alone, the more risk-averse investor might choose X and another investor Y further up the same frontier. Prices would then depend on the distribution of preferences. Introduce a common rate $r_F$ at which investors can both lend and borrow.
+
+\textbf{Question.} Suppose we hold a portfolio with a proportion $\pi$ in the mutual fund X which has a mean return of $r_X$ and variance $\operatorname{Var} X$ and $1-\pi$ invested in the risk-free asset which has a mean return of $r_F$ and a variance of 0. The covariance of the risk-free asset and X is also 0 since $r_F-E[r_F]=0$. What are the mean and standard deviation of this portfolio? As we vary $\pi$ what do we trace out? Suppose $r_F=0.05$, $r_X=0.15$, and $\sigma_X=2$.
+
+\textbf{Supplied answer.} The safe payoff never deviates from its mean. Thus
+\[
+\begin{aligned}
+ r_P&=\pi r_X+(1-\pi)r_F=r_F+\pi(r_X-r_F),\\
+ \sigma_P^2&=\pi^2\sigma_X^2+(1-\pi)^2(0)+2\pi(1-\pi)(0)=\pi^2\sigma_X^2,\\
+ \sigma_P&=|\pi|\sigma_X=\pi\sigma_X\quad(\pi\geq0).
+\end{aligned}
+\]
+For a non-negative risky position, $r_P=r_F+[(r_X-r_F)/\sigma_X]\sigma_P$, a straight line. Retain the stated scale of 2 for standard deviation.
+\[
+\begin{array}{c|ccccc}
+ \pi&0&0.25&0.50&0.75&1\\\hline
+ r_P&0.05&0.075&0.10&0.125&0.15\\
+ \sigma_P&0&0.5&1&1.5&2
+\end{array}
+\]
+
+\par\smallskip
+\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.52\linewidth]{figures/7928d26ae38b24c6375c0605bd27dfc477567f75176e661fced45c7b160bde19.png}\par\small
+Lending and borrowing on the line through the tangency fund. \par
+\end{minipage}\par\smallskip
+
+\textbf{Question.} Is Person 1 better off investing in a combination of the risk-free asset and X? Can he do any better than this? What about Person 2, what is the best she can do?
+
+\textbf{Supplied answer.} In the illustration the line through X reaches a higher indifference curve than X alone. The line through Y improves on it. Rotate the line upwards until it is tangent to the risky frontier at M. This maximises the expected excess return per unit of standard deviation. Both investors choose this same risky fund. Their preferences determine where they stop along its line. This separation of fund choice from risk tolerance is the two-fund result.
+
+\Needspace{6\baselineskip}
+\paragraph{Why is risk so high when you borrow?}
+\textbf{Question.} Consider somebody who has \$100 wealth. Compare $\pi=1$ with $\pi=2$ for the cases where M doubles and halves.
+
+\textbf{Supplied answer.} The safe holding is $100(1-\pi)$ and the risky holding is $100\pi$. Negative safe holdings are loans. The payoff comparison ignores interest on the loan.
+\[
+\begin{array}{c|rrrrr}
+ \pi&0&0.5&1&1.5&2\\\hline
+ \text{Safe holding (\$)}&100&50&0&-50&-100\\
+ \text{M holding (\$)}&0&50&100&150&200
+\end{array}
+\]
+\begin{itemize}
+\item Unlevered: \$200 or \$50. At equal probabilities the mean is \$125.
+\item Borrow \$100: $400-100=300$ or $100-100=0$, averaging \$150. The range doubles from \$150 to \$300. A 50\% fall wipes out the investor's capital. With interest, subtract a further $100r_F$ from both levered outcomes.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsection{Market clearing and the two pricing lines}
+\textbf{Question.} Given that everybody owns the same risky mutual fund M, containing all the stocks in the market in the same ratios, what do you know about M? Why must the mutual fund that everybody holds have the same proportions as the market portfolio?
+
+\textbf{Supplied answer.} Let $q$ be the vector of shares per fund unit, $Q$ the fixed outstanding quantities and $n$ the total units demanded. Market clearing requires $nq=Q$, hence $q=Q/n$. Multiplying each component by its price and normalising gives weights $P_iQ_i/\sum_jP_jQ_j$. The tangency fund must replicate the market. We can now identify its return and volatility without observing each investor's utility function.
+
+\par\smallskip
+\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.46\linewidth]{figures/f835463bbdfb9cf083b52c7f4c66e8a18058521f7c83fa98a70ea8a8b38c1274.png}\hfill
+\includegraphics[width=.46\linewidth]{figures/8b3117607269b47db3bae4725256c66b6dbb3f3daa05f5327b03e93aa2f6c6a8.png}\par\small
+Capital market line (left) and security market line (right). \par
+\end{minipage}\par\smallskip
+
+\begin{itemize}
+\item \textbf{Capital market line (CML).} Efficient combinations of M and the safe asset, with non-negative market weight $\pi_P$, satisfy
+\[
+ r_P=r_F+\pi_P(r_M-r_F)=r_F+\frac{r_M-r_F}{\sigma_M}\sigma_P.
+\]
+The slope is compensation per unit of total volatility on this line. The safe asset has zero covariance with M. By beta additivity,
+$\beta_P=\pi_P(1)+(1-\pi_P)(0)=\pi_P$. Half in M gives half its risk premium; 90\% in M gives beta 0.9.
+\item \textbf{Security market line (SML).} In equilibrium every asset or portfolio $i$, including an undiversified stock, must offer
+\[
+ \boxed{r_i=r_F+\beta_i(r_M-r_F)}.
+\]
+The intercept is $r_F$ and the slope is the market premium. A stock can lie on the SML but below the CML because it carries unique risk.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{The same-beta comparison: IBM}
+Compare IBM, $\beta_{\mathrm{IBM}}=0.9$, with $P^*$ holding 90\% in M and 10\% in bills. Its benchmark return is $r_{P^*}=r_F+0.9(r_M-r_F)$.
+\begin{itemize}
+\item If $r_{\mathrm{IBM}}<r_{P^*}$, sell IBM and buy $P^*$. For unchanged expected dividend and resale price, a lower current price raises $(E[D_1+P_1]/P_0)-1$.
+\item If $r_{\mathrm{IBM}}>r_{P^*}$, buy IBM and sell $P^*$. Demand bids the price up and its expected return down. Neither adjustment has an incentive to continue once returns match.
+\end{itemize}
+A diversified investor can compare market exposure this way. Equal beta alone does \emph{not} make a long--short position in an individual share and its benchmark riskless: firm-specific surprises may remain. A strict arbitrage needs those risks absent or eliminated.
+
+\Needspace{6\baselineskip}
+\subsection{When is the CAPM a useful approximation?}
+\par\smallskip
+\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.53\linewidth]{figures/8196fed06de06e09901b5aca709554de263db228ff5d9b446c2f5c5f81081634.png}\par\small
+Different forecasts can give different tangency funds even at the same safe rate. \par
+\end{minipage}\par\smallskip
+
+\begin{enumerate}
+\item Investors prefer higher means and dislike standard deviation; these two moments suffice for their choices.
+\item Identical forecasts of means, variances and covariances imply the same risky frontier. Optimists and pessimists need not select the same fund.
+\item Unlimited borrowing and lending at one exogenous rate makes the entire straight line available. Without borrowing, an investor seeking more return may choose a different risky fund.
+\item Perfect divisibility, immediate liquidity, price-taking and no transaction costs give small and large investors the same opportunities.
+\item No taxes suffice, but the actual requirement here is a common after-tax opportunity set. Different tax treatment can change the ranking of assets.
+\end{enumerate}
+Large institutions may face fewer trading and financing restrictions than households. Similar opportunities still do not ensure identical forecasts.
+
+\Needspace{6\baselineskip}
+\subsubsection{Testing the predicted slope}
+\par\smallskip
+\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.74\linewidth]{figures/1f6c3abca9a59fc665a5189ea2c0c943b99ba84fae4d226d117d33f29f855098.png}\par\small
+Ten NYSE beta portfolios, 1931--2023. The vertical axis is a premium, so the predicted line passes through zero. \par
+\end{minipage}\par\smallskip
+
+Rank shares by beta at each year's start and group them into deciles. Plot average realised excess returns against portfolio betas. Returns generally rise with beta, but low-beta portfolios tend to sit above the prediction and high-beta portfolios below it: the fitted relationship is flatter.
+
+\par\smallskip
+\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.64\linewidth]{figures/e828e341522070365f99335de540260f4d957ef5ddc489881bc4bf6f221ce66f.png}\par\small
+The same comparison before and after 1965. \par
+\end{minipage}\par\smallskip
+
+The early relationship is closer to linear. In 1966--2023 the top two deciles are particularly disappointing. \textbf{Date distinction:} the earlier description ends in 2017; the figures extend to 2023. Small stocks also earned more than their betas alone would predict, despite the broad ordering of small stocks, large stocks, government bonds and bills. Ross's arbitrage pricing theory and the Fama--French three-factor model allow other sources of risk. The CAPM remains a simple benchmark for a project's opportunity cost, not an exact forecast.
+
+\Needspace{6\baselineskip}
+\subsection{Constructing arbitrage portfolios}
+An arbitrage requires no net investment, no possibility of loss and a gain in at least one possible state. A short seller borrows the security, sells it, compensates the owner for distributions and returns the security. The examples ignore fees, collateral requirements and trading costs.
+
+\Needspace{6\baselineskip}
+\paragraph{Example 1: a bond and a bank loan.}
+\textbf{Question.} Suppose that the borrowing and lending rate is 7\%. You discover a risk free one-year bond which costs \$1,000. At the end of the year it will pay a coupon of \$80 and principal of \$1,000. It therefore yields 8\%. How can you make money? Is the price likely to stay at \$1,000?
+
+\textbf{Supplied answer.} Borrow \$1,000 and buy the bond. Receive \$1,080 and repay \$1,070, net \$10. Buying raises the price to $1{,}080/1.07=\$1{,}009.35$. Immediate repricing lets the investor close out for $10/1.07=\$9.35$ today.
+
+\Needspace{6\baselineskip}
+\paragraph{Example 2: financing one bond by shorting another.}
+\textbf{Question.} Suppose there are two risk-free one-year bonds A and B that you discover. Bond A has a current price of \$1,000. At the end of the year it will pay a coupon of \$50 and principal of \$1,000. It therefore yields 5\%. Bond B also has a current price of \$1,000. At the end of the year it will pay a coupon of \$60 and principal of \$1,000. It therefore yields 6\%. How can you make money? Will this opportunity persist?
+
+\textbf{Supplied answer.} Short A and buy B with the proceeds. The principals cancel and the coupons leave $60-50=\$10$. If 6\% is the prevailing rate, A falls to $1{,}050/1.06=\$990.57$. Selling B and repurchasing A then releases $1{,}000-990.57=\$9.43$, the present value of the spread.
+
+\Needspace{6\baselineskip}
+\paragraph{Example 3: which side to short?}
+\textbf{Question.} Suppose bonds A and B are one-year bonds. Bond A yields 8.4\% and bond B yields 7.1\%. How can you make money?
+
+\textbf{Supplied answer.} For the assumed riskless bonds, short B and invest the proceeds in A. The gain is 1.3\% of the equal initial market values.
+
+\textbf{Question.} Suppose we are told that stock A has an expected return of 14\% and another stock B has an expected return of 20\%. Is there a risk free arbitrage opportunity here?
+
+\textbf{Supplied answer.} The returns alone cannot tell us. Check betas and any remaining unique risk.
+
+\Needspace{6\baselineskip}
+\paragraph{Example 4: different returns on the same line.}
+\textbf{Question.} Stock A: expected return 14\%, beta 0.8, unique risk none. Stock B: expected return 20\%, beta 2.0, unique risk none. $r_F=10\%$ and $r_M=15\%$. Does an arbitrage opportunity exist?
+
+\textbf{Supplied answer.} No. The required returns are $0.10+0.8(0.15-0.10)=0.14$ and $0.10+2(0.15-0.10)=0.20$. Both lie on the SML.
+
+\Needspace{6\baselineskip}
+\paragraph{Example 5: eliminating market risk.}
+\textbf{Question.} Stock A: expected return 15\%, beta 0.8, unique risk none. Stock B: expected return 18\%, beta 2.0, unique risk none. $r_F=10\%$ and $r_M=15\%$. Does an arbitrage opportunity exist?
+
+\textbf{Supplied answer.} Yes. A is above the SML and B below. Write $x_i$ for dollar positions, not fractions of a zero net investment. Short \$1 of B. Zero dollar exposure to M requires $0.8x_A-2=0$, hence $x_A=2.5$. Net investment is \$1.50; there is no unique risk. The sure earnings are $2.5(0.15)-0.18=\$0.195$, against $1.5(0.10)=\$0.15$ from bills. The difference is \$0.045.
+
+\Needspace{6\baselineskip}
+\paragraph{Example 5$'$: eliminating initial expenditure too.}
+\textbf{Question.} Stock A: expected return 15\%, beta 0.8. Stock B: expected return 18\%, beta 2.0. Risk Free: return 10\%, beta 0.0. None has unique risk. $r_M=15\%$. Does an arbitrage opportunity exist? Construct a zero-risk, zero-investment portfolio with a positive expected return.
+
+\textbf{Supplied answer.} Yes. Borrow the \$1.50 needed above. For positions $(x_A,x_B,x_F)=(2.5,-1,-1.5)$,
+\[
+\begin{aligned}
+ \text{Cost}&=2.5-1-1.5=0,\\
+ \text{Market exposure}&=2.5(0.8)-1(2)-1.5(0)=0,\\
+ \text{Certain profit}&=2.5(0.15)-0.18-1.5(0.10)=\$0.045.
+\end{aligned}
+\]
+With one common risk factor and no residual risk, three non-collinear return--beta points allow a trade satisfying both constraints; reverse its sign if needed. The third security need not be risk-free. With firm-specific shocks, one must first diversify those away. Trading pressure pushes prices back towards present values, the same logic used to value derivatives.
+\end{document}

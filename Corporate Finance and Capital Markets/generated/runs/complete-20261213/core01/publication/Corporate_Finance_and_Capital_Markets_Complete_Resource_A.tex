@@ -1,0 +1,122 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\usepackage{multirow,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\allowdisplaybreaks[1]
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\definecolor{deep}{HTML}{153249}
+\definecolor{sea}{HTML}{006965}
+\hypersetup{bookmarksdepth=3,bookmarksopen=true,bookmarksopenlevel=1,linktoc=all,pdfauthor={BUSI50004 study notes},pdftitle={Corporate Finance and Capital Markets}}
+\setcounter{tocdepth}{1}
+\setlength{\parskip}{3pt plus 0.5pt minus 1pt}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4.4pt}
+\raggedbottom
+\widowpenalty=6000\clubpenalty=6000
+\makeatletter
+\renewcommand\section{\clearpage\@startsection{section}{1}{\z@}{-2.0ex}{1.7ex}{\normalfont\Large\sffamily\bfseries\color{deep}\raggedright}}
+\renewcommand\subsection{\Needspace{6\baselineskip}\@startsection{subsection}{2}{\z@}{-2.3ex plus -.6ex minus -.2ex}{.8ex}{\normalfont\large\bfseries\color{sea}\raggedright}}
+\renewcommand\subsubsection{\Needspace{5\baselineskip}\@startsection{subsubsection}{3}{\z@}{-2ex plus -.6ex minus -.2ex}{.55ex}{\normalfont\normalsize\bfseries\color{deep}\raggedright}}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{deep}Corporate Finance and Capital Markets}
+\fancyhead[R]{\small\sffamily\color{sea}BUSI50004}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\fontsize{8.5}{10.2}\selectfont\textcolor{black!62}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\fontsize{8.5}{10.2}\selectfont\textcolor{black!62}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+\raggedright\sffamily
+{\large\color{sea}\bfseries BUSI50004\hfill 2026--27\par}
+\vspace{9pt}{\color{sea}\hrule height 1.1pt}
+\vspace{36mm}
+{\fontsize{33}{40}\selectfont\bfseries\color{deep}Corporate Finance\\and Capital Markets\par}
+\vspace{7mm}{\Large\color{sea}Complete study notes\par}\hypersetup{pdfsubject={Financial calculator}}
+\vspace{12mm}{\large\rmfamily\color{deep}Theory and applications\enspace /\enspace Tutorials and problem sets\\[3pt]Formula guide\enspace /\enspace Worked examinations\enspace /\enspace Reading notes\par}
+\vfill
+{\color{sea}\hrule height .8pt}\vspace{7pt}
+{\small Corporate Finance and Capital Markets\par}
+{\footnotesize\rmfamily CITATION-FREE STUDY NOTES: content not independently fact-checked\par}
+\end{titlepage}
+\pagenumbering{roman}\begingroup\setlength{\parskip}{0pt}
+\tableofcontents\endgroup
+\clearpage
+\pagenumbering{arabic}
+\section{Practical guide A: Financial calculator (2026--27)}
+
+\label{practical guide:A}
+
+\subsection{HP 17bII+: set the period before entering the rate}
+\begin{itemize}
+\item \textbf{Navigation.} Turn on with the clear key; the shifted off function switches off. \texttt{EXIT} goes back one level; \texttt{MAIN} returns to the main menu. \texttt{CLR} clears the calculator line. \texttt{CLR DATA} acts on the current menu or list: name anything worth keeping first. Clearing the display does not reset financial variables.
+\item \textbf{Display and mode.} Use \texttt{MODES} (shifted display key) to toggle the beeper off, choose algebraic or reverse Polish notation and set language via \texttt{INTL}. Select the decimal point or comma you expect. \texttt{DSP}, \texttt{FIX}, 4, \texttt{INPUT} displays four decimal places. Retain the internal result for the next step, particularly for a terminal value with a small $r-g$.
+\item \textbf{Time units.} For year-end annual payments, open \texttt{FIN}, \texttt{TVM}, \texttt{OTHER}, set \texttt{P/YR} to 1 rather than 12, select \texttt{END}, then exit back one level. \texttt{BEG} shifts each payment one period earlier. Recheck after any unrelated loan or lease calculation.
+\end{itemize}
+
+
+\paragraph{Three different rate inputs.} A formula containing $1+R$ uses $R=0.05$ for 5\%. A built-in cash-flow calculation takes \texttt{I\%} as 5 for 5\% \emph{per interval}. \texttt{TVM} uses a nominal annual percentage \texttt{I\%YR} with a payments-per-year setting. \texttt{N} counts payments, not necessarily years. For a 12\% nominal rate compounded monthly the effective annual rate is $1.01^{12}-1=12.6825\%$. If payments are quarterly, the equivalent quarterly rate is $1.01^3-1=3.0301\%$, not 3\%. Convert with the interest conversion menu, then match the payment frequency. 
+
+\subsection{Solver and equal payments}
+\begin{itemize}
+\item \textbf{Store an equation for practice.} Choose \texttt{SOLVE}, \texttt{NEW}; enter the variables, operators and parentheses, then \texttt{INPUT}. Select the equation and \texttt{CALC}, supply known values via their named keys and press the unknown key. Use \texttt{EDIT} to correct the expression. This is a practice method, not permission to store equations in an examination.
+\item \textbf{Worked example.} Store $DF=1/((1+R)^T)$ and $AF=(1/R)(1-1/((1+R)^T))$. At $R=.05$, $T=5$, $DF=0.7835$ and $AF=4.3295$. One unit in year five is worth less than one unit now; the five annual units are worth less than five. At $R=0$ use $AF=T$ instead of dividing by zero.
+\end{itemize}
+
+
+\paragraph{Bond example.} Find the price of a six-year bond, face value \$1,000, paying an annual 8\% coupon, at a 6\% yield. In annual end mode enter $N=6$, $I\%YR=6$, $PMT=80$, $FV=1{,}000$; solve for $PV$.
+\[
+ PV_{\rm entry}=-\left[80\frac{1-1.06^{-6}}{.06}+1{,}000(1.06)^{-6}\right]=-1{,}098.3465.
+\]
+The buyer pays now and receives the coupons and principal: the price is positive \$1,098.35. The coupon exceeds the yield, so a price below par would be a warning. Do not also put the final coupon into $FV$. 
+
+\paragraph{Loans, leases and balances.} In the borrower's convention $PV>0$, payments are negative and $FV=0$ for a fully amortising loan. An unpaid balloon is a final outflow. For a positive outstanding balance $B$, positive payment amount $M$ and per-period rate $i$, interest is $iB$, principal repaid is $M-iB$, and the next balance is $B(1+i)-M$. Use \texttt{AMRT} for a range of payments; its interest and principal portions should reconcile with the payments. For a lease with rent paid in advance use beginning mode and record any residual separately. For savings the deposit and eventual withdrawal have opposite signs. 
+
+\Needspace{10\baselineskip}
+\subsection{Uneven amounts at regular dates}
+\paragraph{Net present value.} Value the stream $(-500,100,200,200,200,300)$ at 10\% per period. Choose \texttt{FIN}, \texttt{CFLO}; open a new list via \texttt{GET} or clear the active list after saving it. Enter $-500$ as \texttt{FLOW(0)}. With repetition prompts enabled, enter the groups below using \texttt{INPUT}.
+\begin{center}\begin{tabular}{lrrr}\toprule
+Dates & 1 & 2--4 & 5\\\midrule
+Amount per date &100&200&300\\
+Number of occurrences &1&3&1\\\bottomrule\end{tabular}\end{center}
+Choose \texttt{EXIT}, \texttt{CALC}, enter 10 as \texttt{I\%}, then \texttt{NPV}. Check that
+\[
+ -500+\frac{100}{1.1}+\sum_{t=2}^{4}\frac{200}{1.1^t}+\frac{300}{1.1^5}=229.3404.
+\]
+A blank year needs a zero entry; deleting it moves every later payment forward. \texttt{TOTAL} ignores timing. \texttt{NFV} compounds the NPV to the last date and \texttt{NUS} converts it to an equivalent end-of-period level stream. 
+
+\paragraph{Internal rate of return.} For $(-500,400,600,-900,500)$ enter each amount once and choose \texttt{CALC}, \texttt{IRR\%}. If asked for a guess, enter 15, \texttt{STO}, \texttt{IRR\%}. The root shown is 14.2020\%. A change back to a negative flow means a uniqueness argument based on strictly falling NPV is unavailable. A warning about many or no solutions does not establish multiple roots. Check the NPV at the candidate rate and examine the profile; use NPV at the opportunity cost for the investment decision. 
+
+\subsection{Other functions and independent checks}
+\begin{itemize}
+\item \textbf{Business and exchange.} Percentage change uses the old level as denominator; percentage of total uses the total. Mark-up on cost is $(P-C)/C$ whereas margin on sales is $(P-C)/P$. In \texttt{CURRX}, set the currency pair and check which amount one unit buys before storing the rate. Reverse by dividing rather than multiplying again. 
+\item \textbf{Dated claims.} In \texttt{BOND}, check settlement, maturity or call date, annual or semi-annual coupons, redemption amount per 100, and actual/actual versus 30/360. Distinguish clean price from invoice price including accrued interest. Check dates with \texttt{TIME} date arithmetic rather than assuming every month has 30 days. 
+\item \textbf{Depreciation.} Set cost, residual, useful life and year. Straight line allocates the depreciable amount evenly. Sum-of-years' digits weights year $t$ by $(n-t+1)/[n(n+1)/2]$; declining balance applies a rate to opening book value, subject to the residual floor. Check partial first years and accumulated deductions. A depreciation expense affects cash through tax, not as a second investment. 
+\item \textbf{Statistics.} In \texttt{SUM} name separate lists and pair observations in the same order. The one-variable summary gives location and dispersion. \texttt{FRCST} pairs two series for correlation and fitting. A sample standard deviation with divisor $n-1$ is not a state-probability standard deviation. Check weights and the direction of regression before using a fitted slope as beta. 
+\item \textbf{Operating checks.} In reverse Polish notation, $8$ \texttt{ENTER} $2$ divide leaves 4 in the X register: the lower input is the numerator. Check stack order, parentheses in algebraic mode and the sign of cash flows before suspecting a solver fault. Name lists, keep a separate copy of essential data before clearing memory, and use the menu maps and error descriptions to distinguish a bad domain, insufficient data and a numerical failure. 
+\end{itemize}
+\end{document}

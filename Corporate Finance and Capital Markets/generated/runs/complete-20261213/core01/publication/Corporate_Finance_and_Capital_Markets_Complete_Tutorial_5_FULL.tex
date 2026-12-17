@@ -1,0 +1,552 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\usepackage{multirow,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\allowdisplaybreaks[1]
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\definecolor{deep}{HTML}{153249}
+\definecolor{sea}{HTML}{006965}
+\hypersetup{bookmarksdepth=3,bookmarksopen=true,bookmarksopenlevel=1,linktoc=all,pdfauthor={BUSI50004 study notes},pdftitle={Corporate Finance and Capital Markets}}
+\setcounter{tocdepth}{1}
+\setlength{\parskip}{3pt plus 0.5pt minus 1pt}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4.4pt}
+\raggedbottom
+\widowpenalty=6000\clubpenalty=6000
+\makeatletter
+\renewcommand\section{\clearpage\@startsection{section}{1}{\z@}{-2.0ex}{1.7ex}{\normalfont\Large\sffamily\bfseries\color{deep}\raggedright}}
+\renewcommand\subsection{\Needspace{6\baselineskip}\@startsection{subsection}{2}{\z@}{-2.3ex plus -.6ex minus -.2ex}{.8ex}{\normalfont\large\bfseries\color{sea}\raggedright}}
+\renewcommand\subsubsection{\Needspace{5\baselineskip}\@startsection{subsubsection}{3}{\z@}{-2ex plus -.6ex minus -.2ex}{.55ex}{\normalfont\normalsize\bfseries\color{deep}\raggedright}}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{deep}Corporate Finance and Capital Markets}
+\fancyhead[R]{\small\sffamily\color{sea}BUSI50004}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\fontsize{8.5}{10.2}\selectfont\textcolor{black!62}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\fontsize{8.5}{10.2}\selectfont\textcolor{black!62}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+\raggedright\sffamily
+{\large\color{sea}\bfseries BUSI50004\hfill 2026--27\par}
+\vspace{9pt}{\color{sea}\hrule height 1.1pt}
+\vspace{36mm}
+{\fontsize{33}{40}\selectfont\bfseries\color{deep}Corporate Finance\\and Capital Markets\par}
+\vspace{7mm}{\Large\color{sea}Complete study notes\par}\hypersetup{pdfsubject={Portfolios and the CAPM and Problem Set 5}}
+\vspace{12mm}{\large\rmfamily\color{deep}Theory and applications\enspace /\enspace Tutorials and problem sets\\[3pt]Formula guide\enspace /\enspace Worked examinations\enspace /\enspace Reading notes\par}
+\vfill
+{\color{sea}\hrule height .8pt}\vspace{7pt}
+{\small Corporate Finance and Capital Markets\par}
+{\footnotesize\rmfamily FULL VERSION: source citations and review information included\par}
+\end{titlepage}
+\pagenumbering{roman}\begingroup\setlength{\parskip}{0pt}
+\tableofcontents\endgroup
+\clearpage
+\pagenumbering{arabic}
+\section{Tutorial 5: Portfolios and the CAPM and Problem Set 5 (5--6 November 2026)}
+
+\label{tutorial:5}
+
+\Needspace{6\baselineskip}
+\subsection{Tutorial 5: from portfolio choice to the security market line}
+\textbf{Sections 6 and 7.} Why does the capital asset pricing model (CAPM) reward exposure to the market rather than the volatility of a stock in isolation? Start with the risks that remain when many stocks are held together.\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 5.pdf}}{pp. 1--3, 21}
+
+\Needspace{6\baselineskip}
+\subsubsection{The statistical tools: states, payoffs and co-movement}
+\begin{itemize}
+\item A \textbf{random variable} assigns a number to each outcome of a random process. Its distribution gives the possible values and their probabilities. In states \(s=1,\ldots,n\), let \(X,Y\) take values \(x_s,y_s\) with probabilities \(p_s\geq0\), \(\sum_s p_s=1\).
+\item Two events are \textbf{independent} if learning that one occurred leaves the probability of the other unchanged: \(P(A\cap B)=P(A)P(B)\).
+\item The \textbf{mean} locates the distribution; variance and standard deviation measure dispersion. Covariance measures whether deviations from the two means tend to have the same sign. Correlation removes the units.\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 5.pdf}}{p. 23}
+\end{itemize}
+\[
+\begin{aligned}
+\mu_X=\bar X=E[X]&=\sum_{s=1}^n p_s x_s,\\
+\sigma_X^2=\operatorname{Var}(X)&=E[(X-\mu_X)^2]=\sum_{s=1}^n p_s(x_s-\mu_X)^2,\\
+\operatorname{SD}(X)&=\sigma_X=\sqrt{\operatorname{Var}(X)},\\
+\sigma_{XY}=\operatorname{Cov}(X,Y)&=E[(X-\mu_X)(Y-\mu_Y)]=\sum_{s=1}^n p_s(x_s-\mu_X)(y_s-\mu_Y),\\
+\rho_{XY}=\operatorname{Corr}(X,Y)&=\frac{\sigma_{XY}}{\sigma_X\sigma_Y}\in[-1,1]\quad(\sigma_X\sigma_Y>0).
+\end{aligned}
+\]
+For constant \(\pi\), linearity needs no independence:
+\[
+\begin{aligned}
+E[\pi X]&=\sum_{s=1}^n \pi p_s x_s=\pi\sum_{s=1}^n p_s x_s=\pi E[X],\\
+E[X+Y]&=\sum_{s=1}^n p_s(x_s+y_s)=\sum_{s=1}^n p_s x_s+\sum_{s=1}^n p_s y_s=E[X]+E[Y].
+\end{aligned}
+\]
+
+\Needspace{6\baselineskip}
+\paragraph{Why variance has cross-products.}
+For two stock returns \(X_1,X_2\) and fixed proportions \(\pi_1,\pi_2\), the return is \(X=\pi_1 X_1+\pi_2 X_2\), so \(E[X]=\pi_1 E[X_1]+\pi_2 E[X_2]\). Put \(D_i=X_i-E[X_i]\).\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 5.pdf}}{pp. 23--24}
+\[
+\begin{aligned}
+\operatorname{Var}(X)&=E[(\pi_1 X_1+\pi_2 X_2-\pi_1 E[X_1]-\pi_2 E[X_2])^2]\\
+&=E[(\pi_1 D_1+\pi_2 D_2)^2]\\
+&=E[\pi_1^2 D_1^2+\pi_1\pi_2 D_1 D_2+\pi_2\pi_1 D_2 D_1+\pi_2^2 D_2^2]\\
+&=\pi_1^2 E[D_1^2]+\pi_2^2 E[D_2^2]+2\pi_1\pi_2 E[D_1D_2]\\
+&=\pi_1^2\sigma_1^2+\pi_2^2\sigma_2^2+2\pi_1\pi_2\sigma_{12}.
+\end{aligned}
+\]
+Each asset appears twice in its own squared term. Each pair appears in both orders. For positive weights, less positive co-movement lowers risk at unchanged expected return.
+
+\Needspace{6\baselineskip}
+\paragraph{What survives diversification?}
+For \(N\) assets with \(\sum_{i=1}^N\pi_i=1\), the same expansion gives\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 5.pdf}}{pp. 24--25}
+\[
+ E[X]=\sum_{i=1}^N\pi_i E[X_i],\qquad
+ \sigma_P^2=\sum_{i=1}^N\pi_i^2\sigma_i^2+
+ \sum_{i=1}^N\sum_{\substack{j=1\\j\ne i}}^N\pi_i\pi_j\sigma_{ij}.
+\]
+Sum every entry of the following array to obtain the portfolio variance. Each \(\sigma_{ij}=\operatorname{Cov}(X_i,X_j)\) appears with its two position weights.\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 5.pdf}}{p. 24}
+\[
+\begin{pmatrix}
+\pi_1^2\sigma_1^2&\pi_1\pi_2\sigma_{12}&\cdots&\pi_1\pi_N\sigma_{1N}\\
+\pi_2\pi_1\sigma_{12}&\pi_2^2\sigma_2^2&\cdots&\pi_2\pi_N\sigma_{2N}\\
+\vdots&\vdots&\ddots&\vdots\\
+\pi_N\pi_1\sigma_{1N}&\pi_N\pi_2\sigma_{2N}&\cdots&\pi_N^2\sigma_N^2
+\end{pmatrix}
+\]
+For \(N>1\), count the \(N\) diagonal terms and \(N^2-N\) ordered off-diagonal terms. Define
+\[
+ \bar v=\frac{\sum_{i=1}^N\sigma_i^2}{N},\qquad
+ \bar c=\frac{\sum_{i=1}^N\sum_{j\ne i}\sigma_{ij}}{N^2-N}.
+\]
+At equal weights, every product of weights is \(1/N^2\), so
+\[
+ \sigma_P^2=\frac{1}{N^2}\sum_i\sigma_i^2+\frac{1}{N^2}\sum_i\sum_{j\ne i}\sigma_{ij}
+ =\frac{N}{N^2}\bar v+\frac{N^2-N}{N^2}\bar c
+ =\frac{\bar v}{N}+\left(1-\frac1N\right)\bar c.
+\]
+\textbf{Clarification.} The off-diagonal entries are \emph{covariances}, not additional variances. With bounded average variance its contribution vanishes, but common movements need not average out. This is why diversified investors require compensation for systematic rather than unique risk.
+
+\Needspace{6\baselineskip}
+\subsubsection{Preferences, efficient portfolios and borrowing}
+\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.30\linewidth]{figures/f1e5d7ea380a9b021f442550c26efd797b0720332c42be052010b679aa1780ae.png}\qquad
+\includegraphics[width=.30\linewidth]{figures/26a7e2dcd350e525cf95a3f219544ed7f5dca126400de6521629629f3928a48f.png}\par
+\small Indifference curves: A (left) and B (right). Each curve holds satisfaction constant.\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 5.pdf}}{p. 4}
+\end{minipage}
+
+\textbf{Which graph A or B reflects a very risk averse individual?} 
+\textbf{Supplied tutorial answer: A.} A given increase in standard deviation requires a larger increase in mean income to compensate this investor. A risk-neutral investor requires no compensation; a risk-seeking investor positively values risk at fixed mean.\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 5.pdf}}{pp. 4, 22}
+
+\medskip\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[height=.215\linewidth]{figures/caa92d922bf5e7e3d9df89cae7851234815413053990271b0c98bb510312dedc.png}\qquad
+\includegraphics[height=.215\linewidth]{figures/7690b8c77a3e5e5b00ca9db82637f75c2ed1fc664000e14c0953e9532e5c6604.png}\par
+\small Feasible portfolios as correlation falls (left); different tangency choices, X and Y (right).\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 5.pdf}}{p. 4}
+\end{minipage}
+
+\textbf{What does `efficiency' mean in this context?}
+\textbf{Supplied tutorial answer.} An efficient portfolio achieves the highest expected return for a given level of risk. As correlation falls, diversification moves feasible combinations left. Each investor seeks the highest attainable indifference curve, tangent to the efficient locus at an interior optimum.\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 5.pdf}}{pp. 4, 22}
+
+\medskip\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.34\linewidth]{figures/64dc044763dde8a007013442b9b721a3ef39c8383613193bac4c0c4614ae255c.png}\qquad
+\includegraphics[width=.35\linewidth]{figures/ee2f3baceb78098eeec3e07b4ff20f59ef4fc56030b9e805cf73622db0e15857.png}\par
+\small Lending, borrowing and the capital market line (CML). The horizontal variable is total standard deviation.\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 5.pdf}}{p. 4}
+\end{minipage}
+
+\textbf{Would a not very risk averse investor prefer to lend or borrow and why?}
+\textbf{Supplied tutorial answer.} Borrow at the risk-free rate to hold more than 100\% of wealth in the market portfolio \(M\). Moving beyond \(M\) on the CML buys higher expected return at higher risk. Lending instead combines a positive risk-free holding with less than 100\% in \(M\). Investors choose different exposures to the same tangency portfolio or mutual fund.\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 5.pdf}}{pp. 4, 22}
+
+\Needspace{6\baselineskip}
+\paragraph{What is the beta of a stock?}
+\textbf{Supplied tutorial answer.} Beta measures sensitivity to market movements. A positive beta above one amplifies them; one between zero and one dampens them. A negative beta indicates movement against the market and can provide a hedge. For stock return \(X\) and market return \(M\),\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 5.pdf}}{pp. 3, 22, 25}
+\[
+ \beta_X=\frac{\operatorname{Cov}(X,M)}{\operatorname{Var}(M)}
+ =\frac{\rho_{XM}\sigma_X\sigma_M}{\sigma_M^2}=\rho_{XM}\frac{\sigma_X}{\sigma_M},
+ \qquad \beta_P=\sum_{i=1}^N\pi_i\beta_i.
+\]
+For a diversified portfolio with \(\rho_{PM}\simeq1\), \(\sigma_P\simeq\beta_P\sigma_M=(\sum_i\pi_i\beta_i)\sigma_M\). \textbf{Qualification:} equality holds at correlation \(+1\); if only market risk remains and exposure is negative, use \(|\beta_P|\sigma_M\). Zero beta by itself need not mean no risk.
+
+\Needspace{6\baselineskip}
+\paragraph{How did we get to the CAPM?}
+\textbf{Supplied tutorial argument.} Assume investors care about mean and variance of income, have identical beliefs and can borrow and lend without limit at the same risk-free rate in perfect markets without taxes. Write \(r_P,r_M\) for expected returns and \(r_f\) for the risk-free rate. At a point \((\sigma_P,r_P)\) with fraction \(\pi_P\) in \(M\) and the rest risk-free,\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 5.pdf}}{pp. 3--5, 22}
+\[
+ r_P=\pi_P r_M+(1-\pi_P)r_f=r_f+\pi_P(r_M-r_f).
+\]
+\textbf{What's the intuition behind \(\beta_P=\pi_P\)?} \textbf{Supplied tutorial answer.} Only the market holding adds exposure: \(\beta_P=\pi_P(1)+(1-\pi_P)0\). Thus the CAPM benchmark for any asset with the same beta is
+\[
+ r=r_f+\beta(r_M-r_f),\qquad \underbrace{r-r_f}_{\text{expected excess return}}
+ =\beta\underbrace{(r_M-r_f)}_{\text{market risk premium}}.
+\]
+The security market line (SML) plots \emph{expected return against beta}. Below it investors sell, lowering the price and raising the prospective return. Above it they buy, raising the price and lowering that return. It is the \emph{premium}, not the whole return, that is proportional to beta.\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 5.pdf}}{pp. 5, 21}
+
+\Needspace{6\baselineskip}
+\subsection{Tutorial 5: constructing arbitrage portfolios}
+An \textbf{arbitrage} here has zero initial net investment, no risk and positive profit. In these examples a positive dollar position is a purchase; a negative one is a short sale or borrowing. For a self-financing trade the result is a dollar gain, not a percentage of zero.\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 5.pdf}}{pp. 6--10}
+
+\Needspace{6\baselineskip}
+\paragraph{Worked example 1: a bond versus borrowing.}
+Suppose that the borrowing and lending rate is 7\%. You discover a risk free one-year bond which costs \$1,000. At the end of the year, it will pay a coupon of \$80 and principal of \$1,000. It therefore yields 8\%. How can you make money? Is the price likely to stay at \$1,000?\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 5.pdf}}{p. 6}
+
+\textbf{Supplied tutorial answer.} Borrow at 7\% and invest at 8\%.
+\[
+\begin{array}{lrr}
+\text{Cash flows (\$)}&t=0&t=1\\\hline
+\text{Buy the bond}&-1{,}000&+1{,}080\\
+\text{Borrow at 7\%}&+1{,}000&-1{,}070\\\hline
+\text{Net}&0&+10
+\end{array}
+\]
+Buying pressure raises the price to \(1{,}080/1.07=\$1{,}009.35\), restoring a 7\% yield. If repricing is immediate, sell at that price, repay \$1,000 and keep \(\$10/1.07\simeq\$9.35\) today.\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 5.pdf}}{p. 6}
+
+\Needspace{6\baselineskip}
+\paragraph{Worked example 2: two risk-free bonds.}
+Suppose there are two risk-free one-year bonds A and B that you discover. Bond A has a current price of \$1,000. At the end of the year, it will pay a coupon of \$50 and principal of \$1,000. It therefore yields 5\%. Bond B also has a current price of \$1,000. At the end of the year, it will pay a coupon of \$60 and principal of \$1,000. It therefore yields 6\%. How can you make money? Will this opportunity persist?\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 5.pdf}}{p. 7}
+
+\textbf{Supplied tutorial answer.} Sell borrowed A to finance B: effectively borrow at 5\% and invest at 6\%.
+\[
+\begin{array}{lrr}
+\text{Cash flows (\$)}&t=0&t=1\\\hline
+\text{Buy B}&-1{,}000&+1{,}060\\
+\text{Short A}&+1{,}000&-1{,}050\\\hline
+\text{Net}&0&+10
+\end{array}
+\]
+If comparable bonds yield 6\%, A is overpriced. Short sales push \(P_A\) down to \(1{,}050/1.06=\$990.57\). With immediate repricing, sell B for \$1,000, repurchase A for \$990.57 and return it to its lender. Keep \(\$10/1.06\simeq\$9.43\) today.\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 5.pdf}}{p. 7}
+
+\Needspace{6\baselineskip}
+\paragraph{Worked example 3: different returns, different betas.}
+What if we are dealing with risky stocks and are in a CAPM world? How could we tell if there are risk-free arbitrage opportunities? See the table below and given that \(r_f=10\%\) and \(r_M=15\%\). Does an arbitrage opportunity exist?\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 5.pdf}}{p. 8}
+\[
+\begin{array}{lccc}\text{Stock}&\text{Expected return}&\text{Beta}&\text{Unique risk}\\\hline
+ A&14\%&0.8&\text{none}\\ B&20\%&2.0&\text{none}\end{array}
+\]
+\textbf{Supplied tutorial answer.} Compare each expected return with the SML at its own beta. A requires \(10\%+0.8(15\%-10\%)=14\%\); B requires \(10\%+2(15\%-10\%)=20\%\). Both lie on the line. B's higher return pays exactly for higher risk: no arbitrage.\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 5.pdf}}{p. 8}
+
+\Needspace{6\baselineskip}
+\paragraph{Worked example 4: eliminate market risk.}
+See the table below and given that \(r_f=10\%\) and \(r_M=15\%\). Does an arbitrage opportunity exist?\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 5.pdf}}{p. 9}
+\[
+\begin{array}{lccc}\text{Stock}&\text{Expected return}&\text{Beta}&\text{Unique risk}\\\hline
+ A&15\%&0.8&\text{none}\\ B&18\%&2.0&\text{none}\end{array}
+\]
+\noindent\begin{minipage}{\linewidth}\centering
+\textbf{Supplied tutorial answer.}\par
+\includegraphics[width=.49\linewidth]{figures/9b1b244e8682ba55266aa76047afa549d12f7192067e1c3427c7d27b2f4e9abc.png}\par
+\small Expected return versus beta. A lies above its required return of 14\%; B lies below its required 20\%.\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 5.pdf}}{pp. 5, 9}
+\end{minipage}
+
+Go long A and short \$1 of B. Zero dollar exposure to the market requires
+\[
+ \pi_A\beta_A+\pi_B\beta_B=0.8\pi_A-2=0\quad\Rightarrow\quad \pi_A=2.5.
+\]
+With no unique risk, the \$1.50 net investment earns a risk-free \(2.5(0.15)-1(0.18)=\$0.195\). \textbf{Qualification:} these positions hedge risk but still need financing. The arbitrage is completed below.\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 5.pdf}}{pp. 9--10}
+
+\Needspace{6\baselineskip}
+\paragraph{Worked example 5: eliminate the initial investment too.}
+See the table below and given that \(r_M=15\%\). Does an arbitrage opportunity exist? Construct a zero-risk, zero-investment portfolio with a positive expected return.\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 5.pdf}}{p. 10}
+\[
+\begin{array}{lccc}\text{Stock}&\text{Expected return}&\text{Beta}&\text{Unique risk}\\\hline
+ A&15\%&0.8&\text{none}\\ B&18\%&2.0&\text{none}\\\text{Risk-Free}&10\%&0.0&\text{none}\end{array}
+\]
+\textbf{Supplied tutorial answer.} Yes. With these different betas a third position allows both constraints to hold:
+\[
+\begin{aligned}
+\text{Zero exposure:}&\quad 2.5(0.8)+(-1)(2.0)+\pi_f(0)=0,\\
+\text{Zero investment:}&\quad 2.5-1+\pi_f=0\quad\Rightarrow\quad \pi_f=-1.5.
+\end{aligned}
+\]
+Borrow \$1.50. The gain is \(2.5(0.15)-1(0.18)-1.5(0.10)=\$0.045\). The hedge removes market movements and the borrowing removes the initial cost.\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 5.pdf}}{p. 10}
+
+\Needspace{6\baselineskip}
+\subsubsection{Tutorial exercises: pricing, joint returns and portfolio volatility}
+\Needspace{6\baselineskip}
+\paragraph{Exercise 1.}
+You have discovered three well-diversified portfolios with the following characteristics.\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 5.pdf}}{p. 11}
+\[
+\begin{array}{lccc}\text{Investment}&\text{Expected return}&\text{Beta}&\text{Unique risk}\\\hline
+ A&8\%&0.3&\text{none}\\ B&15\%&1.8&\text{none}\\ C&25\%&2.5&\text{none}\end{array}
+\]
+\begin{itemize}
+\item[(a)] Do these securities lie on the security market line? Is there an arbitrage opportunity available?
+\item[(b)] Give a zero-investment, zero-risk portfolio with positive expected return that has either \(+\$1\) or \(-\$1\) invested in C.
+\item[(c)] What is the expected return on this portfolio?
+\end{itemize}
+\textbf{Supplied tutorial answer.}\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 5.pdf}}{pp. 12--13}
+\begin{itemize}
+\item[(a)] Plot expected returns vertically against betas horizontally. The slopes differ:
+\[
+ \frac{0.15-0.08}{1.8-0.3}\simeq0.0467,\qquad
+ \frac{0.25-0.08}{2.5-0.3}\simeq0.0773.
+\]
+No single straight SML passes through all three. With no unique risk there is an arbitrage.
+\item[(b)] Take \(\pi_C=+1\) dollar. Zero cost gives \(\pi_A+\pi_B+1=0\), hence \(\pi_B=-1-\pi_A\). Zero risk requires
+\[
+ 0.3\pi_A+1.8(-1-\pi_A)+2.5=0
+ \quad\Rightarrow\quad \pi_A=\frac{-0.7}{-1.5}\simeq0.4667,\quad \pi_B\simeq-1.4667.
+\]
+Buy \$0.47 of A, short \$1.47 of B, buy \$1.00 of C (rounded).
+\item[(c)] With those rounded positions, \(E[X]=\pi_A E[X_A]+\pi_B E[X_B]+\pi_C E[X_C]\) gives \(0.47(0.08)-1.47(0.15)+1(0.25)=\$0.0671\), or 6.71 cents.
+\end{itemize}
+\textbf{Independent precision check.} The rounded trade has beta exposure \(-0.005\). Use \((7/15,-22/15,1)\) for exactly zero exposure and zero cost: profit \(\$0.06733\ldots\).
+
+\Needspace{6\baselineskip}
+\paragraph{Exercise 2.}
+What are the expected returns of stocks C and D? What are the standard deviations of the returns of stocks C and D? What is the correlation between stocks C and D?\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 5.pdf}}{p. 14}
+\[
+\begin{array}{lrrr}&\text{Stock C (\%)}&\text{Stock D (\%)}&\text{Probability}\\\hline
+\text{State 1}&5&10&0.1\\\text{State 2}&6&7&0.2\\\text{State 3}&2&3&0.1\\\text{State 4}&9&8&0.3\\\text{State 5}&7&7&0.3\end{array}
+\]
+\textbf{Supplied tutorial answer.} Calculate in percentage points, keeping each stock's return paired with the other stock's return in the same state.\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 5.pdf}}{pp. 15--16}
+\[
+\begin{aligned}
+ \bar C&=0.1(5)+0.2(6)+0.1(2)+0.3(9)+0.3(7)=6.7,\\
+ \bar D&=0.1(10)+0.2(7)+0.1(3)+0.3(8)+0.3(7)=7.2,\\
+ \sigma_C^2&=0.1(-1.7)^2+0.2(-0.7)^2+0.1(-4.7)^2+0.3(2.3)^2+0.3(0.3)^2=4.21,\\
+ \sigma_D^2&=0.1(2.8)^2+0.2(-0.2)^2+0.1(-4.2)^2+0.3(0.8)^2+0.3(-0.2)^2=2.76,\\
+ \sigma_{CD}&=0.1(-1.7)(2.8)+0.2(-0.7)(-0.2)+0.1(-4.7)(-4.2)\\
+ &\quad +0.3(2.3)(0.8)+0.3(0.3)(-0.2)=2.06.
+\end{aligned}
+\]
+The means are 6.7\% and 7.2\%; standard deviations are \(\sqrt{4.21}\simeq2.05\) and \(\sqrt{2.76}\simeq1.66\) percentage points. Using these rounded values, \(\rho_{CD}\simeq2.06/(2.05\times1.66)\simeq0.61\).
+
+\textbf{Independent precision check.} Before rounding, \(2.06/\sqrt{4.21\times2.76}=0.604326\ldots\), hence \(0.60\) to two decimal places. Check signs, state values and multiplication before rounding.
+
+\Needspace{6\baselineskip}
+\paragraph{Exercise 3.}
+Michael has invested 60\% of his money in share A and the remainder in share B. What are the expected return and standard deviation of returns of this portfolio?\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 5.pdf}}{p. 17}
+\[
+\begin{array}{lcc}\text{Stock}&A&B\\\hline
+\text{Expected Return (\%)}&15&20\\\text{Standard Deviation (\%)}&20&22\\\text{Correlation Coefficient}&\multicolumn{2}{c}{0.5}\end{array}
+\]
+\textbf{Supplied tutorial answer.} Use \(\sigma_{AB}=\rho_{AB}\sigma_A\sigma_B\) in the two-stock variance.\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 5.pdf}}{p. 18}
+\[
+\begin{aligned}
+r_P&=0.60(0.15)+0.40(0.20)=0.17,\\
+\sigma_P^2&=0.60^2(0.20)^2+0.40^2(0.22)^2+2(0.60)(0.40)(0.50)(0.20)(0.22)\\
+&=0.032704,\qquad \sigma_P=\sqrt{0.032704}\simeq0.180842.
+\end{aligned}
+\]
+Expected return is 17\%; standard deviation is about 18\%.
+
+\Needspace{6\baselineskip}
+\subsubsection{Discussion: low-volatility funds and the CAPM}
+The \emph{Financial Times} article ``Low-volatility ETFs lose favour as investors jump to buffered peers'' contrasts disappointing performance and withdrawals from low- and minimum-volatility funds with \$31.5bn flowing into defined-outcome buffered exchange-traded funds (ETFs) over the same period. The latter use derivatives to cushion equity risk. Despite recent poor returns, analysts cautioned that investors leaving low-volatility funds might forgo longer-term benefits. The article attributes the earlier finding that portfolios of the least volatile stocks tended to outperform the market to Fischer Black and Myron Scholes in the 1960s.\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 5.pdf}}{p. 19}
+
+\textbf{Think carefully about the different aspects of risk that we've encountered and what the CAPM model captures. Do the findings in this article necessarily challenge the CAPM?}
+
+\textbf{Independent discussion answer.} No. Volatility measures total risk; beta depends on covariance with the market. A ranking by one need not rank the other. Fund flows reflect demand, and realised returns over a period need not equal expected returns. A stronger challenge would be persistent positive returns \emph{in excess of} the beta-adjusted benchmark, rather than a change in fund popularity or an isolated outperformance.\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 5.pdf}}{pp. 19--21, 25}
+
+\Needspace{6\baselineskip}
+\subsection{Problem Set 5: portfolio risk and the CAPM}
+\textbf{19 points. Due Wednesday 11 November 2026 at 9:00.}\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/EFDS-Autumn26-Problem Set 5.pdf}}{p. 1}
+
+\Needspace{6\baselineskip}
+\subsubsection{Section 6: return distributions and portfolio formulae}
+
+\Needspace{6\baselineskip}
+\paragraph{Question 1: two distributions.}
+(3 points) The stocks A and B have the following distributions of returns.
+\[\begin{array}{lccc}&A&B&\text{Probability}\\\hline
+\text{State 1}&3&4&0.2\\ \text{State 2}&5&2&0.3\\ \text{State 3}&4&8&0.2\\ \text{State 4}&6&5&0.1\\ \text{State 5}&6&1&0.2\end{array}\]\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/EFDS-Autumn26-Problem Set 5.pdf}}{p. 1}
+\begin{itemize}
+\item[(i)] What are the means, variances and standard deviations of stocks A and B?
+\item[(ii)] What are the covariance and correlation between stocks A and B?
+\item[(iii)] Consider a portfolio with \(\pi=0.50\) in A and \(1-\pi=0.5\) in B. What are the mean, variance and standard deviation of this portfolio?
+\end{itemize}
+
+\textbf{Supplied worked answer.}\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/EFDS-PS5-SOLS26.pdf}}{p. 1} \textbf{(i)} The probabilities are population weights, not equal sample weights.
+\[
+\begin{aligned}
+ \mu_A&=0.2(3)+0.3(5)+0.2(4)+0.1(6)+0.2(6)=4.7,\\
+ \mu_B&=0.2(4)+0.3(2)+0.2(8)+0.1(5)+0.2(1)=3.7.
+\end{aligned}
+\]
+For state \(s\) let \(a_s=A_s-4.7\), \(b_s=B_s-3.7\). The inputs for (i) and (ii) are
+\[
+\begin{array}{c|rrrrrr}s&p_s&a_s&b_s&a_s^2&b_s^2&a_sb_s\\\hline
+1&0.2&-1.7&0.3&2.89&0.09&-0.51\\
+2&0.3&0.3&-1.7&0.09&2.89&-0.51\\
+3&0.2&-0.7&4.3&0.49&18.49&-3.01\\
+4&0.1&1.3&1.3&1.69&1.69&1.69\\
+5&0.2&1.3&-2.7&1.69&7.29&-3.51\end{array}
+\]
+\[
+\begin{aligned}
+\sigma_A^2&=0.2(2.89)+0.3(0.09)+0.2(0.49)+0.1(1.69)+0.2(1.69)=1.21,\\
+\sigma_B^2&=0.2(0.09)+0.3(2.89)+0.2(18.49)+0.1(1.69)+0.2(7.29)=6.21.
+\end{aligned}
+\]
+Hence \(\sigma_A=\sqrt{1.21}=1.10\) and \(\sigma_B=\sqrt{6.21}\simeq2.49\).
+
+\textbf{(ii)} Weight the products, preserving their signs:
+\[
+\begin{aligned}
+\sigma_{AB}&=0.2(-0.51)+0.3(-0.51)+0.2(-3.01)+0.1(1.69)+0.2(-3.51)=-1.39,\\
+\rho_{AB}&=-1.39/(\sqrt{1.21}\sqrt{6.21})\simeq-0.51.
+\end{aligned}
+\]
+\textbf{(iii)} Negative covariance reduces the risk of this combination:
+\[
+\begin{aligned}
+\mu_P&=\pi\mu_A+(1-\pi)\mu_B=0.5(4.7)+0.5(3.7)=4.2,\\
+\sigma_P^2&=\pi^2\sigma_A^2+(1-\pi)^2\sigma_B^2+2\pi(1-\pi)\sigma_{AB}\\
+&=0.5^2(1.21)+0.5^2(6.21)+2(0.5)(0.5)(-1.39)=1.16,\\
+\sigma_P&=\sqrt{1.16}\simeq1.08.
+\end{aligned}
+\]
+
+\Needspace{6\baselineskip}
+\paragraph{Question 2: four independent payoffs.}
+(3 points) There are four stocks \(X_1\), \(X_2\), \(X_3\) and \(X_4\). Each share of \(X_1\), \(X_2\), \(X_3\) and \(X_4\) has a payoff of 0 with probability 0.5 and 2 with probability 0.5. The payoffs of \(X_1\), \(X_2\), \(X_3\) and \(X_4\) are independent.\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/EFDS-Autumn26-Problem Set 5.pdf}}{p. 1}
+\begin{itemize}
+\item[(i)] What is the mean and standard deviation of each stock?
+\item[(ii)] Suppose you buy 1/2 share of \(X_1\) and \(X_2\), what is the mean and standard deviation of the portfolio?
+\item[(iii)] Suppose you buy 1/4 share of \(X_1\), \(X_2\), \(X_3\) and \(X_4\), what is the mean and standard deviation of the portfolio?
+\end{itemize}
+
+\textbf{Supplied worked answer.}\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/EFDS-PS5-SOLS26.pdf}}{p. 2} Treat the stocks as independent fair coin tosses: a tail (T) pays 0 and a head (H) pays 2. With \(n\) equal positions and \(h\) heads, the payoff is \((n-h)0/n+h(2/n)\). Each part carries one point.
+\[
+\begin{array}{clrr}
+&\text{Outcome}&\text{Probability}&\text{Payoff}\\\hline
+\text{(i)}&T&0.5&0\\&H&0.5&2\\\hline
+\text{(ii)}&2T&0.25&0\\&1T,1H&0.5&1\\&2H&0.25&2\\\hline
+\text{(iii)}&4T&0.0625&0\\&3T,1H&0.25&0.5\\&2T,2H&0.375&1\\&1T,3H&0.25&1.5\\&4H&0.0625&2
+\end{array}
+\]
+\begin{itemize}
+\item[(i)] \(\mu=0.5(0)+0.5(2)=1\), \(\sigma^2=0.5(0-1)^2+0.5(2-1)^2=1\), \(\sigma=1\).
+\item[(ii)] \(\mu=0.25(0)+0.5(1)+0.25(2)=1\),
+\(\sigma^2=0.25(0-1)^2+0.5(1-1)^2+0.25(2-1)^2=0.5\), so \(\sigma=\sqrt{0.5}\simeq0.7071\).
+\item[(iii)] The supplied mean is 1. Then
+\[
+\begin{aligned}
+\sigma^2&=0.0625(0-1)^2+0.25(0.5-1)^2+0.375(1-1)^2\\
+&\quad+0.25(1.5-1)^2+0.0625(2-1)^2=0.25,\qquad \sigma=0.5.
+\end{aligned}
+\]
+\end{itemize}
+\textbf{Independent correction to (iii).} The printed mean repeats \(0.25(0.5)\) for three heads. Use the table's \(1.5\): \(0.0625(0)+0.25(0.5)+0.375(1)+0.25(1.5)+0.0625(2)=1\). The stated result is unchanged.
+
+\Needspace{6\baselineskip}
+\paragraph{Question 3: Microsoft and AT\&T.}
+(1 point) Tim Turner has 60 percent of his money in Microsoft stock and the remainder in AT\&T. On past evidence, the standard deviation is 34\% for Microsoft and 28\% for AT\&T. Suppose the correlation between Microsoft and AT\&T is 0.46. What is the standard deviation of Mr. Turner's portfolio?\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/EFDS-Autumn26-Problem Set 5.pdf}}{p. 1}
+
+\textbf{Supplied worked answer.}\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/EFDS-PS5-SOLS26.pdf}}{pp. 2--3} Use the correlation to recover covariance:
+\[
+\begin{aligned}
+\sigma_P^2&=\pi^2\sigma_1^2+(1-\pi)^2\sigma_2^2+2\pi(1-\pi)\rho_{12}\sigma_1\sigma_2\\
+&=0.6^2(0.34)^2+0.4^2(0.28)^2+2(0.6)(0.4)(0.46)(0.34)(0.28)\simeq0.07518,\\
+\sigma_P&\simeq\sqrt{0.07518}\simeq0.274=27.4\%.
+\end{aligned}
+\]
+
+\Needspace{6\baselineskip}
+\paragraph{Question 4: implied beta.}
+(1 point) Assume the Capital Asset Pricing Model holds. Suppose the market portfolio has an expected return of 0.22 and a standard deviation of 0.19. The risk free rate is 0.09. There is a stock having an expected return of 0.15. What would be the beta of the stock?\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/EFDS-Autumn26-Problem Set 5.pdf}}{p. 1}
+
+\textbf{Supplied worked answer.}\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/EFDS-PS5-SOLS26.pdf}}{p. 3} The CAPM gives
+\[
+ r=r_f+\beta(r_M-r_f),\qquad 0.15=0.09+\beta(0.22-0.09)
+ \quad\Rightarrow\quad \beta=\frac{0.06}{0.13}\simeq0.4615.
+\]
+
+\Needspace{6\baselineskip}
+\paragraph{Question 5: the diversification limit.}
+(2 points) Suppose that you put \(\pi_i\) in stock \(X_i\) for \(i=1,\ldots,N\). Consider the case where \(\pi_i\) is \(1/N\), so that you are putting the same proportion in each stock. Also, \(N\) approaches infinity.\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/EFDS-Autumn26-Problem Set 5.pdf}}{p. 2}
+\begin{itemize}
+\item[(a)] Does the average variance of the stocks contribute to the variance of the portfolio?
+\item[(b)] Does the average covariance of the stocks contribute to the variance of the portfolio?
+\end{itemize}
+
+\textbf{Supplied worked answer.}\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/EFDS-PS5-SOLS26.pdf}}{pp. 3--4} Substitute \(1/N\) for every weight in the general expression:
+\[
+\begin{aligned}
+\sigma_P^2&=\sum_{i=1}^N\pi_i^2\operatorname{Var}(X_i)+\sum_{i=1}^N\sum_{j\ne i}\pi_i\pi_j\operatorname{Cov}(X_i,X_j)\\
+&=\frac1{N^2}\sum_i\operatorname{Var}(X_i)+\frac1{N^2}\sum_i\sum_{j\ne i}\operatorname{Cov}(X_i,X_j)\\
+&=\frac{N}{N^2}\bar v+\frac{N^2-N}{N^2}\bar c=\frac{\bar v}{N}+\left(1-\frac1N\right)\bar c.
+\end{aligned}
+\]
+Here \(\bar v=\sum_i\operatorname{Var}(X_i)/N\) and \(\bar c=\sum_i\sum_{j\ne i}\operatorname{Cov}(X_i,X_j)/(N^2-N)\). As \(1/N\to0\), the first term disappears and portfolio variance approaches average covariance. The key gives (a) No and (b) ``Yes, it does not contribute to the variance of the portfolio.''
+
+\textbf{Independent correction.} The second sentence contradicts its own derivation. \textbf{(a) No}, for bounded average variance. \textbf{(b) Yes}: the coefficient on average covariance tends to one. Its contribution can still be zero if the average covariance itself tends to zero.
+
+\Needspace{6\baselineskip}
+\paragraph{Question 6: general portfolio formulae.}
+(1 point) Suppose that you put \(\pi_i\) in stock \(X_i\) for \(i=1,\ldots,N\). Which of the following is/are correct?\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/EFDS-Autumn26-Problem Set 5.pdf}}{p. 2}
+\begin{itemize}
+\item[A.] Mean of portfolio \(=\pi_1 EX_1+\pi_2 EX_2+\cdots+\pi_{N-1}EX_{N-1}\)
+\item[B.] Variance of portfolio \(=\sum_{i=1}^N\pi_i^2\operatorname{Var}X_i\)
+\item[C.] Mean of portfolio \(=\pi_1 EX_1+\pi_2 EX_2+\cdots+\pi_N EX_N\)
+\item[D.] Variance of portfolio \(=\sum_{i=1}^N\pi_i\operatorname{Var}X_i\)
+\item[E.] Variance of portfolio \(=\sum_{i=1}^N\pi_i\operatorname{Var}X_i+\sum_{i=1}^N\sum_{j=1,\,j\ne i}^N\pi_i\pi_j\operatorname{Cov}(X_i,X_j)\)
+\item[F.] Variance of portfolio \(=\sum_{i=1}^N\pi_i^2\operatorname{Var}X_i+\sum_{i=1}^N\sum_{j=1,\,j\ne i}^N\pi_i\pi_j\operatorname{Cov}(X_i,X_j)\)
+\end{itemize}
+
+\textbf{Supplied worked answer.}\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/EFDS-PS5-SOLS26.pdf}}{p. 4} \textbf{C and F.} The mean includes all \(N\) terms and the variance includes both squared weights on individual variances and all ordered cross-products of weights on covariances.
+
+\Needspace{6\baselineskip}
+\subsubsection{Examination question: Section 7}
+
+\Needspace{6\baselineskip}
+\paragraph{Question 7: common risky holdings.}
+(2 points) Suppose there are three types of people in an economy, type A's, B's and C's. There are also three assets X, Y and Z. Assets X and Y are risky but asset Z is risk free. Type A's hold 45 percent of their portfolios in X, 30 percent in Y and 25 percent in Z. Type B's hold 30 percent of their portfolios in X, 20 percent in Y and 50 percent in Z. Type C's hold 15 percent in X, 10 percent in Y and 75 percent in Z. Are these holdings consistent with the Capital Asset Pricing Model being satisfied?\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/EFDS-Autumn26-Problem Set 5.pdf}}{p. 2}
+
+\textbf{Supplied worked answer.}\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/EFDS-PS5-SOLS26.pdf}}{p. 4} Yes. CAPM investors with positive risky holdings hold risky assets in the market proportions. For A, B and C respectively,
+\[
+ \frac{45}{30}=\frac{30}{20}=\frac{15}{10}=1.5.
+\]
+Each risky subportfolio is 60\% X and 40\% Y. Only the split between that portfolio and Z varies.
+
+\Needspace{6\baselineskip}
+\paragraph{Question 8: a target return of 20\%.}
+(2 points) Suppose that the Capital Asset Pricing Model holds. The market portfolio has an expected return of 0.14 and a standard deviation of 0.35. The risk free rate is 0.05. How could you construct a portfolio having an expected return of 0.20? What are the beta and standard deviation of this portfolio?\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/EFDS-Autumn26-Problem Set 5.pdf}}{p. 2}
+
+\textbf{Supplied worked answer.}\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/EFDS-PS5-SOLS26.pdf}}{p. 4} Solve \(0.20=0.05+\beta(0.14-0.05)\), giving \(\beta=(0.20-0.05)/(0.14-0.05)=5/3\). Borrow an extra two-thirds of own wealth at the risk-free rate and invest everything in the market: \(w_M=5/3\), \(w_f=-2/3\). Hence \(\sigma_P=\beta\sigma_M=(5/3)(0.35)\simeq0.5833\).
+
+\Needspace{6\baselineskip}
+\paragraph{Question 9: testing the security market line.}
+(4 points) You have discovered three portfolios with the following characteristics.
+\[\begin{array}{lccc}\text{Investment}&\text{Expected Return}&\text{Beta}&\text{Unique Risk}\\\hline
+ A&6\text{ percent}&0.0&\text{none}\\ B&15\text{ percent}&1.0&\text{none}\\ C&18\text{ percent}&1.5&\text{none}\end{array}\]
+Plot expected returns against betas for these three portfolios.\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/EFDS-Autumn26-Problem Set 5.pdf}}{p. 2}
+\begin{itemize}
+\item[(i)] Do they all lie on the security market line and is there an arbitrage opportunity available?
+\item[(ii)] Give a zero-investment, zero-risk portfolio with positive expected return that has either +\$1 or -\$1 invested in C.
+\item[(iii)] What is the expected return on the portfolio in (iii)?
+\end{itemize}
+
+\textbf{Supplied worked answer.}\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/EFDS-PS5-SOLS26.pdf}}{p. 5} 
+\par\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.45\linewidth]{figures/9419e4d789004738d5c6aa89444c1a884e31950cd78dc519de8709228e0b6557.png}\par
+\small Expected return against beta: A \((0,6\%)\), B \((1,15\%)\), C \((1.5,18\%)\).\sourcecite{\detokenize{sources/tutorials/2026-11-06_05/EFDS-PS5-SOLS26.pdf}}{p. 5}
+\end{minipage}
+\begin{itemize}
+\item[(i)] No. The three points are not collinear and there is no unique risk, so an arbitrage is available.
+\item[(ii)] A and B imply \(r_f=0.06\) and \(r_M=0.15\). C should earn \(0.06+1.5(0.15-0.06)=0.195\), above its actual 0.18. C is overpriced; short \$1 of C. Set dollar positions to satisfy
+\[
+\begin{aligned}
+ \pi_A+\pi_B+\pi_C&=0, &\pi_A\beta_A+\pi_B\beta_B+\pi_C\beta_C&=0.\\
+ \pi_A+1.5-1&=0, &0\pi_A+1\pi_B-1(1.5)&=0.
+\end{aligned}
+\]
+Thus buy \$1.50 of B and short \$0.50 of A as well as shorting C.
+\item[(iii)] Expected gain \(=-0.5(0.06)+1.5(0.15)-1(0.18)=\$0.015\). Taking \(+\$1\) in C would reverse the trade and give a loss.
+\end{itemize}
+\textbf{Independent clarification.} Part (iii) refers to the portfolio in (ii), not to itself. With zero capital outlay the ``return'' is a dollar profit.
+\end{document}

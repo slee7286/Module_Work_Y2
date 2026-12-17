@@ -1,0 +1,374 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\usepackage{multirow,tikz}
+
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\allowdisplaybreaks[1]
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\definecolor{deep}{HTML}{153249}
+\definecolor{sea}{HTML}{006965}
+\hypersetup{bookmarksdepth=3,bookmarksopen=true,bookmarksopenlevel=1,linktoc=all,pdfauthor={BUSI50004 study notes},pdftitle={Corporate Finance and Capital Markets}}
+\setcounter{tocdepth}{1}
+\setlength{\parskip}{3pt plus 0.5pt minus 1pt}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4.4pt}
+\raggedbottom
+\widowpenalty=6000\clubpenalty=6000
+\makeatletter
+\renewcommand\section{\clearpage\@startsection{section}{1}{\z@}{-2.0ex}{1.7ex}{\normalfont\Large\sffamily\bfseries\color{deep}\raggedright}}
+\renewcommand\subsection{\Needspace{6\baselineskip}\@startsection{subsection}{2}{\z@}{-2.3ex plus -.6ex minus -.2ex}{.8ex}{\normalfont\large\bfseries\color{sea}\raggedright}}
+\renewcommand\subsubsection{\Needspace{5\baselineskip}\@startsection{subsubsection}{3}{\z@}{-2ex plus -.6ex minus -.2ex}{.55ex}{\normalfont\normalsize\bfseries\color{deep}\raggedright}}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{deep}Corporate Finance and Capital Markets}
+\fancyhead[R]{\small\sffamily\color{sea}BUSI50004}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\fontsize{8.5}{10.2}\selectfont\textcolor{black!62}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\fontsize{8.5}{10.2}\selectfont\textcolor{black!62}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+\raggedright\sffamily
+{\large\color{sea}\bfseries BUSI50004\hfill 2026--27\par}
+\vspace{9pt}{\color{sea}\hrule height 1.1pt}
+\vspace{36mm}
+{\fontsize{33}{40}\selectfont\bfseries\color{deep}Corporate Finance\\and Capital Markets\par}
+\vspace{7mm}{\Large\color{sea}Complete study notes\par}\hypersetup{pdfsubject={Securities and project choice and Problem Set 3}}
+\vspace{12mm}{\large\rmfamily\color{deep}Theory and applications\enspace /\enspace Tutorials and problem sets\\[3pt]Formula guide\enspace /\enspace Worked examinations\enspace /\enspace Reading notes\par}
+\vfill
+{\color{sea}\hrule height .8pt}\vspace{7pt}
+{\small Corporate Finance and Capital Markets\par}
+{\footnotesize\rmfamily FULL VERSION: source citations and review information included\par}
+\end{titlepage}
+\pagenumbering{roman}\begingroup\setlength{\parskip}{0pt}
+\tableofcontents\endgroup
+\clearpage
+\pagenumbering{arabic}
+\section{Tutorial 3: Securities and project choice and Problem Set 3 (22--23 October 2026)}
+
+\label{tutorial:3}
+
+\Needspace{6\baselineskip}
+\subsection{In class: bond and equity valuation, then investment choice}
+\subsubsection{Prices, yields and growth opportunities}
+\textbf{What would happen if a stock has (a) Price $<$ PV? (b) Price $>$ PV?} \textbf{Supplied answer.} (a) Buying puts upward pressure on price. (b) Selling or short selling puts downward pressure on price. In competitive equilibrium price equals the present value of expected future cash flows discounted at the appropriate rate.\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 3.pdf}}{pp. 3, 16--17}
+
+For a bond paying coupons $C_t$ and principal $F$ at maturity $T$, the yield to maturity $y$ per coupon period solves
+\[
+ P_0=\sum_{t=1}^T\frac{C_t}{(1+y)^t}+\frac{F}{(1+y)^T}.
+\]
+The coupon rate sets payments as a percentage of face value. Yield reflects the purchase price, coupons and capital gain or loss through maturity.\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 3.pdf}}{p. 3}
+\begin{itemize}
+\item \textbf{Is the following statement true or false: ``The higher the yield on a bond, the higher its price''?} \textbf{Supplied answer: false.} For fixed payments a lower price increases the gain to maturity and raises the yield.
+\item \textbf{A bond has face value of \$100, annual coupon rate of 3.50\%, and current market price of \$92.39. Is the following statement true or false: ``The yield is higher than the coupon rate''?} \textbf{Supplied answer: true.} The buyer pays less than par, receives $100(0.035)=\$3.50$ annually and receives \$100 principal at maturity. The capital gain supplements the coupons.\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 3.pdf}}{pp. 3, 17}
+\end{itemize}
+
+For expected dividends $D_t$, required return $r$ and resale price $P_H$ after $H$ periods, the dividend approaches are
+\[
+\begin{aligned}
+ \text{Hold to }H:\quad P_0&=\sum_{t=1}^{H}\frac{D_t}{(1+r)^t}+\frac{P_H}{(1+r)^H},\\
+ \text{Hold indefinitely:}\quad P_0&=\sum_{t=1}^{\infty}\frac{D_t}{(1+r)^t},\\
+ \text{Constant growth }g<r:\quad P_0&=\frac{D_1}{r-g}.
+\end{aligned}
+\]
+\textbf{What factors could explain why a stock has a high price-earnings (P/E) ratio?} \textbf{Supplied answer.} Earnings per share (EPS) capitalised with no growth value the existing assets. Add the net present value of growth opportunities (NPVGO, also called PVGO):
+\[
+ P_0=\frac{\mathrm{EPS}}{r}+\mathrm{NPVGO}
+ \quad\Longrightarrow\quad
+ \frac{P_0}{\mathrm{EPS}}=\frac{1}{r}+\frac{\mathrm{NPVGO}}{\mathrm{EPS}}.
+\]
+For positive earnings, a low required return or valuable growth opportunities relative to current earnings can explain a high multiple.\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 3.pdf}}{pp. 3, 16--17}
+
+\Needspace{6\baselineskip}
+\subsubsection{Reading the discounted cash-flow profile}
+For dated net flows $C_0,\ldots,C_T$, define $DCF(i)=C_0+\sum_{t=1}^T C_t/(1+i)^t$. At the opportunity cost of capital $r$, $\mathrm{NPV}=DCF(r)$. Accept an independent project if this is positive: it creates shareholder wealth. Solve $DCF(\mathrm{IRR})=0$ numerically for each internal rate of return.\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 3.pdf}}{pp. 4, 16}
+
+\noindent\begin{minipage}{\linewidth}
+\centering\includegraphics[width=.85\linewidth]{figures/e3f50fdffa54649afb8b18583c66241586f009a4296537175f7299ba44d03875.png}\\
+\small One crossing: lending (left) and borrowing (right). The question marks test whether the usual IRR rule still works.\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 3.pdf}}{p. 4}
+\end{minipage}
+\begin{itemize}
+\item \textbf{Initial cash flow $-\pounds100$ and future cash flow $+\pounds110$. Is this a `lending' or `borrowing' project?} \textbf{Supplied answer: lending.} Pay now, receive later. The profile slopes down: accept if $r<\mathrm{IRR}$. At 8\%, accept because the project earns 10\%.
+\item \textbf{Initial cash flow $+\pounds100$ and future cash flow $-\pounds110$. Is this a `lending' or `borrowing' project?} \textbf{Supplied answer: borrowing.} Receive now, repay later. The profile slopes up: accept if $r>\mathrm{IRR}$. At 8\%, reject because financing costs 10\%. The same IRR now measures a cost rather than a return.\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 3.pdf}}{pp. 4, 18}
+\end{itemize}
+
+\noindent\begin{minipage}{\linewidth}
+\centering\includegraphics[width=.85\linewidth]{figures/54da381c046748357c519a98e151420a49ebc2fd5ed2e8d20a1b8b75d68b18a9.png}\\
+\small Two crossings: U-shaped (left) and hump-shaped (right) profiles.\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 3.pdf}}{p. 4}
+\end{minipage}
+
+For roots $i_1<i_2$, accept outside the interval ($r<i_1$ or $r>i_2$) for the U shape and inside it ($i_1<r<i_2$) for the hump. At a root, NPV is zero. Use NPV directly when signs change repeatedly. The payback rule instead asks whether the initial investment is recovered within the chosen time limit.\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 3.pdf}}{pp. 4, 16}
+
+\Needspace{6\baselineskip}
+\subsubsection{Discussion: AI investment and stock prices}
+\noindent\begin{minipage}{\linewidth}
+\centering\includegraphics[width=.71\linewidth]{figures/5ee29b5a17e9ca0f348dd6135c0415c17b60cdfb1bb51cd7fe8394fb9e34dd05.png}\\
+\small Combined capital spending and operating cash flow, 2020--2026* (\$bn). \emph{Financial Times}, ``Risk of an AI crunch for stock markets is rising''.\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 3.pdf}}{pp. 5, 18}
+\end{minipage}
+
+\textbf{Is the AI investment boom creating real value for shareholders, or are expectations running ahead of returns?}\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 3.pdf}}{p. 5}
+
+\textbf{Supplied discussion.} SpaceX told investors on its first public-company earnings call that its latest contracts could cover the cost of the computing capacity in less than a year. Compared with five to six years of depreciation on data-centre equipment, that suggests potentially high lifetime returns on servers and networking equipment. Yet constrained capacity and higher AI prices could still disappoint equity markets if prices already reflect exceptionally high growth. The chart's 2026 estimates put combined capex at \$800.5bn against \$707.1bn of operating cash flow.\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 3.pdf}}{p. 5}
+
+\textbf{Independent interpretation.} Fast payback on one contract is not an NPV for all investment. Compare incremental cash flows over the equipment's life with the investment and required return, then ask how much growth is already in the share price.
+
+\Needspace{6\baselineskip}
+\subsubsection{Exercise 1: semi-annual Treasury payments}
+\textbf{Question.} A 10-year US Treasury bond with a face value of \$1,000 pays a coupon of 2.75\% every six months. The reported yield to maturity is 5.20\%. What is the price of the bond? Is the bond trading at par, at a discount, or at a premium?\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 3.pdf}}{p. 6}
+
+\textbf{Supplied tutorial solution.} The 2.75\% is paid \emph{each half-year}: $C=1{,}000(0.0275)=\$27.50$. The annual quoted yield gives $r=5.20\%/2=2.60\%$ per half-year and $T=10(2)=20$ payments.
+\[
+\begin{aligned}
+ PV(\text{coupons})&=C\,AF(T,r)=27.50\frac{1-1.026^{-20}}{0.026}=\$424.68,\\
+ PV(\text{principal})&=1{,}000/1.026^{20}=\$598.48,\\
+ P_0&=424.68+598.48=\$1{,}023.16.
+\end{aligned}
+\]
+The bond trades at a \textbf{premium}: the coupon rate exceeds the yield on the same half-year basis.\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 3.pdf}}{p. 7}
+
+\Needspace{6\baselineskip}
+\subsubsection{Exercise 2: stock prices and implied growth}
+\textbf{Question.}
+\begin{enumerate}
+\item[(a)] $\mathrm{DIV}_1=\$10$, $\mathrm{DIV}_2=\$20$, $P_0=\$60$ and $r=8\%$. What is $P_2$?
+\item[(b)] A stock is just about to pay a dividend of \$2. In 1 year's time and each year thereafter, the firm is expected to pay a dividend which is 5\% higher than the previous year's dividend. The market capitalization rate of similar stocks is 10\%. What is the price of the stock today? What will be the price of the stock tomorrow just after the \$2 dividend has been paid (i.e., after it has gone ex-dividend)?
+\item[(c)] A stock has a current price of \$85 per share. The dividend one year from now is expected to be \$6 and will grow thereafter by 4\% per year. What is the stock's market capitalization rate?
+\item[(d)] Consider a stock with a current price of \$45 per share. The market capitalization rate on similar stocks is 11\%. The dividend one year from now is expected to be \$3 and the dividend two years from now is expected to be \$4. After that the dividend is expected to grow at a constant rate. What is this constant dividend growth rate?\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 3.pdf}}{p. 8}
+\end{enumerate}
+\textbf{Supplied tutorial solution.}
+\begin{enumerate}
+\item[(a)] Write $D_t=\mathrm{DIV}_t$. Substitute $P_1=(D_2+P_2)/(1+r)$ in $P_0=(D_1+P_1)/(1+r)$:
+\[
+\begin{aligned}
+ P_0&=\frac{D_1(1+r)+D_2+P_2}{(1+r)^2}=\frac{D_1}{1+r}+\frac{D_2}{(1+r)^2}+\frac{P_2}{(1+r)^2},\\
+ 60&=\frac{10}{1.08}+\frac{20}{1.08^2}+\frac{P_2}{1.1664},\\
+ P_2&=(60-9.2592\ldots-17.1467\ldots)1.1664\simeq\$39.18.
+\end{aligned}
+\]
+\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 3.pdf}}{p. 9}
+\item[(b)] A buyer today receives the imminent dividend and the growing stream. Tomorrow's buyer receives only the latter:
+\[
+ P_{\rm cum}=D_0+\frac{D_0(1+g)}{r-g}=2+\frac{2(1.05)}{0.10-0.05}=\$44,\qquad
+ P_{\rm ex}=44-2=\$42.
+\]
+\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 3.pdf}}{p. 10}
+\item[(c)] $85=6/(r-0.04)$ implies $r=6/85+0.04=11.06\%$ to two decimal places.\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 3.pdf}}{p. 11}
+\item[(d)] The stream beginning with \$4 is valued at date 1, one period before that payment:
+\[
+\begin{array}{lrrrrr}
+ t&0&1&2&3&4\\\hline
+ D_t&\text{--}&3&4&4(1+g)&4(1+g)^2
+\end{array}
+\]
+\[
+ 45=\frac{3}{1.11}+\frac{4}{1.11(0.11-g)}
+ \quad\Longrightarrow\quad g=0.11-\frac{4}{45(1.11)-3}\simeq2.48\%.
+\]
+\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 3.pdf}}{p. 12}
+\end{enumerate}
+
+\Needspace{6\baselineskip}
+\subsubsection{Exercise 3: rationing capital}
+\textbf{Question.} A company has a limit of \$200 million to invest and has the following possible investment opportunities. The cost of capital is $r=8\%$.
+\[
+\begin{array}{lrrr}
+ \text{Project}&\text{Investment (millions)}&\text{NPV (millions)}&\text{IRR (\%)}\\\hline
+ A&100&140&15\\ B&20&20&15\\ C&50&65&43\\ D&50&-10&5\\ E&150&30&10\\ F&40&32&50\\ G&20&18&30
+\end{array}
+\]
+Given the limited amount of investment, what is the maximum NPV that the company can obtain?\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 3.pdf}}{p. 13}
+
+\textbf{Supplied tutorial solution.} Capital rationing prevents the firm from taking every positive-NPV project. An internal constraint is \emph{soft}; an external constraint is \emph{hard}. Maximise NPV subject to $I\le I^*$. For scarce investment funds, rank the NPV created per dollar invested, $PI=\mathrm{NPV}/I$:
+\[
+\begin{array}{lrrrrrrr}
+ \text{Rank order}&A&C&B&G&F&E&D\\\hline
+ PI&1.40&1.30&1.00&0.90&0.80&0.20&-0.20
+\end{array}
+\]
+Take A, C, B and G. They cost $100+50+20+20=\$190$ million and generate $140+65+20+18=\mathbf{\$243}$ \textbf{million} of NPV.\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 3.pdf}}{p. 14}
+
+\textbf{Why not rank by IRR?} \textbf{Supplied answer.} IRR puts F (50\%), C (43\%) and G (30\%) first. It ignores scale: A has the largest NPV despite its 15\% IRR.\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 3.pdf}}{p. 14}
+
+\textbf{Independent check and PI convention.} With indivisible projects, the exact problem is
+\[
+ \max_{x_j\in\{0,1\},\ j=A,\ldots,G}\ \sum_j x_j\mathrm{NPV}_j
+ \quad\text{subject to}\quad \sum_j x_j I_j\le200.
+\]
+Checking all 128 subsets confirms the allocation; a ratio ranking need not always find the best combination. The recap gives $PI>1$ as an example threshold alongside $PI=\mathrm{NPV}/I$. For that \emph{net} ratio positive value means $PI>0$. The usual threshold of one applies to the \emph{gross} ratio $PV(\text{future net flows})/I=1+\mathrm{NPV}/I$. Do not discard G for having a net ratio below one.\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/BSc EFDS _ BUSI50004 CF and CM _ Tutorial 3.pdf}}{pp. 4, 14}
+
+\Needspace{6\baselineskip}
+\subsection{Problem Set 3: securities and investment criteria}
+\textit{Total: 24 points. Due Wednesday 28 October 2026 at 9:00. Problems 1--4 cover Section 3; problems 5--8 cover Section 4.}\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/EFDS-Autumn26-Problem Set 3.pdf}}{pp. 1--2}
+
+\Needspace{6\baselineskip}
+\subsubsection{Problem 1: an imminent coupon}
+\textbf{Question (2 points).} A bond with par value \$1,000 and an annual coupon (i.e. interest payment) of 8\% matures in six years. The current yield on similar bonds is 6\%. What is the current price of the bond assuming the first interest payment is just about to be paid?\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/EFDS-Autumn26-Problem Set 3.pdf}}{p. 1, Q1}
+
+\textbf{Supplied solution.} Include the \$80 coupon at date 0 in addition to the six future coupons.\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/EFDS-PS3-SOLS26.pdf}}{p. 1, Q1}
+\[
+\begin{array}{lrrrrrrr}
+ t&0&1&2&3&4&5&6\\\hline
+ \text{Coupon}&80&80&80&80&80&80&80\\
+ \text{Principal}&0&0&0&0&0&0&1{,}000
+\end{array}
+\]
+\[
+ P=80+80\,AF(6,6\%)+1{,}000\,DF(6,6\%)\simeq80+80(4.917)+1{,}000(0.705)\simeq\$1{,}178.
+\]
+
+\Needspace{6\baselineskip}
+\subsubsection{Problem 2: earnings yield}
+\textbf{Question (2 points).} A firm has no growth opportunities and pays out all its earnings as dividends. Its earnings are expected to stay level in the future at \$5 per share. Its current stock price is \$60. What is its implicit discount rate (also known as its market capitalization rate)?\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/EFDS-Autumn26-Problem Set 3.pdf}}{p. 1, Q2}
+
+\textbf{Supplied solution.} With no growth, $P_0=\mathrm{EPS}/r$. Thus $r=\mathrm{EPS}/P_0=5/60\simeq8.33\%$.\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/EFDS-PS3-SOLS26.pdf}}{p. 1, Q2}
+
+\Needspace{6\baselineskip}
+\subsubsection{Problem 3: the ex-dividend price}
+\textbf{Question (2 points).} Suppose there is a perfect capital market with no frictions or taxes. Moreover, suppose there are no arbitrage opportunities remaining in this capital market. The current price of a stock is \$15. It is going to pay a dividend of \$2. What will be the price tomorrow after it goes ex-dividend?\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/EFDS-Autumn26-Problem Set 3.pdf}}{p. 1, Q3}
+
+\textbf{Supplied solution.} No arbitrage requires $P_{\rm cum}-P_{\rm ex}=D$. Hence $P_{\rm ex}=15-2=\$13$.\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/EFDS-PS3-SOLS26.pdf}}{p. 1, Q3}
+
+\Needspace{6\baselineskip}
+\subsubsection{Problem 4 (examination question): changing dividend growth}
+\textbf{Question (6 points total).}
+\begin{enumerate}
+\item[(a)] (3 points) The Elephant Corporation pays dividends annually. Its next dividend will be paid one year from now and is expected to be \$10. The dividend will grow at $g_1=15\%$ for two years and then at $g_2=5\%$ forever after that. What is the stock's current price if its market capitalization rate is 8\%?
+\item[(b)] (3 points) WVC pays dividends annually. It has just paid a dividend of \$3.23 a share. This dividend is expected to grow at 20\% per year for two years, 15\% per year for four years after that and then at 3\% forever thereafter. Suppose the opportunity cost of capital and hence the discount rate is 10\%. What will be the price of a share of WVC?\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/EFDS-Autumn26-Problem Set 3.pdf}}{p. 1, Q4}
+\end{enumerate}
+\textbf{Supplied solution.}
+\begin{enumerate}
+\item[(a)] Elephant's payments at dates $1,2,3,4$ are $10$, $10(1.15)$, $10(1.15)^2$ and $10(1.15)^2(1.05)$. Date 3 starts the perpetuity valued at date 2:
+\[
+ P_0=\frac{10}{1.08}+\frac{10(1.15)}{1.08^2}+\frac{1}{1.08^2}\frac{10(1.15)^2}{0.08-0.05}\simeq\$397.
+\]
+\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/EFDS-PS3-SOLS26.pdf}}{p. 2, Q4a}
+\item[(b)] WVC's \$3.23 was paid in the past; exclude it. Use $D_1=3.23(1.20)$, $D_2=3.23(1.20)^2$, $D_{2+j}=D_2(1.15)^j$ for $j=1,\ldots,4$ and $D_7=D_6(1.03)$. The rounded schedule is
+\[
+\begin{array}{lrrrrrrr}
+ t&1&2&3&4&5&6&7\\\hline
+ D_t&3.88&4.65&5.35&6.15&7.07&8.13&8.37
+\end{array}
+\]
+\[
+\begin{aligned}
+ P_0&\simeq\frac{3.88}{1.1}+\frac{4.65}{1.1^2}+\frac{5.35}{1.1^3}+\frac{6.15}{1.1^4}+\frac{7.07}{1.1^5}
+ +\frac{1}{1.1^5}\frac{8.13}{0.10-0.03}\\
+ &\simeq\$92.
+\end{aligned}
+\]
+\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/EFDS-PS3-SOLS26.pdf}}{p. 2, Q4b}
+\textbf{Supplied alternative.} Use a growing annuity for four payments, then a growing perpetuity:
+\[
+ P_0\simeq\frac{3.88}{1.1}+\frac{4.65}{1.1(0.10-0.15)}\left[1-\left(\frac{1.15}{1.1}\right)^4\right]
+ +\frac{8.13}{1.1^5(0.10-0.03)}\simeq\$92.
+\]
+\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/EFDS-PS3-SOLS26.pdf}}{p. 3, Q4b}
+\textbf{Timing check.} This expression groups dates 2--5 and starts the perpetuity at 6. The accompanying verbal shortcut instead starts the four-year annuity at \$5.35 (date 3) and the perpetuity at \$8.37 (date 7). Both work: for the latter, price $D_1,D_2$ separately, discount the annuity from date 2 and the perpetuity from date 6. Unrounded dividends give about \$92.14. The displayed \$8.37 uses rounded \$8.13; the unrounded date-7 dividend is about \$8.38.
+\end{enumerate}
+
+\Needspace{6\baselineskip}
+\subsubsection{Problem 5: mutually exclusive projects}
+\textbf{Question (2 points).} Two mutually exclusive projects have the following cash flows:
+\[
+\begin{array}{lrrr}
+ &C_0&C_1&\mathrm{IRR}\\\hline A&-500&600&20\%\\ B&-60&80&33\%
+\end{array}
+\]
+For what range of discount rates between 0 and 50\% should B be chosen?\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/EFDS-Autumn26-Problem Set 3.pdf}}{p. 2, Q5}
+
+\noindent\begin{minipage}{\linewidth}
+\textbf{Supplied solution.}\\
+\centering\includegraphics[width=.62\linewidth]{figures/76f52fba099aef27fc812fbde694d95365d977ed497e3b6f81542b510054df0c.png}\\
+\small Schematic NPV comparison: the crossover is not either project's own IRR.\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/EFDS-PS3-SOLS26.pdf}}{p. 3, Q5}
+\end{minipage}
+
+Compare $\mathrm{NPV}_A=-500+600/(1+r)$ with $\mathrm{NPV}_B=-60+80/(1+r)$. If both are negative, choose neither. Find the crossover by trial or by taking the IRR of A minus B, with flows $(-440,520)$:
+\[
+ -440+\frac{520}{1+r}=0\quad\Longrightarrow\quad r=520/440-1\simeq18.2\%.
+\]
+Above this rate B beats A. Choose B between roughly 18.2\% and 33\%.\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/EFDS-PS3-SOLS26.pdf}}{p. 3, Q5}
+
+\textbf{Endpoint check.} At $18.1818\ldots\%$ A and B tie. At $80/60-1=33\tfrac13\%$, B ties with doing nothing. The strict preference interval excludes the endpoints.
+
+\Needspace{6\baselineskip}
+\subsubsection{Problem 6: a two-year payback cutoff}
+\textbf{Question (2 points).} Projects A and B have the following cash flows:
+\[
+\begin{array}{lrrrrr}
+ &C_0&C_1&C_2&C_3&C_4\\\hline A&(200)&80&60&100&60\\ B&(80)&45&40&0&0
+\end{array}
+\]
+If a company uses the payback rule with a cutoff period of 2 years, which projects would it accept?\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/EFDS-Autumn26-Problem Set 3.pdf}}{p. 2, Q6}
+
+\textbf{Supplied solution.} By date 2 A has recovered $80+60=140<200$; reject it. B has recovered $45+40=85\ge80$; accept \textbf{B only}.\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/EFDS-PS3-SOLS26.pdf}}{p. 4, Q6}
+
+\Needspace{6\baselineskip}
+\subsubsection{Problem 7: two internal rates of return}
+\textbf{Question (2 points).} Consider the following project.
+\[
+\begin{array}{rrrrrr}
+ C_0&C_1&C_2&C_3&C_4&C_5\\\hline -280&550&-180&250&100&-500
+\end{array}
+\]
+Design an appropriate IRR rule for opportunity costs of capital between 0\% and 100\%. (i.e. For which opportunity costs of capital should you accept the project and for which should you reject it?)\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/EFDS-Autumn26-Problem Set 3.pdf}}{p. 2, Q7}
+
+\noindent\begin{minipage}{\linewidth}
+\textbf{Supplied solution.}\\
+\centering\includegraphics[width=.44\linewidth]{figures/cbd7c510c31596fc2b74cb3abb57fce9ccd3cfcf5c33860c0becd8c2af000f08.png}\\
+\small Discounted cash flow against the discount rate $i$.\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/EFDS-PS3-SOLS26.pdf}}{p. 4, Q7}
+\end{minipage}
+
+Accept between 6.9\% and 76.8\%; reject outside this interval within the stated range.\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/EFDS-PS3-SOLS26.pdf}}{p. 4, Q7}
+
+\textbf{Independent check.} With $v=1/(1+i)$, solve
+\[
+ DCF(i)=-280+550v-180v^2+250v^3+100v^4-500v^5=0.
+\]
+The roots in range are approximately 6.8927\% and 76.8223\%, where the investor is indifferent. At $i=0,10\%,100\%$ the respective NPVs are $-60$, $16.91$ and $-28.125$, confirming the direction of the rule.
+
+\Needspace{6\baselineskip}
+\subsubsection{Problem 8 (examination question): reinvesting project receipts}
+\textbf{Question (6 points total).} Ashok Narayan has \$1,000 to invest. He could invest it in the bank at 10\%. Alternatively, he could invest in the following project.
+\[
+\begin{array}{rrrrr}
+ C_0&C_1&C_2&C_3&C_4\\\hline -1{,}000&725&825&875&-1{,}450
+\end{array}
+\]
+\begin{enumerate}
+\item[(i)] (2 points) At date 4, how much will Ashok have if he puts his \$1,000 in the bank at date 0?
+\item[(ii)] (2 points) At date 4, how much will Ashok have if he puts his \$1,000 in the project at date 0 and puts the cash flows the project generates in the bank?
+\item[(iii)] (2 points) What is the NPV of the project?\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/EFDS-Autumn26-Problem Set 3.pdf}}{p. 2, Q8}
+\end{enumerate}
+\textbf{Supplied solution.}
+\begin{enumerate}
+\item[(i)] Bank: $1{,}000(1.10)^4=\$1{,}464.10$.
+\item[(ii)] Project: $725(1.10)^3+825(1.10)^2+875(1.10)-1{,}450=\$1{,}475.725$.
+\item[(iii)] Discounting the cash flows gives
+\[
+ \mathrm{NPV}=-1{,}000+\frac{725}{1.1}+\frac{825}{1.1^2}+\frac{875}{1.1^3}-\frac{1{,}450}{1.1^4}\simeq\$7.94.
+\]
+Given certain cash flows the project beats the bank by \$7.94 in today's dollars.\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/EFDS-PS3-SOLS26.pdf}}{pp. 4--5, Q8}
+\end{enumerate}
+\textbf{Independent correction.} The intermediate comparison prints $-(\mathrm{ii})+(\mathrm{iii})$ and $1{,}475.25$. Use (ii) minus (i) and retain all digits: $(1{,}475.725-1{,}464.10)/1.1^4=7.9400\ldots$, confirming the final NPV.\sourcecite{\detokenize{sources/tutorials/2026-10-23_03/EFDS-PS3-SOLS26.pdf}}{p. 4, Q8iii}
+\end{document}

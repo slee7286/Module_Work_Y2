@@ -1,0 +1,59 @@
+\paragraph{Supplied tutorial-written answer.}\mbox{}\par
+\label{ans:W4-PS2-DE-Q2}
+\begin{itemize}
+\item Demand elasticity describes the causal price effect on quantity demanded, expected to be negative when signed. A demand shock, such as nice weather bringing customers to a restaurant, raises demand and pushes both price and quantity up along supply or marginal cost.
+\item A regression mixes that positive association with the negative demand relationship. Quantity can appear relatively insensitive to price, or even increasing in price. The positive demand-elasticity magnitude is underestimated under the maintained assumptions.
+\end{itemize}
+\sourcecite{source/tutorials/2026-10-29_04/Tutorial 4 - slides.pdf}{physical pp.~4--5}
+
+\paragraph{Supplied recap: which curve do the observations trace?}\mbox{}\par
+The restaurant charges a factor $\mu$ over marginal cost:
+\[
+ p=\mu c'(y),\qquad c(y)=Cy^\theta,\qquad
+ c'(y)=\theta Cy^{\theta-1},\qquad
+ \log p=\log(\mu\theta C)+(\theta-1)\log y.
+\]
+Here $C>0$, $y>0$ and $\theta>0$; the upward-supply pictures additionally require $\theta>1$. \textbf{The elasticity of total cost is $\theta$, while the elasticity of marginal cost is $\theta-1$.} The latter, not $\theta$, follows from the displayed cost function. For $\theta\ne1$, the inverse relation shown is
+\[
+ \log y=\frac1{\theta-1}\log p-\frac1{\theta-1}\log(\mu\theta C).
+\]
+\sourceinfo{Physical p.~7 calls $\theta$ ``the elasticity of marginal cost with respect to output $y$''. That supplied label is inconsistent with its own $c(y)=Cy^\theta$ and $c'(y)=\theta Cy^{\theta-1}$; the necessary correction is visible in both editions.}
+\sourcecite{source/tutorials/2026-10-29_04/Tutorial 4 - slides.pdf}{physical pp.~6--8}
+
+\Needspace{22\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\centering
+\begin{minipage}{.48\linewidth}\centering\resizebox{\linewidth}{!}{\input{tutorial/figures/p008.tex}}\end{minipage}\hfill
+\begin{minipage}{.48\linewidth}\centering\resizebox{\linewidth}{!}{\input{tutorial/figures/p009.tex}}\end{minipage}
+\par\smallskip\raggedright\textbf{Only cost shocks: ideal case.} Draw $C$ randomly, holding demand and the markup factor fixed. Low/high cost shifts supply; resulting price--quantity observations trace the unchanged demand curve, allowing its elasticity to be identified.
+\sourcecite{source/tutorials/2026-10-29_04/Tutorial 4 - slides.pdf}{physical pp.~8--9; original vector artwork, native labels}
+\end{minipage}
+
+\Needspace{22\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\centering
+\begin{minipage}{.48\linewidth}\centering\resizebox{\linewidth}{!}{\input{tutorial/figures/p011.tex}}\end{minipage}\hfill
+\begin{minipage}{.48\linewidth}\centering\resizebox{\linewidth}{!}{\input{tutorial/figures/p012.tex}}\end{minipage}
+\par\smallskip\raggedright\textbf{Only demand shocks: worst case for estimating demand.} Demand is $y=dp^{-\delta}$, hence $\log y=\log d-\delta\log p$. Hold $C$ and supply fixed; draw $d$ randomly. Good/bad weather changes restaurant demand, moving the observed equilibria \emph{along supply}, not along demand. Estimating a demand elasticity from these observations gets the wrong curve.
+\sourcecite{source/tutorials/2026-10-29_04/Tutorial 4 - slides.pdf}{physical pp.~10--12; original vector artwork, native labels}
+\end{minipage}
+\begin{itemize}
+\item \textbf{Reality.} Both supply and demand shocks occur, mixing the negative demand relationship with positive supply comovement. Demand shocks bias the inferred demand-elasticity magnitude downward in the maintained model; supply shocks help identify demand. The slides point to Lecture Note 2 for a mathematical proof.
+\item \textbf{Three identification strategies.} Experimentation, controls, instrumental variables. \emph{Supplementary explanation:} a price experiment breaks the correlation with unobserved demand; adequate controls absorb confounding demand determinants; a valid cost-side instrument moves price without directly moving demand. Each strategy needs its own independence/exclusion assumptions.
+\end{itemize}
+\sourcecite{source/tutorials/2026-10-29_04/Tutorial 4 - slides.pdf}{physical pp.~13--14}
+
+\paragraph{Independent qualification and sign check --- nonofficial.}\mbox{}\par
+\textbf{Regression direction matters.} The preserved question says to regress log \emph{price on quantity}. The elasticity in $q=\log y=a-\delta r$, $r=\log p$, is instead the \emph{quantity-on-price} slope $-\delta$. Under demand $q=a-\delta r$ and supply $q=b+\sigma r$, with $\delta,\sigma>0$, uncorrelated intercept shocks $a,b$, finite variances $V_a,V_b\geq0$, and $V_a+V_b>0$,
+\[
+ r=\frac{a-b}{\delta+\sigma},\qquad
+ q=\frac{\sigma a+\delta b}{\delta+\sigma},\qquad
+ \beta_{q\mid r}=\frac{\sigma V_a-\delta V_b}{V_a+V_b}.
+\]
+Thus $\hat\delta=-\beta_{q\mid r}\leq\delta$, strictly if $V_a>0$. It can even be negative if observed equilibrium comovement is positive. The literal inverse-regression slope is
+\[
+ \beta_{r\mid q}=\frac{\sigma V_a-\delta V_b}{\sigma^2V_a+\delta^2V_b},
+\]
+which is not directly comparable with positive $\delta$. Correlated shocks, measurement error or misspecification remove the general bias-sign guarantee. The slides' qualitative conclusion uses the correctly oriented demand-elasticity interpretation and maintained shock assumptions, not an unrestricted property of every regression.
+
+\textbf{Recap.} Cost shocks can trace demand, while demand shocks trace supply. Identify the moving curve and the regression direction before treating a correlation as an elasticity.

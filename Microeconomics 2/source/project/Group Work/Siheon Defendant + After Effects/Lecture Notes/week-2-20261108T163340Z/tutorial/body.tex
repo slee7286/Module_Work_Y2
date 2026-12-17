@@ -1,0 +1,353 @@
+% Native editable fragment; resolve assets relative to the run root.
+% Packages: amsmath,amssymb,graphicx,booktabs,array,needspace,xurl.
+\begingroup
+\emergencystretch=3em
+\subsection{Tutorial 2: monopoly recap and identification --- 15 October 2026}
+\label{tutorial:week2}
+\sourceinfo{Melik Koca; October 2026. The exact day is provisional, inferred from the event-folder date. Native reconstruction, not recovered original TeX. The 36-page deck covers a recap, PS1 Q1 and Q2(a), and identification; it is not a new 36-question problem set.}
+\sourcecite{source/tutorials/2026-10-15_02/tutorial 2 slides.pdf}{physical pp.~1--3}
+
+\subsubsection{Constant elasticity: why the power curve is necessary}
+\begin{itemize}
+\item \textbf{Notation and domain.} Quantity demanded is $y=D(p)>0$ for $p>0$; $d>0$ is a scale constant. Demand elasticity is the positive magnitude $\delta=-D'(p)p/D(p)$. For a differentiable positive demand function on a connected interval of positive prices, constant $\delta$ implies
+\begin{align*}
+ -\frac{dy}{dp}\frac py&=\delta\quad\text{for all }p, & \frac{dy}{y}&=-\delta\frac{dp}{p},\\
+ \int\frac{dy}{y}&=-\delta\int\frac{dp}{p}, & \ln y&=-\delta\ln p+k,\\
+ y&=e^k e^{-\delta\ln p}=dp^{-\delta}, &d&=e^k>0.
+\end{align*}
+The exponential undoes the logarithm: $e^{-\delta\ln p}=p^{-\delta}$. In log coordinates, $\ln y=\ln d-\delta\ln p$ is a straight line of slope $-\delta$.
+\item \textbf{Supply counterpart.} For $S(p)>0$, constant supply elasticity $\sigma=S'(p)p/S(p)$ gives $dS/S=\sigma\,dp/p$, hence $S(p)=sp^\sigma$, $s>0$. Standard upward supply has $\sigma>0$. A monopolist has no demand-independent supply curve; interpreting this curve as marginal cost requires a competitive supply/cost benchmark.
+\item \textbf{Recap.} Constant elasticity fixes a percentage response at every price, not a constant slope in levels. Integrating the percentage-response equation gives the power curve; differentiating it recovers the original elasticity.
+\end{itemize}
+\sourcecite{source/tutorials/2026-10-15_02/tutorial 2 slides.pdf}{physical p.~4}
+
+\subsubsection{Monopoly markup: the marginal-revenue derivation}
+\begin{itemize}
+\item \textbf{Feasible choice.} Let $c(y)$ be total cost and $p=P_D(y)$ differentiable inverse demand on an invertible downward-sloping branch. The source writes $\max_y py-c(y)$; economically, output must satisfy $y\geq0$:
+\[
+ \max_{y\geq0}\{P_D(y)y-c(y)\}.
+\]
+For an interior optimum with $y>0$, $p>0$ and $c'(y)>0$,
+\begin{align*}
+ \underbrace{p+y\frac{dp}{dy}}_{MR}&=\underbrace{\frac{dc}{dy}}_{c'(y)},\\
+ p\left[1+\frac yp\frac{dp}{dy}\right]&=c'(y),\\
+ \frac yp\frac{dp}{dy}&=\frac{1}{(p/y)(dy/dp)}=-\frac1\delta,\\
+ p\left[1-\frac1\delta\right]&=c'(y),\qquad
+ \mu\equiv\frac{p}{c'(y)}=\frac\delta{\delta-1}.
+\end{align*}
+\item \textbf{Restrictions and interpretation.} A positive-cost interior solution requires $\delta>1$. Check global optimality, feasibility and boundaries: the first-order condition alone is not sufficient in a general cost model. With constant positive marginal cost and constant $\delta>1$, $R(y)=d^{1/\delta}y^{1-1/\delta}$ is strictly concave, making the stationary point the global optimum.
+  \begin{itemize}
+  \item $\mu$ is a markup \emph{factor}; the percentage markup over cost is $100(\mu-1)\%$. The Lerner index is $(p-c')/p=1/\delta$.
+  \item $d\mu/d\delta=-1/(\delta-1)^2<0$: more elastic demand reduces the optimal markup. As $\delta\to\infty$, $\mu\to1$.
+  \item \textbf{Precision correction.} The slide's phrase ``the bracket term is the reciprocal of $-\delta$'' applies to $(y/p)(dp/dy)$, \emph{not} the whole bracket $1+(y/p)(dp/dy)$.
+  \end{itemize}
+\item \textbf{Recap.} Selling another unit earns its price but cuts revenue on existing units. The elasticity converts that price-cut loss into $p/\delta$; equating the remaining marginal revenue to marginal cost yields the markup.
+\end{itemize}
+\sourcecite{source/tutorials/2026-10-15_02/tutorial 2 slides.pdf}{physical p.~5}
+
+\subsubsection{Surplus: complete integration and convergence conditions}
+\begin{itemize}
+\item \textbf{Consumer surplus.} At the competitive benchmark $y^*=D(p^*)=S(p^*)$, with $D(p)=dp^{-\delta}$, $d>0$, $p^*>0$ and $\delta>1$,
+\begin{align*}
+ CS&=\int_{p^*}^{\infty}dp^{-\delta}\,dp
+ =d\left[\frac{p^{1-\delta}}{1-\delta}\right]_{p^*}^{\infty}
+ =\frac{d(p^*)^{1-\delta}}{\delta-1}
+ =\frac{p^*y^*}{\delta-1}.
+\end{align*}
+Here the first $d$ in $dp^{-\delta}$ is the demand scale, whereas $dp$ after the integrand is the integration differential. The upper endpoint vanishes only because $\delta>1$; unbounded isoelastic demand has infinite $CS$ when $\delta\leq1$.
+\item \textbf{Producer surplus.} For $S(p)=sp^\sigma$ and $\sigma>0$ (more generally, the row integral converges for $\sigma>-1$),
+\begin{align*}
+ PS&=\int_0^{p^*}sp^\sigma\,dp
+ =s\left[\frac{p^{1+\sigma}}{1+\sigma}\right]_0^{p^*}
+ =\frac{s(p^*)^{1+\sigma}}{1+\sigma}
+ =\frac{p^*y^*}{1+\sigma}.
+\end{align*}
+The lower endpoint is zero. The last equalities use $y^*=d(p^*)^{-\delta}$ and $y^*=s(p^*)^\sigma$, respectively.
+\item \textbf{Economic scope.} These row-area formulae assume nonnegative reservation/supply prices over the displayed ranges, quasilinear surplus interpretation and no externalities. $PS=py-VC(y)$ when inverse supply is marginal cost and $VC(0)=0$; profit subtracts fixed costs. The surplus coefficients are multiples of revenue, not necessarily fractions below one.
+\item \textbf{Recap.} Add the quantity available in each price band. Integration turns the power curves into simple revenue multiples; the endpoint conditions decide whether those areas are finite.
+\end{itemize}
+\sourcecite{source/tutorials/2026-10-15_02/tutorial 2 slides.pdf}{physical p.~6}
+
+\subsubsection{PS1, Question 1: Polish restaurant --- complete question}
+\label{q:W2-PS1-Q1}
+\input{tutorial/question-PS1-Q1.tex}
+\sourcecite{source/tutorials/2026-10-15_02/tutorial 2 slides.pdf}{physical pp.~7--8, Q1(a)--(d)}
+\sourceinfo{Stable IDs PS1-Q1a--PS1-Q1d match the complete Week 1 question and its PS1 ledger. This is the repeated question, not a new problem.}
+
+\paragraph{Worked answer --- supplied tutorial-written answer.}\label{ans:W2-PS1-Q1}
+\textbf{Authority.} These are the Week 2 deck's written answers, not the standalone PS1 solutions. Independent qualifications and derivations are labelled separately.
+\begin{itemize}
+\item \textbf{(a)} ``Smaller. One more dish means a lower price on every dish, not only the new one:''
+\[
+ MR=\underbrace{p}_{\text{the new meal}}+
+ \underbrace{y\frac{dp}{dy}}_{\text{price cut}\times\text{meals already sold}}
+ =p\left(1-\frac1\delta\right)=\frac23p\quad(\delta=3).
+\]
+\item \textbf{(b)} ``Markup $\mu=\delta/(\delta-1)=3/2$, so $p=1.5\times\pounds5=\pounds7.50$.''
+\sourcecite{source/tutorials/2026-10-15_02/tutorial 2 slides.pdf}{physical p.~9}
+\item \textbf{(c)} ``\pounds7.50 maximises profit, not welfare: $p_M^*=\pounds7.50>c'(y)=\pounds5$. A diner who values a dish at \pounds6 is turned away although it costs \pounds5 to make --- that trade would have made both sides better off. Welfare is maximised at $p=c'(y)$; the monopolist restricts output to force the price up.''
+\item \textbf{(d)} With $\sigma=5\%/10\%=0.5$, $\delta=3$, $\mu=1.5$ and $p^*y^*=5\times30=150$,
+\[
+ DWL\simeq p^*y^*\left(\frac12\right)
+ \left(\frac{\sigma\delta}{\sigma+\delta}\right)(\mu-1)^2
+ =150\times\frac12\times\frac{1.5}{3.5}\times0.25\simeq\pounds8.
+\]
+\sourcecite{source/tutorials/2026-10-15_02/tutorial 2 slides.pdf}{physical p.~10}
+\end{itemize}
+
+\paragraph{Independent mathematical checks and qualifications --- nonofficial.}
+\begin{itemize}
+\item \textbf{Elasticity convention.} The supplied percentage approximation is $\delta\simeq30/10=3$, not an exact log-change estimate. If the 30\% fall after a 10\% rise were exact, constant-elasticity demand would imply $\delta=-\ln(0.7)/\ln(1.1)\simeq3.7423$ and $p_M\simeq\pounds6.8233$. ``About 30\%'' supports retaining the tutorial's approximation; it does not make derivative and finite-change elasticities identical. Similarly $\sigma\simeq0.5$ is approximate.
+\item \textbf{Dependence on elasticity, part (b).} For $MC=5$, $p_M=5\delta/(\delta-1)$ and $dp_M/d\delta=-5/(\delta-1)^2<0$. Customers who switch more readily limit the restaurant's profitable markup.
+\item \textbf{Welfare scope, part (c).} With the same cost technology, no externalities and uniform pricing, $W'(y)=P_D(y)-MC(y)$. Excluded units with value above cost would raise total surplus. The \pounds1 net gain from a \pounds6 valuation and \pounds5 cost is feasible, but a price of exactly \pounds5 leaves the seller indifferent rather than strictly better off.
+\item \textbf{Source-model conflict in (d).} Constant $MC=5$ in the opening assumptions and upward supply $S(p)=sp^{0.5}$ interpreted as marginal cost cannot be the same unrestricted technology. The deck's \pounds8 is a local approximation under the additional supply assumption, not an exact constant-cost welfare loss. Its unrounded value is $225/28\simeq\pounds8.0357$.
+  \begin{itemize}
+  \item Set $h=(y^*-y_M)/y^*$ and $t=\mu-1$. Linearising inverse curves at the competitive point gives $p_D(y_M)/p^*\simeq1+h/\delta$ and $MC(y_M)/p^*\simeq1-h/\sigma$.
+  \item In $p_D=(1+t)MC$, discard products of small changes: $h\simeq t/(1/\delta+1/\sigma)=t\sigma\delta/(\sigma+\delta)$. The loss triangle is $\tfrac12(y^*-y_M)(p_D-MC)$ with wedge approximately $p^*t$. Substitution gives the supplied approximation. A 50\% markup is not particularly small.
+  \end{itemize}
+\item \textbf{Two coherent exact comparisons, not replacements for the supplied answer.} Additionally calibrate demand by $D(5)=30$, so $D(p)=30(p/5)^{-3}$ and $P_D(y)=5(y/30)^{-1/3}$. Put $u=y/30$.
+  \begin{itemize}
+  \item Keeping $MC=5$ gives $y_M=30(7.5/5)^{-3}=80/9$ and
+\[
+ DWL=150\left[\frac32u^{2/3}-u\right]_{8/27}^{1}
+ =\frac{175}{9}\simeq\pounds19.4444.
+\]
+  \item Instead interpreting $S(p)=30(p/5)^{1/2}$ as competitive supply gives $MC(y)=5u^2$. Then $\tfrac23\,5u^{-1/3}=5u^2$, so $u_M=(2/3)^{3/7}$, $y_M\simeq25.2147$, $p_M\simeq\pounds5.2982$ and $MC(y_M)\simeq\pounds3.5321$. The markup is still $1.5$, but it multiplies marginal cost at the monopoly quantity, not \pounds5:
+\[
+ DWL=150\left[\frac32u^{2/3}-\frac{u^3}{3}\right]_{(2/3)^{3/7}}^1
+ \simeq\pounds4.2995.
+\]
+  \end{itemize}
+\item \textbf{Recap.} The supplied estimate is about \pounds8. Different exact cost models produce different losses; preserve the estimate and its approximation status instead of combining incompatible cost assumptions.
+\end{itemize}
+
+\subsubsection{PS1, Question 2(a): theme park --- complete supplied question}
+\label{q:W2-PS1-Q2a}
+\input{tutorial/question-PS1-Q2a.tex}
+\sourcecite{source/tutorials/2026-10-15_02/tutorial 2 slides.pdf}{physical pp.~11--12; repeated part (a) on physical p.~13}
+\paragraph{Worked answer --- supplied tutorial-written answer.}\label{ans:W2-PS1-Q2a}
+\begin{itemize}
+\item ``Without an entry fee this is the monopolist's problem. With $\delta=5$:''
+\[
+ \mu=\frac\delta{\delta-1}=\frac54=1.25,
+ \qquad p=1.25\times\pounds10=\pounds12.50\text{ per ride}.
+\]
+\item ``Demand for rides is more elastic than for Polish food (5 to 3), so the markup is smaller (25\% to 50\%).''
+\item \textbf{Independent check --- nonofficial.} $MR=p(1-1/5)=4p/5=10$ gives $p=12.50$. The phrase ``25\% to 50\%'' compares the theme park with the restaurant; moving from the restaurant to the park reduces the markup from 50\% to 25\%.
+\end{itemize}
+\sourcecite{source/tutorials/2026-10-15_02/tutorial 2 slides.pdf}{physical p.~13}
+\sourceinfo{Stable ID PS1-Q2a matches Week 1 PS1-Q2(a). The full Q2(a)--(d) remains in the Week 1 pairing record; this deck supplies only (a), omitting even the later 200-rides calibration. Future assembly must retain the complete Q2 once, attach this tutorial-written answer at (a), and preserve the separately labelled independent answers from Week 1. No Week 2 PS PDF was supplied.}
+
+\subsubsection{Two lines moving together: chart questions and revealed comparisons}
+\sourcecite{source/tutorials/2026-10-15_02/tutorial 2 slides.pdf}{physical p.~14}
+\paragraph{Chart question T2-GUESS1: Guess ``?''}\mbox{}\par
+\label{q:T2-GUESS1}
+\begin{minipage}{\linewidth}
+\textbf{Original chart question: automotive air-bag recalls and an unknown series.}\par\smallskip
+\sourcecite{source/tutorials/2026-10-15_02/tutorial 2 slides.pdf}{physical p.~15}
+\input{tutorial/figures/p015.tex}
+\end{minipage}
+\paragraph{Supplied chart reveal, not a causal answer.}\mbox{}\par\label{ans:T2-GUESS1}
+\begin{minipage}{\linewidth}
+\textbf{The hidden series is popularity of the first name Killian.}\par\smallskip
+\sourcecite{source/tutorials/2026-10-15_02/tutorial 2 slides.pdf}{physical p.~16}
+\input{tutorial/figures/p016.tex}
+\end{minipage}
+\begin{itemize}
+\item The chart compares automotive recalls for issues with air bags with babies of all sexes born in the US named Killian. Similar movements do not establish that either causes the other; the two axes also use different units.
+\end{itemize}
+
+\paragraph{Chart question T2-GUESS2: Guess ``?''}\mbox{}\par
+\label{q:T2-GUESS2}
+\begin{minipage}{\linewidth}
+\textbf{Original chart question: Coca-Cola's stock price and an unknown series.}\par\smallskip
+\sourcecite{source/tutorials/2026-10-15_02/tutorial 2 slides.pdf}{physical p.~17}
+\input{tutorial/figures/p017.tex}
+\end{minipage}
+\paragraph{Supplied chart reveal, not a causal answer.}\mbox{}\par\label{ans:T2-GUESS2}
+\begin{minipage}{\linewidth}
+\textbf{The hidden series is Google searches for `who is jk rowling'.}\par\smallskip
+\sourcecite{source/tutorials/2026-10-15_02/tutorial 2 slides.pdf}{physical p.~18}
+\input{tutorial/figures/p018.tex}
+\end{minipage}
+\begin{itemize}
+\item Relative Google search volume is paired with the opening price of The Coca-Cola Company (KO) on the first trading day of the year. The reveal supplies an identity, not evidence of a mechanism.
+\end{itemize}
+
+\paragraph{A plausible-looking relationship is not enough either.}\mbox{}\par
+\begin{minipage}{\linewidth}
+\textbf{Business degrees and accountants/auditors in Michigan.}\par\smallskip
+\sourcecite{source/tutorials/2026-10-15_02/tutorial 2 slides.pdf}{physical p.~19}
+\input{tutorial/figures/p019.tex}
+\end{minipage}
+\begin{itemize}
+\item Bachelor's degrees conferred in Business and the BLS estimate of accountants and auditors in Michigan appear related. ``More business graduates, more accountants. Convinced?'' A plausible story still needs testing.
+\end{itemize}
+\begin{minipage}{\linewidth}
+\textbf{The same business-degree series with other outcomes.}\par\smallskip
+\sourcecite{source/tutorials/2026-10-15_02/tutorial 2 slides.pdf}{physical p.~20}
+\input{tutorial/figures/p020.tex}
+\end{minipage}
+\begin{itemize}
+\item The degree series also tracks McDonald's opening stock price (MCD) on the first trading day of the year, and actual/attempted pirate attacks in Indonesia when the incidents axis is flipped. Axis manipulation and shared trends can make unrelated series look persuasive.
+\item A chart cannot tell us \emph{why} lines move together: we need context, a model of data generation and one or more ways to test alternative explanations.
+\end{itemize}
+
+\subsubsection{Causality means changing outcomes under an intervention}
+\begin{itemize}
+\item \textbf{Superstition: association promoted to causation without a mechanism.}
+  \begin{itemize}
+  \item A striker scores twice in new boots and treats them as lucky; a successful group presentation leads someone to wear the red jumper for every later presentation. Both are examples of an unsupported causal inference from co-occurrence.
+  \item In Skinner's (1948) pigeon example, food arrived at fixed intervals regardless of behaviour. Pigeons repeated behaviours coinciding with food (turning in circles, bobbing their heads), as though these had produced it. The teaching contrast is behaviour-independent reward versus an imagined behaviour-to-reward link.
+  \end{itemize}
+\item \textbf{Intervention.} Boots cause goals if changing the boots, while leaving other determining conditions unchanged, changes the distribution of goals. A cause need not be the only influence or work on every occasion: a switch can cause a light to turn on even though a failed bulb or absent electricity prevents it.
+\item \textbf{Probability, not certainty.} ``Causes'' means ``changes the chances of''. Formally, $X$ causes $Y$ if intervening to change $X$ changes the probability distribution of $Y$. It need not change every realised $Y$, nor change it with certainty.
+  \begin{itemize}
+  \item \textbf{Supplementary precision --- independent.} Compare $\mathcal L(Y\mid\operatorname{do}(X=x))$ with $\mathcal L(Y\mid\operatorname{do}(X=x'))$ for relevant $x\ne x'$. An intervention replaces the process determining $X$; it leaves other structural mechanisms unchanged, not necessarily descendants of $X$ numerically fixed. Descendants may change because they transmit the effect.
+  \item An observational conditional distribution $\mathcal L(Y\mid X=x)$ is generally different: the groups with different $X$ may differ in other causes of $Y$.
+  \end{itemize}
+\item \textbf{Counterfactual difficulty.} We observe what happened, not what would have happened to the same case with the other boots. Identifying the effect therefore requires assumptions about how the data came to be.
+\end{itemize}
+\sourcecite{source/tutorials/2026-10-15_02/tutorial 2 slides.pdf}{physical pp.~21--24}
+
+\subsubsection{Causal discussion T2-CAUSAL1: patent lawsuits and profits}
+\label{q:T2-CAUSAL1}
+\begin{minipage}{\linewidth}
+\textbf{Original two-variable starting diagram.}\par\smallskip
+\sourcecite{source/tutorials/2026-10-15_02/tutorial 2 slides.pdf}{physical p.~25}
+\input{tutorial/figures/p025.tex}
+\end{minipage}
+\textbf{Complete supplied question.} ``Does spending on patent lawsuits hurt a firm's profits? Assume that in the data, firms that spend more on lawsuits earn more.'' ``What do we believe is going on? Three arguments:''
+\paragraph{Supplied tutorial-written discussion.}\mbox{}\par\label{ans:T2-CAUSAL1}
+\begin{minipage}{\linewidth}
+\textbf{Original proposed causal model with technology-firm status.}\par\smallskip
+\sourcecite{source/tutorials/2026-10-15_02/tutorial 2 slides.pdf}{physical p.~26}
+\input{tutorial/figures/p026.tex}
+\end{minipage}
+\begin{itemize}
+\item Tech firms spend much more on patent lawsuits; tech firms also earn higher profits; lawsuits affect profit. The boxes represent measurable variables. The picture is a model of how the data arose; the data alone cannot choose it, since many stories produce the same correlations.
+\item \textbf{Independent precision --- nonofficial.} Technology status is a proposed confounder: it points into both spending and profit. A positive raw spending--profit association need not mean that spending raises profit, and it does not refute a negative causal effect. The proposed arrows do not specify a numerical effect or prove its sign.
+\item \textbf{Source wording retained and qualified.} The deck says ``The arrow shows association.'' In a \emph{causal DAG}, a directed arrow asserts an assumed direct causal relation, not merely association. Associations can arise along indirect or confounded paths without a direct arrow.
+\end{itemize}
+\sourcecite{source/tutorials/2026-10-15_02/tutorial 2 slides.pdf}{physical pp.~25--26}
+
+\subsubsection{Causal discussion T2-CAUSAL2: does the delivery badge sell?}
+\label{q:T2-CAUSAL2}
+\begin{minipage}{\linewidth}
+\textbf{Original delivery-badge DAG.}\par\smallskip
+\sourcecite{source/tutorials/2026-10-15_02/tutorial 2 slides.pdf}{physical p.~27}
+\input{tutorial/figures/p027.tex}
+\end{minipage}
+\textbf{Complete supplied setup.} An online shop puts a ``delivered tomorrow'' badge on some products. Products with the badge sell twice as much. We want to understand the effect of the badge on sales. But the shop only promises next day delivery on products it keeps in the warehouse near you. Also, it turns out that the shop keeps the popular products there, which sell well anyway.
+\paragraph{Supplied tutorial-written discussion.}\label{ans:T2-CAUSAL2}
+\begin{itemize}
+\item Two routes connect badge and sales. One is the effect of the badge itself. The other says ``popular products get the badge and sell a lot'', independently of that effect. Added together in the data, they make the badge look much more powerful than it is.
+\item \textbf{Independent qualification --- nonofficial.} The diagram supplies this proposed explanation; a two-to-one raw sales ratio alone supplies neither the causal effect size nor even the sign of the bias without further assumptions. A directed acyclic graph has directed edges and no directed cycle. Its arrows encode the assumed data-generating process, not something recoverable from the plot alone.
+\end{itemize}
+
+\paragraph{Front door and back door: classify paths.}\mbox{}\par
+\begin{minipage}{\linewidth}
+\textbf{Original path-labelled diagram.}\par\smallskip
+\sourcecite{source/tutorials/2026-10-15_02/tutorial 2 slides.pdf}{physical p.~28}
+\input{tutorial/figures/p028.tex}
+\end{minipage}
+\begin{itemize}
+\item Seeing someone leave a house does not tell us whether they used the front door, back door, window or chimney. Likewise, observing an association does not identify its route.
+  \begin{itemize}
+  \item \textbf{Causal route:} $\text{Badge}\to\text{Sales}$, beginning with an arrow leaving the badge. This is the effect of interest here.
+  \item \textbf{Back-door route:} $\text{Badge}\leftarrow\text{Stocked}\leftarrow\text{Popular}\to\text{Sales}$, beginning with an arrow entering the badge. It creates association through another explanation.
+  \end{itemize}
+\item Draw every reasonable open route, including apparently redundant alternative explanations. The source calls the outgoing route a ``front door''; this is an informal metaphor, \emph{not} a demonstration of the technical front-door identification criterion. In a general DAG, starting with an outgoing arrow alone does not guarantee that the whole path is directed and causal.
+\end{itemize}
+\sourcecite{source/tutorials/2026-10-15_02/tutorial 2 slides.pdf}{physical pp.~27--28}
+
+\subsubsection{Three identification strategies and their assumptions}
+\begin{minipage}{\linewidth}
+\textbf{Original diagrams: randomisation, control and a proposed instrument.}\par\smallskip
+\sourcecite{source/tutorials/2026-10-15_02/tutorial 2 slides.pdf}{physical p.~29}
+\input{tutorial/figures/p029.tex}
+\end{minipage}
+\begin{itemize}
+\item \textbf{Randomisation: an experiment or A/B test.} Show the badge at random, with only a coin flip deciding whether the customer sees it. The original link from stocking to displayed badge is removed, closing the displayed back door at its first arrow.
+  \begin{itemize}
+  \item \textbf{Independent conditions.} Assignment must truly be random, with comparable treatment delivery, adequate overlap and no relevant interference between experimental units. Keep actual delivery service unchanged if the target is the \emph{badge's} information effect, rather than badge plus delivery quality.
+  \end{itemize}
+\item \textbf{Control: compare like with like.} Compare products equally popular, using, for example, customer ratings or page views; holding popularity fixed blocks the displayed route through popularity.
+  \begin{itemize}
+  \item \textbf{Independent conditions.} The control must block all relevant noncausal paths and be measured sufficiently well. Ratings or views are only proxies, not automatically complete controls; use pretreatment measures so the control is not itself changed by the badge. There must be both badged and unbadged observations at the covariate values being compared (positivity).
+  \end{itemize}
+\item \textbf{Instrumental variable: the late lorry.} A supplier's lorry problem delays delivery; its products lose the badge for a week. The proposed comparison is with the same products while bearing the badge, assuming popularity, prices and everything else relevant remain unchanged. The intended principle is to find something that moves the badge and nothing else affecting sales.
+  \begin{itemize}
+  \item \textbf{Independent definition and restrictions.} An instrument $Z$ changes treatment $B$ (relevance), is independent of unobserved outcome determinants under the design (independence), and affects sales $Y$ only through $B$ (exclusion). A late lorry is not automatically valid: reduced stock, changed delivery speed, timing or availability can directly affect sales. A before/after comparison alone also admits time confounding.
+  \item With binary $Z,B$, exclusion, independence, nonzero first stage and monotonicity (no defiers), the Wald ratio
+\[
+ \frac{E[Y\mid Z=1]-E[Y\mid Z=0]}{E[B\mid Z=1]-E[B\mid Z=0]}
+\]
+identifies a local average effect for units whose badge status changes with $Z$, not necessarily every product's effect. This is supplementary nonofficial explanation; the tutorial does not estimate this ratio.
+  \end{itemize}
+\item \textbf{Recap.} Randomisation breaks the confounded assignment process; valid controls block its noncausal paths; a valid instrument isolates exogenous treatment variation. Each relies on different assumptions, not on the lines looking alike.
+\end{itemize}
+\sourcecite{source/tutorials/2026-10-15_02/tutorial 2 slides.pdf}{physical p.~29}
+
+\subsubsection{Two controls to avoid: a mediator and a collider}
+\begin{minipage}{\linewidth}
+\textbf{Original mediator and birth-weight collider diagrams.}\par\smallskip
+\sourcecite{source/tutorials/2026-10-15_02/tutorial 2 slides.pdf}{physical p.~30}
+\input{tutorial/figures/p030.tex}
+\end{minipage}
+\begin{itemize}
+\item \textbf{Mediator: cigarette price $\to$ cigarettes smoked $\to$ health.} Higher prices improve health by reducing smoking. Holding cigarette consumption fixed blocks that transmission, removing the mediated effect. If the diagram contains only this route, the total effect vanishes in such a controlled comparison.
+  \begin{itemize}
+  \item A mediator is a variable lying on a directed causal path from treatment to outcome. Do not control it when estimating the \emph{total} effect. A direct-effect estimand is different and requires its own identification assumptions; with additional direct routes, controlling the mediator need not remove every causal effect.
+  \end{itemize}
+\item \textbf{Collider: mother smokes $\to$ low birth weight $\leftarrow$ birth defect.} The diagram also links low birth weight and birth defects to infant death. Two arrows collide at low birth weight.
+  \begin{itemize}
+  \item Smoking makes babies small; low-birth-weight babies die more often. Among low-birth-weight babies alone, babies whose mothers smoked can nevertheless appear to fare better: a small baby of a nonsmoking mother is more likely to be small for a worse reason, such as a serious birth defect.
+  \item Filtering on low birth weight induces an association between its competing causes and changes the sample. The diagram's ``looks negative'' association is not evidence that smoking protects infants.
+  \item \textbf{Independent precision.} A collider is a node at which both arrows on a particular path point inward. That path is blocked unless the collider \emph{or a descendant} is conditioned on. A variable can be a collider on one path and a noncollider on another; classify paths, not variables in isolation. Conditioning can open a harmful path even while closing another.
+  \end{itemize}
+\item \textbf{Recap.} Holding a mediator fixed can erase the effect we want; holding a collider fixed can create an association that was absent. More controls are not necessarily better.
+\end{itemize}
+\sourcecite{source/tutorials/2026-10-15_02/tutorial 2 slides.pdf}{physical p.~30}
+
+\subsubsection{Identification checklist and vocabulary}
+\begin{enumerate}
+\item \textbf{Draw the story.} List every reasonable route between the focal variable and outcome, even ones that appear redundant. The causal diagram represents the data-generating process (DGP).
+\item \textbf{Sort paths.} In this example the directed outgoing path is the effect of interest; an incoming first arrow marks a back-door path. Use the full arrow sequence, not just the first edge, in more general graphs.
+\item \textbf{Identify paths already shut.} A path with an unconditioned collider is blocked unless a descendant of that collider is conditioned on. Do not open such paths by selection or control.
+\item \textbf{Choose a valid adjustment set.} Close every otherwise open back-door path without blocking the total-effect paths or opening colliders. For the standard back-door criterion, use no descendants of treatment. In the correctly specified DAG, an admissible adjustment set $C$ supports
+\[
+ P(Y=y\mid\operatorname{do}(B=b))=
+ \sum_c P(Y=y\mid B=b,C=c)P(C=c),
+\]
+with an integral for continuous $C$, and consistency, conditional exchangeability and positivity. This formula and its named conditions are supplementary, nonofficial explanation.
+\item \textbf{Interpretation.} If these assumptions hold and all back doors are closed, the adjusted comparison identifies the causal effect. Otherwise the association includes confounding routes. Closing back doors is one identification strategy, not the only possible one (a valid IV is another).
+\end{enumerate}
+\sourcecite{source/tutorials/2026-10-15_02/tutorial 2 slides.pdf}{physical p.~31}
+\begin{center}\small
+\begin{tabular}{p{0.45\linewidth}p{0.47\linewidth}}\toprule
+Tutorial illustration & Textbook concept \\\midrule
+Two lines moving together & Correlation \\
+Killian and air bags; lucky boots & Spurious correlation / unsupported causal inference \\
+Change boots and the goals change & Causal effect \\
+Boxes and directed arrows; the story of the data & Causal diagram (DAG); data-generating process \\
+Tech-firm status; popularity & Confounder (common cause, directly or through ancestors) \\
+Coin flip & Experiment; randomisation \\
+Compare like with like; hold a box fixed & Control for a variable \\
+Late lorry & Proposed instrumental variable, subject to validity restrictions \\
+Cigarettes smoked, through which price acts & Mediator \\
+Low birth weight, where arrows meet & Collider on the specified path \\
+Every back door closed under the stated assumptions & Identification by adjustment \\\bottomrule
+\end{tabular}
+\end{center}
+\sourcecite{source/tutorials/2026-10-15_02/tutorial 2 slides.pdf}{physical p.~32}
+\endgroup
+
+\subsubsection{Tutorial recap}
+\begin{itemize}
+\item On a positive connected domain, $D(p)=dp^{-\delta}$ is the differentiable positive demand curve with constant elasticity $\delta$, up to its positive scale $d$.
+\item $MR=p(1-1/\delta)$; the positive-cost interior markup is $\delta/(\delta-1)$. Convergent surplus integrals give $CS=p^*y^*/(\delta-1)$ and $PS=p^*y^*/(1+\sigma)$ under their respective conditions.
+\item Lines moving together mix the causal route with any open noncausal routes. Draw the data-generating story before interpreting the comparison; close back doors without blocking the desired effect or selecting on a collider.
+\end{itemize}
+\sourcecite{source/tutorials/2026-10-15_02/tutorial 2 slides.pdf}{physical p.~33}
+\sourceinfo{Next tutorial: PS1 Q2(b)--(d), Q3 and Q4 (physical p.~34). Physical p.~35 is the closing greeting. The reference page (physical p.~36) cites Huntington-Klein (2022), The Effect, chapters 6--8; Hernández-Díaz, Schisterman and Hernán (2006), American Journal of Epidemiology 164(11), 1115--1120; Tyler Vigen's Spurious Correlations; and Skinner (1948), Journal of Experimental Psychology 38(2), 168--172. These references have not been imported as additional source readings. The standalone Week 3 PS1 solutions remain unauthorised and unread.}

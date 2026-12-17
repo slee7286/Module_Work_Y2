@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "passed": true,
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    {
+      "id": "ECON-REVIEW-N01",
+      "severity": "nonblocking",
+      "file": "economics/evidence.json",
+      "lines": [
+        1126,
+        1127,
+        1147,
+        1148
+      ],
+      "claim_ids": [
+        "ECON-C056",
+        "ECON-C057"
+      ],
+      "finding": "The two government-posttrial evidence entries copy physical PDF page numbers into printed_page_locator. ECON-C056 records printed 23 instead of 22; ECON-C057 records printed 26 instead of 25.",
+      "evidence_locations": [
+        "captures/government-posttrial.txt:643-644 (physical PDF page 23, printed 22); quoted passage at 648-674",
+        "captures/government-posttrial.txt:743-744 (physical PDF page 26, printed 25); quoted footnote 21 at 763-773"
+      ],
+      "correction": "Set ECON-C056 printed_page_locator to [22] and ECON-C057 printed_page_locator to [25]. Keep physical_pdf_pages as [23] and [26]. No chapter prose rewrite is required.",
+      "why_nonblocking": "The quoted passages and physical-page/line locators are correct. economics/02-defendants-economic-case.md:126 and economics/05-critical-evaluation.md:65 already distinguish the correct printed and physical pages; the economic argument and source attribution are unaffected."
+    }
+  ],
+  "review_path": "/home/siheon/projects/OneDrive/Microeconomics 2/source/project/research-at-t-time-warner/review/independent-economics-review.md",
+  "machine_review_path": "/home/siheon/projects/OneDrive/Microeconomics 2/source/project/research-at-t-time-warner/review/independent-economics-review.json",
+  "scope": [
+    "economics/02-defendants-economic-case.md",
+    "economics/04-retrospective-evidence.md",
+    "economics/05-critical-evaluation.md",
+    "legal/03-court-outcome.md"
+  ],
+  "verdict": "No blocking factual, mathematical or source-attribution errors found in the frozen chapters. One nonblocking printed-page metadata correction is reproducible.",
+  "verified": [
+    {
+      "topic": "Nash convention and units",
+      "chapter_locations": [
+        "economics/02-defendants-economic-case.md:29-60",
+        "economics/05-critical-evaluation.md:37-43"
+      ],
+      "result": "With alpha assigned to upstream gains, upstream payoff is t_u + alpha(T-t_u-t_i); a fallback improvement h changes it by (1-alpha)h. The coefficient, examples, equivalent departure/diversion definitions and $/rival-subscriber/month interpretation agree with the assigned appendix.",
+      "evidence_locations": [
+        "Assigned Chapter 5 transcription:303-359"
+      ]
+    },
+    {
+      "topic": "Original illustrative arithmetic",
+      "result": "All 47 independent assertions passed: bargaining allocations, five wholesale/retail sensitivity rows with subscriber accounting, break-even departure, monopoly/EDM optima and surplus, two-part-tariff allocation, counterfactual-price examples, renewal delay, scenario gap, proportional bill change and Ford uncertainty transformation."
+    },
+    {
+      "topic": "EDM and contracting counterfactual",
+      "chapter_locations": [
+        "economics/02-defendants-economic-case.md:106-116",
+        "economics/05-critical-evaluation.md:73-81"
+      ],
+      "result": "The restrictive toy yields separate p=80/Q=20/TS=1400 and integrated p=60/Q=40/TS=2400. A variable fee 20 plus fixed fee 1000 duplicates output and consumer surplus without ownership integration and leaves both parties above their separate-contract profits. The chapters do not claim a universal or automatically merger-specific consumer benefit.",
+      "evidence_locations": [
+        "captures/shapiro.txt:942-977",
+        "economics/captures/mfn-thicket.txt:89-117,324-355"
+      ]
+    },
+    {
+      "topic": "Ford estimates, provenance and uncertainty",
+      "chapter_locations": [
+        "economics/04-retrospective-evidence.md:25-61"
+      ],
+      "result": "Tables 2–8 support the stated estimate signs and numerical entries; weak news comparisons, few clusters, wholesale/retail distinction and combined merger-plus-conditions estimand are retained. Own calculation reproduces SE=0.1114285714, log interval [-0.1794,0.2574], percentage interval [-16.4228476,29.3562448]. The text does not mislabel this as Ford’s reported interval or an AT&T causal estimate.",
+      "evidence_locations": [
+        "economics/captures/ford-doj.txt:730-751,833-857,893-915,998-1022,1055-1253"
+      ]
+    },
+    {
+      "topic": "Crawford comparison baselines and welfare",
+      "chapter_locations": [
+        "economics/04-retrospective-evidence.md:105-117"
+      ],
+      "result": "Table V’s 17.1% rivals’ fee increase is VI without PARs versus no VI; 18.0% is without PARs versus VI with PARs, conditional on supply. Consumer welfare rises 1.5% with PARs and point-estimated 1.3% without PARs versus no VI, with the latter interval spanning zero. Removing PARs lowers consumer welfare 0.2% versus VI with PARs. Heterogeneity, incomplete internalisation and foreclosure-parameter sensitivity are accurately qualified.",
+      "evidence_locations": [
+        "economics/captures/crawford-et-al.txt:2063-2076,2283-2301,2422-2484,2513-2532,2573-2661,2675-2689"
+      ]
+    },
+    {
+      "topic": "Arbitration, no-blackout, duration and irrevocability",
+      "chapter_locations": [
+        "economics/02-defendants-economic-case.md:118-130",
+        "economics/05-critical-evaluation.md:61-71",
+        "legal/03-court-outcome.md:49-63"
+      ],
+      "result": "The seven-year offer, final-offer rule, no-blackout condition once invoked, continued carriage/true-up, appellate treatment of irrevocability, and omission from the original quantified model are supported. The chapters distinguish pleading/proposal, judicial account and absent full agreement, and do not claim perpetual frozen prices or elimination of every harm.",
+      "evidence_locations": [
+        "economics/captures/defendants-answer.txt:228-242",
+        "captures/appeal.txt:430-444,919-939,1305-1355",
+        "captures/district-ocr.txt:1381-1396",
+        "captures/shapiro.txt:1525-1538,1591-1619"
+      ]
+    },
+    {
+      "topic": "Retrospective identification and source independence",
+      "chapter_locations": [
+        "economics/04-retrospective-evidence.md:3-23,63-103,119-135",
+        "economics/05-critical-evaluation.md:89-95"
+      ],
+      "result": "Package, unremedied integration and remedy effects are algebraically distinguished. The chapters do not infer causal zero from non-significance, isolate remedy success from package evidence, treat the Turner plot as a controlled estimate, or count same-team work as independent confirmation. No-blackout observations are time-bounded and not used to validate departure inputs."
+    },
+    {
+      "topic": "Courts subordinate to economics and attribution",
+      "chapter_locations": [
+        "legal/03-court-outcome.md:1-89",
+        "economics/05-critical-evaluation.md:83-87"
+      ],
+      "result": "Judgments are used to assess the prediction and institutional counterfactual, not as welfare estimators. The $352 million savings correction is accurate. Shapiro’s role, Slade’s sole authorship, the 27 scholars’ neither-party/ultimate-outcome qualifications and the defence authors’ involvement are correctly distinguished.",
+      "evidence_locations": [
+        "captures/appeal.txt:1337-1364",
+        "captures/scholars-amicus.txt:253-273,341-359",
+        "captures/vertical-review.txt:675-696"
+      ]
+    }
+  ],
+  "validation": {
+    "economics_declared_and_observed_claims": 103,
+    "economics_capture_and_line_range_quote_checks": 103,
+    "economics_quote_failures": [],
+    "legal_declared_and_observed_claims": 104,
+    "legal_capture_quote_attachments_checked": 148,
+    "legal_capture_quote_failures": [],
+    "unknown_inline_citation_ids": [],
+    "illustrative_assertions_passed": 47,
+    "frozen_primary_hashes_unchanged_at_completion": true
+  },
+  "sha256": {
+    "economics/02-defendants-economic-case.md": "5f2aee58a222a709774a0a6f02133476549aad164caa2d695e0cec2883cf8157",
+    "economics/04-retrospective-evidence.md": "0cdddd6f56e9f5379b9cff543b0ebdc43d37b7c5e493f0dc8f3db5713b4c40db",
+    "economics/05-critical-evaluation.md": "2df8f230d623cc29bb3530f5f099a3862fac20c54109be8e8c3628fb6dbf3cca",
+    "legal/03-court-outcome.md": "71d42ce722af5a6a940861c3c1113947c3faf978810a7d6a2af321fc1c0db7dc",
+    "economics/evidence.json": "f32f7f7170132dafec5132285d412f41b6b61ad3127a5a66882221606aa1ef86",
+    "legal/evidence.json": "ed8b1470b485ed9482c04fd707211c245120bfce09104443f3505b5a657d086a",
+    "/home/siheon/projects/OneDrive/Microeconomics 2/source/project/Micro 2 Group Project - Chapter 5.md": "a960037e6b9b985ad1b34d74c5236246cd10d7e786758048c96afdd670f873f3",
+    "captures/appeal.txt": "36be62b2444f234e7ab0a40699e5e5de885f0e28fc94ec44c329742a2341e075",
+    "captures/district-ocr.txt": "f36a8751f65dc418a6ecdbd3539dfcf5a98cf9610bd7918cdea417db0c0709ff",
+    "captures/government-posttrial.txt": "3e065dbe895cdd7f1ad1073335b577f5ed944bf98b0796b70fc4d48d5ca573f4",
+    "captures/scholars-amicus.txt": "5a94b4a42888f2ce3123f74c7e017198a7b5fb1cfc8330b2fba32ed63bff00b4",
+    "captures/shapiro.txt": "e13b35bfd2f3e31f73cc0bf7a34f96523ae9f5f84f81d78c2b52d9cc3b6c8a0f",
+    "captures/vertical-review.txt": "1b22928129b0904755a71044cdbf5bf33f148992a889deafd4d7ca2d09192f8a",
+    "economics/captures/crawford-et-al.txt": "f584fcc908201856e401c0e15ac4010e3d41a18e03da07f4de2085efa1f53d04",
+    "economics/captures/defendants-answer.txt": "f02b1fd4408c147e60b2011b118d9eeb516e307eedd7d81a85f0da3bb6f8e8aa",
+    "economics/captures/ford-doj.txt": "a396159e819743c385b751034fc2b83f2d4ea0f29cbd984eba98ec4af7c73c38",
+    "economics/captures/mfn-thicket.txt": "9d2020fe5290b677b65d6b436d0c502a7f5b370597da2af4bdc495e89c2a3a3c"
+  },
+  "independent_calculation_probe": {
+    "description": "independent stdlib arithmetic, grid search, unit accounting, hash and citation checks; no author scripts executed",
+    "checks": [
+      {
+        "check": "27 cents / 140 dollars as percent",
+        "actual": 0.1928571428571429,
+        "expected": 0.19285714285714287,
+        "passed": true
+      },
+      {
+        "check": "scenario gap in dollars",
+        "actual": 0.75,
+        "expected": 0.75,
+        "passed": true
+      },
+      {
+        "check": "Nash baseline alpha=0.5",
+        "actual": 300.0,
+        "expected": 300,
+        "passed": true
+      },
+      {
+        "check": "Nash post alpha=0.5",
+        "actual": 320.0,
+        "expected": 320,
+        "passed": true
+      },
+      {
+        "check": "Nash delta alpha=0.5",
+        "actual": 20.0,
+        "expected": 20.0,
+        "passed": true
+      },
+      {
+        "check": "Nash allocation adding-up alpha=0.5",
+        "actual": 600.0,
+        "expected": 600,
+        "passed": true
+      },
+      {
+        "check": "Nash baseline alpha=0.7",
+        "actual": 380.0,
+        "expected": 380,
+        "passed": true
+      },
+      {
+        "check": "Nash post alpha=0.7",
+        "actual": 392.0,
+        "expected": 392,
+        "passed": true
+      },
+      {
+        "check": "Nash delta alpha=0.7",
+        "actual": 12.0,
+        "expected": 12.000000000000002,
+        "passed": true
+      },
+      {
+        "check": "Nash allocation adding-up alpha=0.7",
+        "actual": 600.0,
+        "expected": 600,
+        "passed": true
+      },
+      {
+        "check": "wholesale fee via subscriber accounting row 1",
+        "actual": 0.564,
+        "expected": 0.564,
+        "passed": true
+      },
+      {
+        "check": "stylised retail row 1",
+        "actual": 0.10379999999999998,
+        "expected": 0.1038,
+        "passed": true
+      },
+      {
+        "check": "wholesale fee via subscriber accounting row 2",
+        "actual": 0.288,
+        "expected": 0.288,
+        "passed": true
+      },
+      {
+        "check": "stylised retail row 2",
+        "actual": -0.02040000000000003,
+        "expected": -0.0204,
+        "passed": true
+      },
+      {
+        "check": "wholesale fee via subscriber accounting row 3",
+        "actual": 0.216,
+        "expected": 0.216,
+        "passed": true
+      },
+      {
+        "check": "stylised retail row 3",
+        "actual": -0.0528,
+        "expected": -0.0528,
+        "passed": true
+      },
+      {
+        "check": "wholesale fee via subscriber accounting row 4",
+        "actual": 0.18,
+        "expected": 0.18,
+        "passed": true
+      },
+      {
+        "check": "stylised retail row 4",
+        "actual": -0.069,
+        "expected": -0.069,
+        "passed": true
+      },
+      {
+        "check": "wholesale fee via subscriber accounting row 5",
+        "actual": 0.10440000000000002,
+        "expected": 0.1044,
+        "passed": true
+      },
+      {
+        "check": "stylised retail row 5",
+        "actual": -0.10301999999999999,
+        "expected": -0.10302,
+        "passed": true
+      },
+      {
+        "check": "break-even departure proportion",
+        "actual": 0.05555555555555556,
+        "expected": 0.05555555555555555,
+        "passed": true
+      },
+      {
+        "check": "linear-contract upstream grid optimum",
+        "actual": 60.0,
+        "expected": 60,
+        "passed": true
+      },
+      {
+        "check": "separate monopoly retail price",
+        "actual": 80.0,
+        "expected": 80,
+        "passed": true
+      },
+      {
+        "check": "linear contract upstream profit",
+        "actual": 800.0,
+        "expected": 800,
+        "passed": true
+      },
+      {
+        "check": "linear contract downstream profit",
+        "actual": 400.0,
+        "expected": 400,
+        "passed": true
+      },
+      {
+        "check": "linear contract consumer surplus",
+        "actual": 200.0,
+        "expected": 200,
+        "passed": true
+      },
+      {
+        "check": "linear contract total surplus",
+        "actual": 1400.0,
+        "expected": 1400,
+        "passed": true
+      },
+      {
+        "check": "integration grid optimum",
+        "actual": 60.0,
+        "expected": 60,
+        "passed": true
+      },
+      {
+        "check": "integrated joint profit",
+        "actual": 1600.0,
+        "expected": 1600,
+        "passed": true
+      },
+      {
+        "check": "integrated CS",
+        "actual": 800.0,
+        "expected": 800,
+        "passed": true
+      },
+      {
+        "check": "integrated TS",
+        "actual": 2400.0,
+        "expected": 2400,
+        "passed": true
+      },
+      {
+        "check": "two-part tariff retail price",
+        "actual": 60.0,
+        "expected": 60,
+        "passed": true
+      },
+      {
+        "check": "two-part tariff downstream net profit",
+        "actual": 600.0,
+        "expected": 600,
+        "passed": true
+      },
+      {
+        "check": "two-part tariff upstream profit",
+        "actual": 1000,
+        "expected": 1000,
+        "passed": true
+      },
+      {
+        "check": "counterfactual price 146 effect",
+        "actual": -2,
+        "expected": -2,
+        "passed": true
+      },
+      {
+        "check": "counterfactual price 143 effect",
+        "actual": 1,
+        "expected": 1,
+        "passed": true
+      },
+      {
+        "check": "delay year1",
+        "actual": 0.1,
+        "expected": 0.1,
+        "passed": true
+      },
+      {
+        "check": "delay year2",
+        "actual": 0.2,
+        "expected": 0.2,
+        "passed": true
+      },
+      {
+        "check": "delay year3",
+        "actual": 0.3,
+        "expected": 0.3,
+        "passed": true
+      },
+      {
+        "check": "delay year4",
+        "actual": 0.4,
+        "expected": 0.4,
+        "passed": true
+      },
+      {
+        "check": "delay year5",
+        "actual": 0.5,
+        "expected": 0.5,
+        "passed": true
+      },
+      {
+        "check": "first two-year delay mean",
+        "actual": 0.15000000000000002,
+        "expected": 0.15,
+        "passed": true
+      },
+      {
+        "check": "Ford implied SE rounded",
+        "actual": 0.11142857142857143,
+        "expected": 0.11143,
+        "passed": true
+      },
+      {
+        "check": "Ford lower log endpoint rounded",
+        "actual": -0.1794,
+        "expected": -0.1794,
+        "passed": true
+      },
+      {
+        "check": "Ford upper log endpoint rounded",
+        "actual": 0.2574,
+        "expected": 0.2574,
+        "passed": true
+      },
+      {
+        "check": "Ford lower percent rounded",
+        "actual": -16.422847608316893,
+        "expected": -16.42,
+        "passed": true
+      },
+      {
+        "check": "Ford upper percent rounded",
+        "actual": 29.35624482674615,
+        "expected": 29.36,
+        "passed": true
+      }
+    ],
+    "all_passed": true,
+    "ford_illustration": {
+      "se": 0.11142857142857143,
+      "log_interval": [
+        -0.1794,
+        0.2574
+      ],
+      "percent_interval": [
+        -16.422847608316893,
+        29.35624482674615
+      ]
+    },
+    "execution_note": "An initial reviewer grid probe discretised the follower retail decision, changing the game and producing w=60.5. That probe artefact was corrected by retaining the exact follower best response while independently enumerating upstream/integrated half-dollar grids; it is not a dossier defect."
+  },
+  "limits": [
+    "Verdict covers only the four frozen worker chapters and the hashes recorded here. Parent synthesis/root copies and later edits require separate review; planned E1–E6 remapping and removal of worker-ledger instructions were not treated as defects.",
+    "No new web research, git operations, author audit script, or author calculation script was run. Source checks used retained text/transcription/OCR captures, not a new visual audit of every original PDF page or chart.",
+    "The four chapters were read in full. Manual source-to-claim checking was targeted to load-bearing mechanisms, numerical results, units, attribution, institutional protections and identification; mechanical quote checks do not independently validate every source statement.",
+    "The original expert reports, confidential carriage contracts/data, complete executed arbitration offer and independent full text of the same-team 2022 retrospective were not available for independent replication in this scope.",
+    "The chapter’s 48-cent versus trial’s 52-cent alternative and chapter’s Turner 9.4% versus trial’s Turner 9%/Suddenlink–Viacom 9.4% remain explicitly unresolved, not reconciled by assumed rounding.",
+    "Ford estimates and Crawford counterfactual simulations were checked against reported tables, not re-estimated from underlying data. The Ford normal interval remains an illustrative approximation from rounded coefficient/t-statistic, not a published or few-cluster confidence interval.",
+    "Course labels were checked against the parent module map only; original lecture materials were not reread. Lecture 6 & 7 was not opened or used. This is an economics-first scoped audit, not a new legal opinion or a present-day outcome update."
+  ],
+  "writes_authorised_and_performed": [
+    "review/independent-economics-review.json",
+    "review/independent-economics-review.md"
+  ]
+}

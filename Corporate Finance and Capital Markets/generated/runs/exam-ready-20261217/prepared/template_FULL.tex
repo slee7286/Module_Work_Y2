@@ -1,0 +1,101 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\usepackage{multirow,tikz}
+
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\allowdisplaybreaks[1]
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\definecolor{deep}{HTML}{153249}
+\definecolor{sea}{HTML}{006965}
+\hypersetup{bookmarksdepth=3,bookmarksopen=true,bookmarksopenlevel=1,linktoc=all,pdfauthor={BUSI50004 study notes},pdftitle={Corporate Finance and Capital Markets}}
+\setcounter{tocdepth}{2}
+\setlength{\parskip}{3pt plus 0.5pt minus 1pt}
+\newcommand{\studygroup}[1]{\par\Needspace{6\baselineskip}\addvspace{.8em}{\color{sea}\sffamily\bfseries #1\par}\nobreak\vspace{3pt}\hrule\nobreak}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4.4pt}
+\raggedbottom
+\widowpenalty=6000\clubpenalty=6000
+\makeatletter
+\let\oldtocsection\l@section
+\renewcommand*\l@section[2]{\Needspace{3.35\baselineskip}\oldtocsection{#1}{#2}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.55em}{3.15em}}
+% Keep a numbered topic's destination inside its heading box. Otherwise a
+% figure can push the heading to the next page without moving the anchor.
+\def\study@move@subsection{1}
+\def\study@move@subsubsection{1}
+\let\study@hyperstep\hyper@refstepcounter
+\def\hyper@refstepcounter#1{%
+  \ifcsname study@move@#1\endcsname
+    \hyper@makecurrent{#1}%
+  \else\study@hyperstep{#1}\fi}
+\protected\def\study@anchor#1{\Hy@raisedlink{\hyper@anchorstart{#1}\hyper@anchorend}}
+\let\study@number\@seccntformat
+\def\@seccntformat#1{%
+  \ifcsname study@move@#1\endcsname\study@anchor{\@currentHref}\fi
+  \study@number{#1}}
+\renewcommand\section{\clearpage\@startsection{section}{1}{\z@}{-2.0ex}{1.7ex}{\normalfont\Large\sffamily\bfseries\color{deep}\raggedright}}
+\renewcommand\subsection{\Needspace{6\baselineskip}\@startsection{subsection}{2}{\z@}{-2.3ex plus -.6ex minus -.2ex}{.8ex}{\normalfont\large\bfseries\color{sea}\raggedright}}
+\renewcommand\subsubsection{\Needspace{5\baselineskip}\@startsection{subsubsection}{3}{\z@}{-2ex plus -.6ex minus -.2ex}{.55ex}{\normalfont\normalsize\bfseries\color{deep}\raggedright}}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{deep}%%MODULE%%}
+\fancyhead[R]{\small\sffamily\color{sea}BUSI50004}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{black!62}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{black!62}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+\raggedright\sffamily
+{\large\color{sea}\bfseries BUSI50004\hfill %%DATE%%\par}
+\vspace{9pt}{\color{sea}\hrule height 1.1pt}
+\vspace{36mm}
+{\fontsize{33}{40}\selectfont\bfseries\color{deep}Corporate Finance\\and Capital Markets\par}
+\vspace{7mm}{\Large\color{sea}Complete study notes\par}\hypersetup{pdfsubject={%%TITLE%%}}
+\vspace{12mm}{\large\rmfamily\color{deep}Theory and applications\enspace /\enspace Tutorials and problem sets\\[3pt]Formula guide\enspace /\enspace Worked examinations\enspace /\enspace Reading notes\par}
+\vfill
+{\color{sea}\hrule height .8pt}\vspace{7pt}
+{\small %%MODULE%%\par}
+{\footnotesize\rmfamily %%EDITION%%\par}
+\par\medskip\noindent\hyperlink{examguide}{\textbf{Open the final exam checklist}}\par\end{titlepage}
+\pagenumbering{roman}
+\thispagestyle{empty}\hypertarget{examguide}{}\begingroup\raggedright
+{\LARGE\bfseries Final exam checklist\par}\medskip
+{\large Five questions in two hours. Closed book; the exam supplies the formula sheet.\par}\medskip\hrule\medskip
+\noindent{\large\bfseries One question: Sections 1 and 4}\par\smallskip Explain whose wealth is being maximised. Rank mutually exclusive investments by incremental NPV. Identify where IRR, payback or a profitability index could reverse the ranking.\par\medskip
+\noindent{\large\bfseries One question: Sections 2 and 3}\par\smallskip Draw the dates first. Convert effective rates, infer forward rates and price bonds and dividends. For a growing annuity, write the first payment and label the discount rate before the growth rate.\par\medskip
+\noindent{\large\bfseries One question: Sections 5, 12 and 13}\par\smallskip Build incremental after-tax cash flow, including working capital and disposal. Match WACC or APV to the financing policy. Discount terminal value from the correct date and bridge enterprise to equity value.\par\medskip
+\noindent{\large\bfseries Two questions: Sections 6--11 and 14}\par\smallskip Calculate portfolio variance, beta and the cost of equity. Explain efficiency, issuance, payout and leverage. For rights, check take-up. For derivatives, draw payoffs before pricing a hedge by replication.\par\medskip
+\noindent{\large\bfseries Practice in exam conditions}\par\smallskip Redo Problem Sets 1--9 and review your own submitted case. Use the DV Press workbook to trace the valuation, then reproduce the logic without Excel. Use Connect and BMAE for fresh questions. Attempt the four example exams and the review paper; sit at least two in full under timed conditions.\par\medskip
+\vfill
+\sourceinfo{December exam structure, p. 1; Problem Set 9, p. 1; Tutorial 6, pp. 26 and 30--31. The suggested self-tests expand the official section groups.}
+\noindent\hyperlink{revisioncontents}{\textbf{Contents: find a topic or practice paper}}\par\endgroup\clearpage
+\hypertarget{revisioncontents}{}
+\begingroup\setlength{\parskip}{0pt}
+\addtocontents{toc}{\protect\studygroup{Theory and applications}}
+\tableofcontents\endgroup
+\clearpage
+\pagenumbering{arabic}
+%%BODY%%
+\end{document}

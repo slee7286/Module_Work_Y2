@@ -1,0 +1,650 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\usepackage{multirow,tikz}
+
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\allowdisplaybreaks[1]
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\definecolor{deep}{HTML}{153249}
+\definecolor{sea}{HTML}{006965}
+\hypersetup{bookmarksdepth=3,bookmarksopen=true,bookmarksopenlevel=1,linktoc=all,pdfauthor={BUSI50004 study notes},pdftitle={Corporate Finance and Capital Markets}}
+\setcounter{tocdepth}{2}
+\setlength{\parskip}{3pt plus 0.5pt minus 1pt}
+\newcommand{\studygroup}[1]{\par\Needspace{6\baselineskip}\addvspace{.8em}{\color{sea}\sffamily\bfseries #1\par}\nobreak\vspace{3pt}\hrule\nobreak}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4.4pt}
+\raggedbottom
+\widowpenalty=6000\clubpenalty=6000
+\makeatletter
+\let\oldtocsection\l@section
+\renewcommand*\l@section[2]{\Needspace{3.35\baselineskip}\oldtocsection{#1}{#2}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.55em}{3.15em}}
+% Keep a numbered topic's destination inside its heading box. Otherwise a
+% figure can push the heading to the next page without moving the anchor.
+\def\study@move@subsection{1}
+\def\study@move@subsubsection{1}
+\let\study@hyperstep\hyper@refstepcounter
+\def\hyper@refstepcounter#1{%
+  \ifcsname study@move@#1\endcsname
+    \hyper@makecurrent{#1}%
+  \else\study@hyperstep{#1}\fi}
+\protected\def\study@anchor#1{\Hy@raisedlink{\hyper@anchorstart{#1}\hyper@anchorend}}
+\let\study@number\@seccntformat
+\def\@seccntformat#1{%
+  \ifcsname study@move@#1\endcsname\study@anchor{\@currentHref}\fi
+  \study@number{#1}}
+\renewcommand\section{\clearpage\@startsection{section}{1}{\z@}{-2.0ex}{1.7ex}{\normalfont\Large\sffamily\bfseries\color{deep}\raggedright}}
+\renewcommand\subsection{\Needspace{6\baselineskip}\@startsection{subsection}{2}{\z@}{-2.3ex plus -.6ex minus -.2ex}{.8ex}{\normalfont\large\bfseries\color{sea}\raggedright}}
+\renewcommand\subsubsection{\Needspace{5\baselineskip}\@startsection{subsubsection}{3}{\z@}{-2ex plus -.6ex minus -.2ex}{.55ex}{\normalfont\normalsize\bfseries\color{deep}\raggedright}}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{deep}Corporate Finance and Capital Markets}
+\fancyhead[R]{\small\sffamily\color{sea}BUSI50004}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{black!62}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{black!62}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+\raggedright\sffamily
+{\large\color{sea}\bfseries BUSI50004\hfill 2026--27\par}
+\vspace{9pt}{\color{sea}\hrule height 1.1pt}
+\vspace{36mm}
+{\fontsize{33}{40}\selectfont\bfseries\color{deep}Corporate Finance\\and Capital Markets\par}
+\vspace{7mm}{\Large\color{sea}Complete study notes\par}\hypersetup{pdfsubject={Debt, tax and distress and Problem Set 8}}
+\vspace{12mm}{\large\rmfamily\color{deep}Theory and applications\enspace /\enspace Tutorials and problem sets\\[3pt]Formula guide\enspace /\enspace Worked examinations\enspace /\enspace Reading notes\par}
+\vfill
+{\color{sea}\hrule height .8pt}\vspace{7pt}
+{\small Corporate Finance and Capital Markets\par}
+{\footnotesize\rmfamily FULL VERSION: source citations and review information included\par}
+\end{titlepage}
+\pagenumbering{roman}\begingroup\setlength{\parskip}{0pt}
+\addtocontents{toc}{\protect\studygroup{Theory and applications}}
+\tableofcontents\endgroup
+\clearpage
+\pagenumbering{arabic}
+\section{Tutorial 8: Debt, tax and distress and Problem Set 8 (November 2026)}
+
+\label{tutorial:8}
+
+\Needspace{6\baselineskip}
+\subsection{The capital structure puzzle}
+\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.75\linewidth]{figures/879971d2565aa532aacbce3a17a1b41640fe15317ea94c40bc3748e2b0b08afb.png}\par
+\small Aggregate market leverage of US non-financial corporations, 1945--2026 Q2. Federal Reserve Z.1. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{pp. 3, 53}
+\end{minipage}
+
+Market leverage is the market value of debt divided by total capital, $D/(D+E)$. The aggregate averaged 33\% but was only 15.9\% in 2026 Q2. The median firm in 2021 used 10\%; many used no debt. Industry explains about a quarter of the variation. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{pp. 3, 13}
+\begin{center}\small
+\begin{tabular}{@{}lrlr@{}}\hline
+Industry & Debt/capital & Industry & Debt/capital\\ \hline
+Internet & 3.1\% & Air transport & 27.5\%\\
+Software & 9.9\% & Utilities & 41.0\%\\
+Pharmaceuticals & 11.2\% & Autos & 55.8\%\\
+Machinery & 20.4\% & & \\ \hline
+\end{tabular}
+\end{center}
+\textbf{Question.} Why exclude financial firms?
+
+\textbf{Supplied worked answer.} A bank's deposits and other liabilities are part of its operating business. Regulation also constrains leverage. Its borrowing decision is therefore different from that of an industrial firm. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{p. 3}
+
+\Needspace{6\baselineskip}
+\subsubsection{If leverage cannot create value under MM, why do managers care?}
+\textbf{Supplied worked answer.} Modigliani and Miller (MM) hold total operating cash flows and investors' beliefs about them fixed. Splitting the same payoffs into debt $D$ and equity $E$ leaves their sum $V=D+E$ unchanged. Ask which assumption fails. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{pp. 4--6}
+\begin{itemize}
+\item \textbf{Taxes:} deductible interest reduces corporate tax, increasing cash available to investors. On its own this favours as much debt as possible.
+\item \textbf{Bankruptcy and agency costs:} distress consumes resources and can distort investment. Both reduce total cash flows. Write $V_U$ for all-equity value and $V_L$ for levered value:
+\[
+ V_L=V_U+\mathrm{PV}(\text{tax shield})-\mathrm{PV}(\text{costs of financial distress}).
+\]
+An interior optimum balances the \emph{marginal} shield and marginal expected cost, not their totals.
+\item \textbf{Asymmetric information:} managers' financing choices can change investors' beliefs about the assets. Management incentives and attitudes towards debt can also move borrowing away from the trade-off optimum.
+\end{itemize}
+\sourceinfo{Suggested reading: BMAE Chapters 16--17.}\sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{pp. 1--2}
+
+\Needspace{6\baselineskip}
+\subsection{Part A: refinancing and the interest deduction}
+\Needspace{6\baselineskip}
+\subsubsection{Question 1: what does leverage change?}
+\textbf{Question.} Marlow plc is all equity and worth \$40M. Its assets have $r_A=12\%$ and $\beta_A=0.9$. It issues \$10M of risk-free debt at 6\% and uses the cash to repurchase equity. Operating income is a level perpetuity, all earnings are paid out and the debt is perpetual. There are no taxes and capital markets are perfect. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{pp. 7--8}
+\begin{itemize}
+\item[(a)] What is the value of the firm after the refinancing?
+\item[(b)] What is the expected return on equity afterwards?
+\item[(c)] What is the equity beta afterwards?
+\item[(d)] An investor's optimal portfolio held \$6,000 of Marlow equity and \$4,000 of risk-free bonds. What should she hold after the refinancing? Show that her income is unchanged.
+\end{itemize}
+\textbf{Supplied worked answer.} \textbf{(a)} MM I leaves \$40 million of assets, now financed by \$10 million debt and \$30 million equity. \textbf{(b)--(c)} MM II uses $D/E=10/30$, not $D/V=10/40$. Risk-free debt has $\beta_D=0$. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{pp. 8--9}
+\[
+\begin{aligned}
+ r_E&=r_A+\frac DE(r_A-r_D)=12\%+\frac{10}{30}(12\%-6\%)=14\%,\\
+ \beta_E&=\beta_A+\frac DE(\beta_A-\beta_D)=0.9+\frac{10}{30}(0.9-0)=1.2.
+\end{aligned}
+\]
+The higher equity return compensates for risk. Asset return, asset beta and firm value are unchanged.
+
+\textbf{(d) Undo the leverage.} The investor owned $6{,}000/40{,}000{,}000=0.015\%$ of the assets. Keep that fraction of \emph{both} new claims, as well as the original bonds. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{p. 10}
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\hline
+Holding (\$) & Before & After & Change\\ \hline
+Marlow equity & 6,000 & 4,500 & $-1{,}500$\\
+Risk-free bonds & 4,000 & 5,500 & $+1{,}500$\\
+Total & 10,000 & 10,000 & 0\\ \hline
+\end{tabular}
+\end{center}
+\[
+\begin{aligned}
+ \text{Expected income before}&=0.12(6{,}000)+0.06(4{,}000)=\$960,\\
+ \text{Expected income after}&=0.14(4{,}500)+0.06(5{,}500)=\$960.
+\end{aligned}
+\]
+For any operating income $X$, the new portfolio pays $0.00015(X-600{,}000)+330=0.00015X+240$, exactly the original payoff. Matching both claims cancels the firm's borrowing in \emph{every state}, not merely on average.
+
+\Needspace{6\baselineskip}
+\subsubsection{Question 2: how much is the interest deduction worth?}
+\textbf{Question.} Firms U and L are identical, each earning operating income of \$200 per year forever with certainty. U has no debt. L has \$400 of perpetual debt at 10\%. The corporate tax rate is $T_c=25\%$ and the discount rate is 10\%. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{p. 11}
+\begin{itemize}
+\item[(a)] Write out an income statement for each firm.
+\item[(b)] What are the values of equity, debt and the whole firm for U and L?
+\item[(c)] Find the PV of L's tax shield in two ways.
+\item[(d)] U issues \$400 of debt and pays the cash to shareholders. How much better off are they?
+\end{itemize}
+\textbf{Supplied worked answer.} \textbf{(a)--(b)} Interest reduces taxable income by $0.10(400)=40$. Capitalise each certain perpetual net income at 10\%. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{p. 12}
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\hline
+Annual income statement (\$) & U & L\\ \hline
+Operating income & 200 & 200\\
+Interest & 0 & 40\\
+Pre-tax income & 200 & 160\\
+Tax at 25\% & 50 & 40\\
+Net income & 150 & 120\\ \hline
+Equity value (\$) & 1,500 & 1,200\\
+Debt value (\$) & 0 & 400\\
+Firm value (\$) & 1,500 & 1,600\\ \hline
+\end{tabular}
+\end{center}
+\textbf{(c)} Discount the annual tax saving: $(50-40)/0.10=\$100$. Equivalently, for permanent safe debt and fully usable deductions, $\mathrm{PV}(\text{shield})=T_c r_DD/r_D=T_cD=0.25(400)=\$100$.
+
+\textbf{(d)} Original shareholders now own \$1,200 of equity plus \$400 cash. Their wealth rises from \$1,500 to \$1,600, a \textbf{\$100 gain}. Nothing about production changed. If $V_L=V_U+T_cD$ were the whole story, even the last dollar borrowed would add value. Yet profitable firms often leave deductions unused. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{pp. 12--13}
+
+\Needspace{6\baselineskip}
+\subsection{Part B: financial distress and the allocation of risk}
+\textbf{Economic distress} means the operations would struggle even without borrowing. \textbf{Financial distress} means difficulty meeting financing obligations. Weak operations, heavy debt or both can cause it. The cost of leverage is the \emph{additional} loss caused by financing difficulties. In Andrade and Kaplan's study, leverage was the primary cause in 26 of 31 deals; distress costs were estimated at 10--20\% of firm value. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{pp. 14--15, 52}
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.485\linewidth]{figures/8f3509756fcf4a0295fa751089d628da98054ff2204b05c08cc28c1897e11945.png}\hfill
+\includegraphics[width=.485\linewidth]{figures/4729953589f72ce05518c39be196b1e8100dd2873de7bd3b57d262b1f6f46d40.png}\par
+\small Moody's cumulative default rates by rating, 1920--2018 (left), and issuer-weighted recovery rates by seniority, 1983--2018 (right). \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{p. 16}
+\end{minipage}
+
+A rating informs the probability of default; priority affects recovery if default occurs. For example, the 20-year default rate rises from 1.4\% for Aaa to 62\% for Caa. First-lien loans recovered 67\% on average, versus 24\% for junior subordinated bonds. For a fixed exposure,
+\[
+ \text{expected loss rate}=\Pr(\text{default})\times\text{expected loss rate given default}.
+\]
+
+\textbf{Worked example.} Debt has face value $F=100$ and assets fall to 60. What does the lender lose, and how much does bankruptcy destroy, with bankruptcy costs of zero or 5? \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{p. 16}
+
+\textbf{Supplied worked answer.} Without costs, the lender receives 60 and loses 40, but bankruptcy destroys nothing: assets were already worth 60. With costs of 5, recovery falls to 55. Only 5 of the lender's 45 loss is a deadweight loss attributable to bankruptcy. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{p. 16}
+
+\Needspace{6\baselineskip}
+\subsubsection{Three channels of loss}
+\begin{itemize}
+\item \textbf{Direct:} legal, advisory and administrative costs, about 2--5\% of value for large firms and up to 20--25\% for small firms. Warner's railroad estimate was 5.3\%. These costs are conditional on distress: allow for its probability when valuing debt policy.
+\item \textbf{Indirect:} customers, suppliers and staff lose confidence. Used-car prices fall as the manufacturer's credit risk rises (Hortaçsu and co-authors); job applicants avoid distressed employers (Brown and Matsa).
+\item \textbf{Agency:} shareholders can sacrifice total value by rejecting safe investments or choosing excessively risky ones. Direct and indirect costs may look small beside the tax shield; investment distortions can be larger and harder to measure. Firms with substantial growth opportunities have more to lose. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{pp. 17, 52--53}
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Why shareholders' gains can differ from NPV}
+\noindent\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[x=1.4cm,y=.9cm,font=\small]
+\draw[->] (0,0)--(6,0) node[right] {Firm value $V$};
+\draw[->] (0,0)--(0,3.75) node[above] {Payoff};
+\draw[dashed] (0,2.3) node[left] {$F$}--(2.3,2.3)--(2.3,0) node[below] {$F$};
+\draw[thick] (0,0)--(2.3,2.3)--(5.7,2.3) node[right] {Debt};
+\draw[very thick,blue!60!black] (0,0)--(2.3,0)--(5.7,3.4) node[right] {Equity};
+\end{tikzpicture}\par
+\small Payoffs at maturity for debt of face value $F$ and limited-liability equity. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{p. 18}
+\end{minipage}
+
+Debt is senior. Shareholders retain only the upside above $F$, like a call on the assets. Debt is a safe bond less a put covering the shortfall:
+\[
+ \underbrace{\max(V-F,0)}_{\text{equity}}+
+ \underbrace{\min(V,F)}_{\text{debt }=F-\max(F-V,0)}=V.
+\]
+Suppose shareholders contribute $I$ and the payoff changes from $V$ to $V'$. With $E_i,D_i$ the current values of the two claims without ($i=0$) and with ($i=1$) investment, \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{pp. 18--19}
+\[
+\begin{aligned}
+ E_0+D_0&=\mathrm{PV}[V], & E_1+D_1&=\mathrm{PV}[V'],\\
+ \mathrm{NPV}&=\mathrm{PV}[V']-\mathrm{PV}[V]-I, & \Delta D&=D_1-D_0,\\
+ \Delta E&=E_1-E_0-I\\
+ &=(\mathrm{PV}[V']-D_1)-(\mathrm{PV}[V]-D_0)-I\\
+ &=\boxed{\mathrm{NPV}-\Delta D}.
+\end{aligned}
+\]
+Shareholders get what the project adds \emph{less} what goes to existing lenders. If existing debt stays safe and its terms do not change, $\Delta D=0$ and shareholders follow the NPV rule.
+
+\textbf{Worked examples.} How do shareholders respond when (i) $\mathrm{NPV}=9{,}000$, $\Delta D=10{,}000$ and (ii) $\mathrm{NPV}=-600$, $\Delta D=-900$? \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{p. 20}
+
+\textbf{Supplied worked answer.} \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{p. 20}
+\begin{itemize}
+\item \textbf{Debt overhang} (Myers): $0<\mathrm{NPV}<\Delta D$. Equity loses $1{,}000$ and rejects a good project. Making risky debt safer transfers value to creditors, acting like a tax on low-risk investment.
+\item \textbf{Risk shifting} (Jensen and Meckling): $\Delta D<\mathrm{NPV}<0$. Equity gains $300$ and accepts a bad project. The fall in debt value subsidises high-risk investment: shareholders or their managers choose the risk, keep the upside and shift much of the downside to creditors.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Question 3: which project do shareholders choose?}
+\textbf{Question.} Dorrit Ltd owes \$12M at year-end and holds \$3M in cash. It must invest the \$3M in exactly one of two projects. Payoffs arrive just before the debt is due. Everyone is risk neutral and discounts at 8\%. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{p. 21}
+\begin{itemize}
+\item \textbf{Project R:} \$30M with probability 0.04; \$1M with probability 0.96.
+\item \textbf{Project S:} \$12.3M with certainty.
+\end{itemize}
+\begin{itemize}
+\item[(a)] Find the expected year-end payoff to equity and to debt under each project.
+\item[(b)] Find the PV of equity, debt and the firm under each project.
+\item[(c)] Which project does each group prefer? Which maximises firm value?
+\item[(d)] What is the lowest certain payoff on S at which equity would be willing to choose S?
+\item[(e)] Bondholders could offer equity a side payment to choose S. Would that be worthwhile? Why might it fail?
+\end{itemize}
+
+\textbf{Supplied worked answer.} \textbf{(a)} In millions of dollars, apply priority \emph{before} taking expectations:
+\[
+\begin{array}{lcc}
+ &\text{Expected equity payoff}&\text{Expected debt payoff}\\ \hline
+ R&0.04(30-12)+0.96(0)=0.72&0.04(12)+0.96(1)=1.44\\
+ S&12.3-12=0.30&12
+\end{array}
+\]
+\textbf{(b)} Divide by 1.08. Subtract the common outlay of 3 only to calculate NPV. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{p. 22}
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\hline
+PV (\$m) & Equity & Debt & Firm & NPV\\ \hline
+Project R & 0.67 & 1.33 & 2.00 & $-1.00$\\
+Project S & 0.28 & 11.11 & 11.39 & $+8.39$\\ \hline
+\end{tabular}
+\end{center}
+\textbf{(c)} Equity prefers R. Debt prefers S, which maximises total value. Switching from S to R destroys \$9.39 million but cuts debt value by even more: $\Delta E=\Delta V-\Delta D=-9.39-(-9.78)=+0.39$ million. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{p. 22}
+
+\textbf{(d)} If $X_S$ is S's certain payoff, require $X_S-12\geq0.72$, so the threshold is \textbf{\$12.72 million}. Compare year-end payoffs on both sides. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{p. 23}
+
+\textbf{(e)} Yes in principle. Moving to S gains lenders $11.11-1.33=9.78$ million in PV and costs equity only about 0.39 million. A transfer between those amounts can benefit both sides. But lenders may not verify project choice or enforce the promise, and dispersed creditors may each hold out hoping others pay. Covenants restrict behaviour in advance; investors price residual conflicts. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{p. 23}
+
+\Needspace{6\baselineskip}
+\subsubsection{Question 4: how do growth options limit borrowing?}
+\textbf{Question.} Hardy plc chooses debt with face value $F$ at $t=0$. Its assets pay $X=40$ or 120 at $t=2$, each with probability $\tfrac12$, and $X$ is revealed only at $t=2$, after the investment decision. With probability $\pi$, a project arrives at $t=1$: shareholders invest 20 of new money and it pays 30 for sure at $t=2$. Everyone is risk neutral, there is no discounting, and shareholders invest if indifferent. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{p. 24}
+\begin{itemize}
+\item[(a)] Let $F=100$. Find $\Delta D$ and $\Delta E$ from investing. Do shareholders invest?
+\item[(b)] Repeat for $F=30$.
+\item[(c)] What is the largest $F$ at which shareholders still invest?
+\item[(d)] The firm can choose only $F=60$ or $F=120$, with $\mathrm{PV}(\text{tax shield})=0.10F$. Compare firm value when $\pi=0.2$ and when $\pi=0.8$.
+\item[(e)] At what $\pi$ is the firm indifferent? Which firm is more like tobacco, and which like biotech?
+\end{itemize}
+\textbf{Supplied worked answer.} \textbf{(a)--(b)} The project's NPV is $30-20=10$. Compare expected repayments $\mathbb{E}[\min(X,F)]$ and $\mathbb{E}[\min(X+30,F)]$, since the state is unknown when investment is chosen. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{p. 25}
+\begin{center}\small
+\begin{tabular}{@{}lccrrl@{}}\hline
+$F$ & Debt without & Debt with & $\Delta D$ & $\Delta E=10-\Delta D$ & Decision\\ \hline
+100 & $(40+100)/2=70$ & $(70+100)/2=85$ & 15 & $-5$ & Reject\\
+30 & 30 & 30 & 0 & 10 & Invest\\ \hline
+\end{tabular}
+\end{center}
+\textbf{(c)} For $F\leq40$, debt is safe even without investment. For $40\leq F\leq70$, investing makes lenders whole in the low state, leaving the high-state payment unchanged:
+\[
+ \Delta D=\tfrac12(F-40)\leq10\quad\Longleftrightarrow\quad F\leq60.
+\]
+For $F>70$ lenders receive at least 15 more in expectation. Thus the largest face value consistent with investment is \textbf{60}, including the tie. Shareholders pay all 20 but do not keep all 30. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{p. 25}
+
+\textbf{(d)--(e)} Expected asset payoff is $(40+120)/2=80$. Value the opportunity only if it will be taken when it arrives. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{p. 26}
+\[
+ V_0=80+10\pi\,\mathbf{1}_{\{\text{invest if available}\}}+0.10F.
+\]
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}\hline
+ & $F=60$ (invest) & $F=120$ (reject)\\ \hline
+$\pi=0.2$ (few opportunities) & $80+2+6=88$ & $80+0+12=92$\\
+$\pi=0.8$ (many opportunities) & $80+8+6=94$ & $80+0+12=92$\\ \hline
+\end{tabular}
+\end{center}
+Indifference requires $80+10\pi+6=92$, or $\pi=0.6$. Tobacco resembles the low-growth case: the extra shield is worth more than the option lost. Biotech resembles the high-growth case: preserving investment capacity is worth more than the extra shield.
+
+\Needspace{6\baselineskip}
+\subsubsection{Optional A6--A7: can better financing rescue Hardy's project?}
+\textbf{Worked example.} Return to Q4(a): $F=100$, assets pay 40 or 120, and a safe project costs 20 and pays 30, so NPV $=10$. Outside investors now fund the 20 at a fair price. Without the project, old debt is worth $D_0=70$ and equity $E_0=10$. Compare the new claim, old debt payoffs, $\Delta D$, $\Delta E$ and investment decision for new equity or junior debt, equal-ranking debt, senior debt and project finance. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{pp. 46--47}
+
+\textbf{Supplied worked answer.} Fairly priced new claims take exactly 20 in expectation. Hence the change in \emph{old} shareholders' wealth is still $10-\Delta D$, where $\Delta D$ is the gain on old debt. The following order runs from most to least severe overhang. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{pp. 46--47}
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcrrl@{}}\hline
+Financing & New claim & Old debt (low, high) & $\Delta D$ & $\Delta E$ & Invest?\\ \hline
+Equity or junior & 80\% or face 40 & $(70,100)$ & 15 & $-5$ & No\\
+Pari passu & Face 25.69 & $(55.7,100)$ & 7.85 & 2.15 & Yes\\
+Senior & Face 20 & $(50,100)$ & 5 & 5 & Yes\\
+Project finance & Face 20 & $(40,100)$ & 0 & 10 & Yes\\ \hline
+\end{tabular}
+\end{center}
+\textbf{Independent derivation.} Total cash with investment is 70 or 150.
+\begin{itemize}
+\item Junior investors can access only 0 or 50 after old debt. An 80\% equity stake or junior face value 40 pays 0 or 40 and raises 20.
+\item With \emph{pari passu} (equal-ranking) face $f$, split the low payoff in proportion to face values. Fair pricing requires
+\[
+ \tfrac12\left(\frac{70f}{100+f}+f\right)=20
+ \quad\Longrightarrow\quad f^2+130f-4000=0.
+\]
+The positive root is 25.6918. Old lenders recover $70(100)/(100+f)=55.69$ in the low state. Their gain is $(55.69+100)/2-70\simeq7.85$.
+\item Senior lenders take 20 first, leaving 50 or 130 for the old claims. Ring-fenced project finance instead services the new debt solely from the project's 30 and keeps the new assets separate from old creditors.
+\end{itemize}
+The project itself always creates 10. Priority changes who receives it. Covenants may forbid senior or equal-ranking debt, separation of assets may be difficult to verify, and renegotiation faces holdouts. Investors anticipate overhang, so shareholders bear a cost up front through lower initial firm value. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{pp. 46--47}
+
+\Needspace{6\baselineskip}
+\subsection{The trade-off benchmark and its limits}
+\Needspace{6\baselineskip}
+\subsubsection{Leland's perpetual debt model and optional A8}
+Let $V=V_U$ be unlevered asset value today. Perpetual debt promises a continuous coupon $C$ per year until default at time $\tau$, when asset value first reaches $V_B$. The corporate tax rate is $T_c$, the risk-free rate $r$ and the fraction of assets destroyed on default $\alpha$. For a stochastic discount factor $M$ with $M_0=1$, define
+\[
+ p=\mathbb{E}^{\mathbb{P}}[M_\tau]=\mathbb{E}^{\mathbb{Q}}[e^{-r\tau}],\qquad
+ V_L=V_U+\frac{T_c C}{r}(1-p)-p\alpha V_B.
+\]
+Here $\mathbb P$ denotes the physical measure and $\mathbb Q$ the risk-neutral measure. The price $p$ of \$1 paid at default reflects both timing and risk; it is \emph{not} the probability of default. The tax saving would be worth $T_c C/r$ forever. Default cuts off that stream and triggers a loss $\alpha V_B$. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{p. 6}
+\begin{itemize}
+\item $T_c=\alpha=0$ recovers MM: $V_L=V_U$. If $p=0$, then $D=C/r$ and $V_L=V_U+T_cD$.
+\end{itemize}
+\textbf{A8: how is each claim valued?} Assume geometric Brownian motion with volatility $\sigma$, risk-neutral drift $r$ and no asset payout. Which decisions determine the default boundary and the coupon? \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{p. 48}
+
+\textbf{Supplied worked answer.} For $V>V_B$, set $k=2r/\sigma^2$ and $p=(V/V_B)^{-k}$. Lenders receive coupons until default, then recover the assets left after distress costs. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{p. 48}
+\[
+\begin{aligned}
+ D&=\frac{C}{r}(1-p)+p(1-\alpha)V_B, & E&=V_L-D,\\
+ \mathrm{PV}(\text{shield})&=\frac{T_c C}{r}(1-p), & \mathrm{PV}(\text{default cost})&=p\alpha V_B.
+\end{aligned}
+\]
+Equity chooses when to default, giving $V_B=(1-T_c)C/(r+\sigma^2/2)$. Anticipating this, at $t=0$ the owner chooses $C$ to maximise $V_L$. A higher coupon raises the barrier, making default earlier or more likely. The firm loses some future shields as well as paying greater expected distress costs.
+
+\Needspace{6\baselineskip}
+\subsubsection{Calibration: how much debt, at what spread?}
+\textbf{Worked example.} Set $V=100$, $r=6\%$, $\sigma=20\%$, $T_c=35\%$ and $\alpha=50\%$. Compare the value-maximising leverage $L^*=D/V_L$ as tax, distress costs and risk change, and compare credit spreads at 50\% leverage and the optimum. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{pp. 27--29}
+
+\textbf{Supplied worked answer.}
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.475\linewidth]{figures/b71f900ee8a42149e7599d16347c9d9a773789e18b14df260f2ddc9eccf1b508.png}\hfill
+\includegraphics[width=.475\linewidth]{figures/e41d72fa3e19dd550bfefb6abc240181c2553420d983e10e47d655a9a25c5481.png}\par
+\small Leland (1994): value including and excluding default costs (left); debt yield above the risk-free rate by asset volatility (right). \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{pp. 28--29}
+\end{minipage}
+\begin{center}\small
+\begin{tabular}{@{}lrlr@{}}\hline
+Scenario & $L^*$ & Scenario & $L^*$\\ \hline
+Baseline & 75\% & Lower tax, $T_c=25\%$ & 69\%\\
+Lower loss, $\alpha=25\%$ & 79\% & Higher loss, $\alpha=75\%$ & 72\%\\
+Lower risk, $\sigma=15\%$ & 81\% & Higher risk, $\sigma=30\%$ & 66\%\\ \hline
+\end{tabular}
+\end{center}
+Higher taxes favour debt; risk and loss in default discourage it. At $\sigma=20\%$ the spread rises from 12.5 basis points at 50\% leverage to about 75 basis points at the optimum. A basis point is 0.01 percentage points. Spreads rise slowly at first, then sharply near default; riskier assets imply higher spreads. The \textbf{credit spread puzzle} is that structural models calibrated to historical default and recovery often predict spreads below observed levels, especially for investment-grade bonds (Huang and Huang). \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{pp. 28--29, 53}
+
+\textbf{Independent calibration check.} Write $x=V_B/V$ and $a=T_c(r+\sigma^2/2)/[(1-T_c)r]$. Then $p=x^k$ and
+\[
+ \frac{V_L}{V}=1+ax-(a+\alpha)x^{k+1},\qquad
+ x^*=\left[\frac{a}{(1+k)(a+\alpha)}\right]^{1/k}.
+\]
+The marginal gain $a$ equals $(1+k)(a+\alpha)x^k$ at the maximum. The baseline gives $x^*\simeq0.5282$, $V_L\simeq128.44$ and $D/V_L\simeq74.96\%$. The promised yield spread $C/D-r$ is about 75.26 basis points there.
+
+\Needspace{6\baselineskip}
+\subsubsection{Why is actual borrowing so much lower?}
+\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.62\linewidth]{figures/6ab9dd339c55d1fbef3c93a4499261fa9baf3ce78fe90d08e9d4f7bbb5f9b64f.png}\par
+\small Net benefits of debt as a percentage of firm value, before and after adjusting for distress risk. Almeida and Philippon (2007). \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{p. 31}
+\end{minipage}
+
+\textbf{Supplied discussion.} The model favours 75\% debt even with half of default-state value lost, well above the empirical 10--20\% loss estimate. Contrast the US aggregate leverage average of 33\% and 2021 firm median of 10\%. These are different statistics, but neither resembles 75\%. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{pp. 28--31}
+\begin{itemize}
+\item \textbf{Smaller benefit.} Personal taxes can erode the shield. Korteweg estimates net benefits up to 5.5\% of firm value for the median firm.
+\item \textbf{Larger cost.} Tax savings tend to arrive in good times, while distress destroys resources in bad times when cash is most valuable. Giving those states greater weight reduces the estimated peak net benefit from nearly 4\% of firm value to well below 1\%.
+\item \textbf{Investment and managers.} The calibration omits debt overhang and risk shifting. Hardy illustrates why debt can destroy growth options. Managers may also avoid debt for self-protection or because they dislike borrowing. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{pp. 30--31, 52--53}
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsection{Optional tax extensions: personal taxes and unused deductions}
+\Needspace{6\baselineskip}
+\subsubsection{A1--A2: what do investors gain and who pays?}
+\textbf{Worked example.} Take $T_c=21\%$, personal tax $\tau_B=30\%$ on interest and $\tau_S=20\%$ on equity income. Compare the gain per dollar of permanent debt with the gain as a fraction of $V_U$ when $D/V_U=50\%$, with and without personal taxes. Track \$100 of operating income paid via equity or debt. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{pp. 38--40}
+
+\textbf{Supplied worked answer.} A dollar routed through debt leaves investors $1-\tau_B=0.70$; equity leaves $(1-T_c)(1-\tau_S)=0.79(0.80)=0.632$. The difference per dollar of \emph{income} is 0.068. Miller's gain per dollar of \emph{debt} is
+\[
+ G=1-\frac{(1-T_c)(1-\tau_S)}{1-\tau_B}=1-\frac{0.632}{0.70}\simeq9.7\%.
+\]
+The gain relative to unlevered value is $G(D/V_U)\simeq4.9\%$. With corporate tax alone these figures are 21\% and 10.5\%. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{p. 39}
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\hline
+Per \$100 of operating income & Equity & Debt & Change\\ \hline
+Operating income & 100.00 & 100.00 & 0\\
+Corporate tax & 21.00 & 0.00 & $-21.00$\\
+Income reaching investors & 79.00 & 100.00 & $+21.00$\\
+Personal tax & 15.80 & 30.00 & $+14.20$\\
+Investors keep & 63.20 & 70.00 & $+6.80$\\
+Government collects & 36.80 & 30.00 & $-6.80$\\ \hline
+Investors plus government & 100.00 & 100.00 & 0\\ \hline
+\end{tabular}
+\end{center}
+Debt saves \$21 of corporate tax but adds \$14.20 of personal tax. The remaining \$6.80 is a transfer from taxpayers, not extra output. Relative to the \$70 retained via debt, it is $6.80/70\simeq9.7\%$. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{p. 40}
+
+\Needspace{6\baselineskip}
+\subsubsection{A3: how do personal taxes change the tax shield?}
+\textbf{Question.} Return to Q2. Suppose income from both equity and debt is taxed at a personal rate of 20\%. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{p. 41}
+\begin{itemize}
+\item[(a)] What are the total after-tax receipts of investors in U and in L?
+\item[(b)] What after-tax discount rate should investors use?
+\item[(c)] What is the PV of the tax shield?
+\item[(d)] Now let $T_c=21\%$, with personal tax of 30\% on interest and 20\% on equity income. What is debt's net tax advantage per \$1 of operating income?
+\item[(e)] Keep $T_c=21\%$ and the 20\% equity tax. At what marginal bondholder tax rate does the gain vanish?
+\item[(f)] Why might share repurchases widen the gap between these personal tax rates?
+\end{itemize}
+\textbf{Supplied worked answer.} \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{p. 42}
+\begin{itemize}
+\item[(a)] U pays $0.80(150)=\$120$. L pays $0.80(120+40)=\$128$ across both claims. Investors gain \$8 annually.
+\item[(b)] The net required return is $0.80(10\%)=8\%$.
+\item[(c)] $\mathrm{PV}=8/0.08=\$100$. Equal taxes scale the saving and discount rate together, leaving Q2's value unchanged.
+\item[(d)] The gain is $0.700-0.632=\$0.068$ per dollar of operating income, or 9.7\% per dollar of permanent debt.
+\item[(e)] Set $1-\tau_B=(1-T_c)(1-\tau_S)=0.632$. Then $\tau_B=36.8\%$, above the assumed 30\%.
+\item[(f)] Repurchases can lower the effective personal tax on equity income relative to interest, partly offsetting the corporate advantage of debt.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{A4: can bond-market competition eliminate the shield?}
+\textbf{Worked example.} The tax-exempt rate is $r_0=6\%$, $T_c=25\%$ and equity income bears no personal tax. What rate will bondholders taxed at 0\%, 10\%, 25\% or 40\% require? What are firms willing to pay, and what happens at the equilibrium quantity of corporate bonds $B^*$? \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{pp. 43--44}
+
+\textbf{Supplied worked answer.} Investors require $r_0/(1-\tau_B)$; firms pay at most $r_0/(1-T_c)=8\%$. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{p. 43}
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=.78cm,font=\small]
+\fill[blue!10] (0,1)--(4,3)--(0,3)--cycle;
+\draw[->] (0,0)--(7.5,0) node[right] {Corporate bonds};
+\draw[->] (0,0)--(0,4.8) node[above] {Interest rate};
+\draw[thick,blue!60!black] (0,1)--(6.5,4.25) node[right] {Required rate};
+\draw[thick] (0,3)--(6.5,3) node[right] {Firms' limit};
+\draw[dashed] (4,3)--(4,0) node[below] {$B^*$};
+\node[left] at (0,0) {5\%};\node[left] at (0,1) {6\%};\node[left] at (0,3) {8\%};
+\node[align=center] at (1.25,2.41) {Bondholders'\\surplus};
+\end{tikzpicture}\par
+\small Miller equilibrium. The shaded area is the surplus to investors requiring less than 8\%. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{p. 43}
+\end{minipage}
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\hline
+Personal interest tax & 0\% & 10\% & 25\% & 40\%\\
+Required gross rate & 6.00\% & 6.67\% & 8.00\% & 10.00\%\\ \hline
+\end{tabular}
+\end{center}
+At $B^*$, the marginal investor's tax equals $T_c$. Grossing up interest uses the entire corporate saving. Low-tax and tax-exempt bondholders earn a surplus. With a common fully usable tax rate the sector has an equilibrium amount of debt but no individual firm has a uniquely optimal ratio. Low-debt firms attract high-tax investors and high-debt firms attract low-tax investors. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{pp. 43--44}
+
+\textbf{Evidence.} US debt ratios moved little as corporate tax rates rose from about 10\% to 52\% (Miller); Graham, Leary and Roberts also find a weak aggregate link. But firm-level tax status predicts borrowing (MacKie-Mason; Desai, Foley and Hines). Complete cancellation is a limiting case, not a general conclusion that taxes do not matter. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{pp. 44, 52--53}
+
+\Needspace{6\baselineskip}
+\subsubsection{A5: how much more interest could a firm deduct?}
+\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.68\linewidth]{figures/68d9eaf0eaf3484102a889ffec73ba8188412f8619fa892deaeb41fae613423b.png}\par
+\small Graham (2000): marginal tax benefit against interest deductions as a percentage of actual deductions, 1991. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{p. 45}
+\end{minipage}
+
+\textbf{Worked example.} Compare Airborne Freight and ALC Communications at their actual interest deductions. What does the kink mean?
+
+\textbf{Supplied worked answer.} The vertical line at 100\% is actual interest. The marginal benefit stays flat while taxable profits absorb deductions, then falls as profits run out. Airborne's kink is at 160\%, so it has spare capacity. ALC is already beyond its kink. For the average firm interest could reach 2.36 times its current level before the benefit declined. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{p. 45}
+
+\Needspace{6\baselineskip}
+\subsection{Part C (optional): asymmetric information and security choice}
+\Needspace{6\baselineskip}
+\subsubsection{A9: which security should managers issue?}
+\textbf{Question.} A firm has \$10 of funds and must raise \$90 for an acquisition. The market thinks the acquisition is worth \$100. It is the only asset the firm will hold. Assume the firm can raise \$90 today with debt promising \$90, or by selling 90\% of the equity, at the stated market terms. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{pp. 32--33, 49}
+\begin{itemize}
+\item[(a)] Managers believe it is worth \$200. What is the true value of the existing owners' stake if the firm issues \$90 of debt?
+\item[(b)] What is it if the firm issues \$90 of equity at the market's valuation?
+\item[(c)] Now suppose managers believe it is worth only \$60, but the deal is going ahead. Which security do they prefer? Assume limited liability.
+\item[(d)] Why do share prices often fall when a firm announces an equity issue?
+\end{itemize}
+\textbf{Supplied worked answer.} For true acquisition value $A$, the old owners retain $\max(A-90,0)$ with debt, versus $0.10A$ with equity. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{pp. 33, 50}
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\hline
+Existing owners' value & Debt issue & Equity issue & Preferred\\ \hline
+(a)--(b) $A=200$ & $200-90=110$ & $0.10(200)=20$ & Debt\\
+(c) $A=60$ & $\max(60-90,0)=0$ & $0.10(60)=6$ & Equity\\ \hline
+\end{tabular}
+\end{center}
+\textbf{(d)} If undervalued, selling equity gives away most of the gain too cheaply. If overvalued, an equity sale passes 90\% of each dollar of loss to new owners. Investors anticipate the choice, so an issue can signal overvaluation. The short-term decision may differ from the long-run target.
+
+\Needspace{6\baselineskip}
+\subsubsection{Announcement discounts, IPOs and the pecking order}
+\textbf{Discussion.} Why does the announcement reaction differ for equity and debt? Is it the same as initial public offering (IPO) underpricing? \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{pp. 34--35}
+
+\textbf{Supplied worked answer.} Debt is typically less sensitive to managers' private information. To avoid selling undervalued shares, firms use internal funds first, then debt, and turn to public equity when further borrowing is too costly. This is the \textbf{pecking order}. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{pp. 34--35}
+\begin{itemize}
+\item An already listed firm's \emph{existing} shares typically fall 2--4\% from before to after an equity issue announcement. The fall is milder in hot markets ($-2.0\%$ versus $-3.3\%$ in cold markets), when stronger firms issue too. Straight debt announcements average only $-0.22\%$ across 3,041 offerings in nine studies. Existing shareholders bear the price fall.
+\item At an IPO there is no earlier public price. The US first-day market price typically \emph{exceeds} the offer price by about 15\%. The issuer sells new shares too cheaply. Why this happens is debated; signalling quality is one possible explanation.
+\end{itemize}
+
+\textbf{Discussion.} Pecking order or trade-off? What explains leverage? Do firms avoid equity? \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{p. 36}
+
+\textbf{Supplied worked answer.} Evidence supports parts of each account. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{pp. 36, 52--53}
+\begin{itemize}
+\item More profitable firms borrow less, consistent with reliance on internal funds. Large firms borrow more; high-$Q$ firms (high market value relative to replacement cost) and research-intensive firms borrow less. These patterns fit the trade-off. Closing only about 10--20\% of the gap from target leverage each year is weak evidence of adjustment.
+\item Only about 6\% of firms make a seasoned public offering each year. Yet in a typical year of 1993--2002, 57\% issued equity worth more than 1\% of assets. For S\&P 100 firms in 1999--2001, offerings were 0.09\% of assets, executive pay 1.05\% and stock mergers 3.68\%. Fama and French's evidence distinguishes reluctance to make \emph{public offerings} from avoidance of all equity finance.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{A10: Myers--Majluf and the cost of selling underpriced shares}
+\textbf{Worked example.} Existing assets are worth $A_G$ or $A_B$, equally likely. Managers know which and act for existing shareholders; new investors pay fair value given what the issue reveals. A project costs $I=20$, funded by new equity, and pays $Y=30$, so NPV $=+10$. Compare a small information gap $(A_G,A_B)=(100,80)$ and a large one $(250,50)$. Does the good firm issue and invest? \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{p. 51}
+
+\textbf{Supplied worked answer.} First test pooling: both types issue, so investors cannot infer type from issuance. Pooled post-investment value is $V_P=\tfrac12 A_G+\tfrac12 A_B+Y$. New investors buy fraction $s=I/V_P$. For the good firm the stake sold is worth $s(A_G+Y)$ but raises only $sV_P$, transferring $s(A_G+Y-V_P)$ to the buyers. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{p. 51}
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}\hline
+ & Small gap & Large gap\\ \hline
+Pooled value & 120 & 180\\
+Stake sold & $20/120=16.7\%$ & $20/180=11.1\%$\\
+Loss from underpricing & $\frac{20}{120}(130-120)=1.67$ & $\frac{20}{180}(280-180)=11.11$\\
+Good firm invests? & Yes: $10>1.67$ & No: $10<11.11$\\ \hline
+\end{tabular}
+\end{center}
+With the large gap pooling fails. Only the bad firm issues, so new buyers pay for a firm worth $50+30=80$. They take $20/80=25\%$, leaving 60 for old holders. Before announcement, old equity is worth $\tfrac12(250)+\tfrac12(60)=155$; an issue reveals the bad type and the price falls to 60. Good firms can forgo profitable projects rather than sell too much of their existing assets cheaply.
+
+\Needspace{6\baselineskip}
+\paragraph{Exit question.} When can a project with a positive NPV still be rejected by shareholders? \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{p. 37}
+
+\textbf{Worked answer from the tutorial examples.} Debt overhang occurs when $0<\mathrm{NPV}<\Delta D$: the gain to lenders exceeds the surplus, so the shareholders funding the project lose. Hardy with $F=100$ gives $10-15=-5$. Separately, under asymmetric information, the cost of selling undervalued equity can exceed the NPV, as in the large-gap case. In both, the project creates value but existing owners receive too little of it. \sourcecite{\detokenize{sources/tutorials/2026-11-27_08/UG_CFCM_Tutorial_8.pdf}}{pp. 19--20, 25, 51}
+
+\Needspace{6\baselineskip}
+\subsection{Problem Set 8: capital structure and creditor conflicts}
+\emph{Total: 12 points. Due Wednesday 2 December 2026 at 9:00.} \sourcecite{\detokenize{sources/tutorials/2026-12-04_09/EFDS-Autumn26-Problem Set 8.pdf}}{p. 1}
+
+\Needspace{6\baselineskip}
+\subsubsection{Problem 1: Doyce \& Clennam (1 point)}
+\textbf{Question.} Doyce \& Clennam is financed entirely by common stock which is priced to offer a 15\% expected return. If the company repurchases 10\% of the common stock and substitutes an equal value of risk-free debt yielding 6\%, what is the expected return on the common stock after the refinancing? (Assume MM Propositions hold.) \sourcecite{\detokenize{sources/tutorials/2026-12-04_09/EFDS-Autumn26-Problem Set 8.pdf}}{p. 1}
+
+\textbf{Supplied worked answer.} Initially $r_A=15\%$. After the repurchase, $D/V=0.10$ and $E/V=0.90$, so $D/E=1/9$. MM II gives \sourcecite{\detokenize{sources/tutorials/2026-12-04_09/EFDS-PS8-SOLS26.pdf}}{p. 1}
+\[
+ r_E=r_A+\frac DE(r_A-r_D)=0.15+\frac19(0.15-0.06)=\boxed{16\%}.
+\]
+
+\Needspace{6\baselineskip}
+\subsubsection{Problem 2: Han (1 point)}
+\textbf{Question.} The Han corporation is financed with 50\% common stock which has a 20\% expected return and 50\% risk free debt which has a 5\% expected return. What would the expected return on the company's stock be if it switched to being a 100\% equity firm? (Assume the MM propositions hold.) \sourcecite{\detokenize{sources/tutorials/2026-12-04_09/EFDS-Autumn26-Problem Set 8.pdf}}{p. 1}
+
+\textbf{Supplied worked answer.} Unlevered equity bears only the business risk. Use the \emph{old} weights to recover $r_A$, which is unchanged by financing: \sourcecite{\detokenize{sources/tutorials/2026-12-04_09/EFDS-PS8-SOLS26.pdf}}{p. 1}
+\[
+ r_E^{\text{new}}=r_A=\frac{E}{D+E}r_E^{\text{old}}+\frac{D}{D+E}r_D
+ =0.5(0.20)+0.5(0.05)=\boxed{12.5\%}.
+\]
+
+\Needspace{6\baselineskip}
+\subsubsection{Problem 3: Singer (1 point)}
+\textbf{Question.} The Singer Company is an all-equity firm. The equity has a beta of 1.2 and a total market value of \$500 million. Suppose the firm repurchases \$100 million of stock and replaces it with risk-free debt (i.e. $\beta_D=0$). What is the beta of the stock after the refinancing? (Assume the MM propositions hold.) \sourcecite{\detokenize{sources/tutorials/2026-12-04_09/EFDS-Autumn26-Problem Set 8.pdf}}{p. 1}
+
+\textbf{Supplied worked answer.} The initial equity beta is the asset beta. The remaining equity is worth $500-100=400$ million. \sourcecite{\detokenize{sources/tutorials/2026-12-04_09/EFDS-PS8-SOLS26.pdf}}{p. 1}
+\[
+ \beta_E=\beta_A+\frac DE(\beta_A-\beta_D)=1.2+\frac{100}{400}(1.2-0)=\boxed{1.5}.
+\]
+
+\Needspace{6\baselineskip}
+\subsubsection{Problem 4: Timpkin (examination question, 6 points)}
+\textbf{Question.} The Timpkin Corporation is considering a change in its debt/equity ratio. It currently has an all-equity capital structure. The total value of this equity is \$30 million. The rate of return on equity when the firm has no debt is 10 percent. The firm is considering making a debt issue of \$15M to repurchase \$15M in equity. The debt is risk free and the interest rate on it will be 7 percent. There are no taxes and capital markets are perfect. \sourcecite{\detokenize{sources/tutorials/2026-12-04_09/EFDS-Autumn26-Problem Set 8.pdf}}{p. 1}
+\begin{itemize}
+\item[(a)] What is the total value of the firm after the change in capital structure?
+\item[(b)] What is the return on the equity of the firm after it changes its capital structure?
+\item[(c)] Consider a shareholder who initially has an optimal portfolio with \$5,000 of equity in the firm and a total of \$10,000 of risk free bonds. What will be the optimal value of her equity in the firm and her total amount of risk free bonds after the firm changes its capital structure?
+\end{itemize}
+\textbf{Supplied worked answer.} \sourcecite{\detokenize{sources/tutorials/2026-12-04_09/EFDS-PS8-SOLS26.pdf}}{pp. 1--2}
+\begin{itemize}
+\item[(a)] MM I applies. Total value remains \textbf{\$30 million}: \$15 million debt and \$15 million equity.
+\item[(b)] $D/E=1$, so $r_E=r_A+(D/E)(r_A-r_D)=0.10+1(0.10-0.07)=\mathbf{13\%}$.
+\item[(c)] The firm has borrowed half its value. To undo that leverage, sell $0.5(5{,}000)=\$2{,}500$ of equity and lend the proceeds at the risk-free rate. Hold \textbf{\$2,500 of Timpkin equity and \$12,500 of bonds}, totalling \$15,000.
+\end{itemize}
+\textbf{Independent check.} Expected income is unchanged: $0.10(5{,}000)+0.07(10{,}000)=0.13(2{,}500)+0.07(12{,}500)=\$1{,}200$.
+
+\Needspace{6\baselineskip}
+\subsubsection{Problem 5: HYBE (examination question, 3 points)}
+\textbf{Question.} The HYBE Corporation has fallen on hard times. It has debt with face value of \$5 million that will come due at the end of the year. It has \$1 million in cash. It has two projects it can invest this \$1 million in. These projects generate the following payoffs just before the end of the year. \sourcecite{\detokenize{sources/tutorials/2026-12-04_09/EFDS-Autumn26-Problem Set 8.pdf}}{pp. 1--2}
+\begin{center}
+\begin{tabular}{@{}lll@{}}\hline
+Project A & \$10 million & with probability 0.05\\
+ & \$0.5 million & with probability 0.95\\
+Project B & \$5.5 million & with probability 1\\ \hline
+\end{tabular}
+\end{center}
+Both bond holders and stock holders are risk neutral and so are only interested in the expected payoffs on their securities. They discount payoffs at the end of the year by 10 percent.
+\begin{itemize}
+\item[(a)] (2 points) Suppose the HYBE Corporation's covenants on its debt prevent it from paying any dividends while the firm's debt is outstanding. What would the equity holders prefer the firm to do? What would the bond holders prefer the firm to do? Explain why in both cases.
+\item[(b)] (1 point) How would your answer to (a) be changed if the covenants on the firms' debt were such that it was prevented from paying dividends while the firm's debt was outstanding except that it could pay out the \$1 million in cash as dividends?
+\end{itemize}
+\textbf{Supplied worked answer.} \textbf{(a)} Treat \$5 million as the total amount due. For payoff $X$ in millions, lenders get $\min(X,5)$ and shareholders get $\max(X-5,0)$. Discount the expected payoffs, rather than applying priority to an average asset value. \sourcecite{\detokenize{sources/tutorials/2026-12-04_09/EFDS-PS8-SOLS26.pdf}}{p. 2}
+\[
+\begin{aligned}
+ E_A&=\frac{0.05(10-5)+0.95(0)}{1.10}\simeq0.227273, &
+ E_B&=\frac{5.5-5}{1.10}\simeq0.454545,\\
+ D_A&=\frac{0.05(5)+0.95(0.5)}{1.10}\simeq0.659, &
+ D_B&=\frac{5}{1.10}\simeq4.545.
+\end{aligned}
+\]
+\textbf{Both groups prefer B.} Shareholders receive \$454,545 in PV rather than \$227,273. Lenders receive their full promised amount at year-end instead of facing a 95\% chance of recovering only \$0.5 million.
+
+\textbf{(b)} Bondholders still prefer B. Shareholders now prefer the \textbf{immediate \$1 million dividend}: its present value exceeds what either investment pays \emph{them}. The covenant matters because it controls whether shareholders can withdraw the cash that would otherwise fund the investment. \sourcecite{\detokenize{sources/tutorials/2026-12-04_09/EFDS-PS8-SOLS26.pdf}}{p. 2}
+\end{document}

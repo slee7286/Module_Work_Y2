@@ -1,0 +1,284 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\usepackage{multirow,tikz}
+
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\allowdisplaybreaks[1]
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\definecolor{deep}{HTML}{153249}
+\definecolor{sea}{HTML}{006965}
+\hypersetup{bookmarksdepth=3,bookmarksopen=true,bookmarksopenlevel=1,linktoc=all,pdfauthor={BUSI50004 study notes},pdftitle={Corporate Finance and Capital Markets}}
+\setcounter{tocdepth}{2}
+\setlength{\parskip}{3pt plus 0.5pt minus 1pt}
+\newcommand{\studygroup}[1]{\par\Needspace{6\baselineskip}\addvspace{.8em}{\color{sea}\sffamily\bfseries #1\par}\nobreak\vspace{3pt}\hrule\nobreak}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4.4pt}
+\raggedbottom
+\widowpenalty=6000\clubpenalty=6000
+\makeatletter
+\let\oldtocsection\l@section
+\renewcommand*\l@section[2]{\Needspace{3.35\baselineskip}\oldtocsection{#1}{#2}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.55em}{3.15em}}
+% Keep a numbered topic's destination inside its heading box. Otherwise a
+% figure can push the heading to the next page without moving the anchor.
+\def\study@move@subsection{1}
+\def\study@move@subsubsection{1}
+\let\study@hyperstep\hyper@refstepcounter
+\def\hyper@refstepcounter#1{%
+  \ifcsname study@move@#1\endcsname
+    \hyper@makecurrent{#1}%
+  \else\study@hyperstep{#1}\fi}
+\protected\def\study@anchor#1{\Hy@raisedlink{\hyper@anchorstart{#1}\hyper@anchorend}}
+\let\study@number\@seccntformat
+\def\@seccntformat#1{%
+  \ifcsname study@move@#1\endcsname\study@anchor{\@currentHref}\fi
+  \study@number{#1}}
+\renewcommand\section{\clearpage\@startsection{section}{1}{\z@}{-2.0ex}{1.7ex}{\normalfont\Large\sffamily\bfseries\color{deep}\raggedright}}
+\renewcommand\subsection{\Needspace{6\baselineskip}\@startsection{subsection}{2}{\z@}{-2.3ex plus -.6ex minus -.2ex}{.8ex}{\normalfont\large\bfseries\color{sea}\raggedright}}
+\renewcommand\subsubsection{\Needspace{5\baselineskip}\@startsection{subsubsection}{3}{\z@}{-2ex plus -.6ex minus -.2ex}{.55ex}{\normalfont\normalsize\bfseries\color{deep}\raggedright}}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{deep}Corporate Finance and Capital Markets}
+\fancyhead[R]{\small\sffamily\color{sea}BUSI50004}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{black!62}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{black!62}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+\raggedright\sffamily
+{\large\color{sea}\bfseries BUSI50004\hfill 2026--27\par}
+\vspace{9pt}{\color{sea}\hrule height 1.1pt}
+\vspace{36mm}
+{\fontsize{33}{40}\selectfont\bfseries\color{deep}Corporate Finance\\and Capital Markets\par}
+\vspace{7mm}{\Large\color{sea}Complete study notes\par}\hypersetup{pdfsubject={Payout policy}}
+\vspace{12mm}{\large\rmfamily\color{deep}Theory and applications\enspace /\enspace Tutorials and problem sets\\[3pt]Formula guide\enspace /\enspace Worked examinations\enspace /\enspace Reading notes\par}
+\vfill
+{\color{sea}\hrule height .8pt}\vspace{7pt}
+{\small Corporate Finance and Capital Markets\par}
+{\footnotesize\rmfamily FULL VERSION: source citations and review information included\par}
+\end{titlepage}
+\pagenumbering{roman}\begingroup\setlength{\parskip}{0pt}
+\addtocontents{toc}{\protect\studygroup{Theory and applications}}
+\tableofcontents\endgroup
+\clearpage
+\pagenumbering{arabic}
+\section{Section 10: Payout policy (10 November 2026)}
+
+\label{section:10}
+
+\Needspace{6\baselineskip}
+\subsection{What does payout policy hold constant?}
+Let $D_t$ denote total cash dividends, $B_t$ the amount spent repurchasing shares and $r$ the appropriate equity discount rate. With dividends alone the value of equity is $\sum_{t=1}^\infty D_t/(1+r)^t$ for the forecast payments. Allowing repurchases, with no further equity issues, gives\sourcecite{\detokenize{sources/lectures/2026-11-10_10/CF and CM Slides 2026 - Lecture 10 - 10Nov26.pdf}}{p. 1}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/UG-CF and CM-Week-6-Lecture-10.pdf}}{p. 2}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/MS Corporate Finance and Capital Markets ACEX-04-455 2026-11-10_Captions_English (United Kingdom).txt}}{lines 65--95}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/MS Corporate Finance and Capital Markets ICBS-01-100 2026-11-10_Captions_English (United Kingdom).txt}}{lines 45--86}
+\[
+ C_t=D_t+B_t,\qquad V_0^E=\sum_{t=1}^{\infty}\frac{E_0[C_t]}{(1+r)^t}.
+\]
+Use aggregate payments: a repurchase changes the number of shares. Increasing total distributions without changing any other payment increases value. The \emph{payout policy} question instead holds the stream of total payouts fixed and changes how much comes as dividends rather than repurchases.
+
+\par\smallskip
+\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.81\linewidth]{figures/bdc9ed867c548d286d342680c222987ab92d6f746591f72f1b17faa5d8e35593.png}\par\small
+Aggregate US dividends and repurchases, 1985--2023, in millions of dollars. Compustat. \sourcecite{\detokenize{sources/lectures/2026-11-10_10/CF and CM Slides 2026 - Lecture 10 - 10Nov26.pdf}}{p. 2}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/UG-CF and CM-Week-6-Lecture-10.pdf}}{p. 3}\par
+\end{minipage}\par\smallskip
+
+Dividends generally grow more smoothly than repurchases. Buybacks became much more common after the introduction of a safe harbour against market manipulation concerns, with conditions including limits on trading volume. Unexplained dividend cuts can alarm investors; broad disruptions such as the financial crisis and pandemic give investors other explanations for a cut.\sourcecite{\detokenize{sources/lectures/2026-11-10_10/MS Corporate Finance and Capital Markets ACEX-04-455 2026-11-10_Captions_English (United Kingdom).txt}}{lines 93--127}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/MS Corporate Finance and Capital Markets ICBS-01-100 2026-11-10_Captions_English (United Kingdom).txt}}{lines 81--115}
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\hline
+US firms, 2022 & Dividend & No dividend & Total\\\hline
+Repurchase &27.7\%&23.2\%&50.9\%\\
+No repurchase &12.4\%&36.7\%&49.1\%\\\hline
+Total &40.1\%&59.9\%&100\%\\\hline
+\end{tabular}
+\end{center}
+\textbf{Reading the percentages.} No payout was the largest individual category, not a majority: 63.3\% used at least one method. The table counts firms; the chart measures dollars. A young firm with many positive-NPV investments can retain earnings rather than distribute cash and then pay to raise it again. Mature, profitable firms with fewer growth opportunities may use both methods.\sourcecite{\detokenize{sources/lectures/2026-11-10_10/CF and CM Slides 2026 - Lecture 10 - 10Nov26.pdf}}{p. 3}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/UG-CF and CM-Week-6-Lecture-10.pdf}}{pp. 2--3}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/MS Corporate Finance and Capital Markets ACEX-04-455 2026-11-10_Captions_English (United Kingdom).txt}}{lines 123--153}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/MS Corporate Finance and Capital Markets ICBS-01-100 2026-11-10_Captions_English (United Kingdom).txt}}{lines 113--147}
+
+\Needspace{6\baselineskip}
+\paragraph{Three positions on dividends.}
+\textbf{Question.} Should firms pay dividends, should they not pay dividends but repurchase shares, or does it not matter whether or not firms pay dividends?\sourcecite{\detokenize{sources/lectures/2026-11-10_10/CF and CM Slides 2026 - Lecture 10 - 10Nov26.pdf}}{p. 4}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/UG-CF and CM-Week-6-Lecture-10.pdf}}{pp. 3--4}
+
+\textbf{Lecturer's answer.} The rightist view favours dividends as a signal, the leftist view favours capital gains for tax reasons, and the middle position asks whether switching policy can raise the price once investors have chosen firms to suit their tax circumstances. The benchmark answer is indifference under perfect markets without taxes. The clientele argument explains how a similar result may survive taxes.\sourcecite{\detokenize{sources/lectures/2026-11-10_10/MS Corporate Finance and Capital Markets ACEX-04-455 2026-11-10_Captions_English (United Kingdom).txt}}{lines 151--205}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/MS Corporate Finance and Capital Markets ICBS-01-100 2026-11-10_Captions_English (United Kingdom).txt}}{lines 153--217}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/UG-CF and CM-Week-6-Lecture-10.pdf}}{pp. 18--19}
+
+\Needspace{6\baselineskip}
+\subsection{Modigliani and Miller: isolate the decision}
+Shareholders can borrow or lend at 10\%. Maximising present wealth expands their consumption opportunities whatever their individual timing preferences. Assume no corporate or personal taxes. The firm starts with \$100 cash and 100 shares. Compare investment, borrowing and payout in that order so that the benefit of one decision is not attributed to another.\sourcecite{\detokenize{sources/lectures/2026-11-10_10/CF and CM Slides 2026 - Lecture 10 - 10Nov26.pdf}}{pp. 5--6}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/UG-CF and CM-Week-6-Lecture-10.pdf}}{pp. 4--6}
+
+\Needspace{6\baselineskip}
+\subsubsection{I. Investment policy}
+\textbf{Question.} The firm has access to three investment projects. The payoffs at $t=1$ are certain. Amounts are in dollars and the last two columns are rounded to whole dollars.\sourcecite{\detokenize{sources/lectures/2026-11-10_10/CF and CM Slides 2026 - Lecture 10 - 10Nov26.pdf}}{pp. 6--7}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/UG-CF and CM-Week-6-Lecture-10.pdf}}{p. 5}
+\[
+\begin{array}{c|rrrr}
+ \text{Project}&I_0&C_1&\text{PV at }10\%&\text{NPV at }10\%\\\hline
+ A&50&77&70&20\\
+ B&40&55&50&10\\
+ C&10&10&9&-1
+\end{array}
+\]
+These are the only investments the firm can make. Suppose initially (i) the firm cannot borrow or lend; (ii) it cannot issue or repurchase equity. What should the firm do? Three of its alternative strategies are:
+\begin{enumerate}
+\item Invest \$50 in Project A and pay the remaining \$50 in dividends.
+\item Invest \$90 in projects A and B and pay out the remaining \$10 in dividends.
+\item Invest \$100 in Projects A, B and C and pay out nothing in dividends.
+\end{enumerate}
+\textbf{Supplied answer.} Choose 2. Use $\mathrm{NPV}_j=C_{1j}/1.10-I_{0j}$. Taking just A misses B's positive NPV. Taking C sacrifices $10-10/1.10\simeq\$0.91$. Present wealth for each choice is\sourcecite{\detokenize{sources/lectures/2026-11-10_10/MS Corporate Finance and Capital Markets ACEX-04-455 2026-11-10_Captions_English (United Kingdom).txt}}{lines 211--267}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/MS Corporate Finance and Capital Markets ICBS-01-100 2026-11-10_Captions_English (United Kingdom).txt}}{lines 213--279}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/UG-CF and CM-Week-6-Lecture-10.pdf}}{pp. 5--6}
+\[
+ W_1=50+70=120,\quad W_2=10+70+50=130,\quad
+ W_3=70+50+\frac{10}{1.1}\simeq129.09.
+\]
+The \$10 dividend is a residual, not the reason strategy 2 wins. If each NPV were zero, changing investment on these terms would not change wealth. Hold investment in A and B at \$90 from now on.
+
+\Needspace{6\baselineskip}
+\subsubsection{II. Borrowing policy}
+\textbf{Question.} Suppose next we relax (i) and assume the firm can borrow or lend up to \$60 at 9\% but no more than this; however, it cannot issue or repurchase any equity. What should it do now (taking its investment as given at \$90)? Two of its alternatives are:\sourcecite{\detokenize{sources/lectures/2026-11-10_10/CF and CM Slides 2026 - Lecture 10 - 10Nov26.pdf}}{p. 8}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/UG-CF and CM-Week-6-Lecture-10.pdf}}{p. 6}
+\begin{itemize}
+\item[(a)] Invest \$90 in A and B, borrow nothing and pay out \$10 in dividends.
+\item[(b)] Invest \$90 in A and B, borrow \$60 and pay out \$70 in dividends.
+\end{itemize}
+\textbf{Supplied answer.} Choose (b). Shareholders can earn 10\% on funds the firm obtains at 9\%. Each dollar borrowed adds $1-1.09/1.10>0$ today. Borrow up to the limit. The shareholder can invest the extra \$60 for \$66 next year, against repayment of \$65.40.\sourcecite{\detokenize{sources/lectures/2026-11-10_10/MS Corporate Finance and Capital Markets ACEX-04-455 2026-11-10_Captions_English (United Kingdom).txt}}{lines 259--337}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/MS Corporate Finance and Capital Markets ICBS-01-100 2026-11-10_Captions_English (United Kingdom).txt}}{lines 279--327}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/UG-CF and CM-Week-6-Lecture-10.pdf}}{p. 6}
+\[
+ W_a=10+\frac{132}{1.10}=130,\qquad
+ W_b=70+\frac{132-60(1.09)}{1.10}=130.54545\ldots
+\]
+The gain is the present value of the \$0.60 financing advantage. At a common 10\% rate this difference vanishes. Restore equal rates and fix borrowing at zero for the payout comparison.
+
+\Needspace{6\baselineskip}
+\subsubsection{III. Dividends versus repurchases}
+\textbf{Question.} Holding investment and borrowing constant and assuming shareholders can lend and borrow at 10\% as before, two alternatives the firm faces are:\sourcecite{\detokenize{sources/lectures/2026-11-10_10/CF and CM Slides 2026 - Lecture 10 - 10Nov26.pdf}}{p. 9}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/UG-CF and CM-Week-6-Lecture-10.pdf}}{p. 7}
+\begin{itemize}
+\item[(i)] Invest \$90 in A and B, borrow nothing and pay \$10 in dividends.
+\item[(ii)] Invest \$90 in A and B, borrow nothing and repurchase \$10 in shares.
+\end{itemize}
+Which of these strategies is best? In both cases, how much cash do the shareholders receive? What is the value of the firm after the dividend payout or share repurchase?
+
+\textbf{Supplied answer.} They are equivalent. Before payout, total value is $70+50+10=130$ and the share price is $130/100=\$1.30$. Projects A and B are worth \$120 after either distribution.\sourcecite{\detokenize{sources/lectures/2026-11-10_10/CF and CM Slides 2026 - Lecture 10 - 10Nov26.pdf}}{pp. 10--11}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/MS Corporate Finance and Capital Markets ACEX-04-455 2026-11-10_Captions_English (United Kingdom).txt}}{lines 341--455}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/MS Corporate Finance and Capital Markets ICBS-01-100 2026-11-10_Captions_English (United Kingdom).txt}}{lines 345--519}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/UG-CF and CM-Week-6-Lecture-10.pdf}}{pp. 7--8}
+\begin{itemize}
+\item \textbf{Dividend.} Each share receives $10/100=\$0.10$. The ex-dividend price is $120/100=\$1.20$. Total wealth is $10+100(1.20)=\$130$.
+\item \textbf{Repurchase.} Buy at the fair price. With divisible shares,
+\[
+ n_{\rm bought}=\frac{10}{1.30}=\frac{100}{13},\quad
+ n_{\rm left}=100-\frac{100}{13}=\frac{1200}{13},\quad
+ P_{\rm after}=\frac{120}{1200/13}=\$1.30.
+\]
+Shareholders have \$10 cash and about 92.31 shares worth exactly \$120. Each holder can sell $1/13$ of the original holding. Both the investor's share count and the total outstanding fall to $12/13$ of their original levels. The ownership fraction is unchanged.
+\end{itemize}
+\textbf{Modigliani--Miller payout irrelevance theorem (1961).} Given fixed investment and financing, no taxes and perfect capital markets, changing the form of payout does not change shareholder wealth. An investor needing cash can sell a proportionate holding; one wishing to reinvest can buy shares. This opportunity, rather than identical trading by all holders, drives the result. Dealing costs can make an investor who wants cash prefer dividends.\sourcecite{\detokenize{sources/lectures/2026-11-10_10/CF and CM Slides 2026 - Lecture 10 - 10Nov26.pdf}}{p. 12}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/UG-CF and CM-Week-6-Lecture-10.pdf}}{p. 4}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/UG-CF and CM-Week-6-Lecture-10.pdf}}{pp. 7--8}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/MS Corporate Finance and Capital Markets ICBS-01-100 2026-11-10_Captions_English (United Kingdom).txt}}{lines 517--555}
+
+\Needspace{6\baselineskip}
+\subsection{Information: the case for dividends}
+When managers know more than outside investors, reported earnings may be hard to interpret. A sustained cash dividend can signal confidence that the firm can afford it. Reliable alternative disclosures weaken the need for that signal. A fall in price after an unexpected dividend cut may reflect information about future cash flow rather than a direct dislike of low dividends.\sourcecite{\detokenize{sources/lectures/2026-11-10_10/CF and CM Slides 2026 - Lecture 10 - 10Nov26.pdf}}{p. 13}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/UG-CF and CM-Week-6-Lecture-10.pdf}}{pp. 9--10}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/MS Corporate Finance and Capital Markets ACEX-04-455 2026-11-10_Captions_English (United Kingdom).txt}}{lines 481--563}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/MS Corporate Finance and Capital Markets ICBS-01-100 2026-11-10_Captions_English (United Kingdom).txt}}{lines 553--637}
+
+\Needspace{6\baselineskip}
+\paragraph{The strike and the common denominator.}
+\textbf{Question.} Does a positive association between the price/earnings multiple $P/E$ and the payout ratio $D/E$ show that a higher dividend causes a higher share price? Suppose a strike halves this year's earnings at a firm normally distributing half its earnings. Management regards the strike as temporary and holds the dividend constant.\sourcecite{\detokenize{sources/lectures/2026-11-10_10/UG-CF and CM-Week-6-Lecture-10.pdf}}{pp. 9--10}
+
+\textbf{Supplied answer.} No. Let original earnings be $E$, so $D=0.5E$. New earnings are $E'=0.5E$ and $D/E'=1$ rather than $0.5$. Price reflects many future periods. With the illustrative 5\% fall in price,\sourcecite{\detokenize{sources/lectures/2026-11-10_10/MS Corporate Finance and Capital Markets ICBS-01-100 2026-11-10_Captions_English (United Kingdom).txt}}{lines 603--635}
+\[
+ \frac{P'}{E'}=\frac{0.95P}{0.5E}=1.9\frac{P}{E}.
+\]
+Both ratios rose although the dividend stayed constant and the share price fell. Temporary earnings fluctuations create a spurious positive association. More elaborate tests controlling for this generally give little support to a mechanical premium for high payout.\sourcecite{\detokenize{sources/lectures/2026-11-10_10/UG-CF and CM-Week-6-Lecture-10.pdf}}{p. 10}
+
+\Needspace{6\baselineskip}
+\subsection{Taxation: the case for repurchases}
+\par\smallskip
+\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.76\linewidth]{figures/2633ced397378ac364ba7c6c31185812bf0668415b8a4e2cea5adff97473f524.png}\par\small
+Top marginal personal tax rates on dividends and capital gains in the US, 1960--2022. \sourcecite{\detokenize{sources/lectures/2026-11-10_10/CF and CM Slides 2026 - Lecture 10 - 10Nov26.pdf}}{p. 15}\par
+\end{minipage}\par\smallskip
+
+Historically, dividend income often faced high ordinary income rates while long-term capital gains faced lower rates. In the later years of this chart the two series coincide. A common headline rate does not imply a common tax bill. Dividends are taxed on receipt; a sale realises only the gain above the acquisition basis. These are illustrative regimes, not universal rates for every investor.\sourcecite{\detokenize{sources/lectures/2026-11-10_10/CF and CM Slides 2026 - Lecture 10 - 10Nov26.pdf}}{pp. 14--17}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/UG-CF and CM-Week-6-Lecture-10.pdf}}{pp. 10--13}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/MS Corporate Finance and Capital Markets ACEX-04-455 2026-11-10_Captions_English (United Kingdom).txt}}{lines 563--691}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/MS Corporate Finance and Capital Markets ICBS-01-100 2026-11-10_Captions_English (United Kingdom).txt}}{lines 643--769}
+
+\Needspace{6\baselineskip}
+\subsubsection{Ten shares and two tax regimes}
+\textbf{Question.} An investor bought ten shares for \$90 each just over a year ago. The only change since purchase is \$10 of cash earned per share, taking the current price to \$100. Compare paying \$10 per share in dividends with repurchasing 10\% of the shares. Consider (i) 50\% tax on dividends and 20\% on long-term gains and (ii) 15\% on both. What cash and shares remain?\sourcecite{\detokenize{sources/lectures/2026-11-10_10/UG-CF and CM-Week-6-Lecture-10.pdf}}{pp. 11--13}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/CF and CM Slides 2026 - Lecture 10 - 10Nov26.pdf}}{pp. 16--17}
+
+\textbf{Supplied answer.} With dividend tax $t_D$ and gains tax $t_G$, the gross cash received is \$100 either way. The taxable amounts differ:
+\[
+\begin{aligned}
+ T_D&=t_D(10)(10)=100t_D,& W_D&=100-T_D+10(90),\\
+ T_B&=t_G(100-90)=10t_G,& W_B&=100-T_B+9(100).
+\end{aligned}
+\]
+\begin{center}\small
+\begin{tabular}{llrrrr}
+\hline
+Rates $(t_D,t_G)$ & Method & Tax & Net cash & Shares' value & Wealth (\$)\\\hline
+50\%, 20\% & Dividend &50&50&900&950\\
+ & Sell one &2&98&900&998\\
+15\%, 15\% & Dividend &15&85&900&985\\
+ & Sell one &1.50&98.50&900&998.50\\\hline
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item Immediate tax saving: $50-2=\$48$ in (i) and $15-1.50=\$13.50$ in (ii). Both comparisons leave \$900 of shares before tax on unrealised gains.\sourcecite{\detokenize{sources/lectures/2026-11-10_10/MS Corporate Finance and Capital Markets ACEX-04-455 2026-11-10_Captions_English (United Kingdom).txt}}{lines 685--772}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/MS Corporate Finance and Capital Markets ACEX-04-455 2026-11-10_Captions_English (United Kingdom).txt}}{lines 810--849}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/MS Corporate Finance and Capital Markets ICBS-01-100 2026-11-10_Captions_English (United Kingdom).txt}}{lines 769--899}
+\item \textbf{Deferral versus permanent saving.} In (ii) the nine remaining shares have unrealised gains of $9(100-90)=90$. Immediate liquidation adds $0.15(90)=13.50$ of tax, eliminating the difference. In (i) full liquidation would instead tax the entire \$100 gain at 20\%, still below the dividend tax. Deferral matters if the investor continues to hold.\sourcecite{\detokenize{sources/lectures/2026-11-10_10/UG-CF and CM-Week-6-Lecture-10.pdf}}{pp. 12--14}
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\paragraph{Practical limits.}
+Selling a few shares can finance consumption; borrowing instead increases leverage. A hedge with the same beta offsets market exposure, not necessarily unique risk, and is not equivalent to a guaranteed tax exemption. A basis reset on inheritance can matter where that treatment applies. Rules governing disguised dividends and excessive retention can also change the tax comparison. These institutional details matter to the investor even if they do not determine the market price.\sourcecite{\detokenize{sources/lectures/2026-11-10_10/MS Corporate Finance and Capital Markets ACEX-04-455 2026-11-10_Captions_English (United Kingdom).txt}}{lines 861--938}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/MS Corporate Finance and Capital Markets ICBS-01-100 2026-11-10_Captions_English (United Kingdom).txt}}{lines 897--975}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/UG-CF and CM-Week-6-Lecture-10.pdf}}{pp. 13--14}
+
+Some studies find lower prices for otherwise similar high-dividend firms. The stronger leftist proposition is that a firm can \emph{still} raise its value by switching policy. That requires knowing whose tax preferences determine the share price.\sourcecite{\detokenize{sources/lectures/2026-11-10_10/UG-CF and CM-Week-6-Lecture-10.pdf}}{pp. 14--15}
+
+\Needspace{6\baselineskip}
+\subsection{Tax clienteles and the marginal investor}
+A \emph{clientele} is a group attracted to a particular mix of dividends and gains. A \emph{marginal holder} changes demand when the price moves slightly. A group can strongly prefer a share without setting its price.\sourcecite{\detokenize{sources/lectures/2026-11-10_10/CF and CM Slides 2026 - Lecture 10 - 10Nov26.pdf}}{p. 18}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/UG-CF and CM-Week-6-Lecture-10.pdf}}{p. 15}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/MS Corporate Finance and Capital Markets ACEX-04-455 2026-11-10_Captions_English (United Kingdom).txt}}{lines 1111--1177}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/MS Corporate Finance and Capital Markets ICBS-01-100 2026-11-10_Captions_English (United Kingdom).txt}}{lines 1117--1209}
+\begin{itemize}
+\item High-tax individuals often prefer low payout. Corporate investors may prefer dividends because only part of dividends received is taxable. The historical illustration taxes 30\% of a dividend at 35\%, giving an effective $0.30(0.35)=10.5\%$ versus 35\% on realised gains. The numerical model below uses different assumed rates.
+\item Tax-exempt institutions, such as certain pension funds, may hold all payout classes. If sufficiently large to absorb the residual supply of each, they can price all of them on pre-tax income.\sourcecite{\detokenize{sources/lectures/2026-11-10_10/UG-CF and CM-Week-6-Lecture-10.pdf}}{pp. 15--16}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/MS Corporate Finance and Capital Markets ICBS-01-100 2026-11-10_Captions_English (United Kingdom).txt}}{lines 1321--1345}
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Three investor groups and three perpetual payoffs}
+\textbf{Question.} Suppose there are three groups that hold stocks. Their dividend tax, capital-gains tax and after-tax opportunity cost from real estate are as follows.\sourcecite{\detokenize{sources/lectures/2026-11-10_10/CF and CM Slides 2026 - Lecture 10 - 10Nov26.pdf}}{pp. 19--21}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/UG-CF and CM-Week-6-Lecture-10.pdf}}{pp. 16--17}
+\[
+\begin{array}{l|rrr}
+ &t_D&t_G&r_{\rm alt}\\\hline
+ \text{High-tax individuals}&40\%&20\%&7\%\\
+ \text{Corporations}&10\%&25\%&8\%\\
+ \text{Exempt institutions}&0&0&10\%
+\end{array}
+\]
+All are risk neutral and cannot borrow. Payoffs per share recur each period in perpetuity. High-, medium- and low-payout shares each pay \$100 before tax, split between dividends and gains as $(100,0)$, $(50,50)$ and $(0,100)$ respectively. How are assets priced in this model? Who holds each type? Suppose the price of low payout shares was \$1,050, what would happen? What would institutions do? If the price of low payout stocks were \$950, what would happen?\sourcecite{\detokenize{sources/lectures/2026-11-10_10/UG-CF and CM-Week-6-Lecture-10.pdf}}{pp. 16--18}
+
+\textbf{Supplied answer.} Apply $T=t_DD+t_GG$ to the dividend $D$ and gain $G$. For instance the medium-payout share costs a corporation $0.10(50)+0.25(50)=\$17.50$ in tax. Each entry below is tax followed by net payoff in dollars.\sourcecite{\detokenize{sources/lectures/2026-11-10_10/CF and CM Slides 2026 - Lecture 10 - 10Nov26.pdf}}{pp. 20--21}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/MS Corporate Finance and Capital Markets ACEX-04-455 2026-11-10_Captions_English (United Kingdom).txt}}{lines 1191--1269}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/MS Corporate Finance and Capital Markets ICBS-01-100 2026-11-10_Captions_English (United Kingdom).txt}}{lines 1211--1311}
+\[
+\begin{array}{l|ccc}
+ &\text{High}&\text{Medium}&\text{Low}\\\hline
+ \text{Individuals}&40;\ 60&30;\ 70&20;\ 80\\
+ \text{Corporations}&10;\ 90&17.50;\ 82.50&25;\ 75\\
+ \text{Exempt institutions}&0;\ 100&0;\ 100&0;\ 100
+\end{array}
+\]
+\begin{itemize}
+\item Institutions discount a perpetual \$100 at 10\%. Their valuation for \emph{each} type is $P=100/0.10=\$1{,}000$. At \$1,050, $100/1{,}050=9.52\%<10\%$. They sell, creating excess supply. At \$950, $100/950=10.53\%>10\%$. They buy, creating excess demand. This works for any class, including the high-payout example.
+\item At \$1,000, individuals prefer low payout: $80/1{,}000=8\%>7\%$. Corporations prefer high payout: $90/1{,}000=9\%>8\%$. They cannot borrow to expand those investments without limit. Small price movements leave their preferred holdings unchanged. Institutions hold the balance, including the medium class.\sourcecite{\detokenize{sources/lectures/2026-11-10_10/UG-CF and CM-Week-6-Lecture-10.pdf}}{pp. 17--18}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/MS Corporate Finance and Capital Markets ACEX-04-455 2026-11-10_Captions_English (United Kingdom).txt}}{lines 1231--1279}
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\paragraph{What if individuals set the low-payout price?}
+\textbf{Lecturer's answer.} Individuals would value it at $80/0.07\simeq\$1{,}143$. The implied institutional yield is $100/(80/0.07)=0.0875=8.75\%$, below 10\%. Institutions would sell rather than hold the required residual quantity, pushing the price back towards \$1,000. This conclusion relies on institutions having enough wealth to hold a positive quantity of each class. A change in tax law or relative group wealth can change which investor is marginal.\sourcecite{\detokenize{sources/lectures/2026-11-10_10/CF and CM Slides 2026 - Lecture 10 - 10Nov26.pdf}}{p. 22}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/MS Corporate Finance and Capital Markets ACEX-04-455 2026-11-10_Captions_English (United Kingdom).txt}}{lines 1273--1307}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/MS Corporate Finance and Capital Markets ICBS-01-100 2026-11-10_Captions_English (United Kingdom).txt}}{lines 1325--1379}
+
+\textbf{Implication for issuers.} At these equilibrium prices the same \$100 before-tax stream commands \$1,000 whatever its split. Taxes affect portfolio choice without giving the firm a gain from switching. This differs from the no-tax theorem: here investors disagree but the price-setting group is indifferent. Dividend imputation, where shareholders receive credit for corporate tax already paid, can further reduce the disadvantage of dividends. The range of observed policies and limited managerial concern about the mix favour this middle view, subject to the assumptions about marginal demand.\sourcecite{\detokenize{sources/lectures/2026-11-10_10/CF and CM Slides 2026 - Lecture 10 - 10Nov26.pdf}}{p. 23}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/UG-CF and CM-Week-6-Lecture-10.pdf}}{pp. 18--19}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/MS Corporate Finance and Capital Markets ACEX-04-455 2026-11-10_Captions_English (United Kingdom).txt}}{lines 1295--1333}\sourcecite{\detokenize{sources/lectures/2026-11-10_10/MS Corporate Finance and Capital Markets ICBS-01-100 2026-11-10_Captions_English (United Kingdom).txt}}{lines 1375--1407}
+\end{document}

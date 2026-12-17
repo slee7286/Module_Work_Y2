@@ -1,0 +1,202 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\usepackage{multirow,tikz}
+
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\allowdisplaybreaks[1]
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\definecolor{deep}{HTML}{153249}
+\definecolor{sea}{HTML}{006965}
+\hypersetup{bookmarksdepth=3,bookmarksopen=true,bookmarksopenlevel=1,linktoc=all,pdfauthor={BUSI50004 study notes},pdftitle={Corporate Finance and Capital Markets}}
+\setcounter{tocdepth}{2}
+\setlength{\parskip}{3pt plus 0.5pt minus 1pt}
+\newcommand{\studygroup}[1]{\par\Needspace{6\baselineskip}\addvspace{.8em}{\color{sea}\sffamily\bfseries #1\par}\nobreak\vspace{3pt}\hrule\nobreak}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4.4pt}
+\raggedbottom
+\widowpenalty=6000\clubpenalty=6000
+\makeatletter
+\let\oldtocsection\l@section
+\renewcommand*\l@section[2]{\Needspace{3.35\baselineskip}\oldtocsection{#1}{#2}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.55em}{3.15em}}
+% Keep a numbered topic's destination inside its heading box. Otherwise a
+% figure can push the heading to the next page without moving the anchor.
+\def\study@move@subsection{1}
+\def\study@move@subsubsection{1}
+\let\study@hyperstep\hyper@refstepcounter
+\def\hyper@refstepcounter#1{%
+  \ifcsname study@move@#1\endcsname
+    \hyper@makecurrent{#1}%
+  \else\study@hyperstep{#1}\fi}
+\protected\def\study@anchor#1{\Hy@raisedlink{\hyper@anchorstart{#1}\hyper@anchorend}}
+\let\study@number\@seccntformat
+\def\@seccntformat#1{%
+  \ifcsname study@move@#1\endcsname\study@anchor{\@currentHref}\fi
+  \study@number{#1}}
+\renewcommand\section{\clearpage\@startsection{section}{1}{\z@}{-2.0ex}{1.7ex}{\normalfont\Large\sffamily\bfseries\color{deep}\raggedright}}
+\renewcommand\subsection{\Needspace{6\baselineskip}\@startsection{subsection}{2}{\z@}{-2.3ex plus -.6ex minus -.2ex}{.8ex}{\normalfont\large\bfseries\color{sea}\raggedright}}
+\renewcommand\subsubsection{\Needspace{5\baselineskip}\@startsection{subsubsection}{3}{\z@}{-2ex plus -.6ex minus -.2ex}{.55ex}{\normalfont\normalsize\bfseries\color{deep}\raggedright}}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{deep}Corporate Finance and Capital Markets}
+\fancyhead[R]{\small\sffamily\color{sea}BUSI50004}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{black!62}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{black!62}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+\raggedright\sffamily
+{\large\color{sea}\bfseries BUSI50004\hfill 2026--27\par}
+\vspace{9pt}{\color{sea}\hrule height 1.1pt}
+\vspace{36mm}
+{\fontsize{33}{40}\selectfont\bfseries\color{deep}Corporate Finance\\and Capital Markets\par}
+\vspace{7mm}{\Large\color{sea}Complete study notes\par}\hypersetup{pdfsubject={Investment and financing decisions}}
+\vspace{12mm}{\large\rmfamily\color{deep}Theory and applications\enspace /\enspace Tutorials and problem sets\\[3pt]Formula guide\enspace /\enspace Worked examinations\enspace /\enspace Reading notes\par}
+\vfill
+{\color{sea}\hrule height .8pt}\vspace{7pt}
+{\small Corporate Finance and Capital Markets\par}
+{\footnotesize\rmfamily CITATION-FREE STUDY NOTES: content not independently fact-checked\par}
+\end{titlepage}
+\pagenumbering{roman}\begingroup\setlength{\parskip}{0pt}
+\addtocontents{toc}{\protect\studygroup{Theory and applications}}
+\tableofcontents\endgroup
+\clearpage
+\pagenumbering{arabic}
+\section{Section 12: Investment and financing decisions (1 December 2026)}
+
+\label{section:12}
+
+\Needspace{6\baselineskip}
+\subsection{From an all-equity NPV to a financing-adjusted NPV}
+\begin{enumerate}
+\item Forecast incremental after-tax project cash flows \(C_t\) as if the project were financed entirely by equity. Include the initial outlay \(C_0\); exclude interest, debt repayment and dividends.
+\item Estimate business risk \(\beta_A\). Under the capital asset pricing model (CAPM), the opportunity cost of capital for an investment with the same market risk is \(r_A=r_f+\beta_A(r_M-r_f)\), where \(r_f\) is the risk-free rate and \(r_M\) the expected market return.
+\item The unlevered net present value over \(N\) periods is
+\[
+ \mathrm{NPV}_U=C_0+\sum_{t=1}^N\frac{C_t}{(1+r_A)^t}.
+\]
+\end{enumerate}
+Borrowing can add interest tax shields but also cause financial distress. There are two ways to include these effects.
+\begin{itemize}
+\item \textbf{Adjusted present value (APV):} add a fourth step. Start with \(\mathrm{NPV}_U\), add the present value of tax shields and subtract the present value of expected distress costs. Value each effect at a rate appropriate to its risk.
+\item \textbf{Weighted average cost of capital (WACC):} keep the unlevered cash flows and adjust the discount rate. Do not also add the shield to the cash flows. Using market values \(D,E\) for debt and equity, corporate tax rate \(T_c\), the firm's pre-tax debt cost \(r_D\) and required equity return \(r_E\),
+\[
+ r_{\mathrm{WACC}}=\frac{D}{D+E}(1-T_c)r_D+\frac{E}{D+E}r_E,
+ \qquad
+ \mathrm{NPV}=C_0+\sum_{t=1}^N\frac{C_t}{(1+r_{\mathrm{WACC}})^t}.
+\]
+The two weights sum to one. A target debt ratio is \(D/(D+E)\), not the horizontal-axis variable \(D/E\) used in the leverage diagrams. Other security classes, such as preference shares, require their own terms.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsection{How borrowing changes the discount rate}
+\Needspace{6\baselineskip}
+\subsubsection{Perfect capital markets: the return to lenders}
+\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.68\linewidth]{figures/1b2ea28529c181391cc5b4510306858947fc751af551b408fd1f3874ee4b7851.png}\par
+\small No taxes or distress costs. The weighted return is constant despite rising equity risk.
+\end{minipage}
+
+Let \(r_D^{\mathrm{MM}}\) be the expected debt return in the frictionless Modigliani--Miller benchmark. With \(T_c=0\), holding all financial claims means receiving the operating cash flow: interest cancels within the portfolio. Thus
+\[
+ r_{\mathrm{WACC}}=\frac{D}{D+E}r_D^{\mathrm{MM}}+\frac{E}{D+E}r_E=r_A.
+\]
+\begin{itemize}
+\item The business determines \(r_A\). A greater share of relatively cheap debt raises the risk and required return on the remaining equity. Merely changing the mix cannot lower the overall rate.
+\item At low leverage \(r_D^{\mathrm{MM}}=r_f\). With default, the \emph{promised} return can exceed the \emph{expected} return because not all promised payments arrive. If losses were fully diversifiable, the expected return could still be \(r_f\). Default often occurs in recessions, when creditors take over impaired businesses. This market exposure gives debt a positive beta and hence a risk premium.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Corporate taxes: why the debt term is smaller}
+\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.68\linewidth]{figures/d061239ce8f0aa2a44444742c5a441c944e9fe34ebbf9e45243c1e15a7b849ed.png}\par
+\small Deductible interest lowers the effective cost of debt. The gap below the asset return grows as more debt is used.
+\end{minipage}
+
+With usable deductions, interest of \(r_DD\) saves tax of \(T_cr_DD\), so the net cost is \((1-T_c)r_DD\). There is no equivalent deduction for equity distributions. At this stage \(r_D=r_D^{\mathrm{MM}}\). Borrowing \$1,000 at 10\% costs \$100 before tax:
+\begin{itemize}
+\item At \(T_c=30\%\), the saving is \$30 and the net cost is \$70, or 7\%.
+\item At \(T_c=25\%\), the saving is \$25 and the net cost is \$75, or 7.5\%.
+\end{itemize}
+These are alternative tax assumptions for the same loan. The saving lowers the weighted cost only to the extent debt is used; at zero debt there is no shield.
+
+\Needspace{6\baselineskip}
+\subsubsection{Financial distress: why the cost can rise again}
+\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.68\linewidth]{figures/76b4edb26132a5d3b5ba6a1eb21718e71d1334d1023880b0d9a3b1f9e79e2336.png}\par
+\small With distress costs the minimum of the WACC curve identifies the value-maximising debt-to-equity ratio for fixed operating cash flows.
+\end{minipage}
+
+In the lecture model, lenders anticipate the cost of restructuring, disruption and distorted investment incentives. They require compensation when debt is issued:
+\[
+ \underbrace{r_D}_{\text{cost to firm}}
+ =\underbrace{r_f+\beta_D(r_M-r_f)}_{r_D^{\mathrm{MM}}}
+ +\underbrace{\pi_{\mathrm{distress}}}_{\text{premium for expected distress costs}}.
+\]
+\begin{itemize}
+\item The first premium compensates for exposure to the market. The second covers costs that absorb value. Original lenders receive the return net of those costs. Substituting a CAPM debt return alone into WACC would leave out the second component.
+\item At low leverage the tax saving dominates. As distress becomes more likely, \((1-T_c)r_D\) rises above \((1-T_c)r_D^{\mathrm{MM}}\). Eventually the additional costs outweigh the saving, giving the U-shaped curve. An interior optimum is not guaranteed if even the first borrowing is unattractive.
+\item For a constant positive annual cash flow \(C\) from year 1 in perpetuity and initial cost \(I\),
+\[
+ V=\frac{C}{r_{\mathrm{WACC}}},\qquad \mathrm{NPV}=-I+\frac{C}{r_{\mathrm{WACC}}}.
+\]
+With \(C\) fixed and the rate positive, minimising WACC maximises value. A net financing benefit appears as a rate below \(r_A\), rather than as a separate addition to NPV.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsection{Tucker Corporation: a scale expansion}
+\textbf{Question.} The Tucker Corporation has the opportunity to invest in a project that is just like its other business. The cost of the project is \$1,000 now (\(t=0\)) and it expects an after-tax cash flow of \$600 at \(t=1\) and \$700 at \(t=2\). Thus the after-tax cash flows are:
+\[
+\begin{array}{rrr} C_0 & C_1 & C_2 \\ -1000 & 600 & 700 \end{array}
+\]
+The betas of the debt and equity are \(\beta_E=0.9\) and \(\beta_D=0.075\). The cost of debt is \(r_D=0.08\). The risk free rate is \(r_F=0.05\) and \(r_M=0.15\). Tucker's target debt ratio for such a project is 33 percent. The tax rate is \(T_c=0.35\). Should the firm undertake the project?
+
+\textbf{Supplied worked answer.} Yes. With a market risk premium of \(0.15-0.05=0.10\),
+\[
+\begin{aligned}
+ r_E &= 0.05+0.9(0.10)=0.14,\\
+ r_D^{\mathrm{MM}} &= 0.05+0.075(0.10)=0.0575,\\
+ r_D-r_D^{\mathrm{MM}} &= 0.08-0.0575=0.0225.
+\end{aligned}
+\]
+The 3 percentage point spread over the risk-free rate comprises 0.75 points for market risk and 2.25 for distress costs in this model. Use the given 8\% cost, not 5.75\%, and the complementary equity weight \(1-0.33=0.67\).
+\[
+\begin{aligned}
+ r_{\mathrm{WACC}} &=0.33(1-0.35)(0.08)+0.67(0.14)\\
+ &=0.01716+0.0938=0.11096\simeq 11.1\%,\\
+ \mathrm{NPV} &\simeq -1,000+\frac{600}{1.111}+\frac{700}{1.111^2}\\
+ &\simeq -1,000+540.05+567.11\simeq \$107.
+\end{aligned}
+\]
+\textbf{Precision check.} The unrounded WACC gives \$107.23. The 10\% in the CAPM is the \emph{market premium}; the intercept is 5\%.
+
+\Needspace{6\baselineskip}
+\subsection{When a single company WACC is appropriate}
+\begin{itemize}
+\item A replica plant in the same business can use the firm's WACC if it has the same operating risk and supports the same target leverage. The formula is easy to apply and captures both the interest deduction and the assumed distress premium. Financing one purchase with a loan does not make the loan rate the project's opportunity cost.
+\item An acquisition in a different business may change both asset risk and debt capacity. Estimate risk and weights for the investment rather than importing the buyer's beta and financing mix.
+\item A constant WACC assumes a constant market debt ratio, not a constant amount borrowed. If the ratio changes, reassess weights and required returns for each period or value the financing effects separately by APV. The Miller--Modigliani and Miles--Ezzell adjustments are alternatives; the standard WACC is the usual practical starting point.
+\end{itemize}
+\end{document}

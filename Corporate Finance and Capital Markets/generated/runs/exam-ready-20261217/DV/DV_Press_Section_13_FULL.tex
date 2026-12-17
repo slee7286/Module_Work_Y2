@@ -1,0 +1,321 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setmonofont[Scale=.94]{Liberation Mono}
+\setsansfont{Liberation Sans}
+\usepackage{multirow,tikz}
+
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\allowdisplaybreaks[1]
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\definecolor{deep}{HTML}{153249}
+\definecolor{sea}{HTML}{006965}
+\hypersetup{bookmarksdepth=3,bookmarksopen=true,bookmarksopenlevel=1,linktoc=all,pdfauthor={BUSI50004 study notes},pdftitle={Valuing DV Press | Section 13}}
+\setcounter{tocdepth}{2}
+\setlength{\parskip}{3pt plus 0.5pt minus 1pt}
+\newcommand{\studygroup}[1]{\par\Needspace{6\baselineskip}\addvspace{.8em}{\color{sea}\sffamily\bfseries #1\par}\nobreak\vspace{3pt}\hrule\nobreak}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4.4pt}
+\raggedbottom
+\widowpenalty=6000\clubpenalty=6000
+\makeatletter
+\let\oldtocsection\l@section
+\renewcommand*\l@section[2]{\Needspace{3.35\baselineskip}\oldtocsection{#1}{#2}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.55em}{3.15em}}
+% Keep a numbered topic's destination inside its heading box. Otherwise a
+% figure can push the heading to the next page without moving the anchor.
+\def\study@move@subsection{1}
+\def\study@move@subsubsection{1}
+\let\study@hyperstep\hyper@refstepcounter
+\def\hyper@refstepcounter#1{%
+  \ifcsname study@move@#1\endcsname
+    \hyper@makecurrent{#1}%
+  \else\study@hyperstep{#1}\fi}
+\protected\def\study@anchor#1{\Hy@raisedlink{\hyper@anchorstart{#1}\hyper@anchorend}}
+\let\study@number\@seccntformat
+\def\@seccntformat#1{%
+  \ifcsname study@move@#1\endcsname\study@anchor{\@currentHref}\fi
+  \study@number{#1}}
+\renewcommand\section{\clearpage\@startsection{section}{1}{\z@}{-2.0ex}{1.7ex}{\normalfont\Large\sffamily\bfseries\color{deep}\raggedright}}
+\renewcommand\subsection{\Needspace{6\baselineskip}\@startsection{subsection}{2}{\z@}{-2.3ex plus -.6ex minus -.2ex}{.8ex}{\normalfont\large\bfseries\color{sea}\raggedright}}
+\renewcommand\subsubsection{\Needspace{5\baselineskip}\@startsection{subsubsection}{3}{\z@}{-2ex plus -.6ex minus -.2ex}{.55ex}{\normalfont\normalsize\bfseries\color{deep}\raggedright}}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{deep}Corporate Finance and Capital Markets}
+\fancyhead[R]{\small\sffamily\color{sea}BUSI50004}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{black!62}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{black!62}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\newcommand{\where}[1]{\par\smallskip{\small\sffamily\color{sea}\bfseries #1\par}\smallskip}
+\newcommand{\ask}[1]{\par\smallskip\noindent\colorbox{sea!7}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{3pt}\raggedright\color{deep}\sffamily\small\textbf{Try it first.} #1\par\vspace{3pt}}}\par\medskip}
+\newcommand{\stephead}[1]{\par\medskip{\color{deep}\sffamily\bfseries #1\par}\nobreak}
+\newcommand{\cellref}[1]{\textcolor{sea}{\texttt{#1}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+\sffamily\raggedright
+{\large\color{sea}\bfseries BUSI50004\hfill 2026--27\par}
+\vspace{9pt}{\color{sea}\hrule height 1.1pt}
+\vspace{30mm}
+{\large\color{sea}\bfseries SECTION 13\enspace /\enspace WORKED EXCEL CASE\par}
+\vspace{6mm}
+{\fontsize{34}{40}\selectfont\bfseries\color{deep}Valuing DV Press\par}
+\vspace{8mm}
+{\LARGE\rmfamily Would you pay \$50 a share?\par}
+\vspace{12mm}
+\begin{minipage}{.83\linewidth}\large\rmfamily
+A printer has ten years of forecasts and five divisions it could sell. Work out what an owner would receive by keeping the business intact, then compare that value with the prices buyers have paid for similar firms.
+\end{minipage}
+\vfill
+{\color{sea}\bfseries Workbook\par}
+{\large\ttfamily DV\_Press\_Section\_13.xlsx\par}
+\vspace{3mm}
+{\rmfamily Start on \textbf{Practice}. The \$50 bid is a new exercise, not a reported transaction.\par}
+\vspace{14mm}
+{\color{sea}\hrule height .8pt}\vspace{7pt}
+{\small Corporate Finance and Capital Markets\par}
+{\footnotesize\rmfamily FULL VERSION: source citations and review information included\par}
+\hypersetup{pdfsubject={Valuing DV Press}}
+\end{titlepage}
+\pagenumbering{roman}\begingroup\setlength{\parskip}{0pt}
+
+\tableofcontents\endgroup
+\vspace{11mm}
+\stephead{How to use the case}
+\begin{enumerate}[itemsep=7pt]
+\item Save a working copy of the workbook. Read \textbf{Inputs} and \textbf{Accounts}, then enter numbers or formulas in the gold cells on \textbf{Practice}. Use the hints before opening the worked tabs.
+\item Check one group of answers at a time. The page numbers below are the printed numbers in this guide. The address before the exclamation mark names the worksheet, so \cellref{Flows!H6} means column H, row 6 on Flows.
+\item Finish the base case before changing a blue input. The spreadsheet checks your answers against the live model. This guide keeps the original settings throughout unless it explicitly asks for a change.
+\end{enumerate}
+\medskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\textbf{Practice cells} & \textbf{Worked tabs} & \textbf{Page}\\\midrule
+B6 & Accounts and Flows & 1\\
+B7:B12 & Inputs and DCF & 2\\
+What-if exercise & Scenarios & 3\\
+B13:B15 & Comps & 4\\
+B16:B17 & Bid & 5\\\bottomrule
+\end{tabular*}
+\stephead{If your answer differs}
+Keep the full rate in your formula. Type a percentage with its \% sign. Money is in thousands of dollars on Flows and DCF, millions on the deal and division tables, and dollars for each share. A dash in a numeric result represents zero.
+
+Clear only \cellref{Practice!B6:B17} to try again. To restore the assumptions, paste values from Inputs column C into B6:B11 and B13:B20. Leave B12 as a formula. If you edited the underlying accounts, reopen an untouched copy.
+\stephead{Course material and independent work}
+The case data and four valuation methods come from Section 13 of the module (study PDF pages 73--77; cited PDF pages 92--97). The cell layout, questions, scenario tests and bid are independent teaching material. The edition with sources gives the original file and cell references.
+\clearpage
+\pagenumbering{arabic}
+\setcounter{section}{12}
+\section{Section 13: DV Press (1 December 2026)}
+
+\label{section:13}
+
+\subsection{Turn operating profit into cash}
+\where{Practice B6\enspace /\enspace Accounts and Flows\enspace /\enspace \$ thousands}
+\ask{DV Press forecasts operating profit of 10,801 in year 1. Can investors take out all of it? Work from the income statement and the changes in the balance sheet before opening Flows.}
+\textbf{Worked answer.} The business must fund new plant and working capital. Start with earnings before interest and tax (EBIT), then calculate the cash available to both lenders and shareholders. Interest does not belong in this calculation: the discount rate already reflects financing.
+
+\stephead{Read down the income statement}
+On Accounts, column B is date 0 and column C is year 1. Expenses already have minus signs. The total in \cellref{Accounts!C15} is \texttt{=SUM(C6:C14)}.
+\begin{align*}
+\text{Sales} &= 12{,}300+127{,}361=139{,}661,\\
+\text{Production costs} &=59{,}007+23{,}533+15{,}572=98{,}112,\\
+\text{Selling and administration} &=7{,}961+15{,}572=23{,}533,\\
+\text{EBIT} &=139{,}661-98{,}112-23{,}533-7{,}215=10{,}801.
+\end{align*}
+The last deduction is depreciation and amortisation (D\&A). It reduces taxable profit without using cash this year. Tax operating profit at 37\%, then add D\&A back in full.
+\sourcecite{\detokenize{sources/lectures/2026-12-01_13/UG-CF and CM-Week-9-S13-Lecture-13 (part 2) DV-Press-DCF.pdf}}{pp. 1--3, Tables 1--3}
+
+\stephead{Read across the balance sheet}
+Use the change from the previous closing balance. For example, working capital includes inventory and receivables net of current liabilities. Only the \emph{extra} amount absorbs new cash.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+\textbf{Flows} & \textbf{Item} & \textbf{Calculation} & \textbf{Cash effect}\\\midrule
+C6 & After-tax EBIT & \(10{,}801(1-0.37)\) & 6,804.63\\
+D6 & Add back D\&A & \(-\text{Accounts!C13}\) & +7,215.00\\
+E6 & Deferred tax liability & \(9{,}701-9{,}491\) & +210.00\\
+F6 & Working capital & \(17{,}327-17{,}263\) & \(-64.00\)\\
+G6 & Investment in gross plant & \(83{,}404-77{,}404\) & \(-6{,}000.00\)\\\midrule
+H6 & \textbf{Free cash flow} & \texttt{=C6+D6+E6-F6-G6} & \textbf{8,165.63}\\\bottomrule
+\end{tabular*}
+\end{center}
+\cellref{Accounts!C23:C25} holds working capital, gross plant and deferred tax respectively. In this case the change in gross plant measures investment. Flows stores both uses as positive amounts in F and G, so subtract them once.
+\sourcecite{\detokenize{sources/lectures/2026-12-01_13/UG-CF and CM-Week-9-S13-Lecture-13 (part 2) DV-Press-DCF.xls}}{E13:F41, E61:F90, C103:C120}
+\stephead{Sign check}
+A rising deferred tax liability means tax recognised now is paid later. In year 4 the liability falls by 406. The negative entry in \cellref{Flows!E9} therefore \emph{reduces} cash. The same formula works in both years.
+\sourcecite{\detokenize{sources/lectures/2026-12-01_13/UG-CF and CM-Week-9-S13-Lecture-13 (part 2) DV-Press-DCF.xls}}{F103:F120, H90:I90}
+
+\clearpage
+\subsection{Discount the cash flows}
+\where{Practice B7:B12\enspace /\enspace Inputs, Flows and DCF\enspace /\enspace \$ thousands unless stated}
+\ask{What is one share worth today if cash flow grows at 4\% a year after year 10? Decide which cash flows belong to all investors and which claim you must deduct.}
+\stephead{1\enspace Choose a rate for the operations}
+\textbf{Worked answer.} Under the capital asset pricing model (CAPM), the equity beta of 0.9 scales the market risk premium. Use the given 8.5\% borrowing rate. The debt beta of 0.3 would imply \(5\%+0.3(8.4\%)=7.52\%\), a different estimate. The target debt weight is 25\%; the rest is equity.
+\begin{align*}
+\text{DCF!B6}\quad r_E&=5\%+0.9(8.4\%)=12.56\%,\\
+\text{DCF!B7}\quad w&=0.75(12.56\%)+0.25(8.5\%)(1-0.37)=10.75875\%.
+\end{align*}
+The weighted average cost of capital (WACC), \(w\), allows for the tax saving on interest. Apply the tax adjustment to debt only. Keep the unrounded rate in every formula.
+\sourcecite{\detokenize{sources/lectures/2026-12-01_13/UG-CF and CM-Week-9-S13-Lecture-13 (part 2) DV-Press-DCF.xls}}{E137:E165, including E162}
+
+\stephead{2\enspace Value the ten explicit year-end payments}
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Year & 1 & 2 & 3 & 4 & 5\\
+Cash flow & 8,165.63 & 8,969.46 & 8,415.75 & 7,499.39 & 8,291.99\\\midrule
+Year & 6 & 7 & 8 & 9 & 10\\
+Cash flow & 9,315.91 & 9,390.83 & 11,309.74 & 11,170.70 & 12,064.75\\\bottomrule
+\end{tabular*}
+\end{center}
+Excel discounts the first entry in \texttt{NPV} by one period. Year 1 contributes \(8{,}165.63/(1+w)=7{,}372.45\). A payment today would sit outside this formula.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Cell} & \textbf{Excel formula} & \textbf{Why the reference changes}\\\midrule
+\cellref{DCF!B10} & \texttt{=NPV(B7,Flows!H6:H15)} & WACC is in B7 on DCF.\\
+\cellref{Practice!B9} & \texttt{=NPV(B8,Flows!H6:H15)} & Your WACC is in B8 on Practice.\\\bottomrule
+\end{tabular}
+\end{center}
+Both should give \textbf{54,264.02}. Check this against the sum of discounted payments in \cellref{Flows!J16}.
+
+\stephead{3\enspace Value years 11 onwards, then isolate equity}
+The growing perpetuity is worth \(C_{11}/(w-g)\) one period before the first payment, provided \(w>g\). Its valuation date is year 10, the same date as the final explicit cash flow.
+\begin{align*}
+\text{B11}\quad C_{11}&=12{,}064.75(1.04)=12{,}547.34,\\
+\text{B12}\quad TV_{10}&=12{,}547.34/(0.1075875-0.04)=185{,}645.87,\\
+\text{B14}\quad PV_0(TV)&=TV_{10}/(1+w)^{10}=66{,}819.75,\\
+\text{B15}\quad V_0&=54{,}264.02+66{,}819.75=121{,}083.77,\\
+\text{B17}\quad E_0&=121{,}083.77-15{,}000=106{,}083.77,\\
+\text{B19}\quad P_0&=1{,}000 E_0/1{,}600{,}000=\boxed{\$66.30}.
+\end{align*}
+B16 is today's \$15m debt, not 25\% of the estimated firm value. B18 counts individual shares, so convert equity from thousands to dollars. This reproduces the course discounted cash flow (DCF) price.
+\sourcecite{\detokenize{sources/lectures/2026-12-01_13/UG-CF and CM-Week-9-S13-Lecture-13 (part 2) DV-Press-DCF.xls}}{C120:L120, E145:E149, E175:E183}
+
+\clearpage
+\subsection{Stress-test the price}
+\where{Independent extension\enspace /\enspace Scenarios B7:F11\enspace /\enspace dollars per share}
+\ask{Keep the first ten years and WACC fixed. If long-run growth drops from 4\% to 3\%, should the value in DCF!B10 change? Which other cells should move?}
+\textbf{Worked answer.} Only the later cash flows change. Their present value is \(66{,}819.75/121{,}083.77=55.18\%\) of the base firm value. A change in growth affects both the first payment after the forecast and the spread in the denominator.
+\[
+PV_0(TV;g)=\frac{C_{10}(1+g)}{(w-g)(1+w)^{10}}.
+\]
+At 3\% growth this falls to 57,647.88. The first ten payments are still worth 54,264.02. After deducting the same debt and dividing by the same number of shares, the price falls by \$5.73 to \textbf{\$60.57}.
+\sourcecite{\detokenize{sources/lectures/2026-12-01_13/UG-CF and CM-Week-9-S13-Lecture-13 (part 2) DV-Press-DCF.xls}}{L120, E149, E165:E183; base inputs for the independent scenarios}
+
+\stephead{Read the grid before you edit it}
+Each row uses one discount rate. Each column uses one growth rate. These are selected cells from the workbook at the original settings, not probabilities or confidence limits.
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\textbf{WACC} & \textbf{B: 2\%} & \textbf{C: 3\%} & \textbf{D: 4\%} & \textbf{E: 5\%}\\\midrule
+Row 7\quad 9.75875\% & 65.19 & 71.41 & 79.79 & 91.70\\
+Row 9\quad 10.75875\% & 56.15 & \textbf{60.57} & \textcolor{sea}{\textbf{66.30}} & 74.03\\
+Row 11\quad 11.75875\% & \textbf{48.99} & 52.23 & 56.31 & 61.60\\\bottomrule
+\end{tabular*}
+\end{center}
+\begin{enumerate}[itemsep=5pt]
+\item \textbf{Move across.} Compare D9 with C9. Change \cellref{Inputs!B13} to 3\%. The centre D9 now shows \$60.57 and the original 4\% assumption has moved to E9. Restore 4\% before continuing.
+\item \textbf{Move down.} Compare D9 with D11. A one percentage point rise in WACC lowers the price by \$9.99. Unlike a change in terminal growth, a higher WACC also discounts years 1--10 more heavily.
+\item \textbf{Move both.} B11 combines a higher required return with 2\% growth. The forecast now supports only \$48.99. This is a case in which the \$50 bid would cost the buyer more than the estimated value.
+\end{enumerate}
+\stephead{Audit a formula rather than copying a number}
+In D9, \cellref{\$A9} fixes the WACC column and \cellref{D\$6} fixes the growth row. The formula recalculates both present values. If \(g\geq w\), the discounted stream does not converge to a finite sum. The sheet returns \textbf{Invalid} rather than reporting a negative price from an inapplicable formula.
+
+\stephead{Why the printed working differs}
+The handout shows \(1.04(12{,}065)=12{,}545\). That multiplication gives 12,547.60. Using the unrounded 12,064.75 instead gives 12,547.34, consistent with the supplied spreadsheet and final price. Do not change growth to force the printed intermediate result.
+\sourcecite{\detokenize{sources/lectures/2026-12-01_13/UG-CF and CM-Week-9-S13-Lecture-13 (part 2).pdf}}{pp. 6--7 and 17, printed terminal calculation and Table 6}
+
+\clearpage
+\subsection{Compare control with a quoted share}
+\where{Practice B13:B15\enspace /\enspace Comps\enspace /\enspace deal amounts in \$ millions}
+\ask{What would another buyer pay for control? What might a small holding trade for? Reproduce Table 7 first. Then decide whether the Pandick input can be reconstructed from the deal values.}
+\textbf{Worked answer.} Compare firms with similar activities, scale and margins. For each selected deal, divide the equity offer \(A\) by sales \(S\) and by pre-bid equity value \(M\). Average the ratios, giving each firm the same weight. A ratio of totals would put more weight on larger firms.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+\textbf{Target} & \(A\) & \(M\) & \(S\) & \(A/M\) & \(A/S\) used & P/E\\\midrule
+Foote \& Davies &96.500&72.302&164.200&1.335&0.588&13.466\\
+Pandick &250.889&159.884&230.834&1.569&\textbf{0.726}&17.663\\
+Webb &117.087&93.839&177.340&1.248&0.660&16.265\\\bottomrule
+\end{tabular*}
+\end{center}
+For example, Foote's sales multiple is \(96.500/164.200\). Displayed ratios are rounded. Use the sheet's unrounded ratios for all calculations except the fixed Pandick input.
+\sourcecite{\detokenize{sources/lectures/2026-12-01_13/UG-CF and CM-Week-9-S13-Lecture-13 (part 2) DV-Press-Comps.pdf}}{p. 1, Table 7, three selected deals}
+\stephead{B13\enspace Sales method: the supplied convention}
+\cellref{Comps!F9} averages F6:F8. Applying this multiple to DV's \$124.365m of historical sales gives an equity value. Divide by the current 1.6 million shares. Do not deduct debt a second time.
+\[
+P_{\rm sales}=0.657979\times124.365/1.6=\boxed{\$51.14}\quad\text{(Comps!B15).}
+\]
+\textbf{Independent check.} Original cell Q86 contains the number 0.726, not a formula. In the companion, F7 retains it via B11, while G7 computes \(250.889/230.834\simeq1.086881\). Using G9 instead of F9 raises the sales estimate to \$60.49 (B18), a difference of \$9.35 (B19). This is a sensitivity, not a replacement for the course answer.
+\sourcecite{\detokenize{sources/lectures/2026-12-01_13/UG-CF and CM-Week-9-S13-Lecture-13 (part 2) DV-Press-Comps.xls}}{G86, O86, Q83:Q96; comparison of the fixed entry and implied ratio}
+\stephead{B14\enspace Premium method: match the dates}
+DV's unaffected price was \$34.75 with 1.641 million shares, giving \$57.02475m. This reproduces the formula in the source rather than the separate \$57.061m entry. Use the full offer multiple, not just the percentage premium above one. Divide the resulting offer by today's share count.
+\[
+P_{\rm control}=1.383872\times57.02475/1.6=\boxed{\$49.32}\quad\text{(Comps!B16).}
+\]
+\sourcecite{\detokenize{sources/lectures/2026-12-01_13/UG-CF and CM-Week-9-S13-Lecture-13 (part 2) DV-Press-Comps.xls}}{H78:J78 and R83:R96, including R94}
+\stephead{B15\enspace Quoted peers: a minority holding}
+Price divided by earnings per share (EPS) is the P/E ratio. Multiply the supplied mean P/E by DV's EPS: \(15.798\times\$2.75=\$43.4445\), or \textbf{\$43.44} in \cellref{Comps!B17}. No control premium is included. Treat the stated P/Es as inputs: Foote's displayed price and EPS do not reproduce 13.466. Check dates and earnings definitions before reusing them.
+\sourcecite{\detokenize{sources/lectures/2026-12-01_13/UG-CF and CM-Week-9-S13-Lecture-13 (part 2) DV-Press-Comps.xls}}{H78:N96, selected P/E inputs and application to DV earnings}
+
+\clearpage
+\subsection{Decide what to bid}
+\where{Practice B16:B17\enspace /\enspace Bid\enspace /\enspace \$ millions and dollars per share}
+\ask{How much would shareholders receive if the five divisions were sold separately? As a buyer, would you pay \$50 per share for the company intact? Give one reason to walk away.}
+\stephead{B16\enspace Sale of the divisions}
+\textbf{Worked answer.} The case provides the following estimates before settling creditors. No separate sale costs or additional taxes are specified.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+ & Lithographers & Colortronics & Wolf & Houston & Powellton & \textbf{Total}\\\midrule
+\$m &15.8&14.1&25.6&5.3&14.2&\textbf{75.0}\\\bottomrule
+\end{tabular*}
+\end{center}
+\cellref{Bid!B11} sums the proceeds. Deduct the \$15m owed to lenders before dividing by 1.6 million shares. \cellref{Bid!B12} gives \((75-15)/1.6=\mathbf{\$37.50}\). Selling the presses and using them to earn future operating cash are alternative uses of the same assets. Adding this price to the DCF would count them twice.
+\sourcecite{\detokenize{sources/lectures/2026-12-01_13/UG-CF and CM-Week-9-S13-Lecture-13 (part 2).pdf}}{pp. 3, 12 and 19, current claims and Table 8}
+
+\stephead{B17\enspace A buyer's decision at \$50 per share}
+\textbf{Independent exercise.} Assume no extra gains from combining the businesses and no deal costs. Buying all shares for \$50 each costs \$80m. Compare equity with equity, not the \$80m outlay with the value of operations before debt.
+\[
+\underbrace{106.08377}_{\text{equity value}}-\underbrace{50(1.6)}_{\text{price paid}}=\boxed{\$26.08\text{m before costs}}.
+\]
+\cellref{Bid!B17} uses the unrounded DCF price. This difference is the maximum total cost the buyer could absorb before the base-case gain disappears. It is not cash on hand.
+
+\stephead{What evidence would change your decision?}
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrl@{}}
+\toprule
+\textbf{Evidence} & \textbf{Per share} & \textbf{Interpretation at a \$50 bid}\\\midrule
+Operating forecast & \$66.30 & Value if the forecast holds.\\
+Similar acquisitions & \$49.32 and \$51.14 & Two control benchmarks straddle the bid.\\
+Quoted peers & \$43.44 & A small holding lacks control.\\
+Sale of divisions & \$37.50 & Break-up alone cannot justify the bid.\\\bottomrule
+\end{tabular*}
+\end{center}
+\textbf{Decision.} I would consider \$50 if the forecasts withstand scrutiny. At 3\% growth with unchanged WACC the surplus is still \$16.91m. At 2\% growth and 11.75875\% WACC it becomes a loss of \$1.62m even before costs. If that is the credible case, I would bid less or walk away. Averaging the four methods would hide which assumption changed the decision.
+
+\textbf{The winner’s curse.} Winning an auction may mean you made the most optimistic forecast. Before raising the offer, identify a specific cash gain available to this buyer and deduct the cost of achieving it. A rival's bid alone does not raise the value of DV Press.
+\sourcecite{\detokenize{sources/lectures/2026-12-01_13/UG-CF and CM-Week-9-S13-Lecture-13 (part 2).pdf}}{pp. 10--13, valuation comparisons and bidding; the bid scenarios are independent}
+\end{document}

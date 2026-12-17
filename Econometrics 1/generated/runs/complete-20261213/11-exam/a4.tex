@@ -1,0 +1,35 @@
+\subsubsection*{Suggested answer 4 · Independence of irrelevant alternatives}
+\textbf{Definition.} For a given individual, changing the availability or attributes of a third option leaves the \emph{ratio} of the choice probabilities for two unchanged options fixed. Their individual probabilities generally change. The property is called independence of irrelevant alternatives (IIA).
+
+\medskip\textbf{Derivation.} For decision maker $i$ choosing one alternative from a finite set $C$, let $V_{ij}$ be the systematic utility of option $j\in C$. Multinomial logit gives
+\[
+P_{ij}(C)=\Pr(Y_i=j\mid C,V_i)=\frac{e^{V_{ij}}}{\sum_{k\in C}e^{V_{ik}}}.
+\]
+For any distinct $j,\ell\in C$, the denominator is common to both probabilities:
+\[
+\frac{P_{ij}(C)}{P_{i\ell}(C)}=
+\frac{e^{V_{ij}}}{\sum_{k\in C}e^{V_{ik}}}\cdot
+\frac{\sum_{k\in C}e^{V_{ik}}}{e^{V_{i\ell}}}
+=e^{V_{ij}-V_{i\ell}}.
+\]
+Removing $m\notin\{j,\ell\}$ changes the sum, but not this ratio if $V_{ij}$ and $V_{i\ell}$ stay fixed. In words, the remaining options share the lost probability in proportion to their old shares.
+
+\medskip\textbf{Red bus, blue bus, walk.} Suppose the red bus operator closes. Someone who took the red bus might see the blue bus as a near-perfect substitute and walking as quite different. Multinomial logit cannot give the blue bus a special claim on former red-bus users just because the buses are similar.
+\sourcecite{source/exams/ExamplExam2026_SuggestedAnswers.pdf}{p. 7, Q4, IIA and the bus example}
+\medskip\textbf{Worked illustration (supplementary).} If the old shares were $0.40,0.30,0.30$, remove the red bus and divide each remaining share by $1-0.40$:
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Choice & Initial & IIA prediction & All red riders switch to blue\\\midrule
+Red bus & 0.40 & --- & ---\\
+Blue bus & 0.30 & 0.50 & 0.70\\
+Walk & 0.30 & 0.50 & 0.30\\\bottomrule
+\end{tabular}
+\end{center}
+The blue-to-walk ratio stays at $1$ under IIA. It becomes $7/3$ under the alternative substitution pattern. The latter is an illustration, not a measured response.
+
+\medskip\textbf{Advantages and disadvantages.}
+\begin{itemize}
+\item \textbf{Tractability.} The probabilities have a closed form, sum to one and are straightforward to evaluate for many alternatives. Relative log odds are just differences in systematic utility. This gives a convenient likelihood, not generally a closed-form coefficient estimate.
+\item \textbf{Restriction.} The standard random-utility derivation uses independent, identically distributed type-I extreme-value shocks. Unobserved tastes shared by the two buses can make proportional substitution unrealistic. Forecasts of market entry or exit are particularly sensitive to this restriction.
+\end{itemize}
+\textbf{Further interpretation.} A nested logit can group the buses in a transport nest so that substitution within that group differs from substitution towards walking. The relevant question is which options people see as close substitutes.

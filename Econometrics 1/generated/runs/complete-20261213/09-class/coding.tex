@@ -1,0 +1,43 @@
+\clearpage
+\subsubsection*{Supplied class solution: reading a logit regression}
+\begin{enumerate}[label=\textbf{(\roman*)}]
+\item \textbf{Model and scale.} Write $Y_i=\texttt{ForeignHoliday}_i\in\{0,1\}$, $x_i=\ln I_i-\overline{\ln I}$ for annual income $I_i>0$, and $\eta_i=\beta_0+\beta_1 x_i$. The binomial GLM with a logit link models
+\[
+p_i=\Pr(Y_i=1\mid x_i)=\Lambda(\eta_i)=\frac{\exp(\eta_i)}{1+\exp(\eta_i)}=\frac{1}{1+\exp(-\eta_i)}.
+\]
+Thus $\ln[p_i/(1-p_i)]=\eta_i$. The fitted slope $0.972$ measures a change in \emph{log odds}, not a 97.2 percentage point increase in probability. The option \texttt{type = "response"} returns $\hat p_i$, not $\hat\eta_i$.
+\item \textbf{At the mean of log income.} Demeaning makes $x_i=0$ at the geometric mean of income in pounds. Here $\hat\eta_i=0.693\simeq\ln 2$. The fitted odds are approximately $2:1$, so
+\[
+\widehat{\Pr}(Y_i=1\mid x_i=0)=\Lambda(0.693)\simeq\frac{e^{\ln 2}}{1+e^{\ln 2}}=\frac{2}{3}\simeq 66.7\%.
+\]
+This is the prediction for one covariate value, not the average of all fitted probabilities.
+\item \textbf{Average marginal effect (AME).} The logistic density is $\lambda(t)=\Lambda'(t)=\Lambda(t)[1-\Lambda(t)]$. Differentiate the probability for each household, then average the derivatives:
+\[
+\begin{aligned}
+\frac{\partial\hat p_i}{\partial x_i}&=\hat\beta_1\lambda(\hat\beta_0+\hat\beta_1x_i)=0.972\,\hat p_i(1-\hat p_i),\\
+\widehat{\mathrm{AME}}&=\frac{1}{N}\sum_{i=1}^{N}\hat\beta_1\lambda(\hat\beta_0+\hat\beta_1x_i)=0.1848,\qquad N=1000.
+\end{aligned}
+\]
+The local slope averages 18.48 percentage points per log unit. The reported standard error is $0.0123$ and the interval is $[0.1606,0.2090]$. A printed $p=0.0000$ is rounded.
+\item \textbf{Linear probability model (LPM).} OLS on the same dummy gives $\hat p_{L,i}=0.651+0.187x_i$. Its constant slope is close to the average logit slope, not the logit coefficient. The line approximates the curve where most households lie. This similarity is empirical, not an identity.
+\end{enumerate}
+\sourcecite{source/tutorials/Class 9/class09_solutions.pdf}{pp. 1--2, Coding 9.1(i)--(iv)}
+\Needspace{20\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\label{holidayfit}
+\centering\includegraphics[width=.68\linewidth]{holiday.pdf}\par
+\smallskip\raggedright\textbf{(v) Reading the three layers.} The horizontal axis is demeaned log income. The points are the observed dummy, not fitted probabilities. The two bands at 0 and 1 are jittered horizontally by up to $0.05$ and vertically by up to $0.01$ (point size $0.2$); this affects only the display.
+\begin{itemize}
+\item \textbf{Blue:} \texttt{yhat1} is the increasing S-shaped logit curve. It flattens near zero and one and stays within the probability bounds.
+\item \textbf{Red:} \texttt{yhat2} is the LPM straight line. The fits nearly coincide near the centre. In the upper tail the line crosses one when $x>(1-0.651)/0.187\simeq1.866$, while the logit curve remains below one.
+\end{itemize}
+\end{minipage}
+\sourcecite{source/tutorials/Class 9/class09_solutions.pdf}{pp. 2--3, Coding 9.1(v), original fitted curves and jittered observations}
+\subsubsection*{Further checks: three quantities that look similar}
+\begin{itemize}
+\item \textbf{Slope at the mean.} Evaluating the derivative only at $x=0$ gives $0.972(2/3)(1/3)\simeq0.216$. It differs from $0.1848$ because the logit is flatter for households far from the steep part of the curve. Averaging before and after a nonlinear transformation need not give the same result.
+\item \textbf{A 1\% income rise.} With the centring constant fixed, $\Delta x=\ln(1.01)$. The average local approximation is $100(0.1848)\ln(1.01)\simeq0.184$ percentage points. For a large finite change $h$, use $\Lambda(\hat\eta_i+0.972h)-\Lambda(\hat\eta_i)$ instead. The survey estimates associations, not a causal effect of raising income.
+\item \textbf{Intercept test.} The class printout gives $z=9.97$ and $p=2.11\times10^{-23}$. But the displayed estimate and standard error imply $0.693/0.0741\simeq9.35$ and a two-sided normal $p\simeq8.58\times10^{-21}$, as in exam Q6. The discrepancy does not alter the prediction at $x=0$.
+\end{itemize}
+\sourcecite{source/tutorials/Econometrics 1 Tutorial Questions.pdf}{p. 29, intercept row}
+\sourcecite{source/exams/ExampleExam2026.pdf}{p. 9, corrected intercept row}

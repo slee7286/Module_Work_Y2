@@ -1,0 +1,261 @@
+% Class 4: Randomised Controlled Trials. Native reconstruction.
+\Needspace{24\baselineskip}
+\subsection{Discussion Exercise 4.1: Training and earnings.}
+\textbf{Question.} Consider the following hypothetical. A Randomised Controlled Trial was run to examine the impact of a training programme on earnings. 200 study participants were randomly assigned to either a control group (no training) or a treatment group (received training). Study participants consisted primarily of individuals living in London with some prior job experience -- but with varying educational backgrounds. The CDF plot shows earnings distributions for both groups.
+\par\nopagebreak\noindent\makebox[\linewidth][c]{\includegraphics[width=.78\linewidth,height=.29\textheight,keepaspectratio]{tutorial-figures/question-earnings-cdf.png}}\par
+\begin{enumerate}[label=(\roman*)]
+\item Calculate the Average Treatment Effect (ATE), using the mean earnings provided.
+\item Based on the CDF plot, discuss whether the RCT appears to show an overall positive impact of the training program.
+\item Where does the treatment group’s CDF diverge most from that of the control group? Explain what this suggests about treatment effect variation among participants.
+\item Considering external validity, discuss whether these results are likely to apply to a broader population. Do you think dispersion in treatment effects influences the generalisability of these findings?
+\item Imagine that the researchers can conduct the study again. What would you suggest them to improve the generalisability of the findings?
+\end{enumerate}
+\sourcecite{source/tutorials/Econometrics 1 Tutorial Questions.pdf}{pp. 12--13}
+
+\textbf{Supplied class solution.} The CDF is $F(x)=P(X\le x)$; its empirical counterpart is the share of observations with $X_i\le x$. A curve below another at a threshold means a smaller share at or below that threshold in the first group.
+\begin{enumerate}[label=(\roman*)]
+\item Random assignment identifies the ATE by $E[Y\mid\mathrm{Treated}=1]-E[Y\mid\mathrm{Treated}=0]$ under no interference and the stated treatment delivery. Estimate it using group means: $55{,}000-50{,}000=5{,}000$, or \pounds5,000 more on average for the training group.
+\item Yes: the treatment curve (orange) is to the right of/below the control curve (yellow) over most of the earnings range. Fewer treated participants are below a given threshold there, consistent with the higher mean. This is a descriptive comparison of the sample distributions, not a significance test.
+\item The largest vertical gap is roughly \pounds40,000--\pounds60,000; the curves are closer toward the tails. The supplied interpretation is that the gains may be concentrated in the middle of the earnings distribution, possibly reflecting experienced participants moving to higher-paying jobs.
+\item The sample is mostly London residents with prior experience. If effects vary with experience, education or local labour markets, the effect in a broader population depends on its composition. A narrow sample may not represent that target.
+\item Recruit across regions, education levels and experience levels; stratify randomisation by key characteristics such as education, age or gender; increase the sample for more precise subgroup effects; follow participants over time for persistence; collect local labour-market context to understand differences.
+\end{enumerate}
+\sourcecite{source/tutorials/2026-11-06_04/Class_04_solutions.pdf}{pp. 1--2}
+
+\textbf{Study note (added).} The two CDFs describe marginal outcome distributions. The uneven vertical gap does not identify individual gains or establish who benefited: even a constant treatment effect can produce a varying vertical gap between two CDFs. To assess whether the effect varies by prior experience, compare effects within pre-specified experience groups.
+\sourceinfo{The supplied interpretation treats an uneven CDF gap as evidence of individual heterogeneity. The study note distinguishes marginal distribution shifts from individual effects. The handout prints 29 October, the solution PDF prints 30 October, and the staging folder is dated 6 November; the actual teaching date is not inferred here.}
+
+\Needspace{10\baselineskip}
+\subsection{Discussion Exercise 4.2: Spillovers.}
+\textbf{Question.} Explain the concept of spillovers in Randomised Controlled Trials. Suppose that a researcher runs a randomised controlled trial giving preventative malaria medication to children. How might spillovers create a problem for analysis in this context?
+\sourcecite{source/tutorials/Econometrics 1 Tutorial Questions.pdf}{p. 13}
+
+\textbf{Supplied class solution.} Spillovers occur when one's treatment changes another's outcome, violating the no-interference part of SUTVA (Stable Unit Treatment Value Assumption). In this example a reduction in transmission can indirectly protect untreated children. If that benefit narrows the gap between groups, the simple comparison understates the benefit relative to a no-exposure control. Randomisation by village or other cluster can limit between-arm spillovers if cross-cluster transmission is limited; this estimates the effect of assigning treatment at cluster level rather than automatically isolating the individual direct effect.
+\sourcecite{source/tutorials/2026-11-06_04/Class_04_solutions.pdf}{p. 2}
+
+\Needspace{12\baselineskip}
+\subsection{Coding Exercise 4.1: Analysing data from a microfinance RCT.}
+\textbf{Question.} Continue working with \texttt{PakistanMicrofinance.RData}. This data is grouped by a treatment variable (‘\texttt{Treated}’), where \texttt{Treated == 1} indicates the group that received the microfinance intervention, and \texttt{Treated == 0} indicates the control group. Using this data, perform the following tasks:\footnote{In doing so, please note that you are using a smaller dataset than the dataset used in the academic paper -- so you should not expect to obtain identical estimates to those discussed in the academic paper and in the lecture.}
+\begin{enumerate}[label=(\roman*)]
+\item Descriptive statistics: Generate a balance table comparing the baseline variables between the treated and control groups. Include the following baseline variables: Business Assets, Business Revenue, Transport Sector participation, Management Quality, Household Consumption, and Schooling Expenditure.
+\item Baseline Cumulative Distribution Functions (CDFs): Create CDFs for the baseline business assets for both treated and control groups. Generate a new variable \texttt{BaselineAssetsCDF0} for the CDF of baseline business assets for the control group (\texttt{Treated == 0}). Generate a new variable \texttt{BaselineAssetsCDF1} for the treated group (\texttt{Treated == 1}). Create a plot that displays both CDFs on the same graph.
+\item Follow-up CDFs: Repeat the CDF Analysis for Current Business Assets
+\item Regression analysis: Estimate the impact of the treatment on the current business assets by running a regression of \texttt{BusinessAssets} on the treatment variable (\texttt{Treated}).
+\item Optional extension exercise for fun/curiosity: Randomly reshuffle the variable ‘\texttt{Treated}’ -- so that the total number of treated and control remains the same, but the assignment to treatment and control is randomised in your code. (For example, you might do this by creating ‘\texttt{MyRandomNumber}’, a random variable with a uniform distribution; you can then resort just the ‘\texttt{Treated}’ variable, according to the ordering of this new \texttt{MyRandomNumber}.) Run the same regression -- of \texttt{BusinessAssets} on \texttt{Treated} -- but using the new (reshuffled) version of ‘\texttt{Treated}’. Repeat this exercise 1000 times, and save the coefficients on ‘\texttt{Treated}’ from each of the 1000 replications. Look at the resulting distribution of coefficients: what proportion of these coefficients are larger in absolute magnitude than the original coefficient from the original regression? How does this proportion compare to the original regression p-value? (This idea is known as ‘randomisation inference’ -- and relates back to Muriel Bristol and her cup of tea\ldots !)
+\end{enumerate}
+\sourcecite{source/tutorials/Econometrics 1 Tutorial Questions.pdf}{pp. 13--14}
+
+\textbf{Supplied class solution.} The supplied R script implements parts (i)--(iv). Set the path to the local copy of the data before running. The original script is reproduced unchanged; the numeric output and plots below were independently computed from the teaching data.
+\begin{Verbatim}[breaklines,fontsize=\scriptsize]
+# Week 4 only. In RStudio, click Source to run all sections.
+# Clear workspace
+rm(list = ls())
+
+# Load the packages
+library(dplyr)
+library(ggplot2)
+library(stargazer)
+
+
+#4.1 Remember to change to your directory
+# load the data
+load("/Users/angelicabozzi/Desktop/PakistanMicrofinance.RData")
+\end{Verbatim}
+\textbf{(i) Balance.} Group means, omitting missing values. The mean of the transport dummy is the sector share.
+\begin{Verbatim}[breaklines,fontsize=\scriptsize]
+# 4.1: Descriptive Statistics
+# Balance table of baseline variables by treatment group
+colnames(PakistanTeachingData)
+balance_table <- PakistanTeachingData %>%
+  group_by(Treated) %>%
+  summarise(
+    BaselineBusinessAssets = mean(BaselineBusinessAssets, na.rm = TRUE),
+    BaselineBusinessRevenue = mean(BaselineBusinessRevenue, na.rm = TRUE),
+    BaselineTransportSector = mean(BaselineTransportSector, na.rm = TRUE),
+    BaselineManagementQuality = mean(BaselineManagementQuality, na.rm = TRUE),
+    BaselineHouseholdConsumption = mean(BaselineHouseholdConsumption, na.rm = TRUE),
+    BaselineSchoolingExpenditure = mean(BaselineSchoolingExpenditure, na.rm = TRUE)
+  )
+\end{Verbatim}
+\begin{Verbatim}[breaklines,fontsize=\tiny]
+stargazer(as.data.frame(balance_table), summary = FALSE, type = "text", title = "Balance Table of Baseline Variables by Treatment Group")
+\end{Verbatim}
+\begin{Verbatim}[breaklines,fontsize=\scriptsize]
+print(balance_table)
+\end{Verbatim}
+\par\nopagebreak\noindent\makebox[\linewidth][c]{\small\begin{tabular}{lrr}
+\hline
+Baseline characteristic & Control ($n=205$) & Treated ($n=445$)\\\hline
+Business assets & 1638.52 & 1696.72\\
+Business revenue & 756.84 & 739.18\\
+Transport sector participation & 0.122 & 0.112\\
+Management quality & $-0.047$ & 0.029\\
+Household consumption & 202.40 & 221.78\\
+Schooling expenditure & 17.87 & 20.83\\\hline
+\end{tabular}}\par
+
+\textbf{(ii)--(iii) CDFs.} For each group, the empirical CDF at $a$ counts the share of observed assets at or below $a$, with ties counted together. Compare both step functions first at baseline, then at follow-up. The group-specific columns are missing outside their own group.
+\begin{Verbatim}[breaklines,fontsize=\scriptsize]
+# 4.2: Baseline CDFs
+# ecdf handles tied asset values correctly and excludes missing values.
+# Keep one row per participant, with CDF values only for their group.
+PakistanTeachingData_plot <- PakistanTeachingData %>%
+  group_by(Treated) %>%
+  mutate(
+    baseline_cdf = ecdf(BaselineBusinessAssets)(BaselineBusinessAssets),
+    current_cdf = ecdf(BusinessAssets)(BusinessAssets),
+    BaselineAssetsCDF0 = ifelse(Treated == 0, baseline_cdf, NA_real_),
+    BaselineAssetsCDF1 = ifelse(Treated == 1, baseline_cdf, NA_real_),
+    AssetsCDF0 = ifelse(Treated == 0, current_cdf, NA_real_),
+    AssetsCDF1 = ifelse(Treated == 1, current_cdf, NA_real_)
+  ) %>%
+  ungroup()
+
+baseline_plot <- ggplot(
+  filter(PakistanTeachingData_plot, !is.na(BaselineBusinessAssets)),
+  aes(x = BaselineBusinessAssets, y = baseline_cdf,
+      color = factor(Treated, levels = c(0, 1), labels = c("Control", "Treated")))
+) +
+  geom_step() +
+  labs(title = "CDFs of Baseline Business Assets",
+       x = "Business Assets", y = "Cumulative Probability", color = "Group") +
+  scale_color_manual(values = c("Control" = "blue", "Treated" = "red")) +
+  scale_y_continuous(limits = c(0, 1)) +
+  theme_minimal()
+print(baseline_plot)
+\end{Verbatim}
+\noindent\makebox[\linewidth][c]{\includegraphics[width=.71\linewidth,height=.24\textheight,keepaspectratio]{tutorial-figures/baseline-assets-cdf.pdf}}\par
+\begin{Verbatim}[breaklines,fontsize=\scriptsize]
+# 4.3: Follow-up CDFs
+followup_plot <- ggplot(
+  filter(PakistanTeachingData_plot, !is.na(BusinessAssets)),
+  aes(x = BusinessAssets, y = current_cdf,
+      color = factor(Treated, levels = c(0, 1), labels = c("Control", "Treated")))
+) +
+  geom_step() +
+  labs(title = "CDFs of Current Business Assets",
+       x = "Business Assets", y = "Cumulative Probability", color = "Group") +
+  scale_color_manual(values = c("Control" = "blue", "Treated" = "red")) +
+  scale_y_continuous(limits = c(0, 1)) +
+  theme_minimal()
+print(followup_plot)
+\end{Verbatim}
+\noindent\makebox[\linewidth][c]{\includegraphics[width=.71\linewidth,height=.24\textheight,keepaspectratio]{tutorial-figures/current-assets-cdf.pdf}}\par
+
+\textbf{(iv) Regression.} With an intercept and only a binary treatment dummy, the intercept is the control mean and the slope is the difference in means: $1827.35-1390.14=437.21$ (conventional SE $146.55$, two-sided $p=0.00296$, $N=650$).
+\begin{Verbatim}[breaklines,fontsize=\scriptsize]
+#4.4 
+# Run the regression
+model <- lm(BusinessAssets ~ Treated, data = PakistanTeachingData)
+
+# Show the results
+print(summary(model))
+\end{Verbatim}
+\sourcecite{source/tutorials/2026-11-06_04/TutorialCode_Week4.R}{lines 1--13, 16--30, 32--58, 60--72, 74--79}
+
+\textbf{(v) Independently worked extension (not supplied).} Hold outcomes fixed under the sharp null of no effect for any unit. On each of 1,000 reshuffles, draw 445 of the 650 observations without replacement for treatment. Save the difference in group means, which equals the regression slope. For example:
+\begin{Verbatim}[fontsize=\footnotesize]
+a <- PakistanTeachingData$BusinessAssets
+d <- PakistanTeachingData$Treated
+obs <- mean(a[d == 1]) - mean(a[d == 0])
+sim <- replicate(1000, {
+  j <- sample.int(length(a), sum(d))
+  mean(a[j]) - mean(a[-j])
+})
+mean(abs(sim) > abs(obs))
+(1 + sum(abs(sim) >= abs(obs))) / (length(sim) + 1)
+\end{Verbatim}
+An independent Python run (seed 20261204) yielded 0 of 1,000 more extreme slopes; the corresponding plus-one Monte Carlo $p$-value with ties included was $1/1001\approx0.0010$, not zero. The precise Monte Carlo result varies with the seed. The regression $p$-value is also small, but uses the usual OLS reference distribution. For valid design-based inference, the reshuffles must mimic the original assignment mechanism; unrestricted reshuffling assumes complete randomisation with a fixed treatment count.
+\sourceinfo{The supplied solution PDF answers only the two discussion exercises. The R file supplies the method for Coding 4.1(i)--(iv), but not part (v), the computed output, or finished CDF assets.}
+
+\clearpage\subsection{Supplied R script}
+\noindent\verb|TutorialCode_Week4.R|, reproduced in full.
+\sourcecite{source/tutorials/2026-11-06_04/TutorialCode_Week4.R}{lines 1--81}
+\begin{Verbatim}[breaklines,fontsize=\scriptsize]
+# Week 4 only. In RStudio, click Source to run all sections.
+# Clear workspace
+rm(list = ls())
+
+# Load the packages
+library(dplyr)
+library(ggplot2)
+library(stargazer)
+
+
+#4.1 Remember to change to your directory
+# load the data
+load("/Users/angelicabozzi/Desktop/PakistanMicrofinance.RData")
+
+
+# 4.1: Descriptive Statistics
+# Balance table of baseline variables by treatment group
+colnames(PakistanTeachingData)
+balance_table <- PakistanTeachingData %>%
+  group_by(Treated) %>%
+  summarise(
+    BaselineBusinessAssets = mean(BaselineBusinessAssets, na.rm = TRUE),
+    BaselineBusinessRevenue = mean(BaselineBusinessRevenue, na.rm = TRUE),
+    BaselineTransportSector = mean(BaselineTransportSector, na.rm = TRUE),
+    BaselineManagementQuality = mean(BaselineManagementQuality, na.rm = TRUE),
+    BaselineHouseholdConsumption = mean(BaselineHouseholdConsumption, na.rm = TRUE),
+    BaselineSchoolingExpenditure = mean(BaselineSchoolingExpenditure, na.rm = TRUE)
+  )
+\end{Verbatim}
+\begin{Verbatim}[breaklines,fontsize=\tiny]
+stargazer(as.data.frame(balance_table), summary = FALSE, type = "text", title = "Balance Table of Baseline Variables by Treatment Group")
+\end{Verbatim}
+\begin{Verbatim}[breaklines,fontsize=\scriptsize]
+print(balance_table)
+
+# 4.2: Baseline CDFs
+# ecdf handles tied asset values correctly and excludes missing values.
+# Keep one row per participant, with CDF values only for their group.
+PakistanTeachingData_plot <- PakistanTeachingData %>%
+  group_by(Treated) %>%
+  mutate(
+    baseline_cdf = ecdf(BaselineBusinessAssets)(BaselineBusinessAssets),
+    current_cdf = ecdf(BusinessAssets)(BusinessAssets),
+    BaselineAssetsCDF0 = ifelse(Treated == 0, baseline_cdf, NA_real_),
+    BaselineAssetsCDF1 = ifelse(Treated == 1, baseline_cdf, NA_real_),
+    AssetsCDF0 = ifelse(Treated == 0, current_cdf, NA_real_),
+    AssetsCDF1 = ifelse(Treated == 1, current_cdf, NA_real_)
+  ) %>%
+  ungroup()
+
+baseline_plot <- ggplot(
+  filter(PakistanTeachingData_plot, !is.na(BaselineBusinessAssets)),
+  aes(x = BaselineBusinessAssets, y = baseline_cdf,
+      color = factor(Treated, levels = c(0, 1), labels = c("Control", "Treated")))
+) +
+  geom_step() +
+  labs(title = "CDFs of Baseline Business Assets",
+       x = "Business Assets", y = "Cumulative Probability", color = "Group") +
+  scale_color_manual(values = c("Control" = "blue", "Treated" = "red")) +
+  scale_y_continuous(limits = c(0, 1)) +
+  theme_minimal()
+print(baseline_plot)
+
+# 4.3: Follow-up CDFs
+followup_plot <- ggplot(
+  filter(PakistanTeachingData_plot, !is.na(BusinessAssets)),
+  aes(x = BusinessAssets, y = current_cdf,
+      color = factor(Treated, levels = c(0, 1), labels = c("Control", "Treated")))
+) +
+  geom_step() +
+  labs(title = "CDFs of Current Business Assets",
+       x = "Business Assets", y = "Cumulative Probability", color = "Group") +
+  scale_color_manual(values = c("Control" = "blue", "Treated" = "red")) +
+  scale_y_continuous(limits = c(0, 1)) +
+  theme_minimal()
+print(followup_plot)
+
+#4.4 
+# Run the regression
+model <- lm(BusinessAssets ~ Treated, data = PakistanTeachingData)
+
+# Show the results
+print(summary(model))
+
+
+\end{Verbatim}
+\clearpage

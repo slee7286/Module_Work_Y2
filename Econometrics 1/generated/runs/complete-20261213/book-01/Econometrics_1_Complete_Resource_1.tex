@@ -1,0 +1,441 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Econometrics 1}
+\fancyhead[R]{\small Study notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{gray}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{gray}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\LARGE\bfseries Class 1 --- Simple Linear Regression\par}
+  \vspace{0.6cm}
+  {\large Econometrics 1\par}
+  \vspace{0.3cm}
+  {\large 2026--27\par}
+  \vfill
+  {\small CITATION-FREE STUDY NOTES: content not independently fact-checked\par}
+\end{titlepage}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\section{Class 1: Simple Linear Regression (8 October 2026, handout date)}
+
+\label{class:1}
+
+% Class 1 tutorial body. Paths are relative to the Week 1 run root.
+% Questions are transcribed from the handout; solutions from the supplied class PDF.
+
+\Needspace{15\baselineskip}
+\subsection{Coding Exercise 1.1: Simple Linear Regression in R.}
+{\raggedright
+\noindent\textbf{Question.}
+Download the dataset \texttt{PakistanMicrofinance.RData}; use the variables
+‘\texttt{LogBusinessRevenue\_MeanZero}’ and ‘\texttt{LogBusinessAssets\_MeanZero}’. Use the \texttt{lm}
+command to find the Simple Linear Regression estimate discussed in Lecture 1
+(including the standard error). Then use the formula discussed in our lecture,
+(hopefully!) obtaining the same coefficient estimate.\par}
+
+
+\medskip\noindent\textbf{Supplied class solution.}
+\par\noindent\textbf{Data.} The file contains the data frame \texttt{PakistanTeachingData} ($N=650$ firms).
+\begin{Verbatim}[breaklines,fontsize=\small]
+# Load the data. Change the path to the folder where you saved the file
+# (or in RStudio: Session > Set Working Directory > Choose Directory...)
+
+load("../data/PakistanMicrofinance.RData")
+
+# The file contains a data frame called PakistanTeachingData
+
+y <- PakistanTeachingData$LogBusinessRevenue_MeanZero
+x <- PakistanTeachingData$LogBusinessAssets_MeanZero
+N <- length(y)
+\end{Verbatim}
+
+\noindent\textbf{With \texttt{lm}.} The variables are demeaned, so the Lecture 1 model $y_i=\beta x_i+\varepsilon_i$ has no intercept: \verb|- 1| removes it from the formula.
+\begin{Verbatim}[breaklines,fontsize=\small]
+# The variables are demeaned, so there is no intercept: "- 1" removes it
+
+model <- lm(LogBusinessRevenue_MeanZero ~ LogBusinessAssets_MeanZero - 1,
+            data = PakistanTeachingData)
+summary(model)
+\end{Verbatim}
+
+\noindent\textbf{With the formula.}
+\[
+\hat\beta=\frac{\sum_i x_i y_i}{\sum_i x_i^2}.
+\]
+\begin{Verbatim}[breaklines,fontsize=\small]
+# Formula from the lecture: beta_hat = sum(x*y) / sum(x^2)
+
+beta_hat <- sum(x * y) / sum(x^2)
+beta_hat          # same as the estimate from lm()
+\end{Verbatim}
+
+\noindent\textbf{Result.} $\hat\beta=0.2172$ with both methods ($\mathrm{SE}=0.0199$), as in the Lecture 1 regression table.
+
+
+
+\Needspace{22\baselineskip}
+\subsection{Coding Exercise 1.2: Scatterplot with Simple Linear Regression.}
+\noindent\textbf{Question.}
+Working with the same dataset, use \texttt{ggplot2} to produce a similar figure to this
+figure from Lecture 1:
+
+
+\nopagebreak\smallskip\noindent\makebox[\linewidth][c]{\includegraphics[width=.66\linewidth,height=.215\textheight,keepaspectratio]{figures/76a5d17c49fbdf1e10d97d894bc2f131ba1546246d5bb3811f4775cf070117c5.pdf}}\par
+
+\medskip\noindent\textbf{Supplied class solution.}\par\nopagebreak
+\noindent\verb|geom_smooth(method = "lm")| draws the fitted line. We use \verb|formula = y ~ x - 1| to match the model.
+\begin{Verbatim}[breaklines,fontsize=\small]
+ggplot(PakistanTeachingData,
+       aes(x = LogBusinessAssets_MeanZero, y = LogBusinessRevenue_MeanZero)) +
+  geom_point(colour = "dodgerblue") +
+  geom_smooth(method = "lm", formula = y ~ x - 1, se = FALSE,
+              colour = "deeppink3") +
+  labs(x = "Log(Total Business Assets): Demeaned",
+       y = "Log(Monthly Business Revenue): Demeaned") +
+  theme_classic()
+
+# Save the figure
+
+ggsave("output/class01_scatter.pdf", width = 5.5, height = 4)
+\end{Verbatim}
+\noindent\makebox[\linewidth][c]{\includegraphics[width=.66\linewidth,height=.215\textheight,keepaspectratio]{figures/7580d17a039848a710c345bb821093f815da349c789246d4d520cfeeea012e24.pdf}}\par
+
+
+
+\Needspace{16\baselineskip}
+\subsection{Algebraic Exercise 1.1: Minimising the sum of squares with two regresors.}
+\noindent\textbf{Question.}
+Now consider the following model:
+\begin{equation}\tag{1.1}\label{class01-q-two}
+y_i=\beta_1\cdot x_i+\beta_2\cdot z_i+\varepsilon_i,
+\end{equation}
+where $y_i$, $x_i$ and $z_i$ have each been demeaned. Write the sum of squared errors as a
+function of estimates $\hat\beta_1$ and $\hat\beta_2$. Use the first-order conditions to find the values of
+$\hat\beta_1$ and $\hat\beta_2$ that minimise the sum of squared errors.
+
+
+\medskip\noindent\textbf{Supplied class solution.}
+\par\noindent\textbf{1. Sum of squared errors.} The residual is $\hat\varepsilon_i=y_i-\hat\beta_1x_i-\hat\beta_2z_i$, so
+\[
+S(\hat\beta_1,\hat\beta_2)=\sum_{i=1}^{N}\hat\varepsilon_i^2
+=\sum_{i=1}^{N}\bigl(y_i-\hat\beta_1x_i-\hat\beta_2z_i\bigr)^2.
+\]
+\noindent\textbf{2. First-order conditions.}
+\[
+\begin{aligned}
+\frac{\partial S}{\partial\hat\beta_1}&=-2\sum_i x_i\bigl(y_i-\hat\beta_1x_i-\hat\beta_2z_i\bigr)=0
+ &&\Longleftrightarrow\quad \sum_i x_i\hat\varepsilon_i=0,\\
+\frac{\partial S}{\partial\hat\beta_2}&=-2\sum_i z_i\bigl(y_i-\hat\beta_1x_i-\hat\beta_2z_i\bigr)=0
+ &&\Longleftrightarrow\quad \sum_i z_i\hat\varepsilon_i=0.
+\end{aligned}
+\]
+These are the orthogonality conditions: the residuals must be orthogonal to \emph{each} regressor. Rearranging:
+\begin{align}
+\sum_i x_i y_i &= \hat\beta_1\sum_i x_i^2 + \hat\beta_2\sum_i x_i z_i, \tag{1.2}\label{class01-s-normal-x}\\
+\sum_i z_i y_i &= \hat\beta_1\sum_i x_i z_i + \hat\beta_2\sum_i z_i^2. \tag{1.3}\label{class01-s-normal-z}
+\end{align}
+\noindent\textbf{3. Solve.} Multiply \eqref{class01-s-normal-x} by $\sum_i z_i^2$ and \eqref{class01-s-normal-z} by $\sum_i x_i z_i$, then subtract. The terms in $\hat\beta_2$ cancel:
+\[
+\sum_i z_i^2\,\sum_i x_i y_i-\sum_i x_i z_i\,\sum_i z_i y_i
+=\hat\beta_1\Bigl[\sum_i x_i^2\,\sum_i z_i^2-\bigl(\sum_i x_i z_i\bigr)^2\Bigr].
+\]
+Dividing gives $\hat\beta_1$. By symmetry we get the formula for $\hat\beta_2$ too:
+\[
+\begin{gathered}
+\hat\beta_1=\frac{\sum_i z_i^2\,\sum_i x_i y_i-\sum_i x_i z_i\,\sum_i z_i y_i}
+{\sum_i x_i^2\,\sum_i z_i^2-\bigl(\sum_i x_i z_i\bigr)^2},\\[.4em]
+\hat\beta_2=\frac{\sum_i x_i^2\,\sum_i z_i y_i-\sum_i x_i z_i\,\sum_i x_i y_i}
+{\sum_i x_i^2\,\sum_i z_i^2-\bigl(\sum_i x_i z_i\bigr)^2}.
+\end{gathered}
+\]
+Equivalently, solve \eqref{class01-s-normal-x} for $\hat\beta_1$ and substitute. The intermediate form is useful in the next exercise:
+\begin{equation}\tag{1.4}\label{class01-s-intermediate}
+\hat\beta_1=\frac{\sum_i x_i y_i-\hat\beta_2\sum_i x_i z_i}{\sum_i x_i^2}.
+\end{equation}
+
+
+\medskip\noindent\textbf{Study note (added).} The common denominator is the determinant of the two-regressor Gram matrix. The displayed fractions give the unique minimum when the sample regressor columns are linearly independent; if the determinant is zero, the normal equations do not identify a unique pair of slopes. In short: each normal equation forces the residual to be orthogonal to one regressor, and eliminating one slope lets us solve for the other.
+
+
+\Needspace{17\baselineskip}
+\subsection{Algebraic Exercise 1.2: Orthogonal regressors.}
+\noindent\textbf{Question.}
+Now consider the following model, discussed in Lecture 1:
+\begin{equation}\tag{1.2}\label{class01-q-one}
+y_i=\beta_1\cdot x_i+\varepsilon_i,
+\end{equation}
+where $y_i$ and $x_i$ have each been demeaned. Under what conditions will $\hat\beta_1$ from
+equation \ref{class01-q-one} be identical to $\hat\beta_1$ from equation \ref{class01-q-two}? (Can you explain your answer in
+terms of the discussion in our lecture about ‘orthogonality of $\hat\varepsilon_i$ and $x_i$’?)
+
+
+\medskip\noindent\textbf{Supplied class solution.}
+\par\noindent Write $\tilde\beta_1=\sum_i x_i y_i/\sum_i x_i^2$ for the SLR estimate from the one-regressor equation (handout \eqref{class01-q-one}; solution (1.5)), and $\hat\beta_1,\hat\beta_2$ for the estimates from \eqref{class01-q-two}. Rearranging \eqref{class01-s-intermediate}:
+\[
+\tilde\beta_1=\hat\beta_1+\hat\beta_2\cdot\hat\delta,\qquad
+\hat\delta\equiv\frac{\sum_i x_i z_i}{\sum_i x_i^2}.
+\]
+So $\tilde\beta_1=\hat\beta_1$ if and only if $\hat\beta_2\hat\delta=0$:
+\begin{itemize}
+\item[(a)] $\sum_i x_i z_i=0$: $x$ and $z$ are \emph{orthogonal in the sample} (zero sample covariance, since both are demeaned);
+\item[(b)] $\hat\beta_2=0$.
+\end{itemize}
+\noindent\textbf{Intuition.} In Lecture 1, the SLR slope is the value that makes the residual $\tilde\varepsilon_i=y_i-\tilde\beta_1x_i$ orthogonal to $x$: $\widehat{\operatorname{Cov}}(\tilde\varepsilon,x)=0$. With two regressors, the first-order conditions of Algebraic Exercise 1.1 ask for the same thing for each regressor: the residual must be orthogonal to both $x$ and $z$. In case (a), keep the coefficient on $x$ at $\tilde\beta_1$ and add $z$: the residual becomes $\tilde\varepsilon_i-\hat\beta_2z_i$. This is still orthogonal to $x$, because $\sum_i x_i z_i=0$. So $\hat\beta_1=\tilde\beta_1$, even if $z$ is a strong predictor of $y$. In case (b), $\hat\beta_2=0$ means that the SLR residual is already orthogonal to $z$ ($\sum_i z_i\tilde\varepsilon_i=0$): $z$ has nothing left to explain, so adding it changes nothing.
+
+
+\Needspace{22\baselineskip}
+\subsection{Discussion Exercise 1.1: Hypothesis testing.}
+\noindent\textbf{Question.}
+Suppose that two researchers are each studying the relationship between firm
+capital ($x_i$) and firm revenues ($y_i$); the researchers each start by demeaning both
+variables. The following table shows their regression results:
+
+\smallskip\noindent\makebox[\linewidth][c]{%
+\small\begin{tabular}{lcc}
+\hline\hline
+ & (1) & (2)\\
+ & Researcher A & Researcher B\\
+\hline
+Log(Total Business Assets): Demeaned & 0.210 & 0.290\\
+ & $(0.020)^{***}$ & $(0.090)^{***}$\\
+\hline
+Observations & 650 & 65\\
+\hline\hline
+\multicolumn{3}{l}{Standard errors in parentheses}\\
+\multicolumn{3}{l}{$^{*}\ p<0.05$, $^{**}\ p<0.01$, $^{***}\ p<0.001$}
+\end{tabular}}\par\smallskip
+% The following paragraph continues the same question on handout p. 4.
+Can you sketch a coefficient plot that shows the two researchers’ results? (Pen and
+paper is fine...!) How would you summarise the two results for a policymaker?
+(Why do you think the results differ?)
+
+
+\medskip\noindent\textbf{Supplied class solution.}
+\par\noindent\textbf{95\% confidence intervals.} From Lecture 1, in large samples $\hat\beta$ is approximately $\mathcal N(\beta,\sigma_\beta^2)$; the standard error in the table is our estimate of $\sigma_\beta$. For a standard normal, 95\% of the probability lies between $-1.96$ and $1.96$, so the 95\% CI is
+\[
+\hat\beta\pm1.96\times SE.
+\]
+\[
+\begin{aligned}
+\text{A}:\quad &0.210\pm1.96\times0.020=[0.171,\ 0.249],\\
+\text{B}:\quad &0.290\pm1.96\times0.090=[0.114,\ 0.466].
+\end{aligned}
+\]
+\Needspace{15\baselineskip}
+\noindent\textbf{Coefficient plot.} One row per researcher: a dot at $\hat\beta$, whiskers for the CI, and a dashed line at zero, as in Lecture 1, to see whether each CI includes zero.
+
+\nopagebreak\smallskip\noindent\makebox[\linewidth][c]{\includegraphics[width=.70\linewidth,height=.24\textheight,keepaspectratio]{figures/95db89a4784fdef0a2d275ae3b1fa3350ff66fb2bf2eb482fb84ea1659cea7b7.pdf}}\par
+
+\noindent\textbf{Are they significant?} Both CIs exclude zero, so we reject $H_0:\beta=0$ at the 5\% level for both researchers.
+
+\noindent\textbf{For a policymaker.} Both studies find a positive, significant association. As in Lecture 1, both variables are in logs, so 10\% more assets goes with about 2\% more revenue in A and about 3\% in B. The two results do not contradict each other: A’s estimate lies inside B’s CI. A is much more precise, and the evidence points to a coefficient of about 0.2.
+
+\noindent\textbf{Why might they differ?} Two reasons. First, \emph{sampling variation}. A and B use different random samples, so their estimates differ by chance even if the true $\beta$ is the same. The two estimates differ by only 0.08, less than one standard error of B’s estimate (0.09). Random sampling often produces gaps this large, so chance alone can explain it. B’s estimate is also more affected by sampling variation: its SE is 4.5 times A’s. From Lecture 1, $\sigma_\beta=\sqrt{\operatorname{Var}(\varepsilon)/(N\cdot\operatorname{Var}(x))}$. Having 10 times fewer observations would only make B’s SE $\sqrt{10}\approx3.2$ times A’s, not 4.5. So B’s data must also be noisier (larger $\operatorname{Var}(\varepsilon)$) or have less variation in capital (smaller $\operatorname{Var}(x)$). Second, \emph{different contexts}. The true $\beta$ may differ, for example if the two studies look at firms in different sectors, countries or years.
+
+
+
+\medskip\noindent\textbf{Inference checks (added).}
+\begin{itemize}
+\item B’s reported ratio is $0.290/0.090\approx3.22$, giving a two-sided normal $p\approx0.00127$. This does not meet the printed $p<0.001$ threshold for three stars under that test. Both estimates are still significant at 5\%.
+\item A point estimate falling inside the other study’s interval is not a test of equal slopes. For independent estimates, the difference has estimated SE $\sqrt{0.020^2+0.090^2}\approx0.092$, so the normal test statistic is about $0.87$ ($p\approx0.39$); with dependent estimates the covariance of the estimates is also needed.
+\item The $\sqrt{10}$ comparison holds other variance inputs fixed in the homoskedastic model. The observed SE ratio alone cannot establish why precision differs; estimated variances, sampling design and SE methods can also matter. The results describe an association, not a causal effect.
+\end{itemize}
+
+\Needspace{17\baselineskip}
+\subsection{Discussion Exercise 1.2: Bias and inconsistency.}
+\noindent\textbf{Question.}
+Suppose a researcher invents a new approach to Simple Linear Regression. She says,
+\emph{“For any dataset with a single outcome and a single explanatory variable, I will randomly
+choose 10 observations, and use those observations to run a Simple Linear Regression. (I will
+ignore all of the other observations.)”} Is her new estimator unbiased? Is it consistent?
+
+
+\medskip\noindent\textbf{Supplied class solution.}
+\par\noindent Let $S\subset\{1,\ldots,N\}$ denote the indices of the 10 randomly chosen observations. Her estimator is
+\[
+\hat\beta_S=\frac{\sum_{i\in S}x_i y_i}{\sum_{i\in S}x_i^2}.
+\]
+\noindent\textbf{Unbiased: yes.} Her estimator is Simple Linear Regression on 10 observations. Because they are chosen at random, they are still i.i.d. and the Least Squares Assumptions of Lecture 1 still hold. So, as stated in Lecture 1, $\mathbb E(\hat\beta_S)=\beta$.
+
+\noindent\textbf{Consistent: no.} Consistency means that the estimator gets closer and closer to $\beta$ as $N$ grows, $\operatorname{plim}\hat\beta=\beta$. Her estimator always uses only 10 observations, so more data does not help: $\hat\beta_S$ is just as noisy with $N=100$ as with $N=1{,}000{,}000$, and its variance stays at about $\operatorname{Var}(\varepsilon)/(10\cdot\operatorname{Var}(x))$. So $\hat\beta_S$ does not converge in probability to $\beta$. With all $N$ observations, instead, $\operatorname{Var}(\hat\beta)=\operatorname{Var}(\varepsilon)/(N\cdot\operatorname{Var}(x))$ goes to zero.
+
+
+\medskip\noindent\textbf{Assumptions and variance (added).} The displayed estimator assumes a correctly specified through-origin model (or variables centred at their population means); if an intercept is unknown, fit it or demean within the selected sample. Random selection must be independent of the i.i.d. observations, with a nonzero slope denominator and conditional mean-zero errors for unbiasedness (and a well-defined mean). For the displayed through-origin estimator with conditionally uncorrelated, homoskedastic errors, the exact conditional variance is $\sigma_\varepsilon^2/\sum_{i\in S}x_i^2$, where $\sigma_\varepsilon^2$ is the common error variance. The supplied variance expressions use population-scale approximations, not exact finite-sample unconditional variances. With 10 i.i.d. observations the sampling distribution is unchanged as $N$ grows, so it cannot converge in probability to $\beta$ unless already degenerate at $\beta$.
+
+\Needspace{8\baselineskip}
+\clearpage
+\subsection{Supplied R script}
+\noindent\verb|class01_code.R| accompanies the class solutions. It includes the setup, both coding exercises, the confidence intervals and coefficient plot, and the commands used to export numbers for the solutions PDF.
+
+
+\begin{Verbatim}[breaklines,fontsize=\small]
+# =====================================================================
+# 
+# Econometrics I -- Class 1: Simple Linear Regression
+# R code for the class exercises
+#
+# Lines like "# [name]" mark the code shown in the solutions PDF:
+# they are just comments, you can ignore them.
+#
+# =====================================================================
+
+library(ggplot2)
+dir.create("output", showWarnings = FALSE)   # folder for the figures
+
+
+# =====================================================================
+# 
+# CODING EXERCISES
+#
+# =====================================================================
+
+# [ex11load]
+# Load the data. Change the path to the folder where you saved the file
+# (or in RStudio: Session > Set Working Directory > Choose Directory...)
+
+load("../data/PakistanMicrofinance.RData")
+
+# The file contains a data frame called PakistanTeachingData
+
+y <- PakistanTeachingData$LogBusinessRevenue_MeanZero
+x <- PakistanTeachingData$LogBusinessAssets_MeanZero
+N <- length(y)
+# [ex11loadend]
+
+
+# ---------------------------------------------------------------------
+#
+# Coding Exercise 1.1: Simple Linear Regression
+#
+# ---------------------------------------------------------------------
+
+# [ex11lm]
+# The variables are demeaned, so there is no intercept: "- 1" removes it
+
+model <- lm(LogBusinessRevenue_MeanZero ~ LogBusinessAssets_MeanZero - 1,
+            data = PakistanTeachingData)
+summary(model)
+# [ex11lmend]
+
+
+# [ex11formula]
+# Formula from the lecture: beta_hat = sum(x*y) / sum(x^2)
+
+beta_hat <- sum(x * y) / sum(x^2)
+beta_hat          # same as the estimate from lm()
+# [ex11formulaend]
+
+
+# ---------------------------------------------------------------------
+#
+# Coding Exercise 1.2: Scatterplot with the regression line
+#
+# ---------------------------------------------------------------------
+
+# [ex12]
+ggplot(PakistanTeachingData,
+       aes(x = LogBusinessAssets_MeanZero, y = LogBusinessRevenue_MeanZero)) +
+  geom_point(colour = "dodgerblue") +
+  geom_smooth(method = "lm", formula = y ~ x - 1, se = FALSE,
+              colour = "deeppink3") +
+  labs(x = "Log(Total Business Assets): Demeaned",
+       y = "Log(Monthly Business Revenue): Demeaned") +
+  theme_classic()
+
+# Save the figure
+
+ggsave("output/class01_scatter.pdf", width = 5.5, height = 4)
+# [ex12end]
+
+
+# =====================================================================
+#
+# DISCUSSION EXERCISES
+#
+# =====================================================================
+
+# ---------------------------------------------------------------------
+#
+# Discussion Exercise 1.1: Two researchers
+#
+# ---------------------------------------------------------------------
+
+# [d11]
+beta <- c(A = 0.210, B = 0.290)
+se   <- c(A = 0.020, B = 0.090)
+
+# 95% confidence intervals: beta +/- 1.96 x SE
+
+lower <- beta - 1.96 * se
+upper <- beta + 1.96 * se
+cbind(beta, lower, upper)
+# [d11end]
+
+
+# Coefficient plot
+
+coefs <- data.frame(researcher = c("Researcher A\n(N = 650)",
+                                   "Researcher B\n(N = 65)"),
+                    beta = beta, lower = lower, upper = upper)
+
+ggplot(coefs, aes(x = beta, y = researcher)) +
+  geom_vline(xintercept = 0, linetype = "dashed") +
+  geom_errorbar(aes(xmin = lower, xmax = upper), width = 0.15,
+                colour = "dodgerblue") +
+  geom_point(colour = "dodgerblue", size = 3) +
+  labs(x = "Coefficient on Log(Total Business Assets) and 95% CI",
+       y = NULL) +
+  theme_classic(base_size = 13)
+
+ggsave("output/class01_coefplot.pdf", width = 6, height = 3.5)
+
+
+# =====================================================================
+#
+# Numbers for the solutions PDF (students can ignore this part)
+#
+# =====================================================================
+
+macro <- function(name, value) sprintf("\\newcommand{\\%s}{%s}", name, value)
+
+writeLines(c(
+  macro("SLRN",    N),
+  macro("SLRBeta", sprintf("%.4f", beta_hat)),
+  macro("SLRSe",   sprintf("%.4f", summary(model)$coefficients[1, 2])),
+  macro("CIAlow",  sprintf("%.3f", lower["A"])),
+  macro("CIAupp",  sprintf("%.3f", upper["A"])),
+  macro("CIBlow",  sprintf("%.3f", lower["B"])),
+  macro("CIBupp",  sprintf("%.3f", upper["B"]))
+), "output/class01_numbers.tex")
+\end{Verbatim}
+\clearpage
+\end{document}

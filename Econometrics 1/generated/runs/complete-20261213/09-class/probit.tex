@@ -1,0 +1,34 @@
+\subsubsection*{Supplied class solution: from latent utility to the likelihood}
+\begin{itemize}
+\item \textbf{Decision rule.} Set $\eta_i=\beta_0+\beta_1x_i$. Conditional on $x_i$, let $\varepsilon_i\sim N(0,1)$, with density $\phi(t)=e^{-t^2/2}/\sqrt{2\pi}$ and cumulative distribution function $\Phi(t)=\int_{-\infty}^t\phi(u)\,du$. Accepting means $y_i=1$ if and only if $U_i^a>U_i^r$. Ties have probability zero.
+\item \textbf{Acceptance and refusal.} Rearrange the threshold and use symmetry of the standard Normal:
+\[
+\begin{aligned}
+p_i=\Pr(y_i=1\mid x_i;\beta_0,\beta_1)
+ &=\Pr(\varepsilon_i>-\eta_i\mid x_i)\\
+ &=\Pr(-\varepsilon_i<\eta_i\mid x_i)=1-\Phi(-\eta_i)=\Phi(\eta_i),\\
+\Pr(y_i=0\mid x_i;\beta_0,\beta_1)&=1-\Phi(\eta_i)=\Phi(-\eta_i).
+\end{aligned}
+\]
+\item \textbf{One observation.} The exponents select the probability of the outcome that actually occurred:
+\[
+L_i(\beta_0,\beta_1;y_i\mid x_i)=\Phi(\eta_i)^{y_i}\,[1-\Phi(\eta_i)]^{1-y_i},\qquad y_i\in\{0,1\}.
+\]
+\item \textbf{Independent observations conditional on the regressors.} Let $\mathbf x=(x_1,\ldots,x_N)$ and $\mathbf y=(y_1,\ldots,y_N)$. Multiply the contributions, then take logs:
+\[
+L(\beta_0,\beta_1;\mathbf y\mid\mathbf x)=
+\prod_{i=1}^{N}\Phi(\beta_0+\beta_1x_i)^{y_i}
+[1-\Phi(\beta_0+\beta_1x_i)]^{1-y_i}.
+\]
+\[
+\begin{aligned}
+\ell(\beta_0,\beta_1;\mathbf y\mid\mathbf x)
+&=\sum_{i=1}^{N}\big\{y_i\ln\Phi(\beta_0+\beta_1x_i)\\[-2pt]
+&\hspace{42pt}+(1-y_i)\ln[1-\Phi(\beta_0+\beta_1x_i)]\big\}.
+\end{aligned}
+\]
+\end{itemize}
+\sourcecite{source/tutorials/Class 9/class09_solutions.pdf}{p. 5, Algebraic 9.2, conditional probabilities and likelihood}
+\textbf{In words.} We observe which side of the utility threshold a student falls on, not the value of the shock. That is why the CDF $\Phi$, not the density $\phi$, supplies the probability. The Bernoulli likelihood is unchanged from logit apart from replacing $\Lambda$ by $\Phi$.
+
+\smallskip\textbf{Further check.} At $\eta_i=0$ either outcome contributes $\ln(1/2)$ to the log-likelihood. The marginal effect of a continuous $x_i$ is $\beta_1\phi(\eta_i)$, not $\beta_1$. A finite maximum, when it exists, is found by maximising $\ell$ over $(\beta_0,\beta_1)\in\mathbb R^2$.

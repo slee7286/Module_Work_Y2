@@ -1,0 +1,32 @@
+\subsubsection*{Suggested answer 5 · Explaining the change in the bonus coefficient}
+Let $y_{it}$ be demeaned log profit, $x_{it}$ demeaned log expected bonus and $D_t$ the follow-up indicator. Two waves on each of 100 firms give 200 firm--wave observations. Demeaning over the sample does not remove each firm's own mean.
+
+\medskip\textbf{(a) Pooled OLS.} The first fitted equation is
+\[\hat y_{it}=0.0624+0.4533x_{it}-0.1320D_t.\]
+\begin{itemize}
+\item At a fixed wave, 1\% higher expected bonuses are associated with about $0.4533\%$ higher profits. The coefficient is an elasticity, not a percentage point change.
+\item At fixed bonuses, predicted log profit in the follow-up is lower by $0.132$ log points. This is about $13.2\%$ lower, or $100(e^{-0.132}-1)=-12.37\%$ on the exponentiated scale. The time estimate is not significant at 5\% ($p=0.163$).
+\end{itemize}
+\textbf{(b) Firm fixed effects.} Regression 2 allows each firm its own intercept $\alpha_i$. Subtract each firm's time mean from $y_{it}=\alpha_i+\beta x_{it}+\delta D_t+u_{it}$:
+\[
+y_{it}-\bar y_i=\beta(x_{it}-\bar x_i)+\delta(D_t-\tfrac12)+(u_{it}-\bar u_i).
+\]
+The time-invariant intercept disappears. With two observations per firm this captures the same slope as regressing profit changes on bonus changes and a constant.
+
+\medskip\textbf{(c) Economic interpretation.} The pooled slope is positive and precisely estimated. The within slope is $-0.0519$ ($\mathrm{SE}=0.1098$, $p=0.637$). Better management or a stronger client base could persistently raise both profits and bonuses. Comparing each firm to itself removes such fixed differences. The estimated wave effect is now $-0.0775$ ($p=0.330$).
+
+\smallskip\textbf{Causal qualification.} The within estimate is consistent with zero, not proof of zero. Time-varying demand shocks and anticipated profitability can still influence both pay and profits.
+
+\medskip\textbf{(d) Mundlak regression.} Regression 3 adds the firm-specific mean $\bar x_i=(x_{i1}+x_{i2})/2$. Rewrite its bonus terms as
+\[
+\beta x_{it}+\gamma\bar x_i=\beta(x_{it}-\bar x_i)+(\beta+\gamma)\bar x_i.
+\]
+Within-firm deviations sum to zero within each firm. They are orthogonal to firm-level means, and the centred time dummy is also orthogonal to these means in this balanced panel. By Frisch--Waugh--Lovell, partialling out the intercept and $\bar x_i$ leaves the within regressors. Firm-level components of $y$ cannot affect their slopes. Hence the same $-0.0519$ and $-0.0775$ as in regression 2; the standard error calculations need not coincide.
+
+\medskip\textbf{(e) Test the restriction, not the two separate significance levels.} Test $H_0:\gamma=0$ against $H_1:\gamma\ne0$ in regression 3. The reported test gives
+\[
+t=\frac{0.6792}{0.1454}\simeq4.671,\qquad p=5.55\times10^{-6}.
+\]
+Reject the pooled restriction. The mean bonus adds explanatory power, favouring a specification that accounts for firm heterogeneity.
+\sourcecite{source/exams/ExamplExam2026_SuggestedAnswers.pdf}{p. 8, Q5(a)--(e)}
+\medskip\textbf{Further check.} The between slope is $-0.0519+0.6792=0.6273$. The coefficient $0.6792$ is the between-minus-within gap, not the pooled-minus-within gap of $0.5052$. With correlated disturbances within firms, use firm-clustered inference; the printed standard errors alone cannot reconstruct that test.

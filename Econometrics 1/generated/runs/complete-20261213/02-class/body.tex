@@ -1,0 +1,364 @@
+% Class 2: Ordinary Least Squares I. Native reconstruction.
+\Needspace{9\baselineskip}
+\subsection{Algebraic Exercise 2.1: Exploring alternative specifications.}
+\textbf{Question.} Which of the following models can be estimated -- either directly, or with algebraic transformation -- using Ordinary Least Squares?
+\begin{align}
+y_i&=\beta_0+\varepsilon_i \tag{2.1}\\
+y_i&=\beta_0+\beta_1\cdot x_i+\beta_1\cdot z_i+\varepsilon_i \tag{2.2}\\
+y_i&=\beta_0+\beta_1\cdot x_i+\beta_1^2\cdot z_i+\varepsilon_i \tag{2.3}\\
+y_i&=\beta_0+\beta_1\cdot x_i+\beta_2\cdot z_i+\varepsilon_i \tag{2.4}\\
+y_i&=\beta_0+\beta_1\cdot x_i+\beta_2\cdot x_i^2+\varepsilon_i \tag{2.5}\\
+y_i&=\gamma_i\cdot x_i^\alpha\cdot z_i^\beta \tag{2.6}\\
+y_i&=\begin{cases}\beta_0+\beta_1\cdot x_i+\varepsilon_i &\text{if }z_i=0\\\gamma_0+\gamma_1\cdot x_i+\varepsilon_i &\text{if }z_i=1\end{cases} \tag{2.7}
+\end{align}
+\sourcecite{source/tutorials/Econometrics 1 Tutorial Questions.pdf}{p. 5}
+
+\textbf{Supplied class solution.} OLS requires linearity in the parameters: $y_i=\sum_k\beta_k X_{ki}+\varepsilon_i$. Regressors may be nonlinear functions of the data.
+\begin{itemize}
+\item[(2.1)] Yes: regress on the constant alone; $\hat\beta_0=\bar y$.
+\item[(2.2)] Yes: set $w_i=x_i+z_i$, then regress $y_i=\beta_0+\beta_1w_i+\varepsilon_i$ on the constant and $w_i$.
+\item[(2.3)] No: $\beta_1^2$ makes the model nonlinear in $\beta_1$. Estimating two unrestricted slopes by OLS would not impose the squared-coefficient restriction.
+\item[(2.4)] Yes: regress on the constant, $x_i$ and $z_i$.
+\item[(2.5)] Yes: the quadratic term is nonlinear in $x_i$, not in $\beta_2$. Use $1,x_i,x_i^2$ as regressors.
+\item[(2.6)] Yes for $y_i,x_i,z_i>0$: $\ln y_i=\ln\gamma_i+\alpha\ln x_i+\beta\ln z_i$. Write $\gamma_i=\exp(\delta+\varepsilon_i)$, so $\ln y_i=\delta+\alpha\ln x_i+\beta\ln z_i+\varepsilon_i$.
+\item[(2.7)] Yes: use a dummy and an interaction:
+\[
+\begin{aligned}
+y_i&=[\beta_0+(\gamma_0-\beta_0)z_i]+[\beta_1+(\gamma_1-\beta_1)z_i]x_i+\varepsilon_i\\
+&=\beta_0+(\gamma_0-\beta_0)z_i+\beta_1x_i+(\gamma_1-\beta_1)z_ix_i+\varepsilon_i.
+\end{aligned}
+\]
+The $z_i=0$ intercept and slope are $\beta_0,\beta_1$; at $z_i=1$ they are $\gamma_0,\gamma_1$. The coefficients on $z_i$ and $z_ix_i$ measure the respective differences.
+\end{itemize}
+\sourcecite{source/tutorials/2026-10-23_02/class02_solutions.pdf}{pp. 1--2}
+
+\Needspace{10\baselineskip}
+\subsection{Algebraic Exercise 2.2: Dummy variables.}
+\textbf{Question.} Suppose that a researcher has a sample from an opinion poll for an upcoming election. Suppose that everyone in the sample intends to vote either for Mickey Mouse or Donald Duck. Suppose that the researcher records this using the dummy variable $y_i$, such that $y_i=1$ if the voter intends to vote for Mickey and $y_i=0$ if the voter intends to vote for Donald.
+
+The researcher also has a dummy variable showing, for each respondent, whether the respondent has completed an undergraduate degree ($x_i=1$) or not ($x_i=0$). She defines a dummy variable $z_i\equiv 1-x_i$.
+
+Now suppose that the researcher runs the following regression:
+\begin{equation}y_i=\beta_1\cdot x_i+\beta_2\cdot z_i+\varepsilon_i\tag{2.8}\end{equation}
+Show algebraically that $\hat\beta_1$ will be the proportion of the degree-educated respondents who plan to vote for Mickey Mouse. (Hint: You may wish to use your result from Algebraic Exercise 1.1.)
+
+Now suppose instead that the researcher tries to run the following regressions:
+\begin{align}
+y_i&=\beta_0+\beta_1\cdot x_i+\beta_2\cdot z_i+\varepsilon_i;\tag{2.9}\\
+y_i&=\beta_0+\beta_1\cdot x_i+\varepsilon_i;\tag{2.10}\\
+y_i&=\beta_0+\beta_2\cdot z_i+\varepsilon_i.\tag{2.11}
+\end{align}
+Which of these regressions -- if any -- will run successfully in standard software (e.g. R)? For those that will run, explain how the coefficients should be interpreted.
+\sourcecite{source/tutorials/Econometrics 1 Tutorial Questions.pdf}{pp. 5--6}
+
+\textbf{Supplied class solution.}
+\begin{itemize}
+\item In (2.8) each group has its own constant, so
+\[
+S(\hat\beta_1,\hat\beta_2)=\sum_{i:x_i=1}(y_i-\hat\beta_1)^2+\sum_{i:x_i=0}(y_i-\hat\beta_2)^2.
+\]
+With $N_1$ graduates, the first-order condition is
+\[
+\frac{\partial S}{\partial\hat\beta_1}=-2\sum_{i:x_i=1}(y_i-\hat\beta_1)=0
+\quad\Longrightarrow\quad \hat\beta_1=\frac{1}{N_1}\sum_{i:x_i=1}y_i\equiv p_1.
+\]
+The sum counts Mickey voters among graduates. Similarly $\hat\beta_2\equiv p_0$ is the share among non-graduates (assuming both groups are present).
+\item (2.9) cannot identify every coefficient: $x_i+z_i=1$ gives perfect collinearity, the dummy variable trap. R can return the fit but drops the redundant $z_i$ coefficient and reports \texttt{NA} in this ordering.
+\item (2.10) runs. Substituting $z_i=1-x_i$ in (2.8) gives $y_i=\beta_2+(\beta_1-\beta_2)x_i+\varepsilon_i$. The new intercept is $p_0$; the new slope is $p_1-p_0$.
+\item (2.11) runs. Substituting $x_i=1-z_i$ gives $y_i=\beta_1+(\beta_2-\beta_1)z_i+\varepsilon_i$. The new intercept is $p_1$; the new slope is $p_0-p_1$.
+\end{itemize}
+\sourcecite{source/tutorials/2026-10-23_02/class02_solutions.pdf}{pp. 2--3}
+
+\Needspace{20\baselineskip}
+\subsection{Coding Exercise 2.1: 2D scatterplot with dummy variable.}
+\textbf{Question.} Working again with the dataset \texttt{PakistanMicrofinance.RData} -- and including in your analysis the dummy variable \texttt{BaselineTransportSector} -- use \texttt{ggplot2} to produce a similar figure to this figure from Lecture 2:
+\par\nopagebreak\noindent\makebox[\linewidth][c]{\includegraphics[width=.74\linewidth,height=.24\textheight,keepaspectratio]{tutorial-figures/question-transport.pdf}}\par
+\sourcecite{source/tutorials/Econometrics 1 Tutorial Questions.pdf}{p. 6}
+
+\Needspace{7\baselineskip}
+\textbf{Supplied class solution.}\par\nopagebreak
+\begin{Verbatim}[breaklines,fontsize=\footnotesize]
+# Load the data. Change the path to the folder where you saved the file
+load("../data/PakistanMicrofinance.RData")
+\end{Verbatim}
+The restricted model is $y_i=\alpha_0+\beta_0D_i+\alpha_1x_i+\varepsilon_i$, with transport indicator $D_i$ and no interaction. The red ($D_i=0$) and blue ($D_i=1$) lines have intercepts $\alpha_0$ and $\alpha_0+\beta_0$ and share slope $\alpha_1$.
+\begin{Verbatim}[breaklines,fontsize=\footnotesize]
+# Same slope for all firms, different intercept for the transport sector
+model_dummy <- lm(LogBusinessRevenue_MeanZero ~ LogBusinessAssets_MeanZero +
+                    BaselineTransportSector,
+                  data = PakistanTeachingData)
+summary(model_dummy)
+\end{Verbatim}
+$\hat\alpha_1=0.212$ (SE $0.020$) and $\hat\beta_0=0.212$ (SE $0.086$): at the same assets, fitted log revenue is $0.212$ higher for transportation. Use \texttt{geom\_abline} with coefficients from \texttt{coef(model\_dummy)}.
+\begin{Verbatim}[breaklines,fontsize=\footnotesize]
+# The two regression lines: same slope, different intercepts
+# b[1] = intercept, b[2] = slope on assets, b[3] = transport dummy
+b <- as.numeric(coef(model_dummy))
+lines_df <- data.frame(sector    = c("Transportation", "Not transportation"),
+                       intercept = c(b[1] + b[3], b[1]),
+                       slope     = b[2])
+
+transport     <- subset(PakistanTeachingData, BaselineTransportSector == 1)
+not_transport <- subset(PakistanTeachingData, BaselineTransportSector == 0)
+
+ggplot(PakistanTeachingData,
+       aes(x = LogBusinessAssets_MeanZero, y = LogBusinessRevenue_MeanZero)) +
+  geom_point(data = not_transport, shape = 4, size = 1, colour = "grey60") +
+  geom_point(data = transport, colour = "black") +
+  geom_abline(data = lines_df,
+              aes(intercept = intercept, slope = slope, colour = sector),
+              linewidth = 0.8, key_glyph = "path") +
+  scale_colour_manual(values = c("Transportation" = "blue",
+                                 "Not transportation" = "red"),
+                      breaks = c("Transportation", "Not transportation")) +
+  labs(x = "Log(Total Business Assets): Demeaned",
+       y = "Log(Monthly Business Revenue): Demeaned",
+       colour = "Predicted revenues:") +
+  theme_classic() +
+  theme(legend.position = "bottom")
+
+ggsave("output/class02_dummy.pdf", width = 6, height = 4.2)
+\end{Verbatim}
+\noindent\makebox[\linewidth][c]{\includegraphics[width=.74\linewidth,height=.28\textheight,keepaspectratio]{tutorial-figures/solution-transport.pdf}}\par
+\sourcecite{source/tutorials/2026-10-23_02/class02_solutions.pdf}{pp. 4--5}\par
+\sourcecite{source/tutorials/2026-10-23_02/class02_code.R}{lines 24--25, 36--40, 44--70}
+
+\Needspace{10\baselineskip}
+\subsection{Coding Exercise 2.2: 3D scatterplot and surface.}
+{\raggedright \textbf{Question.} Working again with the same dataset, use the package \texttt{plot3D} to produce a figure where (i) the x-axis is ‘\texttt{LogBusinessAssets\_\allowbreak MeanZero}’, (ii) the y-axis is ‘\texttt{BaselineManagementQuality}’ and (iii) the z-axis is ‘\texttt{LogBusinessRevenue\_\allowbreak MeanZero}’. Regress ‘\texttt{LogBusinessRevenue\_\allowbreak MeanZero}’ on the other two variables, and show how the predicted values from the regression can be visualised as a plane in the 3D space.\par}
+\sourcecite{source/tutorials/Econometrics 1 Tutorial Questions.pdf}{p. 7}
+
+\textbf{Supplied class solution.} With assets $x_i$ and management quality $m_i$, fit $y_i=\beta_0+\beta_1x_i+\beta_2m_i+\varepsilon_i$.
+\begin{Verbatim}[breaklines,fontsize=\footnotesize]
+model_3D <- lm(LogBusinessRevenue_MeanZero ~ LogBusinessAssets_MeanZero +
+                 BaselineManagementQuality,
+               data = PakistanTeachingData)
+summary(model_3D)
+\end{Verbatim}
+$\hat\beta_1=0.208$ (SE $0.020$) and $\hat\beta_2=0.078$ (SE $0.028$). In place of the Class 1 line $\hat y_i=\hat\beta x_i$, $\hat y_i=\hat\beta_0+\hat\beta_1x_i+\hat\beta_2m_i$ is a plane with these slopes in the two directions. Predict on a grid, draw the scatter and add the surface:
+\begin{Verbatim}[breaklines,fontsize=\footnotesize]
+# Short names for the three variables
+assets     <- PakistanTeachingData$LogBusinessAssets_MeanZero
+management <- PakistanTeachingData$BaselineManagementQuality
+revenue    <- PakistanTeachingData$LogBusinessRevenue_MeanZero
+
+# A 10 x 10 grid of (assets, management) values
+grid <- mesh(seq(min(assets), max(assets), length.out = 10),
+             seq(min(management), max(management), length.out = 10))
+
+# Predicted revenue at each point of the grid: this is the regression plane
+b     <- coef(model_3D)
+plane <- b[1] + b[2] * grid$x + b[3] * grid$y
+\end{Verbatim}
+\begin{Verbatim}[breaklines,fontsize=\footnotesize]
+# Step 1: the data points
+scatter3D(assets, management, revenue,
+          colvar = NULL, col = "dodgerblue", pch = 19, cex = 0.5,
+          theta = 40, phi = 15, bty = "g", ticktype = "detailed",
+          xlab = "Log assets", ylab = "Management quality",
+          zlab = "Log revenue")
+
+# Step 2: add the regression plane
+surf3D(grid$x, grid$y, plane, add = TRUE,
+       colvar = NULL, col = "deeppink3", alpha = 0.3, border = "deeppink3")
+
+# Step 3: save the figure as a PDF
+pdf("output/class02_3d.pdf", width = 7, height = 6)   # open an empty PDF file
+plotdev()                                             # redraw the 3D figure in it
+dev.off()                                             # close the file and save it
+\end{Verbatim}
+\noindent\makebox[\linewidth][c]{\includegraphics[width=.65\linewidth,height=.29\textheight,keepaspectratio]{tutorial-figures/solution-plane.pdf}}\par
+OLS minimises the sum of squared \emph{vertical} distances from the points to the plane.
+\sourcecite{source/tutorials/2026-10-23_02/class02_solutions.pdf}{pp. 5--7}\par
+\sourcecite{source/tutorials/2026-10-23_02/class02_code.R}{lines 81--84, 88--99, 103--117}
+
+\Needspace{11\baselineskip}
+\subsection{Discussion Exercise 2.1: Endogeneity.}
+\textbf{Question.} Consider again the model discussed in Lecture 1 (equation 1.2 above). Suppose that a researcher uses this equation to regress log revenues ($y_i$) on log capital ($x_i$), as discussed in Lecture 1. Explain why the researcher should not give a causal interpretation to the estimate $\hat\beta_1$. In doing so, give some examples of omitted variable bias in this context; for each example, draw a Directed Acyclic Graphc (‘DAG’), and discuss. (In the lecture, we discussed ‘management quality’ as a possible omitted variable; can you think of others?)
+\sourcecite{source/tutorials/Econometrics 1 Tutorial Questions.pdf}{p. 7}
+
+\textbf{Supplied class solution.} A causal interpretation requires credible exogeneity: the least-squares condition $E(\varepsilon_i\mid x_i)=0$ fails if an omitted cause of revenue also drives capital. In the setup $x_i=\alpha_1z_i+\mu_i$, $y_i=\beta_1x_i+\beta_2z_i+\varepsilon_i$, assuming the remaining error is orthogonal to $x_i$, the regression on $x_i$ alone gives
+\[
+\operatorname{plim}\hat\beta_1=\beta_1+\underbrace{\beta_2\frac{\operatorname{Cov}(x,z)}{\operatorname{Var}(x)}}_{\text{omitted-variable bias}}.
+\]
+The bias is zero when either factor in its numerator is zero; its sign is the product of their signs.
+\[
+\begin{array}{lll}
+\text{Management quality}&\xrightarrow{+}\text{Capital}&\xrightarrow{\beta_1}\text{Revenue}\\[-.2em]
+\text{Management quality}&\multicolumn{2}{l}{\xrightarrow{\hspace{3em}+\hspace{3em}}\text{Revenue}}\\[.4em]
+\text{Worker skill}&\xrightarrow{+}\text{Capital}&\xrightarrow{\beta_1}\text{Revenue}\\[-.2em]
+\text{Worker skill}&\multicolumn{2}{l}{\xrightarrow{\hspace{3em}+\hspace{3em}}\text{Revenue}}\\[.4em]
+\text{Local demand}&\xrightarrow{+}\text{Capital}&\xrightarrow{\beta_1}\text{Revenue}\\[-.2em]
+\text{Local demand}&\multicolumn{2}{l}{\xrightarrow{\hspace{3em}+\hspace{3em}}\text{Revenue}}
+\end{array}
+\]
+\begin{itemize}
+\item Better managers accumulate more capital and earn more revenue: upward bias.
+\item Skilled workers raise productivity and may induce purchases of more or better equipment: upward bias.
+\item A busy location raises sales and creates a reason to invest: upward bias.
+\end{itemize}
+Management quality is observed and can be included as in Coding Exercise 2.2, but worker skill and local demand are not; controlling for management alone does not identify a causal capital effect.
+\sourcecite{source/tutorials/2026-10-23_02/class02_solutions.pdf}{pp. 8--9}
+
+\Needspace{11\baselineskip}
+\subsection{Discussion Exercise 2.2: Controls.}
+\textbf{Question.} Suppose that a researcher is interested in studying the gender pay gap. To do this, the researcher obtains a sample of employed people in the United Kingdom. The researcher regresses the log of earnings ($y_i$) on education ($x_i$), a dummy for gender ($z_i$), and an interaction ($x_i\cdot z_i$). The researcher also includes a dummy variable for occupation type -- specifically, for whether the job is ‘white collar’ ($d_i=1$) or ‘blue collar’ ($d_i=0$). Should $d_i$ be viewed as a ‘bad control’, or not? Use a DAG to explain.
+\sourcecite{source/tutorials/Econometrics 1 Tutorial Questions.pdf}{p. 7}
+
+\textbf{Supplied class solution.} In $y_i=\beta_0+\beta_1x_i+\beta_2z_i+\beta_3x_iz_i+\beta_4d_i+\varepsilon_i$, the conditional gap comparing $z_i=1$ with $z_i=0$ is $\beta_2+\beta_3x_i$, so it can vary by education.
+\[
+\begin{array}{lll}
+\text{Gender }z&\longrightarrow\text{Occupation }d&\longrightarrow\text{Earnings }y\\
+\text{Education }x&\longrightarrow\text{Occupation }d&\\
+\text{Gender }z&\multicolumn{2}{l}{\xrightarrow{\hspace{2em}\text{direct}\hspace{2em}}\text{Earnings }y}
+\end{array}
+\]
+Occupation can mediate effects of gender (through hiring discrimination or social norms) and of education on pay. Conditioning on occupation blocks the path $z\to d\to y$; at fixed education the fitted gap compares workers of the same occupation type. If exclusion from white-collar jobs contributes to the gap, that component is lost. Occupation is therefore a bad control for the \emph{total} gap; omit it for that target. A causal direct-effect interpretation of the conditional contrast still requires identification assumptions, not merely including the mediator.
+\sourcecite{source/tutorials/2026-10-23_02/class02_solutions.pdf}{pp. 9--10}
+
+\clearpage\subsection{Supplied R script}
+\noindent\verb|class02_code.R|, reproduced in full.
+\sourcecite{source/tutorials/2026-10-23_02/class02_code.R}{lines 1--140}
+\begin{Verbatim}[breaklines,fontsize=\footnotesize]
+# =====================================================================
+#
+# Econometrics I -- Class 2: Ordinary Least Squares I
+# R code for the class exercises
+#
+# Lines like "# [name]" mark the code shown in the solutions PDF:
+# they are just comments, you can ignore them.
+#
+# =====================================================================
+
+library(ggplot2)
+library(plot3D)     # install.packages("plot3D") the first time
+                    # Mac: also install XQuartz (www.xquartz.org), then log out and back in
+dir.create("output", showWarnings = FALSE)   # folder for the figures
+
+
+# =====================================================================
+#
+# CODING EXERCISES
+#
+# =====================================================================
+
+# [load]
+# Load the data. Change the path to the folder where you saved the file
+load("../data/PakistanMicrofinance.RData")
+# [loadend]
+
+
+# ---------------------------------------------------------------------
+#
+# Coding Exercise 2.1: 2D scatterplot with a dummy variable
+#
+# ---------------------------------------------------------------------
+
+# [ex21reg]
+# Same slope for all firms, different intercept for the transport sector
+model_dummy <- lm(LogBusinessRevenue_MeanZero ~ LogBusinessAssets_MeanZero +
+                    BaselineTransportSector,
+                  data = PakistanTeachingData)
+summary(model_dummy)
+# [ex21regend]
+
+# [ex21plot]
+# The two regression lines: same slope, different intercepts
+# b[1] = intercept, b[2] = slope on assets, b[3] = transport dummy
+b <- as.numeric(coef(model_dummy))
+lines_df <- data.frame(sector    = c("Transportation", "Not transportation"),
+                       intercept = c(b[1] + b[3], b[1]),
+                       slope     = b[2])
+
+transport     <- subset(PakistanTeachingData, BaselineTransportSector == 1)
+not_transport <- subset(PakistanTeachingData, BaselineTransportSector == 0)
+
+ggplot(PakistanTeachingData,
+       aes(x = LogBusinessAssets_MeanZero, y = LogBusinessRevenue_MeanZero)) +
+  geom_point(data = not_transport, shape = 4, size = 1, colour = "grey60") +
+  geom_point(data = transport, colour = "black") +
+  geom_abline(data = lines_df,
+              aes(intercept = intercept, slope = slope, colour = sector),
+              linewidth = 0.8, key_glyph = "path") +
+  scale_colour_manual(values = c("Transportation" = "blue",
+                                 "Not transportation" = "red"),
+                      breaks = c("Transportation", "Not transportation")) +
+  labs(x = "Log(Total Business Assets): Demeaned",
+       y = "Log(Monthly Business Revenue): Demeaned",
+       colour = "Predicted revenues:") +
+  theme_classic() +
+  theme(legend.position = "bottom")
+
+ggsave("output/class02_dummy.pdf", width = 6, height = 4.2)
+# [ex21plotend]
+
+
+# ---------------------------------------------------------------------
+#
+# Coding Exercise 2.2: 3D scatterplot and regression plane
+#
+# ---------------------------------------------------------------------
+
+# [ex22reg]
+model_3D <- lm(LogBusinessRevenue_MeanZero ~ LogBusinessAssets_MeanZero +
+                 BaselineManagementQuality,
+               data = PakistanTeachingData)
+summary(model_3D)
+# [ex22regend]
+
+# [ex22grid]
+# Short names for the three variables
+assets     <- PakistanTeachingData$LogBusinessAssets_MeanZero
+management <- PakistanTeachingData$BaselineManagementQuality
+revenue    <- PakistanTeachingData$LogBusinessRevenue_MeanZero
+
+# A 10 x 10 grid of (assets, management) values
+grid <- mesh(seq(min(assets), max(assets), length.out = 10),
+             seq(min(management), max(management), length.out = 10))
+
+# Predicted revenue at each point of the grid: this is the regression plane
+b     <- coef(model_3D)
+plane <- b[1] + b[2] * grid$x + b[3] * grid$y
+# [ex22gridend]
+
+# [ex22plot]
+# Step 1: the data points
+scatter3D(assets, management, revenue,
+          colvar = NULL, col = "dodgerblue", pch = 19, cex = 0.5,
+          theta = 40, phi = 15, bty = "g", ticktype = "detailed",
+          xlab = "Log assets", ylab = "Management quality",
+          zlab = "Log revenue")
+
+# Step 2: add the regression plane
+surf3D(grid$x, grid$y, plane, add = TRUE,
+       colvar = NULL, col = "deeppink3", alpha = 0.3, border = "deeppink3")
+
+# Step 3: save the figure as a PDF
+pdf("output/class02_3d.pdf", width = 7, height = 6)   # open an empty PDF file
+plotdev()                                             # redraw the 3D figure in it
+dev.off()                                             # close the file and save it
+# [ex22plotend]
+
+
+# =====================================================================
+# Numbers for the solutions PDF (students can ignore this part)
+# =====================================================================
+
+macro <- function(name, value) sprintf("\\newcommand{\\%s}{%s}", name, value)
+f3    <- function(v) sprintf("%.3f", v)
+
+cf_dummy <- summary(model_dummy)$coefficients
+cf_3D    <- summary(model_3D)$coefficients
+
+writeLines(c(
+  macro("DumSlope",       f3(cf_dummy[2, 1])),
+  macro("DumSlopeSe",     f3(cf_dummy[2, 2])),
+  macro("DumTransport",   f3(cf_dummy[3, 1])),
+  macro("DumTransportSe", f3(cf_dummy[3, 2])),
+  macro("MqAssets",       f3(cf_3D[2, 1])),
+  macro("MqAssetsSe",     f3(cf_3D[2, 2])),
+  macro("MqManag",        f3(cf_3D[3, 1])),
+  macro("MqManagSe",      f3(cf_3D[3, 2]))
+), "output/class02_numbers.tex")
+\end{Verbatim}
+\clearpage

@@ -1,0 +1,53 @@
+\clearpage
+\subsection{Part C · Q5: Bonuses, fixed effects and the Mundlak test}\label{exam:5}
+\textit{(Week 6 tutorial)} Karima is interested in understanding the impact of bonus payments on profits in banking and finance firms. She collects data on 100 firms operating in banking and finance. For each firm, she records the profits for the previous financial year (which she then codes as ‘\texttt{LogFirmProfit}’: the demeaned log profits). She also records the firm’s bonus policy at the start of the financial year (which she codes as ‘\texttt{LogBonus}’: the demeaned log bonus that the firm’s employees expected to receive in that financial year). She then repeats the survey four years later, and constructs a balanced panel of the 100 firms. (She creates a dummy variable, ‘\texttt{TimeDummy}’, which is set to 1 for data collected in the follow-up survey wave.)
+
+Using R, Karima runs a series of regressions to analyse her panel data; the regression commands and results appear on the following pages. Using those commands and results, answer the following:
+\begin{enumerate}\renewcommand{\labelenumi}{(\alph{enumi})}
+\item Interpret the coefficients on ‘\texttt{LogBonus}’ and ‘\texttt{TimeDummy}’ in ‘\texttt{regression1}’. [20\%]
+\item Explain how the model in ‘\texttt{regression2}’ differs from the model in ‘\texttt{regression1}’. [20\%]
+\item Explain the differences in results between models ‘\texttt{regression1}’ and ‘\texttt{regression2}’: what economic factors might explain these differences? [20\%]
+\item What is ‘\texttt{regression3}’ doing? Why does it generate an identical coefficient on ‘\texttt{LogBonus}’ to ‘\texttt{regression2}’? [20\%]
+\item A colleague sees Karima’s results; he says, “I can see that the effect of bonuses is different between ‘\texttt{regression1}’ and ‘\texttt{regression2}’. But is this difference statistically significant?”. Explain how Karima should answer this question. [20\%]
+\end{enumerate}
+\clearpage
+\textbf{Question 5 · R commands and output}\par
+\begin{Verbatim}[breaklines,fontsize=\small]
+> library(plm)
+> library(dplyr)
+> load("FirmBonusPanel.RData")
+
+> regression1 <- lm(LogFirmProfit ~ LogBonus + TimeDummy,
++                   data = data)
+
+> summary(regression1)$coefficients
+            Estimate Std. Error t value Pr(>|t|)
+(Intercept)   0.0624     0.0666   0.937 3.50e-01
+LogBonus      0.4533     0.0668   6.791 1.29e-10
+TimeDummy    -0.1320     0.0943 -1.400 1.63e-01
+
+> regression2 <- plm(LogFirmProfit ~ LogBonus + TimeDummy,
++                    data = data, index = "FirmID",
++                    model = "within")
+
+> summary(regression2)$coefficients
+          Estimate Std. Error t-value Pr(>|t|)
+LogBonus   -0.0519     0.1098 -0.473     0.637
+TimeDummy -0.0775      0.0792 -0.979     0.330
+
+> data <- data %>%
++   group_by(FirmID) %>%
++   mutate(LogBonus_mean = mean(LogBonus))
+
+> regression3 <- lm(LogFirmProfit ~ LogBonus + LogBonus_mean
++                   + TimeDummy, data = data)
+
+> summary(regression3)$coefficients
+              Estimate Std. Error t value Pr(>|t|)
+(Intercept)     0.0147     0.0642   0.229 8.19e-01
+LogBonus       -0.0519     0.1254 -0.414 6.79e-01
+LogBonus_mean   0.6792     0.1454   4.671 5.55e-06
+TimeDummy      -0.0775     0.0904 -0.857 3.92e-01
+\end{Verbatim}
+\sourcecite{source/exams/ExampleExam2026.pdf}{pp. 6--7, Q5}
+\clearpage

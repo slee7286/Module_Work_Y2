@@ -1,0 +1,28 @@
+\subsubsection*{Suggested answer 1 · Perfect multicollinearity}
+\begin{center}
+\includegraphics[width=.67\linewidth]{plane.png}
+\end{center}
+\textbf{(a) Prediction surface.} Plot age $x$ and experience $z$ on the horizontal axes, and $\hat y=10+0x+0.1z$ vertically. The plane is flat in the age direction. Along the experience axis, it rises from 10 at $z=0$ to 11 at $z=10$.
+
+\smallskip\textbf{(b) Interpretation.} At fixed age, another year of experience raises predicted log earnings by 0.1 log points, approximately 10\%. The exact change on the exponentiated scale is $100[\exp(0.1)-1]\simeq10.52\%$. The hypothesis describes a partial association that this particular sample cannot isolate.
+
+\smallskip\textbf{(c) Design matrix.} Each row is $(1,x_i,z_i)$ with $z_i=x_i-18$. For example,
+\[
+X_{1:5,\,\cdot}=\begin{pmatrix}1&20&2\\1&24&6\\1&40&22\\1&19&1\\1&60&42\end{pmatrix}.
+\]
+\textbf{(d) Null space.} For $v=(v_0,v_1,v_2)^\top$, the condition is
+\[
+Xv=0\iff (v_0-18v_2)+(v_1+v_2)x_i=0\quad\text{for every }i.
+\]
+Subtract the equations for two different ages. Then $v_1=-v_2$ and $v_0=18v_2$, so $\ker X=\{s(18,-1,1)^\top:s\in\mathbb R\}$. Include $s=0$ when describing the set.
+\sourcecite{source/exams/ExamplExam2026_SuggestedAnswers.pdf}{p. 2, Q1(a)--(d), original surface and example rows}
+
+\smallskip\textbf{(e) Why the inverse fails.} Choose $s\ne0$. Then $v\ne0$ but $X^\top Xv=X^\top(Xv)=0$. An invertible matrix cannot send a nonzero vector to zero. Hence $(X^\top X)^{-1}X^\top y$ is undefined. Least squares still has minimisers: adding any such $v$ to one of them leaves all fitted values and residuals unchanged.
+
+\smallskip\textbf{(f) A workable regression.} Drop experience and retain $W=[\mathbf1,x]$. With at least two ages,
+\[
+\det(W^\top W)=N\sum_{i=1}^N x_i^2-\Big(\sum_{i=1}^Nx_i\Big)^2=N\sum_{i=1}^N(x_i-\bar x)^2>0.
+\]
+Now $\hat\gamma=(W^\top W)^{-1}W^\top y$. Dropping age instead also works. Even dropping the intercept works here because $x-z=18\mathbf1$; the remaining two columns span a constant and the age variation.
+\sourcecite{source/exams/ExamplExam2026_SuggestedAnswers.pdf}{p. 3, Q1(e)--(f)}
+\smallskip\textbf{Identification check.} Substitution gives $\gamma_0=\beta_0-18\beta_2$ and $\gamma_1=\beta_1+\beta_2$. Only the combined slope is identified. The sample traces a line across the hypothetical plane: age and experience always move together. If all ages were identical, even the two-column fit would fail and the null space of $X$ would have dimension two.

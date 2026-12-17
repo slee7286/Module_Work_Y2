@@ -1,0 +1,30 @@
+\subsubsection*{Suggested answer 6 · Reading predictions on the right scale}
+\textbf{(a) Binary logit.} Set $Y_i=1$ for a foreign holiday in the last three years, zero otherwise, and $x_i=\texttt{LogIncome}_i$. The first fit uses a Bernoulli response and the logit link:
+\[
+\ln\!\left(\frac{p_i}{1-p_i}\right)=\beta_0+\beta_1x_i,\qquad
+\hat p_i=\widehat{\Pr}(Y_i=1\mid x_i)=\frac{1}{1+\exp[-(0.693+0.972x_i)]}.
+\]
+The slope $0.972$ belongs to log odds. In \texttt{predict}, specifying \texttt{type = "response"} converts the fitted index into a probability.
+
+\medskip\textbf{(b) Predicted probability at average log income.} Put $x_i=0$. The hint gives $\exp(0.693)\simeq2$, so the odds are about two to one. The probability is
+\[
+\hat p(0)=\frac{\exp(0.693)}{1+\exp(0.693)}\simeq\frac{2}{1+2}=\frac23.
+\]
+\textbf{(c) What \texttt{mfx} stores.} For this continuous regressor, take the derivative of each household's fitted probability and average over households. With $N=1000$,
+\[
+\widehat{\mathrm{AME}}=\frac1N\sum_{i=1}^{N}\frac{\partial\hat p_i}{\partial x_i}
+=\frac1N\sum_{i=1}^{N}0.972\,\hat p_i(1-\hat p_i)=0.1848.
+\]
+This is an average local slope of 18.48 percentage points per log unit, not the slope at the average income. The output reports a standard error of $0.0123$ and an interval from $0.1606$ to $0.2090$.
+
+\medskip\textbf{(d) Which estimates are comparable?} The second model fits the linear probability model by OLS. The fitted line is $\hat p_L(x)=0.651+0.187x$. Its constant slope differs from the logit AME by only $0.0022$. Both describe probability changes on the same scale. A line can approximate the middle of the S-curve well even when the tails are very different. Equality is not guaranteed.
+
+\medskip\textbf{(e) What the plot shows.}
+\begin{itemize}
+\item \textbf{Two bands.} Demeaned log income is on the horizontal axis. The observed holiday dummy lies at zero or one. The small points (size $0.2$) are jittered with width $0.05$ and height $0.01$ to reveal overlap; no extra outcomes are created.
+\item \textbf{Blue curve.} The logit probabilities \texttt{yhat1} rise with income, remain between zero and one, and flatten towards both extremes.
+\item \textbf{Red line.} The OLS fitted values \texttt{yhat2} rise at a constant rate. The two fits are close near the mean, but the line can exceed one for high incomes.\ifcsname r@holidayfit\endcsname\ See the \hyperref[holidayfit]{original graph in Class 9, Coding Exercise 9.1}.\fi
+\end{itemize}
+\sourcecite{source/exams/ExamplExam2026_SuggestedAnswers.pdf}{p. 9, Q6(a)--(e)}
+\sourcecite{source/exams/ExampleExam2026.pdf}{p. 9, model summaries, marginal effects and plotting commands}
+\medskip\textbf{Further check.} With an intercept, the OLS line passes through $(\bar x,\bar Y)$. Here $\bar x=0$, so $0.651$ is the sample holiday share up to rounding. A fitted logit with an intercept also matches the sample share \emph{on average} by its intercept score equation $\sum_i(Y_i-\hat p_i)=0$. Its prediction at the mean, $2/3$, need not equal that average.

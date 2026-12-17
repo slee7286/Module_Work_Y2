@@ -1,0 +1,30 @@
+\subsubsection*{Suggested answer 2 · From an event count to a rate}
+\textbf{(a) Likelihood within one group.} Index the $n=250$ staff in this group by $i$. Assume independent Poisson counts $Y_i\in\{0,1,\ldots\}$ with a common annual intensity $\lambda$. Set $S=\sum_{i=1}^{n}Y_i$. For $\lambda>0$,
+\[
+L(\lambda;Y_1,\ldots,Y_n)=\prod_{i=1}^{n}\frac{\lambda^{Y_i}e^{-\lambda}}{Y_i!}
+=\frac{\lambda^S e^{-n\lambda}}{\prod_{i=1}^{n}Y_i!}.
+\]
+Fit the model separately for the two access groups. Do not divide one group's total by 500.
+
+\medskip\textbf{(b) Maximum likelihood.} The log turns the product into a sum. The term $\ln(Y_i!)$ is constant in $\lambda$, not a term to drop from the stated log-likelihood:
+\[
+\begin{aligned}
+\ell(\lambda)&=\sum_{i=1}^n\{Y_i\ln\lambda-\lambda-\ln(Y_i!)\},\\
+\frac{\partial\ell}{\partial\lambda}&=\frac{S}{\lambda}-n,\qquad
+\frac{\partial^2\ell}{\partial\lambda^2}=-\frac{S}{\lambda^2}.
+\end{aligned}
+\]
+When $S>0$ the score vanishes at a unique maximum:
+\[
+\hat\lambda=\underset{\lambda>0}{\arg\max}\ \ell(\lambda)
+=\frac{S}{n}=\frac{1}{250}\sum_{i=1}^{250}Y_i=\bar Y.
+\]
+\textbf{Boundary check.} If every count is zero, $L=e^{-n\lambda}$. The maximum is at zero if the degenerate Poisson is allowed; otherwise only a supremum exists as $\lambda\downarrow0$.
+
+\medskip\textbf{(c) Meaning.} $\lambda=\mathbb E[Y_i]$ is the expected number of complaints per staff member over a year. A count can exceed one. It is not a probability or a complaint rate per call.
+
+\medskip\textbf{(d) Comparison.} Each fitted mean is $6.2$, a difference of zero complaints per staff member. The suggested conclusion is that access makes no meaningful difference to complaints. The direct evidence is narrower: the two \emph{observed group averages} coincide.
+
+\medskip\textbf{(e) Computer sharing.} Assigned access may differ from actual use. A worker without access can benefit from a neighbour's assignment. This violates no interference, part of the Stable Unit Treatment Value Assumption (SUTVA). Sharing could dilute the comparison. Linked outcomes may also undermine the independence assumption behind the product likelihood.
+\sourcecite{source/exams/ExamplExam2026_SuggestedAnswers.pdf}{p. 4, Q2(a)--(e)}
+\medskip\textbf{Further inference check.} Under independent Poisson sampling in disjoint groups, $\operatorname{Var}(\bar Y_g)=\lambda_g/n_g$. The estimated standard error of the difference is $\sqrt{6.2/250+6.2/250}\simeq0.223$, giving an approximate 95\% interval of $[-0.44,0.44]$. This calculation illustrates uncertainty, not a valid adjustment for sharing. Equivalence needs a specified margin; causality also needs a credible assignment design. Interference and statistical dependence are distinct concerns.

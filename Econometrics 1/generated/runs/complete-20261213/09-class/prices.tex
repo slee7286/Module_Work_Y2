@@ -1,0 +1,31 @@
+\subsubsection*{Supplied class solution: apply the two fitted equations}
+The question calls the item a notepad. The estimates are for the Imperial bottle experiment ($N=43$), with offered price $x$ in pounds. Let $Y=1$ mean acceptance. The two predictions are
+\[
+\hat p_L(x)=1.18-0.08x,\qquad
+\hat p_{\mathrm{logit}}(x)=\Lambda(4.64-0.51x)=\frac{1}{1+\exp[-(4.64-0.51x)]}.
+\]
+\begin{enumerate}[label=\textbf{(\roman*)}]
+\item \textbf{LPM at £5.} $\hat p_L(5)=1.18-0.08(5)=0.78$. The predicted acceptance probability is \textbf{78\%}.
+\item \textbf{Logit at £5.} First calculate the index $4.64-0.51(5)=2.09$. Apply the inverse link:
+\[
+\hat p_{\mathrm{logit}}(5)=\frac{1}{1+e^{-2.09}}\simeq\frac{1}{1+0.1237}\simeq0.8899.
+\]
+The predicted acceptance probability is about \textbf{89\%}.
+\item \textbf{LPM at £20.} $\hat p_L(20)=1.18-0.08(20)=-0.42$. Report the negative fitted value and identify it as \textbf{invalid as a probability}. Replacing it by zero silently would change the prediction rule.
+\item \textbf{Logit at £20.} The index is now $4.64-0.51(20)=-5.56$. The sign reverses in the exponential:
+\[
+\hat p_{\mathrm{logit}}(20)=\frac{1}{1+e^{5.56}}\simeq\frac{1}{1+259.82}\simeq0.003834.
+\]
+This is about \textbf{0.38\%}, not 3.8\% or 38\%.
+\end{enumerate}
+\sourcecite{source/tutorials/Class 9/class09_solutions.pdf}{p. 4, Algebraic 9.1(i)--(iv), estimates and predictions}
+\subsubsection*{Further check: when does the straight line fail?}
+\begin{itemize}
+\item Solve the probability restrictions together:
+\[
+0\leq 1.18-0.08x\leq1\quad\Longleftrightarrow\quad
+\frac{1.18-1}{0.08}\leq x\leq\frac{1.18}{0.08}
+\quad\Longleftrightarrow\quad 2.25\leq x\leq14.75.
+\]
+\item The line subtracts eight percentage points per extra pound everywhere. The logit changes at rate $-0.51\,\hat p(1-\hat p)$ per pound, so a further price rise has little effect when acceptance is already extremely unlikely. A negative \emph{logit index} is valid; a negative \emph{probability} is not.
+\end{itemize}

@@ -1,0 +1,382 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Econometrics 1}
+\fancyhead[R]{\small Study notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{gray}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{gray}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\LARGE\bfseries Econometrics 1 Week 9\par}
+  \vspace{0.6cm}
+  {\large Econometrics 1\par}
+  \vspace{0.3cm}
+  {\large 2026--27\par}
+  \vfill
+  {\small CITATION-FREE STUDY NOTES: content not independently fact-checked\par}
+\end{titlepage}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\section{Lecture 9: Binary Outcomes (1 December 2026)}
+
+\label{lecture:9}
+
+% Lecture body only; dated heading and contents supplied by wrapper.
+\subsection{Bottle demand and the linear probability model}
+\begin{itemize}
+\item \textbf{Imperial bottle experiment.} Students saw different offers for a bottle with a retail price of \pounds22.95. Each recorded the price $x_i$ and accepted ($y_i=1$) or refused ($y_i=0$); a randomly selected participant could transact at their assigned price. Unlike the fixed-price notepad exercise, variation in price lets us estimate a demand curve.
+\item \textbf{Linear probability model (LPM).} For binary $Y_i$, $\mathbb{E}[Y_i\mid X_i=x]=\Pr(Y_i=1\mid X_i=x)$. The LPM approximates this conditional mean by $\beta_0+\beta_1x$ using OLS. Earlier examples had binary outcomes for infant mortality and attendance at Hajj.
+  \begin{itemize}
+  \item \textbf{Advantages:} fast to fit; the slope is the change in fitted probability per unit increase in price. For example, a slope of $-0.04$ means four percentage points less per additional pound, not a four percent relative change.
+  \item \textbf{Limitations:} the slope is constant. Unless it is flat, the line cannot be a probability model for all real $x$. At sufficiently low or high prices it can exceed 1 or go below 0 (the live example illustrated a negative prediction at \pounds30). It can still provide a useful approximation over a relevant range.
+  \end{itemize}
+\end{itemize}
+
+
+
+
+\subsection{Additive random utility and the logistic distribution}
+\begin{itemize}
+\item \textbf{Utility from accepting and refusing.} Write $U_i^a=\beta_0+\beta_1x_i+\varepsilon_i$ and normalise refusal utility to $U_i^r=0$. Only relative utility matters; the econometrician observes the choice, not the utility or the individual taste shock $\varepsilon_i$. For a bottle we expect $\beta_1<0$. Different choices at the same price are possible because the shocks differ; the model holds the price coefficient fixed across people.
+\item \textbf{Choice rule.} Accept if $U_i^a>U_i^r$, equivalently $-\varepsilon_i<z_i$ where $z_i=\beta_0+\beta_1x_i$; refuse if the inequality reverses. Ties have probability zero under a continuous shock distribution.
+\item \textbf{CDF and PDF.} The cumulative distribution function is $F(a)=\Pr(X\leq a)$. For a standard logistic variable and $a\in\mathbb R$,
+\[
+\Lambda(a)=\frac{\exp(a)}{1+\exp(a)}=\frac{1}{1+\exp(-a)},\qquad
+\lambda(a)=\Lambda'(a)=\Lambda(a)[1-\Lambda(a)].
+\]
+\end{itemize}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.46\linewidth]{figures/d6be6563616ee58640fb797a5f727c10c1e1cd5d2dbd7f64719442c6a5d7aa84.pdf}\hfill
+\includegraphics[width=.46\linewidth]{figures/b2d02b31a4bb2b255fa3804df7831d9883edc3229cd07915a3ba40611e271901.pdf}
+\caption{Standard logistic density illustrated by a histogram (left) and CDF (right).}
+\end{figure}
+\begin{itemize}
+\item The density is symmetric about zero, so $-\varepsilon_i$ has the same distribution as $\varepsilon_i$. The CDF rises from 0 in the left tail to 1 in the right tail, equals $1/2$ at zero, and is steepest there; its derivative is the density. The closed-form logistic CDF is easy to compute. With a standard normal shock instead, the CDF would be $\Phi$ and the binary model would be probit; its scale and raw coefficients can differ even when fitted probabilities are similar.
+\item \textbf{Logit probabilities.} Assuming the conditional distribution of $\varepsilon_i$ given $x_i$ is standard logistic,
+\begin{align*}
+ p_i=\Pr(Y_i=1\mid x_i;\beta_0,\beta_1)
+ &=\Pr(\beta_0+\beta_1x_i+\varepsilon_i\geq0\mid x_i)\\
+ &=\Pr(-\varepsilon_i\leq\beta_0+\beta_1x_i\mid x_i)=\Lambda(z_i),\\
+ \Pr(Y_i=0\mid x_i;\beta_0,\beta_1)&=1-\Lambda(z_i).
+\end{align*}
+The logistic CDF maps any real index to $(0,1)$; it is the \emph{inverse} link. The link maps the probability back to the index, $\log[p_i/(1-p_i)]=z_i$. This is also a binary classification model: it gives a probability for each class. The same setup allows several explanatory variables by replacing $z_i$ with a multi-variable linear index.
+\item \textbf{Recap.} A particular person buys if their taste shock is large enough to offset the observable part of utility. The logistic CDF gives the share of shocks that meet the threshold at each price.
+\end{itemize}
+
+
+
+
+\subsection{The logit likelihood and its maximisation}
+\begin{itemize}
+\item \textbf{Observation $i$.} Use the probability of the choice actually made,
+\begin{align*}
+L_i(\beta_0,\beta_1;y_i\mid x_i)
+ &=p_i^{y_i}(1-p_i)^{1-y_i}=\Lambda(z_i)^{y_i}[1-\Lambda(z_i)]^{1-y_i},\\
+\ell_i(\beta_0,\beta_1;y_i\mid x_i)
+ &=y_i\log\Lambda(z_i)+(1-y_i)\log[1-\Lambda(z_i)].
+\end{align*}
+For instance, a refusal at \pounds10.60 contributes $1-\Lambda(\beta_0+10.60\beta_1)$ to the likelihood; an acceptance at that same price contributes the complementary probability.
+\item \textbf{Sample.} Let $\mathbf y=(y_1,\ldots,y_N)$ and $\mathbf x=(x_1,\ldots,x_N)$. For conditionally independent choices,
+\begin{align*}
+\ell(\beta_0,\beta_1;\mathbf y\mid\mathbf x)
+ &=\sum_{i=1}^N\{y_i\log\Lambda(z_i)+(1-y_i)\log[1-\Lambda(z_i)]\},\\
+(\widehat\beta_0,\widehat\beta_1)&\in\arg\max_{(\beta_0,\beta_1)\in\mathbb R^2}
+ \ell(\beta_0,\beta_1;\mathbf y\mid\mathbf x)
+ \quad\text{if a finite maximum exists.}
+\end{align*}
+The Bernoulli likelihood has the same form but with $p_i=\theta$ for everyone, giving $a\log\theta+r\log(1-\theta)$. In logit, $p_i$ can vary with price; if $\beta_1=0$, all prices yield the same probability again.
+\end{itemize}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.68\linewidth]{figures/a3a2b3112fb529c84c08ce50a211c58e604bc82698f7c4bd30a25b8b087db76e.pdf}
+\caption{Log-likelihood as a surface over intercept and slope candidates.}
+\end{figure}
+\begin{itemize}
+\item \textbf{Numerical maximisation.} Evaluate the likelihood over coefficient pairs rather than a single probability. The height of the surface is the log-likelihood; the marked peak is the selected pair in the example. There is generally no closed-form estimate with covariates. One live fit gave an intercept about $4.64$ and a price slope about $-0.51$; these are index coefficients, not probability levels or changes.
+\end{itemize}
+
+
+
+
+\subsection{Predicted probabilities and aggregate demand}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.69\linewidth]{figures/cdfae75db4370ff82b6f891d889e62b1bd11aa1a46124ca04b5ac0e6c73c8148.pdf}
+\caption{Observed bottle purchases and fitted LPM and logit probabilities.}
+\end{figure}
+\begin{itemize}
+\item \textbf{Predict at any given price $x$.} Compute $\widehat p(x)=\Lambda(\widehat\beta_0+\widehat\beta_1x)$. The observed choices are zeros and ones; the fitted curve is their estimated conditional probability, not a prediction that everyone at that price chooses alike. A negative price coefficient gives a decreasing S-curve, bounded within $(0,1)$. This guarantees admissible probabilities but not accurate extrapolation beyond the experimental price range.
+\end{itemize}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.66\linewidth]{figures/9c72b1db2f3a641ae6fe31979e2f4f2e5ec2db1bdd3e4acb845ae7687da8fde8.pdf}
+\caption{Illustrative aggregate demand with price on the vertical axis.}
+\end{figure}
+\begin{itemize}
+\item \textbf{Scale from shares to quantities.} For a similarly behaving population of size $M$, with one unit per buyer and a common posted price $x$, expected quantity is $Q(x)=M\widehat p(x)$. The illustration uses $M\approx12{,}000$ undergraduates. The curve can inform a pricing calculation, but the class must represent the target customers, and predictions far from observed offers require caution.
+\end{itemize}
+
+
+
+
+\subsection{Marginal effects: what if the price rose by one pound?}
+\begin{itemize}
+\item \textbf{Finite change.} Given starting price $x$, the exact predicted effect of increasing price by \pounds1 is
+\[
+M_d(x;\widehat\beta_0,\widehat\beta_1)=
+ \Lambda[\widehat\beta_0+\widehat\beta_1(x+1)]-
+ \Lambda(\widehat\beta_0+\widehat\beta_1x).
+\]
+\item \textbf{Derivative.} Treating price as continuous, the local effect in probability units per pound is
+\begin{align*}
+ M_c(x;\widehat\beta_0,\widehat\beta_1)
+ &=\frac{\partial\Pr(Y=1\mid x;\widehat\beta_0,\widehat\beta_1)}{\partial x}\\
+ &=\widehat\beta_1\lambda(\widehat\beta_0+\widehat\beta_1x)
+ =\widehat\beta_1\widehat p(x)[1-\widehat p(x)].
+\end{align*}
+The chain rule multiplies the slope of the CDF by the slope of the index. For a small change $\Delta x$, multiply the derivative by $\Delta x$ to approximate the finite effect; for exactly one pound the finite difference evaluates both endpoints directly. With a discrete regressor, compare the fitted probabilities at its actual values.
+\end{itemize}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.68\linewidth]{figures/4277f66f074aa0f067edb988fd3bdae26194947d7855a29b59f0656c6512556b.pdf}
+\caption{Marginal price effect across offered prices.}
+\end{figure}
+\begin{itemize}
+\item \textbf{Why the effect varies.} The derivative has the sign of $\widehat\beta_1$. Its absolute magnitude is largest at $\widehat p=1/2$ and tends to zero in either tail. At very low prices most people are already predicted to accept; at very high prices most are already predicted to refuse. A pound matters most where choices are finely balanced. The variation arises despite a common utility slope.
+\item \textbf{Average marginal effect.} Compute $N^{-1}\sum_{i=1}^N M_c(x_i;\widehat\beta_0,\widehat\beta_1)$ (or average the finite changes for the finite-change question). This averages after computing effects at individual prices, not at the single mean price. For the LPM, both the one-pound difference and the derivative equal its slope at every price. In the bottle data, logit and LPM gave similar average effects despite different shapes; live estimates illustrated decreases of about four to six percentage points per pound, depending on class sample.
+\end{itemize}
+
+
+
+
+
+\subsection{A logit without a utility-maximising decision: Elo}
+\begin{itemize}
+\item Utility maximisation with logistic shocks is one reason to use logit, not a prerequisite. Elo uses a logistic curve to predict expected points in a chess game. With ratings $R_A,R_B$,
+\[
+\mathbb{E}[\text{points for A against B}]=\Lambda\!\left(\frac{\log(10)}{400}(R_A-R_B)\right).
+\]
+A win counts one point, a draw half a point and a loss zero; expected points are therefore not the win probability if draws are possible. Equal ratings give each player expected points of $0.5$. For Sindarov ($2782$) versus Gukesh ($2710$), the model gives approximately $0.60$ and $0.40$ respectively. The curve summarises how rating differences predict performance without modelling a utility-maximising choice of winner.
+\end{itemize}
+
+
+
+\clearpage
+
+\section{Class 9: Binary Choice (3 December 2026, handout date)}
+
+\label{class:9}
+
+\Needspace{12\baselineskip}
+\subsection{Coding Exercise 9.1: Logit, marginal effects and holiday demand}\label{practice:6}
+\noindent\textbf{Question.}
+Gertrude is interested in understanding the relationship between household income and demand for foreign holidays. She surveys 1000 households. She asks each household to report their total annual income; she records this as demeaned log income (‘\texttt{LogIncome}’). She also asks each household whether they have taken a foreign holiday in the past three years; she records this using the dummy variable ‘\texttt{ForeignHoliday}’ (where \texttt{ForeignHoliday} is 1 if the family has taken a foreign holiday and 0 if not).
+
+Using R, Gertrude runs a series of estimations to analyse her data; the commands and results appear on the following pages. Using those commands and results, answer the following:
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\item Briefly describe the model that Gertrude is estimating as ‘\texttt{model1}’. [20\%]
+\item For a household at the average of log income (that is, demeaned log income of zero: \texttt{LogIncome} $=0$), what is the predicted probability of having taken a foreign holiday? (Note: $\ln(2)\approx0.693$.) [20\%]
+\item What does ‘\texttt{mfx}’ mean here? [20\%]
+\item What is ‘\texttt{model2}’ doing in this context? Explain the similarity of \texttt{mfx} to one of the coefficients in \texttt{model2}. [20\%]
+\item Describe (in words) the details of the graph that ‘\texttt{ggplot}’ is generating here. [20\%]
+\end{enumerate}
+% Handout p. 29.
+\Needspace{34\baselineskip}
+\begin{Verbatim}[breaklines,fontsize=\small]
+> library(margins)
+> library(ggplot2)
+> load("Holidays.RData")
+
+> model1 <- glm(ForeignHoliday ~ LogIncome, data = data,
++               family = binomial(link = "logit"))
+
+> summary(model1)$coefficients
+            Estimate Std. Error z value Pr(>|z|)
+(Intercept)    0.693     0.0741    9.97 2.11e-23
+LogIncome      0.972     0.0863   11.26 2.01e-29
+
+> mfx <- margins(model1, variables = "LogIncome")
+
+> summary(mfx)
+    factor    AME     SE       z      p  lower  upper
+ LogIncome 0.1848 0.0123 14.9691 0.0000 0.1606 0.2090
+
+> yhat1 <- predict(model1, type = "response")
+
+> model2 <- lm(ForeignHoliday ~ LogIncome, data = data)
+
+> summary(model2)$coefficients
+            Estimate Std. Error t value  Pr(>|t|)
+(Intercept)    0.651     0.0139    47.0 6.12e-255
+LogIncome      0.187     0.0142    13.2  1.17e-36
+
+> yhat2 <- predict(model2)
+
+> ggplot(data, aes(x = LogIncome)) +
++   geom_point(aes(y = ForeignHoliday),
++             position = position_jitter(width = 0.05,
++             height = 0.01), size = .2) +
++   geom_line(aes(y = yhat1), color = "blue") +
++   geom_line(aes(y = yhat2), color = "red")
+\end{Verbatim}
+
+\clearpage
+\subsubsection*{Supplied class solution: reading a logit regression}
+\begin{enumerate}[label=\textbf{(\roman*)}]
+\item \textbf{Model and scale.} Write $Y_i=\texttt{ForeignHoliday}_i\in\{0,1\}$, $x_i=\ln I_i-\overline{\ln I}$ for annual income $I_i>0$, and $\eta_i=\beta_0+\beta_1 x_i$. The binomial GLM with a logit link models
+\[
+p_i=\Pr(Y_i=1\mid x_i)=\Lambda(\eta_i)=\frac{\exp(\eta_i)}{1+\exp(\eta_i)}=\frac{1}{1+\exp(-\eta_i)}.
+\]
+Thus $\ln[p_i/(1-p_i)]=\eta_i$. The fitted slope $0.972$ measures a change in \emph{log odds}, not a 97.2 percentage point increase in probability. The option \texttt{type = "response"} returns $\hat p_i$, not $\hat\eta_i$.
+\item \textbf{At the mean of log income.} Demeaning makes $x_i=0$ at the geometric mean of income in pounds. Here $\hat\eta_i=0.693\simeq\ln 2$. The fitted odds are approximately $2:1$, so
+\[
+\widehat{\Pr}(Y_i=1\mid x_i=0)=\Lambda(0.693)\simeq\frac{e^{\ln 2}}{1+e^{\ln 2}}=\frac{2}{3}\simeq 66.7\%.
+\]
+This is the prediction for one covariate value, not the average of all fitted probabilities.
+\item \textbf{Average marginal effect (AME).} The logistic density is $\lambda(t)=\Lambda'(t)=\Lambda(t)[1-\Lambda(t)]$. Differentiate the probability for each household, then average the derivatives:
+\[
+\begin{aligned}
+\frac{\partial\hat p_i}{\partial x_i}&=\hat\beta_1\lambda(\hat\beta_0+\hat\beta_1x_i)=0.972\,\hat p_i(1-\hat p_i),\\
+\widehat{\mathrm{AME}}&=\frac{1}{N}\sum_{i=1}^{N}\hat\beta_1\lambda(\hat\beta_0+\hat\beta_1x_i)=0.1848,\qquad N=1000.
+\end{aligned}
+\]
+The local slope averages 18.48 percentage points per log unit. The reported standard error is $0.0123$ and the interval is $[0.1606,0.2090]$. A printed $p=0.0000$ is rounded.
+\item \textbf{Linear probability model (LPM).} OLS on the same dummy gives $\hat p_{L,i}=0.651+0.187x_i$. Its constant slope is close to the average logit slope, not the logit coefficient. The line approximates the curve where most households lie. This similarity is empirical, not an identity.
+\end{enumerate}
+
+\Needspace{20\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\label{holidayfit}
+\centering\includegraphics[width=.68\linewidth]{figures/0415d2788b934530a8c0f3ad1bd874e7d0629b9c4bfa0fb2f632dab49d1c59d5.pdf}\par
+\smallskip\raggedright\textbf{(v) Reading the three layers.} The horizontal axis is demeaned log income. The points are the observed dummy, not fitted probabilities. The two bands at 0 and 1 are jittered horizontally by up to $0.05$ and vertically by up to $0.01$ (point size $0.2$); this affects only the display.
+\begin{itemize}
+\item \textbf{Blue:} \texttt{yhat1} is the increasing S-shaped logit curve. It flattens near zero and one and stays within the probability bounds.
+\item \textbf{Red:} \texttt{yhat2} is the LPM straight line. The fits nearly coincide near the centre. In the upper tail the line crosses one when $x>(1-0.651)/0.187\simeq1.866$, while the logit curve remains below one.
+\end{itemize}
+\end{minipage}
+
+\subsubsection*{Further checks: three quantities that look similar}
+\begin{itemize}
+\item \textbf{Slope at the mean.} Evaluating the derivative only at $x=0$ gives $0.972(2/3)(1/3)\simeq0.216$. It differs from $0.1848$ because the logit is flatter for households far from the steep part of the curve. Averaging before and after a nonlinear transformation need not give the same result.
+\item \textbf{A 1\% income rise.} With the centring constant fixed, $\Delta x=\ln(1.01)$. The average local approximation is $100(0.1848)\ln(1.01)\simeq0.184$ percentage points. For a large finite change $h$, use $\Lambda(\hat\eta_i+0.972h)-\Lambda(\hat\eta_i)$ instead. The survey estimates associations, not a causal effect of raising income.
+\item \textbf{Intercept test.} The class printout gives $z=9.97$ and $p=2.11\times10^{-23}$. But the displayed estimate and standard error imply $0.693/0.0741\simeq9.35$ and a two-sided normal $p\simeq8.58\times10^{-21}$, as in exam Q6. The discrepancy does not alter the prediction at $x=0$.
+\end{itemize}
+
+
+
+
+\clearpage
+\subsection{Algebraic Exercise 9.1: From coefficients to predicted probabilities.}
+\noindent\textbf{Question.}
+Go back to our lecture slides, to the slides reporting the estimation results – that is, any of the slides headed ‘Class exercise: Estimation results’. (Please use the version uploaded after the lecture – with the real data from our in-class exercise.)
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\item Suppose that a student is offered the notepad for £5.00. What does the Linear Probability Model predict is the probability that the student will accept?
+\item What does the Logit model predict is the probability that the same student will accept?
+\item Now suppose that a student is offered the notepad for £20.00. What does the Linear Probability Model predict is the probability that the student will accept?
+\item What does the Logit model predict is the probability that the same student will accept?
+\end{enumerate}
+
+\subsubsection*{Supplied class solution: apply the two fitted equations}
+The question calls the item a notepad. The estimates are for the Imperial bottle experiment ($N=43$), with offered price $x$ in pounds. Let $Y=1$ mean acceptance. The two predictions are
+\[
+\hat p_L(x)=1.18-0.08x,\qquad
+\hat p_{\mathrm{logit}}(x)=\Lambda(4.64-0.51x)=\frac{1}{1+\exp[-(4.64-0.51x)]}.
+\]
+\begin{enumerate}[label=\textbf{(\roman*)}]
+\item \textbf{LPM at £5.} $\hat p_L(5)=1.18-0.08(5)=0.78$. The predicted acceptance probability is \textbf{78\%}.
+\item \textbf{Logit at £5.} First calculate the index $4.64-0.51(5)=2.09$. Apply the inverse link:
+\[
+\hat p_{\mathrm{logit}}(5)=\frac{1}{1+e^{-2.09}}\simeq\frac{1}{1+0.1237}\simeq0.8899.
+\]
+The predicted acceptance probability is about \textbf{89\%}.
+\item \textbf{LPM at £20.} $\hat p_L(20)=1.18-0.08(20)=-0.42$. Report the negative fitted value and identify it as \textbf{invalid as a probability}. Replacing it by zero silently would change the prediction rule.
+\item \textbf{Logit at £20.} The index is now $4.64-0.51(20)=-5.56$. The sign reverses in the exponential:
+\[
+\hat p_{\mathrm{logit}}(20)=\frac{1}{1+e^{5.56}}\simeq\frac{1}{1+259.82}\simeq0.003834.
+\]
+This is about \textbf{0.38\%}, not 3.8\% or 38\%.
+\end{enumerate}
+
+\subsubsection*{Further check: when does the straight line fail?}
+\begin{itemize}
+\item Solve the probability restrictions together:
+\[
+0\leq 1.18-0.08x\leq1\quad\Longleftrightarrow\quad
+\frac{1.18-1}{0.08}\leq x\leq\frac{1.18}{0.08}
+\quad\Longleftrightarrow\quad 2.25\leq x\leq14.75.
+\]
+\item The line subtracts eight percentage points per extra pound everywhere. The logit changes at rate $-0.51\,\hat p(1-\hat p)$ per pound, so a further price rise has little effect when acceptance is already extremely unlikely. A negative \emph{logit index} is valid; a negative \emph{probability} is not.
+\end{itemize}
+
+
+\clearpage
+\subsection{Algebraic Exercise 9.2: The Probit model.}
+\noindent\textbf{Question.}
+Take the model in the lecture (where $U_i^a=\beta_0+\beta_1\cdot x_i+\varepsilon_i$ and $U_i^r=0$). Now assume that – rather than a Logistic distribution – $\varepsilon_i$ has a standard Normal distribution. We can denote the pdf of the Normal as $\phi(\cdot)$ and the cdf of the Normal as $\Phi(\cdot)$. Follow the same logic in the lecture to write the log-likelihood for this alternative model. (Note: If we replace the Logistic distribution with the Normal distribution in this way, we obtain the ‘Probit’ model rather than the Logit model.)
+
+\subsubsection*{Supplied class solution: from latent utility to the likelihood}
+\begin{itemize}
+\item \textbf{Decision rule.} Set $\eta_i=\beta_0+\beta_1x_i$. Conditional on $x_i$, let $\varepsilon_i\sim N(0,1)$, with density $\phi(t)=e^{-t^2/2}/\sqrt{2\pi}$ and cumulative distribution function $\Phi(t)=\int_{-\infty}^t\phi(u)\,du$. Accepting means $y_i=1$ if and only if $U_i^a>U_i^r$. Ties have probability zero.
+\item \textbf{Acceptance and refusal.} Rearrange the threshold and use symmetry of the standard Normal:
+\[
+\begin{aligned}
+p_i=\Pr(y_i=1\mid x_i;\beta_0,\beta_1)
+ &=\Pr(\varepsilon_i>-\eta_i\mid x_i)\\
+ &=\Pr(-\varepsilon_i<\eta_i\mid x_i)=1-\Phi(-\eta_i)=\Phi(\eta_i),\\
+\Pr(y_i=0\mid x_i;\beta_0,\beta_1)&=1-\Phi(\eta_i)=\Phi(-\eta_i).
+\end{aligned}
+\]
+\item \textbf{One observation.} The exponents select the probability of the outcome that actually occurred:
+\[
+L_i(\beta_0,\beta_1;y_i\mid x_i)=\Phi(\eta_i)^{y_i}\,[1-\Phi(\eta_i)]^{1-y_i},\qquad y_i\in\{0,1\}.
+\]
+\item \textbf{Independent observations conditional on the regressors.} Let $\mathbf x=(x_1,\ldots,x_N)$ and $\mathbf y=(y_1,\ldots,y_N)$. Multiply the contributions, then take logs:
+\[
+L(\beta_0,\beta_1;\mathbf y\mid\mathbf x)=
+\prod_{i=1}^{N}\Phi(\beta_0+\beta_1x_i)^{y_i}
+[1-\Phi(\beta_0+\beta_1x_i)]^{1-y_i}.
+\]
+\[
+\begin{aligned}
+\ell(\beta_0,\beta_1;\mathbf y\mid\mathbf x)
+&=\sum_{i=1}^{N}\big\{y_i\ln\Phi(\beta_0+\beta_1x_i)\\[-2pt]
+&\hspace{42pt}+(1-y_i)\ln[1-\Phi(\beta_0+\beta_1x_i)]\big\}.
+\end{aligned}
+\]
+\end{itemize}
+
+\textbf{In words.} We observe which side of the utility threshold a student falls on, not the value of the shock. That is why the CDF $\Phi$, not the density $\phi$, supplies the probability. The Bernoulli likelihood is unchanged from logit apart from replacing $\Lambda$ by $\Phi$.
+
+\smallskip\textbf{Further check.} At $\eta_i=0$ either outcome contributes $\ln(1/2)$ to the log-likelihood. The marginal effect of a continuous $x_i$ is $\beta_1\phi(\eta_i)$, not $\beta_1$. A finite maximum, when it exists, is found by maximising $\ell$ over $(\beta_0,\beta_1)\in\mathbb R^2$.
+
+\clearpage
+\end{document}

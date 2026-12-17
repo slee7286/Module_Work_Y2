@@ -1,0 +1,431 @@
+% Class 5: Instrumental Variables. Native reconstruction.
+\Needspace{10\baselineskip}
+\subsection{Discussion Exercise 5.1: The impact of Fox News.}
+\textbf{Question.} Martin and Yurukoglu (2017) estimate the impact of Fox News on Republican vote share in the United States. To do this, the authors compare Fox News viewership and Republican vote share in different zip codes. The authors construct an Instrumental Variable for Fox News viewership: the channel position of Fox News in the zip code. As the authors explain, “Consider a viewer who just finished watching a television program, and begins to search for a new program. Their search will begin from the channel they were watching, which is likely to be in a low position. They are more likely to stop nearer to the original channel than further away.”
+\begin{enumerate}[label=(\roman*)]
+\item Explain why this Instrumental Variable is likely to be relevant. The authors use viewership data from 2005 to 2008; explain why the effect of channel order on viewership may be weaker today.
+\item Explain why this Instrumental Variable is likely to be valid.
+\item Now suggest some reasons why this Instrumental Variable may be invalid. How persuasive do you find these reasons?
+\end{enumerate}
+\sourcecite{\detokenize{source/tutorials/Econometrics 1 Tutorial Questions.pdf}}{p. 15}
+
+\textbf{Supplied class solution.}
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Relevance.} Channel surfers start from their previous channel, often low in the lineup, and tend to stop near it. A lower Fox News number increases the chance of encountering and watching it. Programme guides, search and streaming reduce sequential surfing and hence the first-stage effect today.
+\item \textbf{Validity.} Cable providers may choose numbers for technical or historical reasons unrelated to local political preferences. Conditional on controls, position should affect Republican vote share only through Fox News viewership. These are distinct assumptions: independence from other determinants of voting and exclusion of other causal channels.
+\item \textbf{Threats.} System quality may correlate with local socioeconomic composition; providers may give Fox a better position where demand or conservatism is greater; local provider--broadcaster negotiations may respond to political pressure. Those patterns threaten independence if not absorbed by controls; effects on other media exposure could threaten exclusion. The force of the objections depends on how lineups were determined; they cannot be dismissed on the basis of relevance alone.
+\end{enumerate}
+\sourcecite{\detokenize{source/tutorials/2026-11-13_05/class05_solutions.pdf}}{p. 1}
+\sourceinfo{The supplied answer groups political sorting threats under exclusion. The distinction between independence and exclusion is explicit above.}
+
+\Needspace{10\baselineskip}
+\subsection{Discussion Exercise 5.2: Example exam question.}\label{practice:3}
+\textbf{Question.} \textit{(Note: This is not a question about instrumental variables: this is an opportunity to revise our discussion of OLS and control variables.)}
+
+Rachel is a researcher interested in measuring the impact of wealth on happiness. Rachel surveys 100 people who have each won a \pounds10,000 lottery. Rachel also finds 900 people who bought tickets for the lottery but who did not win; she surveys these people too. Rachel indexes her respondents by $i\in\{1,\ldots,N\}$, where $N=1000$. Rachel creates a dummy variable $x_i$ for whether a person won the lottery: she sets $x_i=1$ for the 100 people who won, and $x_i=0$ for the 900 people who did not.
+
+For each interview respondent, Rachel creates an index of self-reported happiness: she denotes this by $y_i$. Rachel proposes running the following regression:
+\[y_i=\beta_0+\beta_1\cdot x_i+\beta_2\cdot z_i+\varepsilon_i.\]
+Rachel is discussing with her colleagues which variable (if any) she should include in the regression as $z_i$.
+\begin{enumerate}[label=(\roman*)]
+\item Andy suggests that Rachel should include as $z_i$ a dummy variable for whether respondent $i$ has booked an overseas holiday since the outcome of the lottery. Do you agree with Andy? Explain, using a Directed Acyclic Graph (‘DAG’). \hfill[20\%]
+\item Bettina suggests that Rachel should include as $z_i$ a dummy for whether -- prior to the lottery -- respondent $i$ had personal connections to the company running the lottery. Do you agree with Bettina? Explain, using a DAG. \hfill[20\%]
+\item Chris argues that Rachel should include as $z_i$ a dummy for whether -- prior to the lottery -- respondent $i$ owned a luxury yacht. Do you agree with Chris? Explain, using a DAG. \hfill[20\%]
+\item Daniela argues that Rachel should include as $z_i$ the number of lottery tickets that respondent $i$ purchased in the year prior to winning the lottery. Do you agree with Chris? Explain, using a DAG. \hfill[20\%]
+\item Ela argues, “I agree that you can estimate the effect on happiness of winning the lottery. But this is not the same as the effect of wealth on happiness. For that, you need to make some additional assumptions.” Explain what Ela means. \hfill[20\%]
+\end{enumerate}
+\sourcecite{\detokenize{source/tutorials/Econometrics 1 Tutorial Questions.pdf}}{pp. 15--16}
+
+\textbf{Supplied class solution.} Let $W$ be a win and $H$ happiness. In each DAG the path $W\to H$ may operate in addition to the arrows shown.
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Holiday: mediator.} $W\to\text{Holiday}\to H$. Do not control for it when estimating the total effect. If prizes fund holidays which raise happiness, controlling for holidays removes part of the increase.
+\item \textbf{Connections: possible confounder.} $W\leftarrow\text{Connections}\to H$. If connected people can influence the draw and differ in baseline happiness, controlling for connections is sensible. A properly random draw conditional on entry need not have this problem.
+\item \textbf{Yacht: not a confounder under the proposed design.} The supplied answer calls it a common effect, says it may affect happiness but not winning, and treats adjustment as optional. A graph consistent with the latter reasoning is $\text{Prior wealth}\to\text{Yacht}\to H$ and $\text{Prior wealth}\to H$, with no link from prior wealth or the yacht to the win. Then no backdoor path through yacht ownership needs blocking. If yacht ownership is instead a collider on a backdoor path, conditioning on it can open that path; controls are not optional just because they are common effects.
+\item \textbf{Ticket count: potential confounder.} The supplied DAG treats purchases as a common cause of winning and happiness. They affect the chance of winning and can also proxy for traits such as wealth or risk tolerance. For the proxy story, a possible backdoor path is $W\leftarrow\text{Tickets}\leftarrow\text{Wealth/risk tolerance}\to H$. Adjusting for purchases can block that path if purchases capture the way those traits affect the chance of winning.
+\item \textbf{A prize is not wealth in general.} A win can affect happiness by changing wealth or by making the winner feel lucky, blessed or guilty. Wealth from a lottery may also affect people differently from gradually accumulated wealth. A wealth interpretation needs the prize to act only through wealth; broader generalisation needs further assumptions.
+\end{enumerate}
+\sourcecite{\detokenize{source/tutorials/2026-11-13_05/class05_solutions.pdf}}{pp. 2--3}
+\sourceinfo{Part (iv) says “Chris” in both documents but presents Daniela's suggestion. For (iii), the supplied DAG has Yacht pointing to Happiness only; its prose calls Yacht a common effect of unspecified pre-lottery factors. Neither implies that conditioning on common effects is generally harmless.}
+
+\Needspace{13\baselineskip}
+\subsection{Algebraic Exercise 5.1: The Local Average Treatment Effect.}
+\textbf{Question.} Consider a case where the endogenous variable ($x$) is binary, as is the Instrumental Variable ($z$). Denote by $p_c$ the proportion of compliers; denote by $p_n$ the proportion of never-takers; denote by $p_a$ the proportion of always-takers (such that $p_c+p_n+p_a=1$). In the lecture, we learned that:
+\[
+\begin{aligned}
+\beta_{IV}&=\frac{\gamma}{\alpha}=\frac{E(y_i\mid z_i=1)-E(y_i\mid z_i=0)}{E(x_i\mid z_i=1)-E(x_i\mid z_i=0)}\\
+&=E(y_i(1)-y_i(0)\mid\text{Complier})
+\end{aligned}
+\]
+\begin{enumerate}[label=(\roman*)]
+\item Explain why $E(x_i\mid z_i=1)-E(x_i\mid z_i=0)=p_c$.
+\item Explain why
+\[\begin{aligned}
+E(y_i\mid z_i=1)&=p_a\cdot E(y_i(1)\mid\text{Always-taker})+p_c\cdot E(y_i(1)\mid\text{Complier})\\
+&\quad+p_n\cdot E(y_i(0)\mid\text{Never-taker}).
+\end{aligned}\]
+\item Write a similar expression for $E(y_i\mid z_i=0)$.
+\item Cancel terms to show that $\beta_{IV}=E(y_i(1)-y_i(0)\mid\text{Complier})$.
+\end{enumerate}
+\sourcecite{\detokenize{source/tutorials/Econometrics 1 Tutorial Questions.pdf}}{p. 17}
+
+\textbf{Supplied class solution.} Use an instrument independent of potential treatment statuses and outcomes, exclusion (outcomes depend on treatment, not directly on $z$), monotonicity (no defiers) and relevance ($p_c>0$). Write $y_i(d)$ for the outcome under treatment $d$.
+\begin{enumerate}[label=(\roman*)]
+\item For either value of $z$, always-takers are treated and never-takers are untreated. Compliers are treated only at $z=1$. Independence makes the type shares the same conditional on each value of $z$, so $E(x_i\mid z_i=1)=p_a+p_c$ and $E(x_i\mid z_i=0)=p_a$. The difference is $p_c$.
+\item By the Law of Iterated Expectations across types and exclusion,
+\[\begin{aligned}
+E(y_i\mid z_i=1)&=p_aE(y_i(1)\mid\text{Always-taker})+p_cE(y_i(1)\mid\text{Complier})\\
+&\quad+p_nE(y_i(0)\mid\text{Never-taker}).
+\end{aligned}\]
+\item At $z=0$, only the compliers change treatment:
+\[\begin{aligned}
+E(y_i\mid z_i=0)&=p_aE(y_i(1)\mid\text{Always-taker})+p_cE(y_i(0)\mid\text{Complier})\\
+&\quad+p_nE(y_i(0)\mid\text{Never-taker}).
+\end{aligned}\]
+\item Subtraction cancels the always-taker and never-taker terms. The reduced form is $p_c[E(y_i(1)\mid\text{Complier})-E(y_i(0)\mid\text{Complier})]$; divide by the first stage $p_c$ to get $E(y_i(1)-y_i(0)\mid\text{Complier})$.
+\end{enumerate}
+Only compliers change treatment when the instrument changes. The reduced form averages their gains over the whole population; the first stage divides out their population share.
+\sourcecite{\detokenize{source/tutorials/2026-11-13_05/class05_solutions.pdf}}{pp. 4--5}
+
+\Needspace{12\baselineskip}
+\subsection{Coding Exercise 5.1: The Hajj lottery.}
+\textbf{Question.} Download the dataset \texttt{HajjLottery.RData}.
+\begin{enumerate}[label=(\roman*)]
+\item Replicate the results in the following table (which we saw in the lecture). (Do not worry if the standard errors differ slightly -- in this case, this is for a reason that we did not discuss.) For the estimates in column 4, use the \texttt{ivreg} command from the \texttt{AER} package.
+\item Show how you can obtain identical point estimates to those in column 4 by using a ‘two-stage least squares’ approach.
+\item The variable \texttt{Urban} is a dummy variable for whether the respondent lives in an urban area. Suppose that this does not change over time. What share of the sample live in urban areas? Now, create a variable ‘\texttt{Urban} $\times$ \texttt{Hajj2006}’, and use this as the outcome for an instrumental variable estimation (again, instrumenting Hajj attendance with lottery success). Think: what does this coefficient measure, and why?
+\end{enumerate}
+\par\noindent\makebox[\linewidth][c]{\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lccccc}
+ & (1)&(2)&(3)&(4)&(5)\\
+ & First&Second&Reduced&IV&Control\\
+ & stage&stage&form&estimation&function\\\hline
+Dummy: Lottery success &$0.85^{***}$&&$0.16^{**}$&&\\
+ &(0.02)&&(0.05)&&\\
+Dummy: Attended Hajj &&$0.19^{***}$&&$0.18^{**}$&$0.18^{**}$\\
+ &&(0.05)&&(0.06)&(0.06)\\
+First-stage residuals &&&&&0.05\\
+ &&&&&(0.12)\\
+Constant &$0.14^{***}$&$-0.12^{**}$&$-0.08^{*}$&$-0.11^{**}$&$-0.11^{**}$\\
+ &(0.02)&(0.04)&(0.03)&(0.04)&(0.04)\\
+Observations &1605&1593&1593&1593&1593
+\end{tabular}}\par
+\sourcecite{\detokenize{source/tutorials/Econometrics 1 Tutorial Questions.pdf}}{pp. 17--18}
+
+\textbf{Supplied class solution.} The R script supplies the implementation for (i)--(iii); the solution PDF supplies the interpretation of the five columns. Adjust the data directory before running the original code.
+
+\textbf{(i) Replication and table interpretation.}
+\begin{Verbatim}[breaklines,fontsize=\footnotesize]
+# Econometrics I: Week 5 -- The Hajj lottery
+# Run the whole file with RStudio's Source button, or:
+# source("/Users/angelicabozzi/Desktop/HajjIV/TutorialCode_Week5.R")
+
+# Change this path only if you move the HajjIV folder.
+data_dir <- "/Users/angelicabozzi/Desktop/HajjIV"
+
+required_packages <- c("AER", "knitr")
+missing_packages <- required_packages[
+  !vapply(required_packages, requireNamespace, logical(1), quietly = TRUE)
+]
+if (length(missing_packages)) {
+  stop("Install the following R packages first: ",
+       paste(missing_packages, collapse = ", "))
+}
+
+# The supplied .RData and HajjLottery.dta contain the same 1,605 observations.
+# Use the .RData requested in the tutorial; no Stata import package is needed.
+# Load into a separate environment so that existing workspace objects are safe.
+hajj_input <- new.env()
+load(file.path(data_dir, "HajjLottery.RData"), envir = hajj_input)
+hajj <- as.data.frame(hajj_input$data)
+required_variables <- c("y", "LotterySuccess", "AttendedHajj", "Urban")
+stopifnot(all(required_variables %in% names(hajj)))
+
+# (i) Replicate the five columns of the lecture table.
+# Twelve respondents have missing y, but observed attendance and lottery status.
+# Keep all available observations for column 1; select the y sample separately.
+first_stage <- lm(AttendedHajj ~ LotterySuccess, data = hajj)
+outcome_data <- hajj[
+  complete.cases(hajj[c("y", "AttendedHajj", "LotterySuccess")]),
+]
+
+# Column 2 is an OLS regression, labelled "Second stage" in the lecture table.
+# It uses actual attendance, so it is not the second step of 2SLS.
+ols_estimation <- lm(y ~ AttendedHajj, data = outcome_data)
+reduced_form <- lm(y ~ LotterySuccess, data = outcome_data)
+iv_estimation <- AER::ivreg(
+  y ~ AttendedHajj | LotterySuccess, data = outcome_data
+)
+
+# For exact equality with IV, estimate the control-function first stage on the
+# same observations as the outcome regression (1,593), rather than column 1's
+# full sample (1,605). The lecture's coefficients still match to two decimals.
+first_stage_common <- lm(AttendedHajj ~ LotterySuccess, data = outcome_data)
+outcome_data$first_stage_residuals <- residuals(first_stage_common)
+control_function <- lm(
+  y ~ AttendedHajj + first_stage_residuals, data = outcome_data
+)
+\end{Verbatim}
+\begin{itemize}
+\item \textbf{(1) First stage:} Lottery success increases attendance by about $0.85$; under the LATE assumptions this is the complier share. The intercept $0.14$ is attendance among lottery losers, the always-taker share. The never-taker share is approximately $1-0.85-0.14=0.01$.
+\item \textbf{(2) OLS (printed ``Second stage''):} Regress $y$ on actual attendance, not fitted attendance. The attendance coefficient $0.19$ is an association subject to endogeneity and omitted-variable bias; the intercept $-0.12$ is mean $y$ for non-attendees.
+\item \textbf{(3) Reduced form:} Regress $y$ on lottery success. The success coefficient is $0.16$ and the intercept $-0.08$ is the mean for lottery losers.
+\item \textbf{(4) IV:} Instrument attendance with success. The estimated effect for compliers is $0.18$ under the LATE assumptions. The intercept $-0.11$ is the fitted IV intercept at zero attendance, not necessarily mean $y$ among observed non-attendees.
+\item \textbf{(5) Control function:} Include actual attendance and the first-stage residual in the outcome equation. The attendance slope equals IV with the common sample. The residual slope ($0.05$) is not significant in the lecture table; the similar OLS, IV and control-function estimates do not prove absence of endogeneity. The residual is attendance variation orthogonal to the lottery, not necessarily all endogenous.
+\end{itemize}
+\begin{Verbatim}[breaklines,fontsize=\footnotesize]
+models <- list(
+  "First stage (1)" = first_stage,
+  "OLS (2)" = ols_estimation,
+  "Reduced form (3)" = reduced_form,
+  "IV (4)" = iv_estimation,
+  "Control function (5)" = control_function
+)
+terms <- c("LotterySuccess", "AttendedHajj", "first_stage_residuals", "(Intercept)")
+results <- data.frame(
+  Term = c("Dummy: Lottery success", "Dummy: Attended Hajj",
+           "First-stage residuals", "Constant", "Observations"),
+  check.names = FALSE
+)
+
+for (model_name in names(models)) {
+  model <- models[[model_name]]
+  coefficients <- coef(summary(model))
+  cells <- vapply(terms, function(term) {
+    if (!term %in% rownames(coefficients)) return("")
+    p <- coefficients[term, 4]
+    stars <- if (p < 0.001) "***" else if (p < 0.01) "**" else if (p < 0.05) "*" else ""
+    sprintf("%.2f%s (%.2f)", coefficients[term, 1], stars, coefficients[term, 2])
+  }, character(1))
+  results[[model_name]] <- c(cells, as.character(nobs(model)))
+}
+
+cat("\n(i) Lecture table: coefficients and conventional standard errors\n")
+print(knitr::kable(results, format = "simple", align = c("l", rep("r", 5))))
+cat("\nStars: * p < 0.05; ** p < 0.01; *** p < 0.001.\n",
+    "The lecture used standard errors clustered by clusterid.\n",
+    "That identifier is absent from the four-variable teaching dataset,\n",
+    "so standard errors and stars can differ, as the question allows.\n",
+    "Samples: ", nobs(first_stage), " in column 1 and ",
+    nobs(iv_estimation), " in the outcome regressions.\n", sep = "")
+\end{Verbatim}
+Twelve respondents lack $y$, so column (1) has 1,605 observations and columns (2)--(5) have 1,593. The lecture used clustered standard errors, but the teaching file lacks the cluster identifier, so conventional SEs and stars can differ.
+\sourcecite{\detokenize{source/tutorials/2026-11-13_05/class05_solutions.pdf}}{pp. 6--7}\par
+\sourcecite{\detokenize{source/tutorials/2026-11-13_05/TutorialCode_Week5.R}}{lines 1--84}
+
+\textbf{(ii) Manual 2SLS.} Fit attendance on success and then regress $y$ on fitted attendance; both stages must use the same 1,593 rows as IV. The first stage used in the exact Wald ratio is refitted on those rows, not taken from the printed full-sample column (1). The slope is $0.18252159$ and intercept $-0.10839010$ (independent recomputation), identical for manual 2SLS, IV and the control function. Use IV standard errors, not the ordinary \texttt{lm} SE from the fitted-regressor regression.
+\begin{Verbatim}[breaklines,fontsize=\footnotesize]
+# (ii) Manual two-stage least squares.
+# Both stages must use the same observations as ivreg.
+outcome_data$AttendedHajj_hat <- fitted(first_stage_common)
+manual_second_stage <- lm(y ~ AttendedHajj_hat, data = outcome_data)
+
+point_estimates <- data.frame(
+  Method = c("Manual 2SLS", "AER::ivreg", "Control function"),
+  Intercept = c(coef(manual_second_stage)[["(Intercept)"]],
+                coef(iv_estimation)[["(Intercept)"]],
+                coef(control_function)[["(Intercept)"]]),
+  Attendance = c(coef(manual_second_stage)[["AttendedHajj_hat"]],
+                 coef(iv_estimation)[["AttendedHajj"]],
+                 coef(control_function)[["AttendedHajj"]])
+)
+wald_estimate <- unname(
+  coef(reduced_form)["LotterySuccess"] /
+    coef(first_stage_common)["LotterySuccess"]
+)
+stopifnot(
+  max(abs(point_estimates$Intercept - point_estimates$Intercept[2])) < 1e-10,
+  max(abs(point_estimates$Attendance - point_estimates$Attendance[2])) < 1e-10,
+  abs(wald_estimate - coef(iv_estimation)[["AttendedHajj"]]) < 1e-10
+)
+
+cat("\n(ii) Identical point estimates\n")
+print(point_estimates, row.names = FALSE, digits = 8)
+cat(sprintf("Wald ratio, using the common sample: %.8f\n", wald_estimate))
+cat("Use ivreg standard errors for IV inference. The ordinary lm standard\n",
+    "errors from the manual second stage are not valid 2SLS standard errors.\n",
+    sep = "")
+print(summary(iv_estimation))
+\end{Verbatim}
+\sourcecite{\detokenize{source/tutorials/2026-11-13_05/TutorialCode_Week5.R}}{lines 86--116}
+
+\textbf{(iii) Urban residence among compliers.} The sample urban share is $1082/1605=67.41\%$. Attendance (called \texttt{Hajj2006} in the question) is \texttt{AttendedHajj} in the teaching data. With $U$ the fixed urban indicator and $D$ attendance, the constructed outcome is $Y^*=UD$. Then $Y^*(1)-Y^*(0)=U$ for each respondent, so under the IV assumptions the slope equals $E[U\mid\text{Complier}]=0.677845$ ($67.78\%$, $N=1605$). It measures where compliers live, not an effect of attendance on urban residence. This part uses no $y$, so it retains respondents with missing $y$.
+\begin{Verbatim}[breaklines,fontsize=\footnotesize]
+# (iii) Urban residents in the sample and among compliers.
+# This exercise does not use y, so keep respondents whose y is missing.
+urban_share <- mean(hajj$Urban, na.rm = TRUE)
+urban_data <- hajj[
+  complete.cases(hajj[c("Urban", "AttendedHajj", "LotterySuccess")]),
+]
+# The question calls attendance Hajj2006; its name in the data is AttendedHajj.
+urban_data$UrbanHajj <- urban_data$Urban * urban_data$AttendedHajj
+urban_iv <- AER::ivreg(
+  UrbanHajj ~ AttendedHajj | LotterySuccess, data = urban_data
+)
+urban_complier_share <- coef(urban_iv)[["AttendedHajj"]]
+
+cat("\n(iii) Urban residents\n")
+cat(sprintf("Sample urban share: %d / %d = %.6f (%.2f%%).\n",
+            sum(hajj$Urban == 1, na.rm = TRUE), sum(!is.na(hajj$Urban)),
+            urban_share, 100 * urban_share))
+cat(sprintf("Urban share among compliers: %.6f (%.2f%%); N = %d.\n",
+            urban_complier_share, 100 * urban_complier_share, nobs(urban_iv)))
+print(summary(urban_iv))
+cat("With random lottery assignment, exclusion, monotonicity and a relevant\n",
+    "instrument, IV identifies E[Urban | complier] when Urban is unchanged\n",
+    "by assignment or attendance. For the constructed outcome Y* = Urban * D,\n",
+    "Y*(1) - Y*(0) = Urban. The resulting LATE is the urban share among\n",
+    "compliers, not an effect of Hajj attendance on urban residence.\n", sep = "")
+
+cat("\nWeek 5 completed. All point-estimate equality checks passed.\n")
+\end{Verbatim}
+\sourcecite{\detokenize{source/tutorials/2026-11-13_05/TutorialCode_Week5.R}}{lines 118--144}
+
+\clearpage\subsection{Supplied R script}
+\noindent\verb|TutorialCode_Week5.R|, reproduced in full.
+\sourcecite{\detokenize{source/tutorials/2026-11-13_05/TutorialCode_Week5.R}}{lines 1--144}
+\begin{Verbatim}[breaklines,fontsize=\footnotesize]
+# Econometrics I: Week 5 -- The Hajj lottery
+# Run the whole file with RStudio's Source button, or:
+# source("/Users/angelicabozzi/Desktop/HajjIV/TutorialCode_Week5.R")
+
+# Change this path only if you move the HajjIV folder.
+data_dir <- "/Users/angelicabozzi/Desktop/HajjIV"
+
+required_packages <- c("AER", "knitr")
+missing_packages <- required_packages[
+  !vapply(required_packages, requireNamespace, logical(1), quietly = TRUE)
+]
+if (length(missing_packages)) {
+  stop("Install the following R packages first: ",
+       paste(missing_packages, collapse = ", "))
+}
+
+# The supplied .RData and HajjLottery.dta contain the same 1,605 observations.
+# Use the .RData requested in the tutorial; no Stata import package is needed.
+# Load into a separate environment so that existing workspace objects are safe.
+hajj_input <- new.env()
+load(file.path(data_dir, "HajjLottery.RData"), envir = hajj_input)
+hajj <- as.data.frame(hajj_input$data)
+required_variables <- c("y", "LotterySuccess", "AttendedHajj", "Urban")
+stopifnot(all(required_variables %in% names(hajj)))
+
+# (i) Replicate the five columns of the lecture table.
+# Twelve respondents have missing y, but observed attendance and lottery status.
+# Keep all available observations for column 1; select the y sample separately.
+first_stage <- lm(AttendedHajj ~ LotterySuccess, data = hajj)
+outcome_data <- hajj[
+  complete.cases(hajj[c("y", "AttendedHajj", "LotterySuccess")]),
+]
+
+# Column 2 is an OLS regression, labelled "Second stage" in the lecture table.
+# It uses actual attendance, so it is not the second step of 2SLS.
+ols_estimation <- lm(y ~ AttendedHajj, data = outcome_data)
+reduced_form <- lm(y ~ LotterySuccess, data = outcome_data)
+iv_estimation <- AER::ivreg(
+  y ~ AttendedHajj | LotterySuccess, data = outcome_data
+)
+
+# For exact equality with IV, estimate the control-function first stage on the
+# same observations as the outcome regression (1,593), rather than column 1's
+# full sample (1,605). The lecture's coefficients still match to two decimals.
+first_stage_common <- lm(AttendedHajj ~ LotterySuccess, data = outcome_data)
+outcome_data$first_stage_residuals <- residuals(first_stage_common)
+control_function <- lm(
+  y ~ AttendedHajj + first_stage_residuals, data = outcome_data
+)
+
+models <- list(
+  "First stage (1)" = first_stage,
+  "OLS (2)" = ols_estimation,
+  "Reduced form (3)" = reduced_form,
+  "IV (4)" = iv_estimation,
+  "Control function (5)" = control_function
+)
+terms <- c("LotterySuccess", "AttendedHajj", "first_stage_residuals", "(Intercept)")
+results <- data.frame(
+  Term = c("Dummy: Lottery success", "Dummy: Attended Hajj",
+           "First-stage residuals", "Constant", "Observations"),
+  check.names = FALSE
+)
+
+for (model_name in names(models)) {
+  model <- models[[model_name]]
+  coefficients <- coef(summary(model))
+  cells <- vapply(terms, function(term) {
+    if (!term %in% rownames(coefficients)) return("")
+    p <- coefficients[term, 4]
+    stars <- if (p < 0.001) "***" else if (p < 0.01) "**" else if (p < 0.05) "*" else ""
+    sprintf("%.2f%s (%.2f)", coefficients[term, 1], stars, coefficients[term, 2])
+  }, character(1))
+  results[[model_name]] <- c(cells, as.character(nobs(model)))
+}
+
+cat("\n(i) Lecture table: coefficients and conventional standard errors\n")
+print(knitr::kable(results, format = "simple", align = c("l", rep("r", 5))))
+cat("\nStars: * p < 0.05; ** p < 0.01; *** p < 0.001.\n",
+    "The lecture used standard errors clustered by clusterid.\n",
+    "That identifier is absent from the four-variable teaching dataset,\n",
+    "so standard errors and stars can differ, as the question allows.\n",
+    "Samples: ", nobs(first_stage), " in column 1 and ",
+    nobs(iv_estimation), " in the outcome regressions.\n", sep = "")
+
+# (ii) Manual two-stage least squares.
+# Both stages must use the same observations as ivreg.
+outcome_data$AttendedHajj_hat <- fitted(first_stage_common)
+manual_second_stage <- lm(y ~ AttendedHajj_hat, data = outcome_data)
+
+point_estimates <- data.frame(
+  Method = c("Manual 2SLS", "AER::ivreg", "Control function"),
+  Intercept = c(coef(manual_second_stage)[["(Intercept)"]],
+                coef(iv_estimation)[["(Intercept)"]],
+                coef(control_function)[["(Intercept)"]]),
+  Attendance = c(coef(manual_second_stage)[["AttendedHajj_hat"]],
+                 coef(iv_estimation)[["AttendedHajj"]],
+                 coef(control_function)[["AttendedHajj"]])
+)
+wald_estimate <- unname(
+  coef(reduced_form)["LotterySuccess"] /
+    coef(first_stage_common)["LotterySuccess"]
+)
+stopifnot(
+  max(abs(point_estimates$Intercept - point_estimates$Intercept[2])) < 1e-10,
+  max(abs(point_estimates$Attendance - point_estimates$Attendance[2])) < 1e-10,
+  abs(wald_estimate - coef(iv_estimation)[["AttendedHajj"]]) < 1e-10
+)
+
+cat("\n(ii) Identical point estimates\n")
+print(point_estimates, row.names = FALSE, digits = 8)
+cat(sprintf("Wald ratio, using the common sample: %.8f\n", wald_estimate))
+cat("Use ivreg standard errors for IV inference. The ordinary lm standard\n",
+    "errors from the manual second stage are not valid 2SLS standard errors.\n",
+    sep = "")
+print(summary(iv_estimation))
+
+# (iii) Urban residents in the sample and among compliers.
+# This exercise does not use y, so keep respondents whose y is missing.
+urban_share <- mean(hajj$Urban, na.rm = TRUE)
+urban_data <- hajj[
+  complete.cases(hajj[c("Urban", "AttendedHajj", "LotterySuccess")]),
+]
+# The question calls attendance Hajj2006; its name in the data is AttendedHajj.
+urban_data$UrbanHajj <- urban_data$Urban * urban_data$AttendedHajj
+urban_iv <- AER::ivreg(
+  UrbanHajj ~ AttendedHajj | LotterySuccess, data = urban_data
+)
+urban_complier_share <- coef(urban_iv)[["AttendedHajj"]]
+
+cat("\n(iii) Urban residents\n")
+cat(sprintf("Sample urban share: %d / %d = %.6f (%.2f%%).\n",
+            sum(hajj$Urban == 1, na.rm = TRUE), sum(!is.na(hajj$Urban)),
+            urban_share, 100 * urban_share))
+cat(sprintf("Urban share among compliers: %.6f (%.2f%%); N = %d.\n",
+            urban_complier_share, 100 * urban_complier_share, nobs(urban_iv)))
+print(summary(urban_iv))
+cat("With random lottery assignment, exclusion, monotonicity and a relevant\n",
+    "instrument, IV identifies E[Urban | complier] when Urban is unchanged\n",
+    "by assignment or attendance. For the constructed outcome Y* = Urban * D,\n",
+    "Y*(1) - Y*(0) = Urban. The resulting LATE is the urban share among\n",
+    "compliers, not an effect of Hajj attendance on urban residence.\n", sep = "")
+
+cat("\nWeek 5 completed. All point-estimate equality checks passed.\n")
+\end{Verbatim}
+\clearpage

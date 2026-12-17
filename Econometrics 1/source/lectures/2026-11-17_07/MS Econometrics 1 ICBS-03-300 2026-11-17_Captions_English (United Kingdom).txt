@@ -1,0 +1,1737 @@
+[Auto-generated transcript. Edits may have been applied for clarity.]
+I would. Thanks for coming, guys.
+
+What time we got? 1102. We'll give people one more minute. Today's lecture starts with a discussion of the assessment.
+
+So you did well by turning up. How are things going?
+
+Well. Silence.
+
+No eye contact. What's going badly, guys? What's going badly or not going well?
+
+Is it summer internship applications? Is it econometrics? One is that the British weather in November?
+
+All of the above. All of the above. Any questions before we start?
+
+Anything we should discuss? Name tags.
+
+Name tags. Sorry, I should remember summer.
+
+Rachel. Got it. Yep. Good. All right, well, let's make a start.
+
+So today we continue our discussion of regression. And in particular, remember what we did last week.
+
+Last week we were talking about panel data.
+
+And remember panel data is data where you observe the same individual more than once.
+
+And last week we did this in the context of American states where they changed the beer tax.
+
+And we were looking at road fatalities, and we were talking about how we could exploit the panel nature of the data in order to control for what.
+
+Wow. Very good. Very good. Time invariant state specific fixed effects.
+
+I would have accepted fixed effect as well. But yes, we control for the fixed effect.
+
+Today what we're going to do is we're going to take a step forward and think about in many respects a more.
+
+Well, in some respects you'll see it's actually quite an old idea, but also a more modern idea.
+
+Thinking about difference in differences and event studies. This is actually the thing that you're going to do your group presentations on.
+
+So you the chosen ones.
+
+By chosen, I mean you chose to come here this morning and I appreciate that you, the chosen ones, will be hearing about what's going on.
+
+And the rest, I guess, can look it up online. Okay.
+
+So what we're going to do today is we're going to talk about diff and diff and event study estimators.
+
+And this is the class of estimators that you will need to apply for your group presentation.
+
+Okay. So what we're going to do today later today possibly tomorrow is released a list of academic papers.
+
+So you look at the list. Your group will be there and against your group name is going to be an academic paper.
+
+You download it and you read it with your group.
+
+You then present in your usual tutorial slot in week ten, which is either Thursday 11th of December or Friday the 12th.
+
+So this is a typo. It should be Thursday or Friday.
+
+So your normal slot for the tutorial in week ten, you and your group stand up and present and it will be assessed by me and by your tutor.
+
+Okay. Um, you then submit your slides and your R code by noon on Wednesday.
+
+So everybody submits by noon on Wednesday, and then you give the presentations on Thursday and Friday.
+
+Okay. All happy. So how are we going to assess it.
+
+There's going to be three criteria. First is the academic substance of the presentation.
+
+So for example, does the discussion outline the research question and the key findings in particular.
+
+Second the presentation style. And third the quality and clarity of the submitted R code.
+
+Does it run? Is it well commented and well structured? Hey guys, how's it go?
+
+So let me give some additional rules for the presentations.
+
+And then we will talk about a little more detail about things you might want to think about.
+
+And then take any questions. So the presentation should last for close to ten minutes per group.
+
+And in that time every group member has to present you have to share the time approximately equally.
+
+Now remind me there are five people in a group. Six people five.
+
+There we go. So it's about two minutes each and you and your group coordinate to work out which two minutes.
+
+Please do not contact the authors of the academic papers.
+
+Okay. There's really this is about you getting the academic paper and the code and working with it.
+
+And if everyone starts emailing authors, then they all come back to me and say, oh, this student asked me this question, let's not do it.
+
+Don't contact the authors. Um, even if one of the authors is a professor here at Imperial, in the case of Mirabel, please don't.
+
+Also, do not discuss the presentation with other groups, either this year's cohort or last year's cohort.
+
+It's a much better exercise if you're discussing within your group only. I've mentioned this before.
+
+I'll say it again. You may may use gen AI, for example, for translating code from Stata to R.
+
+So for example, when you go online to the academic paper, you will actually find the replication data and replication code.
+
+And most of that replication code will be in Stata. It's very straightforward to ask the gen AI to translate that to R.
+
+I don't mind you doing that. This replication exercise is not an exercise in getting you to jump through hoops for the sake of it.
+
+It's about learning that data sets are available online and you can work with them.
+
+Okay, so I'm happy for you to use Genii. Genii to do that specifically.
+
+Let me tell you a little bit more about this in this day and age. It's changed five years ago.
+
+Maybe if as an academic, if I publish an academic paper in a journal,
+
+the journal says, we would like you to give us your data and the code that you used.
+
+Now, that always has to be anonymous. So I can't give out the names. The Pakistani, you know, small business owners that we talked about.
+
+But we provide the data and we also provide the code so that somebody else can come back later and check it and say, oh, look, look, look.
+
+Actually, the coding decision you made on line 45 is wrong and it makes a big difference to your results.
+
+That's called replication replicability. So what we're doing in this exercise is you will go on to the website of the academic
+
+journal that has published the particular paper on your list assigned to your group.
+
+You will download their data in their replication package and then you will run it.
+
+And as I say, most of them are in Stata. You have to run it in R, okay.
+
+Now you will actually do a dry run for that exercise in.
+
+I've forgotten if it's this week's tutorial or next week's tutorial. Does someone want to tell us?
+
+Is it? Does anyone know? What do you do this week?
+
+You're doing this week's lecture in this week's tutorial, right? Yeah. Okay.
+
+So this week in your tutorial, you will actually go on to the website for the paper we're going to present today.
+
+So today I'm using an academic paper to talk about difference in differences and event studies.
+
+You will go on the website download the data set and you will work on the replication package just as you will in your group presentation.
+
+Okay. Um, okay. Other guidance you may don't have to, but you may wish to use these or similar questions.
+
+So first, what's the author's research question. Second, how do the authors write their econometric model or models?
+
+Remember what I've always said?
+
+Writing the model is important and the subscripts are hugely informative about what's going on, so probably you want to pay attention to that.
+
+What are the author's conclusions? And then finally we want you to make a decision either policymaker or business leader.
+
+How would you explain this result. So you can imagine a policymaker or a business leader who is obviously intelligent,
+
+aware of the issues, but maybe hasn't studied event study estimators in econometrics one.
+
+So how would you explain the results in intuitive terms? Please let us know if you're struggling with any part of the code.
+
+I suspect in an age of AI, that's going to be much less of an issue than it was even two years ago.
+
+But please let us know. Like we say, really, this is an exercise in getting you to think about events, study estimators,
+
+and think about how you would present econometrics in an engaging way and working with the data as part of that.
+
+But this is not climbing Mount Everest in order to get the the data files to work.
+
+Okay. So please let us know if you're struggling with any part of it. Above all, I hope you enjoy the challenge.
+
+Um, when we came up with this assessment, we realised it's going to be a bit of work.
+
+It's a non-trivial share of your overall grade, of course,
+
+but also hopefully it's interesting to find that you can go on a website, download the author's data, work with it.
+
+What we will not do in this assessment, but you may want to do later on, either in industry or indeed if you go into research,
+
+is to download their data set and then think about a variation on the model.
+
+What happens if I change the model? What happens if I just run it for I don't know. Firms in an urban area or whatever, we're not doing that.
+
+But part of what we're trying to emphasise is that there's that flexibility is available to us these days,
+
+given the replication, uh, movement that puts this data in code online.
+
+Um, okay. Any questions about any of that? Before we go on, let me give you one minute.
+
+Talk to the people around you. I want to take a round of questions. I'm sure there are things about the assignment that you're not clear about.
+
+Have a quick chat. Questions.
+
+Are we taking. Questions. Questions.
+
+Anything people want to clarify? No.
+
+Yes. Jocelyn, are we just going to say.
+
+Yes. Yeah. Well, you probably want to follow these questions as we said, but that's right.
+
+You're presenting this presenting the paper, the research questions, the method, the results.
+
+Um, and then how you explain that result either to a policymaker or a business leader.
+
+You're welcome to talk about limitations. These are all good papers published in good journals.
+
+So every paper has limitations. There's not going to be some massive flaw that I'm asking you to find.
+
+When you look at the PDF of a signed papers, you will see that you have your group,
+
+then you have the academic paper, and then it actually asks you, tells you which parts to replicate.
+
+So there might be 20 regression tables and 30 figures.
+
+You have to do like one column of one regression table and one figure what we're asking most people to do.
+
+Now we pick that on purpose because it's important to the result.
+
+So you could focus your discussion of results around the stuff you have to replicate.
+
+Yeah. Great. Other questions? Nope.
+
+Fine. Yes, Tina. That's how we do stuff.
+
+No, you do not. I mean, you're welcome to.
+
+If there's some part of the paper that you think really resonates with something that you did with one of my colleagues in another module.
+
+By all means, mention it. But in a ten minute presentation, I'm not asking you to kind of draw in lots of other economic ideas.
+
+The papers themselves are quite chunky,
+
+so there's going to be enough to kind of try to digest in the paper itself without needing to bring in all the other stuff.
+
+Yeah. Great question. All good.
+
+Fine. Well, let's actually talk about what we're talking about then.
+
+So let's go on. We're going to talk about differences in difference estimation. And then think about after the coffee.
+
+After the coffee break we're going to think about how this generalises to event study estimation.
+
+Um. This week the required reading is not the textbook.
+
+So the required reading this week is this paper by Miller in the Journal of Economic Perspectives,
+
+which is a really nice discussion on this class of models, which is kind of written for undergrad level.
+
+And then maybe it gets a little bit into grad level. So this paper goes beyond our discussion in several respects.
+
+I'd like you to read all of the paper, but you don't need to understand aspects of it that go beyond our lecture discussion.
+
+Okay. Okay. So here's the data set.
+
+Today what have we done. We've done a lot of Pakistan. We did Hajj. We did drink driving last week.
+
+This week we're talking about voting in Switzerland. So anyone here Swiss usually at this point if anyone is Swiss,
+
+they don't want to put their hand up because they know I'm just going to ask them about Swiss referenda.
+
+But this is a paper using, um, event study methods to think about election closeness and voter turnout.
+
+Okay. So this is the paper that you're going to download. Um, rather download the replication package in the tutorial this week.
+
+And this is the paper we're going to talk about today.
+
+So the question is a very interesting one, which is when you're having some kind of election, what is the effect of close polls on voter turnout.
+
+So in other words, we get all sorts of opinion polls in the lead up to votes.
+
+If an opinion poll comes out and says this vote looks like it's going to be close, what is the impact of that on whether people turn up to vote?
+
+Okay, so here's an example from two years ago where in the lead up to the election,
+
+most of the prediction markets and other polls seem to be leaning towards Trump.
+
+And then in Iowa in early November, there was a surprising poll that said that Harris was actually going to win the election.
+
+Turned out that poll was wrong.
+
+But the question is, what happens if you have this kind of shock where an unexpected poll is released, tells people a vote is going to be close?
+
+Does this encourage people to go and vote or not? So the authors study this in the context of Switzerland.
+
+A Switzerland has a long tradition of direct democracy. That's to say, they often decide high stakes issues by national referendum.
+
+So it's different to Britain, where almost nothing is decided by a national referendum.
+
+But in Switzerland they put referenda to the people on a semi-regular basis.
+
+So this is a paper in which the authors think about voting patterns just in Geneva, across 52 separate referenda.
+
+Okay. Now, in this context, there's a few nice features that help us actually try to answer this research question.
+
+The first is that in Switzerland, early voting is typical.
+
+So mostly this is using postal voting. So 90% of those voting did so did so by postal vote.
+
+So this means that the authors are actually able to use publicly available data to observe, like the date that different votes arrive.
+
+Obviously you don't know whom they voted for, but you can see what date each vote arrived.
+
+Now, the other interesting thing is that pre-election polls have been conducted for all, nearly all referenda since June of 1998.
+
+Now, just to be clear, if you're following British politics or American politics, you're probably used to loads of opinion polls coming out.
+
+Some of them are very good, some of them not so good in Switzerland.
+
+There is like a very big pre-election poll that gets released usually about 11 days before the voting date.
+
+So that's going to be the key event that we're going to be studying here. You'll see that especially after the coffee break.
+
+So it's a very simple and very elegant question.
+
+It's basically saying, all right, we've got this big opinion poll which gets released about 11 days before the actual voting date in the referendum.
+
+If the opinion poll says that things are close, what happens to the voting rate?
+
+And we can observe the voting rate using what they're calling turnout rate.
+
+But really, this is like mail in rate. You're mailing in your your ballot.
+
+Okay. So everyone understand the basic idea causal question that we're trying to explore is what happens if we have a close opinion poll.
+
+What does that do causally to turnout. Now typically at this point I get everyone to talk to the people around them.
+
+And I say, let's think of reasons that we might have confounders. Let's skip on today, but you get the idea.
+
+We're not just going to run a naive OLS regression of turnout on closeness.
+
+We want to exploit something about the shock now omitted variables.
+
+In this context, the authors mentioned three of which we will focus on two.
+
+First, it may be that voters turn out more when they anticipate a close election.
+
+So this is actually the causal effect that we're trying to measure.
+
+Second, there might be all sorts of other stuff going on in a referendum that causes people to turn out more and causes it to be close.
+
+Maybe something's a very impassioned issue, and therefore it's quite tightly contested, and everyone wants to go to the opinion poll.
+
+So this would be a classic example of a confounder, something that is affecting both closeness and turnout, and therefore acts as an omitted variable.
+
+There is a third category that the authors deal with, which is going to be less of a focus for us today,
+
+and that's what they call the political supply side.
+
+So in other words, you might actually have the political Campaigns, um, acting in ways that are correlated both with turnout and closeness.
+
+But the authors largely overlooked that one. They they discuss it, they do some analysis, but it's not the central focus.
+
+And it won't be the focus for us today. So if we were going to run an experiment, what would it look like?
+
+Remember I said previously, this is often an excellent way to start thinking about a research question.
+
+Remember when we talked about Hajj two weeks ago?
+
+I said the ideal thing would be if the Pakistani government just randomly put some people on a plane and refused other people to go on a plane.
+
+Okay. And then of course, we can't do that. But let's talk about what actually happened in the real world.
+
+And that led us to our instrumental variable strategy. So what would the ideal experiment be today?
+
+Well, the authors say the ideal experiment would randomly shock voters beliefs about
+
+closeness while holding fix the issue type in the political supply side.
+
+Now they haven't got that. This is not an experiment, but it's kind of a natural experiment.
+
+So as they say, they've got a setting that they think approximates that,
+
+which is specifically thinking about the sharp, sharp arrival of information about closeness.
+
+This is what we're going to focus on today.
+
+Now for the first half of today's lecture, I'm going to teach you about a thing called difference in differences.
+
+Okay. In order to do that, we're going to have one data point before the event.
+
+That's the same before the opinion poll is released and one data point after the opinion poll is released.
+
+After the coffee break, I'm going to show you more data. Okay.
+
+But I'm going to start by just thinking about data points just before and after.
+
+So each poll we're going to categorise as close or not close.
+
+This is going to be called treatment or control.
+
+So what we're going to observe is we're going to see some referenda that are close where the opinion poll says it's close.
+
+I mean other referenda where the opinion poll says it's not close.
+
+So treatment and control. And we're going to observe the voting rate the day before the poll is released and the day after the poll is released.
+
+Okay. So this is what something what we see in many empirical settings.
+
+I'll tell you a story about the City of London just before the coffee break. But this is quite common to many empirical settings.
+
+And this is going to give rise to what we call the diff in diff estimator. When you work with your applied papers,
+
+some of you will actually be required to look at the diff in diff estimator before you do the event study estimator.
+
+So in other words the before coffee break stuff and then the after coffee break stuff may both enter into your analysis.
+
+Let's see. So let's have a look at the data. Here's what it looks like.
+
+I've got a bunch of different referenda here. And they're indexed by the vote date.
+
+Now this is a little different to last week because remember last week at this point
+
+we started talking about American states he said is Arizona and co is Colorado.
+
+And it was that two letter label is what was kind of labelling the unit.
+
+I hear it's the vote date. It's the actual referendum itself.
+
+So let me tell you, if I remember, I actually looked this up just before the lecture March 2001.
+
+I think it was particularly a referendum about closer alignment with the EU, possibly even whether Switzerland should start talks to enter the EU.
+
+June 2001. It was something about whether the military could be armed when they do self-defence operations.
+
+I'd actually don't know. And this one here was actually about abortion, the right to abortion in Switzerland.
+
+So you get a whole range of different issues that get put up for popular votes in Switzerland.
+
+And notice the structure of the data, at least the data before the coffee break.
+
+For each unit I. I've got an outcome variable net turnout.
+
+This is going to be the share of voters who haven't voted who mail their ballots on that day.
+
+Okay, so I've got net turnout. I've got pre and post and then I've got treatment and control.
+
+Let's stop and think really carefully about the structure of this data. And remember the drink driving example from last week.
+
+Remember last week we had 1982 and 1988 two time periods.
+
+Well that's what we have this week. Pre the day before the poll is released and post the day after.
+
+Notice there's a little difference because 1982 it was the same year for all 50 or 48 states.
+
+1988 same year for all 48 states here.
+
+This is like the day before the opinion poll was released in March 2001, and this is the day before the opinion poll was released in June 2001.
+
+There's not the same calendar date, but conceptually it's the same thing.
+
+It's the day before the poll was released and then this is post. So this is acting like the time dimension that we saw last week.
+
+This is the outcome variable y. This one here is just acting like the state ID.
+
+This is like the identifier. And then over here notice what's going on.
+
+And this is really critical point to get your head around early on.
+
+This one here says that the opinion poll in March 2001 said that this is going to be a close referendum.
+
+And in June 2001, the opinion poll said this is going to be a close referendum.
+
+And the abortion opinion poll, it said this is unlikely to be a close opinion, a close referendum, but notice that this is a one even for the pre.
+
+So you might be saying, Simon, the day before the poll was released, how could they know what the poll was telling them?
+
+And you're right, they didn't know. They didn't know. That's part of what we're going to talk about when we say diff and diff.
+
+But we're going to code this as a one. So this is treatment. The treatment doesn't switch on when they announce the poll.
+
+This is a like a characteristic that doesn't change.
+
+Does everyone see that basic idea. Yeah. So there's our data.
+
+And the diff in diff estimator is very very simple.
+
+It's the average change in the outcome variable for those in the treatment group minus the average change for those in the control group.
+
+And I want to suggest that the easiest way to get this object is to run a regression.
+
+This regression here in particular. And in order to understand this regression we're going to think about this table.
+
+So we're going to break into four different groups.
+
+And you're going to have two minutes to talk really quickly. So you guys down the front here you're going to be not close to referenda the day before.
+
+You guys are close referenda the day before. Oh yeah.
+
+Okay. You guys are close referenda the day before.
+
+You guys are not close referenda the day after the poll is released and you guys are going to be close referenda the day after.
+
+Did I get that right? So it's not close. Before. After.
+
+Close before. After. Does everyone get that? So go and work out.
+
+Remember what I said about dummy variables? No intuition. Just think like a robot.
+
+The only time you're allowed to be robotic, okay? Be a robot. What does the estimating equation say is the average net turnout rate for your group?
+
+Talk talk talk. And it's there in front of you. You just have to look it up and interpret it.
+
+Will you close or not close. Did I change or cancel everything?
+
+Cancel everything. Not close before. Not close after.
+
+Close before. Close after. Okay, good.
+
+And. All right.
+
+Let's crack on. Remind me. Not close.
+
+Before that, you use. If not close before.
+
+What's the average outcome here? Whole group.
+
+Is staring at his screen, hoping that I won't say hi, Sean. Tell us.
+
+Uh. Definitely let me know. Okay.
+
+There's beta. Not very good. Keep talking. If you want.
+
+Or you could stop. No. Keep going. So that means we can go on treatment?
+
+Yeah. At this point, if I start drawing on the board, Imperial will probably send me the bill.
+
+I wish I had a whiteboard here, and I don't, but I would scrub this out dramatically.
+
+Gone. You're not treat because you're not close. So treat is zero.
+
+So this term drops out and this term drops out. Are you before or after. Uh before.
+
+So zero as well. So it's y I t equals beta nought plus epsilon.
+
+But this is just this. If we say what's the average or the expected average turnout is just beta nought.
+
+So that's our cell here. Beta nought. Happy. What was your second status guys.
+
+It was not close after far away. Who wants to tell us.
+
+That zero beta beta zero plus beta two.
+
+Spot on. Everyone get that. You guys get that as well. Yeah. Beta two zero.
+
+No It's that they're very good. Tell me again.
+
+Close before. Was it close before? Come on, tell us, by the way.
+
+Hang on. Beta nought plus beta one. Because you're close. And this is.
+
+Remember, always look at the subscripts. You're correct. It's not treat it.
+
+It's treat sub I. So even though nobody knows yet that it's going to be a close that they're going to announce it's a close poll.
+
+It is. So yes beta no plus beta one. And. So the post the post drop out spot on.
+
+So we're in this cell here. The closed before.
+
+Yep. Very good you guys. The whole lot.
+
+Exactly. You have to do a bit of work over here, you guys. They're the only group that didn't get to drop anything at exactly right.
+
+So they are close and they are after. And they've got this interaction term.
+
+So we get this cell here. Now let's take some differences.
+
+It's not really helping is it. We'll do that in a minute. What happens if we think about the close.
+
+So the not close ones before versus after.
+
+Well if I go after minus before it's giving me beta two.
+
+Right. You said I said beta nought and I forgot who said beta nought plus beta two.
+
+The difference is beta two. Okay. Over here.
+
+We had this row here. The difference is beta two plus beta three.
+
+So we got two differences here. Finally I get to use my pen.
+
+We got the difference beta two which is between these two groups.
+
+And we've got beta two plus beta three, which is the difference for these two groups.
+
+So what if I take the difference in the differences? Well, clearly these cross out and I'm left with this guy here beta three.
+
+So there's two different ways of thinking about the same object. The first is beta three.
+
+In the regression is the coefficient on the interaction term three times post.
+
+But what interpretation do we give that. Well it's the difference in the differences.
+
+Now why does that matter. You'll see that in a minute when we talk about parallel trends.
+
+But when we talk about doing a diff in diff what we're saying is we've got some treat, some control.
+
+We observe them before we observe them after. And we're going to take the difference in the differences.
+
+Does everyone see that this is the so-called diff in diff estimator.
+
+So let's have a look. See this graphically.
+
+At this point. I want you guys to do a bit of work.
+
+You have been working. Keep working. Take out your calculator.
+
+What's a calculator? No. I'm joking. I know you know what calculators are, but take out your phone and open the calculator app.
+
+Or press record on your LM of choice. And it can just talk back.
+
+No, no. Take out the calculator app and I want you to work out for me what the average turnout was for your group.
+
+The average net turnout. See if I remember the groups close before are not close before not close after close before.
+
+Close after I got it. You guys have more work to do.
+
+Again, sorry. You just do.
+
+So notice here I haven't written beta nought one or whatever, but this is the regression I'm running and this is my regression table.
+
+So do the work. Bup bup bup bup bup. You guys are very, very generous.
+
+You're very kind to me. You've taken your calculators out or your phones out.
+
+You don't need to. Jocelyn's even taking her computer out.
+
+She's going to get R or Python all started up so that she can work out.
+
+All right. Jocelyn, what did r slash Python slash Matlab tell us for your group?
+
+Yeah. That's right. That's why I'm joking about R and Matlab. And you don't need your phones.
+
+Okay. These guys are doing all the hard work, not you. So 4.28 and that coefficient is right there.
+
+And Simon's not going to get in trouble with the facilities management by drawing on the board.
+
+But you see what's going on here. This is the control. Not close.
+
+Not close. The day after. This is the days since the pole. Minus one and one day before.
+
+Day after. So on average, the daily turnout. The day after.
+
+A not close pole, 4.28. All right.
+
+You guys were close the day before, weren't you? So what's happening? What's the average turnout for close the day before.
+
+Oh my goodness me. What's the average turnout for close the day after.
+
+Sorry. What am I adding here?
+
+Or did I say the wrong group? Yeah.
+
+Okay. I'm going to come back to you. Sorry. Remember my confusion?
+
+It has pedagogical value. You're learning about the four groups because I keep labelling them wrongly.
+
+Okay. Over here. The guys who have to do all the hard work. How am I going to get the average net turnout for close polls the day after?
+
+All the coefficients. Which gives me. Yeah, exactly.
+
+So it's going to be 4.2, -1.8 is going to be down about 3.1.5, 2.8 plus about one, 3.8, 3.8, 3.9.
+
+What did you get 3.84 and look here it is.
+
+Here it is 3.84. So that's interesting.
+
+Okay. We're looking at the two groups. I asked the wrong damn group, didn't I?
+
+I was supposed to ask you guys. You know, all too polite. Summer is smiling like I knew.
+
+I didn't want to say. All right. Tell me, Summer, what number should I put in there?
+
+4.7. Yeah.
+
+My goodness. Sorry, I thought I knew this lecture. It's that one minus that one which comes to 2.8.
+
+Very good. Thank you. You let me off the hook 2.8. And over here we have about 3.8.
+
+So you might look at these two points and you might say oh we're done.
+
+We're done. Because we can see that there is a difference in the follow up behaviour based on whether the election was close or not.
+
+Now, when I go to Pakistan and I run a randomised controlled trial that is legit.
+
+If I randomise, I can come back afterwards and just compare the treatment and the control.
+
+The same is true when the Pakistani government runs a lottery to put people on the plane to Hajj.
+
+We just look at the follow up. We do look at the pre for balance tests, but it's okay Econometric to look at the follow up.
+
+But here when we look at this it's like well this is a natural experiment in the real world.
+
+And there might be loads of reasons as we just discussed, that the close.
+
+Uh, opinion polls have different elections to the not close.
+
+So what we're going to do is we're basically using the before period in order to try to control for that.
+
+Okay. So now I'm not going to ask this group. I get 4.28. And then you guys here are going to tell me that it's what about 4.38.
+
+Finally I understand my own graph. Exactly. So just pause for a moment and have a look at this.
+
+Because this is interesting. Very simple regression even if I don't understand it.
+
+Very simple regression. But it's telling us two stories. First the day before the poll is released.
+
+The turnout is incredibly similar between close and not close.
+
+The day after the poll is released, we get this gap that opens up.
+
+Notice that both turnout rates decline. It's possible that everyone's getting a bit sick and tired of hearing about this forthcoming referendum.
+
+It's also possible that they release it on, I don't know, a Sunday night and everyone's busy at work on a Monday.
+
+There could be loads of factors explaining why both of them decline, but they decline in different ways.
+
+So everyone see that. So what are we going to do?
+
+Well, we're going to connect two different lines here. First, in the red line I'm connecting the turnout rate for the not close before.
+
+So the turnout rate for the not close after. Okay.
+
+So this is the number Jocelyn gave us to the number that summer gave us.
+
+Okay. We're seeing the downward trend. And now we're going to make the heroic assumption more on this shortly.
+
+The heroic assumption that what happened in the not close would have happened in the close.
+
+Absent the release of the opinion poll. So we're going to draw this second line and notice what's going on.
+
+If you understand this graph, I think you get the first half of the lecture.
+
+The second line is going to be a parallel line which starts from this point here.
+
+And that allows us to draw a fifth point on the graph 12345.
+
+Little blue cross here, which I've marked as the counterfactual.
+
+So this blue cross here is what we assume under this model would be the daily turnout rate for the close elections.
+
+If the poll were not released. So therefore what is the causal impact of releasing the poll?
+
+It's the difference between the actual data and the counterfactual and that there is beta three.
+
+So here is our crucial causal estimate.
+
+The end of our story for the for the first hour is to say that we think that releasing an opinion poll announcing that the result is close,
+
+as opposed to not close, increases the daily turnout rate by just under one percentage point, which is quite large.
+
+Given that the daily turnout rate is only about 4.3%, give or take.
+
+Does everyone see that idea? So just to recap the last few minutes, we've written this estimating equation.
+
+So very very simple but very elegant. The estimating equation is basically breaking the data into four groups because these are just dummy variables.
+
+And then the interaction what we really care about here is beta three.
+
+And beta three is the difference in the differences. Why do we care about that?
+
+Well we care about that because we're using the control group here. The not close Elections.
+
+Referenda. Opinion polls in order to provide us with.
+
+If you like an estimate for what the counterfactual would be.
+
+Question. Don't press page down on the slides.
+
+Talk to the people around you. What if treatment and control were less similar at baseline.
+
+So this is made up data. I mean this data is real and this data point is real.
+
+But I've just moved this one down in order to make a point. What would you do if that treatment and control were less similar at baseline?
+
+Talk to the people around you. Feel free.
+
+Probably no one brings a ruler anymore, but you all bring your phone. At the edge of the phone is a straight line.
+
+No. I'm joking. Feel free to. I've said too much. Talk talk talk. That's pretty good.
+
+Is. It.
+
+All right, guys, what are we doing? What are we going to do? Treatment and control are less similar at baseline.
+
+Now remember what would have happened three weeks ago. Randomised control trial.
+
+If treatment and control are not similar at baseline. Oh my goodness.
+
+We have wasted a huge amount of money because this is a randomised controlled trial.
+
+And the balance table is supposed to tell me that these groups look the same.
+
+And we talked about how the enumerators defrauded us or something like this.
+
+Okay. But now we're kind of more chilled because we're making some stronger assumptions.
+
+But what am I going to do if treatment and control are less similar at baseline? All right.
+
+I thought you had an answer. No. Do you want to tell us since I'm over here?
+
+Anyone got a ruler or the edge of their phone? Do you actually bring a ruler?
+
+No. You've got a phone. What are you going to do with your phone? Other than open, you know, GPT and ask it the answer.
+
+Go on. Measure the line between the lines.
+
+I mean, it's a close up spot on.
+
+Does everyone see this? I presume this is what Alex is going to say? Yeah. Everyone see this?
+
+So it's the same thing. Okay. Here. I was like, well, aren't I lucky?
+
+It just so happens that the day before these data points are really close.
+
+So my counterfactual is basically where the where I observe the control group anyway, if they're not so similar at baseline, that's okay.
+
+In week seven, not okay in week four or week five when we talked about randomised controlled trials or the Pakistani lottery,
+
+if the treatment and control group don't look the same there, something's gone wrong.
+
+But here it's okay. Like there might be a bunch of reasons why control Uh, can treatment look different?
+
+But we're going to make the assumption of what is called parallel trends much more on that shortly.
+
+And what the assumption is exactly what Alex said.
+
+You get your phone ruler and you just say, that's right, I'm going to move a parallel line up here, do a little, little dirt blue dot here.
+
+This is the counterfactual. So what's the estimated treatment effect. It's much smaller.
+
+Now if you bung this data into that regression then that's what beta three will be giving you anyway.
+
+It just works automatically. But what is beta three doing conceptually?
+
+It is doing this. It is moving a line up and saying, well, assuming we've got parallel trends, then the treatment effect is smaller.
+
+Pause. Remember last week for dramatic effect early in the lecture?
+
+I'm not a good actor. I never did acting. I was not a loss to the acting world.
+
+Um, but I but I said, oh my goodness. Uh, what if I just want to quit this lecture and we all go home.
+
+Aren't we all tired? And you're like. Quit the lecture and go home anyway.
+
+But what? How was I going to end the lecture very early last week? Who wants to remind us?
+
+One tiny addition of one tiny little letter would have ended last week's lecture in about the 15th minute.
+
+You're right. It might. Remember, I wrote the confounder and it was mu I.
+
+And then I had this, like little animation page down.
+
+Page up. And it's like if that little T appears, lecture is over.
+
+Right? If you think that there are time varying trends affecting beer taxes and fatalities, then I can't help you last week.
+
+That's called time varying unobservable.
+
+Now, this week, if you think hang on a minute, I'm not sure I want to believe that this would have been a perfect parallel line.
+
+What you're saying is. Move it. You're saying, I think that the unobservable here.
+
+Are time varying. So just to say that when I say this week or we're making these differences in differences assumption,
+
+that is the same assumption in a different context to what we did last week when we said mu I now same story mu I t lecture is over.
+
+Nothing to teach you last week a bit the same this week before the coffee break.
+
+Okay, if we think that I'm not sure I believe this parallel line thing.
+
+Well then in that case, differences in differences is not going to be giving you a consistent estimate.
+
+After the coffee break we still have to believe in this, but we've got ways of at least assessing its plausibility.
+
+But we'll talk about that. So parallel trends in the virtues of faith, the kind of attrition is never like using words like faith.
+
+They use more technical terms. So identifying assumptions. But this just means faith.
+
+Okay. The parallel trends assumption here says that the counterfactual for the treatment group is beta nought plus beta one plus beta two,
+
+i.e. exactly where Alex would have got us by putting his phone ruler on the screen.
+
+We need this assumption if we want to give a causal interpretation to our different diff estimate.
+
+So if you have some other story in your mind about why those lines should not be parallel, that's up to you.
+
+It's a matter of belief. But then we don't give a causal interpretation to beta three.
+
+After the coffee break we're going to talk more about that. Where does this assumption come from?
+
+Usually it's just a matter of faith. And here for reasons that we've seen and we'll see more after the coffee break,
+
+it really does feel as though the control and the treatment referenda were pretty similar until the release of the opinion poll.
+
+But sometimes you will see researchers or research papers that say my treatment group is large firms in Britain,
+
+my control group is small firms in Britain. And now I'm going to talk about the event is Brexit or something like this.
+
+So. Well, hang on a minute. Absent Brexit. There might be loads of reasons that large firms and small firms might be behaving in different ways.
+
+Okay, so you may or may not believe that parallel trends and it feels in some intuitive
+
+sense that if the treatment and control group looked quite different beforehand,
+
+then it seems like a bigger request to impose that we believe in the difference in difference assumption.
+
+Let me tell you a little bit both about two two anecdotes.
+
+First is about the danger of pre post comparison. And this goes back a few years now.
+
+But I remember when I started out as a graduate student in this year here I won't ask how many of you were alive.
+
+Don't tell me don't tell me. Many of you were not.
+
+I started as a grad student in this year here, and they had a very ambitious project called the Millennium Villages Project.
+
+And this operated in a bunch of countries, including Kenya. And the idea was.
+
+Instead of giving individual things like microfinance or, you know, um, inoculation for children or whatever.
+
+We'll give a whole bunch of things simultaneously and we'll give them to the Millennium Villages,
+
+which were villages that were chosen because they seem like they were good candidates for this.
+
+This was led particularly by Jeffrey Sachs, and the Millennium Villages Project published a graph that looked a bit like this.
+
+They were thinking about, well, here's an interesting proxy of economic empowerment and involvement.
+
+At least 21 years ago. Proportion who own a mobile phone. So oh, look in point.
+
+In 2005, only 20 odd percent owned a mobile phone in these millennium villages.
+
+Three years later, that had leapt up to 50%. So everyone see this.
+
+It's an inspiring success story. Except these authors came back in 2011 and they said, well, let's look at a few other things, shall we?
+
+First, here's what happened in Kenya as a whole. I think this is this is sorry.
+
+This is Kenya. This is happening in Kenya as a whole.
+
+Here's what happened in rural Kenya, and here's what happened in the particular region that the Millennium Villages were in.
+
+And as everyone see the story, talk to the people around you. I want you to tell me the story in words, because to me,
+
+this is an absolutely devastating graph as a critique of the Millennium Villages project devastating graph.
+
+But talk to the people around you. What? What is the point that Clemens and Dem Point Des Moines are making here?
+
+Right. Like, it's not often that one graph just kind of Seems to kill an entire idea.
+
+But this graph, I think, does. What's the graph telling us?
+
+Now come on, I'm not giving up that easy either.
+
+You all know and you're all too shy, or we really need to go back over parallel trends in more detail.
+
+Talk to the people around you. Talk to the people around you. I want to hear talking what is going on in this graph?
+
+All right, guys, what's going on? All right.
+
+So if you've got an idea, it's not because of like, you Does everyone agree with this?
+
+Exactly. So you look at this and this was in like 2009 ten.
+
+This was being advanced by the proponents of the Millennium Village project.
+
+Look how great our Millennium villages were. One of the things that we saw is a very clear uptick in mobile phone ownership.
+
+And then these authors say, well, it's a matter of fact, so far as we could tell,
+
+not exactly the same time points, but, you know, around the same time.
+
+This was a period when everyone, or at least every part of Kenya, was getting mobile phones at a very rapid rate.
+
+And if you were to say, well, let's use, I don't know, the blue envy region, the same region as a control group.
+
+Then clearly taking Alex's phone and using it as a ruler, you would say, well, okay, we got this difference here.
+
+Did a little bit of this difference here. That's basically a zero impact.
+
+Okay. Does everyone see that idea. So this was actually a really, um, damning, damning critique of this project.
+
+The fundamental problem about the Millennium Village project,
+
+the reason that possibly none of you have heard of it, is because they never had credible control villages.
+
+They made big claims on what was a diff, but they were not able to talk about a diff in diff.
+
+And they certainly randomised.
+
+This is the kind of thing that these days you would absolutely be randomising precisely to avoid this kind of, uh, embarrassment here.
+
+Now some of the outcomes did go the other way. I'm not saying every single outcome variable had this pattern,
+
+but there's no credible counterfactual that was built in to this idea of Millennium Villages.
+
+And when you look at the different diff, you see. Wow. This was a period when, anyway, mobile phones were rapidly being adopted across Kenya.
+
+Interestingly enough, go back about 150 years, come to London,
+
+and actually you see the birth of diff and diff as we would now think about it in late 1854 over 616 people.
+
+I think that means 616, but maybe a few more died as a result of a cholera outbreak in Soho.
+
+It's about three kilometres from here. So you are here, Imperial College, Royal Albert Hall, Hyde Park, there's Soho,
+
+and the physician John Snow collected some data and use that data to argue in favour
+
+of what was termed the germ theory rather than the prevailing miasma theory.
+
+So there were theories about why these people getting sick. And John Snow argued that this is not some generic kind of miasma.
+
+I think that this is moving in the water.
+
+So part of his analysis used what we today would think of as an early form of difference in difference analysis.
+
+Now you've got to squint a little bit in order to see the parallel.
+
+He's essentially saying prior to 1849, I think that the deaths were similar and he didn't.
+
+I don't think he had numbers to support that, but it seemed to be that people were saying, yeah, we didn't notice any difference in the rate of dying.
+
+But in particular his treatment group are those using Suffolk and Vauxhall company.
+
+So that's the control group. And then there's a Lambeth company. These are two companies that are supplying water in Soho.
+
+And he basically says, look, those here who are using water from the Southwark and Vauxhall Company start dying in
+
+1854 at almost ten times the rate of those using the water from the Lambeth Company.
+
+So notice what he's able to do in 1854. You might say, wow, hang on.
+
+Southwark and Vauxhall companies, they serve poorer areas or areas that are anyway somehow less clean and more exposed to disease.
+
+Yeah, if that were true, then we should see differences beforehand. He doesn't have great data, but it's presumed to be similar.
+
+You might also say, wow, hang on, between 1849 and 1854. There was this miasma in London which made everybody sicker.
+
+Well, if that were true, then it should be affecting these customers in the same way.
+
+But there's something going on in the water provided by Southwark and Vauxhall Company that's not in the water provided by Lambeth Company.
+
+Does everyone see that? It is the idea of diff and diff and the idea that he could do this in 1854 and a bunch of wealthy and I
+
+guess well intentioned Western researchers and donors couldn't do it 150 years later is quite extraordinary.
+
+So this was part of the evidence that persuaded people in the mid 1800s of the underlying root cause for this cholera outbreak.
+
+Now, an invitation to all of you if you go to the site of this outbreak in Soho, there was in 1854, famously a water pump,
+
+and it was a water pump operated by the Southwark and Vauxhall Company and Jon Snow dramatically went and pulled the handle off the water pump.
+
+And that's a bit of a complicated story, I think.
+
+In reality, people had perhaps started to think about this and maybe they'd started using stopped using it.
+
+But he said, I'm going to do an experiment that's not a randomised controlled trial, but it's an event.
+
+He pulled the pulled the handle off so that people would stop using water from that water pump.
+
+And this seemed to help to contribute, to persuade people that, in fact, it was this water that was infected with cholera.
+
+Now, if you go there today, there is a pub called the Jon Snow, and outside the pub there is a replica.
+
+Sorry, not the original. There is a replica of the water pump that used to stand there whose handle was pulled off by Jon Snow,
+
+and it is literally like one metre away, give or take, from where the original water pump stood.
+
+My invitation to you when you finish econometrics one. To celebrate, go to Soho.
+
+You don't have to go to the pub, but you can take a photo of yourself with the water pump.
+
+Send it in. I made this invitation to the whole cohort last year.
+
+Two students took me up on it. They kindly agreed I could use their photo. Does anyone know these guys?
+
+One year ahead of you. This is Hayden.
+
+This is Alex celebrating the fact that they had done econometrics one by going
+
+to see the origin of diff in diff estimators just a few miles from here.
+
+Anyway, that invitation is open to all of you after you pass your exam.
+
+On that note, having disgusted you with the possibility of dirty water, it's time to go and get a coffee.
+
+This is the end of diff and diff.
+
+Let's come back at exactly 12:10, and I want to go on and talk about how we generalise this to think about event study estimation.
+
+See you soon. You know, I think.
+
+That. People are like.
+
+It's basically. It's like the. Nursing home.
+
+Yeah. Yeah. Yeah.
+
+Yeah. Well, that's what it's all about.
+
+I think it's. Good.
+
+That's why I do that.
+
+Okay. Yeah.
+
+All right, team, why don't we dive back in? So you don't have to.
+
+Report. All right, guys, let's let's restart.
+
+Welcome back. So let me tell you about the, uh, the big picture here.
+
+Um, my wife is also an economist. She works on tax, which, believe it or not, is a really interesting topic.
+
+Sounds boring, but it's actually interesting.
+
+So part of what people do in this country, if they work on tax, is that they work with data collected by HMRC.
+
+His Majesty's Revenue and Customs, otherwise known as the Tax Authority.
+
+So if you're interested in understanding the consequences of tax in this country, you can get special permission to go out to.
+
+I believe it's somewhere near Canary Wharf.
+
+And they have a room where you go in and you can log into the system and you can do econometric analysis on British taxpayer data.
+
+I don't know whether they have households data. They certainly have firms data. And this is extremely secure.
+
+And you get in a huge amount of trouble if any of that data leaks out.
+
+So for example, you're not allowed to take a phone in. You can't just screenshot things.
+
+You can't take a USB. You could get in a lot of trouble for doing any of that.
+
+What you can do is you can do econometric analysis and then generate a graph or a regression table.
+
+And then you check with the tax authority. HMRC has someone who looks at it and says yes.
+
+This analysis is not disclosing the identity of any company.
+
+Okay, so if you say I'm going to run a regression on the tax paid by every company called Apple or something,
+
+it's like, whoa, whoa, whoa, that's identifying the Apple corporation. You can't do it.
+
+Okay, so there's rules around anonymity. But why is that interesting?
+
+It's because more and more in recent years, what we see is large administrative data sets,
+
+which can be incredibly useful for understanding cause and effect.
+
+A difference in differences was viable in 1854,
+
+but the stuff we're doing after the coffee break has not been practically viable until the last couple of years.
+
+So part of the data that you will see is data held by governments. And part of the data, of course, is held by companies.
+
+So where do you end up going? Down a private sector route, research route or whatever these kind of events studies are potentially more and
+
+more relevant for understanding causation in context where we can't randomise.
+
+So let's go and have a look at how we generalise what we did before the coffee break.
+
+So here's what we did before the coffee break. Notice that I've zoomed out a little bit, but these were the data points that we looked at.
+
+Remember we had the closer not close one day before and they were very very similar.
+
+And then one day after and boom we had that increase of one percentage point.
+
+Now I'm going to show you the actual data that the authors had available. Ready.
+
+Here it goes. Another of Simon's page down animations. You know what?
+
+It looks like this. And you know what sophisticated software I use to get this Microsoft Paint.
+
+I did that thing where you zoom in and rub it out. Very unsophisticated. But anyway, so this is the actual data that is available.
+
+Now just stop and notice that even this requires remarkably impressive kind of level of state capacity.
+
+The authors were able to find out in the Canton of Geneva.
+
+Going back like 30 years, the exact number of votes received five days before and ten days after the main opinion poll was released.
+
+So this is not as sophisticated as you know. HMRC tax data on British firms,
+
+which will show you how much tax firms paid year on year and whether they claim this deduction or whether they carried this over.
+
+It does incredibly detailed data which can be used for research, but it's still pretty impressive data.
+
+So what? So everyone sees the basic trend. And before we get to any econometrics, just look at the story.
+
+The story is prior to the release of the opinion poll.
+
+The trends in voting are really similar, based on whether the polls are about to say it's close or not close.
+
+Then the poll is released and suddenly the lines separate.
+
+And as we saw before the coffee break, we see in particular that those that are the close ones,
+
+these are the open circles, have a noticeably higher voting rate straight after the release of the poll.
+
+And this remains true. And then they kind of come together again.
+
+So before we do any econometrics, we could use this graph to tell a pretty interesting story.
+
+Here's these two groups that look very similar beforehand. And then after the event there's some kind of causal impact which then seems to fade away.
+
+That's what we're going to think about econometric.
+
+How can we extend generalise what we did before the coffee break in order to think about this kind of data?
+
+So the authors say this shows net turnout. That's what we've been looking at already.
+
+The daily inflow of ballots divided by the stock unbalanced panel.
+
+And we go from five days before to nine days after the here.
+
+It's nine plus now. Very very simple extension.
+
+Let's have a look. Here's what we did before the coffee break.
+
+This is a dip in Dip estimator, but now I want you to notice an alternative way that we could write that estimator.
+
+Notice what I've done here. I've written mu I not mu I t mu I.
+
+We're going to write that as the fixed effect. Delta t is the time effect.
+
+And notice what happens when I write it like this. I can't estimate the intercept anymore because that's collinear with mu I.
+
+I also can't estimate beta one because treat I is collinear with mu I, and I can't estimate beta two because post is collinear with delta t.
+
+That's okay. Doesn't bother me. What I can estimate is beta three.
+
+And in fact I'll get identical estimates here. Whether I estimate this version of the model or that version of the model.
+
+But the reason I take that step is first, because it should remind you of last week.
+
+And second, once I can do this, then it's going to be a hop, skip and a jump to generalise this in order to think about this event study data.
+
+Before I go on, does everyone see the basic idea here?
+
+Intuitively, if we're doing different diff, it makes sense to do these four groups that we discussed before the break.
+
+But the other way that we could do it if we want is we could just say Chuck in fixed effects
+
+mu I chuck in time effects delta t and the diff in diff will be the interaction term.
+
+It's the same interpretation just estimated in a different way. I'm not going to go back and revise what mu I means or how we estimate it.
+
+We talked about four different ways of estimating it last week okay, pick your method.
+
+Everyone happy with this so far. Now why would I do that?
+
+Well, it helps us to think about a small tweak what we could do.
+
+If you're happy with what I've written here on this second estimating equation, you might say, but hang on a minute.
+
+Time that there worked when we had two data points.
+
+One day before, one day after. But you're showing me on this graph.
+
+I got five days before and nine days after.
+
+Okay, but if I can write this here, then I could run my regression with loads of terms that look like this.
+
+In other words, not just treat times post, but treat times.
+
+Are we one period posts? Are we two periods posts are we three periods post?
+
+For that matter, are we one period before or two periods before or three periods before?
+
+So once we write this model like this,
+
+then all of a sudden it looks quite straightforward to generalise this by writing what amount to lots of terms that look like this guy.
+
+Let's see how we might do that. Now, undoubtedly this is one of those equations where when I first see it, it looks quite intimidating.
+
+Just chill. Understand what it means. It really is no more complicated than this guy here.
+
+This is how we're going to generalise this to have multiple periods.
+
+So I'm going to have my outcome here. So the net voting rate and I'm going to run a regression.
+
+Let's think about the boring stuff first. You can put control variables in if you want.
+
+You have to have panel fixed effects. So that's to say individual fixed effects.
+
+This is referendum fixed effects and time effects which is time before and time after the critical term.
+
+Is this guy here the one that looks intimidating? It's really not intimidating.
+
+Let's step it through and look at what it's saying. We're going to take J and we're going to count J from minus m.
+
+So here m equals five. So minus five up to minus one.
+
+Then we're going to go from one up to n. So here n is nine.
+
+And what we're going to do is we're just going to have for each element of this set we're just going to have a different term here.
+
+So we're going to have a coefficient gamma which will tell us the causal impact of a close referendum five days before it's released.
+
+We'll talk much more about that in a moment. And then we're going to have the causal impact four days before it's released,
+
+and three days and two days and one day we're going to skip the day it's released itself.
+
+This acts like the omitted category.
+
+And then we're going to have the causal effect one day after two days, after three days, after all the way up to nine days after.
+
+So this to me looks like quite an intimidating regression.
+
+It is just that guy there, but loads of treat times post terms.
+
+That's all it is. Now let's think about what this might look like.
+
+The way I implement it is.
+
+For example, I might have a dummy for unit, I is treated and the time is two periods before the event or unit I is treated in.
+
+The time is one period before the event or unit I is treated in.
+
+The time is one period after. Does everyone see that? So it's basically just lots of treat times post.
+
+But I change the definition of what post means. Let's have a look at that.
+
+Here's what it's going to do in the Genevan model. It's very, very similar to what I just wrote.
+
+Except the only thing to notice is the point I've already made, which is this is not time, as in like year or day on the calendar.
+
+This is time, as in like days before the poll is released and days after what's sometimes referred to as event time.
+
+Okay, so remember last week when we did the least squares dummy variable model and I said like this is really tedious.
+
+We have a whole dummy variable for are we in Arizona. And then a whole dummy variable for are we in California?
+
+Similar idea in the way that we define our dummy variables here.
+
+Let's have a look. This is the 2019 Stop the Sprawl referendum.
+
+This was a referendum I think, pushed by the Green Party in Switzerland.
+
+And it was essentially, um, it was arguing, if you want to expand some area for urban development,
+
+then you have to like allocate some developed area to be like greened.
+
+In other words, undeveloped. This ended up being defeated quite comfortably.
+
+But the opinion poll in the lead up actually said it might be close.
+
+So have a look at what happens. This whole thing is close.
+
+So I got a dummy variable which says is this close and are we five days before the opinion poll?
+
+It's really tedious when I say it like that, isn't it? But that's the idea. It's a really tedious dummy.
+
+Yes, it's not true for any of the other days. This is the time dimension running down here.
+
+And this one says. Is this a close opinion poll?
+
+And we're four days before the opinion poll? No. Yes.
+
+And I could keep going, but I won't. But you get it right.
+
+It's very, very tedious process. Notice that I don't have a dummy saying are we on the day of the opinion poll.
+
+This is because I have to have an omitted category. Just like I can't run a regression on the intercept.
+
+And are you transport and are you not transport? Okay, it's the same problem. So we're going to compare things to the day of the poll.
+
+But we just get this diagonal little jump and then this diagonal 11111 and everything else is zero.
+
+Compare that you think this is boring. Compare that to what happens if we've got a not close referendum.
+
+So this is the 2017 energy strategy referendum and I've forgotten what this was about.
+
+It might have been about nuclear. I think it was about going, ah.
+
+This was after Angela merkel in Germany had decided that Germany was going to step away from nuclear power.
+
+And I think the Swiss had a referendum about whether they should do the same thing. I believe that was it.
+
+Now you think this is boring. This is even more boring because this, remember, is not a close referendum.
+
+So every one of these dummy variables asks, is this a close referendum?
+
+And are we five days before? Well, no, it's not a close referendum. Is this a close referendum?
+
+And are we four days before? No, it's not a close referendum and I could keep going, but I won't.
+
+It's all zero. So you see how this feels like diff and diff as we did it before the coffee break.
+
+Because we're going to run a regression on all these dummies and what they're going to pick out one by one as the coefficients on those columns.
+
+It's going to pick out the difference between close and not close at different points in time.
+
+It is the multi-time period version of what we did with our four groups.
+
+Everyone understand that basic idea. Let's have a look at the results and hopefully it'll become a bit clearer.
+
+So the authors run the regression. Now you get loads of coefficients here right?
+
+It's 123456789 ten 1112 1314.
+
+So when you do your class presentation, you might find yourself running a regression where you get 14, 20, 30 coefficients.
+
+Sometimes people put that in a table. It's a bit tedious. Usually the better way of doing it is to visualise it.
+
+So here's our regression. And here in this graph we see visualisation.
+
+It's a coefficient plot as we discussed in lecture one of these Gamma J's.
+
+So here we see the difference in net turnout between close and not close referenda.
+
+Five days before the poll is announced, it's very close to zero and the confidence interval is huge.
+
+Here we see the difference in net turnout between close and not close.
+
+Four days before the opinion poll is released, close to zero. Huge standard error.
+
+I am not going to keep going, but note a few things. First, this one is zero with a zero standard error.
+
+And what that really means is this is just the point of comparison.
+
+Okay, so we're defining everything relative to the turnout rate on the day that the poll is released.
+
+I believe the poll is released in the evening. So people don't have a chance to react on that day.
+
+Here you see, this coefficient here is very, very similar.
+
+This is essentially the same thing that we estimated before the coffee break.
+
+This is like a one percentage point increase in turnout the day after the poll is announced to be close.
+
+So we get a trend that goes along close to zero and then jumps up.
+
+And then you can see over time it heads back towards zero. Does everyone understand the basic idea here?
+
+I'll take silence as yes, we understand it well. We'll take questions at a moment.
+
+So last week we had. Are you the one?
+
+Kishan was someone here who knew one of the names of the twins? No. Was one of your colleagues who was not here this week?
+
+Yeah. Okay. Well, everyone hopefully at least knows who this guy is. Even if you don't know Chari and Tari, this is Homer showing my age.
+
+But anyway, here comes Homer. So in the late 90s, the Simpsons spent a huge amount of money.
+
+I don't know how much making a Simpsons episode where Homer Simpson goes into the third dimension.
+
+Okay, so anyway, I just chose that as an example for my stop motion film.
+
+I realised talking to people of your generation that I should have used Wallace and Gromit.
+
+You know, the idea of Wallace and Gromit. Everyone know how they make the Wallace and Gromit. How many people here know Wallace and Gromit?
+
+You've all got to watch Wallace and Gromit. It's awesome.
+
+It's like stop motion, where every time the character moves, they have to move the little clay just a little bit.
+
+Okay, it's that idea. So let's have a look. So here we go. Frame. Frame frame.
+
+Oh. What happened there? Sorry. Frame frame frame frame frame.
+
+And then. Oh, we've got an event. Home is now 3D. But the idea is that what we're doing when we run event studies is basically taking real life.
+
+And it's putting it in a regression. And each coefficient we can think of as like a frame of a stop motion film.
+
+So when I go to this here, it's like I'm watching Swiss voters on a stop motion film, right?
+
+It's a discrete snapshot of an economic process. So no effect, no effect, no effect, no effect, no effect.
+
+Poll released. Oof effect effect effect which then dies back down.
+
+Does everyone understand that? So from left to right here, it's almost like we're watching a stop motion film and we can see the causal impact.
+
+Now we'll talk about causal impact in a moment. We see the causal impact. Now a couple of nuances.
+
+One is here we've just got closer not close.
+
+That's it. But of course oftentimes maybe most times if you think about a policy it may have an intensity.
+
+So this is a quote from Miller. He says well what should researchers do when events can vary in their magnitude?
+
+So suppose the event is a cigarette tax hike or an increase in the state minimum wage.
+
+We might want to allow for the event to scale by the size of the shock.
+
+So we can handle this by pre multiplying the event dummy by the magnitude.
+
+So in other words, where we had that 1111111 on that very boring table, we could replace that by a measure of how close the particular vote was.
+
+A particular opinion poll was. So this would be the event study model with intensity or closeness.
+
+Instead of writing just one and zero.
+
+We could actually have a number here indicating the closeness.
+
+Now we can do that and you get very, very similar results.
+
+So it's basically no effect. And then you get an effect here. It actually doesn't die out as much but you get the same story.
+
+So that would be a variation which you may come across depending on which academic you pay paper you get where.
+
+It's not just the dummy variable, but rather a measure of the closeness.
+
+Again, remember what I said. If it's going to be a close poll, it has to be a one right from the beginning of the data set.
+
+It doesn't switch on and become one.
+
+The same is true here, whatever your measure is, of how close the poll said that the that the vote was going to be.
+
+That's not the D it's not not the day, but just V.
+
+Okay, pause. Talk to the people around you.
+
+I want to take a whole round of questions before I show you a clip from a very confusing Christopher Nolan film.
+
+Nolan film talk talk talk talk talk. All right.
+
+Round of questions. Questions, questions.
+
+I refuse to believe there are no questions. All right.
+
+All right. We'll go on. But I want to take some questions before the end.
+
+I think the biggest question is what ever happened to the parallel trends assumption? That's what we're going to come back to in a minute.
+
+Okay. Now, you might have found it a little weird back here because here I was saying, well,
+
+the release of the opinion poll has essentially a zero causal effect five days before its release and four three, two one before it's released.
+
+You might have thought that you're all too polite to say it. But, Simon.
+
+How could it not be zero? That's what I want to talk about now.
+
+Which is precisely the issue of trends and parallel trends. So can we find a treatment effect before the treatment?
+
+Well, econometric we could, but conceptually we really can't.
+
+We hope not. Because sadly this is not a Christopher Nolan film. Question.
+
+How many people have watched tenet? Oh, there's more than I thought.
+
+Did you enjoy it? Did you understand it?
+
+I did not understand it, but I did. But I enjoyed it as a lot of Christopher Nolan films.
+
+I didn't get it, but it was fun anyway. Um, here's a wonderful scene from tenet.
+
+If you haven't watched tenet, what have you been doing with your life? Go and watch tenet. Go and watch tenet, yet another film.
+
+And by the way, I hope you all watched 70 up. Or at least you're going to watch it once you finish your econometrics exam.
+
+A scene from tenet. Sorry.
+
+We need some bats. Oh. They're on. The bad subtitles are on. One of these places.
+
+Through time. So to our eyes.
+
+We think it's a type of incarceration. The transition. Of streaming packages.
+
+From your point of view. Now seems like yeah, great movie, great movie.
+
+Cause comes before a big no. That's just the way we see time, by the way.
+
+Random fact for those of you who've watched tennis pressures on who watch tenet again.
+
+Yes. actor who played the plucky sidekick to this guy.
+
+Tell everyone. Exactly.
+
+Very good. Just announces the new James Bond. And welcome to the life of a middle aged econometrics lecturer.
+
+I woke up this morning half awake, and I.
+
+And one of my first conscious thoughts was like, wait, I'm talking about tenet today was that weird sidekick with the backpack.
+
+Is that the next James Bond? And it turns out it is the next James Bond in Tenet, not in this scene.
+
+But anyway, he was pretty good in that movie, too. Now, here's the key point.
+
+Very complicated movie about half the people going forwards and half the people are going backwards.
+
+But the point is this apart from an entertaining Christopher Nolan films, causation cannot run backwards.
+
+So if you if you were to estimate, let me go back to the actual one.
+
+If you say, I've set up my whole event study model and I can find a causal effect before the event itself.
+
+You got a problem. Okay. It's a little bit like the balanced table failing a randomised controlled trial.
+
+It's indicating to us maybe the causal impacts are okay, but we should be really suspicious.
+
+And in particular, given that we know that time can't run backwards, what could be generating an impact here if we were to find an impact beforehand?
+
+Well, the most obvious thing would be mu it. In other words, time varying unobservable.
+
+So if there was something different between the close and the not close elections, not just in the level of voting behaviour,
+
+but the trend of voting behaviour, then you would then potentially pick it up as being a causal effect, quote unquote, prior to the event itself.
+
+Now it's a really important distinction. I want to draw here between pre trends and parallel trends.
+
+And believe it or not, there are like researchers out there, not undergrad students who mess this up.
+
+It's not that complicated, but it's really, really important. Before the coffee break, we had to believe in parallel trends.
+
+We still have to believe in parallel trends. You cannot prove that parallel trends hold because of another movie, Sliding Doors.
+
+And let's not go back there, but because we can't actually observe these things in the same in different states at the same time.
+
+You can never prove that parallel trends exist.
+
+So whenever you do this kind of analysis, you're still asking the reader to believe that the counterfactual trend here would be parallel.
+
+I'm still going to believe that now if it's not parallel.
+
+One way in which that might pop up is through what's called pre trends.
+
+Okay, so a failure of pre trends should make us really suspicious about parallel trends.
+
+But we cannot prove whether parallel trends hold or not.
+
+And sometimes you see even experienced researchers saying something like And I've got no problem with the parallel trends move on.
+
+So no, no, no, no you have no problem with pre trends. And that's a good thing.
+
+You still need us to believe that this parallel trend would have been here.
+
+Um in order to give this a causal interpretation. So let's go on because this is exactly what Miller says.
+
+Miller says the estimated pre-event term. So that's pre trends can serve as a tool for diagnosing trends.
+
+This is often done informally by inspecting the graph of pre-event coefficients.
+
+It's most appropriate when we work with difference in difference or hybrid structures which involve never treated units.
+
+That's our case today. In fact, that's the only case that we want you to to worry about.
+
+So here you've got close elections that never become sorry close that never become not close and not close, that never become close.
+
+But notice the word that Miller uses, quite rightly, a tool for diagnosing trends.
+
+It's a diagnosis. It's not a proof. At the end of the day, you still have to ask people to believe that parallel trends would have held.
+
+Okay. I want you to talk to the people around you. I want to take a round of questions before we wrap up,
+
+because I'm absolutely sure that there's some bits that I either didn't explain well or it's still ambiguous in the way you understood it.
+
+Let me give you two minutes. I want to hear you talking to the people around you. Very well done, Jocelyn.
+
+On the bond reference. Very good. I'm going to ask this afternoon. No one is going to get it this afternoon.
+
+Um, and, um, and let's take a round of questions before we wrap up.
+
+Talk, guys. Talk. You must have questions. You must have questions. I.
+
+Literally. Just.
+
+Write questions, guys. Question.
+
+Question here. No. Nothing definitive either.
+
+Everyone is, like, beautifully explained or everyone is like, we have no idea what you're talking about, but we're not going to stop you now.
+
+Let me explain that again. That's a very good point. So let's go and have a look at this.
+
+Here, I've set this whole thing up so that the gamma coefficients show me the causal effect of my treatment after the event.
+
+But I can look at the causal effect before. Except there's no reason that I should find an effect here.
+
+So this here is a little bit like a placebo in science.
+
+In other words, we have a look at it, and we really hope that we're not going to find that these coefficients are very large or indeed significant.
+
+So this is what we call pre trends. And here the pre trends are good.
+
+In other words they're basically very close to zero. That's pre trends.
+
+And remember if I show a significant effect here then the reason I put up the Christopher
+
+Nolan film is this feels like a contradiction to the way we understand time itself.
+
+You can't have a causal effect going backwards in time. You can have a badly specified econometric model.
+
+You can have time varying, unobservable. You can't have a causal effect going backwards.
+
+So it's a little bit like saying if you if you claim that a close election close opinion poll has a causal effect.
+
+Days before it's released to the public, then actually there's something else going wrong in your assumptions.
+
+So the pre trends are a way of diagnosing the deeper question which is parallel.
+
+Trends. Parallel trends has the meaning it had before the coffee break when we had you know, Alex was going to use his his phone as a ruler and so on.
+
+So we still have to assume that whatever the trend is in the treatment group, it's the same trend in the control group.
+
+And we still have to believe that. That's still an identifying assumption.
+
+It's just that one way we might diagnose it is if we see a problem with the trends.
+
+Does that make sense? Yeah. Other questions?
+
+Nope. Fine. Have fun downloading the data.
+
+I think it is worth it before the tutorial.
+
+Spend a bit of time to actually go online, find the academic paper, download the data and have a look at it,
+
+and then you'll be working with your tutor later this week on a replication exercise.
+
+Thank you guys. I shall see you next week where we're going to do not regression by the way.
+
+Chance to get some Imperial stash for the next three weeks. But I've said too much.
+
+You've got to come to the lecture. But you guys did come to the lecture. Tell your classmates.
+
+Although if you tell them to come, it only reduces your probability of winning Imperial stash.
+
+So anyway, I've said too much. See you next week. I see.
+
+Where's yours? Open. You have to open it three times.
+
+That's weird. Let's just go back.
+
+I think this guy is bad at. Opening Google.
+
+Yeah, I don't know why this one didn't work out, but now I think.
+
+This one actually works. Adobe. For some reason it's good work, but usually I think it's the other one.
+
+Oh. Okay.
+
+Yeah. Oh, I'll see you.
+

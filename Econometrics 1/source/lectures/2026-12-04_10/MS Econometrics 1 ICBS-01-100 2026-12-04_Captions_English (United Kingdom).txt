@@ -1,0 +1,1783 @@
+[Auto-generated transcript. Edits may have been applied for clarity.]
+You know more about the war in Europe.
+
+You're. Right.
+
+I'm going to give people another 2 or 3 minutes. Don't want to miss all the fun.
+
+You guys are good. This is the band. You know the band.
+
+The music. Yeah, but what?
+
+I mean, I know you're not here, but this is.
+
+Oh, yeah. So did you get four year old in. So.
+
+Thank you guys for coming. Yeah.
+
+Good luck. Thanks. What?
+
+Are. You going?
+
+I think this. Is actually true.
+
+I think my team yesterday I. Was going to be here and then I don't know.
+
+What. You are saying?
+
+Do I get my. I don't.
+
+Know where to go. Oh oh.
+
+000. I'm fine.
+
+You ready? Um.
+
+Yeah. All right. I'll give people two more minutes. And.
+
+I know it's very. Cheerio.
+
+All right. What's. Up?
+
+Hello. How are you? I'm good. Yeah. Well, thanks. I'm so tired this morning.
+
+I didn't want to miss the last lecture. Oh. I'm flattered. I'm honoured. I was thinking I should get my name out.
+
+This is weird. Today we're going to.
+
+Have a. Good.
+
+Time. Today we get.
+
+Alrighty. Welcome, welcome, welcome.
+
+Not a huge crowd. That's okay. Is anyone else coming?
+
+You guys know off the WhatsApp group, people are not like. No.
+
+No one's stuck downstairs watching the brass band play Christmas carols.
+
+That's where I'd be. I'm not going to lie. That is where I would be.
+
+You're giving up on some proper Christmas cheer to hear about multinomial outcomes.
+
+But I appreciate you being here. Any questions before we begin?
+
+Hey, you guys, go eat your nametags. Look at that.
+
+That's service. Any questions before we begin?
+
+No. Fine. All happy? Happy enough. We did it.
+
+Almost two hours. Multinomial outcomes. End of our time together.
+
+But I like this lecture.
+
+It's a fun lecture because I think it wraps up a lot of ideas that we've covered, especially ideas, of course, from this part on discrete choice.
+
+So what we're going to do today is we're going to talk about the concept of multinomial choice with one more experiment.
+
+We're going to talk about the multinomial logit. Then after the coffee break we're going to look at some R code for the multinomial logit.
+
+Notice that you don't have a tutorial on today's lecture.
+
+So this is the first time that I'm talking about R code in the lecture.
+
+And that's because I do need you to understand at least the basic format, the basic syntax for the R code for the stuff that we're doing today.
+
+And because you don't have a chance to learn that in the tutorial, we will do it together.
+
+And then we're going to talk about a thing called the independence of irrelevant alternatives.
+
+Any questions before we dive in? All happy.
+
+All right. So here's the basic idea. Last week we talked about the logit model and the logit.
+
+by last week, of course. I mean, on Tuesday. The logit model, of course, is a model for binary choice.
+
+So we decided whether we did or did not want the drink bottle.
+
+Today we're going to discuss a choice with more than two options, which is multinomial choice.
+
+I think no MLE just means name or label. Okay, so it's talking about choices where we've got multiple choices.
+
+So in particular today we're going to talk about three options. Remember last Tuesday I said when we were talking about the right hand side
+
+the explanatory variables I said we'll have one explanatory variable price.
+
+Now once you know how to do this with one explanatory variable, you can do it with as many as you want.
+
+That's still true today. But today we're going to go from two choices to three.
+
+And once you know how to get the three choices, you can do any number of choices that you want.
+
+Everything we talk about for three choices today will generalise to as many choices as you want.
+
+Assuming you have enough data, of course. So today we go from the binary choice case onto multinomial choice.
+
+So here it is our last exercise. I have a confession to make.
+
+Anyhow, it's the end of term. We're all feeling tired, but my computer is feeling very tired.
+
+It's in getting repaired, so I can't do in-class analysis for our data today.
+
+So the data I'm going to show you is from your friends and colleagues this morning's lecture.
+
+But we're still going to run the experiment together to understand the concept of multinomial choice.
+
+And I absolutely will do my best to sell one of these items.
+
+So we're still doing the experiment. It's just I'm going to have to use your classmates data to illustrate.
+
+So here it is. The Imperial Scarf puzzle data set two two items.
+
+The first is a scarf. That scarf.
+
+There is what I was selling this morning, purchased for £18.95 about a year or two ago.
+
+But I sold it, I sold it. One of your classmates actually bought it, So I had to go and buy a replacement scarf.
+
+This is the modern 2026 version. And that one there was 1895.
+
+I've forgotten. I think this was 25.95. It is a more expensive scarf.
+
+Beautiful piece of Imperial kit. Yusuf, can you confirm?
+
+I don't know anything about thread count, but you're. It's very soft.
+
+You can wear it like this if you want. You can wear it like this. If it's okay, maybe not so much.
+
+That one. Very good for cheering on Imperial and any kind of sporting events.
+
+Uh, anyway, here it is. The Imperial scarf. Put that one here against the Imperial scarf.
+
+We have the Imperial puzzle marking, I believe, an important point in the history of Imperial College.
+
+You'll remember they have the scaffolding on the Queen's Tower. Well, that marks the removal of the scaffolding and the new renovated Queen's Tower.
+
+Yours for? Well, not for 2695, but I paid £26.95 for it.
+
+So we have these two items each. Perfectly good gifts.
+
+Or you can keep it yourself. It's up to you. Not my decision. Now, here's the key point.
+
+All joking aside, if I said to you. Do you want the scarf?
+
+Yes or no? Do you want the puzzle? Yes or no? I'd be wasting your time.
+
+Because that's a logit and a logit. And we did logit on Tuesday.
+
+That is not the question. What you will be asked when you see the QR code is, would you like the scarf or the puzzle or nothing.
+
+Does everyone see that? It's three options. Are you going to have 23 for all I care?
+
+The maths we do today will generalise, but this is the sense in which we're going from binary choice to multinomial choice.
+
+It's not just that you're making two binary decisions. You actually have to choose which one you prefer.
+
+Now if you look inside your nametags, you will see that I could not be bothered updating your price.
+
+So you're going to do it for me. I would like you to take the number 15, and I want you to subtract from 15 the price you had.
+
+So what was your price use of? Say it again. Okay.
+
+So use this card says 1060. Wait for it.
+
+Use this card says 1060. So Yusef is going to write on his card £15 -£10.60 £4.40 is the price that Yusuf is being offered today.
+
+Who's paying? You can do the price you've actually got there or 15 minutes.
+
+You know you better do 15 minus it. For consistently joking aside, Meshach, does it have a price on it?
+
+It does. So just do 15 minus that price. Don't tell me that now.
+
+Okay, so everyone understand you all get the drill. Everyone understand.
+
+So it's the same drill you're going to be asked which you would prefer.
+
+The first question is the binding question. Right. We're going to randomly pick one of you.
+
+We're going to do the usual thing. Purchase it. Yes or no.
+
+Then there'll be a follow up question like if you choose scarf, it'll say if the scarf was not available.
+
+Would you choose the puzzle? Yes or no? Now that's just for my interest.
+
+And in fact, we will talk about that at the end of the lecture. Okay.
+
+But the question that really matters is the first one. Go for it.
+
+I do not. Know.
+
+I realise. I think we are.
+
+He. Wanted to. Take us out for something I really like.
+
+I. Like to. Do.
+
+Lots of. Stuff.
+
+All right. Last few moments.
+
+At this point, I would, uh. At this point, I would say talk amongst yourselves while I produce some graphs.
+
+A little bit, a little bit. And then I would upload the graphs.
+
+But because I haven't got my computer, we're going to just use the other, the other data.
+
+But let's see if we can pair. And I will I will randomly draw someone out later on.
+
+What are we doing here? Let's go back to a famous quote by Daniel McFadden in the mid 1970s.
+
+He was talking about how you model transport choices. More on that shortly.
+
+And he said the following. He said because travel behaviour is complex and multifaceted.
+
+Yes. All right. And involves non marginal choices, the task of bringing economic consumer theory to bear is a challenging one now.
+
+I don't know too much about micro theory,
+
+but I think I can summarise most of undergraduate micro theory by saying marginal everything equals marginal everything else.
+
+How did I do? Did I get it right? Don't tell Thomas I said that. I know, I know, there's more to it.
+
+Now, suppose, hypothetically, that I was asking you how much scarf you would like and use of might say, oh, I'll have 60%.
+
+Thanks. And then Elaine might say, I'll have 62%. And then Hannah says, I'll have 74% and I'll just chop it off.
+
+I'm being stupid. But you take the point. If it was a continuous quantity of scarf, then we know how to solve continuous optimisation problems.
+
+We differentiate, we take the first derivative and we set it equal to zero.
+
+And of course that's how we get. Marginal everything equals marginal everything else.
+
+But what Daniel McFadden is saying is you're not choosing how much scarf to have.
+
+You want the scarf or not. You want the puzzle or not. You want the scarf or the puzzle.
+
+These are discrete choices. In fact, the topic of this whole part is discrete choice.
+
+These are discrete choices, so you will not see a partial derivative once in today's lecture.
+
+Okay. This is not a model of people setting marginal anything equal to marginal anything else because you're not making continuous decisions.
+
+You want something. You want something else. So what McFadden was saying is it's not easy.
+
+Or at least it wasn't before he came up with these ideas.
+
+It's not easy to think about how we have an underlying theory of microeconomic optimisation in a way that allows us to write a log likelihood.
+
+That's what we're going to talk about today. He said he goes on to say particularly difficult is the integration of a satisfactory behavioural theory.
+
+In other words, utility maximisation with practical statistical procedures.
+
+In other words, maximum likelihood, which we'll do today. So this is the Bart.
+
+Sorry. Couldn't help myself. Um, question. How many people have been on the Bay Area Rapid transit system?
+
+You've done it. How come this is like.
+
+Oh, I was actually there. Maybe I was there. There you are.
+
+Fine. So this is very. I feel like everyone who rides the Bart should know its significance.
+
+For this is the Bay Area Rapid Transit system.
+
+My sister lives in the Bay area. My wife sister lives about a half an hour drive from her in the Bay area.
+
+So we go to the Bay area, I don't know, once a year, and sometimes when we go,
+
+you get the opportunity to ride the Bart and think about the history of modern econometrics. Um, why?
+
+Why is this important? Because part of the work that McFadden and his group was doing, work that ultimately led to a Nobel Prize.
+
+And that underpins what we're doing today, was to think about what is the likely demand for the baht.
+
+If it were to be introduced, if nobody's going to want to ride this thing, then it's not worth spending taxpayer money to actually build it.
+
+On the other hand, if it's going to be popular, then we should go ahead.
+
+So the baht had different characteristics, and in particular it had different characteristics for different people living in different areas.
+
+For some people it was right close to their front door, but other people it was a huge schlep to get to and they're unlikely to use it.
+
+So some of the really early interesting work in this space is thinking about transport.
+
+And you can see here McFadden is saying travel behaviour, but that could be all sorts of discrete choice behaviour, including puzzles and scarves.
+
+So this is a paper from one of the sorry, a table from one of the earlier papers that he repeats in his Nobel Prize lecture.
+
+He predicted that usage of the baht when it was introduced would be 6.3%.
+
+It turned out it was 6.2%. Now, admittedly, this has a standard error of two and a half percentage points,
+
+so maybe we shouldn't get too excited about this, but it's still pretty impressive.
+
+I didn't accidentally think it would be 50% or zero.
+
+They were able to use the kind of models we're talking about today to get a really sensible prediction for ultimate consumer behaviour.
+
+So let's dive in. When we deal with multinomial choice, we need to give labels to outcomes.
+
+And to do this we often use numbers. So what we're going to do today is we're going to say that no purchase is outcome zero.
+
+Scarf is outcome one and puzzle is outcome two.
+
+Now it's very, very important to remember that this is just a labelling.
+
+Oops. It has neither cardinal nor ordinal meaning.
+
+So what does that mean. You might say aha! You're telling me that the puzzle is twice as expensive as the scarf?
+
+No, it's twice as good. No, it's twice as popular. No, it's not twice as anything.
+
+That would be a cardinal interpretation.
+
+Or you might say, ah, you're saying that in some respects the scarf sits between the puzzle and no purchase at all?
+
+No, I'm not saying that that would be an ordinal interpretation. These are just labels.
+
+Okay. In particular, this means that what we absolutely would not do is run a regression with this y variable as the outcome,
+
+because it just would not make any sense. That would be giving a cardinal interpretation, excuse me, interpretation to something that is just a label.
+
+So here's my data with just a label from this morning's cohort.
+
+I want to see if our data lines up, approximately how many people here were offered a price under £4,
+
+like after you did 15 minus the price you got under £4.
+
+Just two. Just two.
+
+That can't be right. Really? You're just being shy.
+
+Or is it just two people? Hang on under £4.
+
+So we had Lonnie 340. Um.
+
+Janine 340. Um.
+
+Isa 280. Mariana 320.
+
+Okay, fine. So if you enter the price under £4, put your hand up.
+
+Come on, come on. You don't have to do anything. I just I'm trying to see if we match.
+
+So what did you go for of the three? Which did you choose?
+
+Um. The puzzle. Okay.
+
+Okay. In general, by the way, who? You. Who chose puzzle?
+
+Who chose scarf? Who chose neither.
+
+There we go. So I think our overall proportion is pretty similar to what we saw this morning.
+
+And so far as I can tell, this is what I was trying to work out. I think we're going to see.
+
+You can certainly see from this morning's data that those people who were offered a higher price were much more likely to say neither.
+
+Okay. So basically what we saw this morning, and I think we've got the same trend in this class is for the for the cheaper prices.
+
+There was interest in buying and the puzzle tended to be so the scarf tended to be more popular than the puzzle.
+
+Then both of these declined as refusal picked up in probability.
+
+Okay. But anyway, who cares exactly what we did? You can see the data.
+
+Okay. So we get the explanatory variable x, which certainly has an ordinal and a cardinal meaning because that's money.
+
+And then the outcome variable is just a label. And we've got more than two outcomes.
+
+In other words three which is why it's multinomial choice. Okay.
+
+Here comes the underlying utility maximisation rational choice part.
+
+I want you to talk to the people around you. Here I've got I'm actually showing on a graph three different random variables.
+
+Now three random variables. How can you show three random variables on a two dimensional space?
+
+Well, notice the way I've written it on the x axis.
+
+I have the utility that you get from option one, the scarf, minus the utility you get from rejecting on the y axis.
+
+I have the utility that you get from the puzzle, minus the utility from nothing.
+
+Okay, I want you to talk to the people around you and tell me where in this two dimensional space does the individual take different choices?
+
+And I'm going to make it really easy to start. Let's check that you understand.
+
+Everyone to the right of this line here has U1 minus u nought being positive.
+
+So everybody here. If I'm over here then I certainly prefer the scarf to nothing.
+
+And if I'm over here, I prefer nothing to the scarf. Okay, talk to the people around you while I balance my prizes in order to make this look good.
+
+So. It is funny when you go all the way across the street.
+
+Thank you. Thank you. All right.
+
+You really think it's. So.
+
+Easy to spot. Yeah.
+
+Yeah. All right. So I know where I prefer the scarf to.
+
+Nothing. Where do I prefer the puzzle to? Nothing. Go on.
+
+Right above the x axis. I prefer the puzzle to nothing.
+
+Okay, everyone, have a look. What I just did. Okay. So two.
+
+That's to say, the puzzle is preferred to nothing when I get above the x axis, because the puzzle itself is blocking out what that says.
+
+But that is measuring you two minus you. Not good.
+
+Where do I prefer the scarf to the puzzle? Yes.
+
+Right below the 45 degree line, Y equals x. I've really put, but haven't I?
+
+This here, the 45 degree line says y equals x.
+
+Or put differently, u2 equals u1. That's an indifference curve between the scarf and the puzzle.
+
+So if I go below that, I prefer the scarf.
+
+And if I go above that, I prefer the puzzle.
+
+Does everyone see that? So I've got my space.
+
+It's a two dimensional space.
+
+And that two dimensional space is sufficient to allow me to describe a choice being made rationally between three different options.
+
+Does everyone see that last week?
+
+By which I mean, on Tuesday, we had a binary choice, and I didn't actually draw a straight line,
+
+but I could have remember I said something like, you'll choose the bottle if negative epsilon is less than some number.
+
+Beta nought plus beta one x. So that's just like a straight line I've got epsilon.
+
+And if negative epsilon is on one side of a Cut-Off, I make one choice and the other side of a cut off another choice.
+
+In general, if I've got capital J options, I need j minus one dimensions in order to graph it.
+
+But today we're just doing three options two dimensions okay or happy.
+
+So this is what you get instead of partial derivative equals partial derivative okay.
+
+This is the rational choice part of the model.
+
+It's the fact that we're going to assume that people make the rational choice given where their utility puts them all happy.
+
+Okay, so I'm not sure how well you can see the colouring in from where you sit,
+
+but I've actually highlighted there where what the optimal choice will be in different parts of the graph.
+
+And you can see that in this part of the graph down here, this lower quadrant zero is preferred to one and zero is preferred to two.
+
+So here I reject. On the other hand in this part here I get one is preferred to two.
+
+One is zero. So I go for the scarf in the area which is up there.
+
+I get two is preferred to one and two is preferred to zero. So I choose the puzzle and you might be thinking this doesn't seem like a fair horse race.
+
+The way you've graphed it, one quarter of the area belongs to reject, 3/8 belongs to scarf and 3/8 belongs to puzzle.
+
+Wait a minute. We'll get there. We'll get there. Everyone happy with the basic idea?
+
+When you come back to revise, you might be like. What is this? Behavioural foundations, utility maximisation.
+
+It's this. Okay. Once you.
+
+Once you're using this kind of space in order to make your predictions, you're saying that people are maximising their utility.
+
+Okay, now we're going to actually make some assumptions about the utility functions.
+
+So we're going to start by saying that no purchase has this form here zero plus zero x plus epsilon.
+
+And then the utility from a scarf. And then the utility from a puzzle.
+
+Now, that's a little interesting. This is very similar to what I had on Tuesday.
+
+Well, obviously I'd have to get rid of the scarf. If I get rid of the scarf.
+
+It looks like the model I had on Tuesday, but with one difference.
+
+Talk to the people around you. Remember on Tuesday I said I'm going to start with a utility maximisation problem?
+
+Uh, you fill in the in the rest. It's a little different from where we were on Tuesday.
+
+I want to talk about that and then talk about how we how we proceed.
+
+And I just. Yeah, but.
+
+I think it's up to you to say. Okay.
+
+So what's the difference? Revision of Tuesday.
+
+Okay. One big difference is I've got the scarf. But apart from the scarf, is it identical to what I had on Tuesday?
+
+Yes. I remember on Tuesday he rejected the option.
+
+You get. You already zero. And here we have a sign.
+
+Okay. You say you're not sure? You nailed it. Exactly, exactly. Does everyone see how the shoulders point?
+
+So on Tuesday it was reject as utility zero. Today reject has utility zero.
+
+But it gets its own plus epsilon.
+
+Now this is really the only key difference in some respects between the structure we had on Tuesday and the structure we had today.
+
+And it's not a big difference. Let me tell you the story in words.
+
+And then we're going to get into the maths. Here's a question for you.
+
+Another factoid from Simon.
+
+Suppose that you have one random variable which is normally distributed, and you have a second random variable which is normally distributed.
+
+And you take the difference of those to get your third random variable. What is the distribution of the third random variable normally distributed?
+
+Very good. Do they teach you that? You just guess that. They taught you that?
+
+Yeah. Good. There are very few distributions that have that property, but the normal distribution does.
+
+Okay.
+
+Now today we're going to have one random variable which will have a type one extreme value distribution that will be epsilon one of the epsilons.
+
+A second random variable will have a type one extreme value distribution that will be another of the epsilons.
+
+Talk to the people around you. I will give you one guess.
+
+If I have two random variables and they each have a type one extreme value distribution, and I take the difference.
+
+What is the distribution guess of the third variable?
+
+The variable that is the difference. Talk to the people around you and it follows exactly out of Schiller's observation.
+
+You can't. You can't guess it by thinking about the distribution. You've got to guess it by thinking about the connection to Tuesday.
+
+Night. We didn't even know what a type one extreme value is.
+
+That's what we're going to get there. I'm trying to think big picture intuitively.
+
+So Epsilon I two is going to be type one extreme value whatever that is.
+
+Epsilon, I know it is going to be type one, extreme value, whatever that is.
+
+And I'm asking you, what do you think the difference the distribution of that difference is going to be?
+
+What is it that I mean, if one is really changed in terms of this transformation, that's great is enough for everyone to find any suggestions?
+
+I'm just going to lean on the board as I ask for suggestions. Does anyone want to guess?
+
+It's logistic, so let's just be clear. We'll talk about the maths in a minute.
+
+But what we're going to do, and this comes exactly to the comparison to last week.
+
+Last week I said we've got Tuesday. I said the water bottle has utility beta nought plus beta one x plus epsilon.
+
+And this thing is going to have a logistic distribution. And this thing is zero.
+
+Today I'm going to give each of these an error term. But I make an assumption about the error such that the difference between the two is logistic.
+
+So that is the same model as we had last week.
+
+If I get rid of the scarf, this becomes the logit model, even though we write it in a slightly different way.
+
+Let's charge on and we'll see how that works. So here it is, the type one Extreme value distribution, otherwise known as EV1 for short.
+
+Another beautiful, beautiful distribution. Here I've got the CDF of the normal in black, just as a kind of benchmark comparison.
+
+And the type one extreme value is the dotted line. You don't have to stress too much about what it looks like.
+
+You'll see it's not symmetric. It's a bit kind of skewed to the right, but it's a truly beautiful thing.
+
+And it's a beautiful thing because if you take the difference between two type
+
+one extreme value distributions or the difference between two random variables,
+
+each having a type one extreme value distribution. You will get a random variable that has a logistic distribution.
+
+Now, why was the logistic distribution so beautiful on Tuesday?
+
+Because we had a nice expression that we could use to calculate its CDF.
+
+The same logic applies today. So what we're going to do today is we're going to make some assumptions about the distribution of these epsilons.
+
+And we're going to use that to build the log likelihood. Okay.
+
+How many people do we have here today. Should be 35 give or take.
+
+Do we think. Checking my phone where I have my Google sheets.
+
+I think we have 30 people. So here's the assumption I'm going to make in a moment.
+
+I'm going to take this take this model here.
+
+And I'm going to assume that each one of you, before you made your decision drew three Epsilon terms in your head.
+
+It's just a model. Okay. I'm going to assume you each drew three epsilon terms in your head,
+
+and you drew them from the type one extreme value distribution, and you drew them independently of each other.
+
+But they were not only independent of each other, they were also independent of the draws of the people sitting next to you.
+
+So the use of drew three epsilons. They were independent among each other.
+
+Elaine drew three epsilons, but they were independent from Yusuf and so on.
+
+So the thought experiment is that in this room we had 90 draws from the type one extreme value distribution.
+
+Okay. We're going to assume that the perception error, the preference residual if you like, has that distribution.
+
+So what I want to do is I want to show you what that means graphically and then talk about it algebraically.
+
+Okay. Question. How many people here have ever played paintball.
+
+Okay. There are more paintball players this morning than this afternoon.
+
+Interesting fact. You run around shooting each other with paint. That's it.
+
+I want you to imagine that I have a special kind of paintball gun.
+
+Very statistical paintball gun, which fires according to the type one extreme value distribution.
+
+Okay, let's imagine what it does. I'm going to aim my paintball gun at the origin.
+
+This, by the way, is just repeating the diagram we saw before the rational choice diagram.
+
+I'm going to aim my paintball gun right at the origin and pull the trigger.
+
+It makes a sound and it splatters points according to the type one extreme value distribution.
+
+Now, let me be precise.
+
+What that means is each point that I simulate is going to be comprised by drawing three times from the type one extreme value distribution.
+
+And then I work out u1 minus u nought, u2 minus you nought, and I put a dot where that corresponds to.
+
+So if I aim the paint gun at the middle of my graph and pull the trigger.
+
+I get this distribution here. This is what the type one extreme value distribution looks like.
+
+If I have a series of triples and I graph them accordingly.
+
+What I then do is I then colour my points according to what they say would be the utility maximising thing to do.
+
+So I get all these points over here which lie in the region where you want to choose the scarf.
+
+I got all these points up here in the region where I choose the puzzle, and I get all these points down here in the region where you choose neither.
+
+Notice that by aiming the gun right at the origin and pulling the trigger, I end up with one third of the mass for each of these choices.
+
+Interesting. Remember I said, oh, you might think it's a little unfair. This only has a quarter of the space.
+
+Yes, that's true, but when we actually simulate from this distribution that we use, it ends up being a third of the probability mass.
+
+So what that means is a couple of things.
+
+First, if you're literally sitting right at the origin, of course you're indifferent between nothing puzzle and scarf.
+
+But moreover, if the average is right at the origin and we've got this type one extreme value distribution being generated around it,
+
+then you generate probabilities of your choice that are one third, one third, one third.
+
+Okay, now let's put price in the model. Not algebraically yet just in words.
+
+Talk to the people around you. Suppose that you got a price that's really cheap 50 or something.
+
+Where do you think that we would instead be aiming the the trigger.
+
+So aiming our gun. And then what happens if the price gets really expensive, £15 or something.
+
+Where would we then aim the gun. Does everyone understand what I'm saying. So we aim the gun at the middle.
+
+We get one third, one third, one third. But I don't have to aim at the middle. I could aim at other places in this space.
+
+Talk to the people around you. Let's. uh, let's have some ideas and then we'll see if we can formalise this intuition.
+
+Yeah. Yeah.
+
+Yeah. Yeah yeah yeah yeah, yeah.
+
+Well, it's not exactly. Yeah. I mean, I guess you could say.
+
+Yeah. Yeah, I think so. Okay. Cheep cheep cheep cheep.
+
+Suppose you hoo hoo hoo ah. The cheapest one. There was no one with absurdly cheap price today.
+
+We had a few around 2 to 8320 oh, it's rough prices.
+
+It's inflation is what it is. I thought it was 280. Um, suppose you had like £1 really cheap.
+
+Where are we going to aim our gun top right, says Meshach.
+
+Very good. Top right. Which would give you what? You're right.
+
+But go on. Well up there, you're kind of just get like with the scarf.
+
+And then the other thing, the puzzle, send it there.
+
+So you're lucky to have it like a negative or much lower.
+
+Very good. So suppose that for the £1 people you're aiming right up here.
+
+Then I'll be predicting like 5050 between the scarf and the puzzle.
+
+But really low probability of saying no.
+
+Now you might say, oh, but everyone loves the scarf or something, in which case I'm happy if you aim at like where the laser is there.
+
+Okay, but you're right. You want to move somewhere towards the top, right?
+
+Okay. What if I go to £15? Starts to get very pricey by the same logic.
+
+Where are you moving? Yeah. You got to move that origin down there.
+
+And just like we had with the water bottle, there might still be some people who are like £15.
+
+It's a bit steep, but I really love this imperial stash, so it still allows some probability of purchasing, but the probability gets much less severe.
+
+I'll understand it. Yes. So if that team could be forced to work things on the x axis, the price, right?
+
+Yes. If your epsilon is changing that much dependent on that price.
+
+Very good point. I should have been clear. We got you equals beta nought plus beta one x plus epsilon.
+
+So that's the sense in which it's like what the x is doing or the price times by beta one etc. is it's moving the origin.
+
+It's moving the sorry not the origin. Excuse me. It's moving the target. It's moving in the middle of the distribution.
+
+But you still want to have this kind of, you know, cloud of points,
+
+because you still want to allow the possibility that even at 50 someone might say, no, I don't want it.
+
+So you still want a cloud of points that will put some math down there. All happy?
+
+Fine. Now, at this point we are going to leap to a truly beautiful formula.
+
+I am not going to talk about where it comes from. Okay?
+
+You can look that up if you want, but I don't need you to to talk about the derivation of this.
+
+But the formula is this. Remember what I had before I said utility equals zero plus x plus epsilon or alpha nor alpha
+
+one x plus epsilon a different epsilon or beta nought plus beta one x plus another epsilon.
+
+So it turns out that the formula that we can use is this. Here we just take the exponential over the sum of the exponentials.
+
+So what do we put in the exponential for refusing. Well we put zero plus zero x.
+
+What do we put in the exponential for taking the scarf.
+
+Well it's the parameters that correspond to the scarf which is alpha nought plus alpha one x for the puzzle.
+
+Beta nought plus beta one x. So the numerator takes that same form.
+
+Bum bum bum. But stuck inside an exponential.
+
+And then of course, the denominator ends up being the sum of those three so that they still add to one, etc..
+
+Now we can't look at exponential zero plus zero x and not feel a burning desire to simplify things.
+
+We know that that's exponential of zero, which is just one. Okay,
+
+so here we have the probabilities of the observed choices given the covariates expressed
+
+in terms of the model parameters one divided by one plus exponential plus exponential.
+
+And then it goes like this. So at this point I get my coloured pens and I pick five people.
+
+And it's the Friday afternoon. We're not doing it but we've reached that point.
+
+I could do it. Okay, I've done it for the last two lectures so I could start getting five people and I could get them to come up and I could say,
+
+what did you get for your ex? Fill that in. And then I could say, what choice did you make?
+
+And that would determine which of these equations the people would write.
+
+I remember we did that last week for the Bernoulli model, where people were writing theta or one minus theta.
+
+And with the logit model we did it as well, where we were just basically.
+
+Well, we'll come to that. We were writing one expression or one minus that lambda expression.
+
+So we've reached that point. We've got an underlying model of utility maximisation.
+
+We've made a distributional assumption. The distributional assumption tells us the probability that people make the choice that they actually made.
+
+And that allows us to generate in one slide the log likelihood. Sorry.
+
+Two slides. Two slides. Before we go on to that.
+
+You'll notice that one of these is not like the others, which is to say for reject.
+
+We said zero plus zero x, and that's why it ends up with a one and not an exponential.
+
+This is what we refer to as the base category or the reference category.
+
+Now the base category or the choice of base category has no implications for human behaviour whatsoever.
+
+It is your choice as a researcher which one you choose as the base category.
+
+When you choose the base category that will influence what the parameters are.
+
+It has no implications for the predicted probabilities. You'll see that in a bit more detail in a moment.
+
+Go back and think about Tuesday.
+
+On Tuesday we said utility from accepting the water bottle is beta nought plus beta one x plus epsilon and utility from rejecting is zero.
+
+And then we talked about the probability of accepting. But you could have said well let's just say that you get utility zero from the water bottle.
+
+And your utility of rejecting is beta nought plus beta one x plus epsilon.
+
+Perfectly fine. You would be building a model of rejecting. Okay, so yes, you would get different parameters.
+
+In fact there would be negative one times the parameters we actually got.
+
+But your actual prediction about human behaviour would not change one bit.
+
+Okay. So we actually did choose a base category a reference category on Tuesday.
+
+I just didn't want to make a fuss of it. Rejecting the water bottle on Tuesday was the base category.
+
+Today it's a little bit more direct. It sort of forces us to look it in the eye, because you can see that there's a kind of asymmetry.
+
+So this one here is the base category which has one on top. And then the others actually get their parameters.
+
+Okay. So we choose no purchase as the base category.
+
+And our parameters can therefore be interpreted as utility differences relative to not making a purchase.
+
+So remember what I used to do on the butcher's paper?
+
+After people had come and written up their probabilities, I would write the natural log in front of it.
+
+We take the natural log of each individual's probability, we sum it up and that is the log likelihood for the sample.
+
+And that logic goes through perfectly today as well.
+
+Now remember when we did the Bernoulli model I had one dimensional parameter just theta.
+
+And we had a log likelihood that looked like this on Tuesday.
+
+Beautiful graph in Matlab, if I may say so myself. We had two dimensional parameter space and the third dimension was the log likelihood.
+
+Everyone remember that I was rolling around showing you the graph in Matlab.
+
+And then we asked the computer numerically to go to the top of that surface.
+
+Today I can't visualise a four dimensional parameter space because I can't draw graphs in five dimensions, but that is what we have.
+
+We have to ask the computer to choose a set of four parameters alpha nought, alpha one, beta nought,
+
+and beta one such that the choice of four jointly maximises the log likelihood, and we will ask the computer to do that numerically.
+
+And you'll see that shortly. I'm going to do one correction and then take a round of questions.
+
+Connection. When you were doing machine learning with Jonas, I believe you talked about a thing called the softmax layer.
+
+I see heads nodding. Yes. So this thing has a name which is softmax exponential divided by sum of exponentials.
+
+So this is why for me, I actually prefer this way of writing it.
+
+Of course I know I have to simplify it, but this way it just barely makes it very,
+
+very clear that for each of the choices, I'm just doing exponential on the sum of exponentials.
+
+And then I set one of them to zero and it goes to one. But this is exponential on the sum of exponentials.
+
+So it's really interesting because we get this choice theoretic foundation that's to say the two dimensional space.
+
+We make a distributional assumption and the choice probabilities come back as this very
+
+popular formula that is very fast to evaluate the exponential on the sum of exponentials.
+
+Right. Lots of talking from Simon. Talk to the people around you.
+
+I want to take a round of questions before I for very briefly pretend to be a physicist, which I'm not.
+
+Let me give you two minutes. I want a round of questions. Talk talk talk talk talk.
+
+Talk. All right.
+
+Questions. What should I clarify about anything we've talked about?
+
+Really happy or just here on Friday of the second last week.
+
+Yes. We need to understand. No, no you don't.
+
+But what I do want you to know is that we're assuming that the epsilons are drawn from this type one extreme value distribution,
+
+and that if you have two random variables, each drawn from the type one extreme value, the difference has a logistic distribution.
+
+And I want to come back to that in January during the coffee break. I'm going to park that question with you now.
+
+It is a beautiful thing that we can start with a model of utility maximisation and end up with a nice statistical model.
+
+However, we might want to use the statistical model even if we don't believe in the underlying model of utility maximisation.
+
+We saw that in the case of the logit when we talked about.
+
+I heard someone I just heard like that. Which was the end of a word. Come on.
+
+What do we talk about? A place where the logit is extremely popular.
+
+Even though chess. We talked about the Elo score.
+
+And remember we said the beauty of the ELO score is that it gives a useful model to predict the probability that one player beats,
+
+even though the result of a chess game is not the result of some individual picking a winner.
+
+So that was an interesting example of how you can have a logit model that does good work statistically,
+
+even if you don't have a utility based foundation.
+
+So now, because this is Imperial, I'm going to talk about something that I really don't understand very well.
+
+But let me try to talk about physics,
+
+because there's an interesting parallel between everything that we've just set up and a very different way of looking at the world.
+
+Here are two different stars. They are at two different temperatures. Our very own sun.
+
+5500°C. And you might wonder if I was a long way away from a star.
+
+How would I measure its temperature? Thermometer is not going to help you.
+
+Turns out that part of what is done is that they look at the distribution of the levels of excitement, the levels at which hydrogen atoms are sitting.
+
+It's like a simple barcode. And depending on what they see in the barcode, it speaks about the temperature of the star.
+
+Let's have a look at what that means. Imagine a hydrogen atom, if you will, and the hydrogen atom.
+
+Suppose that this hydrogen atom has to maximise its utility.
+
+What? That's crazy. It's not even a neurone. Exactly. But let's imagine it.
+
+We're maximising utility and imagine it's got to maximise utility by deciding at what level of excitement it's going to sit.
+
+Position of its electron effectively. Well, there's a couple of possibilities.
+
+It could sit in the ground state. This is the base category.
+
+This looks awfully like reject. Or it could choose the first state, sorry, the first excited state, or the second excited state.
+
+And here in place of beta nought plus beta one x, I've got something to do with a number, an energy level divided by temperature.
+
+More on that in a moment. And let's suppose it makes this choice in order to maximise its utility.
+
+And for each of these levels, it draws from the type one extreme value distribution.
+
+Crazy, huh? And just to be clear, there are two ways that a hydrogen atom can sit in the ground state.
+
+Eight ways it can sit in the first excited state, 18 ways it can sit in the second state.
+
+Let's not worry about that.
+
+But the point is, it's as if it's each hydrogen atom is drawing 28 independent draws from the type one extreme value distribution.
+
+Now, what the hydrogen atom wants to do is maximise its utility, which means to sit at a low energy level.
+
+Again, I don't know much about physics, but if I drop this it would like to sit at a lower energy level.
+
+Okay, so I would like to sit at a lower energy level if it could.
+
+In other words, negative energy is utility. But it's got this type one extreme value distribution.
+
+Well if that's true then our utility maximising hydrogen atom would have this probability of being in the first excited state.
+
+It's just exactly what we've seen exponential over the sum of exponentials.
+
+Except I multiply this guy by eight. This guy by two.
+
+This guy by 18. Now this is ridiculous.
+
+A hydrogen atom is not maximising utility. But this here has a name.
+
+It is called the Boltzmann distribution.
+
+And in physics, this is actually a very popular model for thinking about the distribution of energy levels that you would see from hydrogen atoms.
+
+In other words, the key point is this. This softmax idea is a very powerful equation which can be used to describe lots of behaviour.
+
+We are talking about what how we would think about it if we've got humans who are maximising utility,
+
+but equally it can do a very good job of describing important behaviour in nature.
+
+Question for you. Talk to the people around you. You talk to the people around you. Suppose that my star is very cold.
+
+I don't know what that means in practical terms, but if the star is very cold, suppose that t is a small number.
+
+Where do I think the hydrogen atom is going to sit? And then what happens if t gets really large?
+
+Let's imagine we'd go t tending towards infinity just as a thought experiment.
+
+Then what happens to the energy level or the excitement of the hydrogen atoms?
+
+Talk to the people around you. Have a look at the formula. All right.
+
+If t is a small number and you're a hydrogen atom, how do you feel?
+
+Her bit conflicted. Really. It's. No, no, no, I don't mean like that. I mean, what's your choice?
+
+Come on. What happens if t is small? No, no.
+
+The opposite if t is small. I think your intuition is right.
+
+If tea is small, the temperature is low. Then it's like, oh, I can have utility zero here.
+
+That feels a lot better than this. -10 or -12.
+
+Oh I don't want to go down there. Oh okay. So you actually find many more hydrogen atoms in the ground state as the tea gets large.
+
+Then this number goes towards zero and this number goes towards zero.
+
+So it's a little bit more like indifference. It's a little bit more like I'm aiming my uh, my paintball gun at the origin.
+
+So you're more likely to find a higher probability mass away from the ground state in the first or second excited state.
+
+So that's what I say. One thing, one way that you might,
+
+as an astronomer think about the temperature of a star is to look at the resulting distribution and then to use Boltzmann decision to about t.
+
+Now you might know, but what I do expect you to understand is the following.
+
+As with the chess example on Tuesday. We can use the multinomial logit as a model of microeconomic optimisation,
+
+but it can also just be a really useful and powerful model in general, and certainly in machine learning.
+
+If they've got a softmax layer in a network is no claim necessarily that anyone there is utility maximising.
+
+It's just a very nice and very tractable way of passing through into a probability.
+
+Right. So ten time for a ten minute break.
+
+I need to go and buy my last coffee in a box for the term.
+
+If you haven't done the mode survey, if you could do it, that would be awesome.
+
+We're going to come back after the break, and we're going to talk about some R code and other fun facts.
+
+All right. I lost our together until the tutorials next week.
+
+That doesn't count. Okay.
+
+So before we go on, just to check our understanding, here's my multinomial logit model.
+
+We talked about the way that because this is type one extreme value, the difference between each of these is logistic.
+
+So that's how it relates to last week.
+
+But I want you to tell me about a specific choice of parameters that will actually give me back last week's model.
+
+So remember last week was the logit. This week I got the multinomial logit.
+
+There is a version of this that just collapses back to the logit model.
+
+Exactly. And just to be clear, suppose that what I actually have this week is I have nothing.
+
+Puzzle or scarf. Suppose that I just want to make it nothing versus puzzle.
+
+Even got the beat as parameters as I did on Tuesday. Talk to the people around you.
+
+How do I take this week's model and make it go to last weeks?
+
+I keep saying last week's last lectures. Talk talk talk.
+
+How's that? I don't see.
+
+You can either think mathematically or just think as a human being.
+
+Suggestions, please. How do I take this model here and get get back Tuesdays model?
+
+Yes. Somehow you have to give it a title. No you wouldn't.
+
+It's a really good point because. Because this is still a type one extreme value.
+
+I should have been clear. The difference is logistic. So the epsilons kind of okay.
+
+What the real problem. Very good point. But no that's okay. The real problem is I got three options that I need to get to two.
+
+So how am I going to Parameterise if I wanted to? What would be the special case of this that would give me back?
+
+Last Tuesdays model. Nope.
+
+Keep talking to the people around you. What do you mean?
+
+What do you mean? Any suggestions? I'll give you one hint.
+
+Yes, yes. It's May, isn't it? Listen.
+
+I'm an alcoholic. Oh, good.
+
+Like one of those? I'm liking the second one.
+
+So if you set alpha nought equal to beta nought and alpha one equal to beta one, what that would be.
+
+That would be as if I had two identical scarfs or something. In other words, it would force it to be 50 over 50 for all values of price.
+
+But it still feels like a three choice model. Very good guess.
+
+Your second idea is where I'm heading. Yes. No.
+
+That's very similar to May's first point, I think, where you're trying to make the second option look like the third option.
+
+Yes. Yes. Uh, yes.
+
+And if we said like alpha no and alpha one equals zero, for example, then it collapses to the same thing as the first.
+
+This is so close, but just not zero. What do you want to send to zero?
+
+You're like you're like 99% of the way there. Except not mathematically. Uh, what do you want to set to zero?
+
+The exponential. Ah, make that zero.
+
+Make that zero. Make that zero. Make that zero.
+
+In fact, better still, let's even do it on the next slide, which is the choice probabilities.
+
+So if we could do this then you're absolutely right.
+
+This gives us last week's model, doesn't it? Because last week, then I would be saying that the probability of purchasing is exponential.
+
+Beta nought plus beta one x on one plus exponential. Beta nought on beta one x.
+
+That's the logit model. That's it. But how are you going to get this thing to go to zero.
+
+And tend towards negative infinity. Okay.
+
+So not zero because that would give you one. But yes the intuition is spot on.
+
+So that's a mathematical answer or the human answer is if I just can't stand
+
+this scarf and for no amount of money would I ever be willing to buy the scarf.
+
+Okay, then it may as well not be in my choice set. So why do I say that?
+
+It's to emphasise that we have very similar functional form.
+
+But what we're doing today is a multinomial logit does have the simple logit from Tuesday as a special case.
+
+I won't repeat the question on Tuesday, but on Tuesday, remember I also asked,
+
+how could we take a restricted case of Tuesday's lecture and give us the week before?
+
+And the answer was set the parameter with respect to price equal to zero.
+
+Okay. So it's time to look at some R code. First time we're looking at R code together.
+
+But we're doing it because you haven't got a tutorial and I don't want you to be.
+
+You don't have to know all of the syntax here, but you need to know the syntax of the basic m logic command and see how it works.
+
+So here we have the there's three pages of R code.
+
+I'll show you. We load a few libraries in particular the M logic library.
+
+We load up the scarf data. You need to do a little bit of reshaping.
+
+And I don't need you to worry about this, but I'll tell you why it matters.
+
+Because once you get to multinomial choice, there's two ways you can record your data.
+
+You could say Yusuf was offered the scarf and chose yes.
+
+Yusuf was offered the puzzle and chose no. Okay. Elaine was offered the scarf and chose no.
+
+Elaine was offered the puzzle and chose yet. In other words, each individual and pair, each individual choice could get could be a different row.
+
+Or you could say Yusuf chose the scarf. Elaine chose the puzzle.
+
+In other words, you could have one row per decision maker or one row per a combination of decision maker and option.
+
+Let's not worry about it, but I'm just saying that's why the issue arises in a way that it doesn't with regular regression.
+
+Now here it is, the big command, the m logit command. Very, very simple.
+
+But look what we have to do. It's called m logit. We have an outcome which here is going to be this y nought y1 y2.
+
+We're explaining the outcome in terms of here the offered price okay we've got the data.
+
+And then we pick our reference level.
+
+So here the reference level rather confusing I think it means the first element which is actually the y equals zero.
+
+Again, we don't have to worry about that. But what is that doing. It's defining what the reference level is.
+
+Now there's one weird bit of this command which is what is that.
+
+What is that tilde zero thing there. Okay.
+
+Go back and think about Daniel McFadden.
+
+Remember that the data Daniel McFadden was dealing with actually had variation at the level of consumers and journeys.
+
+So maybe we've got a new bar at Bay Area Rapid Transit System,
+
+and it's going to be really close to where May lives, but quite a long way from where Sam lives.
+
+Okay, so and on the other hand, maybe cycling is convenient for Sam, but not for me.
+
+Okay, so that's not price. That's not one price that you apply to all of the options.
+
+It might be that individual ah, possibilities look more or less attractive for you.
+
+It would be a little bit like if you actually had two numbers on the inside of your card,
+
+a number for a price that I was offering you for the scarf, and a price that I was offering you for the puzzle.
+
+In that case, it's what's called an alternative specific covariate. Now we don't have to learn about it.
+
+You don't have to know about it. You don't have to worry about it.
+
+But this is the bit that tells our I do not have any alternative specific covariates.
+
+All of the covariates are at the level of the individual decision maker.
+
+Okay. Now what do we get out. Well up the top it says you asked me to run em.
+
+Logit. Here I've got the formula.
+
+The outcome is not explained by any alternative specific options, but it is explained by something that varies at the level of the decision maker.
+
+The reference level you chose is one. And I'm using the Newton-Raphson algorithm.
+
+I don't need you to know about that, but that is a numerical algorithm that will find that the maximum of the like of the likelihood function.
+
+Here we've got the average probability of each of the three outcomes across the class.
+
+All of this apologies from this morning's class.
+
+But as I said most of them seem to like the scarf, So 60% wanted the scarf, 23% wanted the puzzle, 1,617% wanted neither.
+
+Okay, so that's useful. Summary statistic that tells you about the general popularity of the outcomes before we get to the estimation.
+
+Here we've got the estimation. It's this is telling you something about how it's maximised the log likelihood.
+
+And then here critically I get my coefficients.
+
+And notice that this looks like a regression table. But it's basically giving me here alpha nought hat alpha one hat beta nought hat beta one hat.
+
+Okay so these are the maximum likelihood estimates here. And you get confidence intervals.
+
+But we don't have to worry so much about that okay.
+
+Any questions about this all happy so far. All right.
+
+What might we then do. Well these numbers here as with the logit model, are kind of hard to interpret on their own.
+
+Like what does it really mean to say 4.2 utility units compared to 3.2 utility?
+
+It makes much more sense if we graph it, which is what we did quite quickly on Tuesday.
+
+Here we're going to use predict. And predict is just basically taking the maximum likelihood estimates and sticking
+
+them back into this exponential of the sum of exponentials formula and then ggplot.
+
+I think you've seen before in various ways this is just showing us how we plot the predicted probabilities.
+
+So we end up with a graph that looks like this, which I will interpret with you in a moment.
+
+But before we get to interpreting the graph. Any questions about the R code?
+
+I mean, as I've said before on the exam, I'm not going to ask you to be writing out what the syntax is,
+
+but you might have to interpret syntax from R code and it might be the same logic.
+
+All happy we got it. Fine. Great. Crack on.
+
+So here are the estimates from the outer class. And I think it kind of makes sense.
+
+And I suspect broadly speaking this is what we have here in this class as well.
+
+When the price is really low, you'll see there was quite a high probability here, about 75% of wanting the scarf, about 25% of wanting the puzzle.
+
+And basically no one was rejecting my offer when the price was really low.
+
+As the price gets higher and higher, we end up with rejecting with a much higher probability,
+
+so that at about £15 we're rejecting with a probability of about one half.
+
+And then we've got this decrease that corresponds to that in terms of both the scarf and the puzzle.
+
+So this amounts to just taking our maximum likelihood estimates, plugging them in and seeing how the function changes.
+
+Okay. Let's break the class into four. Take out the calculator app on your device.
+
+I want you guys to use the combination of parameters. Remember number one is the scarf and number two is the puzzle.
+
+Okay, I want you to tell me scarf at a price of one.
+
+Scarf at a price of 15. Puzzle at a price of one.
+
+Puzzle at a price of 15. Does this make sense?
+
+In other words, it's like alpha nought plus alpha one times one alpha nought plus alpha one times 15 beta.
+
+Nought plus beta one times one beta. You understand what I'm trying to say, right? So go and work that out.
+
+And you can see the alpha nought and the beta nought from the intercept and the offered price.
+
+Sweet. Sweet.
+
+Sweet. The price of the blood. Of the.
+
+Patient. Okay.
+
+You got some numbers for me. What were you guys? Scarf at one.
+
+What did you get? It shouldn't start with a minus.
+
+Is that this guy? 4.224. That's the scarf. -0.307.
+
+3.91 good enough.
+
+Scarf at 15. Was that you guys? What do I get?
+
+Negative .381. Good.
+
+Who had one puzzle at one? Do you want us to be the exponential?
+
+No no no no no, just the number. Just. I'm. I'm working with this beta nought plus beta one times x.
+
+3.93. Also very similar. Yeah. Three point.
+
+Yep. And 15. Do.
+
+Is that is that correct? No. Okay. It was too close. It was I mean he's pretty close.
+
+It is pretty close. But go on. What is it. Oh, sorry.
+
+There's the one. Sorry. Two point. My bad. Yeah. Like 2.91 or something, right?
+
+2.8. 2.95. Good enough. Yep. And 15.
+
+Is that. Minus one and a half, isn't it? Why is 1.2?
+
+Something like that. All right. Good. What are we going to do with those numbers?
+
+Well, we could just stick them in the formula and it would give us the right answer.
+
+But I want to go a little further. Here is.
+
+I got this right. Here is what happens if I go back to my utility space and take these numbers.
+
+I wonder if I did not use F.
+
+You know what? I'm sorry. I think I worked it out to be the number.
+
+I think I started this at price of zero, but if you were to take a price of one, you'd get like 3.91.
+
+That's the first number you gave me and about 2.95 about here.
+
+So you'd be shooting the origin around about here. Okay.
+
+And at 15 I'm down at -0.38 and -1.2.
+
+Does everyone see that. So in other words we took this.
+
+The parameters alpha nought, alpha one, beta nought beta one.
+
+We substituted in the prices that we're interested in. And I'm just taking the extreme prices like £1 give or take and 15.
+
+And it's giving me different locations. So here I've actually graphed what happens.
+
+I think if I have a price of zero I aim here.
+
+I pull the trigger. As we indicated, almost nobody rejects.
+
+This is exactly my example of going north east before. And here it's a bit below the 45 degree line.
+
+I mean a little bit visually, but enough that we end up with 72% of the mass and not 27% of the mass.
+
+Okay. So we end up estimating about 72% as the probability of acceptance at a low price.
+
+In contrast, page down. We now move the origin exactly to this point that we calculated.
+
+Pull the trigger here and you see the cloud of points. And now we've got 50% of people, 51% rejecting, 35% taking the scarf and 14% taking the puzzle.
+
+So this is like a graphical illustration of how we might interpret these softmax functions here.
+
+It's like we're moving the origin, moving our target rather, and then pulling the gun on our bizarre paint gun that fires type one extreme value.
+
+You could imagine all sorts of different movement in this space.
+
+Perhaps we're really price sensitive when it comes to one good but not the other, in which case you could imagine moving down or moving left.
+
+We don't have to move sort of almost along a 45 degree line, although that's what we've done here.
+
+Is everyone happy with that? So this is how we end up with these non-linear curves given by the exponential on
+
+some of exponential function for the probability of taking different choices.
+
+All happy. Fine. I want to go on and talk about one interesting feature of the multinomial logit.
+
+Now I'm an economist. We're all economists. That's fine I think making assumptions.
+
+But I want to understand assumptions. Remember what I said?
+
+If we had about 30 people in this room, each of you is assumed to draw three values of epsilon.
+
+And those are not only independent across people, they're independent across the individual draws.
+
+Now that's quite a big assumption.
+
+This generates a phenomenon known as the loose independence of irrelevant alternatives, or the red bus blue bus problem.
+
+This is not my cute name. This is the name that is traditionally used to describe this problem in the multinomial logit.
+
+Now I live in Oxford, so happens at Oxford has two bus companies. One is red, the other is blue.
+
+So it is a red bus. Blue bus problem. Now talk to the people around you.
+
+Suppose that I want to model transport demand. And I have three options walking, taking the red bus or taking the blue bus.
+
+And suppose that the red bus and the blue bus actually serve the same route.
+
+Talk to the people around you. Why does our multinomial logit model that we've built up today seem really bad for that scenario?
+
+Have a chat. This is just the answer.
+
+But. Good suggestions.
+
+I hope you, I hope you all see the problem. This has chosen the Red bus.
+
+Blue bus problem is chosen to illustrate this problem. Suggestions? Come on guys, Friday afternoon.
+
+Almost there. Red bus, blue bus. What are they on about? Yes, Tina?
+
+Yep. We got our choice for each alternative.
+
+Very good. So, as someone in the earlier lecture said, I hope I'm quoting them correctly.
+
+A bus is a bus. A bus is a bus. Can't argue with that.
+
+So the reason that they choose this bizarre example is it's like, I don't care what colour bus I'm on.
+
+If I want the bus, I'll take the bus. So almost everybody would have an Epsilon for the red bus.
+
+That looks very similar to their epsilon for the blue bus. Maybe they love it.
+
+Maybe they hate it. But it's not going to be a separate error term. Okay.
+
+So this is important when we think about the multinomial logit because it's really not a model that is designed to think about very close substitutes.
+
+If you actually have this problem you would just say a bus is a bus and you
+
+would use the logit model from Tuesday and not the multinomial logit from today.
+
+Well, okay. So instead we have two things that look quite different a puzzle and a scarf.
+
+And I'm using the multinomial logit. I'm making this assumption, but I want to be aware of the assumption that I'm making.
+
+So talk to the people around you. In what ways might these options here look like?
+
+The red bus? Blue bus problem?
+
+Of course it's not as extreme, but how might we worry about a correlation between your epsilon for this and your Epsilon for that.
+
+Talk to the people around you. As much about.
+
+Suggestions? Yes.
+
+Exactly. Great point. That's the. That's the starting point. Oh, goodness.
+
+The holidays are coming. I haven't bought something for my mum and dad or whatever. I need some merchandise.
+
+I don't really care what I buy. Okay? To the extent that that's your view, then you're going to have an error term that is positive for both of these.
+
+Or I love Imperial. This place is great. I would love something with Imperial branding.
+
+Okay, you're going to have a correlation between the two other suggestions. Yep, it is They need to play puzzles.
+
+Exactly, exactly. You've got to have time of year. Exactly right. Um, you could also have sensitivity to payment.
+
+I mean, that's a little different because it's about X, but it might be for a given price.
+
+It's like, listen, I really don't have the cash to spare for these kind of silly, you know, in-class prizes at the moment.
+
+Fine. In that case, you're going to have like a negative epsilon for both of these two.
+
+So I'm happy to make this assumption, but it's an assumption we need to understand and be aware of.
+
+So one thing we could do is we could say, well, hypothetically, what if we took an option away from this three choice set.
+
+This is actually what you did remember after you made a choice, it said, well, what if your first choice wasn't available?
+
+What would you then do? So crucially, the multinomial logit assumes that if, for example, the scarf is unavailable,
+
+then the scarf lovers will behave like everyone else conditional on the offered price.
+
+Okay, so you can see that this is exactly where the red bus blue bus problem shows the potential problem.
+
+Because if I'm a red bus lover and you tell me the red bus isn't available, I'd be like, I don't care what colour, I'll just take the blue bus.
+
+I still really want to take the bus, okay. Which is obviously that's that's why we have that problem.
+
+That's why it violates that assumption. So we can actually look at that in our data or in this morning's data.
+
+So here's the demand for puzzles compared to no purchase among those who did not first preference the scarf okay.
+
+In other words, take the data drop the people who said that their first preference was the scarf and see among that remaining sample run a logit.
+
+Yep, nice downward sloping demand curve. On the other hand, here is the demand for puzzles among those who did first preference the scarf.
+
+I don't know what's going on there. Someone this morning asked, do I have to learn about why there's an upward sloping demand curve?
+
+I was like, no, no, no, please. I don't know what happened here.
+
+It's a bit bizarre. It could be that it's a small sample. We've dropped 60% of a class who's not huge anyway.
+
+I suspect that's part of it. It might also be that people are not taking it super seriously after they click through to this hypothetical question,
+
+but the reason I show these two graphs is because what the idea assumption implies is that these two graphs should look very similar, okay.
+
+And they clearly don't here, and I'm not stressed about that. But conceptually they should look very similar.
+
+So it should be the case that if we take out those who did not first preference the scarf and run a logit model of the remaining sample,
+
+we get a demand curve for puzzles. And then it should be that if we ask the people who did take the first preference, the scarf.
+
+Hey, by the way, if the scarf wasn't available, what choice would you make? That should give us a very similar looking downward sloping demand curve.
+
+So here there's a suggestion that it doesn't.
+
+But I don't want to interpret this over interpret this because it is, after all, a pretty small sample size.
+
+So Daniel McFadden in the Nobel Prize lecture he gave in the year 2000, said this.
+
+The multinomial logit model has proven to have wide empirical applicability, but is a theoretical model of choice behaviour.
+
+It's idea property independence of a relevant alternatives is unsatisfactory restrictive.
+
+So there he is. He gives a. He wins the Nobel Prize for his work on the multinomial logit.
+
+Turns up and is able to criticise the multinomial logit. In his Nobel Prize winning speech.
+
+There you go. So the idea here is pretty clear.
+
+I hope multinomial logit is a very useful model. I don't want us to check it out.
+
+It's a very useful model. The idea assumption the red bus.
+
+Blue bus problem is something we need to be aware of, particularly if we're taking this literally as a model of consumer behaviour.
+
+So as with the stars and the hydrogen atoms, if your job is just to describe a statistical pattern, then I don't mind if you use multinomial logit.
+
+The question is if we're going to use this for some kind of counterfactual analysis,
+
+or we're using it as a model of consumer behaviour, then the assumption becomes quite a strong one.
+
+Now that is the only model of multinomial choice that we are doing together, which is the multinomial logit.
+
+But I don't want to end this on a negative note.
+
+The more sophisticated models which you will come to if you do further study in this space, in some respects all jump off from the multinomial logit.
+
+They don't throw the multinomial logit out and start again. They sort of say, well, here's the multinomial logit base case.
+
+Now let's see what we could add to that. That might allow for a more realistic assumption than meets the strict idea.
+
+This is the second year undergrad. I'm very happy to go to Ikea and and stop there.
+
+Let me pause, have a chat to the people around you. I want to take a round of questions before I tell you one other story to finish.
+
+Yeah. All right. Questions?
+
+Questions? Yeah.
+
+There are no questions on a Friday afternoon of week nine.
+
+I'm shocked. I have a question. Who got drawn out?
+
+Well, I can't use Stata for this. I have to use Google Sheets.
+
+Ready? Here I go as I push the button. As I push the button.
+
+We have. Drumroll, please. ASAP.
+
+Yes, yes. Correct answer. Correct answer. Hang on, wait up.
+
+Issy, you didn't fill it. You didn't fill it in. No, I don't have to do it again.
+
+Oh, no. You did feel it in. Sorry. I was reading it wrong. It wasn't.
+
+It was either. What price? No no no no no no no.
+
+Hang on. Let's not have. That's not how capitalism works. What price? Sorry.
+
+What price? 280. The fact that you're reaching for someone else's nametag doesn't give me a fine.
+
+I'm getting it. I'm joking, I'm joking. 280 and your choice. There was the scarf.
+
+A £25 scarf. Yours for just £2. 80. I expect to be paid.
+
+Come up afterwards. We'll do it on Ravelry. This beautiful puzzle. This beautiful puzzle returns to my office for another year.
+
+Where shall I wait? Next year's undergraduates and their enthusiasm for discrete choice.
+
+I want to finish with, uh, after 20 hours together.
+
+I want to finish with a slightly quirky story. Slightly quirky story is about a guy I vaguely knew.
+
+And unfortunately. Unfortunately, the sound is not working.
+
+But I want to. Ha! I can't even turn this off.
+
+This was. This was a clip which you could watch at home from a musical that was written a couple of years ago.
+
+Oh come on. This is not letting me finish.
+
+Well, this is a musical called Clinton the Musical.
+
+It was political parody. It was a parody of 1990s politics and also, as Paul explains himself,
+
+an attempt to encourage people to think about politics and politicians and how we view political leaders.
+
+This is the New York Times review of it in 2015. So this is Paul, and I know Paul a bit.
+
+Paul is Australian and Paul was very good at maths.
+
+He said this at some point in a published interview. He said I had done mostly Stem subjects at school intending to study medicine in Australia.
+
+It's a medicine at university background. Fact about Australia if you're good at maths.
+
+In Australia, in school people presume you've got to be a doctor. There you go.
+
+Australia produces a lot of good doctors and lawyers and other professions, but doctors and lawyers, that's what.
+
+That's the expectation. That's the norm. So he was intending to study medicine at university, but he performed in the high school musical in grade 11.
+
+This is the first grade of A-level And the dean of studies of his school.
+
+Also a maths teacher was so impressed she asked me, Paul, why are you doing all these maths and science subjects instead of music and drama?
+
+So I started to look towards doing a music degree at university.
+
+So the point is this Paul had a passion. He was good at maths, but that was not the passion.
+
+His passion was to go and do maths and to go and do music and drama.
+
+And we have Clinton the Musical and a string of other plays and musicals that encourage
+
+society to look at themselves and think about who we are as a consequence of Paul,
+
+and to some extent as a consequence of a maths teacher who told him, yeah, you're good at maths, but is this really your passion?
+
+Now, why do I say that? Because this is our last lecture. You're all very talented.
+
+You all got into Imperial. You've all been very enthusiastic in our lectures over the past 20 hours.
+
+I don't know what for you is the equivalent of doing music and drama, but whatever it is, I hope that you have the energy to chase that.
+
+And let's be honest. There's one group that is far better than other at getting right in front of our face and speaking to us very early,
+
+and that's the finance sector, especially doing a degree which has the letter F in it.
+
+If your passion is to go and work in finance, go and work in finance, and don't let anyone, especially including me, talk you out of it.
+
+But I just want to encourage you to think hard. What is it that I really feel passionate about and see if you can go and pursue that?
+
+I'm not saying you have to do it immediately. Maybe you do one thing and then you change. I can tell you I'm 45 years old.
+
+I love my job. I have no preference of changing.
+
+I was lucky, but if I woke up tomorrow and I wanted to work in a different sector, it gets hard to switch.
+
+And I think what I'm trying to say is, just be careful that you don't just put one foot in front of the other,
+
+end up going down a path and then thinking, ah, but was this really the passion that I had?
+
+You might wonder how I know the story about Paul, because I actually happen to know the Dean of studies and maths teacher.
+
+Math teacher. That's my mom. On that note. Thank you for your energy.
+
+All the best. I will see you next week for your tutorials and more generally, please keep in touch.
+
+Tell me how you're getting on. Thank you. I.
+
+I know. Oh! My God.
+
+Oh, God. Thank you very much. I'm.
+
+Sorry. I don't know.
+
+Why I'm doing this. I'm doing this.
+
+Thank you very much. Thank you so much. Did you do that for £2? 25?
+
+Don't even have to be. Revolution. Revolution? Yes.
+
+There you go. Thank you very much. Thanks. Yeah. Thank you.
+
+Thank you. I'm going to check the menu. I think the thing is.
+
+What do you guys think? I think it bugs in my pocket.
+
+Anyway, thank you very much. Thank you.
+
+Oh, boy. It's a Friday night for myself.
+
+Thank you. Thank you guys. I should have come. Yeah.
+
+There you go. This video.
+
+Is going to. Be just about.
+
+Yeah. I know, I know.
+
+But it's such a good day. I know I think it's beautiful.
+
+What do you got? I was just taking the count.
+
+Oh, usually I was doing better than that.
+
+Good question. What the [INAUDIBLE] are you. Doing?
+
+No. Absolutely not. I have to keep it. You can't get another 25, please.
+
+Okay. Thank you very much. Thank you. Very inspiring. Oh.
+
+Thank you. Thanks for your answer. Very good, as always. Thank you. Thank you so much.
+
+Thank you guys. I told the first years about you, sir. Thank you guys.
+
+You guys did a good job and I gave you the job. Yeah. Good job.
+
+What do you want? I gave you five of five. Very good. Thank you very much.
+
+Oh, I'm so, so sorry. Yes. Let's chat.
+
+Just outside. Outside. Outside. So.
+
+I could see. You.
+
+Do you want a signature or a signature? I'm like, I'm honoured.
+
+I'm honoured. Thank you very much. Thank you. Thank you. When I see you next week, when I actually come to the right stream.
+
+I love you as well. Well, next week. The next week is just the tutorials, of course, but I suppose you'll be that short.
+
+I will, I will because I'm flattered. Thank you. That's a nice thing to end.
+
+Like. Oh, that was my mom. Yeah, exactly. My own what?
+
+Oh, my own merch. Right. No no no no, but thank you.
+
+I'm flattered. Thank you. Thank you very much, guys. That's my motto.
+
+Things should be as simple as possible. But. Yeah, this is good. This is good. And now I.
+
+And I'm. And I'm getting, you know, it's a great phone.
+
+Yeah, right. We got everything. I think I've got everything right.
+
+Yeah.
+

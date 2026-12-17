@@ -1,0 +1,2125 @@
+[Auto-generated transcript. Edits may have been applied for clarity.]
+Sorry. About that.
+
+Just right off the bat. Make sure. I get it right.
+
+I did. Yeah. Yeah. I thought.
+
+That was. An important shot.
+
+Okay. Listen, you can tell people about it.
+
+I mean, yeah, I know. Right.
+
+So. Yeah I know.
+
+I think I. Do I take it that people are even more engaged in the sense of a summary sentence?
+
+This week, the last of the last week, they get a midterm.
+
+For which subject? I should give you a midterm that people decide to stay on the study.
+
+So this is a fun lecture for my.
+
+All right, let's give it two more minutes and then we'll stop. Yeah, yeah.
+
+Yeah. I got it, I got it, I.
+
+Got. It.
+
+So what? Oh! My God!
+
+Oh! My.
+
+God! Oh! My God!
+
+I can't even joke this way. I can't even joke about it this week. I have an 88.8.
+
+Three, three, eight, three and 12. So, yeah, it might be my favourite place.
+
+Maybe one of those things. Oh, I have so much fun. It's just like the one thing Also, I want to thank everybody again.
+
+All right. All right. So thank God. All right.
+
+Any questions before we begin. Thanks very much for being here.
+
+Um, if you get a really hard question on your machine learning midterm, just right, at least I went to Simon's instruments.
+
+Great. I hope you honest will give you more marks. You may not, but you should.
+
+Any questions before we start? All happened. Really?
+
+Going well? Alright, so today we're talking about the central variables.
+
+Let's remember where instrumental variables means. I say this every time.
+
+That means the first three weeks talking about regressions and we were really thinking about regression as prediction.
+
+But of course we were also learning about how regression works. Now we go on to part two experiments and Natural experiments.
+
+So last week we talked about randomised controlled trials.
+
+This week we'll talk about what happens when the government or maybe a firm major.
+
+So it runs around most of our point. We're going to talk particularly about something called transparency.
+
+Instrumental variables will be useful for thinking about stuff we did last week.
+
+And hopefully you'll see some echoes of that in today's lecture. And remember what I always say.
+
+The first several mentions of this module are just about regression.
+
+So this is about regression as well, but it's about a particular kind of regression.
+
+You'll see it get to that. So here's what I want to discuss today.
+
+I want to talk about the basic idea of instrumental variable estimation. Two approaches for IV estimation.
+
+And then probably after the coffee break we're going to talk about the so-called later interpretation problems and then regression discontinuity,
+
+I find this an interesting topic.
+
+It's interesting because it allows us to think about a different interpretation for a whole lot of real world events.
+
+We see that if you go on to further study in econometrics, and you may not, but some of you may,
+
+then actually some variables probably become more and more important because it becomes a basis for something known as an estimation,
+
+which we're not going to use. But it's an interesting sort of whether or not a whole lot of other topics.
+
+So I thought, ah, we should talk about small firms in Pakistan.
+
+So we've done that for like the first four weeks, maybe not 83, but you know what I mean.
+
+I mean, no offence to the Pakistani army.
+
+I thought we had enough time to move on. So I thought, what's the best, coolest, neatest paper that I can use to keep it?
+
+It turns out it's also from Pakistan, and that may be a coincidence,
+
+but partly it actually reflects the fact that some Pakistani researchers have been very, very entrepreneurial.
+
+We find it a really interesting question to ask. So this is the last week that we're actually in Pakistan, albeit on a very different topic.
+
+Next week, we're doing great driving in the United States just to change the tone completely.
+
+But here we're going to talk today about a data set. Really remarkable data set about religious observation.
+
+It's a data set of 600 and 1605 Pakistanis who applied 20 years ago now to the Pakistani Hajj lottery.
+
+Much more on that in a moment. And this data was collected for this paper here published in the Quarterly Journal of Economics in 2009.
+
+So it's kind of it's a nice field, economics.
+
+There aren't too many fields, I think, where you could just email a Nobel Prize winner and they send you a data set.
+
+But when I first started teaching this two years ago, I emailed Michael and I very vaguely know just name dropping now,
+
+and I started teaching these enthusiastic guys and we can share the data set.
+
+So there is a version of this data set that you can actually use for the tutorial. It's the version of the game.
+
+So it's a really interesting question.
+
+How do you think about the role from the observation and what impact that may have on the way that people view the world?
+
+So there's only two things based on the original paper. First is the background to the Hodge.
+
+This is something I know a little about, but the paper is very nice in explaining it.
+
+So for five specific days of each year,
+
+more than 2 million Muslim men and women from over 100 countries gather in Mecca, often staying for over a month.
+
+They mix along the lines of ethnicity, nationality, sect and gender that might divide them in everyday life.
+
+They affirm a common identity by communally performing identical rituals, etc., etc..
+
+Okay. And it's an interesting question as to whether this has an impact on the way that people view the world.
+
+We might think that the results from this kind of analysis might even be relevant to figure out other kinds of religious observation as well.
+
+So in the paper, the authors cite one very famous reflection on the Atlanta promise in the civil rights movement the civil rights leader Malcolm X.
+
+Malcolm X on the right of this photo here. Anyone recognise anyone else in that photo?
+
+Obviously Doctor Martin Luther King right here.
+
+So it's interesting because King and Malcolm X actually had quite different views of the civil rights movement.
+
+King was probably closer to sort of Gandhi. Broadly speaking, I think a very strong advocate of that.
+
+He's, broadly speaking, a peaceful approach. Malcolm X was more of a radical in the struggle, but actually at some point he converted to Islam,
+
+and he felt that this changed part of his perception. So he actually went on Hajj and wrote about it.
+
+And he said there were tens of thousands of pilgrims all over the world. We were participating in the same ritual,
+
+displaying a spirit of unity and brotherhood that my experiences in America had led me to believe could never exist,
+
+so never could exist between white and non-white. This forced me to rearrange my thought patterns,
+
+etc. so this is just one person with an interesting reflection on what this event is participating in this event.
+
+Due to his kind of view of his fellow human beings.
+
+So in some respects, what today's paper is really trying to test is, is this a more general reflection?
+
+Do we think that Malcolm X is a reflection, is a kind of generalisable insight into what Hodge might do?
+
+Now here's what we're going to look at today. Back to our directed acyclic graph.
+
+The main thing we're going to look at is attending Hajj and its causal effect on opinions about other countries.
+
+Okay. There's a bunch of outcomes in the paper. Look at the paper if you want to have to.
+
+But here's the main part. Now just be clear.
+
+He said, Simon, I collected a bunch of data about the people who went on Hodge,
+
+and it turns out that people who go on Hodge have more positive attitudes about other countries.
+
+Yeah. Okay. They have more negative attitudes about other countries.
+
+Yeah. Okay. Correlations are kind of interesting, but I think that's not a correlation for teachers as well.
+
+But on the other hand, if we can say something causal that going on causes people to change their views about other countries,
+
+then we've actually learned something about the underlying mechanism.
+
+And maybe we've learned something more generally about religious, uh, cultural celebrations as well.
+
+So first, the authors say those who choose to undertake the Hajj differ from those who do not.
+
+And the choice to do so is to say the choice to participate in Hajj may reflect other life changes.
+
+Changes in pilgrims views and behaviour after the Hajj may not reflect its impact.
+
+Okay, so I'm going to put this up here.
+
+This is a graph. You've got a figure you've already seen before. You've seen it.
+
+Is this the third time you've seen it? What do we have. Remind me of the other two times we saw this kind of arrow thing.
+
+Right. We had microfinance and some outcome. I think I was talking about girls education.
+
+And what do we have up here? And I remember.
+
+How was that? I'll tell you, I had managerial expertise, but that could mean anything, really.
+
+And we saw it. We saw it in another setting as well.
+
+And we had the intersection of black doctor and black baby infant mortality, very low birth weight.
+
+So once again, we started discussion about causation by thinking about confounders.
+
+Now I just put religiosity as a very general term here.
+
+Talk to the people around you.
+
+I want to get a list of the kind of variables or features or phenomena that might simultaneously cause you to attend Hajj,
+
+and also change your opinions about other countries. Okay.
+
+And why is correlation not causation in this setting? Do you guys want to turn around?
+
+Yeah. Okay.
+
+What else? What might drive. Here's what kinds of things might go in the religiosity bundle here.
+
+I said religiosity, but it could be other things. That's just.
+
+Like a very good kind of occupation. And to work in.
+
+Relationships and the like. Okay. Very good. So you might be the kind of occupation that naturally might be easier to go on.
+
+So you might already have more relationships with people in other countries.
+
+And that might encourage you to go to college and also might change your attitudes about those three other suggestions.
+
+Yes. People who are more financially able to attend this.
+
+Right. So you got to pay the money. Okay.
+
+Very good reminder to talk about this because the lottery we're going to talk about actually stopped about three years ago for this reason.
+
+We'll have to remind you we'll come back to that. Uh, it's not relevant for today, but it's an interesting fact.
+
+So maybe I'm. I'm reaching out to fly a plane ticket to go to Saudi Arabia.
+
+Um, and also, maybe I shoot more international news and some other suggestions.
+
+Other life changes is what the authors say. Anyone want to suggest other life changes?
+
+So I may be wrong, but I think that something is quite ill.
+
+I have a particular desire to go on Hajj, possibly somebody who was quite ill and recovered.
+
+I have a particular desire to heal the past, so there could be other shocks happening, and they think, I really want to go and do this.
+
+And that might also reflect your my correlate. Yes. How? How did you go about.
+
+you. If you. Like.
+
+That. This is great.
+
+But, um. So really religiosity. So you might say, well, I'm a stronger believer or Islam is more important in my life.
+
+So I'm supposed to go on and I'm told to accept in other countries and age.
+
+Age is a very basic a very important one. Exactly. So as people are older, they're probably more likely to afford it.
+
+And also maybe they feel like this is the time in my life that I want to do this.
+
+Okay, fine, we get the point.
+
+There's loads of variables that could simultaneously affect whether you attend college and your opinions on other countries.
+
+And therefore we have a confounder problem. Okay. So what are we going to do.
+
+Well what will we like to do sometimes.
+
+Maybe oftentimes when we do econometrics we think what would be the ideal experiment.
+
+Oftentimes you can't run the ideal experiment, but it's a useful step. So think about what we did last week.
+
+And then last week we wanted to know the impact of being offered microfinance. Okay.
+
+So how would we run experiments to figure out the impact of the spending part?
+
+Well, we could randomly decide that some people are going on college and there's other people involved.
+
+If someone is randomly chosen to go on Hajj, we put them on the plane.
+
+Too harsh. They might say, I don't want to go on Hajj. Bad luck.
+
+Hop on the plane. Someone else might want to say, I was really planning on going on.
+
+No, no. Not going to Haj for you. Not on the plane. Okay, it's a silly example, but it's useful to get the brain cells work.
+
+We could randomise who goes to hardship and who doesn't.
+
+And we learned last week that we can then compare the treatment group and the control group in order to estimate the average treatment.
+
+Now, why can't we do that? Well, lots of reasons. Number one, it's very unusual to be able to just randomise something like.
+
+But there are some exceptions. Number two, if you randomly offer someone a trip to Hajj, you can't force them to take it.
+
+Okay. And number three, some people probably want to go. Probably can't go to Hajj anyway.
+
+So that's really what sets up this lecture and helps us to build on what we did in the last lecture.
+
+So it turns out that in 2006, and in fact, all the way until about 2023, if I understand correctly, Pakistan had a problem.
+
+The Pakistani government had more people who wanted to go on college than the number of SOPs that were available.
+
+So, as the authors explained, this is a policy restriction imposed by Saudi Arabia as the host country.
+
+Overcrowding. Crowding has created logistical and safety problems.
+
+So Saudi Arabia established quotas for the number of visas available for each major Islamic country.
+
+So the Saudi government said to Pakistan in 2000 or 2006, you can have 150,000 visas.
+
+You get them out, 150,000 visas, and then 90,000.
+
+These were allocated by the government. The majority 89% by randomised lottery.
+
+And then we have special quotas for military and civil service. So this is really interesting because we talked last week about how randomised
+
+controlled trials as a form of research are something that researchers could do.
+
+It turns out that there are plenty of situations in which the government says, well, we don't have enough slots for something that people care about.
+
+Therefore, we are going to randomise. And this is one of those cases. Quick chat.
+
+Since we're on the topic. Anyone want to think about other settings in which government has run lotteries?
+
+I have a chat. I didn't really have to think of one that you probably never thought about.
+
+That's. Just.
+
+A. Suggestion.
+
+When did government. When does government run lotteries? Public housing.
+
+Public housing. People usually have a system whereby you just put your name and you get can get subsidised housing for like you did.
+
+Very good. So maybe it's not enough houses as more people would want them.
+
+So in some countries people will put their name in and then there'll be a lottery sometimes. Yes.
+
+Other things. Other suggestions are suggestions. Yes.
+
+Education slot in China. So you got like rather like the school system.
+
+So I did not know Randomiser. You didn't say oversubscription, you say you're interested and then they randomise among the people who are interested,
+
+uh, or people in their area, in the area, which is cool.
+
+This is various other suggestions. To put yourself in office.
+
+That's right. It's in the green light. Green card company. It was a green card.
+
+It may not be a green card. Yes, there are certainly some kind of lottery for visas for us.
+
+Some researchers have other suggestions. You're all thinking of, like, really nice stuff.
+
+Any examples of where the government might run? Politics were not nice stuff.
+
+Yes. The description. Very good. Keep going.
+
+Guys. Listen up. Just as long as you know the criteria that I like.
+
+I mean, as an agent. Like you say, you are Very good.
+
+So famous in the US did this for the Vietnam War. Rand.
+
+Sorry, Titus. It doesn't matter. You get a very random fact.
+
+I mean, I'd like to admit that you just. You see how I kind of hobble around sometimes?
+
+My family who don't have the best hips and knees. So, anyway, my uncle in Australia used to have a conscription for the Vietnam War.
+
+My uncle's birthday was pulled out. You would have been sent to fight in Vietnam.
+
+He said he had a problem with his feet and managed not to go. Um, so.
+
+Yes, exactly. Governments sometimes do that, and there's a whole lot of research in applied econometrics about the Vietnam draft lottery,
+
+using it in a similar way that we're going to today. So we get the idea, right.
+
+Last week, researchers ran randomised controlled trials this week.
+
+It's like, well, it turns out that sometimes in nature you have something like a randomised controlled trial that has run before you.
+
+Okay. So the question is how can we use that in order to help us learn about the causal of the past?
+
+So we're going to use this for a strategy known as instrumental variables,
+
+an instrumental variable is a variable that causes variation in an endogenous regressor, but it's uncorrelated with the regression error.
+
+The first bit we're going to call relevance. The second bit validity. So what did the authors do.
+
+They went and got a list of all the lottery applicants from the government ministry from nine administrative districts in Punjab.
+
+They then selected approximately equal numbers of lottery winners and losers and went and interviewed them.
+
+And they surveyed them 5 to 8 months after the Haj. So this is just the outcome variable we're going to think about today.
+
+It's an index. So in other words a weighted sum of a bunch of purposes.
+
+It talks about attitudes towards outcomes. So over to the right here is that people have really positive attitudes towards other countries.
+
+And on the left we've got very negative attitudes. We can see that there's variation.
+
+I'm not sure if we get the idea. So the question is what is the causal effect of going on Hajj on this variable here?
+
+So we had our thought experiment. We talked about all these different variables of good actors confounders.
+
+Here's how our diagram changes. Watch carefully. Oh there we go.
+
+So that's what the direct graph is going to look like this week.
+
+Okay. So we're not going to just run a regression of opinions about other countries on attending Hajj.
+
+Instead we're going to talk about an econometric method that we can use this random variation generated by the government
+
+lottery to drive past attendance and thereby understand the causal link from Hajj attendance to opinions about outcomes.
+
+So happy. All right. So we're going to define three variables.
+
+And we're going to think that they will read the mean so that we can use some of the machinery we set up in lecture one.
+
+All right. So the first is the outcome variable. That's why this is the index of attitudes towards other countries which goes to show.
+
+The second is a dummy variable for having to send a card. What we're going to do now.
+
+It still works like that. And then Z a dummy for having won the lottery.
+
+This, by the way, is very standard when you talk about instrumental variables that you would think of.
+
+Why is the outcome X as the endogenous variable, the variable that you care about?
+
+And you think it's driven by a bunch of other factors. And then Z is the very instrumental variable that drives the process.
+
+So there's three regressions that we could run. Okay.
+
+This is a little bit like, you know in high school where there's like three friends each shake hands.
+
+How many handshakes are there. Right. There's three variables. How many regressions.
+
+Well we could pair y on x, y on z, x on z.
+
+Okay, so we got three different regressions. Talk to the people around you.
+
+Two regressions. Good. One regression. Bad. Okay.
+
+Of these three, two of them. I can run the regression and give them a causal interpretation.
+
+One of them I really come and we've sort of discussed this, but talk to the people around you.
+
+Let's remind remind each other of where we're up to. Group chat, chat, chat chat.
+
+Oh, yeah. Yeah.
+
+Yeah yeah yeah yeah. It's.
+
+All right. Two regressions. Good. One regression. Bad. Which is a good.
+
+Regressions. Regressions.
+
+Is that correct? No, I didn't hear what you said. I don't know. Uh, usually people near the front.
+
+I only call them a call if I know they're correct. I see, um, I just thought that, you know, last I think was last week or something.
+
+Um, when, like, there was a random part in the middle, and then it was like people could choose whether they wanted one off the microphone.
+
+Yeah. It was no longer randomised. So then, um, X is having ten.
+
+Yes. So I guess that isn't like randomised anymore because after like Z would be randomised.
+
+Right. Because that's winning lottery. Yeah. Regression and effects on Y on x.
+
+Or I don't know if that's fantastic. This is spot on.
+
+And you even got where I wanted to go about last week. So let's talk about it.
+
+So the first regression that has a perfectly good causal interpretation.
+
+Everyone get this. This is the causal effect of winning the lottery on going on Hajj.
+
+That's because that is a randomised variable. And the last one that has a perfectly good causal interpretation as well.
+
+This is a causal effect of winning the lottery on your attitudes about other countries.
+
+But the one in the middle, which, as luck would have it,
+
+is the regression we care about is the one that we cannot give a causal interpretation to for exactly this reason,
+
+because people choose whether to go on Hajj or not. So this is endogenous.
+
+This is our choice.
+
+And in fact, the middle one is really the regression that we were just all talking about with religiosity and wealth and employment sector and so on.
+
+Okay, so we've got the so-called first stage, which is the impact of winning the lottery on going on.
+
+That's good. I can give a causal interpretation.
+
+Second stage is a regression I care about, which is trying to work out the impact of Hajj attendance on attitudes.
+
+I can't give a causal interpretation to that.
+
+Third one was sometimes called the reduced form is where I skip the middleman altogether and just regress y on z.
+
+This does have a perfectly good causal interpretation. Now notice of what we did last week, and I appreciate you drawing the metaphor.
+
+What we did last week was I said, guys, all I really care about is the causal effect of being offered microfinance.
+
+So really what I was saying was what I was doing last week is the reducible.
+
+And now we learned that if we wanted to, we can take that analysis further using today's techniques.
+
+Everyone happy?
+
+I want to go particularly slowly over this week, because I feel like you get your head around the next few slides, you will get instrumental variance.
+
+It basically comes down to this basic fact three regression, two good, one bad, and a bad one.
+
+As luck would have, it is the one that we really care about. So the rest of this lecture is all about how can we save the second regression?
+
+How can we estimate the second stage in a way that has a good causal interpretation?
+
+And obviously spoiler alert. What we're going to do is combine the first stage and the reduced form in some way.
+
+So the two good regressions are going to save the one bad regression.
+
+Okay. So here's what we've got. First stage alpha.
+
+Second stage beta. Reduced form gamma. Let me do my little animation again.
+
+Everyone see this. So I'm going to write alpha and beta for the first and second stage.
+
+Gamma for the reduced form. Now at this point leave aside the maths.
+
+Let's just do a little bit of logical intuition. Let me explain what we're doing for the rest of the lecture.
+
+What we're going to do is this we're going to say what is the reduced form impact of winning the lottery on your opinion about other countries.
+
+And then we're going to assume that the only way that that impact can work is by going on harsh, reasonable assumption.
+
+But we're going to make that assumption. We're going to come back to it after the coffee break, since we know the causal impact.
+
+We can basically work out beta. And okay, I said no math.
+
+I'll tell you now it's going to be gamma divided by alpha. It's very, very simple.
+
+In other words, we're not just going to run a regression beta because that's something all the problems we've talked about,
+
+what we're going to do is we're going to say what value of beta can rationalise gamma, given what we learned about how to see that mathematically.
+
+So the first thing I want to do is try the first stage okay.
+
+So there's lots of people around here. What proportion of people go to high school.
+
+They go to the lottery. What proportion of people go to Haj if they win the lottery quickly Touch.
+
+Yeah. Yeah.
+
+85%. Support.
+
+All right. Easy one. People who don't win the lottery.
+
+What proportion are going to pass? Oh!
+
+Come on. 40%. It's easier said.
+
+Right. Jesus said 40% of people who do not win the lottery still go on hard.
+
+How are they managing to go on us? Well, they're getting visas for that other government or civil service.
+
+Okay. Okay. What proportion of people who win the lottery challenge.
+
+85% are very good. 85%. 99%.
+
+In other words, 14%. Plus 85%. 99% of the people who win the lottery go on up.
+
+I imagine, although I'm just speculating that the other 1% of people who got unwell or something changed in their life, they were not able to go on.
+
+They won the lottery 1%. So they've got a very big impact on whether you go on high, but it's not zero and 100.
+
+Some people go on Haj anyway and some people win the lottery and don't go, okay.
+
+This is called imperfect, compliant or happy. So then we can run the second stage.
+
+But just to be clear, this is the regression that I do not want to believe.
+
+This is where I take my attitude about other countries and regress it.
+
+On whether you went to heart and I get 0.19. Who knows what that means is a magnitude 0.19 standard deviation from the index.
+
+Who cares? The point is, there's a positive relationship,
+
+but that positive relationship is going to be partly a consequence of people winning the lottery, and partly for the reasons we discussed.
+
+People who really wanted to go on arch anyway. So this is the bad regression we're not going to rely on.
+
+Third one is the reduced form.
+
+And the reduced form says, well, if I take the outcome opinions about other countries and run a regression on whether you won the lottery,
+
+here's the coefficient 0.16 with two stars.
+
+So before we do anything else, we do get a sense here that Hage is probably doing something in a positive direction to people's attitudes.
+
+Because if you have a look at it,
+
+winning the lottery ends up causing people to have quite a large and highly significant increase in their attitudes about other countries.
+
+Any questions about this so far? All right. The stage is set.
+
+Time to talk about our IV estimation. So what are we going to do here?
+
+Well, remember,
+
+previously we obtained our OLS estimator way back in week one by imposing orthogonality between the residual and the explanatory variable.
+
+Remind me Simon's tired but favourite metaphor for explaining this is drumroll please, the orange juice.
+
+Remember, I'm not doing it again. I'm not going to do it again. But you know what I mean. Squeeze out all the juice right now.
+
+Squeezing out all the juice works for two reasons.
+
+Number one, if you want to come up with a good prediction, then orthogonality works like I want a prediction that leaves nothing left to be predicted.
+
+And second, if you're going to give a causal interpretation, you can do it if you're not worried about confounders.
+
+So we did it last week, for example. We ran all this regression and gave a causal interpretation to every estimate of the average treatment.
+
+But if you're worried about confounders, as we've just explained, this is no longer a good strategy.
+
+You can't just say, well, let's make epsilon orthogonal to x, because deep down,
+
+you suspect that the real epsilon has a whole bunch of factors in it that probably do correlate with it.
+
+But what we can do is go one step further here.
+
+We've got a balanced central variable. We can impose orthogonality between the second stage residual and the instrumental variable.
+
+Now just listen up and think about what's going on here. The second stage residual is all that stuff.
+
+Other than going to Hajj. That might explain variation in your attitude about other countries work occupation requirements,
+
+wealth, religiosity, all that sort of thing ends up in insults.
+
+If we have a well conducted government lottery, then we don't want to impose an epsilon,
+
+but we are willing to impose an epsilon and said, I will see that as.
+
+Is a whole other equation. So we're going to have to deal with that in a minute.
+
+But what we're doing in this lecture is imposing a form of commonality between epsilon and z.
+
+Here we go. So I'm going to write why attitude about other countries is whether I went to Hajj times.
+
+This is Beta Hat IV referring to the instrumental variable estimator.
+
+That's what we're doing today. Plus epsilon hat. And then look at that.
+
+That's Simon's juicing the orange statement. But in week one that was about x I being orthogonal.
+
+Now in week five is week five. This week five is in week five.
+
+Zeta. And what happens? Well, just like in week one we just substitute it in.
+
+Let's substitute it. So I take the time of my act and I substitute in for this guy here.
+
+And we got that from the first equation. We'll set that equal to Zero and simplify.
+
+Just like we did in week one. Variables. And then we end up with this object here, which is very similar to what we saw in week one.
+
+But it's a little bit different. Remember in OLS what we say wake up at 2 a.m. called the pops and go ahead and beta hat he goes.
+
+X prime x inverse x prime y. Yes, that was week three. The simple version we did in week one.
+
+Go back to. The sum of some of x y over some X-ray, some x y and some x squared.
+
+Some require some. If you don't remember, this has to be baked into our brand some x y on x squared.
+
+And we pray that x x x inverse.
+
+X prime one. But here we are in week five. Not some of x y on some of x squared, but some of z on some of z x.
+
+Notice that in the hypothetical limited case that z is identical to x.
+
+This actually just becomes simple linear regression. We can come back to that point if you want.
+
+So here it is. This is our IB estimator. It looks like OLS simple linear regression except I'm replacing x with z the first time I see it.
+
+Sum of z y on the sum of z in some of the z of the sum of x y on the sum of x x x squared.
+
+All happy? Yeah. There's a dummy for whether you won the lottery.
+
+Yeah Okay, so what is this thing?
+
+Well, let's do a little bit of substituting the some of z y on the sum of z.
+
+What I do here is I divide. I multiply top and bottom by one on the sum of squared.
+
+And I'll have to do that. Would that be due to the top you do to the bottom.
+
+And all of a sudden. Oh look this is the simple linear regression.
+
+If I regress y on z and on the bottom it's the simple linear regression.
+
+If I regress x on z. In other words, it's gamma hat divided by alpha hat.
+
+Remember what we saw here.
+
+Remember I said our whole strategy today is look at the total effect and then just rescale it based on how much the Haj encouraged everyone.
+
+Sorry, how much the lottery encouraged people to go to heart.
+
+So just to be clear, what happens if half the people are induced to go to the Hajj because of the lottery.
+
+Well, one and a half is two. So all we do is we just double the reduced form and call out the second stage.
+
+So it's actually very, very simple idea. But what we're going to use for beta hat is not the OLS regression here.
+
+Because of all that endogeneity we talked about. Instead, we're just going to take gamma hat and divide it by alpha hat.
+
+Okay. Good point to pause for questions. Let me give you two minutes.
+
+Talk to the people around you. I'll take a round of questions about this.
+
+Starting with meeting in two months time. Alright. There must be a whole bunch of stuff we discuss in the series.
+
+Let's take a random person and then we'll give you one more interpretation before we burn that coffee break.
+
+Out of. Let's hear that.
+
+Frustration. Yeah. Especially people that don't know that.
+
+You know, in 1997 you're going to get what they want.
+
+Yeah. Wait a minute.
+
+Yeah. Yeah.
+
+They didn't want to worry about the. People that want the truth.
+
+99% of the people, they say.
+
+Yeah. Yeah. Yeah.
+
+Isn't. That constant?
+
+All right. Let's take a round of questions on everything he does. Now, I'll give you one more interpretation before we earn that call.
+
+Questions? Questions? Do you know what happened to the house, by the way?
+
+That's what he said. We're going to talk about. Remind me 2023.
+
+I thought, you know, you got it wrong. I'll tell you. I'll tell you what happened in 2023.
+
+I feel like my wife and I, apart from apart from finding Covid painful.
+
+We started complaining about airfares. It happened everywhere. So what happened in 2023?
+
+For the first time in Pakistan, basically the cost of going to Hajj started to become prohibited.
+
+For a lot of people. I presume it was the airfare, but it may have been other costs.
+
+So in 2023, the government basically said, actually, we have more slots than demand.
+
+So we're not running the lottery anymore anyway. That was a random fact.
+
+Slightly ironic, but in this country they don't run a lottery. Apparently what they do is kind of log on and press refresh on the browser.
+
+At 9 a.m. on a Wednesday, I get a window and when it opens.
+
+As with a lot of events and basically depending on whether you manage to get it through that process,
+
+if you get a ticket, you've got about two hours, apparently.
+
+So although I wouldn't call that a randomised lottery, ironically, to kind of refresh, refresh lottery, um,
+
+probably makes it more randomised in this country at the moment than Pakistan, where at the moment supply exceeds demand.
+
+Anyway, that's just another anecdote around the questions before we move on.
+
+You guys are having a great discussion about this table. Should we? So tell me, what's the question is I don't understand the first.
+
+Yep. Where you said people that won the lottery and going to 99%.
+
+Very good. So what happens? So let's just read it off. Remember I said let's go back.
+
+Remember I said, when we're interpreting regressions with dummy variables, we should just be very, very literal.
+
+So what happens to people who lose the lottery? That's a zero.
+
+Okay. So the what? So this is the proportion going to Hajj.
+
+That's what the first stage means is 14%. 14%.
+
+So 14% of the people who applied for the lottery and missed out ended up going on Hajj anyway.
+
+Now, what happens if this becomes one? Well, it increases by 0.85.
+
+So 0.14 plus 0.85 is 0.99. So the probability of going to Hajj jumps from 14% to 99% if you go from losing the lottery to winning the lottery.
+
+So we add those together. And that comes back to when we were talking about introducing dummy variables.
+
+In lecture two we talk about transport sector not transport sector.
+
+This is an intercept plus a slope in inverted commas where the slope is just a dummy.
+
+So hence we get the idea that 1% of people applied for the lottery and won and still couldn't go to Hajj for some reason.
+
+Happy. Yes.
+
+Like I've been through all this for, like, things apart.
+
+Yeah. But we need to know. Like we know how to do that.
+
+Let's talk about that in more detail. Closer to the exam. I don't think in the exam I would ask you to, like, derive it all like that.
+
+But you absolutely have to know. It's like the reduced form divided by the first stage.
+
+And you certainly have to know the logic that in lecture one that was an X for prediction.
+
+And in lecture five that's a Z,
+
+because I'm willing to say that winning the lottery is uncorrelated to all of your other attitudes about the rest of the world.
+
+Yeah. We said we're going to do this.
+
+Yeah. It's allowed because basically we'll talk about problems after the break.
+
+But as long as the Pakistani government runs the lottery fairly, whether you win the lottery or not is unrelated to Epsilon and what's epsilon?
+
+Epsilon is all the variation in attitudes about the rest of the world. That's not explained by Haj.
+
+So whether someone's more religious, whether someone's wealthy, or whether someone reads the world news more often, whether someone travels more.
+
+This is all in Epsilon. But as long as that doesn't, those factors don't help them win the lottery.
+
+Then winning the lottery is going to be uncorrelated to those factors. And that's what this is saying here.
+
+Yeah great points. Other questions.
+
+Yes. It's an indicator.
+
+What's that. That means that. In the beginning was you kind of still trying to influence people who don't.
+
+Like your. Race.
+
+Okay. This is such a great point. Such a great point. So two things. Good.
+
+This is the pool of people who applied for the lottery.
+
+So in fact, my various research methods, Christian found that we got CategoryClay and all the rest of them.
+
+So those guys are going to be in the heart of the Christian family.
+
+So none of our estimates today relate to that, but they're not even in our data because they wouldn't have applied for it.
+
+Okay. After the break, we're going to find your critique is like doubly insightful.
+
+It's not only it's not only estimating the consequences of people who applied for the lottery,
+
+they're going to be estimating the effect of people talking on flyers, which here is like the 85% of people who went to Hajj because they run off.
+
+So the point is what we're doing here, what we do when we do the estimation, is we get a causal impact for a particular group of Pakistan.
+
+And many people might say, well, I'm not so interested in that group in Pakistan.
+
+This is a bit like when we talk about mobility last week, someone might say, oh, you've got a microfinance experiment in Pakistan.
+
+How would it work in Kenya? We can speculate on that.
+
+So okay, fine. Tell me about the impact of going on hard for a certain group of players.
+
+We'll come back to that. That may or may not be an interesting group of people worry about.
+
+So in terms of your question, it's not a threat to the causal interpretation.
+
+But we've got to be careful which group it applies to. Yeah.
+
+Other questions. Let me show you one more trick before we end our coffee break.
+
+Let's think about this estimate we've got. We just said that Beta Hat IV is gamma hat on Alpha hat.
+
+I want you to remember from back in week one that x hat, when we've run a simple linear regression is the predicted value,
+
+and that is the explanatory variable times the coefficient. And we saw that like how do we predict the line in week one it was y equals beta hat x.
+
+Well here x hat equals alpha hat z. All right.
+
+A little bit of simple algebra. Take this statement here substituted for gamma hat.
+
+That's all I've done, right? Alpha hats here. Alpha hats here.
+
+This guy here is gamma hat. Okay, now multiply top and bottom by alpha hat.
+
+Why? Because I can. I'm allowed to do that most by the top.
+
+At the bottom of the equation. By the same thing. Multiply it by alpha hat and then take the alpha hat inside the brackets.
+
+Look, I can I've got I end up with alpha hat on. Alpha hat squared. Take that inside.
+
+So inside the summation. Hang on a minute.
+
+What's this Alpha hat Z. That's x hat.
+
+Alpha hat z. That's x hat. So in other words, I can say that beta hat I've the IV estimator has this form here.
+
+Talk to the people around you. What is that? What is that?
+
+So I am one like all of us talk to people. What is that?
+
+Yes. Yes. It's sort of what we did in week one.
+
+But not who can tell us. What is that thing there?
+
+Is a regression of a lot of very good.
+
+So if we want some of x, y and some x squared with the regression of y on x.
+
+But it's not that it's y. It's the regression of y on x hat zero.
+
+See that. So what does that mean. Well this leads us to a thing called two stage least squares.
+
+So one way we could think about instrumental variables is first, regress x on z and find the predicted values x hat and then regress y on x hat.
+
+So that is equivalent to doing gamma hat on alpha hat.
+
+A lot of people find this a more intuitive way of thinking about the problem.
+
+We'll talk more about this after the break. The basic idea is find the part of the variation in X that is driven by your instrument,
+
+because we know that's not being driven by wealth sector, religiosity, etc. and instead of regressing y on X, regress y on that X hat.
+
+All right. I think that's a good time to pause. We'll talk about our estimates straight after the break.
+
+So let's come back. At 12:00 we'll give you a nine minute coffee break.
+
+And then we're going to keep keep going. See you soon. I just want us to learn.
+
+No. Matter. What you call it.
+
+We call this wild ass. No, we won't do that.
+
+I don't. Know about you.
+
+Yeah yeah yeah yeah yeah yeah.
+
+I couldn't help it. I didn't know. You were joking.
+
+Come on. I was fine.
+
+All right. Okay. People.
+
+People? Are gross.
+
+Yeah. Yeah. I was in bed snoring. I mean.
+
+But then I said, you gotta come through the door at 6 a.m., so it's important.
+
+To me that she's right. And he was like, no, that's the way it was.
+
+You went to a concert. If you went to say I said.
+
+He was like. He was like, I gotta say. I was like, yeah. I said, it's like.
+
+We need that. Yeah. We had Barry. Okay. Yeah.
+
+No. You know. Well, you obviously need that.
+
+Okay. Like you were, like, sleeping on the ground.
+
+You're going. To.
+
+Sleep? Yes. Yeah.
+
+Yeah. Yeah.
+
+Yeah. I'm sorry about.
+
+The whole day, but. Yeah.
+
+There we are. So I think it's all, you know, make sure it's set up on the day.
+
+I think it's the wind, you know? Yeah, I think I think during that time.
+
+But I think they go for it. Yeah.
+
+Yeah. They're going to give you more information. Please feel free to like, share. Yeah.
+
+Well, I think it's going to be important to do that. You have to provide a way to make sure.
+
+Yeah. Fair enough. Fair enough. For people.
+
+To. Understand?
+
+It. Doesn't.
+
+Work? At all?
+
+I don't know. Why don't you tell?
+
+It's. The kind of person that.
+
+We don't worry about. And then my.
+
+Mom showed up. Hey, hey.
+
+Sorry. I was trying to say.
+
+He was thinking that they ought to be told.
+
+And they don't. Know.
+
+How to discuss. It.
+
+Yeah, that's what she said. Yeah, exactly.
+
+All right. I'll be back. One more minute.
+
+So I know this is the only commentary on Sorry, I didn't realise I was doing it.
+
+No different ways of doing it.
+
+Yeah, I just don't know. Oh, it's between stages.
+
+Sorry, sorry. No no no. In fact, what happens is what the software will do is basically that it'll just be like you use the formula,
+
+but then a lot of people like to understand it. Yeah.
+
+Okay. At least keep telling it.
+
+Like, you know. Your presentation is like. So. Yeah.
+
+All right, let's restart. Two questions about the assessment.
+
+Um, obviously, you've got your return for mistakes. I'm joking. You don't have a return for a time.
+
+You've got group presentations. You will hear more about that. Basically, what we do is today's lecture right up to five next week.
+
+Panel we have we build on panel by doing a thing called event studies.
+
+And event studies is the topic of your group presentation. Okay.
+
+And then you give the presentation a last week of tutorials, which I think is about 10 to 11%.
+
+But you will get more information about that. Okay. Let's charge on.
+
+So here it is, the dramatic result I held back until after the coffee break.
+
+And look at this in column four. Column four is the IV estimation.
+
+You can either get it through gamma hat on Alpha hat, or you can get it by this two stage least squares identical approach.
+
+And this is a very interesting result because this basically says that Malcolm X was right,
+
+or more generally than the kind of phenomenon that Malcolm X was talking about is something that will show up in a broader,
+
+more representative sample, in this case of Pakistan.
+
+So if you tell me, you know, Simon, people who go on Hajj, they have more positive attitudes about the world.
+
+All right. It's interesting you tell me that going on Hajj causes people to have more positive attitudes.
+
+Now, I've learned something about human nature.
+
+Now I've learned something that going and participating has a causal impact on people's attitudes about the rest of the world.
+
+And that's what we get from column four. So column four is none of the three regressions that we talked about before.
+
+It is this fourth estimation, this IV estimation gamma hat on alpha hat.
+
+And this is telling me that there is a positive causal impact of going on Hajj, on people's attitudes about other countries.
+
+There's a very interesting result, and that's basically the headline result that gets this paper in a very top bar academic journal.
+
+There's a whole bunch of other results you can look at. So this is very interesting.
+
+Um, any questions about this so far? I've got a question on you.
+
+I knew I had a question in my mind. I have a question for you out of your calculators.
+
+By which I mean your phone and the calculator app and work out for me gamma at the bottom of my alpha.
+
+And check that you actually get 0.1. What's gamma hat.
+
+What's alpha hat 0.18. What is it? What do we got?
+
+Which one is gamma hat? Gamma has to reduce for impact of winning the lottery on the attitude.
+
+Skip the middle man. That's gamma hat. So gamma hat is column three.
+
+Everyone get it? So what are we typing into our app. 4.16 divided by 0.85 it's about 0.18.
+
+What did you tell me? What? Uh 0.188. Okay.
+
+Which tells me that the 2.16 must actually be more like 0.155 rounded up, because otherwise it was rounded up.
+
+So in other words, this thing here divided by this gives us this.
+
+And this is the causal interpretation we we care about. Beta hat I've gamma hat on alpha.
+
+Okay. Charging off. Now I want to show you a different approach.
+
+Suppose we do this. We're going to regress x on Z and predict the residuals which I'll call mu I hat.
+
+And then I regress y on x dot x hat regress y on x I include mu I hat as a control freak.
+
+Let's have a think about what's actually going on here. So what I would do is I've got the two stage least square approach,
+
+which we just discussed before the coffee break, where I run a regression of Y on X hat.
+
+The alternative is no, you regressing on X is good ones, but include is a control mu I hat.
+
+And what is mu I hat doing well mu I hat if you think about it.
+
+We just said that she is going to be explained by Z. This is the exogenous part plus everything else.
+
+So we could include this everything else in the regression directly.
+
+Does everyone see this. It's a little bit like what we did with the health case in Florida where it's like, well we have an admitted variable.
+
+Let's put it in the regression control in this case.
+
+Well we've got this, a mixed variable which we call kind of religiosity. It could be secular.
+
+It could be wealth, it could be religious. It could be all of these things. We're going to imagine whatever it is.
+
+It's bundled up in my hat. So you just chuck me while I hack into the regression as a control.
+
+Now, this is a very powerful approach. It's known as a control function approach.
+
+And the control function approach basically says the following.
+
+It says we can't measure all the values, but we can control them using the first stage residuals.
+
+So let's take the first stage residuals y hat as a proxy.
+
+And then test whether they're important by looking at the significance of the linear regression.
+
+Let me show you that in a minute. So let me just all of the animation have a look.
+
+So we call this religiosity before. Now I'm just going to say mu nu I have everyone see that.
+
+So from something that we could talk about, what we can't measure is something that we can measure which is the first stage residuals.
+
+What's the first stage residuals in the regression. And what do we notice?
+
+The first thing we should notice is the estimated impact of attending college is identical.
+
+And indeed it is. Wait a minute.
+
+A regression with a control you don't really care about, which gives you an absolutely identical point estimate to another point estimate.
+
+You might be thinking this. Surely threshold level. Is there somewhere? Yes it is.
+
+Fresh water level is lurking in the background and you'll explore this more in tutorials.
+
+But you put in these first stage residuals and you will get exactly the same causal estimate.
+
+So you're estimating the same object. But what's interesting is that you get something else for free.
+
+You then get to look at the significance of this guy. The first stage residuals to see whether it's significantly different from zero.
+
+If it's not significantly different from zero, then you're allowed to sort of shrug your shoulders, which is an econometric method.
+
+Sometimes you shrug your shoulders and say, wow. In this special case, It turns out that the OLS regression would have been fine.
+
+So basically what this is saying here, we look at this guy here.
+
+This is the coefficient on the first stage residuals. It's not significantly different from zero.
+
+So it tells us in this case actually the OLS estimate was is basically the same statistically the same as the causal estimate.
+
+Just to give you an example of another outcome that we might want to look at, the authors look at personal well-being.
+
+And there's an interesting discussion about personal well-being, because you might think that the paper is all about how how is this possible?
+
+Well, the paper says that that causes a positive impact on attitudes about other countries.
+
+That's what we've just seen. But we also have measures of personal well-being, and this ends up being negative.
+
+This is driven by something we can't see in the table here.
+
+The authors explain this distribution entirely by women in the sample, and the authors speculate that that's something that's going on Haj,
+
+that's encouraging the women participants to reflect on their life in Pakistan, and that this is causing at least a short term impact on well-being.
+
+Not sure if this is true, this is their interpretation, but have a look at this. Here we've got the first stage, which of course is the same.
+
+Then we've got the second stage which is -0.26 with one star.
+
+But the IB estimate is actually a larger negative number.
+
+So we're going to see that it says no no no. The causal impact is actually a larger negative number than the OLS,
+
+which basically is saying that people who are choosing to go to Hajj are actually causing this to be like upward bias compared to the true impact.
+
+The control function approach gives exactly the same. But look at this.
+
+Here's the key point I want to make here, which is that when we put the control function in here, it's significantly different from zero.
+
+So what is 0.8 16? I don't know and I don't really care.
+
+But what I do care about is the stars. This is significantly different from zero.
+
+And what that's telling us is that the IV estimate here, that's -0.47, is significantly different to the OLS -0.26.
+
+So in this table, this method basically said like yeah, listen guys I appreciate you caring about causation and all that.
+
+But if you run simple linear regression, it turns out you would have got the same causal estimation.
+
+Whereas if we're thinking about well-being, this is an example of where the data is basically saying, well,
+
+it's a very good thing that you use this harsh instrument,
+
+because actually the causal impact is quite different to what you would have just got from OLS.
+
+So we've got a negative impact on personal well-being. And like I said, the author speculated on whether that's some kind of, um, kind of comparison.
+
+There's a word in the psychology, but like a comparison effect of seeing a broader picture of social and cultural context there, I understand,
+
+is a different way of running Ivy estimation from the from the two stages,
+
+which is instead of putting x hat in the regression, we put a new hat as a control.
+
+Next week. In the second half, I'm going to show you in a completely different context,
+
+different control functions approach, and I'll say, does this remind anyone of anything?
+
+And, you know, everyone would like to know what does. You've been warned.
+
+The question is coming a week from now. Okay, let's charge up.
+
+And this really comes back to Jocelyn's point about who witness metaphor.
+
+Let's talk about what's called the lazy interpretation. Let's imagine that x and Z are binary.
+
+Here they are binary. Then it has to be binary. But let's limit ourselves to the case for the binary.
+
+So you either win the lottery or don't, and you either go to the highest bidder.
+
+What we're going to do is we're going to define four types of respondents. This is your behaviour if z is zero and behaviour if z is one.
+
+Okay. So I'm going to break the class into four.
+
+Uh, it feels like it actually breaks into three. Okay, you guys here?
+
+Tell me about the top left. You guys here? Top right, guys here.
+
+Bottom left, you guys. Bottom right. Okay, tell me about somebody.
+
+Tell me a story, if you like, about somebody who would fall into each of those four categories.
+
+There. I understand hypothetical story about somebody who would be in the top left.
+
+Top right. Bottom left. Bottom right. Yes.
+
+I'll give you two minutes. Yes.
+
+Yes. If they. If they win, they don't comply.
+
+So. So.
+
+I get one more minute. I'm sorry. You can make it as lavish and hypothetical as you want.
+
+To make it so they might. Not like what they do.
+
+And that's. What's trending?
+
+Okay. Let's do it in reverse order. Just for fun. Bottom right.
+
+That's you guys over here. Tell me about someone at the bottom, right.
+
+Yeah, yeah. Is that right? Yeah, yeah.
+
+Tell me. Sorry about someone at the bottom. Right. Okay.
+
+Listen up. I have to.
+
+Go to lunch. Very good. So I think about a Pakistani citizen who applies for the lottery.
+
+But actually, there are just two points or points. So what happens if they lose the lottery?
+
+They're not going to harsh if they win the lottery, they're also not going to the highest.
+
+It begs the question of why they're not applying for the lottery.
+
+So we probably need some story about how it turned out that they had a financial shock, or it turned out they broke their leg downstairs or something.
+
+Everyone happy with that? Any other stories or happy with that?
+
+So we're going to call these people life sciences and demo tapes. So actually, it doesn't matter whether they win the lottery or not.
+
+They're not going to harm. Very good.
+
+What about in the middle? The bottom left. Alex, these are the people that if they get the lottery, they win.
+
+Yeah. They don't want. That.
+
+For example. It could be someone who's like to work with the government to work together so that they get it.
+
+It's fantastic. So these are these we call the players. Alex gave a great explanation.
+
+So these are the people that go to college. If and only if they win the lottery.
+
+All right. What about you guys down here? Don't be offended.
+
+We're coming back to this interesting group in the middle. You guys down here? Top left.
+
+Yeah. We always take it. Always take it. take. So. Yeah. They win the lottery.
+
+Uh, they definitely get out. Yeah, if they win the lottery. Um, so the reason they might apply to maybe it's cheap or something if they went in.
+
+But even if they have to, like, take a more difficult. We're going to do it.
+
+Got it. Very good. So they might apply to the lottery because it's kind of cheaper and easier.
+
+But having missed out there, like, uh, if I can get this to work, actually do more paperwork or something, but I can still go.
+
+They always take us right to the fire. Tell me about you guys.
+
+Well, so it's if they get the lottery, they don't go.
+
+Yeah. If they don't get the lottery. Yes. So do they like to follow trends that year to go?
+
+They'll find a way to go, whereas they will see that they will also be less aggressive and say like,
+
+don't I miss your letter telling I don't understand this kind of story.
+
+And this is a this is a great effort to tell this story. But did you notice how hard it is trying to tell the story?
+
+It doesn't really make sense. Right? This is a great explanation, but we're actually going to rule these people out completely.
+
+We're going to say they don't exist.
+
+These are people who will go to Haj if they lose the lottery, but who will not go to Hajj if they win the lottery?
+
+And I really struggle to think in this setting about how that looks like and maybe something, something.
+
+Interestingly enough, this framework kind of came about for people trying to think about the labour market consequences of the Vietnam draft.
+
+And then they said, well, we're going to rule out the fire. Who did the fire in that case?
+
+The Vietnam draft.
+
+This is someone who says, I will go and fight for you in Vietnam, except if I get drawn out from the lottery and told I have to go and fight.
+
+And everyone sort of nods, that goes, yeah, I will rule that. I actually think in that case I can totally imagine someone doing that.
+
+But I will go and fight for my country. But if you're telling me I have to go, I'm not doing it because that goes against my principles.
+
+Okay, you could imagine that story. Remember back to week one statistics plus human nature.
+
+Okay, so we got to think about the particular context. You probably could imagine some people it would be enough to admit bias here.
+
+I can't really think of a story, but I probably did a great job of trying to come up with one.
+
+But remember this exercise for groups in the class? Three of them, we had no trouble telling a story.
+
+One of them, we found it very difficult. And in fact, that's great because we're ruined about as defiant.
+
+Now, notice what we talk about here is how it comes that we don't necessarily observe.
+
+Okay. So somebody who, for example, I think the case somebody here who's a liar, maybe they don't know necessarily yet,
+
+but maybe they don't necessarily know what would have happened if they had said,
+
+maybe someone wins the lottery Goes to Hajj, and they're not quite sure whether they could get a visa through work if they had missed out.
+
+So this might remind you of something from last week. Yet another occasional assignment shows it's 80 China.
+
+Um. Sliding doors.
+
+The sliding doors also opened. The sliding doors, the sliding doors, the potential outcomes framework.
+
+And we get to see two different versions of Helen, one which is a haircut,
+
+and one not to make the story easy for us to follow, but Helen never knows what honeycomb is going to do.
+
+You never know what happened if you missed that train. Your life takes a little time.
+
+So this here is actually an extension of the potential outcome framework.
+
+So we're putting people in four different categories. People may not necessarily know which category there is.
+
+They might have a pretty good idea what I'm going to be doing on my velocity.
+
+Okay. But strictly speaking what we're doing here is talking about a lot of positive people's lives might say.
+
+So we've got these four groups. We're going to rule out this group here, the so-called the bias.
+
+Now back to Jocelyn's question earlier. What we do when we estimate instrumental variable methods is we get local average treatment effects.
+
+So the average effect of taking the treatment for the group of compliance. So let's stop and think about that.
+
+We just found that we've got this positive significant impact of going on harsh on attitudes about other countries.
+
+What I'm telling you is that that is estimating the average treatment effect is going on large,
+
+or the compliance for the people who went on has because they won the lottery.
+
+Remember I said it's not estimating for Christians or they're not in the lottery anyway.
+
+But there are other groups. It's not estimating it for that. Never takers, not estimating it for them.
+
+They always take it. It's not estimating it for them. And no offence guys, but we just assume that you guys don't exist.
+
+There are no defined by assumptions. So what do we do?
+
+I estimate beta hat IV. We estimate an average treatment effect for the compliance.
+
+And that is what we call the local average treatment effect. Local justice takes something to find something.
+
+So question can we use the results from the first stage regression to estimate the proportion of our samples in the log for each of the types.
+
+So to reward you guys for being certified you can sit back and relax.
+
+Is your proportions zero? First time ever I said you guys do nothing.
+
+Talk about the weather. The other three groups tell me what proportion your group is represented in the sun in this data.
+
+Never take us. Always take us for class. Because.
+
+There has been. At least some of the devices that has properly relaxed.
+
+All of we should relax. You will help to understand the concept of defiance more.
+
+Lean back and relax. You have nothing to do for the next minute. So.
+
+What have you done to. Relax.
+
+That's good. All right. Proportion of our population who are always takers.
+
+You guys want to tell us? Very good point.
+
+About 14%. 14% are always takers.
+
+I ask a question, but surely some of that 85% might still be that 14%.
+
+It's an excellent point. Let's come back to that in one minute. So we are estimating the proportions.
+
+We are estimating the proportion of 14% okay. Proportion to our compliance.
+
+Altogether now 85%. Very good proportion.
+
+You are always sorry. Never taken 1%.
+
+So 14 plus 85 plus one equals 100.
+
+You notice that if I say maybe there are some defiance in maths falls apart.
+
+Okay. Can't do it anymore. We can only figure it out by imposing that the defiance don't exist.
+
+Okay, now, Meagan, that's a great question.
+
+Let me put the words in your mouth, which is probably because I have a look here, which I think goes like this.
+
+We just hang on a minute. If you don't know you're in a particular group yourself because it's implausible that then we can't point to an individual,
+
+say which group varying, then how can we actually work out what the numbers look like?
+
+Not a fair summary. So and the answer is a couple of things.
+
+Number one, All we're doing is estimating here. So we're estimating the proportions.
+
+And we can do that without necessarily knowing the behaviour in the same way that last week.
+
+We can't observe a micro enterprise with and without microfinance at the same time.
+
+But we can estimate the average treatment effect. So it has that flavour.
+
+But notice that what we can do is we can certainly point to everyone who goes on Hajj despite losing the lottery.
+
+So you guys have to be an always taken everyone who wins the lottery and doesn't get on the plane to Mecca.
+
+You guys have to be a never taker. It's the people who win the lottery and goes to Hajj or lose the lottery.
+
+And don't go to Hajj. Who?
+
+We're not really so sure about it, but we can estimate the average performance, so we're not naming every individual and putting them in a group.
+
+What we're saying is of the sample, we can estimate the shares. Does that make sense?
+
+To that question. Okay.
+
+All right? And, uh, this is what I want.
+
+So we're in the patient outcomes framework, which is sliding doors.
+
+What you will see in the tutorial is that the IV estimator is the expected value of.
+
+This is the outcome attitudes from going on hij minus attitude not going on Hajj conditional on being a compliant.
+
+You will see this in the tutorial. So here's the story I thought I knew all about.
+
+Instruments, variable supplies, all that stuff I taught on this course for two years.
+
+I censored academic papers with journal and sometimes journals is very useful and constructive feedback, but sometimes they give brilliant feedback.
+
+And this is an unusual case that they said, yeah, we might publish a paper that's very unusual, but we want you to make a bunch of conclusions.
+
+And one of the things I said is you should look into this other method. What is this other method I've never heard of?
+
+It turns out it it's really beautiful and really simple, and I wish someone would talk to me when I was your age.
+
+But here I am teaching. Let's suppose that our outcome variable y is not attitude about other countries.
+
+It's going to be really simple. It's going to be, for example, the individual's age.
+
+If they go on high, if they don't go to us, it's going to be zero like what we say with.
+
+So we're going to define the variable yy which is somebody's age.
+
+If they go on age but they don't go age is zero. So we could call it age times x.
+
+So that would be another way of life. You see it up there. Now let's suppose that I estimate the impact of x on y I instrumenting with data okay.
+
+So all the machinery we've just talked about to get a high estimate.
+
+But instead of estimating, she takes on attitudes about the world and its impact of X on this Y variable.
+
+[INAUDIBLE] talk to the people around you sliding doors like the global supply of a whole lot.
+
+What am I actually going to estimate? I don't want to numb all I could.
+
+By I mean conceptually, what am I estimating?
+
+It starts to come to me question about these people not knowing who they are necessarily, not necessarily knowing which group there.
+
+Are like. So.
+
+I feel like this is not mathematically difficult, but it's a kind of logic.
+
+Yeah. I think I like the idea I think it's.
+
+Such a good. Thing.
+
+Yeah. Like.
+
+What? Yeah. Yeah.
+
+Yeah. So.
+
+What are we going to get? It's not mathematically difficult, but it's essentially a bit difficult.
+
+And we need treatment. What do we estimate? Well, you know, you look like that.
+
+Good. Come on. Yeah. I'm just gonna guess, like, estimates of the age of this are.
+
+Progressive. This is very good.
+
+It's not quite there. Let's go. We know that highest kind of vector, right?
+
+You don't need to make a complaint. Saudi Arabia is okay, but go with it.
+
+Here's to make the cause of it on page on. But not age, but on Y, which is what?
+
+I think is right. This is going to be a causal effect. But it's a causal effect on a kind of weird variable we made up.
+
+It's going to give us something interesting. Not just check.
+
+You said it's just a check. Yeah. It's not just a Think about an individual I'm going to pick on G.
+
+G. Suppose that G goes goes to Hajj.
+
+Okay. What happens to ye? The g it goes from zero to gs h.
+
+The causal effect of going on Hajj, not on G's actual age, but on this variable we constructed is GS h.
+
+That is the causal effect for G of going on heart on this weird made up variable we constructed.
+
+So why would we ever bother estimating this thing here?
+
+Why regress on the instrumental by Z. Any suggestions?
+
+He says Oh, dear. I accidentally push, push, push, push push up.
+
+What would I be estimating? Yes.
+
+Very good. It's the average age of the compliance.
+
+Stop and think about that for a minute. We know that blind to high is not actually going to change the age.
+
+Maybe in the physics department they would be like five relatively slight change.
+
+And that's not going to go into heights. Doesn't change your age.
+
+But we made up a variable that becomes your age if you go to highs and otherwise zero,
+
+so that every individual who gets on the plane, that variable goes from zero to their age.
+
+So what happens if the local average treatment effect? What is the average age of the compliance?
+
+So back to the discussion with median. We don't actually know.
+
+You can't point at an individual and say, you're a compiler, you're a compiler, you're a compiler.
+
+You can't. You can say that on average, there are 85% of the population who are compilers, 85% of this, 85% of the people who apply compilers.
+
+But you can do more. You can actually characterise the compiler group through this very simple trick.
+
+You can say we can't point to an individual and say whether they're a compiler or not, but we can talk in general about what are they?
+
+Older than we always say. Or they never say, okay.
+
+Are they richer in the tutorial? Do this further in your past.
+
+Are they more likely to live in an urban area? So this is a clever trick, which is very, very simple mathematically,
+
+but it takes a bit of time to get your head around where we're estimating a local average
+
+treatment effect on a variable we made up in order to describe what the compilers will say.
+
+It's time for the problem. A bit more fun. All right. So remember what we said.
+
+Instrumental variable is. it's a variable, of course, variation, blah blah blah.
+
+We need two things relevance and validity. Let's talk about that.
+
+Two things can go wrong. It might be weak then it might not be balanced.
+
+So I'm jumping ahead quite quickly here because I want to focus on the intuition.
+
+We can write out the following. And I'm not going to step this through.
+
+You can look at this maths alone, but suffice it to say I am on the probability limit of beta hat IV is the true beta plus this guy.
+
+Now I need that guy to go to zero. As the sample size goes to infinity.
+
+How do I make that go zero? Well, I got a numerator and the denominator.
+
+So what do I need. I need the numerator to be zero.
+
+And I need the denominator to be not zero.
+
+And there it is. It's very very simple once you work this maths out which is not hard.
+
+A little bit of expanding right there is the story of what makes a good instrumental variable and what makes a bad one.
+
+So this here is zero. If I've got a valid instrument and this here is non-zero, if I've got what's called an informative instrument.
+
+So when does IV go wrong? Well, if the instrument is not valid or if it's not relevant.
+
+Now here's a topic that we will not cover in any detail at the undergrad level, but suffice it to say,
+
+if this is a if this number here is a small number close to zero, then you'll all be like, that's fine, that's fine.
+
+We're allowed to do with that algebraically. Yes. Statistically it's very, very dangerous.
+
+So that's why when I really what we're talking about is not is it irrelevant but is it weak.
+
+So if the probability of going on high is jumped from like 14% to 16% as a result of winning this lottery, and we only serve about 1600 people.
+
+Then we can start zero impacts with it close to zero.
+
+But lots of things go wrong and I'm not talking about how they go wrong.
+
+You can do that in further settings. But suffice it to say we need like a nice strong instrument that's going to really move people's behaviour.
+
+Like you talk about 85% compliance. And then we need to implement this.
+
+So let's talk about where this might go wrong. Here's one reason why I want this happening for us.
+
+Uh, you can say with those guys this top of the class to tell me what kind of confound up my up right like this.
+
+So you ask us about this at the beginning? No.
+
+At the beginning, we were talking about a confounder that might affect your opinions about other countries and attending harsh religiosity,
+
+sector of employment, wealth.
+
+Now I'm talking about a confounder that might affect your opinions about other countries and whether you win the lottery Okay.
+
+The other reason things might go wrong is the other half, including, gee, is this here?
+
+Random assignment has a causal impact on opinions about other countries that doesn't go through heart.
+
+So tell me about a scenario depending on which heart I split you into.
+
+Tell me about a scenario which could fit in this category and tell me intuitively, not mathematically.
+
+You choose. What's that going to do to Beta Hat IV? Let me give you two minutes to talk to the people around.
+
+Maybe. They want to talk about.
+
+Things like that. So you like.
+
+That, right? Yeah. That's all.
+
+Right. Yeah.
+
+Yeah. That's right.
+
+Okay. Yes.
+
+Yes. So I guess we have to buy a house.
+
+All right. Who wants to tell me about this kind of compound?
+
+Let me just stress one more time. Much harder to find than the wrong side.
+
+You can only think of variables that make. Where do you go on high?
+
+And it means that it's a more complicated path. Examples.
+
+Examples. Examples. Yes. You'll, let's say from a pretty radical country that holds the key for other countries.
+
+But at the time, if you want to know okay, this is a great point.
+
+So how do you go up. So we had to think carefully about our sample and how it's constructed.
+
+So if we had a sample from two different countries they might have different probabilities of winning in their lottery.
+
+This would be an example of that case. And then the country you come from can actually be itself a confounder unless it's properly controlled.
+
+You are okay because we're just going to stop. This is a good point. You might have different glossaries and have different properties.
+
+With all the suggestions. Yes, but this is just.
+
+A device to make life easier.
+
+It saved my life. Sorry for your interaction.
+
+So that you have different opinions based on where they're from.
+
+Exactly. And I don't think this is how they ran it. They had won National Lottery, but if they had a lottery for different regions,
+
+you can imagine one reason you're like, oh, those guys get a higher probability of winning anyway.
+
+And also they're more likely to watch the world news or whatever.
+
+Other suggestions? Also.
+
+Well, I appreciate that last week. Go on. Uh, I mean, he draws on his dark, not well meaning, I guess.
+
+Yes. Very good. Sorry about last week. We do a balanced table.
+
+And what happens if we don't get balance? And people will quite rightly say, well, it could be a statistical anomaly.
+
+And I was like, oh, you're all so naive. Bless your soul. No, I mean yes, here anything could be.
+
+But realistically, you could imagine someone being like really control group?
+
+I think I'm feeling like treatment group today. I can take a second or can I maybe if you group these on the side or whatever.
+
+In other words, you have individuals have the opportunity to corrupt the lottery and no longer a
+
+good randomised control trial that last this week the same problem could apply.
+
+Okay, so you could totally imagine people saying, oh, those those elites in the poor with their large houses,
+
+they I bet they have an inside line to the government lottery and they're more likely to get a ticket.
+
+And also they have different attitudes about the rest of the world.
+
+Turns out that was not the case.
+
+The Pakistani government ran a fair lottery, and the paper actually does report a balance table, just like we had last week.
+
+In other words, that the authors actually show that this randomised assignment is not predicting wealth or age or status.
+
+And that's important for the same reason it was important last week. Okay.
+
+All happy with this. Very good. They don't remember. Remember?
+
+He's cynical in life. He's what he tells his students. Okay, what about this one here?
+
+Another reason that the things might go wrong there.
+
+Just to be clear, before we come over here. Let's suppose that it is the case that the wealthy elites are more likely to get hold of these tickets.
+
+They somehow managed to create fraud in the lotteries. And suppose that they're also a bit more international.
+
+Okay. They travel abroad more often, they watch the world news in English and so on.
+
+Okay. So they have more positive news about other countries. They're more likely to go on Hajj.
+
+You see how that's going to cause even the IB estimates overestimate the impact.
+
+But what are over here? Direct impact suggestions?
+
+I feel like I overheard you guys coming up with some good ideas. Come on.
+
+I would say. This.
+
+Is spot on. So imagine someone who loses a lottery, who sometimes cannot be presented to the rest of the world.
+
+Life is not fair. Why am I always losing? It reminds us of something from last week.
+
+Last week, towards the end of the lecture, we'll talk about things that go wrong in randomised controlled trials,
+
+and someone in the control group might feel resentful and try extra hard.
+
+John Henry last week. So this is a great example. Someone loses the lottery and then they get really angry and resentful.
+
+The other possibility is that someone might win the lottery,
+
+and they might just feel really happy and blessed and feel more positive towards the world, whether they get on the plane or not.
+
+So there's a direct impact of the lottery, so you can see that this is a problem because you're going to start assigning
+
+to the Hajj something that is actually driven by the random assignment itself.
+
+Statistically, you cannot you can no longer say, yeah, I have divided by alpha and beta hat.
+
+The only reason we could do that is if we set the entire effect.
+
+Gamma has to be going through half everyone on the same line.
+
+So the authors actually sort of speculate on this. And my second test is but here's why we don't think that's true.
+
+One interesting case where it can be true is oftentimes in development economics, my own area,
+
+people look at rainfall shots and they say, well, if people have more or less rainfall in the local area and the local village.
+
+That's an example. A shock to productivity. It's a bit like a lottery, but it's not.
+
+But then what happens is different. Researchers keep using rainfall shots as instruments for lots of different endogenous variables.
+
+And what's been pointed out recently is it's like gas.
+
+It can't be an instrument for lots of variables, because if it is, you're basically setting up this scenario here.
+
+You're saying that the impact you're measuring could be going through lots of different channels.
+
+So in order to leave the causal effect here, we have to think of the instruments that is impacting y only through x.
+
+Yes. Josh, was there a huge. Instrumental version that had an effect?
+
+I don't know which is which is the why nations fail. Because this is malaria, where they talk about how like the institutions of the right.
+
+This is a that's a very good point. So so far as I remember, this is the type of institutions where they use colonial era malaria.
+
+Yeah. So there's lots of things we can objective. I feel like that won the Nobel Prize, not in that paper, but that research agenda,
+
+because it opened up an area of thought about institutions and their impact.
+
+Okay. One possibility is perhaps the colonial powers pick and chose which countries to go to.
+
+In part because of malaria. But that that's sort of what they're trying to drive.
+
+But there could. You're right. Malaria has been all sorts of other kinds of impacts on all sorts of things in a country's development.
+
+Exactly. That would be a really good example of another area.
+
+So we're going to have to rule that out, for better or for worse, in order to see the causal impact of causal interpretation.
+
+Okay. Last thing I want to do is I want to tell you about something which is sort of an instrumental variable, but not necessarily.
+
+And it's a thing called regression discontinuity. Now there's a different version of this course,
+
+not the one I'm teaching to you this year where we can spend a whole lecture on the thing I'm going to spend five minutes on.
+
+So I don't need you to know in great detail, but I want you to know that it exists.
+
+And the idea is very simple. We talked about a bunch of ways in which governments run lotteries,
+
+lotteries to go on haj lottery for housing, lottery for school lottery spike and Vietnam.
+
+But there are other cases when government doesn't run a lottery that they use a very strict policy.
+
+So, for example, plenty of places in the United States, you've got a street and the government will say,
+
+you guys who live on this side of the street are allowed to go to that local school.
+
+If you live on this side of the street, you've got to go to that location. Okay.
+
+So there'll be a bright line policy which will be applied not the same as randomisation,
+
+but you get groups that are very, very similar close to a boundary who end up getting treated in quite different ways.
+
+So you can see how it's not a randomised controlled trial, but it's the same idea.
+
+It's like a natural experiment so that in the limit you've got people on different sides of the water having very different experiences.
+
+The basic idea of regression is that you compare those people who are close to each other in order to think about their outcomes.
+
+So here we focus on instrumental variables that we don't need any additional control variable.
+
+But sometimes we can find really useful instrumental variables that are valid after we control for some variables.
+
+And regression discontinuity is one example. So we're going to think of it today as a regression,
+
+which is like a quasi experiment where treatment depends on whether an observable variable crosses a threshold.
+
+So let's have a look. This is a graph from my co-author Sam Ascher and Paul Novice at work in the American Economic Review in 2020.
+
+By the way, Sam has a fantastic elected course next year if you're interested in looking at big data development and so on.
+
+And look what we have here. This is, uh, probability of a new road.
+
+So the authors are trying to think, what is the causal effect of a village in India getting a road?
+
+And here we've got normalised population. Okay. So they've got some cut off that the government imposed and they've normalised it.
+
+So the Cut-Off is written as zero. Now, what we can't say is let's just think about New Road in terms of population,
+
+because there are all sorts of reasons that big villages might be different to small villages.
+
+So we control for that we get this upward slope.
+
+But the key thing is that if you're slightly smaller than a cut off, you miss out on the road, if slightly higher than the Cut-Off, you get the road.
+
+And the idea is that if we have our regression and we control for normalised population,
+
+then whether you like slightly to the left or slightly to the right, it's as if it's randomised.
+
+Formally, what we would say is that in the limit the unobservable is are equal.
+
+But it's like a randomised controlled trial close to a boundary. So here's what we could estimate as our first stage.
+
+We won't even talk about the second stage, but it follows the same intuition. We could say she is whether you get a row,
+
+we're going to think of it as being driven by first a dummy for whether your normalised population is greater than zero,
+
+but you've got a control for the population itself. So here population pie is not a valid instrument.
+
+It's not a valid instrument because it's too easy to think about confounders.
+
+Loads of reasons that bigger villages are different from smaller villages. So it's not a valid instrument, but Z is a good instrument.
+
+After you control the pie, in other words,
+
+you sort of say you have some relationship between village size and where you go, oh, that's nice and smooth.
+
+But then you hit this Cut-Off so there's somebody who's slightly to the left of the Cut-Off.
+
+So we just miss out on a road. There's a village on the other side of the Cut-Off.
+
+It's very similar to us, but they go God, but it's slightly bigger.
+
+Does everyone see this idea? So the first stage. If I if I drop this out here, here's what we've done today.
+
+Binary first stage. All we do is we put in a control.
+
+This is sometimes known as the running variable. And then we have a valid instrumental variable strategy.
+
+So what we would need to do this is how we can spend a whole lecture on it which we're not doing.
+
+We have to control for P. But this means we actually have to control for p in the first stage and the second stage.
+
+So I don't want to stress about that, but that is something that you'll probably come across more and more.
+
+If you do further study in this space.
+
+Because like I said, what we've talked about today are natural experiments, sometimes government randomised stuff.
+
+There are lots of situations where government doesn't randomise, but they'll have a very strict threshold.
+
+And you can look at people who are on just either side of the threshold. Another popular way of doing this might be thinking about entrance scores.
+
+I don't even know whether the material does. Like this. But there are plenty of opportunities in life where it's like,
+
+I got 0.1% less than the Cut-Off when I missed out, and somebody else got 0.1% more than the Cut-Off.
+
+It's basically just as good as I am anybody. So if you have a completely strict rule and a Cut-Off in terms of some entrance exam.
+
+I don't want to say more, but I do want you to know what a regression discontinuity design is, because you will certainly hear about that.
+
+So to wrap up, what have we done? We get all this stuff. I don't want to recap any questions before we finish.
+
+Can we go now? Yes, we may go now. Have a wonderful week. I'll see you next week.
+
+We're going to start talking about panel data. Thank you so much guys.
+
+Had a question. Yes.
+
+Yes. Great. So, you know, I just flat out.
+
+Yeah. I know, I know.
+
+Yeah. Oh. I'm sorry. Yeah. It was my house.
+
+Yesterday, I was so. Yeah.
+
+All right. Well. Thank you. Sam Asher is another great man. So I know you're out of my head.
+
+Yeah. Thank you. That's. All.
+
+Yeah, I know I haven't even.
+
+Last week I did okay. I can remember.
+
+Yeah, yeah. Thank you.
+
+I think I'll probably get enough today. Because I don't fall behind me on Friday.
+
+I think I'm going to drop.
+
+Everything else I have to. Worry about weight.
+
+Loss. So come and get me. I'm like, why do I have God.
+
+So it's a little bit like. I thought you gave it to me.
+
+Oh, yeah. Oh. Oh.
+
+Next one. I just want you to think about.
+
+It later. Don't you want to know? Your the first regression?
+
+You'd be like, what happens today? I mean, this next one.
+
+So this is like.
+
+It's like. It's not like I'm just going to do it.
+
+One is like the truth. One and then the other one. Yeah. Does that make sense?
+
+Yeah. I mean, I'm stressed. Then you can treat UI as, like, the stuff I'm controlling for.
+
+And if you think it gives you a zero. We can't get this off to zero.
+
+And it turns out the. Oh, this is fine. This is fine.
+
+Thank you. Thank you guys. I just like the lecture.
+
+Okay, so let's make that epsilon hat. And really remember, I go back to like, my wife and I had the orange juicer.
+
+And what I'm saying is I am going to choose beta hat to make this zero.
+
+Remember in lecture one I was like, yeah,
+
+basically what I'm trying to say is if I believe that winning the lottery is uncorrelated to all the stuff I'm worried about,
+
+then let me define my estimator such that it makes that uncorrelated.
+
+Now to think about it goes back a long time.
+
+So I was like, I want to be a hat, that I want to be a hat such that I do not need any juice in the order.
+
+I don't want to be able to produce any variation. I want to flatten the optimal beta hat.
+
+Exactly is the one that means nothing to be explained. But there.
+
+What I'm trying to do is I'm trying to make it.
+
+Basically, I'm trying to make the regression residuals epsilon orthogonal to x for prediction addresses.
+
+Okay. But now I'm trying to do something slightly different. I'm worried about causation.
+
+It's about what I'm trying to do with something kind of similar, which is like,
+
+what if I could choose a beta hat such that the error is uncorrelated with the original exchange?
+
+But that statement, you're right, that statement of like the sum of x I epsilon should be epsilon hat is not something that's like true in nature.
+
+It's almost me defining epsilon hat. It's me saying I will choose beta hat such that this thing is zero.
+
+So that's just us trying to make beta hat as good as possible, so that it's as close to zero as possible, and it will be that it'll be identical.
+
+Zero zero. Yeah. And just remember the difference in week one.
+
+I want x and epsilon to be zero. Now it's the epsilon from the second stage and the z from the first stage.
+
+That's the only difference from week one to week five or whatever.
+
+Okay. And then how do we go from how do we.
+
+So we divide both sides from z squared divided by one.
+
+So we multiply that by one on some of z. Or we divide it by the sum of z.
+
+Exactly. So what we do to the top we come from we're setting up the room.
+
+Right. Can you can I tell you about the next step. So what I do is I must do it at the bottom.
+
+Yeah, exactly. So how do we get from here to. Oh, then you're like, wait a minute.
+
+Lecture one simple linear regression. What does that mean?
+
+Someone said y on someone said square. Oh, that's what happens if I regress y on Z.
+
+So it is the variance. Remember what I said. If you wake up at 2 a.m., I'm always joking.
+
+You wake up at 2 a.m., I want you to know that some x, y and some big square.
+
+But that formula is the simple linear regression formula.
+
+If I regress y on earth. So this simple linear regression.
+
+If I regress y on z this is a simple linear regression problem.
+
+If I regress x on z. What is that plus gamma hat.
+
+What is that? Alpha hat. Yeah. Yeah.
+
+Yeah yeah yeah. What does this mean? Where's the. Control.
+
+Did I put a delta in there? Yeah. That shouldn't be there.
+
+It shouldn't be that. Well, it's probably delta time you have. No, I think it's time to be happy.
+
+In other words, you're putting it in as a regressor. You're putting it in in your.
+
+And you're actually estimating its consequences. That's right.
+
+Okay. Okay. Making sense? Yeah. Thank you.
+
+Guys, have a good week. Thank you very much. Thank you for coming with us.
+
+Thank you. Thank you. We'll be back.
+
+We'll be back. Okay. Yeah.
+
+Um. First. Why?
+
+Did you do that? Uh. I think this is the wrong room.
+
+We just messed someone up. Like it was still on YouTube from the meeting last week.
+
+Yeah. There's another way.
+
+This. Course. This.
+

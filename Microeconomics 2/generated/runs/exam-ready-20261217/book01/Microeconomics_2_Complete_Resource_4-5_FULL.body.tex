@@ -1,0 +1,356 @@
+\section{Lectures 4--5: Simultaneous oligopoly: Cournot and Bertrand (26 October and 2 November)}
+
+\label{lectures:4-5}
+
+\phantomsection\label{course:oligopoly}\par
+\Needspace{8\baselineskip}\subsection{Oligopoly and the strategic variable}\label{W4-lecture-micro2-w04-strategy}
+\begin{itemize}
+\item \textbf{Oligopoly}: a market served by relatively few firms; \textbf{duopoly}: two. Each firm's payoff depends on rivals' actions, so it must reason about them. Mobile services, supermarkets, cars and Coke/Pepsi illustrate few-seller markets, not literal identical-product duopolies.
+\item In perfect competition an individual firm takes the price as given. A monopolist has no direct rival, although demand constrains it. In oligopoly, neither benchmark removes the need for strategic reasoning.
+\item \textbf{Cournot}: firms simultaneously choose nonnegative quantities; total output determines the market-clearing price. \textbf{Bertrand}: firms simultaneously announce prices; customer choice determines their quantities. These are one-shot games: simultaneity means choices are made without observing the rival's current choice, not necessarily at the same clock instant.
+\item For a monopolist facing an invertible demand curve, choosing a feasible price or the corresponding quantity is equivalent. In an oligopoly the strategic variable changes incentives and the equilibrium, even with otherwise identical demand and technology.
+\item \textbf{Nash equilibrium}: each player's complete strategy is a best response to the others. For strategies $a_i\in A_i$ and payoff $u_i$, a profile $a^*$ is Nash if
+\[
+ u_i(a_i^*,a_{-i}^*)\geq u_i(a_i,a_{-i}^*)
+ \quad\text{for every player }i\text{ and every }a_i\in A_i.
+\]
+One strictly profitable unilateral deviation is enough to reject a candidate; a jointly profitable coordinated deviation need not invalidate Nash.
+\end{itemize}
+\sourceinfo{Lecture slides pp. 1--5; stream 1 lines 850--1028 and stream 2 lines 886--1114. Historical Cournot/Bertrand/Nash and the film A Beautiful Mind are incidental context: the relevant teaching point is that mutual-best-response reasoning predates its systematic game-theoretic formulation. No biographical or current firm-count assertions are needed for the model.}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/Lecture 4.pdf}}{pp. 1--47}\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_1.txt}}{lines 850--1028 and 1248--2138}\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_2.txt}}{lines 886--1924}
+
+\Needspace{8\baselineskip}\subsection{Cournot: derive the best response before imposing symmetry}\label{W4-lecture-micro2-w04-cournot}
+\begin{itemize}
+\item \textbf{Assumptions and notation}. A homogeneous good, simultaneous output decisions, no capacity limits other than $y_i\geq0$, no fixed operating costs, constant marginal costs $c_i>0$. Let
+\[
+D:(0,\infty)\to(0,\infty),\quad D(p)=dp^{-\delta},\quad d>0,\ \delta>1,
+\qquad P(Y)=\left(\frac dY\right)^{1/\delta},\ Y>0.
+\]
+The slides and Note 3 normalise $d=1$; the oil example uses $d=100^3$ when quantity is in millions. Market clearing is $Y=\sum_i y_i=D(p)$. $\delta$ is absolute industry demand elasticity. Constant elasticity is a substantive functional-form assumption, not literally without loss of generality.
+\item For firm $i$, rivals' total output $Y_{-i}=\sum_{j\ne i}y_j$ is held fixed:
+\[
+B_i(Y_{-i})\in\operatorname*{arg\,max}_{y_i\in[0,\infty)}
+ \{P(y_i+Y_{-i})y_i-c_i y_i\}.
+\]
+At zero total output use the limiting zero-revenue convention, since $yP(y)=d^{1/\delta}y^{1-1/\delta}\to0$ as $y\downarrow0$. Price itself is undefined at zero total output.
+\item \textbf{Product rule, not a price-taking FOC}. At an interior optimum with $Y>0$,
+\begin{align*}
+\frac{\partial\pi_i}{\partial y_i}
+ &=P(Y)+y_iP'(Y)-c_i=0,\\
+P'(Y)&=-\frac{P(Y)}{\delta Y},\qquad s_i=\frac{y_i}{Y},\\
+ c_i&=P(Y)\left(1-\frac{s_i}{\delta}\right),\\
+ \frac{p}{c_i}&=\frac{\delta}{\delta-s_i},\qquad
+ L_i:=\frac{p-c_i}{p}=\frac{s_i}{\delta}.
+\end{align*}
+An extra unit earns the current price but lowers the price received on all of the firm's existing units. It does not internalise the price reduction on competitors' units.
+\item \textbf{Sufficiency and corners}. Writing $a=1/\delta\in(0,1)$,
+\[
+ \frac{\partial^2\pi_i}{\partial y_i^2}
+ =-\frac{aP(Y)}Y\{2-(a+1)s_i\}<0
+ \quad(0\leq s_i\leq1).
+\]
+For a positive rival output, the unique best response is zero if $P(Y_{-i})\leq c_i$; otherwise the unique positive root of the FOC. Profit tends to minus infinity as own output grows without bound. Thus the FOC plus the nonnegativity condition identifies the global optimum here.
+\item \textbf{Firm-level residual elasticity}. Holding rivals' quantities fixed, residual demand is $y_i(p)=dp^{-\delta}-Y_{-i}>0$; its absolute price elasticity is $\delta/s_i$. Substitution into the monopoly-style markup rule gives the same condition. This is not a claim that the firm literally chooses price or that rivals hold their \emph{market shares} fixed when it deviates.
+\item \textbf{Symmetry only after differentiating}. For identical costs and $N$ active firms, summing $c=p(1-s_i/\delta)$ over $i$ gives $Nc=p(N-1/\delta)$. Hence all active shares coincide and
+\[
+ s_i=\frac1N,\qquad p_N=\frac{N\delta}{N\delta-1}c,\qquad
+ Y_N=d\left(\frac{N\delta-1}{N\delta c}\right)^\delta,
+ \qquad y_i=\frac{Y_N}N.
+\]
+With identical positive costs, an inactive firm cannot coexist with active firms at $p>c$, since its marginal profit at zero would be positive. The formula therefore describes the equilibrium with all $N$ firms. At $N=2$, $p=2\delta c/(2\delta-1)$; at $N=1$, $p_M=\delta c/(\delta-1)$.
+\item \textbf{Common error}: substituting $y_B=y_A$ into the objective \emph{before} taking the derivative changes the perceived effect of a unilateral deviation. It is not Cournot reasoning; it changes the optimisation problem. First hold $y_B$ fixed, differentiate, then solve the mutual-best-response conditions.
+\item \textbf{Recap}: each firm trades extra sales against the price loss on its own existing output. A smaller share makes that loss smaller relative to the market, so competition lowers its markup. Symmetry solves the equilibrium system; it is not an instruction for how the rival moves during a unilateral deviation.
+\end{itemize}
+\sourceinfo{Slides pp. 6--15; Note 3 pp. 1--2; stream 1 lines 1248--1660 and stream 2 lines 1116--1438. Supplementary author derivations supply explicit domains, second-order conditions, active-firm reasoning and residual-demand elasticity. They are independently checked, not supplied official solutions.}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/Note 3.pdf}}{pp. 1--3}
+
+\Needspace{0.60\textheight}
+\Needspace{6\baselineskip}\subsubsection{Reading reaction diagrams --- and a constant-elasticity correction}\label{W4-lecture-micro2-w04-reactions}
+\begin{center}
+\begin{tikzpicture}[x=5cm,y=5cm]
+\draw[->] (0,0)--(1.08,0) node[right]{$y_B$};
+\draw[->] (0,0)--(0,1.08) node[above]{$y_A$};
+\draw[dashed,gray] (0,0)--(.9,.9) node[above]{$y_A=y_B$};
+\draw[blue,thick,domain=0:1,samples=80,variable=\s] plot ({(1-\s)*(1-\s/3)^3},{\s*(1-\s/3)^3});
+\draw[red,thick,domain=0:1,samples=80,variable=\s] plot ({\s*(1-\s/3)^3},{(1-\s)*(1-\s/3)^3});
+\fill (.28935,.28935) circle (.009) node[above right]{$E$};
+\node[blue] at (.72,.12) {$B_A(y_B)$};
+\node[red] at (.12,.72) {$B_B(y_A)$};
+\node[below] at (1,0) {$1$};\node[left] at (0,1) {$1$};
+\end{tikzpicture}
+\par\small Native exact reaction curves for $\delta=3$, $d=c=1$; $E=(125/432,125/432)$.
+\end{center}
+\begin{itemize}
+\item Read A's response with $y_B$ horizontal and $y_A$ vertical; B's response is the reflected curve. Their crossing is a mutual best response. The monopoly intercept is $Y_M=d[(\delta-1)/(\delta c)]^\delta$; the zero-output threshold is rival output $dc^{-\delta}$.
+\item \textbf{Mathematical qualification}: the exact constant-elasticity best response is not globally downward-sloping. Implicit differentiation gives
+\[
+ B_i'(Y_{-i})=\frac{(1+1/\delta)s_i-1}{2-(1+1/\delta)s_i}
+ \quad\text{on the positive-output branch}.
+\]
+It rises near monopoly ($s_i$ close to one), turns where $s_i=\delta/(\delta+1)$, then falls. At the symmetric duopoly equilibrium its slope is $-(\delta-1)/(3\delta-1)<0$. The usual strategic-substitutes intuition is correct locally there, but not everywhere under this demand curve.
+\item \textbf{Question (classroom discussion)}: can $(y_A,y_B)=(Y_M,0)$ be an equilibrium for identical-cost firms?\par
+\textbf{Answer --- lecturer reasoning, independently checked}: A optimises against zero output. B does not: at the monopoly price $p_M>c$, the derivative of B's profit at zero is $p_M-c>0$, so it gains by producing. A point on only one reaction curve is insufficient.
+\item A cobweb of successive best replies helps visualise why candidate points fail. It is an explanatory adjustment process, not the timing of the simultaneous one-shot Cournot model, nor a general theorem that all best-response dynamics converge.
+\end{itemize}
+\sourceinfo{Slides pp. 10--12 depict both responses as globally decreasing and describe one as rotated 90 degrees. The exact isoelastic calculation above corrects the global monotonicity; swapping coordinates is reflection across the equal-output line. Stream 1 lines 1356--1478 and stream 2 lines 1206--1322 contain the monopoly-intercept and cobweb explanations. The native diagram replaces the inaccurate schematic, rather than silently repeating it.}
+
+\Needspace{8\baselineskip}\subsection{More firms, profits and the collusion benchmark}\label{W4-lecture-micro2-w04-profits}
+\begin{itemize}
+\item For fixed $d,c,\delta>1$, the Cournot price falls with $N$ and approaches $c$:
+\[
+ p_N=c\left(1+\frac1{N\delta-1}\right),\qquad
+ \frac{dp_N}{dN}=-\frac{c\delta}{(N\delta-1)^2}<0.
+\]
+The first extra competitor matters more than an extra competitor in an already fragmented market; this is a property of this model, not a universal inference from concentration alone.
+\item Per-firm profit, before any fixed costs, is
+\[
+ \pi_N=(p_N-c)\frac{dp_N^{-\delta}}N
+ =\frac{dc^{1-\delta}(N\delta-1)^{\delta-1}}{N^{\delta+1}\delta^\delta}.
+\]
+There are two forces: each firm gets a smaller share and the margin shrinks. Total output actually expands as price falls: it is not literally a fixed-size quantity pie. Treating $N$ continuously for comparative statics,
+\[
+ \frac{d\log\pi_N}{dN}
+ =\frac{\delta(\delta-1)}{N\delta-1}-\frac{\delta+1}N
+ =\frac{\delta+1-2\delta N}{N(N\delta-1)}<0 \quad(N\geq1).
+\]
+\item A perfect equal-sharing cartel maximises total industry profit as a monopoly, setting $p_M$ and sharing $\Pi_M=(p_M-c)dp_M^{-\delta}$ among $N$ firms. Its per-firm profit is $\Pi_M/N$, above Cournot for $N>1$. The same monopoly price applies regardless of cartel membership count, under the maintained identical-cost assumptions.
+\item \textbf{Prisoner's-dilemma incentive}: holding rivals at their allotted cartel quantities, an individual firm wants to expand. At a symmetric cartel allocation $y_i=Y_M/N$,
+\[
+ MR_i-c=p_M\left(1-\frac1{N\delta}\right)-c
+ =\frac{p_M}{\delta}\left(1-\frac1N\right)>0\quad(N>1).
+\]
+All may prefer the cartel outcome to Cournot, yet individual incentives undermine it in the one-shot game. This analogy does not require that the continuous-action game has literally the same two-by-two payoff table as the textbook prisoner's dilemma.
+\item As $N\to\infty$, $Y_N\to dc^{-\delta}$ and both per-firm and total Cournot operating profits approach zero; for large $N$, per-firm profit is of order $N^{-2}$ while cartel per-firm profit is of order $N^{-1}$.
+\end{itemize}
+\sourceinfo{Slides pp. 14--18; stream 1 lines 1634--1720 and stream 2 lines 1416--1510. Exact profit expression, derivative and cartel-deviation test are author-supplied supplementary derivations.}
+
+\Needspace{8\baselineskip}\subsection{BP and Shell: complete question and worked answer}\label{W4-lecture-micro2-w04-oil}
+\textbf{Question --- supplied lecture slides, p. 19.}
+BP and Shell are two identical firms that compete in the market for oil. Each produces with constant marginal cost equal to \pounds100 per barrel of oil. Demand for oil is given by $y=(p/100)^{-3}$, where $y$ is total output, measured in millions of barrels. Both BP and Shell make production decisions and then sell oil at the market price, understanding that this price depends on both your choices and the choices of the other firm.
+\begin{enumerate}[label=(\alph*)]
+\item What markup and price do you expect to observe in the oil market?
+\item How many barrels of oil will BP produce?
+\item How profitable is BP?
+\item Shell and BP announce a merger. By what \% do you expect each company's stock price to rise upon making the announcement? Assume a company's stock market value is proportional to its future profits.
+\end{enumerate}
+\textbf{Answer --- supplied lecturer solution (slides pp. 21--27), with independently verified unrounded calculations and explicit corrections.}
+\begin{enumerate}[label=(\alph*)]
+\item Here $N=2$, $\delta=3$, $c=100$, so
+\[
+\mu_C=\frac{p_C}{c}=\frac6{5}=1.20,\qquad p_C=\pounds120.
+\]
+This is a 20\% markup on cost, not a 20\% price-cost margin on sales; the latter is $(120-100)/120=1/6$.
+\item Industry output and BP output are
+\[
+Y_C=(1.2)^{-3}=\frac{125}{216}\simeq0.578704\text{ million},\qquad
+ y_{BP}=\frac{125}{432}\simeq0.289352\text{ million barrels}.
+\]
+Hence approximately 289,352 barrels, rather than the full industry quantity. The recordings interpret the quantity period as a day.
+\item BP profit is a margin times its own quantity:
+\[
+ \pi_{BP}=(120-100)\frac{125}{432}
+ =\frac{625}{108}\simeq\pounds5.787037\text{ million per quantity period}.
+\]
+Total pre-merger profit is $625/54\simeq\pounds11.574074$ million.
+\item Assume certain approval, no cost change, no other competitors, no integration costs and an equal division of merger gains. Monopoly pricing gives
+\begin{align*}
+ \mu_M&=\frac3{3-1}=1.50, &p_M&=150,\\
+ Y_M&=(1.5)^{-3}=\frac8{27}\simeq0.296296, &
+ \Pi_M&=50\frac8{27}=\frac{400}{27}\simeq14.814815.
+\end{align*}
+Compare combined post-merger and combined pre-merger profits (or half the new profit with one firm's old profit):
+\[
+ \frac{\Pi_M}{2\pi_{BP}}-1
+ =\frac{400/27}{625/54}-1=\frac{32}{25}-1=28\%.
+\]
+\textbf{Correction}: the exact model predicts 28\%, not exactly 29\%. Early rounding to 0.30 million output, \pounds15 million monopoly profit and \pounds11.6 million duopoly profit produces about 29\%. Do not round intermediate inputs when asked for a precise answer. Without equal allocation, the combined value increase need not give the same percentage increase to each company. If approval/gains were already partly priced in, this simple exercise would not equal the announcement-day return.
+\end{enumerate}
+\textbf{Recap}: the merger raises the per-barrel margin but cuts output. Industry profit rises because the merged firm internalises the price loss that each independent producer previously imposed on the other.
+\sourceinfo{Slide 27 also prints the numerical substitution $3/(3-2)=1.50$, although the symbolic formula is $\delta/(\delta-1)$. The correct substitution is $3/(3-1)$. Stream 1 additionally has transcription artefacts such as 1.28 and $120^{-3}$ where the consistent calculation is 1.20 and $(120/100)^{-3}$. Original teaching discrepancies are retained here in full-only commentary; clean study maths uses the checked expressions. Sources: slides pp. 19--27; stream 1 lines 1722--1810; stream 2 lines 1512--1606.}
+
+\Needspace{8\baselineskip}\subsection{Note 3: asymmetric Cournot costs and the active-set restriction}\label{W4-lecture-micro2-w04-asymmetric}
+\begin{itemize}
+\item Note 3 retains $D(p)=p^{-\delta}$, $\delta>1$, but permits $c_A\ne c_B$, both positive. If \emph{both} firms are active, the FOCs and market clearing imply
+\begin{align*}
+ c_A&=p(1-s_A/\delta),&c_B&=p(1-s_B/\delta),&s_A+s_B&=1,\\
+ p&=\frac{\delta(c_A+c_B)}{2\delta-1},\\
+ s_A&=\frac{\delta c_B-(\delta-1)c_A}{c_A+c_B},&
+ s_B&=\frac{\delta c_A-(\delta-1)c_B}{c_A+c_B},\\
+ Y&=p^{-\delta},& y_i&=s_iY,& \pi_i&=(p-c_i)y_i.
+\end{align*}
+For $d\ne1$, replace $Y$ by $dp^{-\delta}$; price and shares are unchanged.
+\item \textbf{Interior restriction}: $s_A,s_B>0$ requires
+\[
+ \frac{\delta-1}{\delta}<\frac{c_A}{c_B}<\frac{\delta}{\delta-1}.
+\]
+Never interpret a negative formula share as negative output. If, for example, $c_B\geq\delta c_A/(\delta-1)$, A is a monopolist, with $p=\delta c_A/(\delta-1)$, $Y=p^{-\delta}$ and $y_B=0$. B's marginal profit from entry at zero is $p-c_B\leq0$. Equality is the boundary, not a positive-share interior equilibrium; reverse the roles for a sufficiently expensive A.
+\item \textbf{Cost disadvantage}: inside the active region,
+\[
+ \frac{\partial s_A}{\partial c_B}=\frac{(2\delta-1)c_A}{(c_A+c_B)^2}>0,
+ \qquad
+ \frac{\partial s_A}{\partial c_A}=-\frac{(2\delta-1)c_B}{(c_A+c_B)^2}<0.
+\]
+A cheaper rival takes share away. Both firms sell at one market price, but the low-cost firm has a larger price/cost markup and share. This is not different prices for an identical product.
+\item \textbf{Worked example --- supplied Note 3, independently recomputed}. For $\delta=3$, $c_A=1$, $c_B=4/3$,
+\begin{align*}
+ s_A&=\frac67,\quad s_B=\frac17,\quad p=\frac75,\qquad
+ Y=\frac{125}{343}\simeq0.364431,\\
+ y_A&=\frac{750}{2401}\simeq0.312370,\qquad
+ y_B=\frac{125}{2401}\simeq0.052062.
+\end{align*}
+The firm markups are $p/c_A=7/5$ and $p/c_B=21/20$. Profits are $\pi_A=300/2401\simeq0.124948$ and $\pi_B=25/7203\simeq0.003471$. Substitution into each FOC gives the same price. The note rounds output to 0.36, 0.31 and 0.05.
+\item \textbf{Recap}: use the two FOCs and shares summing to one to obtain the common price and shares. Then recover total quantity from demand. Check positive shares first; otherwise solve the monopoly-plus-inactive-rival case.
+\end{itemize}
+\sourceinfo{Note 3 pp. 1--3. The note provides the interior shares but does not state their positive-share restrictions or the corner equilibrium; these consequential qualifications are added in clean maths. Its date reads Novemner 2026, later than the folder's provisional teaching date. The document is retained as a supplied supplement, not used to invent a precise teaching day.}
+
+\Needspace{8\baselineskip}\subsection{Bertrand: price competition and the undercutting incentive}\label{W4-lecture-micro2-w04-bertrand}
+\begin{itemize}
+\item Keep $D(p)=dp^{-\delta}$ with $d>0$, $\delta>1$ and identical cost $C(y_i)=cy_i$, $c>0$. Each firm chooses $p_i\in(0,\infty)$ simultaneously. Products are identical, buyers know prices, switching is frictionless and each firm can supply the \emph{whole} demand at its price. No fixed costs or capacity constraints.
+\item With equal splitting at ties,
+\[
+ y_A(p_A,p_B)=
+ \begin{cases}
+ dp_A^{-\delta},&p_A<p_B,\\
+ \tfrac12dp_A^{-\delta},&p_A=p_B,\\
+ 0,&p_A>p_B,
+ \end{cases}
+ \qquad \pi_A=(p_A-c)y_A.
+\]
+B's demand is analogous. A price increase can lose all demand, not just move along the smooth industry demand curve.
+\item Let $g(p)=(p-c)dp^{-\delta}$ denote full-market profit. Then
+\[
+ g'(p)=dp^{-\delta-1}\{\delta c-(\delta-1)p\},
+ \qquad p_M=\frac{\delta}{\delta-1}c.
+\]
+Profit rises on $(c,p_M)$ and peaks at $p_M$.
+\end{itemize}
+
+\Needspace{6\baselineskip}\subsubsection{Complete best-response cases, including a nonexistence subtlety}
+\begin{itemize}
+\item \textbf{Question --- supplied slide p. 31}: suppose you (A) believe opponent (B) plays $p_B$. What's your best response?\par
+\textbf{Answer --- lecturer cases, with a continuous-price correction}:
+  \begin{itemize}
+  \item If $p_B>p_M$, choose $p_A=p_M$: serve everyone and obtain monopoly profit. Charging even more is not optimal even without effective rivalry.
+  \item If $p_B<c$, any $p_A>p_B$ gives no sales and zero profit. Matching or undercutting makes losses. The best-response set is $(p_B,\infty)$.
+  \item If $p_B=c$, any $p_A\geq c$ gives zero profit; a lower price loses money. Thus the best-response set is $[c,\infty)$, not only the single price $c$.
+  \item If $c<p_B\leq p_M$, the slogan is \emph{undercut by an arbitrarily small amount}. For continuous prices there is no attained best response: for any $p_A<p_B$ that earns positive profit, a higher price still below $p_B$ earns more. Matching halves demand, whereas a sufficiently small undercut wins almost the same margin on twice the quantity. The supremum is $g(p_B)$ but no available price attains it. At $p_B=p_M$ this logic still applies.
+  \end{itemize}
+\item \textbf{Continuous-price correction}: ``just below'' is a limiting argument, not an exact function $B_A(p_B)=p_B-\epsilon$ with fixed $\epsilon$. A penny grid is a different game; it can change equilibrium and tie/undercut comparisons. The familiar textbook response diagram is schematic in the open interval above cost.
+\item \textbf{Question (spoken numerical comparison)}: if Shell charges 120 and cost is 100, should BP charge above 120, exactly 120, or below 120?\par
+\textbf{Answer --- lecturer explanation, independently calculated}: above gives zero; matching gives $\tfrac12(120-100)(1.2)^{-3}\simeq5.7870$ million; a price 119.9 gives $(119.9-100)(1.199)^{-3}\simeq11.5450$ million by capturing the whole market. But 119.9 is an illustration, not the exact continuous-price best reply; it can be improved while remaining below 120.
+\end{itemize}
+\sourceinfo{Slides pp. 29--38; stream 1 lines 1812--1974 and stream 2 lines 1608--1762. The source diagram's shaded regions represent many zero-profit responses below rival cost. The intermediate nearly diagonal line is not an attained best-response graph with continuous prices. This is recorded explicitly rather than silently imposing a price grid.}
+
+\Needspace{6\baselineskip}\subsubsection{Equilibrium and proof of uniqueness}
+\begin{itemize}
+\item \textbf{Result under the stated two-firm assumptions}: the unique pure-strategy Nash price pair is $(p_A,p_B)=(c,c)$.
+\item \textbf{Existence}: at $(c,c)$ each firm earns zero. A unilateral lower price serves the whole market at a loss; a higher price loses all sales and still earns zero. Neither is strictly profitable. A deviation to another zero-profit strategy does not destroy Nash.
+\item \textbf{Uniqueness --- exhaust the alternatives}:
+  \begin{enumerate}
+  \item If the lowest price is below $c$, a lowest-price seller makes a loss (at a tie each sells a positive share) and can raise its price above the rival to earn zero. Not Nash.
+  \item If prices tie at $p>c$, a sufficiently small undercut raises profit from $g(p)/2$ to a value close to $g(p)>0$. Not Nash; this holds even if $p>p_M$ by continuity.
+  \item If prices differ and the lower is above $c$, the higher-priced firm currently earns zero and can undercut the lower price while remaining above cost to earn positive profit. Not Nash.
+  \item If prices differ and the lower is exactly $c$, the low-price firm earns zero but can raise its price to a point strictly between $c$ and the rival price, retain all demand and earn positive profit. Not Nash.
+  \end{enumerate}
+These cases leave only $(c,c)$.
+\item Equal sharing is convenient, not essential for the zero-profit result at the symmetric cost-price pair. If using a different tie rule for a uniqueness argument, specify it: the proof above uses positive demand for both sellers at a tie.
+\item \textbf{Recap}: above cost, someone can gain from taking the rival's customers. At cost, winning more customers brings no profit, and undercutting brings losses. Two unconstrained identical suppliers can therefore reproduce the competitive price in this model.
+\end{itemize}
+\sourceinfo{Slides pp. 37--42; stream 1 lines 1954--2004 and stream 2 lines 1764--1862. The full case proof and non-attained response discussion are supplementary formalisation. No conclusion about all mixed-strategy distributions is needed for the stated pure-price result.}
+
+\Needspace{0.52\textheight}
+\Needspace{8\baselineskip}\subsection{Cournot versus Bertrand: interpret the assumptions}\label{W4-lecture-micro2-w04-comparison}
+\begin{center}
+\begin{tikzpicture}[x=.65cm,y=3cm,every node/.style={font=\small}]
+\draw[->] (0,.8)--(7.8,.8) node[right]{$N$};
+\draw[->] (0,.8)--(0,1.7) node[above]{$p/c$};
+\draw[red,thick] (0,1.5)--(7,1.5);
+\draw[blue,thick,domain=1:8,samples=80] plot ({\x-1},{3*\x/(3*\x-1)});
+\draw[black,thick] (0,1.5)--(1,1)--(7,1);
+\node[left] at (0,1) {$1$};\node[left] at (0,1.5) {$1.5$};
+\node[below] at (0,.8) {$1$};\node[below] at (1,.8) {$2$};\node[below] at (7,.8) {$8$};
+\node[red,above] at (5,1.5) {cartel};\node[blue,above] at (4,1.08) {Cournot};
+\node[below] at (5,1) {Bertrand};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=.65cm,y=2.5cm,every node/.style={font=\small}]
+\draw[->] (0,0)--(7.8,0) node[right]{$N$};
+\draw[->] (0,0)--(0,1.2) node[above]{$\pi_i/\Pi_M$};
+\draw[red,thick,domain=1:8,samples=80] plot ({\x-1},{1/\x});
+\draw[blue,thick,domain=1:8,samples=80] plot ({\x-1},{(3*\x-1)^2/(4*\x^4)});
+\draw[black,thick] (0,1)--(1,0)--(7,0);
+\node[left] at (0,1) {$1$};\node[below] at (0,0) {$1$};\node[below] at (1,0) {$2$};\node[below] at (7,0) {$8$};
+\node[red,above] at (4,.2) {cartel};\node[blue,below] at (4,.08) {Cournot};
+\end{tikzpicture}
+\par\small Native comparison for $\delta=3$: prices (left), per-firm profit relative to monopoly profit (right). Values are defined at integer $N$; connecting lines guide the eye.
+\end{center}
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+Benchmark & Price, $N=1$ & Price, $N\geq2$ & Per-firm operating profit\\
+\hline
+Cournot & $p_M$ & $N\delta c/(N\delta-1)$ & $(p_N-c)dp_N^{-\delta}/N$\\
+Bertrand & $p_M$ & $c$ & $0$ for $N\geq2$\\
+Equal cartel & $p_M$ & $p_M$ & $\Pi_M/N$\\
+\hline
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item Cournot approaches the competitive price gradually as the number of symmetric firms increases. Bertrand drops to it as soon as a second firm appears. The cartel benchmark keeps total monopoly profit, merely dividing it among more members.
+\item \textbf{Two lessons}: the number of firms alone does not determine competitive intensity; the strategic variable and market institutions are central. The Bertrand paradox is not an algebraic error: it is a striking implication of demanding assumptions.
+\item \textbf{Capacity-sensitive markets --- Cournot candidate}: steel furnace size, nuclear investment and oil extraction involve substantial prior capacity choices that cannot cheaply change to supply everyone after a tiny undercut. Quantity can proxy for committed capacity, although equating the two requires a model of the timing and later sales.
+\item \textbf{Flexible homogeneous supply --- Bertrand candidate}: generic pharmaceuticals with identical costs/products and room to expand output can be close to price competition. Commercial frozen-food buyers may choose mostly by price; retail buyers of the same broad product can perceive brands as differentiated. Bakery production is used as a contrast to the inflexibility of a steel furnace, not proof that every bakery is an exact Bertrand firm.
+\item \textbf{Potential resolutions}: cost asymmetry, capacity limits, price/quantity decisions at different stages, and collusion in repeated interaction can change the conclusion. Product differentiation, switching/search frictions and network effects also change the assumptions; a software/data-network example cannot be analysed using the identical-good model without adding those features.
+\item \textbf{Question (discussion)}: which model fits oil, electricity, software or food?\par
+\textbf{Answer --- lecturer principles with explicit scope}: ask what can be committed, how fast production expands, whether buyers regard suppliers as identical, and whether price switching is frictionless. Oil's capacity constraint is a reason not to apply unconstrained Bertrand automatically. A natural-monopoly network is not itself a two-firm duopoly. A network-effect software market needs extra structure. Restaurant and household food markets can differ because buyers value branding differently. No industry label by itself settles the game.
+\end{itemize}
+\sourceinfo{Slides pp. 43--47; stream 1 lines 2006--2138 and stream 2 lines 1864--1924. Both recordings stop around this comparison. The following sequential-game and reputation material is in the supplied slides and notes, not covered orally in these two supplied recordings. It is retained in full rather than inferred to be outside this week's written scope.}
+
+
+\Needspace{8\baselineskip}\subsection{Airlines: the relevant constraint and time horizon}
+\Needspace{48mm}
+\Needspace{5\baselineskip}\paragraph{Question (supplied oral discussion).}\mbox{}\par\label{W5-lecture-me2-w05-q-airline-model} Would you describe airlines as a model of competition in prices or in quantities?
+\Needspace{5\baselineskip}\paragraph{Supplied lecturer answer.}\mbox{}\par It depends on the relevant route and horizon. At a congested airport, scarce slots prevent an extra flight even if another aircraft is available, so capacity/quantity is central. At an uncongested airport, expanding flights can be easier. A large carrier can redeploy aircraft from another route; a new entrant with a leased or purchased aircraft may face a less flexible commitment. Identify the binding constraint instead of assigning one model to the whole industry.
+\sourceinfo{T1 lines 74--158; T2 lines 56--220. Airline discussion: T2 lines 136--202. These are transcript-only explanations extending the previous week's static models.}
+\sourcecite{\detokenize{source/lectures/2026-11-02_05/lecture_transcript_1.txt}}{lines 74--470}\sourcecite{\detokenize{source/lectures/2026-11-02_05/lecture_transcript_2.txt}}{lines 56--514}
+
+\Needspace{8\baselineskip}\subsection{Asymmetric costs: profits without monopoly pricing}\label{W5-lecture-me2-w05-l-cost-asymmetry}
+\begin{itemize}
+\item Two firms sell the same good, with constant marginal costs $c_1=10$ and $c_2=12$. Both can serve the market; demand is positive near 12; the low-cost firm's unconstrained monopoly price $p^M_1$ is assumed above 12. There are no fixed costs of posting an offer or remaining available.
+\item \textbf{Candidate testing means holding the rival's strategy fixed.} One profitable unilateral deviation is enough to reject a Nash-equilibrium candidate.
+\end{itemize}
+\Needspace{48mm}
+\Needspace{5\baselineskip}\paragraph{Question (supplied oral sequence).}\mbox{}\par\label{W5-lecture-me2-w05-q-cost-candidates} With costs 10 and 12, can each of the following be a Nash equilibrium: (i) each firm prices at its own marginal cost; (ii) firm 1 prices at 11.99 and firm 2 is out; (iii) firm 1 charges its monopoly price and firm 2 is out? What constrains the low-cost firm's price?
+\Needspace{5\baselineskip}\paragraph{Supplied lecturer answer.}\mbox{}\par
+\begin{enumerate}
+\item At $(10,12)$, firm 1 serves everyone at a zero margin. Raising its price to 11.99 still wins the market and earns a positive margin: not Nash. Firm 2 cannot profitably win customers by pricing below 10, because its cost is 12.
+\item If firm 2 really is absent, firm 1 can raise its price towards $p^M_1>12$: not Nash.
+\item If firm 1 charges $p^M_1>12$, firm 2 can offer a slightly lower price above its own cost and enter profitably: not Nash.
+\end{enumerate}
+The competitive constraint is a \emph{live offer} by firm 2 at 12, even if that firm sells nothing. Firm 1 serves the market at approximately 12, earning an efficiency rent of approximately
+\[
+\pi_1=(12-10)D(12)=2D(12),\qquad \pi_2=0,
+\]
+where $D(p)$ is market demand at price $p$. A 100\% sales share does not imply unconstrained monopoly pricing. In an industry with more firms ranked by efficiency, the second-lowest cost constrains the lowest-cost supplier; still-higher costs need not bind.
+\Needspace{5\baselineskip}\paragraph{Independent mathematical qualification (not an official solution).}\mbox{}\par Exact equilibrium depends on the permitted price grid and tie-breaking. Under continuous prices and equal splitting at ties, ``11.99 versus 12'' is an approximation, not automatically an exact Nash equilibrium: if profit rises as price approaches 12 from below, firm 1 can increase its price a little more. An exact $(12,12)$ allocation with all demand served by firm 1 requires a tie rule favouring the efficient firm (or an appropriate limiting interpretation). A discrete penny grid changes the deviation set but still needs its tie incentives checked. The economic lesson is pricing constrained by the next-best cost, not a universal exact 11.99 equilibrium.
+\begin{itemize}
+\item \textbf{Application: generic pharmaceuticals.} After patent disclosure and expiry, firms can manufacture the same molecule but differ in production efficiency; a cost advantage can support positive profit without product differentiation.
+\item \textbf{Analogy: an ascending auction.} With a single non-resellable concert ticket and highest valuations 50 and 48, the highest-valuer wins at approximately 48 and obtains surplus approximately $50-48=2$. The runner-up disciplines the winner, just as the next-best producer constrains the efficient supplier. This is an analogy, not an identity between all auction and pricing games.
+\end{itemize}
+\sourceinfo{T1 lines 160--358 (including the auction illustration at 312--354); T2 lines 222--390. T1 uses just-below-12 language; T2 says price 12 with all sales to firm 1. The qualification preserves this material discrepancy rather than silently declaring one exact equilibrium.}
+
+\Needspace{27\baselineskip}\subsection{Capacity constraints and the one-shot/repeated distinction}\label{W5-lecture-me2-w05-l-capacity}
+\begin{itemize}
+\item \textbf{A constrained undercutter cannot necessarily capture the market.} Let $Q^M$ denote monopoly output and give each of two identical firms exogenous capacity $Q^M/2$. At the monopoly price, each can fill its capacity and receive half of monopoly operating profit.
+  \begin{itemize}
+  \item Undercutting does not sell an extra unit: capacity is already full. It only reduces the margin on existing sales. The usual Bertrand gain from doubling sales disappears.
+  \item For a complete equilibrium proof, price increases and the rationing rule must also be checked. The lecture's undercutting argument alone does not establish uniqueness for every possible demand/rationing specification.
+  \end{itemize}
+\item \textbf{Capacity then price:} firms first invest in capacity, then compete in prices subject to those capacities. Under suitable demand, capacity-cost and rationing assumptions, this two-stage game can reproduce the Cournot outcome. It is a qualified result, not a theorem for every capacity-constrained market; its formal proof is beyond the lecture.
+\item \textbf{One-shot is about strategic recurrence, not contract length.} An idiosyncratic high-speed-rail procurement contract can be a one-off bidding contest even when delivery takes years. Bids resemble price offers; the buyer selects an eligible supplier under the tender's specifications.
+  \begin{itemize}
+  \item Repeated school-milk tenders with the same suppliers every six months are closer to a repeated game. So are Coca-Cola/Pepsi, mobile operators, and Tesco/Sainsbury's revising prices against familiar rivals.
+  \item Separate rail contracts in different countries need not be equivalent future encounters. Whether retaliation spills across markets is a modelling question.
+  \end{itemize}
+\end{itemize}
+\Needspace{5\baselineskip}\paragraph{Recap.}\mbox{}\par The static Bertrand result needs both the ability and the incentive to serve extra buyers. Cost differences, limited capacity and future interaction change different parts of that argument.
+\sourceinfo{T1 lines 360--470; T2 lines 392--514. The transcript's universal capacity/price claims are narrowed to the conditions needed for validity.}

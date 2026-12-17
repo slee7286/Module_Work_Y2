@@ -1,0 +1,782 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\usepackage{tikz,multirow}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{183B50}
+\definecolor{lagoon}{HTML}{087568}
+\usepackage[hidelinks,bookmarksopen=false,linktoc=all]{hyperref}
+\setlength{\parskip}{1.5pt plus .5pt minus .5pt}
+\raggedbottom
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Microeconomics 2}}
+\fancyhead[R]{\small\textcolor{lagoon}{\hyperlink{bookcontents}{Contents}}\quad /\quad Study notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{ink!76!black}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{ink!76!black}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{9mm}
+{\sffamily\bfseries\color{lagoon}BUSI50001\hfill 2026--27\par}
+\vspace{3mm}{\color{ink}\hrule height 1.1pt}
+\vspace*{19mm}
+{\fontsize{36}{40}\selectfont\bfseries\color{ink}Microeconomics 2\par}
+\vspace{3mm}{\Large Lectures, worked problems and past papers\par}
+\vspace{19mm}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ink!30] (0,0) -- (15.6,0);
+\draw[ink!30] (0,0) -- (0,4.2);
+\fill[lagoon!9] (0,3.9) -- (7.8,2) -- (0,0.1) -- cycle;
+\draw[ink, line width=1.3pt] (0,3.9) -- (15.6,.1);
+\draw[lagoon,line width=1.3pt] (0,.1) -- (15.6,3.9);
+\draw[ink!45,dashed] (0,2) -- (7.8,2) -- (7.8,0);
+\fill[ink] (7.8,2) circle(2.6pt);
+\end{tikzpicture}
+\def\thisbooktitle{Adverse selection and screening}
+\def\completebook{Microeconomics 2 Complete}
+\ifx\thisbooktitle\completebook
+\par\vspace{12mm}
+{\sffamily\color{ink}
+\textbf{\hyperlink{bookcontents}{Contents}}\hfill\textbf{\hyperref[course:revision]{Revision guide}}\par
+\vspace{4mm}{\color{ink!28}\hrule}\vspace{4mm}
+\textbf{Problem sets}\hfill{\bfseries\color{lagoon}
+\hyperref[course:ps1]{1}\qquad\hyperref[course:ps2]{2}\qquad\hyperref[course:ps3]{3}\qquad\hyperref[course:ps4]{4}\qquad\hyperref[course:ps5]{5}\qquad\hyperref[course:ps6]{6}}\par
+\vspace{4mm}{\color{ink!28}\hrule}\vspace{4mm}
+\textbf{Past papers}\hfill{\bfseries\color{lagoon}\hyperref[course:exam25]{January 2025}\qquad\hyperref[course:exam26]{January 2026}}\par}
+\vspace{8mm}\noindent{\small\color{ink}The problem sets include the supplied solutions. The past papers have independent worked answers, with the lecturer’s guidance labelled separately.}\par
+\else
+\par\vspace{12mm}{\large\bfseries\color{ink}\thisbooktitle\par}
+\fi
+\vfill
+{\color{lagoon}\hrule height 1pt}\vspace{3mm}
+{\small CITATION-FREE STUDY NOTES: content not independently fact-checked\par}
+\end{titlepage}
+\pagenumbering{roman}
+\hypertarget{bookcontents}{}
+\tableofcontents
+\let\originalsection\section
+\renewcommand{\section}{\clearpage\originalsection}
+\clearpage
+\pagenumbering{arabic}
+\section{Lectures 6--7: Adverse selection and screening (9 and 16 November)}
+
+\label{lectures:6-7}
+
+\phantomsection\label{course:l67}\par
+\Needspace{6\baselineskip}
+\subsection{Repeated pricing: when a merger changes the incentive to undercut}
+
+A firm can earn more today by undercutting a high common price. Can its rivals make the loss of future profit large enough to deter it? A repeated game allows each firm to condition today's price on past play. In \emph{tacit collusion}, each understands how the others will react without having to make an explicit agreement. The incentive calculation tells us when this can work, not whether anyone communicated.
+
+\Needspace{6\baselineskip}
+\subsubsection{The critical discount factor}
+Let $C$ be one firm's profit per period under cooperation, $D>C$ its best one-period deviation profit (or its supremum), and $P<C$ its per-period profit in a credible punishment. Take a common discount factor $0\leq\beta<1$. With detection after one period and permanent reversion to the one-shot Nash equilibrium, sticking to the price requires
+\[
+  \frac{C}{1-\beta}\geq D+\frac{\beta P}{1-\beta}
+  \quad\Longleftrightarrow\quad
+  D-C\leq\frac{\beta}{1-\beta}(C-P)
+  \quad\Longleftrightarrow\quad
+  \beta\geq\beta^*=\frac{D-C}{D-P}.
+\]
+In the homogeneous-good Bertrand benchmark, $n$ identical firms split monopoly profit $\Pi^M$, one can capture almost all of it by a small price cut, and competition at marginal cost gives zero economic profit. Thus $C=\Pi^M/n$, $D=\Pi^M$, $P=0$ and $\beta^*=1-1/n$. Two firms need $\beta\geq 1/2$. The larger the number sharing the profit, the less each loses by breaking ranks.
+
+\begin{itemize}
+\item \textbf{Merger review is prospective.} The authority can clear the transaction, require remedies or prohibit it. The usual question concerns \emph{unilateral effects}: were the merging firms close substitutes, and will the removal of that rivalry alone make a price rise profitable? \emph{Coordinated effects} ask whether the changed industry can sustain high prices more easily. The latter normally supplement the former; the lecturer recalled only one European decision resting on coordinated effects alone.
+\item \textbf{Compare thresholds, not observed patience.} Simulate the pre- and post-merger markets. Fewer firms lower the symmetric threshold, but asymmetries and capacity limits can change both the prize from undercutting and the severity of punishment. With different firms, every relevant incentive constraint must hold. For an uncertain common $\beta$ with continuous distribution $F$, the probability of satisfying the constraint is $1-F(\beta^*)$. A shift to the left puts more of that distribution above the threshold. This measures scope for coordination, not the probability that firms select that equilibrium.
+\item \textbf{Compare profits at the right dates.} In a shrinking industry the current gain may be substantial but future profits at risk are small. Growth can do the reverse. When deviations go unnoticed for months rather than a day, the gain lasts longer and the punishment starts later.
+  \begin{itemize}
+  \item As a check, suppose a deviator earns $D$ for $k\geq1$ periods before permanent punishment. Then staying put requires
+  \[
+    \frac{C}{1-\beta}\geq D\frac{1-\beta^k}{1-\beta}
+      +\frac{\beta^k P}{1-\beta}
+    \quad\Longleftrightarrow\quad \beta^k\geq\frac{D-C}{D-P}.
+  \]
+  Holding the calendar unit fixed, a shorter delay makes the inequality easier to meet. Faster monitoring can sustain a \emph{higher} price.
+  \end{itemize}
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Evidence, damages and the design of leniency}
+
+An agreement to fix prices cannot be enforced by asking a judge to make a rival keep its promise. Nevertheless, evidence of an explicit attempt to coordinate can matter legally even when the attempt fails. Conversely, a model that supports tacit coordination, parallel prices or high margins does not by itself establish such an agreement. After a cartel has been established, economists can estimate damages by comparing actual prices with the prices buyers would have paid without the cartel.
+
+\begin{itemize}
+\item \textbf{Detection.} A recorded meeting, emails or a traders' messaging group may document intent. Dawn raids to obtain phones and computers cost money and carry reputational risks. An insider can tell investigators where to look or supply the messages directly. A credible promise of a reduced fine in return for sufficient evidence raises the return to reporting.
+\item \textbf{Deterrence.} Maximising the number of informants can make entry into a cartel more attractive. If everyone can wait until an investigation starts and then obtain immunity, each can keep the gains while undetected and avoid the penalty if discovered. With a partial discount the problem is smaller but the direction is the same.
+\item \textbf{A race to report.} Reserve the largest reduction for the first useful informant. Some jurisdictions give smaller reductions to a second or third. Delay now risks losing the reward to a rival, which destabilises the cartel before the authority knows of it. International vitamin cartels illustrate the role of insider evidence.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{A common calendar and a public price bulletin}
+
+\paragraph{Electrical turbines: allocating sealed tenders.}
+Plants require bespoke turbines. The lowest technically acceptable bid wins, but a fourth producer faces large sunk costs. In the historical US example of the 1950s and 1960s, General Electric (GE), Westinghouse and the smaller AC could use the deadline of each tender as a common signal. All bid, but the two not due to win submitted prohibitively high bids. The designated winner could be the cheapest and still earn a large margin.
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\begin{tabular}{lll}
+\hline
+Day in the 28-day rule & Designated winner & Expected share of tenders \\
+\hline
+1--17 & GE & $17/28$ \\
+18--25 & Westinghouse & $8/28$ \\
+26--28 & AC & $3/28$ \\
+\hline
+\end{tabular}
+\par\smallskip
+\small With uniformly distributed closing dates, count the dates inclusively. The middle interval contains eight days, not seven. These are contract counts, not necessarily shares of revenue.
+\end{minipage}
+
+This was called \emph{celestial coordination}. Evidence of initial communication matters. Once the firms understood the lunar-calendar rule, they had no need to discuss each new tender. Stable shares over long periods were consistent with the rule but could not alone prove the agreement.
+
+\Needspace{6\baselineskip}
+\paragraph{Publishing prices: two audiences for the same information.}
+\begin{itemize}
+\item UK veterinary practices once run as family businesses were bought up by private equity groups. In a concentrated market with expensive treatment, the Competition and Markets Authority (CMA) sought comparable online prices by area, for example for a vaccination or hip operation. Pet owners who know the alternatives may switch more readily. A practice then faces more elastic demand.
+\item In the Danish cement and concrete example (1993), relatively few suppliers repeatedly met in each local market. Products within a grade were similar, but private discounts made transaction prices hard to compare. The regulator collected comparable prices by product, such as Portland cement, for a monthly trade bulletin. Prices reportedly \emph{rose} by about $20\%$ after publication.
+  \begin{itemize}
+  \item Before publication, a poor sales outcome or a low market price could reflect a downturn rather than a rival's secret discount. Punishing every bad signal risks needless price wars.
+  \item The bulletin identified low offers and cut the period for which a price cut might go undetected from many months to roughly one. This made retaliation easier for suppliers. The observation fits that mechanism; it does not imply that price comparison always harms consumers or that the firms made an explicit pact.
+  \end{itemize}
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsection{Algorithmic pricing: learning about demand or learning to compete less?}
+
+\emph{Policy application, not examined.} A shop can change the price of milk or tomatoes manually each week. Alternatively, software can read till receipts, prices and quantities, estimate how revenue or profit responds to prices, recommend new prices and feed the next sales back into the estimate. Repricing can be almost automatic. How the software reaches a particular recommendation may be difficult to explain.
+
+\begin{itemize}
+\item \textbf{Learning demand.} Ryanair's random discounts or Sainsbury's different promotions across outlets can help estimate elasticities. Uber surge pricing and the example of McDonald's varying prices by time of day illustrate responses to peak demand. Better forecasts can improve pricing and capacity decisions. Unequal access to good data or software may also entrench a competitive advantage.
+\item \textbf{Changing the repeated game.} If a rival can detect and match an undercut within seconds, the gain before retaliation can be negligible. This motivated early competition concerns even without any instruction to collude. Rapid response alone proves neither collusion nor intent. The extraordinary Amazon listings of roughly \$1.7--2 million for a book on fly genetics illustrate how badly automated pricing can also go wrong.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{How could a learner discover an unobserved punishment?}
+
+In a successful trigger-strategy equilibrium, nobody deviates. The threat that supports a high price is \emph{off the equilibrium path}: in the observed history there is neither a price cut nor a price war. A learner trained only on that history has no direct evidence of the consequence of deviating. Early Waymo cars sometimes got stuck in loops when a route required a left turn. If automated systems struggled even there, how would one learn a rival's response to a price never tried? A series of high prices alone does not identify that response.
+
+\Needspace{6\baselineskip}
+\paragraph{The Q-learning experiment.}
+Two differentiated products have known demands. Each firm independently chooses a price and instructs its algorithm to maximise its \emph{own} discounted profit. Neither a joint objective, a rival-response rule nor a trigger strategy is supplied. A state $s$ records the relevant price history, an action $a$ is a possible price, and $Q_i(s,a)$ estimates the value to firm $i$ of choosing $a$ in $s$ and then continuing. In notation, the return being learnt is of the form
+\[
+ \mathbb E\!\left[\sum_{j=0}^{\infty}\beta^j\pi_{i,t+j}
+        \,\middle|\,s_t=s,\ a_{i,t}=a\right].
+\]
+Experimentation during reinforcement learning samples histories that would never be observed under sustained cooperation. It can therefore reveal how a price cut affects future profits. This explains why the off-path objection does not rule out learning.
+
+\noindent\begin{minipage}{\linewidth}
+\small
+\textbf{Reading the simulation evidence}\par\smallskip
+\begin{tabular}{@{}p{.28\linewidth}p{.67\linewidth}@{}}
+\hline
+Price over time & Upper reference: joint monopoly price. Lower reference: one-shot differentiated Bertrand--Nash price. A sharp cut elicits a still deeper cut, followed by a recovery to prices between the two, well above Nash. \\
+Profit and patience & With the discount factor on the horizontal axis, the share of monopoly profit rises towards one as the firms become more patient. \\
+\hline
+\end{tabular}
+\par\smallskip
+Qualitative reconstruction of the two comparisons. A single owner of both goods supplies the joint-profit benchmark.
+\end{minipage}
+
+The example was described as reaching roughly $80\%$ of the monopoly benchmark. The profit comparison and the price path are different objects: a percentage of monopoly profit does not imply the same percentage of monopoly price. The experiment demonstrates a possibility in a controlled market, not a general convergence theorem.
+
+The punishment and recovery resemble \emph{tit for tat}, in which a firm responds to its rival's previous move. This is weaker than permanent reversion to Bertrand competition. In the comparison made in class, reciprocal play can be a Nash equilibrium without being subgame perfect: a strategy optimal at the outset need not be optimal after every possible history. A milder punishment may sustain less cooperation. The observed path need not be literal tit for tat, and these equilibrium claims depend on the game and discounting.
+
+\Needspace{6\baselineskip}
+\subsubsection{German petrol stations: identifying adoption and its effects}
+
+A station may use litres sold, time of day and day of week to reprice at the pump. German station-level price histories make frequent changes visible, but purchases of the software are private. The study discussed in class (2024) therefore has to infer who adopted and when.
+
+\noindent\begin{minipage}{\linewidth}
+\centering\small
+\begin{tabular}{@{}p{.37\linewidth}p{.25\linewidth}p{.29\linewidth}@{}}
+\hline
+Comparison & Earlier & Later \\
+\hline
+Price changes per day: Kiel & About five & About fifteen \\
+Comparison station & About five & No comparable break \\
+\hline
+Adopter with no local rival & Common baseline & Little change \\
+Adopter facing competition & Common baseline & Delayed price rise, about $4\%$ \\
+\hline
+\end{tabular}
+\par\smallskip
+\raggedright Two different comparisons, reconstructed from the reported plots. The first pair measures repricing \emph{frequency}; the second compares price \emph{outcomes} after adoption. The figures are approximate, not a test of statistical significance.
+\end{minipage}
+
+\begin{enumerate}
+\item \textbf{Measure treatment.} Test for a structural break, a persistent change in the typical number of daily price adjustments. Code the Kiel station as treated only after the break in 2017. A comparable station without a break supplies a possible control. Industry knowledge supports the interpretation; the break is a proxy, not a purchase record.
+\item \textbf{Address selection into treatment.} A local demand or competition shock might cause both adoption and higher prices. The proposed instrumental variable is adoption by the brand. A nationwide group such as BP or Esso can roll out software across hundreds of sites. Its decision predicts local use yet is less likely to be driven by circumstances at one station. For a causal interpretation, it must also be unrelated to unobserved local price shocks and affect local prices only through the adoption channel being studied. A simultaneous national pricing initiative would pose a problem.
+\item \textbf{Distinguish mechanisms.} Distance limits substitution: a driver needing fuel now will not usually travel another 100 km. A local monopolist can still learn demand but has nobody nearby to punish. A general demand-forecasting gain might therefore show up even there. A delayed rise concentrated in markets with a rival, particularly when rivals also automate, fits learning to compete less. This comparison favours a strategic explanation without proving an illegal agreement or ruling out every efficiency.
+\end{enumerate}
+
+\Needspace{6\baselineskip}
+\subsubsection{A common pricing provider: the hub-and-spoke allegation}
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[every node/.style={font=\small,align=center}]
+\node[draw,rounded corners] (h) at (0,0) {Common software provider\\(hub)};
+\node[draw] (a) at (-3.6,1.8) {Landlord A};
+\node[draw] (b) at (0,1.8) {Landlord B};
+\node[draw] (c) at (3.6,1.8) {Landlord C};
+\draw[<->] (a) -- (h);\draw[<->] (b) -- (h);\draw[<->] (c) -- (h);
+\end{tikzpicture}
+\par\small\raggedright Schematic of the alleged information flows. Each spoke sends property data and receives pricing advice. The arrows do not establish an agreement.
+\end{minipage}
+
+\begin{itemize}
+\item \textbf{RealPage.} Large landlords delegated rent recommendations for blocks of flats to a revenue management company. The approximate reach discussed was $10\%$ of the US rental market but about two-thirds in Seattle (roughly $67$--$70\%$). The contested allegation was that rivals could coordinate through the provider without talking directly to one another. RealPage disputed it.
+\item \textbf{Evidence on rents.} In Seattle, journalists compared studios, one-bedroom flats, two-bedroom flats and other like-sized properties. Rents were systematically higher for users than for non-users. Size alone does not control for location, quality or who chooses the software. The subsequent academic work described in class compared adopters with otherwise similar non-adopters around the date of adoption, conditioning on more characteristics. The rent gap grew over time. These comparisons concern outcomes, whereas the legal question concerns conduct.
+\item \textbf{Different proceedings.} The lecture distinguished a settled private damages action from a US Department of Justice case described as still open. Other concerns included common hotel-room pricing software in Las Vegas and Atlantic City, and Amazon's use of rivals' prices in Project Nessie. The CMA's discussion of algorithmic pricing covers risks beyond collusion. These examples describe concerns at the time, not findings of liability.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\paragraph{Two questions for assessing an information exchange.}
+\begin{enumerate}
+\item \emph{What does the hub collect and return?} Public, aggregated, lagged information can help firms plan capacity for a boom or recession. Current, private, firm-level room rates, demand and occupancy can allow a common provider to coordinate joint pricing in a way its customers could not manage individually.
+\item \emph{What do the participants understand?} One-way reporting to obtain a recommendation differs from ``give to get'': a firm supplies its sensitive information on condition that rivals contribute too or that it gets access to their information. Reciprocity can provide evidence of intent. The concern is greatest when both sensitive information and a reciprocal understanding are present. This is a way of organising the evidence, not an automatic legal test.
+\end{enumerate}
+
+\Needspace{6\baselineskip}
+\subsection{Adverse selection: the price changes who trades}
+
+A buyer cannot value a used car simply by averaging the value of every car on the road. The relevant average is over the cars whose owners will \emph{sell at this price}. The same reasoning applies to workers willing to take a job and households willing to buy insurance.
+
+\begin{itemize}
+\item \textbf{Uncertainty} can be shared. Neither party knows next week's weather, but both may have the same forecast. Earlier market models often gave everyone the same information about prices, incomes, preferences, demand and product characteristics.
+\item \textbf{Asymmetric information} means that one party knows something relevant to the contract that the other does not. A doctor knows more about treatments, but a patient may know more about smoking, exercise or compliance. An insurer may know age and occupation yet not know how safely an applicant drives. A discount for simply \emph{claiming} to be a good driver invites the same answer from everyone.
+\item \textbf{Adverse selection} arises when pre-existing private characteristics affect willingness to trade. Terms that look viable for the population may disproportionately attract the least profitable types. \emph{Moral hazard} concerns hidden actions, for instance whether a person takes less care after obtaining cover. Here the risk is fixed before the offer. Even intense competition need not recover the full-information gains from trade.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Akerlof's market for lemons}
+
+A ``lemon'' is a poor-quality used car. The owner has driven it for years and knows its condition. The buyer may take a short test drive, but in the model cannot identify quality until after buying and cannot return the car. Think also of a house whose leaks become apparent only after living in it, or second-hand clothes and furniture sold without returns. Even a bad car has some value for short trips.
+
+\Needspace{6\baselineskip}
+\noindent\textbf{Question.} High quality cars are worth \$20,000, low are worth \$2,000. Suppose that people know that in the population of used cars, $1/2$ are high quality. Buyers do not know the quality of the product until they purchase. How much are they willing to pay? Think of the average car. Would \$11K be the equilibrium price? Who is willing to sell at \$11K? Suppose you are a buyer: you pay \$11K for an auto and you get a lemon\ldots\ then? Eventually what will happen?
+
+\noindent\textbf{Worked lecture answer.} For a risk-neutral buyer drawing randomly from the population,
+\[
+ \mathbb E[V]=\tfrac12(\$20{,}000)+\tfrac12(\$2{,}000)=\$11{,}000.
+\]
+But \$11,000 attracts the owner of the \$2,000 car and, by assumption, not the owner of the \$20,000 car. Write $r$ for the owner's value of keeping the car. The correct willingness to pay is
+\[
+ \mathbb E[V\mid r\leq \$11{,}000]=\$2{,}000.
+\]
+The initial price cannot survive. Buyers who anticipate the selection need not first suffer a loss to work this out. Only lemons trade, at around \$2,000 (possibly a little below, such as \$1,900, if sellers accept it). Half of the potential \emph{volume} disappears, not necessarily half the value.
+
+\textbf{Reservation-value qualification.} The dollar amounts are buyers' valuations. They do not determine sellers' reservation values. For the example to lose strictly beneficial trades, one can take $r_L<2{,}000$ and $11{,}000<r_H<20{,}000$. Then both qualities would trade with observable quality. If even high-quality owners would sell for \$11,000, the proposed unravelling need not start. If owners and buyers value each quality identically, a missing sale need not destroy surplus.
+
+\Needspace{6\baselineskip}
+\noindent\textbf{Question.} Some solutions?
+
+\noindent\textbf{Lecture answer.} A garage inspection gives the buyer a better signal before purchase. A money-back guarantee limits the downside even if it leaves the information gap intact. An enforceable warranty can do more: it may \emph{signal} quality.
+
+\begin{itemize}
+\item Suppose a car that fails in the first two months is replaced at no cost. Legal drafting, compliance and claims administration cost money even if no claim is made. In the limiting example a good car is never returned. A bad one repeatedly triggers costly claims.
+\item A price premium that covers drafting and expected claims for a reliable seller but not for an unreliable one can separate the two. The common fixed cost alone cannot do so: the \emph{difference} in expected liability makes imitation unattractive. A warranty that nobody invokes on the equilibrium path can therefore help trade take place. With known quality and no residual risk, that expenditure would serve no purpose.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsection{Insurance demand and the breakdown of a common premium}
+
+\Needspace{6\baselineskip}
+\subsubsection{Risk aversion and the certainty equivalent}
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[x=0.9cm,y=1.36cm, every node/.style={font=\small}]
+\draw[->] (0,0) -- (10.9,0) node[right] {$y$};
+\draw[->] (0,0) -- (0,3.5) node[above] {$u(y)$};
+\draw[thick,domain=.05:10,samples=75] plot (\x,{sqrt(\x)});
+\draw (1,1) -- (9,3);
+\draw[dashed] (1,0) node[below] {$y_L$} -- (1,1);
+\draw[dashed] (9,0) node[below] {$y_H$} -- (9,3);
+\draw[dashed] (4,0) node[below left] {$CE$} -- (4,2);
+\draw[dashed] (5,0) node[below right] {$\mathbb E[y]$} -- (5,2.236);
+\draw[dotted] (0,2) node[left] {$\mathbb E[u(y)]$} -- (5,2);
+\fill (1,1) circle (1.3pt) (4,2) circle (1.3pt) (5,2) circle (1.3pt) (5,2.236) circle (1.3pt) (9,3) circle (1.3pt);
+\draw (5,2.236) -- (4.4,2.88) node[above] {$u(\mathbb E[y])$};
+\draw (5,2) -- (6.7,1.4) node[right] {lottery};
+\end{tikzpicture}
+\par\small\raggedright Reconstructed board diagram. The chord joins the two possible outcomes. Its midpoint gives the lottery's expected utility for equal probabilities; unequal probabilities move the point along the chord.
+\end{minipage}
+
+A salary of 10,000 per month gives 120,000 per year. A fair coin paying 240,000 or zero has the same mean. A strictly risk-averse worker prefers the certain salary. The monthly version is 10,000 for sure versus 20,000 or zero. A willingness to buy a small scratchcard for fun need not describe preferences over an entire year's pay.
+
+For an increasing, strictly concave utility function $u$ and non-degenerate lottery $y$, $u(\mathbb E[y])>\mathbb E[u(y)]$. The \emph{certainty equivalent} $CE$ solves $u(CE)=\mathbb E[u(y)]$. Read across from the lottery to the curve, then down to the income axis. The horizontal gap $\mathbb E[y]-CE>0$ is the \emph{risk premium}. Linear utility gives risk neutrality and zero gap; strictly convex utility reverses the preference.
+
+\Needspace{6\baselineskip}
+\subsubsection{Two groups with the same loss but different probabilities}
+
+\noindent\textbf{Question.} All people have \$50K income. When a health shock hits, all lose \$20,000. Group one has a probability of loss of $10\%$. Group two has a probability of loss of $70\%$. People know their type. Suppose people are risk averse, e.g.\ $u=Y^{0.5}$. What are these groups willing to pay for full insurance? Full insurance will leave them with the same income in both states of the world.
+
+\noindent\textbf{Worked lecture answer.} Think of an injury that stops a self-employed carpenter working. The amounts lost are the same, but health or usual safety precautions differ privately. Let $Y=50{,}000$ denote initial income, $L=20{,}000$ the loss and $p_i$ its probability. Without insurance $y$ equals $Y$ or $Y-L$. People maximise expected \emph{utility}, not expected income. In dollars,
+\begin{align*}
+ \mathbb E[y_1]&=0.9(50{,}000)+0.1(30{,}000)=48{,}000,\\
+ \mathbb E[y_2]&=0.3(50{,}000)+0.7(30{,}000)=36{,}000,\\
+ EU_1^0&=0.9\sqrt{50{,}000}+0.1\sqrt{30{,}000}\simeq218.5666,\\
+ EU_2^0&=0.3\sqrt{50{,}000}+0.7\sqrt{30{,}000}\simeq188.3256.
+\end{align*}
+A premium $P$ is paid even in the good state. With full reimbursement, income in the bad state is $Y-P-L+L=Y-P$, exactly as in the good state. The shock can still occur; its financial effect has disappeared. Partial insurance would leave some difference.
+
+The highest acceptable premium makes the buyer indifferent to remaining uninsured:
+\[
+ \sqrt{Y-P_i^{\max}}=EU_i^0
+ \quad\Longrightarrow\quad
+ CE_i=(EU_i^0)^2,\qquad P_i^{\max}=Y-CE_i.
+\]
+\noindent\begin{minipage}{\linewidth}
+\centering
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\hline
+Group & $\mathbb E[y_i]$ & $CE_i$ & $p_iL$ & $P_i^{\max}$ & $\mathbb E[y_i]-CE_i$ \\
+\hline
+1 (low risk) & 48,000 & 47,771 & 2,000 & 2,229 & 229 \\
+2 (high risk) & 36,000 & 35,467 & 14,000 & 14,533 & 533 \\
+\hline
+\end{tabular}
+\par\smallskip\raggedright Dollar amounts rounded at the end. Use the unrounded utilities when squaring: $218.6^2$ and $188.3^2$ are not the exact certainty equivalents.
+\end{minipage}
+
+\textbf{Clarification: what are people willing to pay for insurance?} The difference between \emph{expected} uninsured income and the certainty equivalent is only the \emph{extra} amount the buyer would pay to shed risk. The total premium comes out of \emph{initial} income:
+\[
+ \underbrace{Y-CE_i}_{\text{maximum insurance premium}}
+ =\underbrace{Y-\mathbb E[y_i]}_{\text{expected loss }p_iL}
+ +\underbrace{\mathbb E[y_i]-CE_i}_{\text{risk premium}}.
+\]
+A lower premium than this maximum leaves the buyer strictly better off. The positive last column is why mutually beneficial trade is possible even after paying the expected cost of claims.
+
+\Needspace{6\baselineskip}
+\subsubsection{Which customers will the insurer actually get?}
+
+Risk-neutral insurers maximise expected profit. Diversified ownership and a portfolio of policies motivate that assumption. For indemnity $I$ paid on a loss, expected profit without administrative costs is $P-pI$. Free entry in the benchmark with known risk yields the \emph{actuarially fair} premium $P=pI$. At a $5\%$ risk, cover of \pounds100 costs \pounds5 and cover of \pounds1,000 costs \pounds50. Actuaries estimate such probabilities across activities, including maritime trade. Market power might allow a rate of $6\%$ or $7\%$ instead. A risk-neutral firm can bear a risk that a risk-averse customer pays to avoid. Under full information both groups would insure fully at their own fair rates.
+
+\Needspace{6\baselineskip}
+\noindent\textbf{Question.} Suppose there is an insurance company that will provide actuarially fair insurance ($=0$ expected profits: think of competition). But initially, they cannot determine whether a client is type 1 or 2. What is the expected loss from selling to a particular ``average'' person? Will the firm offer insurance at \$8,000? Is there a solution?
+
+\noindent\textbf{Worked lecture answer.} Each type accounts for half the population. The cost of full insurance for a random person is
+\[
+ \tfrac12(0.1)(20{,}000)+\tfrac12(0.7)(20{,}000)=8{,}000.
+\]
+\begin{itemize}
+\item At \$8,000, group 1 refuses: even full cover is worth only about \$2,229. Group 2 accepts: its limit is about \$14,533. Conditional on acceptance the loss probability is $0.7$, not $0.4$. Expected profit per policy is $8{,}000-14{,}000=-6{,}000$. No competitive insurer will maintain that offer.
+\item With only a single voluntary full-cover policy, a price of \$14,000 covers the cost of the remaining high risks and is acceptable to them. The low risks go uninsured despite the gains from insuring them. This is a restriction on the contract space: if firms can vary the amount insured as well as the premium, the conclusion must be re-examined.
+\item Compulsory membership keeps the original pool intact. At \$8,000 each, the low risks contribute \$6,000 above their expected cost and the high risks pay \$6,000 below theirs. The cross-subsidy balances the accounts. It does not make the low risks willing to participate voluntarily or guarantee a Pareto improvement over every alternative.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsection{A competitive labour market with private productivity}
+
+A firm must decide what wage to offer \emph{before} it knows who will accept. A higher wage costs more per worker but can bring more productive workers into the applicant pool. This is the labour-market version of the lemons problem. Allowing the employer or insurer to vary more than just the price leads to \emph{competitive screening}.
+
+\Needspace{6\baselineskip}
+\subsubsection{Outside options and the efficient allocation}
+
+\begin{itemize}
+\item Workers have types $\theta\in[\underline\theta,\overline\theta]$ distributed according to $F$. A worker of type $\theta$ produces $\theta$ units in a firm. Normalise the output price to one. With no other inputs, revenue is $\theta$, and profit from hiring at wage $w$ is $\theta-w$.
+\item Self-employment yields $r(\theta)$, the worker's reservation value. In the used-car market, $\theta$ is the value to the buyer, $r(\theta)$ the value of keeping the vehicle and $w$ the price. A good car may be particularly useful to its owner, just as a productive worker may do well alone. The assumption $r'(\theta)>0$ captures that link.
+\item The social gain from employment is $(\theta-w)+(w-r(\theta))=\theta-r(\theta)$. A planner employs the worker if $\theta\geq r(\theta)$, with indifference at equality. An inventor who does better independently should remain outside the firm. Full employment is efficient only under an additional restriction on outside options.
+\end{itemize}
+
+Under \textbf{full information}, many identical employers bid for each observable worker. A wage above productivity makes a loss; a lower wage for an employed worker lets a rival bid a little more and still earn a profit. The competitive offer and the set accepting are
+\[
+ w^{\rm FI}(\theta)=\theta,\qquad
+ \Theta^{\rm FI}=\{\theta\in[\underline\theta,\overline\theta]:r(\theta)\leq\theta\}.
+\]
+The market decentralises the planner's allocation, an instance of the first welfare theorem. Each employed worker receives the value of their marginal product.
+
+\Needspace{6\baselineskip}
+\subsubsection{The fixed point under asymmetric information}
+
+If firms cannot observe productivity or contract on it, a high wage for anyone who \emph{says} they are productive will attract every type. Restrict firms for now to a uniform wage. A competitive equilibrium with positive employment is a pair $(w^*,\Theta^*)$ satisfying two conditions:
+\begin{align*}
+ \Theta^*&=\Theta(w^*)=\{\theta\in[\underline\theta,\overline\theta]:r(\theta)\leq w^*\},\\
+ w^*&=m(w^*)=\mathbb E[\theta\mid\theta\in\Theta^*]
+      =\frac{\displaystyle\int_{\Theta^*}\theta\,dF(\theta)}
+             {\displaystyle\int_{\Theta^*}dF(\theta)},
+ \qquad \Pr(\theta\in\Theta^*)>0.
+\end{align*}
+\begin{enumerate}
+\item \textbf{Participation.} Workers compare the wage with their own reservation values. With increasing $r$, an interior cut-off $\hat\theta$ solves $r(\hat\theta)=w$. All types up to that cut-off accept.
+\item \textbf{Competition.} Given the participants, average their \emph{productivities}, not their reservation values. If the bottom six of ten equally weighted workers accept, use $(\theta_1+\cdots+\theta_6)/6$, not the mean of ten. A worker producing less than $w$ can be hired: the firm must break even on the pool, not on every individual.
+\end{enumerate}
+
+The argument is circular in a useful way. A wage determines a set of workers, which determines the wage firms can afford. A \emph{fixed point} is a wage returned unchanged by this calculation.
+
+\Needspace{17\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[x=.64cm,y=.64cm,every node/.style={font=\small}]
+\foreach \off/\lab in {0/A,7/B,14/C}{
+ \begin{scope}[shift={(\off,0)}]
+ \draw[->] (0,0)--(6,0) node[below] {$w$};
+ \draw[->] (0,0)--(0,6) node[above] {$m(w)$};
+ \draw[thin,gray] (0,0)--(5.75,5.75);
+ \node at (3,6.15) {\textbf{\lab}};
+ \end{scope}}
+\draw[very thick] (1,2)--(5,3.5)--(5.8,3.5);
+\draw[densely dashed] (1,0) node[below] {$r_{-}$} -- (1,2)--(0,2) node[left] {$\underline\theta$};
+\draw[densely dashed] (2.6,2.6)--(2.6,0) node[below] {$w^*$};
+\draw[densely dashed] (5,3.5)--(5,0) node[below] {$r_{+}$};
+\fill (2.6,2.6) circle (2pt);
+\begin{scope}[shift={(7,0)}]
+\draw[very thick] (1,1)--(5,3)--(5.8,3);
+\draw[densely dashed] (1,0) node[below] {$r_{-}$} -- (1,1);
+\draw[densely dashed] (5,3)--(5,0) node[below] {$r_{+}$};
+\draw[fill=white] (1,1) circle (2pt);
+\end{scope}
+\begin{scope}[shift={(14,0)}]
+\draw[very thick] (.5,1.25)--(2.5,1.75)--(3.5,3.5)--(4,4.3)--(5,4.5)--(5.8,4.5);
+\foreach \v/\lab in {1.5/1,3.5/2,4.375/3}{
+ \fill (\v,\v) circle (2pt);\draw[densely dashed] (\v,\v)--(\v,0) node[below] {$w_{\lab}$};}
+\end{scope}
+\end{tikzpicture}
+\par\small\raggedright Reconstructed fixed-point diagrams, schematic. The thin diagonal is $m=w$; the heavy curve is the average productivity of those accepting. Write $r_-=r(\underline\theta)$ and $r_+=r(\overline\theta)$. A: partial employment. B: the lower endpoint has zero mass. C: three fixed points.
+\end{minipage}
+
+\Needspace{6\baselineskip}
+\paragraph{Building the curve.}
+For $w<r_-$ nobody accepts. Total output is zero, but a conditional mean for an empty pool is undefined. With a continuous distribution and increasing, continuous $r$, as $w$ rises just above $r_-$ the mean approaches $\underline\theta$. Raising the wage attracts successively more productive types, so the curve rises. At $r_+$ everyone accepts and the curve becomes horizontal at $\mathbb E[\theta]$, \emph{not} $\overline\theta$. Above the diagonal a firm earns positive expected profit per hire, inviting higher bids. Below it, offers lose money.
+
+\begin{itemize}
+\item \textbf{A. Partial unravelling.} Suppose $r(\theta)<\theta$ for every type: perhaps machinery makes everyone more productive in a firm. The curve starts above the diagonal. In A it crosses before everyone has entered. The best workers stay self-employed because the common wage fails to cover their high outside options. The welfare loss is the forgone surplus $\int_{\{\theta:r(\theta)>w^*\}}(\theta-r(\theta))\,dF(\theta)$. If instead $\mathbb E[\theta]\geq r_+$, the full-employment wage is itself a fixed point.
+\item \textbf{B. Complete unravelling is possible.} Change just the lower-end condition to $r(\underline\theta)=\underline\theta$, keeping $r(\theta)<\theta$ on $(\underline\theta,\overline\theta]$. The endpoint is immaterial to first-best output for an atomless distribution. But the mean can now lie below the diagonal at \emph{every} wage attracting positive mass. The lowest type alone has probability zero. There is no positive-employment equilibrium, although almost everyone should work in a firm. Equality at the endpoint permits this shape; it does not force it.
+\item \textbf{C. Multiple fixed points.} Monotonicity does not fix the slope. Under the two consistency conditions, three intersections can qualify. The highest wage Pareto-dominates the others: firms break even in each, existing employees get a rise, new employees weakly gain and those staying outside are unaffected. Even the highest intersection drawn leaves some workers outside. This ranking suggests a coordination argument, not a proof that repeated adjustment selects it.
+\end{itemize}
+
+\textbf{Equilibrium-concept qualification.} The multiple intersections use the price-taking fixed-point definition. A stronger strategic test would ask whether an employer can post \emph{any} higher wage and profit from the newly selected pool. Such a test can rule out a lower intersection if $m(w)>w$ at some higher offer. The two definitions should not be interchanged.
+
+\Needspace{6\baselineskip}
+\subsubsection{Uniform productivity: how much of the market survives?}
+
+\noindent\textbf{Question.} Example: take $r(\theta)=\alpha\theta$. Imagine $\theta$ uniformly distributed between 0 and 2, and $\alpha<1$. What is the competitive equilibrium? How does it depend on $\alpha$? Note: the original paper by Akerlof had $\alpha=2/3$.
+
+\noindent\textbf{Worked lecture answer.} Take the increasing-reservation case $0<\alpha<1$. All $\theta>0$ produce more in employment than outside. For $w>0$,
+\[
+ \alpha\theta\leq w\quad\Longleftrightarrow\quad\theta\leq w/\alpha,
+ \qquad t(w)=\min\{w/\alpha,2\},\qquad \Theta(w)=[0,t(w)].
+\]
+The population density is $1/2$, so the fraction accepting is $t(w)/2$. Conditional on acceptance the distribution is uniform on $[0,t(w)]$. Just as the mean of a uniform draw on $[0,5]$ is $2.5$, here the mean is half the cut-off:
+\[
+ m(w)=\frac{\int_0^{t(w)}\theta\,(1/2)\,d\theta}{\int_0^{t(w)}(1/2)\,d\theta}
+     =\frac{t(w)^2/4}{t(w)/2}=\frac{t(w)}{2}.
+\]
+The restriction $t(w)\leq2$ matters. Profit \emph{per hire} has two branches:
+\[
+ m(w)-w=
+ \begin{cases}
+ \dfrac{w}{2\alpha}-w=w\dfrac{1-2\alpha}{2\alpha},&0<w<2\alpha,\\[4pt]
+ 1-w,& w\geq 2\alpha.
+ \end{cases}
+\]
+The numerator is $1-2\alpha$, not $2\alpha-1$: revenue is productivity and the wage is a cost.
+
+\begin{itemize}
+\item If $1/2<\alpha<1$, every partial-pool offer loses money. Attracting everyone requires $w\geq2\alpha>1$, also a loss. Thus there is no positive-volume fixed point. At zero only type zero could accept, a set of measure zero. For Akerlof's $\alpha=2/3$, $m(w)=3w/4$ on the interior, leaving a loss of $w/4$ per hire. Cutting the wage loses better workers too. The value $2/3$ constructs a theoretical possibility; it is not an empirical estimate.
+\item If $0<\alpha<1/2$, all interior offers yield positive profit. Bidding continues after the last worker enters at $2\alpha<1$ until the common wage equals the unconditional mean $w^*=1$. Even $\theta=2$ accepts. All gains from employment accrue to workers in aggregate. The allocation is efficient despite hidden information.
+\end{itemize}
+
+\textbf{Boundary cases (derived).} At $\alpha=1/2$, $m(w)=w$ for every $0<w\leq1$ and the fraction employed equals $w$. All these wages break even; $w=1$ achieves full employment. At $w=0$ there is no positive mass, so do not cancel $w$ and treat zero as an ordinary conditional-mean solution. If the stated bound $\alpha<1$ is read literally, $\alpha=0$ makes all outside options zero and $\alpha<0$ violates increasing reservations. With non-negative offers and $\alpha\leq0$ everyone accepts $w=1$, the competitive wage; dividing by $\alpha$ would be invalid or reverse the inequality.
+
+\Needspace{6\baselineskip}
+\subsection{Rothschild--Stiglitz insurance: trading wealth across states}
+
+The numerical insurance example fixed the amount of cover and varied the premium. Now allow firms to offer different combinations of premium and compensation. A contract changes the customer's wealth in each possible state. The insurer must cover its expected cost for the customers who actually choose that combination.
+
+\Needspace{6\baselineskip}
+\subsubsection{Preferences in state space}
+
+Let $W$ be wealth before any loss, $0<d<W$ the damage, and $0<p<1$ the probability of damage. Write $W_1$ for wealth if there is no loss and $W_2$ for wealth if the loss occurs. These are contingent goods: choose the pair before learning which component will be consumed. Assume the same twice differentiable utility $U$ in each state, with $U'>0$ and $U''<0$. The probabilities are fixed. Expected utility is
+\[
+ V_p(W_1,W_2)=(1-p)U(W_1)+pU(W_2).
+\]
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.68\linewidth]{figures/eec68a454e66164792564c226017f1c089f5e35c886c6f537d4d3168c135a120.png}
+\par\small\raggedright State-contingent wealth. Holding $W_1=W_a$ fixed, a rise in bad-state wealth from $W_b$ to $W_c$ raises expected utility from $EU_1$ to $EU_2$.
+\end{minipage}
+
+An indifference curve collects all pairs with the same $V_p$. Just as a consumer can give up some apples in return for more pears, a policyholder can surrender wealth in the good state in exchange for compensation in the bad state. Moving north-east raises utility. Moving north-west may or may not: it depends on the exchange rate.
+
+\Needspace{18\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.46\linewidth]{figures/e315b56511078b02c6bd14192d72ae71a884bb133ab1faeb40952f008dee5aeb.png}\hfill
+\includegraphics[width=.46\linewidth]{figures/5a084aead1d1ab61bfbb2ba678681282183461328a22acbaf16b9bdd14dacde3.png}
+\par\small\raggedright Tangents in state space. The left-hand dotted line indicates the local slope at $(W_1,W_2)$; the right-hand diagram compares the steep tangent at $f$ with the flatter one at $e$.
+\end{minipage}
+
+\Needspace{6\baselineskip}
+\noindent\textbf{Question.} Slope of $EU_2$ is what? $\mathrm{MRS}=dW_2/dW_1$. What does it measure? How much do you have to transfer from the good to the bad state to keep expected utility constant?
+
+\noindent\textbf{Worked lecture answer.} Take the total differential along an indifference curve:
+\begin{align*}
+ dV_p&=(1-p)U'(W_1)\,dW_1+pU'(W_2)\,dW_2=0,\\
+ \left.\frac{dW_2}{dW_1}\right|_{V_p}
+ &=-\frac{(1-p)U'(W_1)}{pU'(W_2)}.
+\end{align*}
+The signed slope is negative. Its absolute value, often itself called the marginal rate of substitution (MRS), is the extra bad-state wealth needed to compensate for one marginal unit of good-state wealth given up. Weight each marginal utility by the probability that the state occurs.
+\begin{itemize}
+\item At $f=(W_c,W_d)$, good-state wealth is scarce and bad-state wealth abundant. $U'(W_1)$ is high and $U'(W_2)$ low. The consumer demands a large increase in $W_2$ to give up a little $W_1$.
+\item At $e=(W_a,W_b)$ the reverse holds. A little extra bad-state wealth suffices. Moving down the indifference curve, the numerator falls and the denominator rises. The slope becomes less negative, which explains the convex shape. It is \emph{marginal} utility that falls as wealth rises.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Premium, gross indemnity and net return}
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.46\linewidth]{figures/ff601ca2e84d6415c2c800ceee4969c3dc1fa4ad3e08b9ac97be59d0fded19f4.png}\hfill
+\includegraphics[width=.46\linewidth]{figures/ac63de98ec13d0178d0ffd7853eb32552e761d0517a30901f0a51ffc0affa66c.png}
+\par\small\raggedright At the endowment $a=(W,W-d)$ the consumer has no insurance. On the right, buying coverage at fair odds moves the consumer up and left along the line through $a$.
+\end{minipage}
+
+The endowment delivers $EU_{\rm without}=(1-p)U(W)+pU(W-d)$. A voluntary contract must offer at least this much expected utility. The consumer can always decline; that does not mean a policy must raise wealth in each state separately.
+
+\begin{itemize}
+\item Let $\alpha_1$ be the \emph{total} premium, not the rate per pound insured. Let $I$ denote the gross indemnity payable after a loss. The bad-state \emph{net} return is $\alpha_2=I-\alpha_1$. If the premium is 2,000 and the payout 5,000, the net return is 3,000. Do not subtract the premium twice.
+\item With insurance,
+\begin{align*}
+ W_1&=W-\alpha_1,\qquad W_2=W-d-\alpha_1+I=W-d+\alpha_2,\\
+ EU_{\rm with}&=(1-p)U(W-\alpha_1)+pU(W-d+\alpha_2).
+\end{align*}
+Thus $W_1-W_2=d-I$. Partial cover ($0<I<d$) leaves the good state better off. Full cover ($I=d$) eliminates the gap. Overinsurance ($I>d$), if permitted, reverses it.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\paragraph{The insurer's side.}
+The insurer receives $\alpha_1$ if no accident occurs and pays out $\alpha_2$ net if one does. Risk neutrality and free entry with observable $p$ imply
+\begin{align*}
+ \pi_p&=(1-p)\alpha_1-p\alpha_2=\alpha_1-pI=0,\\
+ \alpha_1&=pI,\qquad \alpha_2=(1-p)I,\qquad
+ \frac{\alpha_2}{\alpha_1}=\frac{1-p}{p}\quad(I>0).
+\end{align*}
+At a $5\%$ risk the premium is five pence per pound covered, so \pounds1 million of insurance costs \pounds50,000. The \emph{odds ratio} is instead $0.95/0.05=19$: one pound of good-state wealth buys nineteen pounds of \emph{net} bad-state wealth. The premium rate and this trade-off are not the same number.
+
+Substituting $\alpha_1=W-W_1$ and $\alpha_2=W_2-(W-d)$ gives two useful versions of the \textbf{fair odds line}:
+\[
+ W_2=W-d+\frac{1-p}{p}(W-W_1)
+ \quad\Longleftrightarrow\quad (1-p)W_1+pW_2=W-pd.
+\]
+The slope is $-(1-p)/p$. Higher risk makes it flatter. All contracts on it preserve the customer's expected wealth. At given $W_1$ a point below it means a smaller payout and positive expected profit; a point above it means a loss. Always use the line for the risk of the \emph{actual purchasers}.
+
+\Needspace{6\baselineskip}
+\subsubsection{Why a known risk gets full insurance}
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.57\linewidth]{figures/d53e9e861d5c4e86c862040757d128ed3c928403d1dd7fb8f8f0fc8c9d0ec8d8.png}
+\par\small\raggedright The fair line is tangent to the higher indifference curve at $b=(W^*,W^*)$ on the $45^\circ$ line. The move from $a$ to $b$ raises expected utility without raising expected wealth.
+\end{minipage}
+
+\Needspace{6\baselineskip}
+\noindent\textbf{Question.} What do we know? With fair insurance, how are the contract, the MRS and income in the two states related?
+
+\noindent\textbf{Worked lecture answer.} With fair prices the consumer solves
+\[
+ \max_{\substack{I\geq 0\\ W-pI\geq 0}}
+  \big\{(1-p)U(W-pI)+pU(W-d+(1-p)I)\big\}.
+\]
+At an interior optimum, differentiation gives
+\[
+ p(1-p)\big[U'(W_2)-U'(W_1)\big]=0
+ \quad\Longrightarrow\quad U'(W_1)=U'(W_2).
+\]
+Strict concavity implies $W_1=W_2$. Equivalently, the signed MRS equals $-(1-p)/p$, the slope of the fair line. Therefore
+\[
+ W-\alpha_1=W-d+\alpha_2,\qquad
+ d=\alpha_1+\alpha_2=I,\qquad W^*=W-pd.
+\]
+The same conclusion follows even if $I$ is capped at $d$: every fair contract has mean wealth $W-pd$ and full cover delivers that mean for certain. A strictly risk-averse person prefers it to any non-constant allocation with the same mean. This is the \emph{mean}, not the lower certainty equivalent of going uninsured. A risk-neutral customer is indifferent on the fair line. If insurance is priced above fair odds, full cover no longer follows from this argument.
+
+\Needspace{6\baselineskip}
+\subsection{Two privately known risks: can competition sustain insurance?}
+
+\noindent\textbf{Question.} Consider high and low risk ($p_h>p_l$). The only difference is the risk they face of the bad event. Given that there are 2 types of people in the market, will insurance be sold?
+
+\noindent\textbf{Worked lecture answer.} With observable risks, both types buy full cover at their own fair premiums. With hidden risks no voluntary pooling equilibrium survives unrestricted contract entry. There is just one candidate for separation: full cover for high risks and partial cover for low risks. Whether it survives depends on the fraction of high risks. The proof requires checking deviations by both consumers and firms.
+
+\Needspace{6\baselineskip}
+\subsubsection{What constitutes a competitive equilibrium?}
+
+Let $0<p_l<p_h<1$ and keep $W,d,U$ the same for both groups. Here $h$ means \emph{higher expected claims}, whereas a high labour type produced more output. Consumers know their probabilities; firms know the distribution but not a customer's type. A customer chooses one contract from those offered or remains at $a$. Firms may offer a new contract while existing offers remain available.
+
+\begin{itemize}
+\item Consumers choose the best available option, including no insurance. In a \emph{pooling equilibrium} both groups buy the same policy. In a \emph{separating equilibrium} they voluntarily choose different policies. Two types require at most two distinct chosen policies in this comparison. Labelling policies ``low risk'' and ``high risk'' does not enforce separation.
+\item No active contract may make a loss in expectation on its clientele. Competition rules out excess profits on active contracts. Crucially, no \emph{new} policy can attract a set of customers on whom it earns strictly positive expected profit. Checking break-even at the proposed contracts is necessary but not sufficient.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Single crossing and the three break-even lines}
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.47\linewidth]{figures/62cde67b9eadd50703fbe6ef5046af8d5ae9f9dac799a54768a4ead72553ccba.png}\hfill
+\includegraphics[width=.47\linewidth]{figures/237c4e1d5dfbd64d99c23e53fdd7ecbb7e97ebabfd8967633e22101803e9db1e.png}
+\par\small\raggedright Left: the high-risk tangent at $C$ is flatter (number 1); the low-risk tangent is steeper (number 2). Right: all three fair lines pass through $a$. The pooled line lies between the two type-specific lines.
+\end{minipage}
+
+For $i\in\{h,l\}$ write $V_i=V_{p_i}$. At the \emph{same} contract $(\alpha_1,\alpha_2)$,
+\begin{align*}
+ V_h&=(1-p_h)U(W-\alpha_1)+p_hU(W-d+\alpha_2),\\
+ V_l&=(1-p_l)U(W-\alpha_1)+p_lU(W-d+\alpha_2),\\
+ |\mathrm{MRS}_i|&=\frac{1-p_i}{p_i}\,
+       \frac{U'(W-\alpha_1)}{U'(W-d+\alpha_2)}.
+\end{align*}
+Both consumers receive the same pair of state incomes, not necessarily the same income \emph{in both states}. The marginal utility ratio is therefore common across types. The bad-state term uses $\alpha_2$, not $\alpha_1$. Since $(1-p)/p=1/p-1$ decreases for every $p>0$,
+\[
+ \frac{|\mathrm{MRS}_h|}{|\mathrm{MRS}_l|}
+ =\frac{(1-p_h)p_l}{p_h(1-p_l)}<1.
+\]
+No assumption that $p_h$ is small is needed. A high-risk person values additional bad-state wealth relatively more. For the same premium increase, they require less extra compensation than a low risk. The ordering holds at every common bundle, so two such indifference curves can cross only once. Equivalently, in coordinates $(U(W_1),U(W_2))$ they are straight lines of different slopes. This is the \textbf{single-crossing property}.
+
+Let $\lambda\in(0,1)$ be the share of \emph{high} risks. A policy attracting the whole population faces
+\[
+ p^*=\lambda p_h+(1-\lambda)p_l,\qquad
+ \pi_{p^*}=(1-p^*)\alpha_1-p^*\alpha_2=\alpha_1-p^*I.
+\]
+A pool must break even at $p^*$; separate policies must each break even at the risk of their own purchasers. For the earlier probabilities and equal shares, $p_l=0.1$, $p^*=0.4$, $p_h=0.7$. The three slopes are respectively $-9$, $-1.5$ and $-3/7$. As $\lambda$ rises the pooled line flattens towards the high-risk line. Neither individual line moves.
+
+\Needspace{6\baselineskip}
+\subsubsection{Why a rival can break any pool}
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.61\linewidth]{figures/155a4c421eac2d56e7815034b0f471bb54dca1bfc87d72e383fe735fd38daab7.png}
+\par\small\raggedright A pooled contract $c$ and a competing offer $b$. Compare $b$ with the two indifference curves through $c$ and with the steep low-risk fair line through $a$. The profitable region is the gap between these constraints.
+\end{minipage}
+
+\begin{enumerate}
+\item Suppose $c$ offers positive insurance $I_c$ to both types. If either type would reject it, it is already not a pool. Otherwise competition requires $\alpha_{1c}=p^*I_c$. On the low risks alone this price earns $(p^*-p_l)I_c>0$. On high risks alone it loses $(p_h-p^*)I_c>0$ per policy.
+\item Offer a little \emph{less} insurance for a \emph{lower} premium. In the diagram move south-east from $c$: raise $W_1$ by $\varepsilon>0$ and reduce $W_2$ by $k\varepsilon$, choosing
+\[
+ |\mathrm{MRS}_h(c)|<k<|\mathrm{MRS}_l(c)|.
+\]
+For a sufficiently small move, the change in type $i$'s utility has the sign of
+\[
+ (1-p_i)U'(W_{1c})-kp_iU'(W_{2c})
+   =p_iU'(W_{2c})\big(|\mathrm{MRS}_i(c)|-k\big).
+\]
+Thus the low risks strictly prefer $b$ while the high risks stay at $c$. The gain for low risks is a move to a higher indifference curve, \emph{not} an increase in both coordinates.
+\item Choose $b$ close enough to $c$ that it remains below the low-risk fair line. The initial profit margin on those customers was strictly positive, so this is possible. The entrant makes money by attracting only low risks (\emph{cream skimming}). The original insurer is left with the expensive risks and loses money.
+\end{enumerate}
+The argument uses no special choice of $c$. Every positive pooling contract admits such a deviation. Nor does universal refusal of insurance solve the problem: a small policy priced just above the high-risk fair rate can still benefit strictly risk-averse high risks and earns a positive margin on either type. Prohibiting rival offers or compelling participation would change the game.
+
+\Needspace{6\baselineskip}
+\subsubsection{Constructing the only separating candidate}
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.79\linewidth]{figures/7ea17142ddd254ddde2569a5a203158a284847d66f69b6f581bf94ad4de639e7.png}
+\par\small\raggedright Full-information contracts $\alpha_h$ and $\beta$ lie on the diagonal. The high-risk indifference curve through $\alpha_h$ meets the low-risk fair line at $\alpha_l$. The solid pooled line shown permits a further offer $\gamma$. The Greek letters here label \emph{points}, not individual premium or payout components.
+\end{minipage}
+
+For a pair of contracts $x_h,x_l$, voluntary participation requires $V_i(x_i)\geq V_i(a)$. \emph{Incentive compatibility} means that neither type would improve by imitating the other:
+\[
+ V_h(x_h)\geq V_h(x_l),\qquad V_l(x_l)\geq V_l(x_h).
+\]
+In state-wealth coordinates define a fair contract for risk $p$ and gross indemnity $I$ by
+\[
+ X_p(I)=\big(W-pI,\ W-d+(1-p)I\big).
+\]
+\begin{enumerate}
+\item \textbf{Test the first best.} Under full information, $\alpha_h=X_{p_h}(d)$ and $\beta=X_{p_l}(d)$. Both give full cover, but $W-p_ld>W-p_hd$. High risks therefore prefer $\beta$ too. Each high-risk buyer there costs the insurer $(p_h-p_l)d$ more than the premium. The pair violates high-risk incentive compatibility.
+\item \textbf{Keep the high risks fully insured.} A contract that breaks even on high risks cannot give them more utility than $\alpha_h$. If they received strictly less, an entrant could improve their position with full insurance at a premium just above $p_hd$. That would make money even if low risks joined. Thus the high risks must get $\alpha_h$.
+\item \textbf{Find the most cover low risks can receive without attracting high risks.} On their own fair line the low risks would like to move all the way to $\beta$. Stop instead at $\alpha_l=X_{p_l}(I_l)$, where
+\begin{align*}
+ V_h(\alpha_l)&=V_h(\alpha_h),\\
+ (1-p_h)U(W-p_l I_l)+p_hU(W-d+(1-p_l)I_l)&=U(W-p_hd),\qquad 0<I_l<d.
+\end{align*}
+At $I=0$, high risks prefer their own full cover. At $I=d$, they prefer the low-risk offer. Along the low-risk line up to full cover their utility rises strictly: $p_h(1-p_l)>(1-p_h)p_l$ and $U'(W_2)\geq U'(W_1)$. Hence there is exactly one crossing. The high risks are indifferent there; the separating allocation assigns them to $\alpha_h$.
+\item \textbf{Check both sides of the crossing.} Between $\alpha_l$ and $\beta$, high risks would imitate. South-east of $\alpha_l$ on the low-risk line there is less cover. Low risks might still buy it if nothing better were available, but a rival could offer a little more cover and retain a small profit while keeping high risks away. At $\alpha_l$, single crossing makes low risks strictly prefer $\alpha_l$ to $\alpha_h$: they value the extra good-state wealth more, relative to the bad-state wealth surrendered. They also gain over no cover.
+\end{enumerate}
+Separation distorts the \emph{quantity} of insurance, not the actuarial rate for the low-risk group. It leaves them \emph{partly} uninsured even though they would prefer full cover at that same rate. The sacrifice prevents imitation. No population share has entered the construction yet.
+
+\Needspace{6\baselineskip}
+\subsubsection{The population share and possible non-existence}
+
+The pair $(\alpha_h,\alpha_l)$ passes the individual choice tests. A rival need not respect the proposed separation. For a new contract $x=(W_1,W_2)$ attracting \emph{both} types, the profit test is
+\[
+ \pi_{p^*}(x)=W-p^*d-\big[(1-p^*)W_1+p^*W_2\big]>0.
+\]
+Look for a point below the average fair line that also gives $V_l(x)>V_l(\alpha_l)$ and $V_h(x)>V_h(\alpha_h)$. The region containing $\gamma$ in the diagram satisfies all three inequalities. The existence of even one such offer is enough.
+
+\begin{itemize}
+\item \textbf{Few high risks (small $\lambda$).} The average line is close to the steep low-risk line. A rival can offer extra coverage on attractive terms and profit even after high risks join. This \emph{pooling deviation} defeats separation. It cannot itself be a pooling equilibrium because a further rival could skim the low risks.
+\item \textbf{Many high risks (large $\lambda$).} The average line flattens towards the high-risk line. A common contract attractive enough to both types can become too expensive. When the profitable common-deviation region is empty, the separating candidate survives. At a boundary, an offer that merely breaks even is not a strictly profitable deviation.
+\end{itemize}
+
+\textbf{Scope of the result.} The diagram with $\gamma$ shows the case of \emph{no separating equilibrium}, not a universal result. With enough low risks there is no pure competitive equilibrium of either form under these rules. This differs from the labour example with zero trade. Non-existence means that proposed allocations can be upset by entry, not that no insurance is itself a stable allocation. The proof considers fixed incumbent offers, not an alternative game in which incumbents first withdraw loss-making policies.
+
+\Needspace{6\baselineskip}
+\paragraph{Numerical check using the two original risk groups (independent derivation).}
+Use $U(y)=\sqrt y$, $W=50{,}000$, $d=20{,}000$, $p_l=0.1$, $p_h=0.7$. High risks get $36{,}000$ in each state. To find the low-risk policy solve
+\[
+ 0.3\sqrt{50{,}000-0.1I_l}+0.7\sqrt{30{,}000+0.9I_l}=\sqrt{36{,}000}.
+\]
+The unique root on $[0,20{,}000]$ is about $810.67$. The premium is only $81.07$, giving state wealth about $(49{,}918.93,30{,}729.60)$. Low-risk utility is about $218.613$, only slightly above the uninsured $218.567$; high-risk utility is $189.737$ at either assigned point.
+
+Now \emph{change the mix} to $\lambda=0.01$, holding both contracts fixed. Then $p^*=0.106$. An entrant offering full cover for $2{,}121$ faces an average claim of $2{,}120$ and earns $1$ per customer. Both types obtain $\sqrt{47{,}879}\simeq218.813$, strictly above their respective utilities. This is a concrete pooling deviation. At the original equal shares the very same offer would face claims averaging $8{,}000$ and lose money.
+
+\Needspace{6\baselineskip}
+\subsection{Risk classification, compulsory cover and competitive screening}
+
+\Needspace{6\baselineskip}
+\subsubsection{What changes when insurers get better information?}
+
+\begin{itemize}
+\item \textbf{Finer classification.} Age, sex, occupation, place of residence, body mass index and smoking status may correlate with expected healthcare use. More information can give a better estimate of expected claims. Data collection and verification are costly. Even among 50-year-olds of the same sex in the same part of London, privately known risks can differ. Pricing expected cost by group is distinct from observing and charging each person's maximum willingness to pay.
+\item \textbf{Statistical discrimination.} Predictive accuracy alone does not make classification permissible. Depending on the market and jurisdiction, the use of race, religion, sex or sexual orientation can be legally restricted. Correlated variables can reproduce the distinction: residential segregation in the US makes postcode a potential proxy for race. Equal treatment is an ethical issue even where a characteristic has predictive content.
+\item \textbf{Compulsory risk insurance.} A mandatory common policy can stop low risks leaving and preserve the cross-subsidy. Examples include health systems, cover attached to working conditions and compulsory third-party motor liability, as distinct from optional motor add-ons. Simply requiring everyone to buy \emph{some} policy need not prevent competing insurers selecting different risks. A common pool requires rules or financing arrangements that actually maintain it.
+\item \textbf{Public and private provision.} If lower risks opt out of a public scheme and take their contributions with them, those remaining cost more per head. Higher contributions can induce further exits. This is a reason to consider how private provision interacts with public services such as the NHS, quite apart from views about healthcare as a right. Purchasing additional private treatment while continuing to finance the public pool is not equivalent to leaving it.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\subsubsection{Competitive screening in the labour market}
+
+\emph{Screening} means that the uninformed party designs alternatives so that informed parties reveal their types by choosing. An insurer cannot ask customers to declare their true risk and expect an honest answer. Instead, it offers combinations of price and coverage that different risks rank differently. In \emph{signalling}, by contrast, the informed party acts to convey information, as in the warranty example.
+
+The labour-market version in Mas-Colell, Whinston and Green, \emph{Microeconomic Theory}, Chapter 13.D, has two worker types with different productivities and no reservation-wage decision. Firms compete over both wages and tasks. Tasks affect workers' utility but add nothing to output. This differs from the earlier labour model, where the only instrument was a common wage and the choice was whether to remain self-employed.
+
+\Needspace{6\baselineskip}
+\paragraph{How a useless task can separate workers (illustrative derivation).}
+Let $\theta_H>\theta_L$ denote high and low productivity. To see what additional preference assumption makes the menu work, suppose a worker of type $i$ values wage $w$ and task requirement $t\geq0$ at $w-c_i(t)$, with $c_i(0)=0$ and $0<c_H'(t)<c_L'(t)$. A firm earns $\theta_i-w$; the task does not improve productivity. Consider a low contract $(w_L,0)$ and a high contract $(w_H,t)$.
+\begin{align*}
+ H\text{ chooses high:}\quad & w_H-c_H(t)\geq w_L,\\
+ L\text{ chooses low:}\quad & w_L\geq w_H-c_L(t),\\
+ \text{so}\quad & c_H(t)\leq w_H-w_L\leq c_L(t).
+\end{align*}
+With separate break-even wages $w_i=\theta_i$, the smallest separating task, if attainable, satisfies $c_L(t)=\theta_H-\theta_L$. The low type is just deterred from imitating and the high type strictly prefers the higher wage despite the task. A smaller task permits imitation; a larger one wastes more effort than necessary. Without a cost difference there is no interval giving strict self-selection.
+
+This is a candidate menu, not an existence proof. As in insurance, a firm might profitably attract both groups. For example, if the high-productivity share is $q$, a task-free offer above $w_H-c_H(t)$ but below $q\theta_H+(1-q)\theta_L$ would do so whenever that interval is non-empty. The productive workers bear the task here; in insurance it was the low-cost customers who sacrificed coverage. Both sacrifices arise because a better contract would also attract the type it was not priced for.
+
+\textbf{Reading.} Chapter 17 and Mas-Colell, Whinston and Green, Chapter 13.B (adverse selection) and 13.D (competitive screening).
+\end{document}

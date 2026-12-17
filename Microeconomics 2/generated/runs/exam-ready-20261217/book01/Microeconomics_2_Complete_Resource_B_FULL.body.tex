@@ -1,0 +1,152 @@
+\section{Topic B: Algorithmic pricing and collusion (Lectures 5--6, 2 and 9 November)}
+
+\label{topic:B}
+
+\phantomsection\label{course:algorithms}\par
+\textbf{When does fast price adjustment sustain high prices?} Distinguish mechanical reactions to a rival, learned retaliation and coordination through a shared supplier. Similar price patterns can arise from very different incentives.
+
+
+\sourcecite{\detokenize{source/lectures/2026-11-02_05/Algorithmic Pricing.pdf}}{pp. 1--32; written examples and figures}
+
+\Needspace{8\baselineskip}\subsection{Data can change how firms compete}\label{W5-lecture-me2-w05-l-algorithm-intro}
+\begin{itemize}
+\item Data can alter product utility and the price a customer pays; it can also change the competitive interaction between firms. Large datasets plus sophisticated algorithms permit \textbf{autonomous algorithmic pricing}.
+  \begin{itemize}
+  \item Such tools can be bought off the shelf, operate with little human intervention and learn from experience. Availability does not mean all tools use the same model or have the same effects.
+  \end{itemize}
+\item \textbf{Prediction-machine view of AI:} estimate $y=f(X)$, where $X$ is a high-dimensional input vector and $f(\cdot)$ is a flexible function. This is pattern learning and prediction, not necessarily a human-like robot or conscious strategic intent.
+\item \textbf{Illustration: runaway repricing, not proof of learned collusion.} The supplied Amazon image for Peter A. Lawrence's \emph{The Making of a Fly: The Genetics of Animal Design} shows two new-copy offers at \$1,730,045.91 and \$2,198,177.95, with used copies from \$35.54 and a struck-out list price of \$70.00. Interacting pricing rules can produce implausible posted prices. These are offers, not evidence that a buyer paid them; the screenshot alone does not identify the algorithms or prove a collusive equilibrium.
+\end{itemize}
+\sourceinfo{Algorithmic Pricing pp. 3--5. Robot artwork is decorative and omitted; useful price/title facts from the embedded storefront are transcribed natively rather than reproducing a text screenshot. No unsupplied pricing-rule coefficients are inferred.}
+
+\Needspace{8\baselineskip}\subsection{Why collusion seemed hard for algorithms}\label{W5-lecture-me2-w05-l-off-path}
+\Needspace{48mm}
+\Needspace{5\baselineskip}\paragraph{Question (complete supplied prompt).}\mbox{}\par\label{W5-lecture-me2-w05-q-algorithm-beliefs} Why did economists initially dismiss concerns about AI and collusion? If the collusive equilibrium is sustained, threats are never going to be realised or explicitly communicated. How can algorithms form such ``off-equilibrium'' beliefs, especially in complex environments?
+\Needspace{5\baselineskip}\paragraph{Supplied slide answer.}\mbox{}\par
+\begin{itemize}
+\item Legal scholars raised concerns from the mid-2010s that competing AIs might discover that high prices are profitable. Economists initially focused more on scale/scope economies and asymmetric advantages from AI adoption.
+\item In the two-firm homogeneous Bertrand example, competition gives zero profit, collusion splits monopoly profit, and undercutting gives the entire monopoly profit once. A credible future punishment supports high prices only if firms value the future sufficiently.
+\item On the cooperative path, the punishment is never observed. A learner must somehow discover that deviating will induce an adverse response. This is an off-path learning problem, not just estimating current demand accurately.
+\item The unprotected-left-turn analogy illustrates implicit coordination: a driver must anticipate another driver's response without a direct instruction. The slide describes autonomous cars waiting or taking indirect routes. This is a conceptual analogy, not independent evidence about pricing software.
+\item \textbf{Exploration supplies experience off the cooperative path.} Reinforcement-learning algorithms experiment with actions and observe the resulting states and rewards. Such experiments can teach responses to departures from the usual path.
+\end{itemize}
+\sourceinfo{Algorithmic Pricing pp. 6--11. Article and traffic screenshots are replaced by their teaching principle and native bibliographic attribution; no OCR text is passed off as an additional question or result.}
+
+\Needspace{8\baselineskip}\subsection{Computational evidence: Calvano and coauthors}\label{W5-lecture-me2-w05-l-calvano}
+\begin{itemize}
+\item Calvano et al. (2020, \emph{American Economic Review}), \emph{Artificial Intelligence, Algorithmic Pricing, and Collusion}, place two Q-learning algorithms in a differentiated-product market for very many periods. Each sets prices to maximise discounted profits. The benchmark is \textbf{differentiated Bertrand}, which can have positive markups even without collusion; do not substitute the homogeneous-good zero-profit benchmark.
+\item \textbf{Q-learning:} a learner stores estimated discounted values for state--action pairs in a table $Q(s,a)$.
+  \begin{itemize}
+  \item An action $a$ is a price; the state $s$ summarises relevant past prices/outcomes. The table links these to estimated present values. Entries are initialised (the slide describes random numbers) and updated with experience.
+  \item The learners remember past observations and care about future rewards. They need not explicitly model the rival as a strategic player or be programmed with a cartel agreement.
+  \item Past success of reinforcement-learning methods in chess, Go and Atari motivates the approach, but it is not itself evidence of pricing collusion.
+  \end{itemize}
+\end{itemize}
+\Needspace{5\baselineskip}\paragraph{Supplementary clarification (independent, not in the supplied formulae).}\mbox{}\par A standard tabular update is
+\[
+Q_{t+1}(s_t,a_t)=(1-\alpha_t)Q_t(s_t,a_t)
++\alpha_t\left[r_t+\beta\max_{a'\in\mathcal A}Q_t(s_{t+1},a')\right],
+\]
+where $\alpha_t\in(0,1]$ is a learning rate, $r_t$ is current reward/profit and $\mathcal A$ the available action set. The target combines today's payoff and the best estimated continuation value. Exploration deliberately tries actions not currently judged best. In a multi-agent setting the environment changes as the rival learns, so single-agent convergence guarantees do not automatically apply. This is an explanatory standard update, not a claim to reproduce the unsupplied study's implementation or parameters.
+\par\noindent\par\noindent\begin{minipage}{\linewidth}
+\Needspace{62mm}
+\begin{center}\includegraphics[width=\linewidth]{figures/3d6e9977af396580a0d606a3546cfa5c9ebc3658192f04c6bb0a78304db3656b.png}\end{center}
+\textbf{Price and profit responses after a deviation.} The original experiment plot shows a one-period price cut: the deviating agent's immediate profit rises while its rival's falls. Prices and both profits then drop before gradually recovering towards the pre-shock high-price level. Nash and monopoly reference lines bracket the learned outcome. This resembles a trigger strategy with punishment and forgiveness, \emph{not} the lecture's permanent grim punishment. The response supports a mechanism, not proof that every pricing algorithm must learn collusion.
+\sourceinfo{Algorithmic Pricing p. 14; original embedded plot retained, with native caption/explanation.}
+\end{minipage}\par\par
+
+\par\noindent\par\noindent\begin{minipage}{\linewidth}
+\Needspace{65mm}
+\begin{center}\includegraphics[width=.8\linewidth]{figures/99a65680cb4059805b5213f2bf22540b1c192402d8cd76cd008ddf65fea0684e.png}\end{center}
+\textbf{Patience and learned profits.} The figure plots average profit gain $\Delta$ against the discount factor $\delta$ in one representative experiment. Profit gain generally rises at larger $\delta$, with a small nonmonotonic portion at low values. The experiment connects future valuation to supra-competitive outcomes; it does not establish universal monotonicity across algorithms or environments. Here the figure's $\delta$ plays the role called $\beta$ elsewhere in these notes.
+\sourceinfo{Algorithmic Pricing pp. 10--15. Plot values are not digitised into invented exact numerical observations. Page 16 is the title-page reference for the gasoline work discussed next.}
+\end{minipage}\par\par
+
+
+\Needspace{8\baselineskip}\subsection{Field evidence: German retail gasoline}\label{W5-lecture-me2-w05-l-gasoline}
+\begin{itemize}
+\item Assad et al. (2024, \emph{Journal of Political Economy}) study algorithmic-pricing adoption and competition in German gasoline retail. Gasoline was an early adopter; algorithmic tools reportedly became widely available in Germany in summer 2017.
+\item \textbf{Data advantage:} the supplied slides date a market-transparency initiative to 2014 and describe observing all stations' prices. Wholesale-price measures make constructing retail \textbf{margins} possible: compare retail revenue per unit with the relevant wholesale input price, with care over taxes and other costs.
+\item Adoption can be inferred from a \textbf{structural break}: a sharp change in a station's pricing behaviour, such as how often it changes prices. A break is an adoption proxy, not direct observation of source code.
+\end{itemize}
+\par\noindent\par\noindent\begin{minipage}{\linewidth}
+\Needspace{82mm}
+\begin{center}\includegraphics[width=.75\linewidth]{figures/a08ba6479ec01e161d8629e8f5cb9ecfaccd19ddff98a56e4eb3b3b0cd52ab0a.png}\end{center}
+\textbf{Structural-break illustration.} The vertical axis is the mean daily number of price changes; the horizontal axis runs from 2016w1 to 2019w1. The red series (Willer Station 131 in Kiel) jumps markedly around mid-2017, while the blue series (Tankstelle Lehmann in Aalen) has no comparable jump at that date. Many detected breaks cluster around the 2017 introduction. A change in pricing behaviour can identify a candidate adoption date; it does not alone establish a causal price effect.
+\sourceinfo{Algorithmic Pricing pp. 16--21. Original structural-break plot above its first dependent explanation.}
+\end{minipage}\par\par
+
+\Needspace{48mm}
+\Needspace{5\baselineskip}\paragraph{Question (supplied slide prompts).}\mbox{}\par\label{W5-lecture-me2-w05-q-adoption} Why retail gasoline? Why Germany? How do we account for potential endogeneity of adoption, and how can competition effects be disentangled from other effects such as better efficiency?
+\Needspace{5\baselineskip}\paragraph{Supplied slide answer.}\mbox{}\par
+\begin{itemize}
+\item The industry supplies many observed prices and useful wholesale-price data, and Germany has a plausible timing change in software availability. Adoption costs and station heterogeneity make adopters non-random: stations select into adoption.
+\item Use a brand-level adoption instrument in an instrumental-variables strategy. Compare monopoly with non-monopoly markets; in duopolies distinguish one adopting station from two. If gains were solely from a noncompetitive efficiency improvement, similar monopoly effects might be expected; larger joint-adoption effects are consistent with changed rivalry.
+\end{itemize}
+\Needspace{5\baselineskip}\paragraph{Supplementary identification caveat (independent).}\mbox{}\par A valid instrument must predict adoption (relevance) and affect the focal station's outcome only through the treatment channels allowed by the model (exclusion), with additional assumptions for causal interpretation. Brand-wide cost, demand or management shocks could violate that restriction. The slides give the proposed instrument, not enough detail to independently validate every identifying assumption. Cross-market comparisons are informative but do not mechanically eliminate every alternative explanation.
+\par\noindent\par\noindent\begin{minipage}{\linewidth}
+\Needspace{90mm}
+\begin{center}\includegraphics[width=.62\linewidth]{figures/7c2dad79aadbfc664a3725e690a5488d2a8838a9e5a9b9e450c6cc346fa9ed3a.png}\end{center}
+\textbf{Reported competitive effects.}
+\begin{itemize}
+\item Adoption has little effect on average monopoly prices, but raises non-monopoly prices and margins; the slides report a margin increase above 10\% for non-monopolists.
+\item In duopoly markets, margins rise by 40\% after \emph{both} stations adopt. This is a margin increase, not a 40\% price increase. The figure also separates one-adopter effects from joint adoption.
+\item Proposed mechanism: a price cut becomes more likely to be matched immediately, making unilateral cuts less profitable. Historical data train the algorithm; near-real-time competitor-price data support rapid monitoring and responses.
+\item \textbf{Strength and limit of the evidence:} strongly suggestive, not a complete proof of an algorithm-induced competition reduction. Establishing the counterfactual market without algorithms and knowing precisely what the algorithms do are central. Similar outcomes need not come from the identical Q-learning mechanism used in the simulations.
+\end{itemize}
+\sourceinfo{Algorithmic Pricing pp. 22--24. Original effects plot retained; percentages are the supplied estimates, not independently re-estimated without the underlying data.}
+\end{minipage}\par\par
+
+
+\Needspace{8\baselineskip}\subsection{Field evidence and allegations: rental housing}\label{W5-lecture-me2-w05-l-realpage}
+\begin{itemize}
+\item The slides describe journalistic investigations and lawsuits involving RealPage, a rental revenue-management software provider said to cover almost 10\% of US rental properties. Plaintiffs allege a conspiracy among downtown Seattle property owners to raise rents since 2016. These are supplied historical allegations, not findings of liability or a current legal-status update.
+\item \textbf{Hub-and-spoke mechanism:} a central software provider is the hub linking otherwise separate property-management companies (spokes). Shared recommendations/data can coordinate decisions across competitors. This differs from two independent learners discovering tacit punishment strategies without a common intermediary.
+\end{itemize}
+\par\noindent\par\noindent\begin{minipage}{\linewidth}
+\begin{center}
+\begin{tikzpicture}[every node/.style={draw,rounded corners,font=\small,align=center}]
+\node (h) at (0,0) {Common pricing\\provider (hub)};
+\node (a) at (-4,1.3) {Manager A};\node (b) at (4,1.3) {Manager B};
+\node (c) at (-4,-1.3) {Manager C};\node (d) at (4,-1.3) {Manager D};
+\draw[<->] (a)--(h);\draw[<->] (b)--(h);\draw[<->] (c)--(h);\draw[<->] (d)--(h);
+\end{tikzpicture}
+\end{center}
+\textbf{Native conceptual reconstruction.} Arrows represent information/recommendation links, not an independently verified agreement among these illustrative managers. The diagram reconstructs the hub-and-spoke structure without copying screenshot text as an image.
+\end{minipage}\par\par
+\par\noindent\par\noindent\begin{minipage}{\linewidth}
+\Needspace{85mm}
+\begin{center}\includegraphics[width=.65\linewidth]{figures/12133550361d11dc5e0b675ac02491a2e9fc185f9d8432579e55f4431b9820fe.png}\end{center}
+\textbf{Descriptive pattern.} Seattle adoption is high and adopters have higher average rents in the displayed comparison. Differences between adopters and non-adopters are not automatically treatment effects; property quality and location may differ.
+
+\end{minipage}\par\par
+\par\noindent\par\noindent\begin{minipage}{\linewidth}
+\Needspace{78mm}
+\begin{center}\includegraphics[width=.7\linewidth]{figures/d41e1cb0ea9e2a72eea8b7748b230a01f43fbd7d4a6fbbafb954881a847ed6f0.png}\end{center}
+\textbf{More detailed evidence.} Calder-Wang and Kim (2023) compare adopting buildings with comparable non-adopters. The supplied results show higher asking rents after adoption and lower occupancy. Effects are larger where a higher proportion of nearby buildings adopt. The plot is an event-time treatment-effect display (TE means treatment effects), not a cross-sectional bar chart. The combination of higher asking rents and lower occupancy is consistent with reduced competition, but a causal/mechanism conclusion still depends on identification and the relevant counterfactual.
+\sourceinfo{Algorithmic Pricing pp. 25--28. Original bar and treatment-effect plots retained. Hub-and-spoke figure is a native schematic of the source concept; the exact property/company list in the source graphic is not needed to understand the mechanism and is not reproduced as verified case evidence.}
+\end{minipage}\par\par
+
+
+\Needspace{8\baselineskip}\subsection{Policy: do not treat every algorithm as a cartel}\label{W5-lecture-me2-w05-l-algorithm-policy}
+\begin{itemize}
+\item Higher prices alone do not demonstrate an explicit or tacit agreement. An algorithm may alter costs, information, demand estimation, market structure or competitive responses. Separate a \textbf{pricing outcome}, a \textbf{mechanism that softens competition}, and a \textbf{legally actionable agreement}.
+\item Algorithms differ and evolve. Generative-AI tools increasingly assist programming; results can vary widely across model families and environments. Findings about one learner do not identify the effect of every deployed product.
+\item \textbf{Sandbox proposal:} test algorithms in a controlled environment, with specified competitors and data access, before or alongside deployment. This is a policy-testing idea, not a demonstrated complete solution; realistic counterfactuals and the gap between tests and live markets remain important.
+\item The supplied CMA report link is a reference for algorithmic-pricing policy. The final US-only litigation graphic emphasises the number and diversity of disputed cases, not a universal verdict.
+\end{itemize}
+\Needspace{5\baselineskip}\paragraph{Supplementary reading of the final diagram.}\mbox{}\par The litigation map separates \textbf{data sensitivity} (public, aggregated and lagged versus non-public, current and firm-level) from \textbf{reciprocity} (one-way reporting versus a give-to-get loop). Its lower-risk area contains public aggregated lagged information; its danger zone combines sensitive data with reciprocal exchange. It names RealPage, CoStar, Agri Stats, Cendyn, American Column and Amazon Project Nessie, with mixed labels such as alleged, proposed settlement, dismissed or reviewed. Those are diagram labels, not independently checked case outcomes. Trade surveys and vendor benchmarking occupy design-dependent intermediate positions.
+\Needspace{5\baselineskip}\paragraph{Recap.}\mbox{}\par Data can help firms learn to punish, react faster or coordinate through a common provider. The same transparency that aids comparison can weaken competition if it makes deviations easy to identify. Policy needs evidence about data flows, incentives and the counterfactual, not just the presence of AI.
+\sourceinfo{Algorithmic Pricing pp. 29--32. The detailed legal-case graphic is retained as an extracted audit asset; its useful axes and mechanisms are typeset natively here. Its legal-status labels are not current verified facts, and linked external material was not fetched.}
+
+\Needspace{8\baselineskip}\subsection{Study checklist}\label{W5-lecture-me2-w05-l-recap}
+\begin{itemize}
+\item Define strategies after every history, not just the intended path. Distinguish NE from SPNE and actions from complete strategies.
+\item Discount flows consistently; punishment starting next period gets an extra $\beta$. A known finite horizon is different from an infinite/uncertain one.
+\item Check the deviation incentive and credibility of punishment. For the supplied PD, $\beta_{\rm crit}=1/4$; for the symmetric repeated-Bertrand monopoly target, $\beta_{\rm crit}=1-1/N$.
+\item Apply the threshold with its assumptions. More firms reduce the cooperative share; asymmetry and capacity can change both deviation gains and punishment payoffs.
+\item Separate possibility from selection, and collusion among producers from social efficiency. Monitoring and coordination matter as well as patience.
+\item Distinguish unilateral merger effects, coordinated effects, cartel proof and damages estimation. An economic possibility is not a legal finding.
+\item For algorithmic pricing, distinguish runaway rules, independent learning with punishment, rapid matching, and a common-provider hub. Treat simulation, empirical estimates and legal allegations as different evidence types.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-11-02_05/Lecture 5.pdf}}{p. 34, recap}

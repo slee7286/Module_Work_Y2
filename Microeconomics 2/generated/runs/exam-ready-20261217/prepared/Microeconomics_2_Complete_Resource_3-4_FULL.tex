@@ -1,0 +1,301 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\usepackage{tikz,multirow}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{183B50}
+\definecolor{lagoon}{HTML}{087568}
+\usepackage[hidelinks,bookmarksopen=false,linktoc=all]{hyperref}
+\setlength{\parskip}{1.5pt plus .5pt minus .5pt}
+\raggedbottom
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Microeconomics 2}}
+\fancyhead[R]{\small\textcolor{lagoon}{\hyperlink{bookcontents}{Contents}}\quad /\quad Study notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{ink!76!black}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{ink!76!black}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{9mm}
+{\sffamily\bfseries\color{lagoon}BUSI50001\hfill 2026--27\par}
+\vspace{3mm}{\color{ink}\hrule height 1.1pt}
+\vspace*{19mm}
+{\fontsize{36}{40}\selectfont\bfseries\color{ink}Microeconomics 2\par}
+\vspace{3mm}{\Large Lectures, worked problems and past papers\par}
+\vspace{19mm}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ink!30] (0,0) -- (15.6,0);
+\draw[ink!30] (0,0) -- (0,4.2);
+\fill[lagoon!9] (0,3.9) -- (7.8,2) -- (0,0.1) -- cycle;
+\draw[ink, line width=1.3pt] (0,3.9) -- (15.6,.1);
+\draw[lagoon,line width=1.3pt] (0,.1) -- (15.6,3.9);
+\draw[ink!45,dashed] (0,2) -- (7.8,2) -- (7.8,0);
+\fill[ink] (7.8,2) circle(2.6pt);
+\end{tikzpicture}
+\def\thisbooktitle{Competition economics and market definition}
+\def\completebook{Microeconomics 2 Complete}
+\ifx\thisbooktitle\completebook
+\par\vspace{12mm}
+{\sffamily\color{ink}
+\textbf{\hyperlink{bookcontents}{Contents}}\hfill\textbf{\hyperref[course:revision]{Revision guide}}\par
+\vspace{4mm}{\color{ink!28}\hrule}\vspace{4mm}
+\textbf{Problem sets}\hfill{\bfseries\color{lagoon}
+\hyperref[course:ps1]{1}\qquad\hyperref[course:ps2]{2}\qquad\hyperref[course:ps3]{3}\qquad\hyperref[course:ps4]{4}\qquad\hyperref[course:ps5]{5}\qquad\hyperref[course:ps6]{6}}\par
+\vspace{4mm}{\color{ink!28}\hrule}\vspace{4mm}
+\textbf{Past papers}\hfill{\bfseries\color{lagoon}\hyperref[course:exam25]{January 2025}\qquad\hyperref[course:exam26]{January 2026}}\par}
+\vspace{8mm}\noindent{\small\color{ink}The problem sets include the supplied solutions. The past papers have independent worked answers, with the lecturer’s guidance labelled separately.}\par
+\else
+\par\vspace{12mm}{\large\bfseries\color{ink}\thisbooktitle\par}
+\fi
+\vfill
+{\color{lagoon}\hrule height 1pt}\vspace{3mm}
+{\small FULL VERSION: source citations and review information included\par}
+\end{titlepage}
+\pagenumbering{roman}
+\hypertarget{bookcontents}{}
+\tableofcontents
+\let\originalsection\section
+\renewcommand{\section}{\clearpage\originalsection}
+\clearpage
+\pagenumbering{arabic}
+\section{Lectures 3--4: Competition economics and market definition (19 and 26 October)}
+
+\label{lectures:3-4}
+
+\phantomsection\label{course:definition}\par
+\Needspace{8\baselineskip}\subsection{Competition economics: policy and relevant markets}\label{W3-lecture-micro2-w03-competition-policy}
+\begin{itemize}
+\item \textbf{Three policy pillars}:
+  \begin{itemize}
+  \item \textbf{Antitrust}: restrictive agreements/cartels and abuse of dominance. Article 101 addresses agreements, association decisions and concerted practices affecting trade between Member States whose object or effect restricts competition; Article 102 addresses abuse of a dominant position affecting such trade. Dominance/size alone is not the prohibited conduct. Hard-core cartel coordination of prices or market allocation is a central infringement; not every agreement between firms is automatically illegal.
+  \item \textbf{Merger control}: Regulation 139/2004 assesses concentrations that would significantly impede effective competition. Review is generally ex ante for transactions within applicable jurisdiction/notification rules: approve, prohibit, or approve with remedies such as divestitures. Cost efficiencies must be weighed against lost competitive pressure. Small/non-notified transactions are not automatically economically harmless.
+  \item \textbf{State aid}: Article 107 addresses aid through State resources favouring particular undertakings/production, distorting or threatening competition and affecting trade. Selective subsidies, restructuring support or tax advantages raise different issues from a generally applicable fiscal policy; compatibility rules and exceptions matter.
+  \end{itemize}
+\item \textbf{Applications}: merger analysis asks whether competing products such as Nike/Adidas shoes lose a constraint, unlike a simple example of unrelated cola/shoe businesses. Antitrust conduct investigations can be ex post and lengthy, e.g. exclusionary distribution/default contracts in search. Cartel fines are distinct from buyers' private damages: economists estimate the counterfactual prices without the cartel and resulting losses.
+\item \textbf{State-aid intuition}: the Apple/Ireland discussion distinguishes a general tax regime from a selective favourable arrangement. Recovery of an unlawful advantage is conceptually different from a punitive fine. Different national rates alone do not establish prohibited aid, nor is all transfer pricing automatically lawful. Bank restructuring and steel support offer other subsidy examples.
+\item \textbf{Market definition}: identify product and geographic competitive constraints so that market shares/concentration can be calculated and market power assessed. It is one step, not an end in itself and not necessarily the first. Direct evidence on effects (e.g. a merger's likely prices) can be more informative than a boundary alone.
+\item \textbf{Market power}: ability to sustain prices above a competitive benchmark (in the simple model, above MC). A share is conditional on the market denominator. A high share can support a dominance presumption in its legal/economic context, but is not a stand-alone proof of abuse; a low share in an artificially broad market can conceal power.
+\item \textbf{Substitutability}:
+  \begin{itemize}
+  \item \emph{Demand substitution}: customers switch to alternatives when relative prices change. Functional similarity (bananas, still water, writing instruments) is a starting point, not sufficient evidence of an effective constraint.
+  \item \emph{Supply substitution}: other producers can rapidly switch output using existing skills and assets, without substantial impediments. The slides discuss roughly six months to a year and glass, paper or metal producers; feasibility, cost, capacity and timing must be assessed, not presumed.
+  \item \emph{Geographic substitution}: transport, travel and delivery costs determine alternatives across locations; product and geography must be considered jointly.
+  \end{itemize}
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/Competition Economics - Market Definition.pdf}}{physical pp. 1--9}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture_transcript_1.txt}}{lines 1700--1848}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture_transcript_2.txt}}{lines 1466--1696}
+\sourceinfo{Legal descriptions are a teaching overview, not legal advice or a current-law update. The slides call Articles 101/102/107 provisions of the EC Treaty; these article numbers belong to the Treaty on the Functioning of the European Union. The spoken Apple figures differ (0.0005\% versus 0.005\%, zero versus one employee, and recovery totals); they are archived in source-errors.json rather than presented as reconciled empirical facts.}
+
+\Needspace{6\baselineskip}\subsubsection{Local markets and heatmaps}\label{W3-lecture-micro2-w03-geography}
+\begin{center}\par\noindent\begin{minipage}{0.88\linewidth}\centering
+\includegraphics[width=0.62\linewidth]{figures/26add0ffbb092f3910ee4513702965ced5866151b60d9ddf93755bcea6fd2245.png}\par
+\small Generic heatmap display: the supplied football-pitch illustration is not measured competition data. Analogous displays can visualise location-specific competitive conditions instead of a single sharp boundary.
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/Competition Economics - Market Definition.pdf}}{physical p. 10, embedded illustrative heatmap}
+\end{minipage}\par\end{center}
+\begin{itemize}
+\item High transport costs, e.g. cement, make suppliers' distance from each customer important. A 50--100 km radius in the spoken illustration is not a universal cement-market rule. Road/travel-time catchments can be more realistic than circles: a mountain or road network changes reachability.
+\item Compute sales shares in the area around a customer, or numbers/capacity shares of suppliers within reach. Conditions vary smoothly with location; a heatmap flags possible problem areas without treating every location as simply inside/outside one boundary. These are measures of local structure, not direct estimates of merger effects.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture_transcript_1.txt}}{lines 1850--1866}
+
+\Needspace{8\baselineskip}\subsection{SSNIP: the hypothetical-monopolist test}\label{W3-lecture-micro2-w03-ssnip}
+\begin{itemize}
+\item A \textbf{small but significant and non-transitory increase in price} (SSNIP) asks whether a hypothetical monopolist of a candidate set would profitably sustain a price rise, often illustrated by 5--10\%. It is a conceptual test of substitution, not proof that an actual merged firm will implement exactly that rise. The six-month, 10\% marker example is illustrative, not a universal legal duration/threshold.
+\item \textbf{Iterative algorithm}:
+  \begin{enumerate}
+  \item Start with the focal product/geographic area and an economically appropriate reference price; consider hypothetical common ownership of the candidate set.
+  \item Ask whether the specified sustained price rise would be profitable, accounting for lost sales, margins, diversion within the candidate set and feasible supply responses.
+  \item If customers divert enough to outside alternatives that it is unprofitable, add the relevant close substitutes and repeat for the expanded set.
+  \item Stop at a defensible smallest set passing the test. This identifies a relevant market for the question at hand; it does not make all omitted constraints literally zero.
+  \end{enumerate}
+\item \textbf{Examples}: bananas alone pass only if outside alternatives do not defeat the increase; otherwise add kiwis and retest. In the spoken marker example, two colours fail, then three fail, but four colours pass because black markers are not a sufficiently close substitute for the coloured uses. Colour labels differ across deliveries; the reasoning is about observed diversion, not inherent product classifications. The market share of the merging pair is then calculated relative to that candidate market, not all writing devices.
+\item \textbf{Supplementary critical-loss derivation}. With constant unit cost $m$, baseline price $p_0>m$, quantity $Q_0>0$, price rise $t>0$ and fractional quantity loss $\ell\in[0,1]$, put $L=(p_0-m)/p_0$. If costs and other prices are held fixed,
+\begin{align*}
+\pi_1-\pi_0&=p_0Q_0\{(L+t)(1-\ell)-L\},\\
+\pi_1>\pi_0&\ \Longleftrightarrow\ \ell<\frac{t}{L+t}.
+\end{align*}
+Critical loss is a profitability threshold, \emph{not an estimate of actual diversion}. Multi-product recapture, changing costs or constraints require a richer calculation. A local elasticity approximation $\ell\simeq\delta t$ is not exact for a finite SSNIP.
+\item A binary market boundary compresses continuous substitution patterns. The choice/order of added products and the precise hypothetical pricing experiment matter; multiple plausible boundaries can require robustness analysis rather than a mechanically unique answer.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/Competition Economics - Market Definition.pdf}}{physical pp. 11--13}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture_transcript_1.txt}}{lines 1868--1952}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture_transcript_2.txt}}{lines 1698--1808}
+
+\Needspace{6\baselineskip}\subsubsection{Cellophane fallacy: choose the correct benchmark}\label{W3-lecture-micro2-w03-cellophane}
+\begin{itemize}
+\item \textbf{DuPont, 1956}: cellophane alone gave the company about 75\% share; flexible packaging gave about 20\%. The Supreme Court accepted the broader definition, relying on substitution at prevailing prices. The teaching objection is that prevailing prices may already reflect market power.
+\item If a monopolist already chooses $p_M\in\arg\max_{p\in I_p}\pi(p)$, then $\pi((1+t)p_M)\leq\pi(p_M)$ for feasible $t>0$. A further increase can be unprofitable precisely \emph{because the monopoly price has already been reached}, not because the firm lacks power. High cross-substitution at that price may be substitution induced by an existing markup.
+\item For an existing-market-power question, use a defensible competitive/counterfactual benchmark rather than mechanically applying the SSNIP to a potentially inflated current price. Comparator markets with effective competition, costs and other evidence may help; estimating the benchmark is difficult and requires comparability.
+\item In merger analysis, prevailing pre-merger prices are often the useful reference for \emph{incremental} effects, but separate firms do not guarantee competitive prices: coordinated conduct, existing power or other distortions may matter. ``SSNIP is safe for every merger and invalid for every abuse case'' is too categorical.
+\item \textbf{Recap}: an inability to raise an already high price is not evidence that the original price was competitive. The right reference price depends on the economic question.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/Competition Economics - Market Definition.pdf}}{physical pp. 14--16}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture_transcript_1.txt}}{lines 1954--2028}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/lecture_transcript_2.txt}}{lines 1810--1928}
+
+\Needspace{8\baselineskip}\subsection{Supplement: natural experiments and switching evidence}\label{W3-lecture-micro2-w03-market-natural-experiments}
+A useful market definition depends on how buyers respond when the relative attractiveness of products changes. The examples below distinguish observed switching from hypothetical survey answers.
+\begin{itemize}
+\item Ask \emph{what variation identifies substitution}. An exogenous shock to product A's price or availability may reveal customers' switching to B or B's price response. A plant closure or exchange-rate/import shock can provide evidence only if it is not driven by unobserved conditions also affecting B. A rival's response can reflect strategic pricing and supply adjustment as well as consumer substitution; interpretation needs a market model.
+\item \textbf{M.4734, Ineos/Kerling}: is the UK a separate suspension-PVC market from continental Europe? Evidence considered includes an unexpected Barry-plant outage in 2004, associated Runcorn effects, and importers' response to the 2002/03 exchange-rate shock.
+  \begin{itemize}
+  \item Ineos production was affected for five months, operating around 50--60\% of capacity against about 90\% normally. More lost Ineos sales were captured by importers than by Kerling; Kerling's margins did not rise. This supports an important import constraint rather than an unconstrained UK duopoly.
+  \item An outage is extreme---closer to removal of supply than a small price rise. Switching when an option disappears does not directly measure switching after a 5\% SSNIP. Check duration, available capacity and whether the episode represents normal conditions. The slides identify the exchange-rate question but give no numerical estimate for it.
+  \end{itemize}
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/Competition Economics - Market Definition.pdf}}{physical pp. 17--21}
+
+\Needspace{8\baselineskip}\subsection{Supplement: surveys, revealed preferences and experiments}\label{W3-lecture-micro2-w03-market-surveys}
+\begin{itemize}
+\item \textbf{Stated preference}: what someone says they \emph{would} choose in a hypothetical situation. \textbf{Revealed preference}: what they actually chose under real conditions, including reliably recalled past behaviour. Real behaviour still needs identification before a causal elasticity can be inferred.
+\item Useful questions: ``What would you do if prices rose by 5\%?'', ``What is your next best alternative?'' and ``Which products did you choose in the past?'' The Lufthansa/SN Airholding case M.5335 is named as an application; the supplied slides do not give its survey results or an additional case conclusion.
+\item \textbf{Survey workflow}: define the questionnaire's objective, select a random sample of the relevant population, test/pilot it before rollout, then analyse results. Hypothetical responses may differ from actual behaviour; sample selection/non-response and question wording can bias findings. Random sampling addresses representativeness, not automatically the causal effect of a hypothetical price rise.
+\item \textbf{Experiment workflow}: specify the objective, sample the population, randomly assign control/treatment groups, administer the treatment and compare measured outcomes. Actual treatment can be more reliable than hypothetical intentions, but sampling and assignment are distinct, and compliance, spillovers and external validity still matter. Use surveys/experiments when existing prices, quantities and elasticity estimates are unavailable, rather than treating a fabricated dataset as observed evidence.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/Competition Economics - Market Definition.pdf}}{physical pp. 22--26}
+
+\Needspace{8\baselineskip}\subsection{Supplement: price levels and price correlation}\label{W3-lecture-micro2-w03-market-price-correlation}
+\begin{itemize}
+\item \textbf{Relative price matters}. Smoked salmon and caviar can both serve a canap\'e/salad function, yet the example prices are around \pounds3 per 100 g for salmon and hundreds of pounds for caviar. A small salmon-price rise may not induce caviar purchases. Functional substitutability alone does not establish an economically effective constraint at prevailing relative prices. The two-product thought experiment treats salmon as a separate market; it is not an empirical market definition for all foods.
+\item \textbf{Co-movement intuition}: close substitutes may have prices that move together as customer switching/arbitrage links their markets. Price correlation is quick and data-light, but high correlation can also come from common costs, common demand, seasonality or trends; low correlation can reflect product differentiation, different shocks or measurement. Neither high nor low correlation alone conclusively defines a market.
+\end{itemize}
+\begin{center}\par\noindent\begin{minipage}{0.82\linewidth}\centering
+\includegraphics[width=0.76\linewidth]{figures/675dd665d3424db96f1ccf7b52ad998575be5b9175559253a16d22dc4fe731f0.png}\par
+\small Demand-side switching can link price responses across products. Co-movement requires interpretation, not just a correlation threshold.
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/Competition Economics - Market Definition.pdf}}{physical p. 30, original diagrams only}
+\end{minipage}\par\end{center}
+\begin{itemize}
+\item \textbf{Nestl\'e--Perrier example}. Is the relevant set still water, all water or non-alcoholic drinks? The supplied table compares still-water brands A--C, sparkling-water brands D--F and soft drinks G--I. Water-brand correlations are high across still/sparkling categories; water--soft-drink correlations are much weaker or negative. This is suggestive evidence for water as a group, not a stand-alone causal market test.
+\end{itemize}
+\begin{center}\par\noindent\begin{minipage}{0.98\linewidth}\centering\small
+\begin{tabular}{c|rrrrrrrrr}
+ &A&B&C&D&E&F&G&H&I\\\hline
+A&1&&&&&&&&\\
+B&0.93&1&&&&&&&\\
+C&0.91&0.94&1&&&&&&\\
+D&0.91&0.85&0.86&1&&&&&\\
+E&0.94&0.97&0.95&0.92&1&&&&\\
+F&0.93&0.99&0.96&0.88&0.99&1&&&\\
+G&0.11&0.05&$-0.01$&0.33&$-0.02$&0.01&1&&\\
+H&$-0.57$&$-0.55$&0.25&0.16&0.24&0.27&0.17&1&\\
+I&$-0.77$&$-0.75$&$-0.81$&$-0.86$&$-0.86$&$-0.79$&0.33&$-0.11$&1
+\end{tabular}\par
+\small Price correlations; lower triangle reproduced as native text, upper triangle omitted by symmetry.
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/Competition Economics - Market Definition.pdf}}{physical p. 32, embedded Table 4.3}
+\end{minipage}\par\end{center}
+\begin{itemize}
+\item \textbf{Table consistency caution}. If all entries are correlations of the same observations, their matrix must be positive semidefinite. The A--C--H submatrix has determinant $-9497/20000<0$ using the printed values $\rho_{AC}=0.91$, $\rho_{AH}=-0.57$, $\rho_{CH}=0.25$. Thus the table cannot be a coherent same-sample correlation matrix as printed; a transcription/source error or pairwise-different samples would need investigation. The values above are preserved, not silently repaired, and cannot support a definitive market conclusion.
+\item \textbf{Econometric issues}: choose an economically meaningful benchmark; check stationarity and common shocks. A stationary time series has a time-invariant probabilistic structure (weak stationarity needs a constant finite mean and covariance depending on lag, not date). Trending/non-stationary levels can generate spurious correlations. First differences $\Delta p_{jt}=p_{jt}-p_{j,t-1}$ may remove some trends, but do not guarantee stationarity or eliminate all confounding.
+\item \textbf{Partial-correlation approach}: for route/product $j$ and dates $t=2,\ldots,T$, regress differenced fares on differenced common costs and seasonal dummies,
+\[
+\Delta p_{jt}=a_j+b_j'\Delta C_t+d_j'S_t+u_{jt},
+\]
+where $C_t$ is a vector of observed common costs and $S_t$ seasonal indicators. Correlate residuals $\widehat u_{jt}$ across products. This removes the specified linear common factors, not every common shock. Sufficient matched observations and non-zero residual variances are required.
+\item \textbf{M.6663, Ryanair III}: ask whether Dublin--Carcassonne and Dublin--Toulouse constrain one another. The analysis uses average monthly fares on routes from Dublin, Cork, Shannon, Knock and Belfast/Derry to potentially overlapping European destinations. A same-airport Aer Lingus/Ryanair benchmark has average correlation 0.79 (weighted correlation 0.66). The benchmark is case-specific, not a universal legal cutoff.
+\item Reported pairs above the simple 0.79 benchmark: Toulouse--Carcassonne; Bilbao--Santander; Barcelona--Reus; Barcelona--Girona; Alicante--Murcia; Rome Fiumicino--Ciampino; Milan Bergamo--Linate; Milan Bergamo--Malpensa; Vienna--Bratislava; and Venice--Treviso. These results support considering airport substitution, conditional on methodology, traveller purpose and access costs; correlations alone do not establish identical competitive constraints for every passenger.
+\item \textbf{Recap}: price evidence can guide a market definition quickly, but common factors and relative prices can mislead. Combine it with switching, qualitative evidence and a clear competitive benchmark.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/Competition Economics - Market Definition.pdf}}{physical pp. 27--35}
+
+\Needspace{8\baselineskip}\subsection{Supplement: hydrocortisone and the limits of shares}\label{W3-lecture-micro2-w03-hydrocortisone}
+\begin{center}\par\noindent\begin{minipage}{0.96\linewidth}\centering
+\includegraphics[width=0.95\linewidth]{figures/e414afdd17ad1309cd2f83990963d24014a845f01eabc649ce22780971c9dd1b.png}\par
+\small Hydrocortisone 10 mg, price per pack (\pounds), April 2008--April 2021: solid red Auden/Actavis; dashed red competitors. Marked events: October 2008 start of the labelled unfair-pricing period; October 2012 agreement; October 2015 first competitor entry; June 2016 agreement ends; July 2018 labelled unfair-pricing period ends.
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/Competition Economics - Market Definition.pdf}}{physical p. 36, first original chart}
+\end{minipage}\par\end{center}
+\begin{itemize}
+\item The chart shows a large rise in the incumbent's pack price, peaking above \pounds70 around 2016, then falling; competitors' dashed price declines faster after entry. Timing and comparative prices motivate questions about entry, constraints and excessive pricing. A plotted sequence alone does not separate entry effects from all other changes or establish a competitive price benchmark.
+\end{itemize}
+\begin{center}\par\noindent\begin{minipage}{0.96\linewidth}\centering
+\includegraphics[width=0.84\linewidth]{figures/105c42b58f5075aceac954784135f5ab1874c3d26012e445922b3d561475443b.png}\par
+\small Shares, June 2015--June 2018: Actavis (blue), Alissa Healthcare (red), Bristol Laboratories (green), Resolution Chemicals (yellow), AMCo (turquoise), Teva (purple), Genesis Pharmaceuticals (magenta); dashed reference at 50\%.
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/Competition Economics - Market Definition.pdf}}{physical p. 36, second original chart}
+\end{minipage}\par\end{center}
+\begin{itemize}
+\item Entry diversifies observed supply shares; Actavis's share crosses the plotted 50\% line and fluctuates. A share change does not by itself identify the extent of market power or a causal price effect. The supplied slide does not state the share denominator's exact measure, an estimated elasticity or a worked legal test; do not infer them from colours. Case-period labels describe the supplied figure, not a new finding from these notes.
+\item \textbf{Overall conclusion}: market definition draws on qualitative evidence, relative prices, correlation with appropriate common-factor and stationarity checks, natural events and switching, surveys and, where identified, demand elasticities. It is one part of assessing market power and competitive effects, not a substitute for that assessment.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-10-19_03/Competition Economics - Market Definition.pdf}}{physical pp. 36--37}
+
+
+\Needspace{8\baselineskip}\subsection{Practical review and additional oral applications --- 26 October 2026 (provisional)}
+
+\begin{itemize}
+  \item Practical merger review proceeds in stages: many small transactions fall below notification thresholds; larger transactions require notification. National and European dimensions determine the relevant authority in the lecturer's examples. An initial screen can lead to clearance or a deeper investigation, potentially followed by remedies/divestitures or prohibition. Requests for information can obtain parties' historical prices and customer data.
+  \item Match the method to the concern and available evidence: market knowledge and descriptive evidence first; more detailed modelling when necessary. A quick screen is not the same as establishing a causal elasticity.
+\end{itemize}
+\sourceinfo{Both recordings begin by completing the preceding lecture's market-definition material. This is new spoken content for this week, not omitted as a duplicate of Week 3. The lecturer gives approximate annual magnitudes of thousands of transactions, around 400 European notifications and around 15--20 deep investigations, with months of analysis in complex cases. The spoken phase-one deadline is internally unstable (21, then 15 working days in stream 1; 15 in stream 2). These are delivery-specific illustrations, not verified statements of current merger law; the economic lesson is the severe time/data constraint.}
+
+\Needspace{6\baselineskip}\subsubsection{Outage versus a small price rise}
+\begin{itemize}
+\item \textbf{Question (spoken discussion)}: why is an outage not automatically equivalent to the SSNIP experiment?\par
+\textbf{Answer --- lecturer explanation, clarified}: an unavailable product leaves no option to keep buying it. A 10\% rise leaves that option. Observed large-shock diversion need not equal small-shock diversion; ask whether the same substitutes are attractive at the modest price change relevant to market power.
+\end{itemize}
+\sourceinfo{The auto-transcripts render the second firm's name inconsistently as Curling/Kearney and related variants. The case label is normalised to Kerling, but the qualitative outage/diversion reasoning, rather than an independently checked legal disposition, is retained. Stream 2 describes about five months and capacity losses of 60--90\%; stream 1 describes more than half, sometimes about two-thirds. These approximate descriptions are not combined into a fabricated precise series.}
+
+\Needspace{6\baselineskip}\subsubsection{Airline survey design and the contemporaneous control}
+\begin{itemize}
+\item \textbf{Lufthansa/Sabena route example}: ask whether travellers would switch airline, airport or mode (including train) after a unilateral price rise on Brussels--Frankfurt. Include relevant business/leisure travellers and comparable demographic and travel-day composition.
+  \begin{itemize}
+  \item Draw comparable, sufficiently large samples from the relevant population; assignment to contemporaneous control/treatment scenarios should make other determinants comparable. The spoken 60\% business/40\% leisure composition and 200--300 respondents are illustrations, not estimated facts or minimum sample-size rules.
+  \item Control: travel at current prices in the specified period. Treatment: the same period and conditions, except one airline's price is 10\% higher while its rival's is unchanged. Compare quantities/modes across groups.
+  \item Do not use last month's trips as the only baseline for next month's hypothetical price change: holidays, bonuses, weather, fairs or office closures can shift demand between months.
+  \end{itemize}
+\item \textbf{Numerical illustration}: control travels five times, treated four. Relative demand change is $(4-5)/5=-20\%$ for a 10\% price change: the base-percentage own-price elasticity estimate is $-2$. This is not an exact log elasticity and does not directly estimate cross-price elasticity without the alternative product's quantity response.
+\item \textbf{Question (spoken follow-up)}: what if both contemporaneous groups report four trips although last month they made five?\par
+\textbf{Answer --- lecturer explanation}: the between-group price response is zero in this illustration; the decline from five to four may be a common period effect. A historical before/after comparison alone would falsely attribute it to price. A well-controlled survey still measures stated, not actual, behaviour.
+\end{itemize}
+
+\Needspace{6\baselineskip}\subsubsection{Additional case qualifications}
+\begin{itemize}
+\item \textbf{Hydrocortisone --- entry is not necessarily immediate effective competition}. An off-patent small market can retain manufacturing/authorisation entry barriers. The spoken price path rises from roughly \pounds2--3 to about \pounds90, briefly falls with publicity, then rises again. Paying potential rivals to delay entry can preserve rents; when entry expands, price declines.
+  \begin{itemize}
+  \item The issue in the account is when effective competitive constraint returned, which affects the period of alleged abuse and the resulting fine. Mere observation of entry is insufficient if a differentiated incumbent retains a large premium/share. The lecturer cites an incumbent share of at least about 50\% alongside price/cost evidence; market share is not by itself a proof of unlawful abuse.
+  \item Identical active ingredients need not imply identical perceived products. Legacy packaging/age-use labelling could make customers reluctant to use cheaper generic alternatives, particularly for children. Regulatory debranding and prescribing/pharmacy decisions are additional institutional details raised in discussion.
+  \item \emph{Classification}: patent protection, entry/authorisation costs, perceived differentiation, and exclusionary payments are distinct mechanisms. Do not call all high prices patent rents or all post-entry markets competitive.
+  \end{itemize}
+\end{itemize}
+
+\textbf{Quality segments.} Fiat Punto/Ferrari and Ferrari/Maserati illustrate different candidate substitution comparisons; functional similarity and proximity alone do not identify competitive constraints. A congested-airport slot can be an entry barrier; releasing slots to independent rivals is a possible remedy, not a universal cure. The oral airline narrative describes proposed divestitures making a transaction unattractive, not a general legal rule.
+
+\sourceinfo{The market-definition continuation is supported by stream 1 lines 82--848 and 1030--1246, and stream 2 lines 44--810. The latter ends this continuation earlier and does not supply the hydrocortisone discussion found in stream 1. Referenced prior-lecture slides are not supplied as Week 4 source pages; no precise correlation matrix or missing graph has been reconstructed from speech alone. Historical case outcomes, distances, legal deadlines and current retail prices in these anecdotes have not been independently established.}
+\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_1.txt}}{lines 82--848, 1030--1246}\sourcecite{\detokenize{source/lectures/2026-10-26_04/lecture_transcript_2.txt}}{lines 44--810}
+
+\Needspace{6\baselineskip}\subsubsection{Tutorial extra question: the relevant market}
+\label{W1-tutorial-q:T1-EX1}
+
+Extra Question: Why do you think the restaurant is a monopoly, and why it is not?
+
+\sourcecite{\detokenize{source/tutorials/2026-10-08_01/Tutorial 1 slides.pdf}}{physical p.~24}
+\Needspace{5\baselineskip}\paragraph{Independent worked answer --- nonofficial.}\mbox{}\par\label{W1-tutorial-ans:T1-EX1}
+\begin{itemize}
+\item \textbf{Monopoly in a narrowly defined product market:} it is the only Polish restaurant in South Kensington, so it is the sole supplier if that cuisine and location define the market.
+\item \textbf{Not a monopoly in the broader meals market:} other cuisines are close, though imperfect, substitutes. Product differentiation can give the restaurant downward-sloping residual demand and some market power without making it the sole seller of restaurant meals. The relevant-market definition determines which description is useful.
+\end{itemize}
+\sourceinfo{The tutorial asks this extra question but supplies no written answer. It is not a separate PS1 subpart and must not be paired with an unrelated PS answer.}
+\end{document}

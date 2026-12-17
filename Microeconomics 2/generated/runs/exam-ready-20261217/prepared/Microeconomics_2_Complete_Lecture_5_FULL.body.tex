@@ -1,0 +1,228 @@
+\section{Lecture 5: Repeated competition, collusion and policy (2 November)}
+
+\label{lecture:5}
+
+\phantomsection\label{course:repeated}\par
+\Needspace{8\baselineskip}\subsection{Repeated games: history, discounting and strategies}\label{W5-lecture-me2-w05-l-repeated}
+\begin{itemize}
+\item A \textbf{repeated game} plays the same stage game repeatedly. Firms often meet daily, weekly or monthly. A player's current action can depend on all observed earlier play, allowing threats, punishment and forgiveness absent from a one-shot game.
+\item \textbf{Infinite horizon:} there is no known last round from which to unravel cooperation. This can also approximate a long relationship with an uncertain end; it does not require that real businesses literally last forever.
+\item \textbf{Discount factor:} $0\leq\beta<1$ weights next period's payoff relative to today's. With interest rate $r>0$ per period, $\beta=1/(1+r)$; the interest-rate period and profit period must agree. A larger $\beta$ means more patience, not a higher interest rate.
+\end{itemize}
+For possibly changing stage profits $\pi_t$, the present value is
+\[
+V=\pi_1+\beta\pi_2+\beta^2\pi_3+\cdots
+=\sum_{t=1}^{\infty}\beta^{t-1}\pi_t.
+\]
+For a constant bounded flow $\pi$ starting \emph{now},
+\begin{align*}
+V&=\pi+\beta\pi+\beta^2\pi+\beta^3\pi+\cdots\\
+ &=\pi+\beta(\pi+\beta\pi+\beta^2\pi+\cdots)=\pi+\beta V,\\
+(1-\beta)V&=\pi,\qquad \boxed{V=\frac{\pi}{1-\beta}}.
+\end{align*}
+If the same flow starts next period, its current value is $\beta\pi/(1-\beta)$. Do not omit that initial discount. The limit $\beta\to1$ represents increasing patience; at $\beta=1$ the unnormalised infinite constant-flow sum need not converge.
+\Needspace{5\baselineskip}\paragraph{Recap.}\mbox{}\par The tail of a constant stream is the same stream delayed by one period, so it is worth $\beta V$. This recursive observation replaces a long sum with one equation.
+\begin{itemize}
+\item \textbf{History-contingent strategy example.} ``If you always price 20\% above marginal cost, I will always price 20\% above marginal cost. But if I have ever observed you price lower than that, I will set price equal to marginal cost forever, regardless of what you do subsequently.''
+\item This is a possible plan, not automatically an equilibrium. A full equilibrium must specify what happens after every history, including a player's own deviation and histories inconsistent with the proposed cooperative path.
+\end{itemize}
+\sourceinfo{Lecture 5 pp. 3--5, 21; T1 lines 1286--1386; T2 lines 1262--1338. The uncertain-ending interpretation is a labelled explanatory extension in the assembly ledger, not an additional taught model.}
+\sourcecite{\detokenize{source/lectures/2026-11-02_05/Lecture 5.pdf}}{pp. 1--34}\sourcecite{\detokenize{source/lectures/2026-11-02_05/lecture_transcript_1.txt}}{lines 1286--2012}\sourcecite{\detokenize{source/lectures/2026-11-02_05/lecture_transcript_2.txt}}{lines 1262--1902}
+
+\Needspace{8\baselineskip}\subsection{Prisoner's dilemma: efficiency is not equilibrium}\label{W5-lecture-me2-w05-l-pd}
+Two players choose Inform ($I$) or Silent ($S$). Larger payoffs are better: negative numbers represent penalties, not profits. The native table preserves the original orientation: A chooses columns, B rows; payoffs are $(A,B)$.
+\begin{center}
+\begin{tabular}{lc|cc}
+&&\multicolumn{2}{c}{Player A}\\
+&& $I$ & $S$\\\cline{3-4}
+\multirow{2}{*}{Player B}&$I$&$(-20,-20)$&$(-25,0)$\\
+&$S$&$(0,-25)$&$(-5,-5)$
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item If the rival is silent, informing gives $0>-5$. If the rival informs, informing gives $-20>-25$. Inform is \textbf{strictly dominant} for each player: $(I,I)$ is the unique one-shot Nash equilibrium.
+\item $(S,S)$ is better for both players than $(I,I)$, but either can gain by unilaterally informing. Symmetric players need not constrain themselves to symmetric deviations; equilibrium tests a unilateral change, not a coordinated move along the diagonal.
+\item \textbf{Efficiency and equilibrium differ.} Jointly desirable outcomes need not survive individual incentives. In the business analogy, colluding firms would like to share a high-profit outcome, but each wants to undercut. Producer cooperation can hurt consumers; ``cooperation'' here is not a welfare endorsement.
+\end{itemize}
+\Needspace{48mm}
+\Needspace{5\baselineskip}\paragraph{Question (supplied slide).}\mbox{}\par\label{W5-lecture-me2-w05-q-pd-better} Are there other, better, equilibria?
+\Needspace{5\baselineskip}\paragraph{Supplied slide/lecturer answer.}\mbox{}\par In the infinitely repeated game, always Inform after every history remains an equilibrium. Its value is
+\[
+V^N=-20+\beta V^N=\left(\frac{1}{1-\beta}\right)(-20)=\frac{-20}{1-\beta}.
+\]
+A more cooperative equilibrium may also exist if the players are patient enough: assess the grim-trigger strategy below.
+\sourceinfo{Lecture 5 pp. 6--7; T1 lines 1388--1526; T2 lines 1342--1492. The differing spoken sentence units (years/months) do not alter the specified utility matrix; the units are left neutral. Historical anecdotes about Nash are not used as mathematical evidence.}
+
+\Needspace{65mm}
+\Needspace{6\baselineskip}\subsubsection{Grim trigger: check both kinds of history}\label{W5-lecture-me2-w05-l-grim}
+\Needspace{48mm}
+\Needspace{5\baselineskip}\paragraph{Question (supplied slide).}\mbox{}\par\label{W5-lecture-me2-w05-q-grim} Consider the following strategy: ``I will play Silent every round if you have never played Inform. Once I observe Inform once, from either player, I will play Inform every round forever.'' Is this a Nash equilibrium? Check (1) the history where Silent has been played forever, and (2) the history where Inform has been played at least once. Suppose Silent has always been played: should you deviate?
+\Needspace{5\baselineskip}\paragraph{Supplied slide/lecturer answer, with independently checked boundary.}\mbox{}\par
+\begin{enumerate}
+\item \textbf{Before any deviation.} Holding the rival's strategy fixed, cooperation gives
+\[
+V^C=-5+\beta V^C=\left(\frac{1}{1-\beta}\right)(-5)=\frac{-5}{1-\beta}.
+\]
+Informing now against Silent gives 0 now and triggers punishment from the next period:
+\[
+V^D=0+\beta V^N=\left(\frac{\beta}{1-\beta}\right)(-20)=\frac{-20\beta}{1-\beta}.
+\]
+Since $1-\beta>0$,
+\begin{align*}
+V^C\geq V^D
+&\iff -5\geq-20\beta\\
+&\iff 20\beta\geq5
+\iff \boxed{\beta\geq\tfrac14}.
+\end{align*}
+Strict preference for cooperation requires $\beta>1/4$. At $\beta=1/4$, the player is indifferent, so there is still no profitable deviation. The slides give the strict version $V^C>V^D\iff\beta>0.25$; the weak equilibrium boundary is included here explicitly.
+\item \textbf{After any Inform.} The rival informs forever regardless of what happens now. Informing gives $-20$ rather than $-25$ this period, and neither action changes the continuation. The punishment is itself credible.
+\end{enumerate}
+Thus the proposed grim-trigger profile is not merely Nash but subgame perfect for $\beta\geq1/4$ under the stated perfect-observation, discounted repeated-game assumptions. Always Inform remains an SPNE at every $\beta$.
+\Needspace{5\baselineskip}\paragraph{Independent justification of the history check.}\mbox{}\par With bounded stage payoffs and $\beta<1$, a profitable strategy change would imply a profitable one-shot change at some history (the one-shot deviation principle). In this two-state strategy, the cooperative and punishment histories exhaust the relevant continuation states. A delayed first deviation faces the same comparison, discounted to its later date. This justifies checking both states rather than only the equilibrium path.
+\Needspace{5\baselineskip}\paragraph{Recap.}\mbox{}\par Deviating gains 5 today, but loses 15 each future period relative to cooperation. Patience makes the discounted future loss large enough to offset the immediate gain. Inform remains optimal during punishment, so the threat is credible even after it has been triggered.
+\begin{itemize}
+\item \textbf{Grim trigger is not tit-for-tat.} Grim punishment lasts forever; tit-for-tat imitates the opponent's preceding action and can return to cooperation. Finite punishments and forgiveness are possible in other strategies, but none is universally best without specifying payoffs and monitoring. The lecture contrasts these, without proving an optimal-punishment theorem.
+\end{itemize}
+\sourceinfo{Lecture 5 pp. 8--11; T1 lines 1528--1666; T2 lines 1494--1612. T2 line 1580 says ``one fourth 0.35''; the correct number is 0.25. Source-error ledger retains this transcription inconsistency.}
+
+\Needspace{8\baselineskip}\subsection{Finite horizons and the folk-theorem lesson}\label{W5-lecture-me2-w05-l-folk}
+\begin{itemize}
+\item \textbf{Known finite horizon, unique stage-game Nash equilibrium:} in the last round, there is no future punishment, so the unique stage-game equilibrium is played. The same reasoning works backwards. In the finitely repeated prisoner's dilemma, $(I,I)$ occurs every round in SPNE.
+  \begin{itemize}
+  \item This is \emph{not} a general theorem that no cooperation is possible in any finitely repeated game: multiple stage-game equilibria, incomplete information, commitment or other changed assumptions can invalidate that simple unravelling argument.
+  \end{itemize}
+\item \textbf{Folk-theorem intuition:} if players are sufficiently patient, repeated play can sustain a wide range of cooperative outcomes, including jointly profitable ones, because deviations can be punished through future play.
+  \begin{itemize}
+  \item Feasibility and individual rationality matter. A player cannot be induced to accept a payoff below what it can guarantee itself. Appropriate monitoring and credible continuation strategies are also necessary; patience alone is not enough.
+  \item In standard versions, sufficiently patient players can sustain feasible, strictly individually rational payoff vectors, subject to the theorem's additional conditions. It is too strong to say that \emph{any action profile} can always be supported by \emph{a simple grim trigger}. Some outcomes require different punishments or time-varying play.
+  \item Multiplicity is the point: the theorem gives possibility, not a unique prediction. Repeating the stage-game Nash equilibrium is still an equilibrium; cooperation is not inevitable.
+  \end{itemize}
+\end{itemize}
+\sourceinfo{Lecture 5 p. 11 states: ``if players are sufficiently patient, a grim trigger strategy can sustain any profile of actions as an equilibrium, including those actions which maximise players' joint payoffs.'' Page 34 says ``No co-operation in finitely repeated games.'' These materially overbroad originals are retained here in full-only commentary; the required restrictions remain in both study editions. The formal qualification is independent clarification, not a supplied proof.}
+
+\Needspace{8\baselineskip}\subsection{Airlines and repeated Bertrand competition}\label{W5-lecture-me2-w05-l-bertrand}
+\Needspace{48mm}
+\Needspace{5\baselineskip}\paragraph{Question (complete supplied case).}\mbox{}\par\label{W5-lecture-me2-w05-q-airline-fares} In 1983, American Airlines put forward a proposal that all airlines adopt a uniform fare schedule based on mileage. Other airlines quickly adopted the scheme. At the time a senior vice-president claimed, ``The new streamlined fare structure will help reduce fare confusion.'' Might American Airlines have had another goal in proposing a common pricing structure?
+\Needspace{5\baselineskip}\paragraph{Supplied model-based answer.}\mbox{}\par A common structure can also make prices easier to coordinate and deviations easier to recognise. The proposed strategy is to charge the monopoly price while all rivals do, then revert to marginal-cost pricing if any deviation is observed. This is a possible collusive interpretation, not proof of the firm's actual intention.
+\begin{itemize}
+\item \textbf{Benchmark assumptions.} There are $N\geq2$ identical firms, homogeneous goods, constant common marginal cost $c$, no binding capacities or fixed operating costs, equal market splitting at equal prices, perfect observation of each period's prices, and common discount factor $0\leq\beta<1$.
+\item The stage-game Bertrand equilibrium is $p=c$ (written $p=c'(y)$ on the slides when marginal cost is denoted by the derivative of the cost function), giving zero economic profit. Its repetition is a credible punishment.
+\item Let $p^M$ maximise industry operating profit $\Pi(p)=(p-c)D(p)$, with $\pi^M=\Pi(p^M)>0$. Each firm earns $\pi^M/N$ while sharing the monopoly market.
+\end{itemize}
+\Needspace{48mm}
+\Needspace{5\baselineskip}\paragraph{Question (supplied slide).}\mbox{}\par\label{W5-lecture-me2-w05-q-airline-deviation} Should you deviate from American's fares? Suppose there are $N$ airlines, each with discount factor $\beta<1$, following the monopoly-price strategy. Compare cooperation with a slight undercut and zero profit thereafter.
+\Needspace{5\baselineskip}\paragraph{Supplied slide/lecturer answer, with independently checked boundary.}\mbox{}\par
+\begin{align*}
+V^C&=\left(\frac{1}{1-\beta}\right)\left(\frac{\pi^M}{N}\right),\\
+\sup V^D&=\pi^M+\beta\,0+\beta^2\,0+\cdots=\pi^M,\\
+V^C\geq\sup V^D
+&\iff\frac{1}{N(1-\beta)}\geq1
+\iff 1\geq N(1-\beta)\\
+&\iff \boxed{\beta\geq1-\frac1N}.
+\end{align*}
+A slight undercut gives profit arbitrarily close to the monopoly profit under continuous prices; the slide writes the limiting deviation value as $V^D=\pi^M$. For strict preference use $>$ throughout, as on pp. 13--14. For the no-profitable-deviation condition use the weak inequality, as on p. 22. At the boundary no finite undercut earns more than $V^C$.
+\Needspace{5\baselineskip}\paragraph{Recap.}\mbox{}\par Colluding gives a small slice forever; cheating gives almost the whole pie once, then nothing. The future slices must be valuable enough to outweigh the one-time gain.
+\begin{itemize}
+\item \textbf{Why more firms make collusion harder.} The required threshold rises: $N=2$ gives $1/2$, $N=3$ gives $2/3$, and $N=10$ gives $9/10$. The gain from grabbing the rest of the market rises from half the pie to nine-tenths; the punishment-phase profit remains zero. The model's argument is about incentives, not the logistical cost of arranging a meeting.
+\item \textbf{Why patience helps.} Punishment is in the future. Increasing $\beta$ raises the value of keeping cooperation relative to an immediate deviation.
+\end{itemize}
+\sourceinfo{Lecture 5 pp. 12--14, 19--24; T1 lines 1668--1818; T2 lines 1614--1708. No capacity interpretation should be carried into this unconstrained airline benchmark without changing its assumptions.}
+
+\Needspace{6\baselineskip}\subsubsection{Any target price? Keep the deviation problem explicit}\label{W5-lecture-me2-w05-l-target-price}
+\Needspace{48mm}
+\Needspace{5\baselineskip}\paragraph{Question (supplied slide prompts).}\mbox{}\par\label{W5-lecture-me2-w05-q-target} Can they do better in a repeated game? When is collusion easy? When is it difficult? Consider charging $p^*$ after every all-$p^*$ history and marginal cost after any other history. Co-operate or deviate?
+\Needspace{5\baselineskip}\paragraph{Supplied slide answer.}\mbox{}\par If each cooperating firm earns $\pi^*>0$ each period and undercutting captures $N\pi^*$, then
+\[
+V^C=\pi^*+\beta\pi^*+\beta^2\pi^*+\cdots=(1-\beta)^{-1}\pi^*,\qquad V^D=N\pi^*,
+\]
+\[
+V^C\geq V^D
+\iff(1-\beta)^{-1}\pi^*\geq N\pi^*
+\iff\beta\geq1-N^{-1}.
+\]
+Cooperation is easier with fewer, more patient firms. The competitive equilibrium always remains available.
+\Needspace{5\baselineskip}\paragraph{Independent scope correction.}\mbox{}\par The formula for the best deviation is valid when prices just below $p^*$ maximise (or approach the supremum of) the undercutting profit. In general define
+\[
+\pi^*=\frac{\Pi(p^*)}{N},\qquad
+\pi^D(p^*)=\sup_{p<p^*}\Pi(p).
+\]
+With positive cooperative profit and zero punishment profit, the actual incentive constraint is
+\[
+\frac{\Pi(p^*)}{N(1-\beta)}\geq\pi^D(p^*)
+\quad\Longleftrightarrow\quad
+\beta\geq1-\frac{\Pi(p^*)}{N\pi^D(p^*)}.
+\]
+If $c<p^*\leq p^M$ and industry profit rises up to $p^M$, the supremum is $\Pi(p^*)$, recovering $1-1/N$. If $p^*>p^M$, a deviator can cut all the way to $p^M$, not merely a tiny amount. The unqualified assertion that any price above cost has exactly the same incentive constraint is too broad. A zero-profit target cannot be divided out of the inequality.
+\Needspace{5\baselineskip}\paragraph{Recap.}\mbox{}\par Always maximise the deviator's profit over its feasible actions. ``Capture the market'' fixes sales shares, but does not by itself establish which price maximises the deviator's profit.
+\sourceinfo{Lecture 5 pp. 20--26; T1 lines 1776--1818. The slide states that $p^*$ can be any price above marginal cost. The positive-profit and best-deviation restrictions are consequential independent corrections.}
+
+\Needspace{8\baselineskip}\subsection{What changes the temptation or punishment?}\label{W5-lecture-me2-w05-l-comparative-statics}
+\Needspace{48mm}
+\Needspace{5\baselineskip}\paragraph{Question (complete supplied slide prompt).}\mbox{}\par\label{W5-lecture-me2-w05-q-asymmetry} Is co-operation easier when: firms are asymmetric? Or capacity constrained? Or market is shrinking/growing?
+\Needspace{5\baselineskip}\paragraph{Supplied oral answer (asymmetry and capacity).}\mbox{}\par
+\begin{itemize}
+\item \textbf{Cost asymmetry:} the efficient firm may continue to earn positive profits during a price war. Punishment is then less severe for it than the symmetric zero-profit benchmark. The result depends on the cost gap and how the cooperative market/profits are split, not simply on the number of firms.
+\item \textbf{Asymmetric capacity:} a large-capacity firm can expand a great deal after undercutting; small, constrained rivals cannot necessarily retaliate with enough supply. A large gain from deviation combined with weak punishment makes collusion less sustainable.
+\item \textbf{Bottled-water illustration:} the merging parties have ample reservoir capacity while rivals are constrained. The merged entity may have both the ability to flood the market and little fear of rivals' retaliation. This can reduce coordinated-effects concern even though a merger reduces the number of independent firms.
+\end{itemize}
+\Needspace{5\baselineskip}\paragraph{Growth and shrinkage: independent derivation of the lecture intuition.}\mbox{}\par Let a firm's cooperative, deviation and punishment-period profits be $C$, $D$ and $P$, respectively, with $D>C>P$. If these flows scale with market size $(1+g)^t$, where $g>-1$ and $0\leq\beta(1+g)<1$, cooperation now gives $C/[1-\beta(1+g)]$, whereas deviation gives
+\[
+D+\frac{\beta(1+g)P}{1-\beta(1+g)}.
+\]
+Consequently,
+\[
+\boxed{\beta(1+g)\geq\frac{D-C}{D-P}}.
+\]
+In this particular proportional-growth model, growth increases the future profits at risk and supports cooperation; decline does the reverse. This is not a universal result about volatile demand, entry, short-run booms or every growing industry. Capacity can reduce the gain from undercutting \emph{and} reduce rivals' ability to punish; its net effect is not universally signed.
+\Needspace{5\baselineskip}\paragraph{Supplementary unifying derivation (independent).}\mbox{}\par Without growth, stationary grim-trigger values give
+\begin{align*}
+\frac{C}{1-\beta}&\geq D+\frac{\beta P}{1-\beta}\\
+C&\geq D-\beta(D-P)\\
+\beta&\geq\frac{D-C}{D-P},\qquad D>C>P.
+\end{align*}
+The immediate gain is $D-C$; the lost future flow is $C-P$. This formula recovers the prisoner's-dilemma threshold $(0-(-5))/(0-(-20))=1/4$ and the symmetric-pricing threshold $(\pi^M-\pi^M/N)/\pi^M=1-1/N$.
+\Needspace{5\baselineskip}\paragraph{Recap.}\mbox{}\par Do not label every reduction in competition ``more collusion''. Ask separately how the change affects the gain from cheating, the cooperative share, and the profit left during punishment.
+\sourceinfo{Lecture 5 p. 25; T1 lines 1820--1918; T2 lines 1860--1900. T1 calls the water example ``Perrier and Evian''; T2 identifies ``Nestlé and Perrier''. The economic capacity illustration is retained without silently certifying the conflicting case identity. Growth and the general threshold are independent supplements.}
+
+\Needspace{8\baselineskip}\subsection{Coordination, monitoring and transparency}\label{W5-lecture-me2-w05-l-monitoring}
+\emph{Follow-up.} The 9 November lecture discusses a shrinking market and the cartel cases; the 7 December revision returns to growth. Compare Topic B and the growth question in the January 2026 paper: faster growth makes future punishment more costly today.
+
+\textbf{Cartel examples: slides and later lecture discussion.}
+\begin{itemize}
+\item \textbf{Sustainability is not selection.} Even with enough patience, firms must coordinate on a price and market shares. Repeated games admit many outcomes; prices and shares can vary over time. No unique collusive outcome follows from the folk theorem.
+\end{itemize}
+\Needspace{48mm}
+\Needspace{5\baselineskip}\paragraph{Question (supplied case).}\mbox{}\par\label{W5-lecture-me2-w05-q-turbines} In the 1950s three firms dominated the US electrical-turbine market: GE, Westinghouse and A-C. No communication between firms; high prices and profits: how?
+\Needspace{5\baselineskip}\paragraph{Supplied slide answer.}\mbox{}\par A common public signal can select whose bid is low: the slide describes allocation by the phase of the moon, with days 1--17 assigned to GE, 18--25 to Westinghouse and 26--28 to A-C. Rotating the winner can distribute cartel sales without fresh communication for every bid. A focal calendar can solve coordination; it does not independently establish that an actual historical cartel was formed without any communication.
+\sourceinfo{Lecture 5 pp. 26--28. See also the 9 November follow-up: unnumbered stream, lines 134--142, and second file (1), lines 318--532. Growth is revisited on 7 December (1), lines 1402--1416. The moon image is illustrative, not a source of additional economic data; the day allocation is retained natively. The historical ``no communication'' wording is preserved as a supplied premise, not independently verified history.}
+\begin{itemize}
+\item \textbf{Monitoring makes punishment possible.} A price-contingent strategy must detect an actual deviation. Secret negotiated discounts, sales and hard-to-compare products allow undercutting that rivals may not identify; weaker detection can make collusion harder.
+\item Observing lower sales alone may not identify cheating: demand may have fallen. More uncertainty can create both undetected deviations and mistaken retaliation. This is intuition, not a fully solved imperfect-monitoring model.
+\end{itemize}
+\Needspace{48mm}
+\Needspace{5\baselineskip}\paragraph{Question (complete supplied case and prompt).}\mbox{}\par\label{W5-lecture-me2-w05-q-concrete} The Danish concrete industry had relatively few firms, rigid public posted prices and frequent privately negotiated discounts. In 1993 the regulator began regularly publishing statistics on each firm's prices, aiming to increase transparency and competition and lower prices. Instead prices rose 15--20\% in one year. What went wrong?
+\Needspace{5\baselineskip}\paragraph{Supplied slide answer.}\mbox{}\par The statistics made secret discounts easier to detect. Firms could catch cheating, coordinate higher prices and sustain collusion more easily. Transparency that helps consumers compare prices can also help competitors monitor each other; its competitive effect depends on who receives what information and how quickly.
+\sourceinfo{Lecture 5 pp. 29--33. See the subsequent discussion of cartel examples on 9 November (1), lines 318--532. The slides supply the detail. The 15--20\% figure is the supplied historical example, not a new empirical estimate.}
+
+\Needspace{8\baselineskip}\subsection{Competition policy: coordinated effects are not unilateral effects}\label{W5-lecture-me2-w05-l-policy}
+\begin{itemize}
+\item \textbf{Unilateral merger effects:} firms that previously competed now maximise joint profit inside the merged entity. Close substitutes (high cross-price responses) can create an incentive to raise prices even without coordination with remaining rivals. Efficiencies can offset this; the calculation is not identical to a collusion test.
+\item \textbf{Coordinated effects:} does the post-merger industry find a tacitly cooperative outcome easier to sustain? In the symmetric benchmark, reducing $N$ lowers $\beta_{\mathrm{crit}}=1-1/N$, expanding the range of patient firms able to cooperate.
+  \begin{itemize}
+  \item Firms' actual discount factors are not normally observed precisely. Comparative analysis asks how the \emph{critical threshold} changes; a leftward shift means collusion becomes sustainable for more possible $\beta$ values, not that firms themselves become more patient.
+  \item A \textbf{maverick} is a firm that disrupts coordination by aggressive pricing or unwillingness to join a high-price outcome. Low patience is one illustrative explanation, not its only possible definition. Removing such a firm can increase coordinated-effects concerns. The lecturer uses Ryanair and, in the Vodafone/Three discussion, Three as illustrations.
+  \item Cost differences, differentiated products, capacity asymmetries and monitoring may reverse or qualify the simple firm-count prediction. The water-reservoir example contrasts weak retaliation with a large deviation gain.
+  \end{itemize}
+\item \textbf{Ex ante versus ex post.} Merger analysis predicts effects before integration. Cartel damages analysis estimates the price/cost counterfactual after an infringement has been established; overcharge is the difference between the price paid and the competitive counterfactual, over relevant purchases and time.
+\end{itemize}
+\Needspace{5\baselineskip}\paragraph{Cartels versus tacit coordination.}\mbox{}\par The lecture distinguishes an unlawful cartel involving an agreement/coordination from similar high prices sustained by independent recognition of repeated-game incentives. Communication records, meetings, emails, chats, informants and dawn-raid evidence can establish an agreement; high prices alone do not prove one. Agreement evidence may matter even if a cartel failed to raise prices. Economists can estimate counterfactual prices and damages; this is different from inferring an agreement solely from a sustainable-collusion model.
+\Needspace{5\baselineskip}\paragraph{Necessary legal qualification.}\mbox{}\par This is economic intuition, not a complete legal test. Treatment depends on jurisdiction, the evidence and the kind of agreement or concerted practice; indirect evidence can matter. Article 101 is an EU treaty provision, not a generic name for UK competition law. Purely parallel independent conduct and legally actionable coordination are not interchangeable. Do not interpret the lecturer's shorthand ``no smoking gun, no legal case'' or ``Europe has no jail'' as universal legal rules; sanctions differ across legal systems.
+\sourceinfo{T1 lines 1876--2012; T2 lines 1710--1902. T1 line 1916 says ``more possibility of competition'' where surrounding reasoning implies collusion; T2 explicitly gives the correct threshold direction. Sotheby's/Christie's and US imprisonment are oral illustrations of jurisdiction-dependent sanctions, not a verified case-history syllabus. The claimed 30\% overcharge in T2 line 1766 is illustrative, not a measured American Airlines estimate.}
+
+\Needspace{6\baselineskip}\subsubsection{Supplementary slide example: roll-ups}\label{W5-lecture-me2-w05-l-rollup}
+\begin{itemize}
+\item If independent oligopolists cannot sustain high prices, an investor might buy them and internalise competition through a \textbf{roll-up}. Ownership integration differs from a repeated-game agreement among independent rivals.
+\item The supplied news example describes an FTC lawsuit concerning Texas anaesthesiology and Welsh Carson: hundreds of anaesthesiologists in 2012, then a firm described as seven times larger than any rival; allegations include collusion and entry deterrence. These are the slide's allegations and historical framing, not a finding of liability or a current case-status report.
+\item The FTC quotation alleges that a fragmented competitive market was consolidated to extract higher prices. The executive quotation ``Cha-ching!'' illustrates the profit motive, not proof of the economic effects. A possible counterargument is management expertise/efficiency: assess its evidence and whether it offsets competitive harm.
+\end{itemize}
+\sourceinfo{Lecture 5 pp. 15--17. Explicitly retained as supplementary supplied slides; neither transcript develops the case. Hyperlinked external articles and the filing were not supplied as separate readings and were not fetched.}

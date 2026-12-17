@@ -1,0 +1,161 @@
+\section{Lecture 2: Ordinary Least Squares I (13 October 2026)}
+
+\label{lecture:2}
+
+% Body only; the parent supplies the dated lecture heading and contents.
+\subsection{Flexible prediction with multiple regressors}
+\begin{itemize}
+\item \textbf{Lahore microenterprises.} Continue the baseline prediction exercise from Lecture 1 (about 650 firms; Bari et al., 2024). Let $x_i$ and $y_i$ be demeaned log fixed business assets and demeaned log monthly business revenue. We want a more flexible asset--revenue relationship and, next, to use information on the firm's sector.
+\item \textbf{Multiple regression} allows more than one regressor. The regressors need not be different underlying variables: $x_i$, $x_i^2$ and $x_i^3$ can each be a column. For polynomial degree $p$,
+\[
+\begin{aligned}
+ y_i&=\beta_0+\sum_{j=1}^{p}\beta_j x_i^j+\varepsilon_i,\\
+ (\hat\beta_0,\ldots,\hat\beta_p)&=
+ \operatorname*{arg\,min}_{(\beta_0,\ldots,\beta_p)\in\mathbb R^{p+1}}
+ \sum_{i=1}^{N}\left(y_i-\beta_0-\sum_{j=1}^{p}\beta_j x_i^j\right)^2.
+\end{aligned}
+\]
+  \begin{itemize}
+  \item The \textbf{quadratic} uses $p=2$; the \textbf{cubic} uses $p=3$. Both are linear in the coefficients, and additive in the constructed regressors, but nonlinear as functions of the original $x_i$. Demeaning $x_i$ does not in general centre $x_i^2$, so retain the intercept.
+  \end{itemize}
+\end{itemize}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.53\linewidth]{figures/b700e2b1c9aadd94fea3b855809922c01290acb031d1e2f8c41b553ae79d25ed.pdf}\hfill
+\includegraphics[width=.44\linewidth]{figures/78f21c55b6e97e0e107443adefa1d0ce26712ed7a13bcef3166597d5765daa51.pdf}
+\caption{Lahore asset--revenue fits: polynomial comparison (left) and local kernel fit (right).}
+\end{figure}
+\begin{itemize}
+\item \textbf{Comparing fits.} The Lecture 1 line has a constant slope. The quadratic allows the relationship to steepen for higher-capital firms ($H_0:\beta_2=0$, $p<0.0001$). But its turning point can suggest a negative relationship at the low end that is hard to defend. The cubic is flatter over much of the low-capital range, though tails can still be sensitive to sparse observations. Extra powers cannot raise in-sample squared error; they need not improve prediction on new observations. Statistical evidence for curvature does not justify extrapolating the curve.
+\item \textbf{Kernel regression (extension).} Estimate the mean of $y_i$ locally as a moving, usually distance-weighted, average across nearby values of $x_i$. This relaxes the global polynomial shape but needs observations near the prediction point; a polynomial can connect regions with few observations or extrapolate mechanically, whereas a local fit has little basis to do so.
+\end{itemize}
+
+
+
+
+\subsection{Dummy variables and interactions}
+\begin{itemize}
+\item \textbf{Dummy (indicator or binary variable).} Set $D_i=1$ for a transportation business, $D_i=0$ otherwise. For $y_i=\beta_0+\beta_1D_i+\varepsilon_i$, let $\bar y_d$ be the sample mean for $D_i=d$. Fitting separate group levels minimises within-group squared errors, so $\hat\beta_0=\bar y_0$ and $\hat\beta_1=\bar y_1-\bar y_0$. The fitted line through the two group means is only evaluated at 0 and 1; its slope is a discrete difference, not a marginal response to a continuously varying regressor.
+  \begin{itemize}
+  \item In the Lahore data ($N=650$), the non-transport intercept is $-0.0360$ (SE $0.0314$); the transport shift is $0.312$ (SE $0.0924$). Hence the fitted transport mean from that regression is about $0.276$. This is a difference in log revenues, not a causal effect of switching sectors. Regression also supplies uncertainty measures for the difference.
+  \end{itemize}
+\end{itemize}
+
+
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.48\linewidth]{figures/598c770db139373f315c9fe0feb9a5f89888997b34b3ca74d9b3654b3ee6b69e.pdf}\hfill
+\includegraphics[width=.48\linewidth]{figures/ff67b83010d4d2419be9f5ba36a6cc3c1bde84af73e6251067e41a8446ff38b0.pdf}
+\caption{Sector-specific intercepts and slopes (left) versus sector-specific intercepts and a common slope (right).}
+\end{figure}
+\begin{itemize}
+\item \textbf{Interaction.} A product of two regressors is another regressor. The following single regression behaves like an if-statement:
+\[
+\begin{aligned}
+ y_i&=\alpha_0+\beta_0D_i+\alpha_1 x_i+\beta_1D_ix_i+\varepsilon_i\\
+ &=\begin{cases}
+ \alpha_0+\alpha_1 x_i+\varepsilon_i,&D_i=0,\\
+ (\alpha_0+\beta_0)+(\alpha_1+\beta_1)x_i+\varepsilon_i,&D_i=1.
+ \end{cases}
+\end{aligned}
+\]
+  \begin{itemize}
+  \item $\beta_0$ is the sector gap at $x_i=0$ (the centring point); $\beta_1$ is the slope difference; the gap at a given $x$ is $\beta_0+\beta_1x$. Fully interacting the intercept and slope gives the same fitted lines as two separately identified group regressions.
+  \item Drop $D_ix_i$ to impose equal slopes (parallel lines); the common slope is about $0.2$ and the intercept shift is $0.212$ log points \emph{at the same assets}. The raw sector difference, $0.312$, compares group means without that control. See Class 2 for the two regressions. Equal slopes are a modelling restriction, testable as $H_0:\beta_1=0$ in the unrestricted fit. Dropping $D_i$ instead imposes equal intercepts at $x=0$, not parallel lines. Always substitute $D_i=0$ and $D_i=1$ before interpreting.
+  \end{itemize}
+\item \textbf{Dummy-variable trap.} If $N_i=1-D_i$, the constant, $D_i$ and $N_i$ are linearly dependent. The data identify only two group means, not three coefficients. Keep the intercept and one dummy (the omitted group is the reference), or omit the intercept and retain both dummies (coefficients are group means). With $G$ exhaustive, mutually exclusive groups, use $G-1$ indicators if there is an intercept. Software may silently handle the redundancy by omitting a coefficient; check the specification yourself.
+\item \textbf{Unified OLS form.} Write $y_i=\sum_{k=1}^{K}\beta_k X_{ik}+\varepsilon_i$, taking one column to be all ones if an intercept is wanted. OLS chooses all coefficients to minimise the sum of squared residuals. The columns can contain raw variables, indicators, powers or interactions; the same least-squares machinery applies.
+\end{itemize}
+
+
+
+
+\subsection{Prediction, causation and confounding}
+\begin{itemize}
+\item \textbf{A prediction is not an intervention.} Revenue predicted for firms already holding more capital need not equal revenue caused by giving a firm more capital. Management quality (marketing, inventory, records and planning) may raise both assets and revenues. The observed associations alone do not settle the directions of these links.
+\item \textbf{Directed acyclic graph (DAG).} A graph has nodes and edges; a directed graph gives each edge an arrow, and an acyclic directed graph has no directed path back to its starting node. In a causal DAG arrows represent hypothesised direct causal links. Ask which paths connect the regressor to the outcome and which of them an adjustment would open or block.
+\end{itemize}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.47\linewidth]{figures/b8b8be6f53a1f2b33e929bdaa03c72d68b3b005967d00be0eb3f03cf722e2081.pdf}\hfill
+\includegraphics[width=.47\linewidth]{figures/72b7ade37aacb91cf96f503b71a176b4491d1ee732c43470ee82124e2f56d72c.pdf}
+\caption{Lahore management scores plotted against log assets and log revenue.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.5\linewidth]{figures/d513ab8f8a5c2e077937e48281e5bb6de41cfd0443d1da6d4776d0c0520b93be.pdf}
+\caption{Management as a common cause of capital and revenue.}
+\end{figure}
+\begin{itemize}
+\item \textbf{Confounder.} If $Z$ (management) causes both $X$ (capital) and $Y$ (revenue), the path $X\leftarrow Z\to Y$ creates a noncausal association alongside $X\to Y$. Control for $Z$ to block that path, assuming the graph describes the relevant confounding. In this causal usage, omitting the common cause leads to \textbf{omitted variable bias}; the algebraic omitted-variable formula depends on the omitted regressor's coefficient and its association with the included regressor.
+\item \textbf{Derivation.} For centred $x_i,y_i,z_i$, take $x_i=\alpha_1 z_i+\mu_i$ and $y_i=\beta_1x_i+\beta_2z_i+\varepsilon_i$. The short-regression slope is
+\[
+\hat\beta_1^{\rm short}=\frac{\sum_{i=1}^N x_i y_i}{\sum_{i=1}^N x_i^2}
+=\beta_1+\beta_2\frac{\sum_{i=1}^N x_i z_i}{\sum_{i=1}^N x_i^2}
++\frac{\sum_{i=1}^N x_i\varepsilon_i}{\sum_{i=1}^N x_i^2}.
+\]
+With a law of large numbers for the sample moments, finite second moments, $\operatorname{Var}(X)>0$, and $\operatorname{Cov}(X,\varepsilon)=0$,
+\[
+\operatorname{plim}_{N\to\infty}\hat\beta_1^{\rm short}
+=\beta_1+\beta_2\frac{\operatorname{Cov}(X,Z)}{\operatorname{Var}(X)}.
+\]
+If also $\operatorname{Cov}(Z,\mu)=0$, then $\operatorname{Cov}(X,Z)=\alpha_1\operatorname{Var}(Z)$. The extra term vanishes if $\beta_2=0$ or $\operatorname{Cov}(X,Z)=0$. Its sign is the product of their signs. \emph{In words:} the short regression attributes part of management's contribution to capital when firms' capital and management move together.
+\end{itemize}
+
+
+
+
+
+\subsection{Choosing controls for a total causal effect}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.38\linewidth]{figures/3373f820a022d1f082e16da773d602966a89e6ebefad62f9e18bcc360661d536.pdf}\quad
+\includegraphics[width=.38\linewidth]{figures/7da511bb13d30b4e8a1b88628a71d8e8ee2281f4cee16c146f8d66db3964494b.pdf}\\[3pt]
+\includegraphics[width=.38\linewidth]{figures/b7b16e243ebd2f83dab2a630003fd14b5bd373d3756d3ad0371e3319e9cc2667.pdf}\quad
+\includegraphics[width=.38\linewidth]{figures/57d9c2745c571fea76aa8926404f872b0a540d040bae9ca3197cf7f9ffbfeaf0.pdf}
+\caption{Alternative causal structures: common outcome and mediator (top); collider and downstream control (bottom).}
+\end{figure}
+\begin{itemize}
+\item \textbf{Revenue as common effect:} $X\to Y\leftarrow Z$. Management causes revenue without causing or being caused by capital. It is not needed for identification in this graph. A relevant, pre-treatment outcome predictor may improve precision if included.
+\item \textbf{Management as mediator:} $X\to Z\to Y$. Do not adjust away a mechanism when estimating the total effect. For example, controlling for university attendance when estimating the total effect of school effort on jobs removes the route through university. A direct-effect question is a different estimand and requires its own assumptions.
+\item \textbf{Management as collider:} $X\to Z\leftarrow Y$. Conditioning on a common effect can induce an association between its causes even when they are unrelated. A selection analogy: among elite footballers picked for exceptional attacking or defending, weaker attacking may be offset by stronger defending; that conditional association need not hold in the wider population.
+\item \textbf{Management downstream of revenue:} $X\to Y\to Z$. Controlling for a consequence of the outcome compares firms at fixed values of something the outcome itself changes. It does not block a pre-existing confounding path and can distort the total effect. Mediators, colliders and downstream outcomes are \textbf{bad controls} for the corresponding total-effect questions above.
+\item \textbf{Empirical sensitivity, not identification.} In the Lahore regression the log-assets slope is $0.217$ (SE $0.0199$) without the management score and $0.208$ (SE $0.0201$) with it; the management slope is $0.0783$ (SE $0.0276$). Both use 650 observations; $R^2$ rises from $0.16$ to $0.17$. Similar slopes do not tell us whether management is a good control or rule out other confounders.
+\end{itemize}
+
+
+
+
+\subsection{Application: physician--newborn racial concordance}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.48\linewidth]{figures/e973f33088cd9d0f71def52b52dd03d0ed39dafa60f9526a0e32d2cefd2aae74.pdf}\hfill
+\includegraphics[width=.48\linewidth]{figures/953dae916415fc1c70597bd15763f18f669f2c792569575a555e670c04192656.pdf}
+\caption{Physician assignment and newborn mortality by birth-weight category.}
+\end{figure}
+\begin{itemize}
+\item \textbf{Original association.} Greenwood et al. (2020) use Florida hospital data (1992 to 2015 Q3). For patient $i$ and physician $j$, let $y_{ij}$ indicate newborn mortality, $R_i$ indicate a Black newborn and $R_j$ indicate a Black physician. The specification is
+\[
+ y_{ij}=\beta_1R_i+\beta_2R_j+\beta_3R_iR_j+\sum_{k=1}^K\gamma_k x_{k,ij}+\varepsilon_{ij},
+\]
+where the controls include insurance, comorbidities, hospital and physician effects. The interaction is a difference in physician-race gaps between Black and White newborns, conditional on the controls in the model. A negative estimate does not by itself establish that assignment to a Black physician causes lower mortality for Black infants.
+\item \textbf{Potential omitted variable.} Borjas and VerBruggen (2024) add an indicator for very low birth weight (below 1,500 g). It precedes post-birth treatment, strongly predicts mortality, and is related to physician assignment: very low-birth-weight Black newborns in these data were less likely to have Black physicians. Case mix can therefore account for part of the original interaction. The precise reason for differential assignment is not established here.
+  \begin{itemize}
+  \item On the lecture's mortality-times-100 scale the interaction moves from $-0.136$ to $-0.033$ with the additional control; sample size stays at $1{,}863{,}837$, and $R^2$ rises from $0.164$ to $0.209$. Mean Black newborn mortality on that scale is $0.8$. The result is highly sensitive to a single substantively important control despite a large sample and many existing controls.
+  \end{itemize}
+\end{itemize}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.56\linewidth]{figures/fc7afb430a7426b29e34c7f8e968dffd92df3f74f3a02a060cbde82cd9a49a24.pdf}
+\caption{US very-low-birth-weight prevalence and infant mortality (Joyce, 2024).}
+\end{figure}
+\begin{itemize}
+\item \textbf{Underlying health inequality remains.} Joyce's US series illustrates persistent gaps: approximately $3\%$ vs $1\%$ very low birth weight for Black and White babies, respectively, and more than double the infant mortality rate for Black babies at the later comparison. Sensitivity of one proposed causal explanation does not resolve those gaps. Neither a long control list nor high precision protects against an omitted common cause; an experiment changes how exposure is assigned in the first place.
+\end{itemize}
+
+
+
+
+\clearpage

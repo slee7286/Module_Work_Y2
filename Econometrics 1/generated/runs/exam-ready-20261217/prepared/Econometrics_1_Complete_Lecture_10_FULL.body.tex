@@ -1,0 +1,197 @@
+\section{Lecture 10: Multinomial Outcomes (4 December 2026)}
+
+\label{lecture:10}
+
+% Lecture body only; dated heading and contents supplied by wrapper.
+\subsection{Multinomial choice: one decision, several alternatives}
+\begin{itemize}
+\item \textbf{Imperial scarf--puzzle experiment.} At the offered price $x_i$, choose exactly one of no purchase ($y_i=0$), scarf ($y_i=1$) or puzzle ($y_i=2$). Each student faced the same price for both products, but the price varied across students (\pounds15 minus their previous bottle offer). The initial choice could become binding for a randomly selected student; the follow-up choice if the first option were unavailable was hypothetical.
+\end{itemize}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.55\linewidth]{figures/23c68c7be46b5dff4b9bf19b429de6f8fe818a5ba03e439b4ff05b2ca3c1e698.pdf}
+\caption{Class choices plotted at their offered prices.}
+\end{figure}
+\begin{itemize}
+\item Codes $0,1,2$ are labels, not magnitudes or ranks. The plot shows three outcomes, not a numerical response to be regressed on price. Two independent yes/no models could imply two simultaneous purchases and would not capture the trade-off among mutually exclusive options. The same multinomial framework works with more than three alternatives.
+\end{itemize}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.88\linewidth]{figures/f2c67291fa66b1f3aa8b755cb34bdefb9c05bd4b4b653082b7d1507e32e0b82c.pdf}
+\caption{McFadden's journey-to-work example: forecasts from a pre-BART model versus post-BART choices.}
+\end{figure}
+\begin{itemize}
+\item \textbf{Transport application.} McFadden linked economic choice theory to an estimable model to forecast discrete travel decisions. In the Bay Area Rapid Transit (BART) example, respondents could drive alone, carpool, take the bus or take BART. The model forecast a $6.3\%$ BART share versus $6.2\%$ observed among $631$ journeys. A good aggregate forecast does not imply perfect prediction of who chooses each alternative.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-12-04_10/Econometrics1_Lecture10_4Dec.pdf}}{pp. 5--15}
+\sourcecite{\detokenize{source/lectures/2026-12-04_10/MS Econometrics 1 ICBS-01-100 2026-12-04_Captions_English (United Kingdom).txt}}{lines 92--210, 246--386}
+
+\subsection{Utility differences and choice regions}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.56\linewidth]{figures/a05234ff6263e101900f8577525e739433a727391ee24be6bd1caa49541f1056.pdf}
+\caption{Pairwise preference boundaries in utility-difference space.}
+\end{figure}
+\begin{itemize}
+\item \textbf{Choose the highest utility:} $Y_i\in\arg\max_{j\in\{0,1,2\}}U_{ij}(x_i)$. Let $d_1=U_{i1}-U_{i0}$ and $d_2=U_{i2}-U_{i0}$. Read the scarf's advantage over no purchase on the horizontal coordinate and the puzzle's advantage on the vertical coordinate. The axes $d_2=0$ and $d_1=0$ are pairwise indifference boundaries; the diagonal $d_2=d_1$ compares puzzle with scarf. Equivalently,
+  \begin{itemize}
+  \item No purchase wins if $d_1<0$ and $d_2<0$.
+  \item Scarf wins if $d_1>0$ and $d_1>d_2$.
+  \item Puzzle wins if $d_2>0$ and $d_2>d_1$.
+  \end{itemize}
+Only two coordinates are needed to compare the three utilities. Under continuous shocks, ties occur with probability zero.
+\item \textbf{Additive random utility.} At the common offered price $x_i$,
+\begin{align*}
+ U_{i0}(x_i)&=0+0\cdot x_i+\varepsilon_{i0}=\varepsilon_{i0},\\
+ U_{i1}(x_i)&=\alpha_0+\alpha_1x_i+\varepsilon_{i1},\\
+ U_{i2}(x_i)&=\beta_0+\beta_1x_i+\varepsilon_{i2}.
+\end{align*}
+Normalise only the systematic part of the outside option to zero. Its shock remains. After subtraction, $d_1=\alpha_0+\alpha_1x_i+\varepsilon_{i1}-\varepsilon_{i0}$ and $d_2=\beta_0+\beta_1x_i+\varepsilon_{i2}-\varepsilon_{i0}$. Both differences include the same outside-option shock, so independence of the original shocks does not mean the differences are independent.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-12-04_10/Econometrics1_Lecture10_4Dec.pdf}}{pp. 16--25}
+\sourcecite{\detokenize{source/lectures/2026-12-04_10/MS Econometrics 1 ICBS-01-100 2026-12-04_Captions_English (United Kingdom).txt}}{lines 386--548, 682--776}
+
+\subsection{Type I extreme value shocks and choice probabilities}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.47\linewidth]{figures/a1c2d3a07321e449e1074f4fea6ad160b3d30fa30ffb72f57bb4c60e276e15f0.pdf}\hfill
+\includegraphics[width=.47\linewidth]{figures/165e408c5fa50d28baf8325bfd3cfcffd1da68ba21bac3cfde69c1c4ea8927ff.pdf}
+\caption{Normal versus extreme-value CDF (left) and simulated outcomes when the systematic utilities coincide (right).}
+\end{figure}
+\begin{itemize}
+\item \textbf{Shock assumption.} The $\varepsilon_{ij}$ are i.i.d. across alternatives and respondents and independent of $x_i$, with the standard Type I extreme value (Gumbel) CDF
+\[
+ F(z)=\Pr(\varepsilon_{ij}<z\mid x_i)=\Pr(\varepsilon_{ij}<z)=\exp[-\exp(-z)],\qquad z\in\mathbb R.
+\]
+Unlike the normal, a single Gumbel shock is asymmetric; the difference of two independent standard Gumbels is standard logistic. With equal systematic utilities, symmetry \emph{across alternatives} gives each option probability $1/3$. Draw three shocks per simulated respondent, then plot the two induced differences: the colour counts approximate the three choice probabilities.
+\item \textbf{Multinomial logit (MNL).} Write $V_0(x)=0+0\cdot x$, $V_1(x)=\alpha_0+\alpha_1x$ and $V_2(x)=\beta_0+\beta_1x$. For $D(x)=\exp[V_0(x)]+\exp[V_1(x)]+\exp[V_2(x)]=1+\exp(\alpha_0+\alpha_1x)+\exp(\beta_0+\beta_1x)$,
+\begin{align*}
+ \Pr(Y_i=0\mid x_i)&=\frac{1}{D(x_i)},\\
+ \Pr(Y_i=1\mid x_i)&=\frac{\exp(\alpha_0+\alpha_1x_i)}{D(x_i)},\\
+ \Pr(Y_i=2\mid x_i)&=\frac{\exp(\beta_0+\beta_1x_i)}{D(x_i)}.
+\end{align*}
+Each probability is positive and they sum to one. For $K$ available alternatives this is the \textbf{softmax}, $\sigma(\mathbf z)_j=\exp(z_j)/\sum_{k=1}^K\exp(z_k)$, familiar from multiclass classification. The statistical model can be useful even without literal utility maximisation.
+\item \textbf{Supplementary derivation.} Holding $x_i$ fixed, write $V_k=V_k(x_i)$ and $S_j=\sum_k\exp(V_k-V_j)$. Conditional on $\varepsilon_{ij}=t$, alternative $j$ wins exactly when each other shock is below $t+V_j-V_k$. Independence and the density $F'(t)=e^{-t}\exp(-e^{-t})$ give
+\begin{align*}
+ \Pr(Y_i=j\mid x_i)
+ &=\int_{-\infty}^{\infty}F'(t)\prod_{k\ne j}F(t+V_j-V_k)\,dt\\
+ &=\int_{-\infty}^{\infty} e^{-t}\exp(-S_j e^{-t})\,dt
+ =\int_0^\infty \exp(-S_j u)\,du
+ =\frac{1}{S_j}=\frac{e^{V_j}}{\sum_k e^{V_k}},
+\end{align*}
+where $u=e^{-t}$. \textbf{Recap:} For a given shock on the candidate alternative, all rival utilities must fall below it. The extreme-value CDF turns the joint comparison into a sum of exponentials, leaving one relative weight per option.
+\item \textbf{Reference category.} Adding the same function of $x_i$ to every $V_j(x_i)$ leaves choices unchanged and cancels from every probability. Set one category's intercept and slope to zero for identification. The lecture uses no purchase: $\alpha$ and $\beta$ measure systematic utility relative to it, on the normalised shock scale. Changing the base changes the reported coefficients, not the predictions.
+\item \textbf{Recover binary logit.} Remove scarf from the choice set, or take $\alpha_0\to-\infty$ with $x$ and $\alpha_1$ fixed, so the scarf exponential tends to zero. Then $p_2(x)=\Lambda(\beta_0+\beta_1x)$. Setting the scarf coefficients to zero does not remove it: its exponential would be one. Equating the two product indices merely gives them equal shares, not a two-option choice.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-12-04_10/Econometrics1_Lecture10_4Dec.pdf}}{pp. 26--35}
+\sourcecite{\detokenize{source/lectures/2026-12-04_10/MS Econometrics 1 ICBS-01-100 2026-12-04_Captions_English (United Kingdom).txt}}{lines 548--848, 912--946, 1072--1172}
+
+\subsection{Multinomial likelihood and an analogy from physics}
+\begin{itemize}
+\item \textbf{Likelihood.} Let $p_j(x)=\exp[V_j(x)]/D(x)$. With $\boldsymbol\eta=(\alpha_0,\alpha_1,\beta_0,\beta_1)$, observation $i$ contributes the log probability of the chosen alternative:
+\[
+ \ell_i(\boldsymbol\eta;y_i\mid x_i)=
+ \begin{cases}
+ \log[1/D(x_i)], &y_i=0,\\
+ \log[\exp(\alpha_0+\alpha_1x_i)/D(x_i)], &y_i=1,\\
+ \log[\exp(\beta_0+\beta_1x_i)/D(x_i)], &y_i=2.
+ \end{cases}
+\]
+Equivalently it is $\sum_{j=0}^2\mathbf 1\{y_i=j\}\log p_j(x_i)$. For conditionally independent respondents, $\ell(\boldsymbol\eta;\mathbf y\mid\mathbf x)=\sum_{i=1}^N\ell_i(\boldsymbol\eta;y_i\mid x_i)$. Fit the four coefficients jointly by numerical maximisation over $\mathbb R^4$ (when a finite maximum exists), not by running separate binary logits.
+\item \textbf{Boltzmann analogy.} In a three-level hydrogen illustration, take the ground-state energy as zero and assign the excited levels energies $10.2$ and $12.1$ relative to it. Each microstate receives weight $e^{-E/T}$ for appropriately normalised temperature $T>0$. With multiplicities $2,8,18$, the probability of the first excited level is
+\[
+ \frac{8e^{-10.2/T}}{2+8e^{-10.2/T}+18e^{-12.1/T}}.
+\]
+The multiplicity counts distinct microstates with the same weight. Higher $T$ makes energy differences matter less (the hotter-star example was Vega compared with the Sun); at low $T$ the ground state dominates, while at high $T$ the relative weights approach the multiplicities. This shares the softmax form but does not require that atoms make decisions.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-12-04_10/Econometrics1_Lecture10_4Dec.pdf}}{pp. 33--40}
+\sourcecite{\detokenize{source/lectures/2026-12-04_10/MS Econometrics 1 ICBS-01-100 2026-12-04_Captions_English (United Kingdom).txt}}{lines 854--900, 914--1062}
+
+\subsection{Reading the R fit and predicting purchases}
+\begin{itemize}
+\item \textbf{Data and model.} Data may be \emph{wide} (one row per choice occasion) or \emph{long} (one row per occasion--alternative pair). The fitting example reshapes the wide data with \texttt{mlogit.data}, declares \texttt{Outcome} as the chosen alternative, and uses the formula \verb|Outcome ~ 0 |\verb$| OfferedPrice$. The first part specifies no alternative-varying covariate (e.g. separate scarf and puzzle prices would vary by alternative); the second uses a respondent-level offered price with alternative-specific slopes. The displayed coefficient labels and lecture interpretation use outcome 0 as reference, so only outcomes 1 and 2 have reported coefficients.
+\item \textbf{Code from the lecture (transcribed, not executed).}
+\end{itemize}
+{\small
+\begin{verbatim}
+library(mlogit)
+library(ggplot2)
+load("ScarfData.RData")
+# Convert the data to the required format
+df_mlogit <- mlogit.data(data, choice = "Outcome", shape = "wide", varying = NULL)
+# Estimate
+model1 <- mlogit(Outcome ~ 0 | OfferedPrice, data = df_mlogit, reflevel = 1)
+summary(model1)
+\end{verbatim}
+}
+\begin{itemize}
+\item \textbf{Output.} The sample frequencies are $0.417$ for no purchase, $0.375$ for a scarf and $0.208$ for a puzzle. Newton--Raphson takes five iterations and leaves a gradient close to zero. The coefficients describe relative utility (log odds against no purchase), not changes in probabilities.
+\end{itemize}
+\begin{center}
+\begin{tabular}{lrrrr}
+ & Estimate & Std. error & $z$ & $p$-value\\ \hline
+Scarf intercept & 5.079 & 2.144 & 2.37 & 0.0178\\
+Puzzle intercept & 4.538 & 2.225 & 2.04 & 0.0414\\
+Scarf price slope & $-0.636$ & 0.243 & $-2.62$ & 0.0089\\
+Puzzle price slope & $-0.646$ & 0.267 & $-2.42$ & 0.0154\\
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item The plotting code extracts one column per alternative and draws each against \texttt{OfferedPrice}. Identify columns by their actual alternative names or verify their order before labelling. In the transcribed code below, ``Outcome 1'' through ``Outcome 3'' refer to column positions, not to the original outcome codes 0 through 2.
+\end{itemize}
+{\small
+\begin{verbatim}
+phat1 <- predict(model1, newdata = df_mlogit, type = "probabilities")[,1]
+phat2 <- predict(model1, newdata = df_mlogit, type = "probabilities")[,2]
+phat3 <- predict(model1, newdata = df_mlogit, type = "probabilities")[,3]
+
+ggplot(data, aes(x = OfferedPrice)) +
+  geom_line(aes(y = phat1, color = "Outcome 1")) +
+  geom_line(aes(y = phat2, color = "Outcome 2")) +
+  geom_line(aes(y = phat3, color = "Outcome 3")) +
+  labs(y = "Predicted Probability", color = "Outcomes")
+\end{verbatim}
+}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.58\linewidth]{figures/6500af9ff1f0fc4f1653ec0ddc0d9c1240a2229f8f40901b4f22982f12f83d62.pdf}
+\caption{Predicted shares by offered price. The red dotted line is outcome 2 (puzzle).}
+\end{figure}
+\begin{itemize}
+\item \textbf{Predict all alternatives at the same price.} Insert fitted coefficients in $p_0(x),p_1(x),p_2(x)$ using the same denominator $\widehat D(x)=1+\exp(\widehat\alpha_0+\widehat\alpha_1x)+\exp(\widehat\beta_0+\widehat\beta_1x)$ for all three. With the displayed coefficients, at \pounds1 the respective probabilities are about $(0.007,0.630,0.363)$; at \pounds15 they are about $(0.983,0.011,0.006)$. These calculations use the rounded output; \pounds15 is outside the displayed offer range. Both product indices fall with price relative to no purchase, and both products' fitted shares fall across the displayed range. A single coefficient is not a marginal probability effect: changing price changes the denominator too.
+\end{itemize}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.47\linewidth]{figures/a47352331d7131653f197780d80aeee73f97cbecee54c5ce0a1da386b01d5529.pdf}\hfill
+\includegraphics[width=.47\linewidth]{figures/d173ad780d75e334463b5d9f67937f1765bf9066691b6e19f055cc95e77bd501.pdf}
+\caption{Simulated utility differences at a low (left) and high (right) price.}
+\end{figure}
+\begin{itemize}
+\item \textbf{Geometry.} Raising the price shifts the systematic utility differences left and down while leaving the shock distribution and actual decision boundaries unchanged. At a low price the cloud lies mainly in the scarf and puzzle regions; at a high price most draws lie in the no-purchase region. The simulated proportions visualise the change, rather than replacing the exact fitted probabilities.
+\end{itemize}
+\sourceinfo{The slide prints \texttt{reflevel = 1}; the caption describes selecting the first level (outcome 0) and the output has coefficients for 1 and 2. Read the intended base from the output; do not assume that a numeric argument will select that category in every package version. Slide p. 47 has a stale ``Bottle'' legend for outcome 2; the experiment and model define it as puzzle. The live discussion mixes examples and gives a rough high-price rejection share near one half; the plug-in examples above use the coefficients printed on p. 45, and the plots and simulations need not reproduce those examples exactly.}
+\sourcecite{\detokenize{source/lectures/2026-12-04_10/Econometrics1_Lecture10_4Dec.pdf}}{pp. 44--49}
+\sourcecite{\detokenize{source/lectures/2026-12-04_10/MS Econometrics 1 ICBS-01-100 2026-12-04_Captions_English (United Kingdom).txt}}{lines 1174--1418}
+
+\subsection{Luce independence of irrelevant alternatives (IIA)}
+\begin{itemize}
+\item \textbf{Restriction.} For available alternatives $j$ and $k$ at given $x$,
+\[
+ \frac{p_j(x)}{p_k(x)}=\exp[V_j(x)-V_k(x)].
+\]
+A third option changes the individual probabilities through the denominator but, holding the remaining indices fixed, not their ratio. If alternative $h$ is removed, $p_j$ becomes $p_j/(1-p_h)$ for $j\ne h$. Removed share is reallocated in proportion to the old shares of the remaining choices. This is a consequence of the MNL functional form derived from independent Type I extreme value shocks across options.
+\item \textbf{Red bus--blue bus.} If walking and taking the red bus initially each have a $1/2$ share, adding an identical blue bus gives each option $1/3$ in MNL with equal indices. If riders care only about taking a bus, the more plausible split is $1/2$ walking and $1/4$ on each bus. An unobserved taste for bus travel raises both bus utilities; the shocks are not independent. When colour is irrelevant and only mode matters, a binary walk--bus model avoids treating the clone as a distinct mode.
+\end{itemize}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.47\linewidth]{figures/7cf159b23c4a40f8d4d64b87a07c3a9d2464b2ea24c87f9f55a7cbcfb51537e4.pdf}\hfill
+\includegraphics[width=.47\linewidth]{figures/b3213f50a5f46302b82d2f020f2d786abcb50da2f9a09b0ae00d9e2fca8293bf.pdf}
+\caption{Puzzle versus no purchase: observed first choices among non-scarf choosers (left) and hypothetical fallback for scarf choosers (right).}
+\end{figure}
+\begin{itemize}
+\item \textbf{Class check.} Brand affinity, gift shopping or tight budgets can shift unobserved demand for both products in the same direction. The lecture fits puzzle demand relative to no purchase for students who did not pick scarf first, then compares it with the fallback answers of students who did. Under the i.i.d. extreme-value model, conditional on the price, the relative preference for puzzle versus no purchase should be the same in both groups. The two plots differ; the small sample, sample split and hypothetical fallback make this suggestive rather than decisive. An upward slope in the fallback plot is not strong evidence of upward-sloping market demand.
+\item \textbf{Takeaway.} MNL is a useful benchmark for choice probabilities, but examine whether close substitutes share unobserved appeal before using it to predict entry, exit or substitution. McFadden highlighted this trade-off between broad empirical usefulness and a restrictive behavioural substitution rule.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-12-04_10/Econometrics1_Lecture10_4Dec.pdf}}{pp. 53--59}
+\sourcecite{\detokenize{source/lectures/2026-12-04_10/MS Econometrics 1 ICBS-01-100 2026-12-04_Captions_English (United Kingdom).txt}}{lines 1420--1588}
+\clearpage

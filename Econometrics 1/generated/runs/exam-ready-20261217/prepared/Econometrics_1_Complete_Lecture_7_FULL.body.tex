@@ -1,0 +1,138 @@
+\section{Lecture 7: Difference-in-Differences and Event Studies --- supplementary (17 November 2026)}
+
+\label{lecture:7}
+
+% Body only; the wrapper supplies the dated lecture heading and contents.
+\subsection{Group presentation: applying event-study methods}
+\begin{itemize}
+\item Each group is assigned a paper and replicates the specified results, typically a regression and a figure, using the journal's replication package. Explain the research question, the estimating equations and identification, the main findings and what they mean for a policymaker or business leader. Replicate the designated outputs rather than the whole paper or an unassigned extension.
+\item Assessment covers academic substance, clarity and engagement of delivery and slides, and whether the submitted R code runs and is clearly structured and commented. Aim for about ten minutes, with everyone presenting for approximately equal time; there is no Q\&A. Do not contact the authors or discuss the assignment with other groups in this or the previous cohort. Generative AI may assist (e.g. translating Stata to R), but the group must check, understand and take responsibility for the code.
+\item Submit slides and R code by noon on the Wednesday of Week 10 and present in the assigned Thursday or Friday slot; use the official brief and timetable for the exact dates.
+\end{itemize}
+\sourceinfo{Slide p. 8 lists Wednesday 10 and Thursday 11 December; the live deliveries add Friday, but give conflicting numbered dates. The Week 7 guidance says about ten minutes (earlier introductory material gave a different time); the official brief and timetable control.}
+\sourcecite{\detokenize{source/lectures/2026-11-17_07/Econometrics 1 - Lecture 7.pdf}}{pp. 5--18}
+\sourcecite{\detokenize{source/lectures/2026-11-17_07/MS Econometrics 1 ICBS-03-300 2026-11-17_Captions_English (United Kingdom).txt}}{lines 30--236}
+\sourcecite{\detokenize{source/lectures/2026-11-17_07/MS Econometrics 1 ICBS-LG-LG101 2026-11-17_Captions_English (United Kingdom).txt}}{lines 86--350}
+
+\subsection{Swiss referenda: isolating the effect of poll closeness}
+\begin{itemize}
+\item \textbf{Reading.} Miller (2023), \emph{An Introductory Guide to Event Study Models}, \emph{Journal of Economic Perspectives} 37(2), 203--230, replaces the textbook reading for this week. Read the full article; methods beyond the lecture discussion are not required for understanding this lecture.
+\item \textbf{Question and data.} Bursztyn, Cantoni, Funk, Sch\"onberg and Yuchtman (2024, \emph{JEEA}) study whether information that a vote will be close increases turnout. They use 52 national referenda observed in the canton of Geneva. Early voting is common (90\% of those voting in the sample voted by post); the last poll was typically released about 11 days before voting day. Daily \textbf{net turnout} divides incoming ballots by the stock of eligible voters who had not yet voted. It is not cumulative turnout.
+\item \textbf{Identification problem.} Voters may turn out when they believe their vote is more likely to matter, but issue importance can also make a referendum both closer and more salient, and campaign activity can change with expected closeness. A regression of turnout on closeness would mix these channels with the effect of voters' beliefs. The ideal experiment would randomly change beliefs about closeness while holding the issue and political supply side fixed. Instead exploit the sharp release of new poll information, comparing the change around close and non-close poll releases. Poll closeness is not itself randomly assigned; the design needs a credible counterfactual turnout trend.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-11-17_07/Econometrics 1 - Lecture 7.pdf}}{pp. 21--37}
+\sourcecite{\detokenize{source/lectures/2026-11-17_07/MS Econometrics 1 ICBS-03-300 2026-11-17_Captions_English (United Kingdom).txt}}{lines 242--446}
+\sourcecite{\detokenize{source/lectures/2026-11-17_07/MS Econometrics 1 ICBS-LG-LG101 2026-11-17_Captions_English (United Kingdom).txt}}{lines 352--606}
+
+\subsection{Two periods: difference-in-differences}
+\begin{itemize}
+\item \textbf{Setup.} Take one day before and one day after the poll for each referendum $i$. Let $T_i$ (\texttt{TREAT}) be one for close polls and $P_t$ (\texttt{POST}) one for the day after. The saturated $2\times2$ regression is
+\[
+y_{it}=\beta_0+\beta_1 T_i+\beta_2 P_t+\beta_3(T_iP_t)+\varepsilon_{it}.
+\]
+\begin{center}
+\begin{tabular}{lccc}
+& Pre & Post & Post $-$ pre\\\hline
+Control & $\beta_0$ & $\beta_0+\beta_2$ & $\beta_2$\\
+Treated & $\beta_0+\beta_1$ & $\beta_0+\beta_1+\beta_2+\beta_3$ & $\beta_2+\beta_3$
+\end{tabular}
+\end{center}
+\item \textbf{Estimator.} If $\bar y_{g,p}$ is the observed mean for treatment status $g$ and period $p$, then
+\[
+\hat\beta_3=(\bar y_{1,1}-\bar y_{1,0})-(\bar y_{0,1}-\bar y_{0,0}).
+\]
+It is also the post-period group gap minus the pre-period group gap. \textbf{Recap:} remove the baseline gap and the movement common to both groups; the interaction measures the change in their gap.
+\end{itemize}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.65\linewidth]{figures/d9e1060946c8ca489377984b1e437f7866e8d6369f18c4ed536ae1182daa9281.pdf}
+\caption{Two-period net turnout: observed group means and the treated counterfactual.}
+\end{figure}
+\begin{itemize}
+\item \textbf{Results.} For 104 referendum-day observations, the coefficients are intercept $4.279$ ($0.290$), treated $0.0898$ ($0.431$), post $-1.476$ ($0.317$), and treated $\times$ post $0.955$ ($0.516$), with standard errors in parentheses. Net turnout falls in both groups over these two selected days, but falls by about $0.955$ percentage points less in the close group. The control group's fall is not the estimated effect of close news. Its observed pre and post means are about $4.279$ and $2.803$; applying its change to the close group's pre mean of about $4.369$ gives a counterfactual near $2.893$, versus an observed post mean near $3.848$. The post-treatment gap alone would include the initial gap.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-11-17_07/Econometrics 1 - Lecture 7.pdf}}{pp. 35--44}
+\sourcecite{\detokenize{source/lectures/2026-11-17_07/MS Econometrics 1 ICBS-03-300 2026-11-17_Captions_English (United Kingdom).txt}}{lines 384--770}
+\sourcecite{\detokenize{source/lectures/2026-11-17_07/MS Econometrics 1 ICBS-LG-LG101 2026-11-17_Captions_English (United Kingdom).txt}}{lines 520--862}
+
+\subsection{Parallel trends: the missing counterfactual}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.65\linewidth]{figures/df4fdb288a4ca79e935c39674cbd9b20d4b980cb948f537476072dd19e3b6372.pdf}
+\caption{Illustrative change to the control baseline with post-period means held fixed.}
+\end{figure}
+\begin{itemize}
+\item \textbf{Assumptions.} Let $Y_{it}(0)$ denote net turnout without close-poll treatment. In the two-period design we need no treatment effect in the pre period (no anticipation) and
+\[
+E[Y_{i,post}(0)-Y_{i,pre}(0)\mid T_i=1]
+=E[Y_{i,post}(0)-Y_{i,pre}(0)\mid T_i=0].
+\]
+Under these conditions the untreated post mean for the treated group would be $\beta_0+\beta_1+\beta_2$, so $\beta_3$ identifies the average treatment effect for the treated. Baseline levels need not match. Follow the dashed line in the figure: lowering the control baseline while holding its post mean fixed makes the control drop smaller, raises the constructed treated counterfactual, and reduces the estimated treatment effect. A differential change in the untreated outcome, spillovers that contaminate the control comparison, or anticipation can undermine the interpretation.
+\item \textbf{Economic plausibility matters.} Comparing large and small firms before and after Brexit would net out common changes but not an existing differential trend in firm outcomes; one must argue why their outcomes would have changed similarly without the event.
+\end{itemize}
+\Needspace{.36\textheight}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.57\linewidth]{figures/9a79abd17a20f9493541c560ae8179ddbf46f571808b5ff84620a5cf6d3e1d64.pdf}
+\caption{Mobile phone ownership in the Millennium Villages and comparison areas (Clemens and Demombynes, 2011).}
+\end{figure}
+\begin{itemize}
+\item \textbf{Why a before--after estimate can mislead.} Mobile phone ownership rose in Kenya's Millennium Villages after a package of interventions. It rose sharply in Kenya, rural Kenya and the surrounding region too. The regional trend makes the villages' pre--post change poor evidence of an effect of the project; the regional comparison in turn is only informative to the extent it approximates the untreated trajectory.
+\item \textbf{Historical comparison: John Snow.} The water-company comparison in 19th-century London is an early example of the same logic, distinct from the Broad Street pump episode. Relative to Southwark and Vauxhall, Lambeth switched to a cleaner supply. The slide reports presumed similar mortality in 1849 and 1854 cholera deaths per 10,000 houses of 315 for Southwark and Vauxhall versus 38 for Lambeth. The 1854 gap supports the waterborne explanation if initial risks and counterfactual changes were comparable; the baseline is presumed, not a measured pre-period difference in this table.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-11-17_07/Econometrics 1 - Lecture 7.pdf}}{pp. 45--59}
+\sourcecite{\detokenize{source/lectures/2026-11-17_07/MS Econometrics 1 ICBS-03-300 2026-11-17_Captions_English (United Kingdom).txt}}{lines 774--1066}
+\sourcecite{\detokenize{source/lectures/2026-11-17_07/MS Econometrics 1 ICBS-LG-LG101 2026-11-17_Captions_English (United Kingdom).txt}}{lines 864--1246}
+
+\subsection{From one post coefficient to an event-time profile}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.55\linewidth]{figures/64907ebc0b01034756cc4f057aaec37138a768213f326e2b9e14c3f7fc8a00ca.pdf}
+\caption{Daily net turnout by poll closeness and voting day relative to poll release.}
+\end{figure}
+\begin{itemize}
+\item \textbf{Data and specification.} The Geneva event-study panel is unbalanced, with 52 votes and observations from five voting days before to nine after poll release (endpoint labelled $9+$ in the figures). Align observations by voting days since each poll, not by common calendar date. The two-period regression can be written $y_{it}=\beta_3 T_iP_t+\alpha_i+\delta_t+\varepsilon_{it}$: unit fixed effects absorb $T_i$, time fixed effects absorb $P_t$. For a many-period event study, replace $T_iP_t$ with a separate treatment interaction for each relative period except a reference period.
+\item \textbf{General notation.} Let $s_i$ be the event date for a treated unit, $D_{it}^{(j)}=\mathbf 1\{i\text{ is treated and }t-s_i=j\}$ and $\mathcal J=\{-m,\ldots,-1,1,\ldots,n\}$. The lecture specification is
+\[
+y_{it}=\sum_{j\in\mathcal J}\gamma_jD_{it}^{(j)}+\alpha_i+\delta_t+X_{it}'\beta+\varepsilon_{it},
+\]
+with optional controls $X_{it}$. Here $j<0$ terms are leads, $j>0$ terms are lags, and $j=0$ is the reference; other applications may choose e.g. $j=-1$. Including every group-by-event-day interaction in the aligned Geneva panel would duplicate the fixed group indicator when the interacted days exhaust the sample. Omit one to identify differences relative to it. Choose a reference not yet affected by treatment; for this lecture's Geneva comparison the release day is treated as the reference before the turnout response.
+\item \textbf{Geneva coding.} Let $d$ itself be event time. Estimate 
+\[
+y_{id}=\sum_{j\in\mathcal J}\gamma_j\mathbf 1\{\mathrm{Close}_i=1,\ d=j\}+\alpha_i+\delta_d+\varepsilon_{id}.
+\]
+The 2019 Stop the Sprawl referendum was forecast to be close, regardless of the eventual vote margin. At $d=-2$ only its $j=-2$ column is one, at $d=1$ only its $j=1$ column is one, and at $d=0$ all are zero. For the 2017 Energy Strategy referendum, classified as not close, every interaction is zero. The vote effects account for persistent differences across referenda; event-day effects account for common dynamics around release.
+\end{itemize}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.68\linewidth]{figures/4b650d4ca632e2f27f6603e072777859ab2028629a0e4a6dc8bce6d5d8acef76.pdf}
+\caption{Binary closeness: event-time coefficients relative to poll release, with confidence intervals.}
+\end{figure}
+\begin{itemize}
+\item \textbf{Reading the coefficient plot.} In the balanced two-group analogue, $\gamma_j$ is the close-minus-not-close turnout gap at $j$ minus the same gap at $0$; here the fixed-effects regression fits that relative pattern on the available observations. The reference is zero by normalisation, not an estimated zero with exceptional precision. The leads are near zero with substantial uncertainty; the first post-release coefficient is about one percentage point, followed by smaller estimates moving back towards zero. It need not exactly equal the two-day DiD: the reference period and estimation sample differ. An event study shows the timing of the turnout response, not by itself how much final cumulative turnout increased.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-11-17_07/Econometrics 1 - Lecture 7.pdf}}{pp. 62--85}
+\sourcecite{\detokenize{source/lectures/2026-11-17_07/MS Econometrics 1 ICBS-03-300 2026-11-17_Captions_English (United Kingdom).txt}}{lines 1074--1490}
+\sourcecite{\detokenize{source/lectures/2026-11-17_07/MS Econometrics 1 ICBS-LG-LG101 2026-11-17_Captions_English (United Kingdom).txt}}{lines 1290--1674}
+
+\subsection{Treatment intensity and pre-trend diagnostics}
+\begin{itemize}
+\item \textbf{Intensity.} If events have different magnitudes (e.g. different percentage cigarette-tax increases), interact relative-period dummies with the size of the shock, rather than only a treatment indicator. For referendum $v$ let $c_v$ measure poll closeness; it does not vary over event days. The intensity form is
+\[
+\mathrm{turnout}_{vd}=\sum_{j\in\mathcal J}\beta_j c_v\,\mathbf 1\{d=j\}+\alpha_v+\gamma_d+\varepsilon_{vd}.
+\]
+Here $\gamma_d$ denotes an event-day fixed effect, not the coefficient on binary closeness above. With the release-day interaction omitted, $\beta_j$ measures how the turnout change from the reference day to $j$ differs per unit of closeness. This specification assumes a linear relation with the dose at each horizon. Main-effect closeness is absorbed by vote fixed effects.
+\end{itemize}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.68\linewidth]{figures/b9102eb92d045becea0c70ad447bad36d79d94dd28c7781b939318b5db9c169e.pdf}
+\caption{Continuous closeness: event-time coefficients relative to poll release. The vertical scale differs from the binary specification.}
+\end{figure}
+\begin{itemize}
+\item \textbf{Pre-trends versus parallel trends.} With no anticipation and similar untreated trends, there should be no systematic pre-event movement in the close--non-close gap relative to the reference. Inspect the leads and their uncertainty; one can also jointly test whether all estimated leads equal zero. An apparent effect before treatment can indicate an underlying differential trend, anticipation, a misdated event or other contemporaneous news. A steady group-level gap is compatible with parallel trends; a changing gap before release is the warning.
+\item \textbf{Do not read a pre-trend check as proof.} Noisy leads can miss economically important differences, and even genuine historical parallel trends do not show what the treated group's trajectory would have been after the event without treatment. The Geneva figures' pre-release patterns support, but cannot establish, the required counterfactual; the design also needs a reason that no other differential shock arrives at release. This graphical check is most directly interpretable in designs with a never-treated comparison group. \textbf{Recap:} the graph shows when the group gap changes; identification depends on why it changes then.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-11-17_07/Econometrics 1 - Lecture 7.pdf}}{pp. 86--92}
+\sourcecite{\detokenize{source/lectures/2026-11-17_07/MS Econometrics 1 ICBS-03-300 2026-11-17_Captions_English (United Kingdom).txt}}{lines 1488--1714}
+\sourcecite{\detokenize{source/lectures/2026-11-17_07/MS Econometrics 1 ICBS-LG-LG101 2026-11-17_Captions_English (United Kingdom).txt}}{lines 1674--1996}
+\clearpage

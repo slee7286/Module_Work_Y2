@@ -1,0 +1,136 @@
+\section{Lecture 8: Introduction to Maximum Likelihood (24 November 2026)}
+
+\label{lecture:8}
+
+% Lecture body only; dated heading and contents supplied by wrapper.
+\subsection{The likelihood as an objective function}
+\begin{itemize}
+\item Instead of choosing an estimator by orthogonality or by minimising squared residuals, specify how the data are generated and choose the parameter that makes the observed sample most likely under that model.
+  \begin{itemize}
+  \item In the sampling model, the parameter is held fixed and outcomes vary. In the likelihood, the data are held fixed and the parameter varies. The formula is the same, but the likelihood is not a probability distribution over parameter values.
+  \item For discrete outcomes use probability masses; for continuous outcomes use densities. A density at an observed point is not the probability of that exact point.
+  \end{itemize}
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-11-24_08/Econometrics 1 - Lecture 8.pdf}}{pp. 3--5, 13--18, 39--50}
+\sourcecite{\detokenize{source/lectures/2026-11-24_08/MS Econometrics 1 ICBS-03-300 2026-11-24_Captions_English (United Kingdom).txt}}{lines 74--122, 494--548}
+\sourcecite{\detokenize{source/lectures/2026-11-24_08/MS Econometrics 1 ICBS-LG-LG101 2026-11-24_Captions_English (United Kingdom).txt}}{lines 94--148, 488--538, 950--972}
+
+\subsection{Bernoulli model: demand at a single price}
+\begin{itemize}
+\item \textbf{Imperial notepad experiment.} Each participant indicates whether they would buy the notepad for \pounds6 if randomly selected to transact. The experiment measures demand at one offer price, not a demand curve or the demand of all shop customers.
+\item \textbf{Model.} Let $Y_i=1$ denote acceptance and $Y_i=0$ refusal. A common parameter $\theta\in[0,1]$ gives $\Pr_\theta(Y_i=1)=\theta$ and $\Pr_\theta(Y_i=0)=1-\theta$, or $\Pr_\theta(Y_i=y_i)=\theta^{y_i}(1-\theta)^{1-y_i}$ for $y_i\in\{0,1\}$, interpreted at the endpoints by continuity. These are the model probabilities, not participants' subjective assessments after deciding.
+\item \textbf{Joint probability.} For independent decisions, with $a=\sum_{i=1}^N y_i$ acceptances and $r=N-a$ refusals,
+\[
+\Pr_\theta(Y_1=y_1,\ldots,Y_N=y_N)
+=\prod_{i=1}^{N}\theta^{y_i}(1-\theta)^{1-y_i}
+=\theta^a(1-\theta)^r.
+\]
+  \begin{itemize}
+  \item One particular set of four acceptances and one refusal has probability $\theta^4(1-\theta)$; one particular acceptance and four refusals has probability $\theta(1-\theta)^4$. If the observation were only the total $a$, its binomial probability would also include $\binom Na$. That factor changes the level of the likelihood but not its maximiser: its log is constant in $\theta$.
+  \item If one participant copies another exactly, their joint event contributes one independent decision, not two. More general dependence requires a joint model; the product of marginal probabilities need not hold.
+  \end{itemize}
+\end{itemize}
+\sourceinfo{Slide p. 10 prints the piecewise mass with $\Pr(Y=1)$ on the left in both cases; the correct left side is $\Pr(Y=y)$. The deck lists retail at \pounds17.95; live deliveries quote \pounds19.30. The stable experimental offer was \pounds6.}
+\sourcecite{\detokenize{source/lectures/2026-11-24_08/Econometrics 1 - Lecture 8.pdf}}{pp. 7--15}
+\sourcecite{\detokenize{source/lectures/2026-11-24_08/MS Econometrics 1 ICBS-03-300 2026-11-24_Captions_English (United Kingdom).txt}}{lines 136--344, 356--488, 844--882}
+\sourcecite{\detokenize{source/lectures/2026-11-24_08/MS Econometrics 1 ICBS-LG-LG101 2026-11-24_Captions_English (United Kingdom).txt}}{lines 152--486, 816--874}
+
+\subsection{Maximising the likelihood and the log-likelihood}
+\begin{itemize}
+\item For $L(\theta;y_1,\ldots,y_N)=\theta^a(1-\theta)^r$, define
+\[
+\widehat\theta\in\arg\max_{\theta\in[0,1]}L(\theta;y_1,\ldots,y_N)
+=\arg\max_{\theta\in[0,1]}\ell(\theta;y_1,\ldots,y_N),
+\]
+where $\ell=\log L=a\log\theta+r\log(1-\theta)$ in the interior. The log is strictly increasing on positive numbers; it preserves the ranking of parameter candidates. A zero likelihood can be treated as log-likelihood $-\infty$. The log also replaces products of many small masses (which can round to zero in floating-point arithmetic) with sums that are simpler to compute and differentiate.
+\item \textbf{Interior estimate.} If $a,r>0$,
+\[
+ 0=\left.\frac{\partial \ell}{\partial\theta}\right|_{\theta=\widehat\theta}
+ =\frac{a}{\widehat\theta}-\frac{r}{1-\widehat\theta}
+ \iff a(1-\widehat\theta)=r\widehat\theta
+ \iff \widehat\theta=\frac{a}{a+r}=\frac1N\sum_{i=1}^N y_i.
+\]
+The second derivative $-a/\theta^2-r/(1-\theta)^2<0$ verifies a maximum. If every participant refuses, $\widehat\theta=0$; if every participant accepts, $\widehat\theta=1$; neither boundary case needs an interior first-order condition.
+\item \textbf{Recap.} As the candidate acceptance probability rises, each acceptance makes the observed data more likely and each refusal makes them less likely. Their opposing contributions to the derivative balance exactly at the observed acceptance share.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-11-24_08/Econometrics 1 - Lecture 8.pdf}}{pp. 16--31}
+\sourcecite{\detokenize{source/lectures/2026-11-24_08/MS Econometrics 1 ICBS-03-300 2026-11-24_Captions_English (United Kingdom).txt}}{lines 542--704}
+\sourcecite{\detokenize{source/lectures/2026-11-24_08/MS Econometrics 1 ICBS-LG-LG101 2026-11-24_Captions_English (United Kingdom).txt}}{lines 540--718}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.46\linewidth]{figures/1fe9f9228f1333ad8dddaf6bc20ad3f22791d482ac4b3e18216b890866222ead.pdf}\hfill
+\includegraphics[width=.46\linewidth]{figures/14566e89498fd47fc94feffd616930c6aee04a4c31a8d846942c22344039222e.pdf}
+\caption{Notepad example: likelihood (left) and log-likelihood (right).}
+\end{figure}
+\begin{itemize}
+\item The vertical scales are very different but the estimate sits at the same horizontal coordinate in both plots. The live classroom estimates illustrate sampling variation: $9/32\simeq0.28$ and $26/44\simeq0.59$ for the two class samples, respectively. Neither gives the entire demand curve; generalising even the single-price estimate requires a representative target sample.
+\end{itemize}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.57\linewidth]{figures/19332b34f4343a4b0cc3163c0084968165bad5f795aa8239a5675ea86c18dd0f.pdf}
+\caption{Point estimate and nested confidence intervals in the slide example.}
+\end{figure}
+\begin{itemize}
+\item \textbf{Likelihood-based inference (intuition).} Retain candidate values within a calibrated drop from the peak of the log-likelihood. A higher confidence level allows a larger drop and gives a wider interval (99\%, 95\%, 90\% from widest to narrowest). Construction and choice of critical values are beyond this lecture's point-estimation focus.
+\end{itemize}
+\sourceinfo{The deck plots a separate illustration centred near 0.5, not either recorded live estimate. Caption 1 alternates between 32 and 33; use its explicit plotted and computed example $9/32$ (lines 712--766), not the 33 used in the binomial discussion. Caption 2 initially mentions a different denominator but corrects to the approximately 59\% example.}
+\sourcecite{\detokenize{source/lectures/2026-11-24_08/Econometrics 1 - Lecture 8.pdf}}{pp. 32--36}
+\sourcecite{\detokenize{source/lectures/2026-11-24_08/MS Econometrics 1 ICBS-03-300 2026-11-24_Captions_English (United Kingdom).txt}}{lines 712--804}
+\sourcecite{\detokenize{source/lectures/2026-11-24_08/MS Econometrics 1 ICBS-LG-LG101 2026-11-24_Captions_English (United Kingdom).txt}}{lines 690--790}
+
+\subsection{Gaussian regression: when ML reproduces least squares}
+\begin{itemize}
+\item \textbf{Lahore microenterprises.} For roughly 650 enterprises in and around Lahore from Bari et al. (2024), model $y_i=\log(\mathrm{revenue}_i)$ using $x_i=\log(\mathrm{capital}_i)$ as $y_i=\beta x_i+\varepsilon_i$ in the no-intercept formulation (the plots use demeaned logs).
+\item \textbf{Distributional assumption.} The normal density with mean $\mu$ and variance $\sigma^2>0$ is
+\[
+ f(e;\mu,\sigma^2)=\frac{1}{\sqrt{2\pi\sigma^2}}
+   \exp\left(-\frac{(e-\mu)^2}{2\sigma^2}\right).
+\]
+Conditional on the regressors assume independent $\varepsilon_i\sim N(0,\sigma^2)$ with common variance. This is stronger than imposing zero conditional mean for OLS: it specifies the whole conditional distribution. Shared shocks across enterprises could invalidate the independence factorisation. Variance that differs by observation would invalidate the common-variance objective.
+\item \textbf{From error density to joint outcome density.} For given $x_i$, $y_i$ is $\varepsilon_i$ shifted by $\beta x_i$. Hence
+\[
+ f(y_i\mid x_i;\beta,\sigma^2)=\frac1{\sqrt{2\pi\sigma^2}}
+     \exp\left(-\frac{(y_i-\beta x_i)^2}{2\sigma^2}\right).
+\]
+Writing $S(\beta)=\sum_{i=1}^N(y_i-\beta x_i)^2$, conditional independence gives
+\begin{align*}
+ L(\beta,\sigma^2;y_1,\ldots,y_N,x_1,\ldots,x_N)
+ &=f(y_1,\ldots,y_N\mid x_1,\ldots,x_N;\beta,\sigma^2)\\
+ &=\prod_{i=1}^N f(y_i\mid x_i;\beta,\sigma^2)
+ =(2\pi\sigma^2)^{-N/2}\exp\left(-\frac{S(\beta)}{2\sigma^2}\right),\\
+ \ell(\beta,\sigma^2)&=-\frac N2\log(2\pi\sigma^2)-\frac{S(\beta)}{2\sigma^2}.
+\end{align*}
+The product of exponentials adds exponents; the log then removes the exponential. For any $\sigma^2>0$, the first term does not involve $\beta$, and the second term is a negative multiple of $S(\beta)$.
+\item \textbf{Slope.} For $\sum_i x_i^2>0$,
+\begin{align*}
+ 0=\left.\frac{\partial\ell(\beta,\sigma^2)}{\partial\beta}\right|_{\beta=\widehat\beta_{\mathrm{ML}}}
+ &=\frac1{\sigma^2}\sum_{i=1}^N (y_i-\widehat\beta_{\mathrm{ML}}x_i)x_i,\\
+ \widehat\beta_{\mathrm{ML}}&=\frac{\sum_{i=1}^N x_i y_i}{\sum_{i=1}^N x_i^2}=\widehat\beta_{\mathrm{OLS}}.
+\end{align*}
+\end{itemize}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.95\linewidth]{figures/9939a3e8ff9591f2c2b4dd4c1f51a9d75cf652548dca93b0706dcc29fe290ff6.pdf}
+\caption{Demeaned Lahore data and the Gaussian log-likelihood across slope candidates.}
+\end{figure}
+\begin{itemize}
+\item \textbf{Recap.} Moving from a flat line towards the best-fitting slope lowers the sum of squared residuals and raises the log-likelihood; going too steep does the reverse. The equivalence comes from the quadratic exponent of the normal density, not from a requirement that OLS errors be normal. A different error density can penalise large residuals differently. Historically, Gauss used noisy observations to predict where Ceres would reappear; his later exposition connected least squares with normally distributed observation errors.
+\end{itemize}
+\sourcecite{\detokenize{source/lectures/2026-11-24_08/Econometrics 1 - Lecture 8.pdf}}{pp. 39--74}
+\sourcecite{\detokenize{source/lectures/2026-11-24_08/MS Econometrics 1 ICBS-LG-LG101 2026-11-24_Captions_English (United Kingdom).txt}}{lines 928--1310}
+
+\subsection{A general ML workflow and two properties}
+\begin{enumerate}
+\item \textbf{Specify the sampling model.} Can you write the mass or density of the outcome(s) given the observed inputs and the parameters? A conditional mean alone is not a likelihood.
+\item \textbf{Construct the log-likelihood.} When the conditional joint model factorises, either log the product or sum the individual log contributions directly. With dependence, use the actual joint model rather than assuming a product of marginals.
+\item \textbf{Optimise over admissible values.} If there is a closed form, derive it and check the maximum, not just a zero derivative. If the first-order equations cannot be solved algebraically, use numerical optimisation of the log-likelihood.
+\end{enumerate}
+\begin{itemize}
+\item \textbf{Consistency.} Under correct specification, identification and regularity conditions, $\widehat\theta_N\xrightarrow{p}\theta_0$ as $N\to\infty$. Correct specification alone does not distinguish observationally equivalent parameter values.
+\item \textbf{Invariance.} For a transformation $\gamma=g(\theta)$, the ML estimate of $\gamma$ is $\widehat\gamma=g(\widehat\theta)$ (for a many-to-one map, use the likelihood profiled over values with the same $\gamma$). For instance, the estimated refusal probability is $1-\widehat\theta$.
+\end{itemize}
+\sourceinfo{The slide states consistency with a correctly written model and states invariance for a continuous differentiable transformation; the study wording adds the conditions needed for consistency and clarifies the definition for a many-to-one transformation.}
+\sourcecite{\detokenize{source/lectures/2026-11-24_08/Econometrics 1 - Lecture 8.pdf}}{pp. 75--83}
+\sourcecite{\detokenize{source/lectures/2026-11-24_08/MS Econometrics 1 ICBS-LG-LG101 2026-11-24_Captions_English (United Kingdom).txt}}{lines 1312--1444}
+\clearpage

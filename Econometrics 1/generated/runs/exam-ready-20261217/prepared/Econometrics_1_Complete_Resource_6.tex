@@ -1,0 +1,220 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Econometrics 1}
+\fancyhead[R]{\small Study notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{gray}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{gray}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\LARGE\bfseries Class 6 --- Panel Data\par}
+  \vspace{0.6cm}
+  {\large Econometrics 1\par}
+  \vspace{0.3cm}
+  {\large 2026--27\par}
+  \vfill
+  {\small CITATION-FREE STUDY NOTES: content not independently fact-checked\par}
+\end{titlepage}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\section{Class 6: Panel Data (12 November 2026, handout date)}
+
+\label{class:6}
+
+% Native transcription of the handout; supplied answers follow each complete exercise.
+\Needspace{11\baselineskip}
+\subsection{Discussion Exercise 6.1: Unemployment and US voting.}
+\noindent\textbf{Question.}
+Keir is keen to understand the results of the 2024 US Presidential Election. He obtains data from US states (which he indexes $i$), from the years 2020 (which he denotes $t=0$) and 2024 ($t=1$). He denotes by $y_{it}$ the net Republican margin of victory (that is, so that $y_{it}>0$ if the Republican party won state $i$ at time $t$, and $y_{it}<0$ if the Democratic party won). He denotes by $x_{it}$ the log of the unemployment rate in state $i$ at time $t$. He runs the following regression:
+\[y_{it}=\beta\cdot x_{it}+\mu_i+\delta_t+\varepsilon_{it}.\]
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\item How should Keir interpret the parameter $\beta$?
+\item What is ‘$\delta_t$’? Why is it important – in this context – to include this term in this regression?
+\item Which term here refers to the ‘state fixed effects’? Give some practical examples of variables that might be part of this ‘state fixed effect’.
+\item Keir’s friend, Rachel, expresses some concern: “I think you have a problem of time-varying unobservables, Keir.” Explain what Rachel means, and why this might be a problem for Keir’s approach.
+\end{enumerate}
+
+\medskip\noindent\textbf{Supplied class solution.}
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\item $\beta$ measures the association between log unemployment and the net Republican margin, controlling for state and year fixed effects. A positive slope means higher unemployment is associated with a higher Republican margin; a negative slope means a lower margin, favouring Democrats. A 1\% relative increase in unemployment is associated with approximately $0.01\beta$ units of the margin, not $\beta$ units.
+\item $\delta_t$ is the year fixed effect: it absorbs common changes such as national unemployment or inflation, nationwide sentiment about the parties, and national events (scandals, foreign-policy decisions, natural disasters). Without it a nationwide downturn and common voting shift could be misattributed to state unemployment.
+\item $\mu_i$ is the state fixed effect: it absorbs persistent differences in demographics (ethnicity, education, urban/rural mix), political culture, industrial structure (California tech, Texas oil) and voting institutions (ID requirements or mail-in access), to the extent they are constant. Identification uses changes within states.
+\item A state-specific industry collapse can raise unemployment and shift voters’ preferences; a state stimulus or tax reform could also affect both. Such changing local factors are not absorbed by either fixed effect and can bias the slope. The fitted association is not on its own a causal effect.
+\end{enumerate}
+
+
+\Needspace{12\baselineskip}
+\subsection{Algebraic Exercise 6.1: Example exam question.}\label{practice:1}
+\noindent\textbf{Question.}
+(Note: This is not a question about panel data: this is an opportunity to revise some of the key algebraic techniques from our discussion of matrix algebra and OLS.)
+
+Alex is a researcher studying the relationship between earnings, age and experience. He has a sample of $N=1000$ employed respondents; he indexes respondents by $i\in\{1,\ldots,N\}$. Alex plans to run the following regression:
+\[y_i=\beta_0+\beta_1\cdot x_i+\beta_2\cdot z_i+\varepsilon_i,\]
+where $y_i$ is the log of annual earnings for respondent $i$, $x_i$ is the age of respondent $i$, and $z_i$ is the number of years of labour market experience for respondent $i$.
+% Question continues on handout p. 20.
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\item Alex initially hypothesises that $\beta_0=10$, $\beta_1=0$ and $\beta_2=0.1$. Draw a three-dimensional graph showing the predicted values that would be generated under Alex’s hypothesis. [20\%]
+\item Provide an economic interpretation of Alex’s hypothesis: what would it mean, in economic terms, if $\hat\beta_2=0.1$? [10\%]
+\end{enumerate}
+Alex tries to run his model. To his surprise, he finds that he cannot obtain estimates for all of his coefficients. He asks Banu for help. Banu points out that every one of the 1000 respondents in the sample left school at age 18, and that every one of the respondents has been in full-time employment since leaving school. Alex is confused about why this might be important.
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\setcounter{enumi}{2}
+\item Denote by $X$ the design matrix for Alex’s regression model. Give an example of what the first five rows of $X$ might look like. [10\%]
+\item Describe the set of vectors $v$ such that, for $X$ (the design matrix), $X\cdot v=0$. [20\%]
+\item Show, using matrix algebra, that the OLS estimator is undefined in this case. [20\%]
+\end{enumerate}
+Alex thinks that he should omit one or more of the regressors from his model.
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\setcounter{enumi}{5}
+\item Propose to Alex which regressor(s) he should omit. Show how, under your proposal, Alex would then be able to obtain OLS estimates. [20\%]
+\end{enumerate}
+
+\Needspace{18\baselineskip}
+\medskip\noindent\textbf{Supplied class solution.}
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\item \begin{minipage}[t]{\linewidth}
+\textbf{Prediction surface.}\par
+\noindent\makebox[\linewidth][c]{\includegraphics[width=.77\linewidth,height=.23\textheight,keepaspectratio]{figures/f0f25a8bb278f24925f23bc2cbc38d5190525dcd8d0e9f2d40771fb95106732f.pdf}}\par
+Example prediction surface: $\hat y=10+0.1z$. Predicted log earnings are constant as age changes and rise by 1 for every 10 additional years of experience. The axes are age $x_i$, years of experience $z_i$, and predicted log earnings $\hat y_i$. The plane is parallel to the age axis and slopes only along the experience axis.
+\end{minipage}
+\item At a fixed age, one extra year of experience raises predicted log earnings by 0.1 log points: about 10\% (exactly $100(e^{0.1}-1)\approx10.52\%$ on the exponentiated scale). This is an experience coefficient, not a return to education. The sample restriction in the following parts prevents estimating this partial association separately from the age effect.
+\item Since $z_i=x_i-18$, the rows of $X$ are $(1,x_i,z_i)$. For ages 22 through 26, the first five rows could be
+\[\begin{bmatrix}1&22&4\\1&23&5\\1&24&6\\1&25&7\\1&26&8\end{bmatrix}.\]
+\item For $v=(v_0,v_1,v_2)^\top$, the equation $Xv=0$ requires
+\[v_0-18v_2+(v_1+v_2)x_i=0\qquad\text{for all }i.\]
+If at least two ages occur, $v_1+v_2=0$ and $v_0-18v_2=0$, so $\ker X=\{c(18,-1,1)^\top:c\in\mathbb R\}$. If every age is the same, the single row condition instead gives a two-dimensional null space.
+\item For a nonzero null vector $v$, $X^\top Xv=X^\top(Xv)=0$. Thus $X^\top X$ is singular and $(X^\top X)^{-1}X^\top y$ is undefined. The fitted values can still be determined; the three coefficients cannot be determined separately.
+\item With age variation, dropping any one of the intercept, age or experience leaves independent columns. Dropping the intercept is less intuitive but works formally here because $x_i-z_i=18$. For example, dropping experience leaves $W=[\mathbf 1,x]$, with $\det(W^\top W)=N\sum_i(x_i-\bar x)^2>0$, so the reduced OLS coefficients are $(W^\top W)^{-1}W^\top y$.
+\end{enumerate}
+
+
+
+\Needspace{10\baselineskip}
+\subsection{Algebraic Exercise 6.2: The control function approach to Instrumental Variables.}
+\noindent\textbf{Question.}
+In light of this week’s lecture (‘Panel Data’), show why – in last week’s lecture (‘Instrumental Variables’) – the ‘control function approach’ generates identical estimates to the Instrumental Variable estimator.
+
+\medskip\noindent\textbf{Supplied class solution.}
+\par\noindent\textbf{Panel analogy.} Let $\bar x_i=T^{-1}\sum_{t=1}^T x_{it}$. Regressing $x_{it}$ on $\bar x_i$ in pooled OLS without an intercept gives, when its denominator is positive,
+\[\hat\alpha=\frac{\sum_{i=1}^N\sum_{t=1}^T x_{it}\bar x_i}
+{\sum_{i=1}^N\sum_{t=1}^T\bar x_i^2}
+=\frac{\sum_i\bar x_i\sum_t x_{it}}{T\sum_i\bar x_i^2}=1.\]
+Thus partialling out $\bar x_i$ from the regressor in $y_{it}=\beta\cdot x_{it}+\gamma\cdot\bar x_i+\varepsilon_{it}$ leaves $x_{it}-\bar x_i$.
+
+\noindent\textbf{IV analogue.} In the control-function regression $y_i=\beta\cdot x_i+\delta\cdot\hat\mu_i+\varepsilon_i$, the first stage decomposes $x_i=\hat x_i+\hat\mu_i$ into fitted and residual parts. Since the first-stage residual is orthogonal to the fitted values, regressing $x$ on $\hat\mu$ gives slope 1 (with a nonzero residual column, and with the same intercept convention). Partialling out $\hat\mu_i$ leaves $x_i-\hat\mu_i=\hat x_i$. By Frisch–Waugh–Lovell, regressing $y$ on this residualised regressor gives the same slope as the control-function regression, and is precisely the 2SLS second-stage slope in this setup. If there are exogenous controls, use the same controls in both stages and partial them out as well. The equivalence concerns the point estimate; it does not justify using ordinary second-stage OLS standard errors for IV.
+
+
+
+\Needspace{11\baselineskip}
+\subsection{Algebraic Exercise 6.3: Comparing the FD and Within estimators in a two-period panel.}
+\noindent\textbf{Question.}
+Consider the following two-period panel data model:
+\[y_{it}=\beta\cdot x_{it}+\mu_i+\varepsilon_{it}.\]
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\item Write the expression for the First Difference estimator for $\hat\beta$.
+\item Write the expression for the Within estimator for $\hat\beta$.
+\item Show that – in the context of a two-period panel – these estimators are identical.
+\end{enumerate}
+
+\medskip\noindent\textbf{Supplied class solution.}
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\item For $t=1,2$, set $\Delta y_i=y_{i2}-y_{i1}$, $\Delta x_i=x_{i2}-x_{i1}$ and $\Delta\varepsilon_i=\varepsilon_{i2}-\varepsilon_{i1}$. Subtraction cancels $\mu_i$: $\Delta y_i=\beta\cdot\Delta x_i+\Delta\varepsilon_i$. Therefore
+\[\hat\beta_{\mathrm{FD}}=\frac{\sum_{i=1}^N\Delta x_i\Delta y_i}{\sum_{i=1}^N(\Delta x_i)^2}.\]
+\item Let $\bar y_i=(y_{i1}+y_{i2})/2$, and define $\bar x_i$ and $\bar\varepsilon_i$ similarly. Each period satisfies $y_{it}-\bar y_i=\beta(x_{it}-\bar x_i)+(\varepsilon_{it}-\bar\varepsilon_i)$, so
+\[\hat\beta_{\mathrm{Within}}=\frac{\sum_{i=1}^N\sum_{t=1}^2(x_{it}-\bar x_i)(y_{it}-\bar y_i)}{\sum_{i=1}^N\sum_{t=1}^2(x_{it}-\bar x_i)^2}.\]
+\item For each variable the demeaned values are $-\Delta/2$ and $+\Delta/2$. Thus the within numerator is $\frac12\sum_i\Delta x_i\Delta y_i$ and the denominator is $\frac12\sum_i(\Delta x_i)^2$. The halves cancel and, if the denominator is positive, the slopes coincide. Both estimators use the same within-person changes to remove $\mu_i$.
+\end{enumerate}
+
+
+\Needspace{12\baselineskip}
+\subsection{Coding Exercise 6.1: Example exam question.}\label{practice:5}
+\noindent\textbf{Question.}
+Karima is interested in understanding the impact of bonus payments on profits in banking and finance firms. She collects data on 100 firms operating in banking and finance. For each firm, she records the profits for the previous financial year (which she then codes as ‘\texttt{LogFirmProfit}’: the demeaned log profits). She also records the firm’s bonus policy at the start of the financial year (which she codes as ‘\texttt{LogBonus}’: the demeaned log bonus that the firm’s employees expected to receive in that financial year). She then repeats the survey four years later, and constructs a balanced panel of the 100 firms. (She creates a dummy variable, ‘\texttt{TimeDummy}’, which is set to 1 for data collected in the follow-up survey wave.)
+
+Using R, Karima runs a series of regressions to analyse her panel data; the regression commands and results appear on the following pages. Using those commands and results, answer the following:
+% Handout p. 22.
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\item Interpret the coefficients on ‘\texttt{LogBonus}’ and ‘\texttt{TimeDummy}’ in ‘\texttt{regression1}’. [20\%]
+\item Explain how the model in ‘\texttt{regression2}’ differs from the model in ‘\texttt{regression1}’. [20\%]
+\item Explain the differences in results between models ‘\texttt{regression1}’ and ‘\texttt{regression2}’: what economic factors might explain these differences? [20\%]
+\item What is ‘\texttt{regression3}’ doing? Why does it generate an identical coefficient on ‘\texttt{LogBonus}’ to ‘\texttt{regression2}’? [20\%]
+\item A colleague sees Karima’s results; he says, “I can see that the effect of bonuses is different from ‘\texttt{regression1}’ and ‘\texttt{regression2}’. But is this difference statistically signficant?”. Explain how Karima should answer this question.[20\%]
+\end{enumerate}
+% Handout p. 23; corroborating console transcript in solutions p. 10.
+\Needspace{34\baselineskip}
+\begin{Verbatim}[breaklines,fontsize=\small]
+> library(plm)
+> library(dplyr)
+> load("FirmBonusPanel.RData")
+
+> regression1 <- lm(LogFirmProfit ~ LogBonus + TimeDummy,
++                   data = data)
+
+> summary(regression1)$coefficients
+            Estimate Std. Error t value Pr(>|t|)
+(Intercept)   0.0624     0.0666   0.937 3.50e-01
+LogBonus      0.4533     0.0668   6.791 1.29e-10
+TimeDummy    -0.1320     0.0943 -1.400 1.63e-01
+
+> regression2 <- plm(LogFirmProfit ~ LogBonus + TimeDummy,
++                    data = data, index = "FirmID",
++                    model = "within")
+
+> summary(regression2)$coefficients
+          Estimate Std. Error t-value Pr(>|t|)
+LogBonus   -0.0519     0.1098 -0.473     0.637
+TimeDummy -0.0775      0.0792 -0.979     0.330
+
+> data <- data %>%
++   group_by(FirmID) %>%
++   mutate(LogBonus_mean = mean(LogBonus))
+
+> regression3 <- lm(LogFirmProfit ~ LogBonus + LogBonus_mean
++                   + TimeDummy, data = data)
+
+> summary(regression3)$coefficients
+              Estimate Std. Error t value Pr(>|t|)
+(Intercept)     0.0147     0.0642   0.229 8.19e-01
+LogBonus       -0.0519     0.1254 -0.414 6.79e-01
+LogBonus_mean   0.6792     0.1454   4.671 5.55e-06
+TimeDummy      -0.0775     0.0904 -0.857 3.92e-01
+\end{Verbatim}
+
+\medskip\noindent\textbf{Supplied class solution.}
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\item Holding wave fixed, a one-unit increase in log bonuses is associated with a $0.4533$-unit increase in predicted log profits: 1\% higher expected bonuses goes with about 0.45\% higher profits. Holding bonuses fixed, follow-up predicted log profits are $0.132$ log points lower. This is approximately 13.2\% lower, or $100(e^{-0.132}-1)\approx-12.37\%$ on the exponentiated scale.
+\item Regression 1 pools firms and waves and controls for the survey wave. The reported intercept and wave coefficient do not imply a zero fitted mean under literal grand-mean centring of both logs; see the check in example exam Q5. Regression 2 also controls for firm fixed effects by demeaning within each firm, removing time-invariant firm characteristics.
+\item The bonus estimate falls from $0.4533$ to $-0.0519$ and is not statistically distinguishable from zero in the within regression ($p=0.637$). Persistently more productive or better-managed firms could both pay larger bonuses and earn more, explaining why the strong pooled association disappears. This does not establish that the causal effect is zero.
+\item Regression 3 uses the Mundlak approach: it controls for each firm’s mean log bonus. In the balanced panel $x_{it}-\bar x_i$ is orthogonal to the firm means and the demeaned wave dummy has zero firm mean. Frisch–Waugh–Lovell therefore gives the same within slope on bonuses as Regression 2. Standard errors need not match the reported implementations.
+\item Test $H_0:\gamma=0$ on the firm mean of bonuses in Regression 3. A zero coefficient means the between-firm component adds no partial explanatory power given current bonuses and wave. The supplied estimate is $0.6792$ with $p=5.55\times10^{-6}$; the conventional reported test rejects, favouring the specification that controls for firm heterogeneity. With within-firm error dependence, use inference clustered by firm. This is a test of the Mundlak restriction, not a comparison of two separate coefficient $p$-values.
+\end{enumerate}
+
+
+\clearpage
+\end{document}

@@ -1,0 +1,1241 @@
+---
+title: "Econometrics 1 · R notebook"
+subtitle: "From fitted lines to choice probabilities · Autumn 2026"
+output:
+  html_notebook:
+    toc: true
+    toc_depth: 1
+    mathjax: null
+  html_document:
+    toc: true
+    toc_depth: 1
+    self_contained: true
+    mathjax: null
+    highlight: tango
+---
+
+<style>
+body{font:18px/1.63 system-ui,sans-serif;color:#19354a;background:#fffefa;overflow-wrap:anywhere}.main-container{max-width:900px!important;padding:0 5% 5rem}h1,h2,h3{font-weight:650;letter-spacing:-.025em;line-height:1.2;color:#103850}h1{font-size:32px;border-top:3px solid #087b70;padding-top:1em;margin-top:2em}h1.title{margin-top:1em;font-size:40px}h2{font-size:24px;margin:1.65em 0 .6em}p{margin-bottom:1em}a,strong,.subtitle{color:#00695f}#TOC{padding:1em;background:#edf5f3;border-radius:12px}#TOC ul{margin:0;padding-left:1.3em}pre,pre code{font:14px/1.55 monospace;white-space:pre;overflow-wrap:normal;word-break:normal}pre{border:1px solid #d3e1e1;background:#f1f6f8;padding:16px;overflow:auto;margin:1em 0}pre:not(.r){background:white;border-left:4px solid #ca9054}blockquote{font-size:inherit;border-color:#008577;background:#eff8f5;padding:1em}code{color:#104d59}img{max-width:100%}details{margin:1em 0}summary{cursor:pointer;color:#00695f;font-weight:600}@media(max-width:550px){body{font-size:16px}h1.title,h1{font-size:27px}h2{font-size:21px}pre{font-size:13px;padding:10px}}
+</style>
+
+# How to use this notebook
+
+Read each question before running its code. Predict the sign, identify the comparison group, then read the estimate **with its units**. In `y ~ x + z`, R puts the outcome on the left and includes a constant unless you remove it. `<-` saves a result; `$` selects a named component. In a coefficient table, the estimate is the fitted change, the standard error measures sampling uncertainty and the test statistic compares the estimate with the null in standard-error units.
+
+**In RStudio:** open this file in `generated`, start a fresh session and run the chunks in order. Keep `../source/tutorials` alongside the generated folder as in the module. The first five classes use the two supplied data files. Use Knit to HTML for a fresh execution; Preview in notebook mode shows cached outputs. The HTML can be read offline without R. To install missing packages once, use the following in the console:
+
+```r
+install.packages(c("rmarkdown", "knitr", "ggplot2", "plot3D", "dplyr", "stargazer", "AER"))
+```
+
+**Coverage.** All five scripts are split by task. Local paths are replaced, the workspace wipe is disabled, and the original figure and LaTeX exports write to `output/` on rerun. The reshuffle comes from the notes. Later console examples are shown once, including those repeated in the example exam. Their raw files were not supplied: grey reference chunks marked **read only** are skipped, and separate calculations use the printed estimates. Classes 7 and 8 have no separate R listings in the book. Page numbers count from the study PDF cover.
+
+```{r setup}
+knitr::opts_chunk$set(message = FALSE, error = FALSE, fig.width = 7.2,
+                      fig.height = 4.8, dpi = 130, fig.align = 'center')
+options(width = 84, digits = 5)
+set.seed(20261204)
+```
+
+
+# 1 · What does the slope measure?
+
+**8 October 2026** · Study pp. 13–21 · `class01_code.R`
+
+## Read the firm data
+
+Each row is a Pakistani business. Both variables are logs with their sample means subtracted. Zero on the horizontal axis means average **log** assets, not a firm with no assets.
+
+*Script lines 1–31*
+
+```{r firms}
+# =====================================================================
+# 
+# Econometrics I -- Class 1: Simple Linear Regression
+# R code for the class exercises
+#
+# Lines like "# [name]" mark the code shown in the solutions PDF:
+# they are just comments, you can ignore them.
+#
+# =====================================================================
+
+library(ggplot2)
+dir.create("output", showWarnings = FALSE)   # folder for the figures
+
+
+# =====================================================================
+# 
+# CODING EXERCISES
+#
+# =====================================================================
+
+# [ex11load]
+# Load the data. Change the path to the folder where you saved the file
+# (or in RStudio: Session > Set Working Directory > Choose Directory...)
+
+load("../source/tutorials/PakistanMicrofinance.RData")
+
+# The file contains a data frame called PakistanTeachingData
+
+y <- PakistanTeachingData$LogBusinessRevenue_MeanZero
+x <- PakistanTeachingData$LogBusinessAssets_MeanZero
+N <- length(y)
+```
+
+Check lengths and means before taking cross-products. A tiny non-zero mean can be floating-point rounding.
+
+```{r centres}
+c(firms = N, mean_assets = mean(x), mean_revenue = mean(y))
+stopifnot(N == 650, all(complete.cases(x,y)))
+```
+
+## 1.1 · Fit the same line twice
+
+Why does `- 1` work here? With centred variables the fitted intercept is zero. Minimising the sum of squared residuals gives the cross-product of assets and revenue divided by the sum of squared assets.
+
+*Script lines 32–54*
+
+```{r slope}
+# [ex11loadend]
+
+
+# ---------------------------------------------------------------------
+#
+# Coding Exercise 1.1: Simple Linear Regression
+#
+# ---------------------------------------------------------------------
+
+# [ex11lm]
+# The variables are demeaned, so there is no intercept: "- 1" removes it
+
+model <- lm(LogBusinessRevenue_MeanZero ~ LogBusinessAssets_MeanZero - 1,
+            data = PakistanTeachingData)
+summary(model)
+# [ex11lmend]
+
+
+# [ex11formula]
+# Formula from the lecture: beta_hat = sum(x*y) / sum(x^2)
+
+beta_hat <- sum(x * y) / sum(x^2)
+beta_hat          # same as the estimate from lm()
+```
+
+**Read the slope.** A 1% increase in assets is associated with about `r round(beta_hat,3)`% higher monthly revenue. This is an elasticity, not a currency amount. More productive firms may have both higher revenue and more assets. Centring reproduces the slope, but a no-intercept fit uses different residual degrees of freedom from a fit with an estimated intercept.
+
+```{r check-slope}
+stopifnot(abs(beta_hat - coef(model)[1]) < 1e-10)
+```
+
+## 1.2 · See what the line misses
+
+The plot fits the same through-origin specification. `se = FALSE` hides the confidence band; it does not remove uncertainty.
+
+*Script lines 55–76*
+
+```{r scatter}
+# [ex11formulaend]
+
+
+# ---------------------------------------------------------------------
+#
+# Coding Exercise 1.2: Scatterplot with the regression line
+#
+# ---------------------------------------------------------------------
+
+# [ex12]
+ggplot(PakistanTeachingData,
+       aes(x = LogBusinessAssets_MeanZero, y = LogBusinessRevenue_MeanZero)) +
+  geom_point(colour = "dodgerblue") +
+  geom_smooth(method = "lm", formula = y ~ x - 1, se = FALSE,
+              colour = "deeppink3") +
+  labs(x = "Log(Total Business Assets): Demeaned",
+       y = "Log(Monthly Business Revenue): Demeaned") +
+  theme_classic()
+
+# Save the figure
+
+ggsave("output/class01_scatter.pdf", width = 5.5, height = 4)
+```
+
+At a fixed asset value, read the vertical gap between a point and the line as its residual. A wide cloud can coexist with a precisely estimated average slope. `ggsave` exports the last plot.
+
+## Discussion 1.1 · Which estimate is more precise?
+
+These are two stated estimates, not two new samples drawn by this chunk. Form approximate 95% intervals by moving 1.96 standard errors in either direction.
+
+*Script lines 77–119*
+
+```{r intervals}
+# [ex12end]
+
+
+# =====================================================================
+#
+# DISCUSSION EXERCISES
+#
+# =====================================================================
+
+# ---------------------------------------------------------------------
+#
+# Discussion Exercise 1.1: Two researchers
+#
+# ---------------------------------------------------------------------
+
+# [d11]
+beta <- c(A = 0.210, B = 0.290)
+se   <- c(A = 0.020, B = 0.090)
+
+# 95% confidence intervals: beta +/- 1.96 x SE
+
+lower <- beta - 1.96 * se
+upper <- beta + 1.96 * se
+cbind(beta, lower, upper)
+# [d11end]
+
+
+# Coefficient plot
+
+coefs <- data.frame(researcher = c("Researcher A\n(N = 650)",
+                                   "Researcher B\n(N = 65)"),
+                    beta = beta, lower = lower, upper = upper)
+
+ggplot(coefs, aes(x = beta, y = researcher)) +
+  geom_vline(xintercept = 0, linetype = "dashed") +
+  geom_errorbar(aes(xmin = lower, xmax = upper), width = 0.15,
+                colour = "dodgerblue") +
+  geom_point(colour = "dodgerblue", size = 3) +
+  labs(x = "Coefficient on Log(Total Business Assets) and 95% CI",
+       y = NULL) +
+  theme_classic(base_size = 13)
+
+ggsave("output/class01_coefplot.pdf", width = 6, height = 3.5)
+```
+
+A has the smaller standard error despite the smaller estimate. Both intervals exclude zero. To test equality, use the standard error of the **difference**, not a rule about interval overlap. Under independence, variances add:
+
+```{r contrast}
+(beta["B"] - beta["A"]) / sqrt(sum(se^2))
+```
+
+The gap is less than one standard error under independence. With overlapping samples we would need the covariance too.
+
+## How the handout gets its numbers
+
+`sprintf` rounds only the displayed text. `writeLines` saves LaTeX commands so the handout can reuse the calculations.
+
+*Script lines 120–138*
+
+```{r export-one}
+# =====================================================================
+#
+# Numbers for the solutions PDF (students can ignore this part)
+#
+# =====================================================================
+
+macro <- function(name, value) sprintf("\\newcommand{\\%s}{%s}", name, value)
+
+writeLines(c(
+  macro("SLRN",    N),
+  macro("SLRBeta", sprintf("%.4f", beta_hat)),
+  macro("SLRSe",   sprintf("%.4f", summary(model)$coefficients[1, 2])),
+  macro("CIAlow",  sprintf("%.3f", lower["A"])),
+  macro("CIAupp",  sprintf("%.3f", upper["A"])),
+  macro("CIBlow",  sprintf("%.3f", lower["B"])),
+  macro("CIBupp",  sprintf("%.3f", upper["B"]))
+), "output/class01_numbers.tex")
+```
+
+The model remains full precision. Do not use rounded macros for subsequent tests.
+
+# 2 · What changes when we add controls?
+
+**15 October 2026** · Study pp. 30–36 · `class02_code.R`
+
+## 2.1 · Compare sectors at equal assets
+
+The omitted group is non-transport. R includes the intercept this time. The sector dummy moves the line up or down; it cannot change its slope without an interaction.
+
+*Script lines 1–40*
+
+```{r dummy}
+# =====================================================================
+#
+# Econometrics I -- Class 2: Ordinary Least Squares I
+# R code for the class exercises
+#
+# Lines like "# [name]" mark the code shown in the solutions PDF:
+# they are just comments, you can ignore them.
+#
+# =====================================================================
+
+library(ggplot2)
+library(plot3D)     # install.packages("plot3D") the first time
+                    # Mac: also install XQuartz (www.xquartz.org), then log out and back in
+dir.create("output", showWarnings = FALSE)   # folder for the figures
+
+
+# =====================================================================
+#
+# CODING EXERCISES
+#
+# =====================================================================
+
+# [load]
+# Load the data. Change the path to the folder where you saved the file
+load("../source/tutorials/PakistanMicrofinance.RData")
+# [loadend]
+
+
+# ---------------------------------------------------------------------
+#
+# Coding Exercise 2.1: 2D scatterplot with a dummy variable
+#
+# ---------------------------------------------------------------------
+
+# [ex21reg]
+# Same slope for all firms, different intercept for the transport sector
+model_dummy <- lm(LogBusinessRevenue_MeanZero ~ LogBusinessAssets_MeanZero +
+                    BaselineTransportSector,
+                  data = PakistanTeachingData)
+summary(model_dummy)
+```
+
+At equal log assets, transport firms have fitted log revenue about 0.212 log points higher. Exponentiate the gap for a percentage comparison on the geometric scale, not an arithmetic mean effect.
+
+```{r sector-gap}
+100 * expm1(coef(model_dummy)[3])
+```
+
+## Construct both lines
+
+`b[1]` is the non-transport intercept. Add `b[3]` only for transport. Both lines use `b[2]`.
+
+*Script lines 41–70*
+
+```{r parallel}
+# [ex21regend]
+
+# [ex21plot]
+# The two regression lines: same slope, different intercepts
+# b[1] = intercept, b[2] = slope on assets, b[3] = transport dummy
+b <- as.numeric(coef(model_dummy))
+lines_df <- data.frame(sector    = c("Transportation", "Not transportation"),
+                       intercept = c(b[1] + b[3], b[1]),
+                       slope     = b[2])
+
+transport     <- subset(PakistanTeachingData, BaselineTransportSector == 1)
+not_transport <- subset(PakistanTeachingData, BaselineTransportSector == 0)
+
+ggplot(PakistanTeachingData,
+       aes(x = LogBusinessAssets_MeanZero, y = LogBusinessRevenue_MeanZero)) +
+  geom_point(data = not_transport, shape = 4, size = 1, colour = "grey60") +
+  geom_point(data = transport, colour = "black") +
+  geom_abline(data = lines_df,
+              aes(intercept = intercept, slope = slope, colour = sector),
+              linewidth = 0.8, key_glyph = "path") +
+  scale_colour_manual(values = c("Transportation" = "blue",
+                                 "Not transportation" = "red"),
+                      breaks = c("Transportation", "Not transportation")) +
+  labs(x = "Log(Total Business Assets): Demeaned",
+       y = "Log(Monthly Business Revenue): Demeaned",
+       colour = "Predicted revenues:") +
+  theme_classic() +
+  theme(legend.position = "bottom")
+
+ggsave("output/class02_dummy.pdf", width = 6, height = 4.2)
+```
+
+**Check:** parallel lines are a restriction imposed by the formula, not evidence that the two sectors really have identical slopes. To relax it, replace `+` between the two predictors with `*`.
+
+## 2.2 · Hold management quality fixed
+
+Replace the dummy with a continuous score. `mesh` pairs ten asset values with ten management values. Each grid point gets a fitted height from the estimated plane.
+
+*Script lines 71–99*
+
+```{r plane}
+# [ex21plotend]
+
+
+# ---------------------------------------------------------------------
+#
+# Coding Exercise 2.2: 3D scatterplot and regression plane
+#
+# ---------------------------------------------------------------------
+
+# [ex22reg]
+model_3D <- lm(LogBusinessRevenue_MeanZero ~ LogBusinessAssets_MeanZero +
+                 BaselineManagementQuality,
+               data = PakistanTeachingData)
+summary(model_3D)
+# [ex22regend]
+
+# [ex22grid]
+# Short names for the three variables
+assets     <- PakistanTeachingData$LogBusinessAssets_MeanZero
+management <- PakistanTeachingData$BaselineManagementQuality
+revenue    <- PakistanTeachingData$LogBusinessRevenue_MeanZero
+
+# A 10 x 10 grid of (assets, management) values
+grid <- mesh(seq(min(assets), max(assets), length.out = 10),
+             seq(min(management), max(management), length.out = 10))
+
+# Predicted revenue at each point of the grid: this is the regression plane
+b     <- coef(model_3D)
+plane <- b[1] + b[2] * grid$x + b[3] * grid$y
+```
+
+Moving one unit along the management axis at fixed assets raises fitted log revenue by `r round(coef(model_3D)[3],4)` log points. The asset coefficient now compares firms with equal management scores.
+
+## Read the fitted surface
+
+The points are observations; the translucent surface is the fitted conditional mean of log revenue. `theta` and `phi` change the viewing angle, not the estimates.
+
+*Script lines 100–117*
+
+```{r surface, fig.height=6.6}
+par(mar=c(6, 4, 2, 5))
+# [ex22gridend]
+
+# [ex22plot]
+# Step 1: the data points
+scatter3D(assets, management, revenue,
+          colvar = NULL, col = "dodgerblue", pch = 19, cex = 0.5,
+          theta = 40, phi = 15, bty = "g", ticktype = "detailed",
+          xlab = "Log assets", ylab = "Management quality",
+          zlab = "Log revenue")
+
+# Step 2: add the regression plane
+surf3D(grid$x, grid$y, plane, add = TRUE,
+       colvar = NULL, col = "deeppink3", alpha = 0.3, border = "deeppink3")
+
+# Step 3: save the figure as a PDF
+pdf("output/class02_3d.pdf", width = 7, height = 6)   # open an empty PDF file
+plotdev()                                             # redraw the 3D figure in it
+dev.off()                                             # close the file and save it
+```
+
+The residual is measured vertically, not by the shortest distance to the plane. `plotdev()` replays the scene on a PDF device and `dev.off()` closes it.
+
+## Read a coefficient matrix
+
+Rows select regressors. Column 1 contains estimates and column 2 their conventional standard errors.
+
+*Script lines 118–140*
+
+```{r export-two}
+# [ex22plotend]
+
+
+# =====================================================================
+# Numbers for the solutions PDF (students can ignore this part)
+# =====================================================================
+
+macro <- function(name, value) sprintf("\\newcommand{\\%s}{%s}", name, value)
+f3    <- function(v) sprintf("%.3f", v)
+
+cf_dummy <- summary(model_dummy)$coefficients
+cf_3D    <- summary(model_3D)$coefficients
+
+writeLines(c(
+  macro("DumSlope",       f3(cf_dummy[2, 1])),
+  macro("DumSlopeSe",     f3(cf_dummy[2, 2])),
+  macro("DumTransport",   f3(cf_dummy[3, 1])),
+  macro("DumTransportSe", f3(cf_dummy[3, 2])),
+  macro("MqAssets",       f3(cf_3D[2, 1])),
+  macro("MqAssetsSe",     f3(cf_3D[2, 2])),
+  macro("MqManag",        f3(cf_3D[3, 1])),
+  macro("MqManagSe",      f3(cf_3D[3, 2]))
+), "output/class02_numbers.tex")
+```
+
+Check the third row labels: one model has a sector dummy, the other a management score. Same row number, different economic meaning.
+
+# 3 · Why does partialling out work?
+
+**22 October 2026** · Study pp. 42–50 · `class03_code.R`
+
+## 3.1 · Inspect the Gram matrix
+
+`model.matrix` expands the formula into a column of ones, log assets and management. `t` transposes; `%*%` multiplies matrices.
+
+*Script lines 1–48*
+
+```{r gram}
+# =====================================================================
+#
+# Econometrics I -- Class 3: Ordinary Least Squares II
+# R code for the class exercises
+#
+# Lines like "# [name]" mark the code shown in the solutions PDF:
+# they are just comments, you can ignore them.
+#
+# =====================================================================
+
+dir.create("output", showWarnings = FALSE)   # folder for the output
+
+
+# =====================================================================
+#
+# CODING EXERCISES
+#
+# =====================================================================
+
+# [load]
+# Load the data. Change the path to the folder where you saved the file
+load("../source/tutorials/PakistanMicrofinance.RData")
+# [loadend]
+
+
+# ---------------------------------------------------------------------
+#
+# Coding Exercise 3.1: The Gram matrix
+#
+# ---------------------------------------------------------------------
+
+# [ex31reg]
+# The regression from Lecture 2: revenue on assets and management quality
+model <- lm(LogBusinessRevenue_MeanZero ~ LogBusinessAssets_MeanZero +
+              BaselineManagementQuality,
+            data = PakistanTeachingData)
+summary(model)
+# [ex31regend]
+
+# [ex31gram]
+# The design matrix X: one row per firm, one column per regressor
+# (the first column is the constant: a column of ones)
+X <- model.matrix(model)
+head(X)
+
+# The Gram matrix X'X: t() is the transpose, %*% is the matrix product
+gram <- t(X) %*% X
+gram
+```
+
+The top left entry counts firms. The first row gives column sums; the off-diagonal asset–management entry sums their products. A near-zero asset sum does not imply zero association with management.
+
+## 3.2 · Remove the part predicted by management
+
+First regress each variable on a constant and management. The residuals are what those controls cannot linearly predict. Regress residual revenue on residual assets.
+
+*Script lines 49–69*
+
+```{r fwl}
+# [ex31gramend]
+
+
+# ---------------------------------------------------------------------
+#
+# Coding Exercise 3.2: Frisch-Waugh-Lovell
+#
+# ---------------------------------------------------------------------
+
+# [ex32]
+# Step 1: regress revenue on management quality and save the residuals
+resid_y <- lm(LogBusinessRevenue_MeanZero ~ BaselineManagementQuality,
+              data = PakistanTeachingData)$residuals
+
+# Step 2: regress assets on management quality and save the residuals
+resid_x <- lm(LogBusinessAssets_MeanZero ~ BaselineManagementQuality,
+              data = PakistanTeachingData)$residuals
+
+# Step 3: regress the residualised revenue on the residualised assets
+model_fwl <- lm(resid_y ~ resid_x)
+summary(model_fwl)     # same coefficient on assets as in summary(model)
+```
+
+The Frisch–Waugh–Lovell theorem gives the same asset slope as the full regression. It does not turn unexplained variation into random assignment.
+
+## Do the same operation with matrices
+
+Here `X` changes meaning: it is now just the asset vector. `Z` contains the controls. Subtracting the projection onto `Z` from the identity gives a residual-maker.
+
+*Script lines 70–82*
+
+```{r projection}
+# [ex32end]
+
+# [ex32mat]
+# The same coefficient with matrices, using the formula from the lecture
+y <- PakistanTeachingData$LogBusinessRevenue_MeanZero
+X <- PakistanTeachingData$LogBusinessAssets_MeanZero
+Z <- cbind(1, PakistanTeachingData$BaselineManagementQuality)  # constant and management quality
+
+# The annihilator matrix M_Z = I - Z (Z'Z)^(-1) Z'; diag(N) is the N x N identity matrix
+M_Z <- diag(nrow(Z)) - Z %*% solve(t(Z) %*% Z) %*% t(Z)
+
+beta_mat <- solve(t(X) %*% M_Z %*% X) %*% t(X) %*% M_Z %*% y
+beta_mat
+```
+
+Multiplying by `M_Z` removes the fitted component. Since projecting residuals a second time leaves them unchanged, only one residual-maker is needed in each cross-product. For large samples use regressions rather than storing a square matrix.
+
+```{r check-fwl}
+stopifnot(max(abs(M_Z %*% Z)) < 1e-8,
+          abs(beta_mat[1] - coef(model)[2]) < 1e-10,
+          abs(coef(model_fwl)[2] - coef(model)[2]) < 1e-10)
+```
+
+## Discussion 3.3 · Same slope, different uncertainty
+
+Anu fits the full model. Bala replaces management with fitted assets, spanning the same controls here. Cem removes management from assets only. Devi removes it from both sides. Compare the second row of each table.
+
+*Script lines 83–123*
+
+```{r four}
+# [ex32matend]
+
+
+# =====================================================================
+#
+# DISCUSSION EXERCISES
+#
+# =====================================================================
+
+# ---------------------------------------------------------------------
+#
+# Discussion Exercise 3.3: Four researchers disagree
+#
+# ---------------------------------------------------------------------
+
+# [d33]
+# Short names: y = revenue, x = assets, z = management quality
+y <- PakistanTeachingData$LogBusinessRevenue_MeanZero
+x <- PakistanTeachingData$LogBusinessAssets_MeanZero
+z <- PakistanTeachingData$BaselineManagementQuality
+
+# Anu: regress y on x and z
+anu <- lm(y ~ x + z)
+
+# Bala: predicted values from regressing x on z, then regress y on x and x_hat
+x_hat <- lm(x ~ z)$fitted.values
+bala  <- lm(y ~ x + x_hat)
+
+# Cem: residuals from regressing x on z, then regress y on x_tilde
+x_tilde <- lm(x ~ z)$residuals
+cem     <- lm(y ~ x_tilde)
+
+# Devi: also residualise y, then regress y_tilde on x_tilde
+y_tilde <- lm(y ~ z)$residuals
+devi    <- lm(y_tilde ~ x_tilde)
+
+# Coefficient on x (or x_tilde) and its standard error: 2nd row of each table
+summary(anu)$coefficients[2, 1:2]
+summary(bala)$coefficients[2, 1:2]
+summary(cem)$coefficients[2, 1:2]
+summary(devi)$coefficients[2, 1:2]
+```
+
+Cem leaves management-related variation in the outcome residual, changing the residual sum of squares. Devi recovers the full residuals but the final regression counts only two parameters rather than three. Use the full model for conventional inference.
+
+```{r degrees}
+t(sapply(list(Anu=anu, Bala=bala, Cem=cem, Devi=devi), function(m)
+  c(slope=unname(coef(m)[2]), SE=coef(summary(m))[2,2],
+    RSS=deviance(m), df=df.residual(m))))
+```
+
+## Check rounding in the worked table
+
+The helper names encode the number of decimal places. The absolute value on the centred sum prevents a negative display of rounded zero.
+
+*Script lines 124–151*
+
+```{r export-three}
+# [d33end]
+
+
+# =====================================================================
+# Numbers for the solutions PDF (students can ignore this part)
+# =====================================================================
+
+macro <- function(name, value) sprintf("\\newcommand{\\%s}{%s}", name, value)
+f2    <- function(v) sprintf("%.2f", v)
+f3    <- function(v) sprintf("%.3f", v)
+f4    <- function(v) sprintf("%.4f", v)
+
+writeLines(c(
+  macro("GramN",   sprintf("%.0f", gram[1, 1])),
+  macro("GramX",   f2(abs(gram[1, 2]))),        # demeaned: 0 up to rounding
+  macro("GramZ",   f2(gram[1, 3])),
+  macro("GramXX",  f2(gram[2, 2])),
+  macro("GramXZ",  f2(gram[2, 3])),
+  macro("GramZZ",  f2(gram[3, 3])),
+  macro("CoefConst", f4(coef(model)[1])),      # about zero: revenue and assets are demeaned
+  macro("CoefX",   f3(coef(model)[2])),
+  macro("CoefZ",   f4(coef(model)[3])),        # 0.0783, as in the table
+  macro("CoefXMat", f3(beta_mat[1, 1])),
+  macro("AnuSe",   f4(summary(anu)$coefficients[2, 2])),
+  macro("BalaSe",  f4(summary(bala)$coefficients[2, 2])),
+  macro("CemSe",   f4(summary(cem)$coefficients[2, 2])),
+  macro("DeviSe",  f4(summary(devi)$coefficients[2, 2]))
+), "output/class03_numbers.tex")
+```
+
+The matrix and regression estimates should agree **before** rounding. The earlier numerical test checks this directly.
+
+# 4 · What can random assignment tell us?
+
+**29 October 2026** · Study pp. 57–61 · `TutorialCode_Week4.R`
+
+## 4.1 · Compare groups before treatment
+
+The pipe passes the data into `group_by`, then `summarise` collapses each group to one row. A mean of a zero–one indicator is a share. Missing entries are omitted separately for each variable.
+
+*Script lines 1–30*
+
+```{r balance}
+# Week 4 only. In RStudio, click Source to run all sections.
+# Clear workspace
+# Disabled in this notebook: rm(list = ls())
+
+# Load the packages
+library(dplyr)
+library(ggplot2)
+library(stargazer)
+
+
+#4.1 Remember to change to your directory
+# load the data
+load("../source/tutorials/PakistanMicrofinance.RData")
+
+
+# 4.1: Descriptive Statistics
+# Balance table of baseline variables by treatment group
+colnames(PakistanTeachingData)
+balance_table <- PakistanTeachingData %>%
+  group_by(Treated) %>%
+  summarise(
+    BaselineBusinessAssets = mean(BaselineBusinessAssets, na.rm = TRUE),
+    BaselineBusinessRevenue = mean(BaselineBusinessRevenue, na.rm = TRUE),
+    BaselineTransportSector = mean(BaselineTransportSector, na.rm = TRUE),
+    BaselineManagementQuality = mean(BaselineManagementQuality, na.rm = TRUE),
+    BaselineHouseholdConsumption = mean(BaselineHouseholdConsumption, na.rm = TRUE),
+    BaselineSchoolingExpenditure = mean(BaselineSchoolingExpenditure, na.rm = TRUE)
+  )
+stargazer(as.data.frame(balance_table), summary = FALSE, type = "text", title = "Balance Table of Baseline Variables by Treatment Group")
+print(balance_table)
+```
+
+Compare the baseline columns across arms. Differences can arise by chance even under successful randomisation. Balance cannot prove randomisation; the assignment process is what justifies the comparison.
+
+## 4.2 · Look beyond means
+
+An empirical cumulative distribution function (CDF) reports the fraction at or below a given asset threshold. `mutate` retains individual rows; grouping builds a separate distribution in each arm.
+
+*Script lines 31–58*
+
+```{r before}
+# 4.2: Baseline CDFs
+# ecdf handles tied asset values correctly and excludes missing values.
+# Keep one row per participant, with CDF values only for their group.
+PakistanTeachingData_plot <- PakistanTeachingData %>%
+  group_by(Treated) %>%
+  mutate(
+    baseline_cdf = ecdf(BaselineBusinessAssets)(BaselineBusinessAssets),
+    current_cdf = ecdf(BusinessAssets)(BusinessAssets),
+    BaselineAssetsCDF0 = ifelse(Treated == 0, baseline_cdf, NA_real_),
+    BaselineAssetsCDF1 = ifelse(Treated == 1, baseline_cdf, NA_real_),
+    AssetsCDF0 = ifelse(Treated == 0, current_cdf, NA_real_),
+    AssetsCDF1 = ifelse(Treated == 1, current_cdf, NA_real_)
+  ) %>%
+  ungroup()
+
+baseline_plot <- ggplot(
+  filter(PakistanTeachingData_plot, !is.na(BaselineBusinessAssets)),
+  aes(x = BaselineBusinessAssets, y = baseline_cdf,
+      color = factor(Treated, levels = c(0, 1), labels = c("Control", "Treated")))
+) +
+  geom_step() +
+  labs(title = "CDFs of Baseline Business Assets",
+       x = "Business Assets", y = "Cumulative Probability", color = "Group") +
+  scale_color_manual(values = c("Control" = "blue", "Treated" = "red")) +
+  scale_y_continuous(limits = c(0, 1)) +
+  theme_minimal()
+print(baseline_plot)
+```
+
+At a common threshold, the higher curve has more firms below or at that threshold. Similar averages alone would not guarantee similar tails.
+
+## 4.3 · Compare follow-up distributions
+
+Now use current rather than baseline assets. Follow a horizontal line across both curves to compare the same percentile.
+
+*Script lines 59–72*
+
+```{r after}
+# 4.3: Follow-up CDFs
+followup_plot <- ggplot(
+  filter(PakistanTeachingData_plot, !is.na(BusinessAssets)),
+  aes(x = BusinessAssets, y = current_cdf,
+      color = factor(Treated, levels = c(0, 1), labels = c("Control", "Treated")))
+) +
+  geom_step() +
+  labs(title = "CDFs of Current Business Assets",
+       x = "Business Assets", y = "Cumulative Probability", color = "Group") +
+  scale_color_manual(values = c("Control" = "blue", "Treated" = "red")) +
+  scale_y_continuous(limits = c(0, 1)) +
+  theme_minimal()
+print(followup_plot)
+```
+
+If the treatment curve is lower at a given threshold, a larger treated share exceeds it. The curves do not tell you which individual firms gained.
+
+## 4.4 · Recover the difference in means
+
+With only a constant and treatment, the fitted values are the two group means. The intercept is the control mean and the coefficient is the treated mean minus the control mean.
+
+*Script lines 73–81*
+
+```{r difference}
+#4.4 
+# Run the regression
+model <- lm(BusinessAssets ~ Treated, data = PakistanTeachingData)
+
+# Show the results
+print(summary(model))
+```
+
+The control mean is 1,390.14 and the treated mean is 1,827.35. The estimated assignment effect is **437.21 asset units**, not 437%. A causal interpretation needs random assignment, comparable follow-up and no spillovers.
+
+## Optional · Could reassignment produce this gap?
+
+Study p. 59. Under the sharp null, treatment changes no firm’s outcome. Keep the observed assets fixed and reassign the same number of treatment labels without replacement. This test assumes complete randomisation; a blocked design would require reshuffling within blocks.
+
+```{r reshuffle}
+set.seed(20261204)
+a <- PakistanTeachingData$BusinessAssets
+d <- PakistanTeachingData$Treated
+obs <- mean(a[d == 1]) - mean(a[d == 0])
+sim <- replicate(1000, {
+  j <- sample.int(length(a), sum(d))
+  mean(a[j]) - mean(a[-j])
+})
+mean(abs(sim) > abs(obs))
+(1 + sum(abs(sim) >= abs(obs))) / (length(sim) + 1)
+```
+
+The first fraction counts strictly more extreme absolute gaps. The second includes ties and adds the observed allocation to numerator and denominator. Zero simulated exceedances would not mean a zero population p-value.
+
+# 5 · What does the Hajj lottery identify?
+
+**5 November 2026** · Study pp. 69–75 · `TutorialCode_Week5.R`
+
+## Separate assignment from attendance
+
+`LotterySuccess` is the instrument, `AttendedHajj` the treatment and `y` the attitude index towards people from other countries. A separate environment prevents a generic object named `data` overwriting another class dataset.
+
+*Script lines 1–24*
+
+```{r lottery}
+# Econometrics I: Week 5 -- The Hajj lottery
+# Run the whole file with RStudio's Source button, or:
+# Run these chunks in order instead of sourcing a local desktop file.
+
+# Change this path only if you move the HajjIV folder.
+data_dir <- "../source/tutorials"
+
+required_packages <- c("AER", "knitr")
+missing_packages <- required_packages[
+  !vapply(required_packages, requireNamespace, logical(1), quietly = TRUE)
+]
+if (length(missing_packages)) {
+  stop("Install the following R packages first: ",
+       paste(missing_packages, collapse = ", "))
+}
+
+# The supplied .RData and HajjLottery.dta contain the same 1,605 observations.
+# Use the .RData requested in the tutorial; no Stata import package is needed.
+# Load into a separate environment so that existing workspace objects are safe.
+hajj_input <- new.env()
+load(file.path(data_dir, "HajjLottery.RData"), envir = hajj_input)
+hajj <- as.data.frame(hajj_input$data)
+required_variables <- c("y", "LotterySuccess", "AttendedHajj", "Urban")
+stopifnot(all(required_variables %in% names(hajj)))
+```
+
+The checks stop if any required columns are absent. The lottery randomises the opportunity, not who ultimately travels.
+
+## 5.1 · Read the five regressions
+
+The first stage measures how winning changes attendance. OLS compares attendees and non-attendees. The reduced form measures how winning changes attitudes. The formula after `|` supplies the instrument for attendance. The control function adds the part of attendance unexplained by winning.
+
+*Script lines 25–49*
+
+```{r iv}
+# (i) Replicate the five columns of the lecture table.
+# Twelve respondents have missing y, but observed attendance and lottery status.
+# Keep all available observations for column 1; select the y sample separately.
+first_stage <- lm(AttendedHajj ~ LotterySuccess, data = hajj)
+outcome_data <- hajj[
+  complete.cases(hajj[c("y", "AttendedHajj", "LotterySuccess")]),
+]
+
+# Column 2 is an OLS regression, labelled "Second stage" in the lecture table.
+# It uses actual attendance, so it is not the second step of 2SLS.
+ols_estimation <- lm(y ~ AttendedHajj, data = outcome_data)
+reduced_form <- lm(y ~ LotterySuccess, data = outcome_data)
+iv_estimation <- AER::ivreg(
+  y ~ AttendedHajj | LotterySuccess, data = outcome_data
+)
+
+# For exact equality with IV, estimate the control-function first stage on the
+# same observations as the outcome regression (1,593), rather than column 1's
+# full sample (1,605). The lecture's coefficients still match to two decimals.
+first_stage_common <- lm(AttendedHajj ~ LotterySuccess, data = outcome_data)
+outcome_data$first_stage_residuals <- residuals(first_stage_common)
+control_function <- lm(
+  y ~ AttendedHajj + first_stage_residuals, data = outcome_data
+)
+```
+
+OLS gives about 0.194 index units; the IV estimate is about 0.183. Their proximity does not establish absence of selection. The first-stage sample may be larger because it does not require a recorded attitude outcome.
+
+## Read across the columns
+
+The loop matches names rather than row positions. It leaves a blank when a term is absent. Parentheses contain standard errors, not p-values.
+
+*Script lines 50–84*
+
+```{r iv-table}
+models <- list(
+  "First stage (1)" = first_stage,
+  "OLS (2)" = ols_estimation,
+  "Reduced form (3)" = reduced_form,
+  "IV (4)" = iv_estimation,
+  "Control function (5)" = control_function
+)
+terms <- c("LotterySuccess", "AttendedHajj", "first_stage_residuals", "(Intercept)")
+results <- data.frame(
+  Term = c("Dummy: Lottery success", "Dummy: Attended Hajj",
+           "First-stage residuals", "Constant", "Observations"),
+  check.names = FALSE
+)
+
+for (model_name in names(models)) {
+  model <- models[[model_name]]
+  coefficients <- coef(summary(model))
+  cells <- vapply(terms, function(term) {
+    if (!term %in% rownames(coefficients)) return("")
+    p <- coefficients[term, 4]
+    stars <- if (p < 0.001) "***" else if (p < 0.01) "**" else if (p < 0.05) "*" else ""
+    sprintf("%.2f%s (%.2f)", coefficients[term, 1], stars, coefficients[term, 2])
+  }, character(1))
+  results[[model_name]] <- c(cells, as.character(nobs(model)))
+}
+
+cat("\n(i) Lecture table: coefficients and conventional standard errors\n")
+print(knitr::kable(results, format = "simple", align = c("l", rep("r", 5))))
+cat("\nStars: * p < 0.05; ** p < 0.01; *** p < 0.001.\n",
+    "The lecture used standard errors clustered by clusterid.\n",
+    "That identifier is absent from the four-variable teaching dataset,\n",
+    "so standard errors and stars can differ, as the question allows.\n",
+    "Samples: ", nobs(first_stage), " in column 1 and ",
+    nobs(iv_estimation), " in the outcome regressions.\n", sep = "")
+```
+
+A blank is not a zero. The lecture clustered by an identifier missing here, so these are conventional standard errors and stars. Do not claim a replication of the clustered tests.
+
+## 5.2 · Reconstruct two-stage least squares
+
+Divide the effect of winning on the index by the effect of winning on attendance, using **the same respondents**. Compare this Wald ratio with a regression on predicted attendance and with the control function.
+
+*Script lines 85–116*
+
+```{r wald}
+# (ii) Manual two-stage least squares.
+# Both stages must use the same observations as ivreg.
+outcome_data$AttendedHajj_hat <- fitted(first_stage_common)
+manual_second_stage <- lm(y ~ AttendedHajj_hat, data = outcome_data)
+
+point_estimates <- data.frame(
+  Method = c("Manual 2SLS", "AER::ivreg", "Control function"),
+  Intercept = c(coef(manual_second_stage)[["(Intercept)"]],
+                coef(iv_estimation)[["(Intercept)"]],
+                coef(control_function)[["(Intercept)"]]),
+  Attendance = c(coef(manual_second_stage)[["AttendedHajj_hat"]],
+                 coef(iv_estimation)[["AttendedHajj"]],
+                 coef(control_function)[["AttendedHajj"]])
+)
+wald_estimate <- unname(
+  coef(reduced_form)["LotterySuccess"] /
+    coef(first_stage_common)["LotterySuccess"]
+)
+stopifnot(
+  max(abs(point_estimates$Intercept - point_estimates$Intercept[2])) < 1e-10,
+  max(abs(point_estimates$Attendance - point_estimates$Attendance[2])) < 1e-10,
+  abs(wald_estimate - coef(iv_estimation)[["AttendedHajj"]]) < 1e-10
+)
+
+cat("\n(ii) Identical point estimates\n")
+print(point_estimates, row.names = FALSE, digits = 8)
+cat(sprintf("Wald ratio, using the common sample: %.8f\n", wald_estimate))
+cat("Use ivreg standard errors for IV inference. The ordinary lm standard\n",
+    "errors from the manual second stage are not valid 2SLS standard errors.\n",
+    sep = "")
+print(summary(iv_estimation))
+```
+
+Why divide? A lottery win changes attendance by less than one person per winner on average. The ratio scales the index change by the induced change in attendance. Matching slopes do not validate the naive second-stage standard errors.
+
+## 5.3 · Who are the compliers?
+
+Compliers attend if they win and do not attend if they lose. Multiply attendance by the pre-existing urban indicator. Switching attendance from zero to one changes this constructed outcome by precisely that indicator.
+
+*Script lines 117–144*
+
+```{r urban}
+# (iii) Urban residents in the sample and among compliers.
+# This exercise does not use y, so keep respondents whose y is missing.
+urban_share <- mean(hajj$Urban, na.rm = TRUE)
+urban_data <- hajj[
+  complete.cases(hajj[c("Urban", "AttendedHajj", "LotterySuccess")]),
+]
+# The question calls attendance Hajj2006; its name in the data is AttendedHajj.
+urban_data$UrbanHajj <- urban_data$Urban * urban_data$AttendedHajj
+urban_iv <- AER::ivreg(
+  UrbanHajj ~ AttendedHajj | LotterySuccess, data = urban_data
+)
+urban_complier_share <- coef(urban_iv)[["AttendedHajj"]]
+
+cat("\n(iii) Urban residents\n")
+cat(sprintf("Sample urban share: %d / %d = %.6f (%.2f%%).\n",
+            sum(hajj$Urban == 1, na.rm = TRUE), sum(!is.na(hajj$Urban)),
+            urban_share, 100 * urban_share))
+cat(sprintf("Urban share among compliers: %.6f (%.2f%%); N = %d.\n",
+            urban_complier_share, 100 * urban_complier_share, nobs(urban_iv)))
+print(summary(urban_iv))
+cat("With random lottery assignment, exclusion, monotonicity and a relevant\n",
+    "instrument, IV identifies E[Urban | complier] when Urban is unchanged\n",
+    "by assignment or attendance. For the constructed outcome Y* = Urban * D,\n",
+    "Y*(1) - Y*(0) = Urban. The resulting LATE is the urban share among\n",
+    "compliers, not an effect of Hajj attendance on urban residence.\n", sep = "")
+
+cat("\nWeek 5 completed. All point-estimate equality checks passed.\n")
+```
+
+About 67.8% of compliers are urban, compared with 67.4% of the observed sample. This does not identify individual compliers or prove that they are representative on other characteristics. The interpretation needs random assignment, relevance, exclusion, no defiers and stable urban status.
+
+# 6 · Does a firm earn more when its bonuses rise?
+
+**12 November 2026** · Study pp. 84–85 and 128
+
+**Read only · FirmBonusPanel.RData unavailable.** This is also the example exam’s panel listing. If you obtain the original file, put it next to this notebook and install `plm`. Read the three formulas before looking at the results. Which one uses only changes within firms?
+
+```{r panel-reference, eval=FALSE}
+library(plm)
+library(dplyr)
+load("FirmBonusPanel.RData")
+regression1 <- lm(LogFirmProfit ~ LogBonus + TimeDummy,
+                  data = data)
+summary(regression1)$coefficients
+regression2 <- plm(LogFirmProfit ~ LogBonus + TimeDummy,
+                   data = data, index = "FirmID",
+                   model = "within")
+summary(regression2)$coefficients
+data <- data %>%
+  group_by(FirmID) %>%
+  mutate(LogBonus_mean = mean(LogBonus))
+regression3 <- lm(LogFirmProfit ~ LogBonus + LogBonus_mean
+                  + TimeDummy, data = data)
+summary(regression3)$coefficients
+```
+
+**Printed output from the handout, not a new fit**
+
+```text
+            Estimate Std. Error t value Pr(>|t|)
+(Intercept)   0.0624     0.0666   0.937 3.50e-01
+LogBonus      0.4533     0.0668   6.791 1.29e-10
+TimeDummy    -0.1320     0.0943 -1.400 1.63e-01
+
+
+          Estimate Std. Error t-value Pr(>|t|)
+LogBonus   -0.0519     0.1098 -0.473     0.637
+TimeDummy -0.0775      0.0792 -0.979     0.330
+
+
+
+              Estimate Std. Error t value Pr(>|t|)
+(Intercept)     0.0147     0.0642   0.229 8.19e-01
+LogBonus       -0.0519     0.1254 -0.414 6.79e-01
+LogBonus_mean   0.6792     0.1454   4.671 5.55e-06
+TimeDummy      -0.0775     0.0904 -0.857 3.92e-01
+```
+
+## Three comparisons hiding in the same table
+
+1. **Pooled OLS** uses both differences across firms and changes within them. Holding survey wave fixed, 1% higher bonuses are associated with roughly 0.45% higher profit. `TimeDummy` measures the wave shift at fixed bonuses.
+2. **Within estimation** subtracts each firm’s own means. It removes permanent differences such as persistent management quality. The slope becomes −0.0519 with SE 0.1098. That is weak evidence against zero, not proof of no effect. A changing demand shock could still move both variables.
+3. **Firm means** are repeated on every row by `mutate`. Holding the firm mean fixed isolates within-firm variation. When comparing firms whose bonuses are permanently 1 log unit apart, both the current value and the mean move by one. Add their coefficients. The two within estimates coincide here, but the reported standard errors differ.
+
+**Calculate from the printed table.** A time dummy shifts log profit, so convert it with the exponential rather than reading the number as a percentage.
+
+```{r panel-arithmetic}
+c(wave_change_percent = 100 * expm1(-0.1320),
+  within_t = -0.0519 / 0.1098, between_slope = -0.0519 + 0.6792)
+```
+
+The positive between-firm slope helps explain why pooling can look positive when the within-firm estimate is near zero. It is not the effect of raising one firm’s bonus.
+
+# 9 · When is a slope a probability change?
+
+**3 December 2026** · Study pp. 105–108 and 131
+
+**Read only · Holidays.RData unavailable.** The same code appears in the exam. The sample contains 1,000 households. The outcome is one if the household took a foreign holiday in the past three years. `LogIncome` is demeaned log income. Install `margins` only if rerunning the original listing with its data.
+
+**Exam variant (p. 131).** The exam reports an intercept z of 9.35 and p of 8.58e−21. The commands and fitted coefficients are identical to the class version below.
+
+```{r holidays-reference, eval=FALSE}
+library(margins)
+library(ggplot2)
+load("Holidays.RData")
+model1 <- glm(ForeignHoliday ~ LogIncome, data = data,
+              family = binomial(link = "logit"))
+summary(model1)$coefficients
+mfx <- margins(model1, variables = "LogIncome")
+summary(mfx)
+yhat1 <- predict(model1, type = "response")
+model2 <- lm(ForeignHoliday ~ LogIncome, data = data)
+summary(model2)$coefficients
+yhat2 <- predict(model2)
+ggplot(data, aes(x = LogIncome)) +
+  geom_point(aes(y = ForeignHoliday),
+            position = position_jitter(width = 0.05,
+            height = 0.01), size = .2) +
+  geom_line(aes(y = yhat1), color = "blue") +
+  geom_line(aes(y = yhat2), color = "red")
+```
+
+**Printed output from the handout, not a new fit**
+
+```text
+            Estimate Std. Error z value Pr(>|z|)
+(Intercept)    0.693     0.0741    9.97 2.11e-23
+LogIncome      0.972     0.0863   11.26 2.01e-29
+
+
+    factor    AME     SE       z      p  lower  upper
+ LogIncome 0.1848 0.0123 14.9691 0.0000 0.1606 0.2090
+
+
+
+            Estimate Std. Error t value  Pr(>|t|)
+(Intercept)    0.651     0.0139    47.0 6.12e-255
+LogIncome      0.187     0.0142    13.2  1.17e-36
+```
+
+## Log odds, probabilities and marginal effects
+
+`glm` with a logit link fits a straight line to **log odds**. Its 0.972 coefficient is not a 97.2 percentage point change. `type = "response"` applies the inverse link. At mean log income, the index is 0.693 and the odds are about two to one. The linear probability model (`lm`) instead fits the zero–one outcome directly.
+
+`margins` computes a local slope at each household and averages them. For logit the slope is 0.972 times the predicted probability times one minus that probability. Compare the reported average (0.1848) with the slope at the mean and with an actual 10% income increase starting there.
+
+```{r holiday-change}
+holiday <- function(x) plogis(0.693 + 0.972*x)
+p0 <- holiday(0)
+c(probability_at_mean = p0, slope_at_mean = 0.972*p0*(1-p0),
+  reported_average_slope = 0.1848, linear_slope = 0.187,
+  ten_percent_income_change_pp = 100*(holiday(log(1.10))-p0),
+  implied_intercept_z = 0.693/0.0741)
+```
+
+The derivative at the mean need not equal the average derivative. The finite change uses `log(1.10)` because the regressor is logged. **Check the printout:** the intercept divided by its SE gives about 9.35, not the reported 9.97. The discrepancy does not change the fitted curve calculated from the displayed coefficients.
+
+```{r holiday-curves}
+income <- seq(-3, 3, length.out=301)
+plot(income, holiday(income), type="l", lwd=3, col="#12679b",
+     ylim=c(0,1.25), xlab="Demeaned log income", ylab="Predicted probability")
+abline(h=1, lty=3)
+lines(income, 0.651 + 0.187*income, col="#ac451e", lwd=2)
+legend("topleft", c("Logit", "Linear probability"), lwd=2,
+       col=c("#12679b", "#ac451e"), bty="n")
+```
+
+These curves use a calculation grid, not reconstructed households. Jitter in the handout separates overlapping zeroes and ones visually; it does not change the regression. The red line eventually exceeds one, whereas the blue curve flattens. This is why similar average slopes can give different tail predictions.
+
+# 10 · How does price redistribute choices?
+
+**4 December 2026** · Study pp. 114–116
+
+**Read only · ScarfData.RData unavailable.** The lecture uses `mlogit` to model no purchase, a scarf and a puzzle jointly. The same price is offered for both products. Reshaping creates one record per choice occasion and alternative. The zero before the bar omits alternative-varying predictors; price after it receives separate slopes across alternatives.
+
+```{r choice-fit, eval=FALSE}
+library(mlogit)
+library(ggplot2)
+load("ScarfData.RData")
+# Convert the data to the required format
+df_mlogit <- mlogit.data(data, choice = "Outcome", shape = "wide", varying = NULL)
+# Estimate
+model1 <- mlogit(Outcome ~ 0 | OfferedPrice, data = df_mlogit, reflevel = 1)
+summary(model1)
+```
+
+The reported table uses no purchase as the base. Check the actual factor levels and coefficient names before interpreting `reflevel = 1`. Column positions 1–3 are not necessarily outcome codes 0–2. The plotting commands below select columns by position.
+
+```{r choice-plot, eval=FALSE}
+phat1 <- predict(model1, newdata = df_mlogit, type = "probabilities")[,1]
+phat2 <- predict(model1, newdata = df_mlogit, type = "probabilities")[,2]
+phat3 <- predict(model1, newdata = df_mlogit, type = "probabilities")[,3]
+
+ggplot(data, aes(x = OfferedPrice)) +
+  geom_line(aes(y = phat1, color = "Outcome 1")) +
+  geom_line(aes(y = phat2, color = "Outcome 2")) +
+  geom_line(aes(y = phat3, color = "Outcome 3")) +
+  labs(y = "Predicted Probability", color = "Outcomes")
+```
+
+## Rebuild the probability curves from the lecture estimates
+
+Set the base index to zero, so its exponential is one. A £1 increase lowers scarf log odds against no purchase by 0.636 and puzzle log odds by 0.646. Exponentiate each index and divide by the **same row total**. That shared denominator makes each probability depend on both products.
+
+```{r choice-shares}
+shares <- function(price) {
+  weights <- cbind(None=1, Scarf=exp(5.079 - 0.636*price),
+                   Puzzle=exp(4.538 - 0.646*price))
+  weights / rowSums(weights)
+}
+prices <- c(1, 5, 10, 15)
+cbind(GBP=prices, round(shares(prices), 4))
+grid_price <- seq(1, 15, length.out=281)
+prob <- shares(grid_price)
+stopifnot(max(abs(rowSums(prob)-1)) < 1e-12)
+ink <- c("#184a75", "#00816b", "#b34724")
+matplot(grid_price, prob, type="l", col=ink, lwd=3, lty=1:3,
+        xlab="Common offered price (£)", ylab="Predicted share")
+legend("topleft", colnames(prob), col=ink, lwd=3, lty=1:3, bty="n")
+```
+
+At £1 the scarf is the most likely choice. At £15 the model predicts almost everyone opts out. The latter is extrapolation beyond the displayed offer range, not observed demand. To remove the scarf altogether, remove its weight from the denominator; setting its coefficients to zero would leave a weight of one.
+
+# Revision checks
+
+Try answering each question without the output, then open the answer.
+
+<details><summary>Why does the same coefficient not guarantee the same test?</summary>
+
+Class 3: residual variation and degrees of freedom enter the standard error. Class 5: treating first-stage predictions as observed regressors gives the right two-stage slope here but the wrong ordinary least-squares uncertainty.
+
+</details>
+
+<details><summary>What changes between the randomised experiment and the lottery?</summary>
+
+Class 4 compares outcomes by assignment. In Class 5 winning changes attendance imperfectly. The reduced form measures assignment; dividing by the common-sample first stage targets attendance for compliers under the IV assumptions.
+
+</details>
+
+<details><summary>Which numbers can you compare across the two holiday models?</summary>
+
+Compare predicted probabilities at the same income, or compare the average logit marginal effect with the linear probability slope. Do not compare 0.972 directly with 0.187: the former is measured in log odds.
+
+</details>
+
+## Reproduction record
+
+The class dates above are handout dates; 4 December is the lecture date. Source: Econometrics 1 complete study edition and the tutorial files named above. The checks and additional graphs are study aids, not new official solutions. This records the environment used to run the examples.
+
+```{r versions}
+R.version.string
+sapply(c("rmarkdown","knitr","ggplot2","plot3D","dplyr","stargazer","AER"),
+       function(pkg) as.character(packageVersion(pkg)))
+```

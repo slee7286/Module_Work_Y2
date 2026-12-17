@@ -1,0 +1,1001 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{upquote}
+\usepackage[british]{babel}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[obeyspaces]{url}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Microeconomics 2}
+\fancyhead[R]{\small Study notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{gray}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{gray}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\usepackage{xurl,needspace}
+\emergencystretch=3em
+\setlength{\parindent}{0pt}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\LARGE\bfseries Microeconomics 2 --- Week 1\par}
+  \vspace{0.6cm}
+  {\large Microeconomics 2\par}
+  \vspace{0.3cm}
+  {\large 2026--27\par}
+  \vfill
+  {\small CITATION-FREE STUDY NOTES: content not independently fact-checked\par}
+\end{titlepage}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\section{Lecture 1: Markets, surplus and monopoly (5 October 2026)}
+
+\label{lecture:1}
+
+% Native synthesis, not recovered original TeX. Stable IDs survive week/master assembly.
+% Parent supplies the event-level section and date; do not add a preamble here.
+\subsection{Purpose, applications and course organisation}\label{micro2-w01-purpose}
+\begin{itemize}
+\item \textbf{Microeconomics is a quantitative social science}: model rational agents and identify and estimate causal relationships empirically. Use these tools for better business decisions and better policy decisions; understanding firms' incentives is necessary for effective regulation.
+  \begin{itemize}
+  \item Microeconomics 1's price-taking benchmark is one extreme. This course studies market power and strategic interaction, then asymmetric information. Many actual markets contain a few firms rather than either infinitely many or exactly one.
+  \item Industrial economics (industrial organisation) studies firms, market structure and competition. Economic evidence and legal analysis are distinct inputs into competition-policy decisions.
+  \end{itemize}
+\item \textbf{Auction example --- price discovery and allocation.}
+  \begin{itemize}
+  \item Posted prices, bargaining and auctions are alternative ways to determine transaction prices. An auction is useful when the seller does not know bidders' valuations: rules affect who wins, the price paid and the seller's revenue.
+  \item \emph{Policy application}: allocate scarce spectrum licences to firms able to use them efficiently. Lotteries can require slow secondary-market resale before a licence reaches an effective operator; allocation and speed matter, not only receipts. The lecture reports cumulative spectrum-auction receipts exceeding US\$100 billion and links auction design to the 2020 economics Nobel prize.
+  \item Auctions can be \emph{multidimensional}: score price, quality and enforceable investment commitments using explicit weights. A higher monetary bid need not be the best bid under such a rule.
+  \item \emph{Business application}: Google and Meta allocate advertising opportunities; intermediaries connect publishers' space with advertisers seeking particular audiences. The economic ideas can be simple while implementation at very high frequency is computationally demanding.
+  \item Vickrey auctions, developed in the 1960s, motivate designs intended to be simple and reveal valuations. Truthful bidding requires the relevant auction assumptions; it is not a general property of every online advertising auction.
+  \end{itemize}
+\item \textbf{Coupon example --- price discrimination by self-selection.}
+  \begin{itemize}
+  \item Cutting out, keeping or searching for a discount code imposes inconvenience and time costs. Price-sensitive consumers are more likely to incur them; less price-sensitive or time-poor consumers may pay the undiscounted price.
+  \item A universal discount sacrifices revenue from customers who would buy anyway. A coupon aims to retain these high-price sales while attracting additional price-sensitive customers.
+  \item The firm cannot simply ask which customers deserve a discount: everyone would prefer to claim it. The options must give each type an incentive to select the intended option. This is an introduction to self-selection, not yet the full pricing model.
+  \end{itemize}
+\end{itemize}
+
+
+
+
+\subsubsection{Course route and practical requirements}\label{micro2-w01-course}
+\begin{itemize}
+\item \textbf{Route through the course}:
+  \begin{itemize}
+  \item Introduction and recap; monopoly and pricing; demand estimation (Uber); oligopoly (Cournot, Bertrand and sequential games); repeated games and collusion; competition policy.
+  \item Asymmetric information; adverse selection, signalling and screening; principal--agent models; exam revision. These topics require new ways of thinking about information and incentives, with applications to health, insurance and shareholder--manager relationships.
+  \item Repeated interaction permits current actions to influence future behaviour. Algorithmic pricing means software repeatedly revises prices in response to market inputs; whether it can facilitate collusion is a later application, not an automatic conclusion.
+  \end{itemize}
+\item \textbf{Resources and study strategy}:
+  \begin{itemize}
+  \item Lectures and slides on Canvas are the main resource; a lecture lasts about 1 hour 55 minutes, normally with a 5--10 minute break or an earlier finish.
+  \item Technical notes derive selected results. The derivations are supplementary; understand the important results and their intuition. Readings supply further examples and context rather than replacing the lectures.
+  \item Problem sets are unassessed but important for the exam. Read the questions before the tutorial, attempt what you can, and identify sticking points. Solutions are released after tutorials; discuss questions on the forum.
+  \item If you understand the slides and can do the problem sets, continue. Otherwise use mathematical notes if helpful, or textbook examples for intuition; if still stuck, seek office-hour help. Email the lecturer to arrange a meeting, early enough for help to be useful.
+  \end{itemize}
+\item \textbf{Assessment and participation}:
+  \begin{itemize}
+  \item Group assignment: 30\%; competition-policy case study, approximately 15-minute oral presentation and questions. Slide deadline: 17 November, 9 am; briefs/cases by week 3. Consult Canvas/administrators for authoritative group allocation and timing.
+  \item Only the oral presentation is assessed, not a separate written report or slide deck. No presentation notes or devices to read from; background slides are allowed. AI can support preparation and understanding, but cannot substitute for explaining the case or answering live questions.
+  \item Cases are allocated to groups. The first stream allows mutually agreed case swaps between groups, subject to notifying the organisers by their deadline; this is not a promise that organisers will find a swap.
+  \item Final exam: 70\%; date to be announced, mostly multiple choice plus longer answers. Earlier papers are made available without uploaded official solutions; oral discussion is possible. The second stream mentions calculators; check the final exam instructions.
+  \item Attend in person (the slides state a 75\% minimum), participate and expect questions. Laptops/tablets and drinks are permitted; phones and eating are not. Ask for help during the course, not after the exam.
+  \end{itemize}
+\item \textbf{Contacts}: Professor Tommaso Valletti, \texttt{t.valletti@imperial.ac.uk}; Dr Melik Koca, \texttt{m.koca@imperial.ac.uk}; administrators Demi Rice/Kuzi Alabi, \texttt{efds@imperial.ac.uk}.
+\end{itemize}
+
+
+
+
+
+\subsection{Models, causation and mathematical tools}\label{micro2-w01-models}
+\begin{itemize}
+\item \textbf{A model is a deliberate simplification of reality}, chosen to clarify a particular question. More realism does not necessarily make it more useful.
+  \begin{itemize}
+  \item \emph{Route-finding model}: a schematic Underground map preserves stops and connections; exact geographical distances are unnecessary for choosing a route from South Kensington to St Pancras.
+  \item \emph{Engineering model}: geographical distances matter for rolling stock, maintenance and infrastructure planning. The more geographically faithful map can be preferable for this different question.
+  \item Separating demand and supply helps organise a complicated market explanation. Omitted detail is justified by the purpose, not by a belief that the detail never matters.
+  \end{itemize}
+\item \textbf{Causation}: distinguish variables set outside the model (\emph{exogenous}) from outcomes determined within it (\emph{endogenous}). A comparative static changes an exogenous input while holding the other specified determinants fixed, then examines the equilibrium response.
+  \begin{itemize}
+  \item A time series of observed prices/quantities generally records changing market equilibria, not one demand or supply curve. Co-movement alone does not identify a causal demand response.
+  \item A large predictive model does not remove the need to ask what causes what. Assumptions about interventions and what is held fixed remain necessary.
+  \end{itemize}
+\item \textbf{Mathematics expresses assumptions precisely and connects models to data.} Graphical and verbal intuition complement, rather than replace, the mathematical statement.
+\end{itemize}
+
+
+
+
+\subsubsection{Functions, derivatives and optimisation}\label{micro2-w01-maths}
+\begin{itemize}
+\item \textbf{Function}: a map $f:X\to Y$ assigns each input $x\in X$ exactly one output $f(x)\in Y$.
+  \begin{itemize}
+  \item Utility $u:\mathbb R_+^n\to\mathbb R$ assigns a utility number to a consumption bundle; a production function maps feasible input bundles into output.
+  \item Demand $D:I_p\to\mathbb R_+$ maps price into quantity, for a price domain $I_p\subseteq\mathbb R_+$. If demand is one-to-one on the relevant range, inverse demand $P_D:D(I_p)\to I_p$ maps quantity into price: $D(P_D(y))=y$.
+  \item \textbf{Notation correction}: price-to-quantity is demand, not inverse demand; the second transcript reverses the name once. Here $y$ denotes quantity throughout (the recordings also use $q$).
+  \end{itemize}
+\item \textbf{Derivative}: for an interior point $x$ of the domain,
+  \[
+  f'(x)=\frac{df(x)}{dx}=\lim_{h\to0}\frac{f(x+h)-f(x)}{h},
+  \]
+  when the limit exists. It measures local output sensitivity to the input; units depend on the variables, unlike an elasticity.
+\item \textbf{Optimisation}: solve $\max_{x\in X}f(x)$, where $X$ is the feasible set.
+  \begin{itemize}
+  \item For a differentiable function and an \emph{interior} local maximum $x^*$, $f'(x^*)=0$ is necessary. If $f$ is twice differentiable near $x^*$ and $f''(x^*)<0$, this stationary point is a strict local maximum.
+  \item \textbf{Mathematical correction}: these conditions are not equivalent to being a maximum in general. For example, $f(x)=-x^4$ has its maximum at zero although $f''(0)=0$. A stationary point can also be a minimum or neither.
+  \item Concavity makes the first-order condition sufficient for a global maximum; strict concavity gives uniqueness when a maximiser exists. Boundary optima require checking feasible endpoints/inequalities rather than imposing a zero derivative.
+  \item The course normally uses well-behaved interior problems. Existence, feasibility, curvature and participation still need checking in each application; an increasing function on an unbounded domain need not attain a maximum.
+  \end{itemize}
+\item \textbf{Recap}: derivatives identify profitable small adjustments; first-order conditions identify candidates, and assumptions plus feasibility establish which candidate is optimal.
+\end{itemize}
+
+
+
+
+
+\subsection{Rental-market equilibrium and demand shifts}\label{micro2-w01-rents}
+\begin{center}\begin{minipage}{0.88\linewidth}
+\centering\includegraphics[width=0.8\linewidth]{/home/siheon/projects/OneDrive/Microeconomics 2/generated/runs/week-1-20261108T160556Z/lecture/figures/rental-series.png}\par
+\small Rental-price evidence used to motivate the model (original FT artwork).
+
+\end{minipage}\end{center}
+\begin{itemize}
+\item \textbf{Question}: why did rental prices rise in many European cities? The FT's \emph{Extreme Renting} example motivates possible mechanisms; it does not identify their causal contribution by itself. Imperial library access includes the FT and other publications.
+\item \textbf{Short-run model}: housing stock is fixed at $\bar S>0$. Construction lead times, scarce urban land and planning restrictions make rapid expansion difficult. Ignore rent controls for this baseline.
+\end{itemize}
+\begin{center}\begin{minipage}{0.88\linewidth}
+\centering\includegraphics[width=0.69\linewidth]{/home/siheon/projects/OneDrive/Microeconomics 2/generated/runs/week-1-20261108T160556Z/lecture/figures/rental-equilibrium.png}\par
+\small Fixed supply and the initial market-clearing rent.
+
+\end{minipage}\end{center}
+\begin{itemize}
+\item For decreasing demand $D_0(p)$, equilibrium satisfies $D_0(p_0)=\bar S$, or $p_0=P_{D,0}(\bar S)$. The vertical supply curve means price adjusts while the number of units does not.
+\end{itemize}
+\begin{center}\begin{minipage}{0.88\linewidth}
+\centering\includegraphics[width=0.69\linewidth]{/home/siheon/projects/OneDrive/Microeconomics 2/generated/runs/week-1-20261108T160556Z/lecture/figures/rental-pandemic.png}\par
+\small First upward demand shift: greater demand for space.
+
+\end{minipage}\end{center}
+\begin{itemize}
+\item \textbf{Preference shock}: pandemic working from home increases desired space. At each rent, demand is greater: $D_1(p)>D_0(p)$ locally. With fixed stock, $p_1=P_{D,1}(\bar S)>p_0$ and traded quantity remains $\bar S$.
+\end{itemize}
+\begin{center}\begin{minipage}{0.88\linewidth}
+\centering\includegraphics[width=0.69\linewidth]{/home/siheon/projects/OneDrive/Microeconomics 2/generated/runs/week-1-20261108T160556Z/lecture/figures/rental-mortgages.png}\par
+\small Second upward demand shift: substitution from ownership to renting.
+
+\end{minipage}\end{center}
+\begin{itemize}
+\item \textbf{Substitute-price shock}: a higher mortgage rate raises the cost of ownership, making renting relatively attractive. Rental demand shifts further upwards; $p_2=P_{D,2}(\bar S)>p_1$.
+  \begin{itemize}
+  \item The recordings contrast mortgages around 1\% in an earlier low-rate period with approximately 4--5\% when speaking. These are contextual illustrations, not a current mortgage quote.
+  \item The two proposed demand mechanisms reinforce one another under the stated fixed-supply assumptions. Actual magnitudes require data; other demand/supply mechanisms are not ruled out.
+  \end{itemize}
+\item \textbf{Recap}: a demand shift changes the rent needed to ration fixed housing. This is not a movement along an unchanged demand curve, and a rising-rent time series alone cannot distinguish mechanisms.
+\end{itemize}
+
+
+
+
+\subsection{Demand elasticity and what must be held fixed}\label{micro2-w01-elasticity}
+\begin{itemize}
+\item \textbf{Own-price elasticity of demand in absolute-value convention}: for differentiable demand, $p>0$, $D(p)>0$ and $D'(p)\leq0$,
+\[
+\varepsilon_D(p)=-\frac{dD(p)}{dp}\frac{p}{D(p)}
+=-\frac{d\log D(p)}{d\log p}\geq0.
+\]
+  \begin{itemize}
+  \item The signed elasticity omits the leading minus and is non-positive. Always check the convention: the course uses the non-negative magnitude.
+  \item Locally, $\Delta D/D\simeq-\varepsilon_D(p)\Delta p/p$. A larger elasticity means a larger proportional demand reduction for a given small proportional price increase.
+  \item \emph{Elastic}: $\varepsilon_D>1$; \emph{unit elastic}: $\varepsilon_D=1$; \emph{inelastic}: $0\leq\varepsilon_D<1$. These definitions are a supplementary clarification of the measure used throughout the course.
+  \item Elasticity matters for consumer welfare, tax incidence and monopoly pricing. Analogous elasticities can measure responses to income or another variable; the determinant and response must be specified.
+  \end{itemize}
+\item \textbf{Unit invariance}: let $\widetilde p=ap$ and $\widetilde D(\widetilde p)=bD(\widetilde p/a)$ with conversion factors $a,b>0$. Then
+\[
+-\widetilde D'(\widetilde p)\frac{\widetilde p}{\widetilde D(\widetilde p)}
+=-\frac baD'(p)\frac{ap}{bD(p)}=\varepsilon_D(p).
+\]
+Changing pounds to dollars or miles to kilometres changes levels, not the dimensionless proportional response.
+\item \textbf{Worked spoken example}: elasticity of miles driven with respect to petrol price is 1.5; petrol price rises by 20\%. The first-order answer is
+\[
+\frac{\Delta D}{D}\simeq-1.5(0.20)=-0.30,
+\]
+so miles driven fall by approximately 30\%, not by 1.5\%.
+  \begin{itemize}
+  \item \textbf{Finite-change qualification}: a point elasticity does not determine the exact effect of a large price change. If demand is constant-elasticity $D(p)=dp^{-1.5}$ over the whole interval, the exact fall is $1-1.2^{-1.5}\simeq23.93\%$, rather than 30\%. The latter is the lecture's local approximation.
+  \end{itemize}
+\end{itemize}
+
+
+
+
+\subsubsection{Apparent exceptions to downward-sloping demand}\label{micro2-w01-demand-caveats}
+\begin{itemize}
+\item \textbf{Ceteris paribus is essential}: demand depends on quality, expectations, income and other prices as well as own price. Changing two determinants is not a clean movement along one fixed demand curve.
+  \begin{itemize}
+  \item \emph{Pandemic hoarding}: high prices and unusually high purchases can reflect uncertainty and bringing purchases forward. Distinguish a demand shift and the time horizon from an own-price response.
+  \item \emph{Stocks and expectations}: price and purchases may rise together when expected future returns change. Holding those expectations fixed is a different experiment.
+  \item \emph{Price signalling quality}: a higher observed price may change perceived quality. At fixed quality/beliefs, this is not evidence that the same product's own-price demand slopes upwards. A Ferrari becoming dearer at fixed quality can prompt substitution towards a Lamborghini.
+  \item Warranties, guarantees and certification can help distinguish quality when buyers cannot observe it. A low-quality firm can face larger expected reimbursement costs. \textbf{Qualification}: separation requires incentive conditions; good quality alone does not logically make a guarantee uniquely feasible for every good firm or impossible for every bad firm.
+  \end{itemize}
+\item \textbf{Luxury/status examples}: expensive goods may appeal through exclusivity and have relatively insensitive demand. High price and high willingness to pay do not by themselves establish an upward-sloping curve. The lecture argues that attracting more buyers would weaken exclusivity.
+  \begin{itemize}
+  \item \textbf{Qualification}: this exclusivity argument is not a universal proof against status-dependent (Veblen-type) demand. If price itself enters preferences or beliefs, the fixed-preferences/fixed-quality benchmark has changed.
+  \end{itemize}
+\item \textbf{Giffen goods}: an own-price rise has a substitution effect towards alternatives and a real-income effect from reduced purchasing power.
+  \begin{itemize}
+  \item For a normal good, lower real income reinforces the demand reduction. For an inferior good, lower real income increases its demand; if this effect exceeds the substitution effect, own-price demand can rise.
+  \item Inferior means demand falls as income rises; it does not mean intrinsically poor quality. Luxury goods are not the inferior-staple example motivating Giffen behaviour.
+  \item The spoken Irish-potato account is a disputed historical illustration, not established evidence here. Giffen behaviour is described as background rather than required exam material.
+  \end{itemize}
+\item \textbf{Recap}: before calling something an exception, ask whether it is one fixed demand curve, whether expectations/quality have changed, and whether the income effect can dominate substitution.
+\end{itemize}
+
+
+
+\subsection{Competitive firms, supply and economic profit}\label{micro2-w01-competition}
+\begin{itemize}
+\item \textbf{Price-taking firm}: choose output $y\geq0$, taking market price $p$ as a parameter. Let economic cost be $c:\mathbb R_+\to\mathbb R$, differentiable at positive output. The operating problem is
+\[
+\max_{y\geq0}\pi(y;p),\qquad \pi(y;p)=py-c(y).
+\]
+  \begin{itemize}
+  \item For an interior optimum $y^*>0$,
+  \[
+  \frac{\partial\pi}{\partial y}=p-c'(y^*)=0
+  \quad\Longrightarrow\quad p=c'(y^*)=MC(y^*).
+  \]
+  With $c''(y)>0$, profit is strictly concave on the relevant range. At $y=0$, compare the boundary payoff; do not force the interior condition.
+  \item If $p>MC$ on the next feasible batch, expansion raises profit; if $p<MC$, contraction improves it. Continuous marginal analysis approximates decisions about realistic increments (acres, barrels, production batches), not necessarily a literal last gram.
+  \item Each firm has its own supply $y_i(p)$. Aggregate \emph{horizontally}: $S(p)=\sum_{i=1}^N y_i(p)$, the sum of quantities at the same price, for a fixed set of $N$ firms.
+  \end{itemize}
+\item \textbf{Fixed versus variable cost}: write $c(y)=F+v(y)$ while operating, where $F$ is fixed and $v$ is variable. Then $c'(y)=v'(y)$: fixed costs disappear from the interior derivative, not from profit or entry decisions.
+  \begin{itemize}
+  \item \textbf{Shutdown qualification}: an unavoidable sunk fixed cost does not justify stopping when operating revenue covers avoidable variable cost. If $F$ is incurred even at $y=0$, compare $py-v(y)$ with zero. Entry or remaining in the long run must also cover avoidable fixed costs and opportunity costs. Distinguish insolvency from the marginal output decision.
+  \end{itemize}
+\item \textbf{Marginal is not average}: $p=MC$ does not imply zero profit. With increasing marginal costs, earlier units can have costs below price; these \emph{inframarginal} margins contribute to covering fixed costs and possibly profit.
+  \begin{itemize}
+  \item Assuming $v(0)=0$, $v(y)=\int_0^y MC(t)\,dt$, hence
+  \[
+  \underbrace{py-\int_0^yMC(t)\,dt}_{\text{producer surplus}}=py-v(y),
+  \qquad \pi=PS-F.
+  \]
+  \item \textbf{Correction}: an area above marginal cost is not necessarily net economic profit. Integrating $MC$ recovers variable cost up to a constant; fixed costs must be restored. Marginal cost is a derivative, not generally proportional to total cost.
+  \end{itemize}
+\end{itemize}
+
+
+
+
+\subsubsection{Heterogeneous technologies and scarcity rents}\label{micro2-w01-inframarginal}
+\begin{itemize}
+\item \textbf{Different producers can face the same output price but different costs.}
+  \begin{itemize}
+  \item \emph{Agriculture}: land close to a river needs less costly irrigation than more distant land. High-quality accessible land is scarce, so all farmers cannot simply copy its cost advantage.
+  \item \emph{Oil}: easy onshore extraction and difficult offshore/North Sea extraction have different costs. This is a technology illustration, not a claim that actual oil markets are perfectly competitive: the lecture explicitly sets aside OPEC.
+  \item \emph{Electricity}: nuclear plant has high installation cost but low operating marginal cost; solar output depends on daylight, other renewables and dispatchable fossil-fuel stations have different availability and costs. With capacity limits and high demand, a costly marginal plant can set a common price while lower-cost plants earn inframarginal margins. The example sets aside environmental costs.
+  \end{itemize}
+\item Cost advantages may dissipate if technologies can be imitated, but scarce land, locations and capacities can preserve rents. Do not infer zero economic profit from price-taking alone or impose a long-run identical-firm/free-entry result without those assumptions.
+\end{itemize}
+
+
+
+\subsubsection{Accounting profit and opportunity cost}\label{micro2-w01-opportunity-cost}
+\begin{itemize}
+\item \textbf{Economic cost includes the best alternative use of resources}, even if no payment appears in the accounts. Economic profit subtracts both explicit costs and relevant implicit opportunity costs.
+  \begin{itemize}
+  \item An inherited Oxford Street shop is not economically free to use: operating an ice-cream shop sacrifices the rent obtainable by letting the premises. The owner's time could instead earn a salary; their capital also has an alternative return.
+  \item Freezer hire, ingredients and energy are explicit accounting and economic costs. Forgone rental income, wages and capital returns can be economic costs without appearing as expenditures.
+  \item \textbf{Consistent-period illustration} (independent calculation of the spoken example): with annual accounting profit \pounds40,000, forgone rent \pounds30,000 and forgone salary \pounds50,000,
+  \[
+  \pi_{\rm economic}=40{,}000-30{,}000-50{,}000=-40{,}000.
+  \]
+  Letting the shop and taking the job is better under these assumptions. If the owner's alternative time use is low-value leisure, the comparison changes; continuing the degree is a separate option, not costless.
+  \item The first stream instead uses accounting profit 50 in unspecified units and mixes monthly/yearly statements. Do not combine incompatible units. On a common annual thousands-of-pounds basis, $50-30-50=-30$, giving the same qualitative conclusion under that \emph{explicit normalisation}.
+  \end{itemize}
+\item Whenever using $c$ or $c'$ here, include all \emph{relevant} economic costs. Only costs that vary at the margin enter $c'$; an opportunity cost that is fixed for this output decision still matters for participation/profit, not for the derivative.
+\end{itemize}
+
+
+
+
+\subsection{Consumer surplus, producer surplus and welfare}\label{micro2-w01-surplus}
+\begin{itemize}
+\item \textbf{Consumer surplus (CS)} measures buyers' net willingness to pay for access at a given price: willingness to pay for the units consumed minus expenditure. Graphically it lies below inverse demand and above price.
+\item \textbf{Producer surplus (PS)} is revenue above variable economic costs, the area above inverse supply/marginal cost and below price. Fixed costs are not removed by this area calculation.
+\item \textbf{Total surplus}: $W=CS+PS$. For quantity $y$ sold at common price $p$, with inverse supply $P_S(t)$ interpreted as marginal cost,
+\begin{align*}
+CS(p,y)&=\int_0^y P_D(t)\,dt-py,\\
+PS(p,y)&=py-\int_0^yP_S(t)\,dt,\\
+W(y)&=\int_0^y\bigl(P_D(t)-P_S(t)\bigr)\,dt.
+\end{align*}
+  \begin{itemize}
+  \item Price payments transfer surplus between buyers and sellers and cancel in the total. For decreasing $P_D$ and increasing $P_S$, increasing output is beneficial while marginal willingness to pay exceeds marginal cost; their intersection maximises variable-cost total surplus under these assumptions.
+  \item \textbf{Welfare assumptions}: the standard monetary-area interpretation uses willingness to pay measured in money, e.g. quasi-linear preferences/no material income effects, with no unpriced external effects or other omitted distortions. It is not a general equality between an arbitrary utility function and money. Subtract real fixed costs if comparing entry/market existence rather than conditional output.
+  \end{itemize}
+\end{itemize}
+
+
+
+\subsubsection{Constant-elasticity equilibrium}\label{micro2-w01-constant-elasticity}
+\begin{itemize}
+\item Let demand and supply be
+\[
+D:(0,\infty)\to(0,\infty),\quad D(p)=dp^{-\delta},
+\qquad S:[0,\infty)\to[0,\infty),\quad S(p)=sp^\sigma,
+\]
+where $d,s>0$, $\delta>1$ and $\sigma>0$.
+  \begin{itemize}
+  \item Differentiation gives $-D'(p)p/D(p)=\delta$ and $S'(p)p/S(p)=\sigma$ for $p>0$: both elasticities are constant. Supply is upward sloping; demand downward sloping.
+  \item Equilibrium solves
+  \[
+  d(p^*)^{-\delta}=s(p^*)^\sigma
+  \quad\Longrightarrow\quad
+  p^*=\left(\frac ds\right)^{1/(\delta+\sigma)},
+  \]
+  \[
+  y^*=d(p^*)^{-\delta}
+  =d\left(\frac ds\right)^{-\delta/(\delta+\sigma)}
+  =d^{\sigma/(\delta+\sigma)}s^{\delta/(\delta+\sigma)}>0.
+  \]
+  Positive parameters and opposite monotonicity give one positive equilibrium.
+  \item Inverse curves, for $y>0$, are $P_D(y)=(d/y)^{1/\delta}$ and $P_S(y)=(y/s)^{1/\sigma}$, with $P_S(0)=0$. $P_D(y)$ diverges as $y\downarrow0$, so its area is an improper integral.
+  \end{itemize}
+\end{itemize}
+
+
+\subsubsection{Consumer-surplus proof}\label{micro2-w01-cs-proof}
+\begin{itemize}
+\item Integrate over price, equivalently over quantity:
+\begin{align*}
+CS&=\int_0^{y^*}\bigl(P_D(y)-p^*\bigr)\,dy
+   =\int_{p^*}^{\infty}D(p)\,dp\\
+&=\lim_{M\to\infty}\int_{p^*}^M dp^{-\delta}\,dp
+ =\lim_{M\to\infty}\frac{d}{1-\delta}
+       \left(M^{1-\delta}-(p^*)^{1-\delta}\right)\\
+&=\frac{d(p^*)^{1-\delta}}{\delta-1}
+ =\boxed{\frac{p^*y^*}{\delta-1}}.
+\end{align*}
+  \begin{itemize}
+  \item The area equality follows from slicing the same region horizontally rather than vertically: at each price above $p^*$, the width under demand is $D(p)$. The high-price boundary term vanishes because $\delta>1$.
+  \item Direct cross-check:
+  \[
+  \int_0^{y^*}d^{1/\delta}y^{-1/\delta}\,dy
+  =\frac{\delta}{\delta-1}d^{1/\delta}(y^*)^{1-1/\delta}
+  =\frac{\delta}{\delta-1}p^*y^*.
+  \]
+  Subtract expenditure $p^*y^*$ to obtain the same CS.
+  \item \textbf{Restriction}: for this unbounded power demand, $0<\delta\leq1$ gives infinite CS. The formula cannot be applied there as a finite or negative number. The assumption $\delta>1$ ensures convergence, not merely a positive denominator by convention.
+  \end{itemize}
+\item \textbf{Recap}: total willingness to pay exceeds expenditure by $p^*y^*/(\delta-1)$. Demand must fall sufficiently quickly at very high prices for this unlimited willingness-to-pay tail to have finite area.
+\end{itemize}
+
+
+\subsubsection{Producer-surplus proof and interpretation}\label{micro2-w01-ps-proof}
+\begin{itemize}
+\item Slice the producer-surplus region horizontally:
+\begin{align*}
+PS&=\int_0^{y^*}\bigl(p^*-P_S(y)\bigr)\,dy
+   =\int_0^{p^*}S(p)\,dp\\
+&=\int_0^{p^*}sp^\sigma\,dp
+ =\left[\frac{sp^{1+\sigma}}{1+\sigma}\right]_0^{p^*}
+ =\boxed{\frac{p^*y^*}{1+\sigma}},
+\end{align*}
+since $s(p^*)^\sigma=y^*$. Directly,
+\[
+\int_0^{y^*}(y/s)^{1/\sigma}\,dy
+=\frac{\sigma}{1+\sigma}p^*y^*,
+\]
+so subtracting cost from revenue gives the same result.
+\item Therefore
+\[
+\boxed{W=p^*y^*\left(\frac1{\delta-1}+\frac1{1+\sigma}\right)}.
+\]
+  \begin{itemize}
+  \item $p^*y^*$ is expenditure/revenue (market size), not total welfare. These coefficients express the two areas as multiples of it.
+  \item At fixed expenditure, a larger demand elasticity gives a smaller CS multiple; a larger supply elasticity gives a smaller PS multiple. Changing an elasticity can also change equilibrium expenditure, so these are not unrestricted comparative statics for total CS/PS.
+  \end{itemize}
+\item \textbf{Recap}: producers receive the price on all units but incur lower marginal costs on earlier units. Their surplus is the difference, not necessarily their profit after fixed costs.
+\end{itemize}
+
+
+
+
+\subsection{Monopoly material actually introduced in this meeting}\label{micro2-w01-monopoly-intro}
+\subsubsection{Monopoly, monopsony and constraints}\label{micro2-w01-market-power}
+\begin{itemize}
+\item \textbf{Monopoly}: a single seller of a product in the relevant market; few effective substitutes give pricing power. The relevant market and available alternatives matter more than a product name alone.
+  \begin{itemize}
+  \item The firm can select a price, but cannot choose buyers' purchases independently. Even without another seller, consumers can decline to buy. The feasible price--quantity pairs lie on demand.
+  \item \emph{Close examples}: local piped water has few practical substitutes; bottled water is not a realistic substitute for all household water uses. Underground transport has walking, cycling, bus or taxi alternatives of varying quality; it is not literally the absence of all transport substitutes.
+  \item A lone supermarket in a town can have local power even though supermarkets compete nationally. State tobacco monopolies, the historical East India Company and formerly exclusive postal services illustrate legal/historical restrictions, not a proof that the modern market remains monopolised.
+  \end{itemize}
+\item \textbf{Monopsony}: a single buyer of an input, the buying-side counterpart. A dominant local employer can influence wages rather than take them as given.
+  \begin{itemize}
+  \item The lecture's example is concentrated hospital ownership in US local labour markets: several hospitals may be one employer, while nurses' limited geographical mobility restricts alternatives.
+  \item Do not automatically apply competitive wage-equals-marginal-product reasoning. Workers still have participation/outside-option constraints; monopsony does not mean the employer can force any worker to accept any wage.
+  \end{itemize}
+\end{itemize}
+
+
+
+\subsubsection{Why market power can persist}\label{micro2-w01-power-sources}
+\begin{itemize}
+\item \textbf{Patent protection --- legal barrier}: temporary exclusivity aims to reward risky R\&D, including unsuccessful projects, so firms keep innovating.
+  \begin{itemize}
+  \item Patent applications disclose the invention. Others can prepare to compete after expiry; generic drug producers then compete on manufacturing efficiency. Disclosure and eventual entry are the counterpart to temporary protection.
+  \item \textbf{Legal qualification}: the recordings' ``25 years'' and resulting ``18/19 effective years'' are not a universal patent rule. Duration depends on jurisdiction, filing/approval dates and possible extensions; do not use those spoken numbers as a general legal formula.
+  \item \emph{Trade secret alternative}: keep information confidential, including through non-disclosure agreements. It can remain valuable without a fixed expiry, but independent discovery/lawful reverse engineering may defeat secrecy. This differs from copying a patent-protected invention during protection.
+  \item Coca-Cola's recipe is the lecture's secrecy example. The second stream also uses Kodak's difficult-to-reverse-engineer colour-film process; secrecy does not protect against a different technology, such as digital photography, displacing the product.
+  \end{itemize}
+\item \textbf{Scale economies and natural monopoly --- technology}: high network-infrastructure costs can make duplicating water pipes, railway tracks or local electricity distribution inefficient. One network can serve demand more cheaply than parallel networks over the relevant range.
+  \begin{itemize}
+  \item Regulation is a response to the power this can create, particularly for essential services. Network ownership and downstream service provision need not be the same competitive question.
+  \end{itemize}
+\item \textbf{Data feedback --- learning advantage}: more search queries and user feedback can improve search quality, especially for rare queries in the long tail. Large servers are not the only advantage: accumulated information can reinforce an incumbent's position.
+\item \textbf{Direct network effects --- demand-side advantage}: a communications service is more useful when one's contacts use it. A technically better or more private entrant may struggle because users must coordinate moving together.
+  \begin{itemize}
+  \item WhatsApp/Snapchat versus a new network, or Signal with few existing contacts, illustrates \emph{lock-in}. Limited alternatives can let a platform reduce quality or privacy without losing all users. This mechanism is distinct from fixed-cost scale economies and from search-data learning.
+  \end{itemize}
+\item \textbf{Contractual/default advantages --- distribution barrier}: pre-installation and default agreements can make entry difficult even for a good search engine.
+  \begin{itemize}
+  \item The lecturer uses Android contractual restrictions and Google's payments to Apple for default placement; the spoken illustrative payment is approximately US\$20 billion annually. This is a lecture case illustration, not a newly verified current contract value.
+  \item \emph{Analogy}: a supermarket's slotting allowance buys prominent shelf space. Similar-looking payments need not have the same competitive effect: concerns depend on market power and exclusion, not payment alone. The lecture does not propose banning every prominence payment.
+  \end{itemize}
+\end{itemize}
+
+
+
+
+\subsubsection{Uniform-price monopoly: marginal revenue and output}\label{micro2-w01-monopoly-maths}
+\begin{itemize}
+\item Let $P_D:[0,\bar y]\to\mathbb R_+$ be inverse demand on the feasible output interval (or an appropriate unbounded domain), continuous and differentiable at interior positive quantities, with $P_D'(y)<0$. Let $c$ be economic cost. Under a \textbf{single uniform price},
+\[
+\max_{0\leq y\leq\bar y}\pi_M(y),\qquad
+\pi_M(y)=P_D(y)y-c(y).
+\]
+  \begin{itemize}
+  \item Unlike the competitive firm's parameter $p$, the sale price changes when the firm changes output. The firm chooses one degree of freedom: $y$, then $p=P_D(y)$, or $p$, then $y=D(p)$; not both independently.
+  \item Revenue is $R(y)=P_D(y)y$. By the \emph{product rule},
+  \[
+  MR(y)=R'(y)=P_D(y)+yP_D'(y)<P_D(y)\quad(y>0).
+  \]
+  \textbf{Terminology correction}: the recordings call this the chain rule; the displayed differentiation is the product rule (with ordinary differentiation of $P_D$).
+  \item \emph{Intuition}: selling one more unit brings its sale price, but lowering a uniform price also reduces revenue on existing units. The negative term $yP_D'(y)$ is that inframarginal revenue loss. This is why MR lies below inverse demand at positive output; at $y=0$ the two can coincide.
+  \end{itemize}
+\item \textbf{Linear-demand illustration} (algebraic elaboration of the board explanation): for $P_D(y)=a-by$ with $a,b>0$ and $0\leq y\leq a/b$,
+\[
+R(y)=ay-by^2,\quad MR(y)=a-2by,\quad P_D(y)-MR(y)=by.
+\]
+The wedge increases linearly and MR has twice the slope magnitude. These linear features do not hold for arbitrary demand.
+\item \textbf{Interior monopoly condition}: for an optimum $0<y_M<\bar y$,
+\[
+MR(y_M)=MC(y_M),\qquad p_M=P_D(y_M).
+\]
+  \begin{itemize}
+  \item Graphically, find the MR--MC intersection to obtain quantity, then go up to demand to read price. Do not read price from the MR curve.
+  \item If MR exceeds MC, expansion raises profit; if MR is below MC, contraction raises it. For sufficiency, for example require $R''(y)-c''(y)<0$ throughout the relevant interval and compare feasible boundaries/participation.
+  \item With strictly downward demand and positive interior output, $p_M-MC(y_M)=-y_MP_D'(y_M)>0$. Market power produces a price--marginal-cost wedge, but fixed costs can still make net profit negative.
+  \end{itemize}
+\item \textbf{First-stream area decomposition}: at quantity $y_M$, set $m_M=MC(y_M)$ and assume $v(0)=0$. Then
+\begin{align*}
+PS_M&=p_My_M-\int_0^{y_M}MC(t)\,dt\\
+&=(p_M-m_M)y_M+
+\left[m_My_M-\int_0^{y_M}MC(t)\,dt\right],\\
+\pi_M&=PS_M-F.
+\end{align*}
+  \begin{itemize}
+  \item The first rectangle is the price--MC wedge on units sold; the bracket is an inframarginal-cost area, non-negative if MC is increasing up to $y_M$.
+  \item \textbf{Interpretation correction}: this algebra does not identify the full competitive equilibrium or prove that the bracket is competitive profit. A competitive market generally trades a different quantity at a different price, and economic profit still subtracts fixed costs.
+  \end{itemize}
+\item \textbf{Recap}: a uniform-price monopolist equates marginal revenue, not price, to marginal cost. The price reduction on all earlier units makes marginal revenue lower than price and creates the incentive to restrict output.
+\end{itemize}
+
+\section{Tutorial 1: Problem Set 1 and classroom practice (8 October 2026)}
+
+\label{tutorial:1}
+
+% Native editable Week 1 tutorial fragment. No preamble or top-level section.
+% Required packages: amsmath,amssymb,graphicx,array,booktabs,needspace,xurl.
+% Resolve inputs from the run root; the final assembler owns section/TOC and editions.
+\subsection{Tutorial 1: monopoly, elasticity and Problem Set 1 --- 8 October 2026}
+\label{tutorial:week1}
+
+
+
+\subsubsection{Working notation and economic restrictions}
+\begin{itemize}
+\item \textbf{Quantities and prices.} Output sold is $y\geq0$; unit price is $p>0$. Demand $D(p)$ and supply $S(p)$ give quantities at price $p$. Their inverse curves $P_D(y)$ and $P_S(y)$ give the corresponding prices on an invertible branch.
+  \begin{itemize}
+  \item $c(y)$ is total production cost; $c'(y)$ is marginal cost. For a competitive industry under the usual conditions, inverse supply represents marginal cost. A monopolist does not generally have a supply curve independent of demand.
+  \item $p^*,y^*$ denote the competitive benchmark, where $P_D(y^*)=P_S(y^*)=c'(y^*)=p^*$. The monopoly choice is $p_M^*,y_M^*$, with $p_M^*=P_D(y_M^*)$.
+  \end{itemize}
+\item \textbf{Elasticities and scale.} Demand elasticity $\delta$ is positive by convention; supply elasticity is $\sigma$. The markup \emph{factor} is $\mu=p/c'(y)$, not the percentage markup or the Lerner index. Positive scale constants $d,s$ position the curves:
+\[
+ D(p)=dp^{-\delta},\qquad S(p)=sp^\sigma,\qquad d,s>0,\quad p>0.
+\]
+For the standard downward-demand/upward-supply case, $\delta,\sigma>0$; finite consumer surplus for the unbounded isoelastic demand used here requires $\delta>1$.
+\item \textbf{Revenue and welfare symbols.} $MR(y)$ is marginal revenue; $CS$ is consumer surplus, $PS$ is producer surplus, $W=CS+PS$ is total surplus, and $DWL$ is the loss in total surplus relative to the efficient benchmark.
+\end{itemize}
+
+
+\subsubsection{Revenue, costs and the output decision}
+\begin{itemize}
+\item \textbf{Uniform pricing.} If every unit sells at the same price,
+\[
+ R(y)=P_D(y)y,\qquad AR(y)=\frac{R(y)}{y}=P_D(y)\quad(y>0),\qquad
+ MR(y)=\frac{dR(y)}{dy}=P_D(y)+yP_D'(y).
+\]
+  \begin{itemize}
+  \item Under perfect competition, an individual price-taking firm's demand is horizontal: $P_D'=0$, so $AR=MR=p$. This is the \emph{firm's} demand, not a horizontal market demand curve.
+  \item Under monopoly with differentiable, strictly downward-sloping demand and $y>0$, $P_D'<0$, so $MR<P_D=AR$. To sell more, the uniform-price monopolist cuts the price on its existing sales as well.
+  \end{itemize}
+\item \textbf{Costs.} With fixed cost $FC$ and variable cost $VC(y)$,
+\[
+ c(y)=FC+VC(y),\quad ATC(y)=\frac{c(y)}y,\quad AVC(y)=\frac{VC(y)}y,\quad
+ c'(y)=\frac{dc(y)}{dy}=\frac{dVC(y)}{dy}.
+\]
+  \begin{itemize}
+  \item Fixed cost does not enter the derivative. A fixed cost does not change an interior output/price choice \emph{conditional on operating}; avoidable fixed costs can change whether the firm operates or enters.
+  \item $ATC'(y)=[c'(y)-ATC(y)]/y$ and $AVC'(y)=[c'(y)-AVC(y)]/y$. Thus marginal cost equals an average at a differentiable interior stationary point of that average, and cuts it at its minimum when the usual U-shaped curves apply. Constant-cost or boundary cases need not have a unique crossing.
+  \end{itemize}
+\item \textbf{Profit maximisation.} For feasible $y\geq0$,
+\[
+ \max_{y\geq0}\pi(y)=P_D(y)y-c(y),\qquad
+ \pi'(y)=MR(y)-c'(y).
+\]
+An interior optimum satisfies $MR(y)=c'(y)$; check feasibility, boundaries, global comparisons and (locally) $MR'(y)-c''(y)<0$. Hence $p=c'(y)$ for a competitive firm, but $P_D(y_M^*)>c'(y_M^*)$ for an interior uniform-price monopoly with strictly falling demand.
+\end{itemize}
+
+
+\Needspace{18\baselineskip}
+\begin{minipage}{\linewidth}
+\resizebox{.47\linewidth}{!}{%
+\setlength{\unitlength}{1pt}%
+\begin{picture}(167,188)
+\put(0,0){\includegraphics[width=167pt,height=188pt]{/home/siheon/projects/OneDrive/Microeconomics 2/generated/runs/week-1-20261108T160556Z/tutorial/figures/competition-art.pdf}}
+\put(55.00,186.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont \textbf{Perfect competition}}}
+\put(113.00,14.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont $y^*$}}
+\put(12.00,103.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont $p^*$}}
+\put(136.00,150.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont $c'(y)$}}
+\put(38.00,111.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont $P_D=AR=MR=p$}}
+\put(138.00,6.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont Quantity}}
+\put(3.00,179.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont \pounds/unit}}
+\end{picture}}
+\hfill\resizebox{.47\linewidth}{!}{%
+\setlength{\unitlength}{1pt}%
+\begin{picture}(167,188)
+\put(0,0){\includegraphics[width=167pt,height=188pt]{/home/siheon/projects/OneDrive/Microeconomics 2/generated/runs/week-1-20261108T160556Z/tutorial/figures/monopoly-art.pdf}}
+\put(77.00,186.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont \textbf{Monopoly}}}
+\put(89.00,14.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont $y_M^*$}}
+\put(116.00,13.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont $y^*$}}
+\put(14.00,103.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont $p^*$}}
+\put(13.00,126.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont $p_M^*$}}
+\put(139.00,150.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont $c'(y)$}}
+\put(55.00,163.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont $P_D(y)=AR$}}
+\put(83.00,34.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont $MR(y)$}}
+\put(141.00,118.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont DWL}}
+\put(141.00,6.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont Quantity}}
+\put(3.00,179.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont \pounds/unit}}
+\end{picture}}
+
+\par\smallskip\textbf{Competitive firm and monopoly.} Original schematic curves, with native labels. The left panel is a price-taking firm's horizontal demand; the right panel compares monopoly and efficient quantities against the same marginal-cost curve. These are schematic, not a numerical calibration.
+
+\end{minipage}
+\begin{itemize}
+\item At $y_M^*$ marginal revenue equals marginal cost, but the price is read from demand. The efficient quantity $y^*$ equates marginal willingness to pay and marginal cost. The lost gains from the excluded units form the shaded welfare loss.
+\end{itemize}
+
+\subsubsection{Elasticity is a local, unit-free response}
+\[
+ \delta(p)=-\frac{D'(p)p}{D(p)}=-\frac{d\log D(p)}{d\log p},\qquad
+ \sigma(p)=\frac{S'(p)p}{S(p)}=\frac{d\log S(p)}{d\log p}.
+\]
+\begin{itemize}
+\item The finite-change ratio $- (\Delta y/y)/(\Delta p/p)$ approximates demand elasticity for small changes. It is \emph{not} identically equal to the derivative for arbitrary finite changes. The multiplier $p/y$ removes units: elasticity and slope are not the same.
+\item With $D(p)=dp^{-\delta}$, $D'(p)=-\delta dp^{-\delta-1}$ varies with price for $\delta>0$. Constant elasticity therefore does not mean constant slope. Without the downward-demand restriction there are exceptions to the blanket assertion that every constant-elasticity curve must have changing slope.
+\item Exact isoelastic finite changes satisfy
+\[
+ \frac{y_1}{y_0}=\left(\frac{p_1}{p_0}\right)^{-\delta},\qquad
+ \delta=-\frac{\log(y_1/y_0)}{\log(p_1/p_0)}.
+\]
+For a 10\% price rise and \emph{exactly} 30\% lower demand this gives $\delta\approx3.7423$, not $3$. PS1 says ``about 30\%''; the tutorial uses the conventional percentage approximation $\delta\simeq30/10=3$. Its answers below retain that convention visibly.
+\end{itemize}
+
+
+\subsubsection{Consumer surplus, producer surplus and welfare}
+\Needspace{18\baselineskip}
+\begin{minipage}{\linewidth}
+\resizebox{.76\linewidth}{!}{%
+\setlength{\unitlength}{1pt}%
+\begin{picture}(215,176)
+\put(0,0){\includegraphics[width=215pt,height=176pt]{/home/siheon/projects/OneDrive/Microeconomics 2/generated/runs/week-1-20261108T160556Z/tutorial/figures/surplus-art.pdf}}
+\put(89.00,13.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont $y^*$}}
+\put(4.00,78.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont $p^*$}}
+\put(167.00,77.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont $P_D(y)$}}
+\put(109.00,154.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont $c'(y)$}}
+\put(35.00,91.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont CS}}
+\put(50.00,51.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont PS}}
+\put(179.00,8.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont Quantity}}
+\put(22.00,165.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont \pounds/unit}}
+\end{picture}}
+
+\par\smallskip\textbf{Surplus at a competitive intersection.} Original curves and shading; labels are native. Consumer surplus lies below demand and above the market price; producer surplus lies above inverse supply and below the price.
+
+\end{minipage}
+\begin{itemize}
+\item Welfare is the total net benefit from producing and consuming the good. Consumer surplus is willingness to pay minus expenditure; producer surplus is receipts minus the minimum compensation for supplying the units. Under quasilinear preferences, no externalities and an appropriate cost representation,
+\[
+ CS=\underbrace{\int_0^{y^*}[P_D(y)-p^*]dy}_{\text{columns}}
+   =\underbrace{\int_{p^*}^{\infty}D(p)dp}_{\text{rows}},
+\]
+\[
+ PS=\underbrace{\int_0^{y^*}[p^*-P_S(y)]dy}_{\text{columns}}
+   =\underbrace{\int_0^{p^*}S(p)dp}_{\text{rows}},\qquad W=CS+PS.
+\]
+These row identities assume nonnegative reservation/supply prices and that the curves cover the displayed range; truncate at a finite choke price if applicable. $PS=py-VC(y)$ when $VC(0)=0$ and $P_S=c'$; profit is $PS-FC$, not generally $PS$.
+\item For $D(p)=dp^{-\delta}$ with $\delta>1$, and $S(p)=sp^\sigma$ with $\sigma>0$,
+\[
+ CS=\frac{d(p^*)^{1-\delta}}{\delta-1}=\frac{p^*y^*}{\delta-1},\quad
+ PS=\frac{s(p^*)^{\sigma+1}}{\sigma+1}=\frac{p^*y^*}{1+\sigma},\quad W=CS+PS.
+\]
+  \begin{itemize}
+  \item These are multiples of revenue whose coefficients depend on elasticity; $CS$ can exceed revenue, so ``portion'' need not mean a fraction below one. For unbounded isoelastic demand with $\delta\leq1$, the consumer-surplus integral diverges.
+  \item At arbitrary monopoly output, calculate surplus using the actual price and quantity; do not insert an unrelated competitive supply curve into a monopoly producer-surplus formula as though it were a supply decision rule.
+  \end{itemize}
+\end{itemize}
+\textbf{Recap.} Integrating vertically adds net value unit by unit; integrating horizontally measures the same area price band by price band. Transfers between buyers and sellers cancel in $W$; forgone beneficial trades do not.
+
+
+\subsubsection{Optimal monopoly markup: proof and sign conventions}
+\begin{itemize}
+\item \textbf{Supplied tutorial proof, expanded restrictions.} Let $p=P_D(y)>0$ on a differentiable, invertible, downward-sloping branch, with $y>0$, $c'(y)>0$, and an interior optimum. The source writes $\max_y\pi(y)=py-c(y)$; the economic feasibility restriction is $y\geq0$.
+\begin{align*}
+ \frac{d\pi}{dy}&=\underbrace{p+y\frac{dp}{dy}}_{MR}-\underbrace{\frac{dc}{dy}}_{c'(y)}=0,\\
+ p\left[1+\frac yp\frac{dp}{dy}\right]&=\frac{dc}{dy},\\
+ \delta=-\frac{dy}{dp}\frac py
+ &\quad\Longrightarrow\quad
+ \frac yp\frac{dp}{dy}=\frac{1}{(p/y)(dy/dp)}=-\frac1\delta,\\
+ p\left[1-\frac1\delta\right]&=c'(y),\\
+ \mu\equiv\frac{p}{c'(y)}&=\frac{1}{1-1/\delta}=\frac\delta{\delta-1}.
+\end{align*}
+For positive marginal cost this interior rule requires $\delta>1$. With constant elasticity and constant positive marginal cost, revenue is strictly concave in $y>0$ and the interior optimum is global; with general cost/demand, the first-order condition alone is insufficient.
+\item \textbf{Lerner index.} With signed demand elasticity $\epsilon_D=E_d=-\delta<0$,
+\[
+ \frac{p-c'(y)}p=-\frac1{\epsilon_D}=\frac1\delta,\qquad
+ P=\frac{MC}{1+1/E_d}.
+\]
+This is the same interior condition for a general differentiable demand curve, evaluated at the chosen point. Constant elasticity is needed only to replace the local elasticity by a single fixed number. The markup \emph{over cost} is $\mu-1=1/(\delta-1)$; the markup \emph{as a fraction of price} is $1/\delta$.
+\item \textbf{Comparative statics.} $d\mu/d\delta=-1/(\delta-1)^2<0$: more elastic demand punishes a price rise more strongly. As $\delta\to\infty$, $\mu\to1$. This is a competitive-pricing limit, not proof that the market's institutional structure becomes perfect competition.
+\end{itemize}
+\begin{center}\small
+\begin{tabular}{lrrrrrrr}\toprule
+$\delta$&1.5&2&3&4&5&6&11\\
+$\mu$&3.00&2.00&1.50&1.33&1.25&1.20&1.10\\
+markup over cost&200\%&100\%&50\%&33\%&25\%&20\%&10\%\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Recap.} An extra unit earns its price but lowers revenue on old units. Elasticity measures this trade-off. Equating net marginal revenue to marginal cost gives a smaller markup when customers are more price-sensitive.
+
+
+\subsubsection{PS1, Question 1: the Polish restaurant}
+\label{q:PS1-Q1}
+\textbf{Complete original question (all four subparts).}
+1. Suppose you run the only Polish restaurant in South Kensington. Other cuisines are reasonably close substitutes for your cooking, but they are not perfect substitutes: you have observed that when you raise your prices by 10\%, the number of dishes sold by your restaurant falls by about 30\%. You can assume that you face a constant elasticity demand curve, and you can also assume that the cost of producing each dish is constant and equal to £5. You have no fixed costs. 
+
+\textbf{(a)}  Suppose you consider raising your output by one meal. Is the additional revenue you earn greater than, smaller than, or equal to the price you charge? Explain why. 
+
+\textbf{(b)}  What is the optimal price for you to charge? Explain how and why it depends on the elasticity of demand. 
+
+\textbf{(c)}  The price you charge does not maximise overall welfare? Why? 
+
+\textbf{(d)}  Estimate the deadweight loss. We assume a constant elasticity supply curve, with a 5\% increase in the number of dishes prepared when prices increase by 10\% (due to capacity constraint, e.g., limited number of tables) and a total number of dishes prepared equal to 30 at a price equal to marginal cost (i.e., £5).
+
+
+
+
+\paragraph{Worked answer: tutorial-written answers, with independent checks.}
+\label{ans:PS1-Q1}
+\textbf{Authority.} The labelled tutorial-written passages below are supplied written tutorial answers, not the later standalone official PS1 solutions. Supplementary derivations and corrections are independent, nonofficial work.
+\begin{itemize}
+\item \textbf{(a) Additional revenue versus price. Tutorial-written answer:}
+``The additional revenue you earn `marginal revenue', is lower than the price you receive.''
+``Selling one more dish means lowering the price on every dish, not only the extra one. So the revenue gained is the price on the new dish, less the discount given up on all the dishes you are already selling.''
+``Remember, as a monopolist you choose $MR(y^*)=c'(y^*)$, and $MR$ lies below the demand curve at every quantity.''
+
+
+\Needspace{15\baselineskip}
+\begin{minipage}{\linewidth}
+\resizebox{.47\linewidth}{!}{%
+\setlength{\unitlength}{1pt}%
+\begin{picture}(168,125)
+\put(0,0){\includegraphics[width=168pt,height=125pt]{/home/siheon/projects/OneDrive/Microeconomics 2/generated/runs/week-1-20261108T160556Z/tutorial/figures/mr-discrete-art.pdf}}
+\put(140.00,6.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont Quantity}}
+\put(8.00,115.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont \pounds/unit}}
+\put(130.00,68.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont $P_D(y)$}}
+\put(3.00,83.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont \pounds10}}
+\put(6.00,68.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont \pounds9}}
+\put(86.00,6.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont 4}}
+\put(104.00,6.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont 5}}
+\put(124.00,31.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont gain \pounds9}}
+\put(125.00,24.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont the new unit}}
+\put(112.00,98.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont loss \pounds4}}
+\put(111.00,90.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont \pounds1 off $\times$ 4 old units}}
+\end{picture}}
+\hfill\resizebox{.47\linewidth}{!}{%
+\setlength{\unitlength}{1pt}%
+\begin{picture}(166,125)
+\put(0,0){\includegraphics[width=166pt,height=125pt]{/home/siheon/projects/OneDrive/Microeconomics 2/generated/runs/week-1-20261108T160556Z/tutorial/figures/mr-continuous-art.pdf}}
+\put(135.00,6.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont Quantity}}
+\put(4.00,115.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont \pounds/unit}}
+\put(125.00,68.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont $P_D(y)$}}
+\put(50.00,51.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont $MR(y)$}}
+\put(93.00,98.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont signed term $yP_D'(y)$}}
+\end{picture}}
+
+\par\smallskip\textbf{The two terms of marginal revenue.} Original schematic artwork, native labels. Left: the finite extra-unit revenue change is \pounds9 on the new unit minus \pounds4 lost on four old units. Right: marginal revenue lies below inverse demand.
+
+\end{minipage}
+\[
+ MR(y)=\underbrace{P_D(y)}_{\text{price on the new dish}}
+       +\underbrace{P_D'(y)y}_{\text{price cut}\times\text{dishes already sold}}
+       <P_D(y)\quad(y>0,\ P_D'<0).
+\]
+\textbf{Independent precision.} The left-panel example gives the exact \emph{finite difference} $R(5)-R(4)=5\times9-4\times10=5<9$. The smooth derivative $MR$ is its marginal analogue. The positive vertical distance $P_D-MR=-yP_D'>0$; the source labels the signed term $yP_D'$ as ``the gap'', so its magnitude needs the minus sign.
+
+\item \textbf{(b) Optimal price. Tutorial-written answer:}
+``With constant elasticity demand, the optimal price to charge is a markup $\mu$ over marginal cost, where $\mu$ is given by the formula:''
+\[
+ \mu=\frac\delta{\delta-1},\qquad
+ \mu=\frac3{3-1}=1.5.
+\]
+``Price should be set 50\% above marginal cost. Again from the description of the problem we know that marginal cost is \pounds5, so the optimal price is \pounds7.50.''
+
+\textbf{Independent check.} Using the tutorial's approximate $\delta=3$, $MR=p(1-1/3)=2p/3$. Thus $MR=5$ gives $p_M^*=7.50$. Higher $\delta>1$ lowers $5\delta/(\delta-1)$. If the 30\% fall were exact rather than approximate, the log-ratio elasticity above would instead imply $p_M^*\approx\pounds6.8233$; that is a different calibration, not the tutorial's answer.
+
+\item \textbf{(c) Welfare. Tutorial-written answer:}
+``A diner who values a meal at \pounds6 walks away, that meal is never prepared, and the \pounds1 of value that could be extracted never exists.''
+``The price charged here maximises profits, not welfare.''
+``It does not maximise welfare because \pounds7.50 exceeds the \pounds5 it costs to make a dish: $p_M^*>c'(y)$.''
+``In fact any monopolist will supply less than the welfare-maximising quantity in order to force up prices.''
+
+
+\Needspace{17\baselineskip}
+\begin{minipage}{\linewidth}
+\resizebox{.76\linewidth}{!}{%
+\setlength{\unitlength}{1pt}%
+\begin{picture}(348,179)
+\put(0,0){\includegraphics[width=348pt,height=179pt]{/home/siheon/projects/OneDrive/Microeconomics 2/generated/runs/week-1-20261108T160556Z/tutorial/figures/restaurant-welfare-art.pdf}}
+\put(153.00,22.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont $y_M^*$}}
+\put(270.00,22.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont $y^*$}}
+\put(28.00,99.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont \pounds5}}
+\put(17.00,134.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont \pounds7.50}}
+\put(82.00,121.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont transfer}}
+\put(82.00,112.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont to the firm}}
+\put(239.00,122.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont $P_D(y)$}}
+\put(190.00,56.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont $MR(y)$}}
+\put(305.00,101.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont $c'(y)=\pounds5$}}
+\put(259.00,147.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont DWL}}
+\put(152.00,5.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont Quantity (dishes)}}
+\put(2.00,166.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont \pounds/dish}}
+\end{picture}}
+
+\par\smallskip\textbf{Transfer versus loss.} Original constant-marginal-cost schematic; it is not an exact isoelastic calibration. The rectangle transfers surplus from buyers to the firm; the shaded excluded trades destroy total surplus.
+
+\end{minipage}
+\textbf{Independent qualification.} The output statement applies to the standard uniform-price monopoly with downward demand, no externalities and the same cost technology as the efficient benchmark. Perfect first-degree discrimination or binding constraints need separate treatment. Here $W'(y)=P_D(y)-5>0$ for the excluded units between $y_M^*$ and $y^*$. A markup is not itself a resource cost; the loss comes from the trades it prevents.
+
+\item \textbf{(d) DWL estimate. Tutorial-written answer:}
+The monopoly slide states: ``Monopolist restricts supply to force up price''; ``Lowers $CS$ and raises $PS$''; ``Creates deadweight loss $DWL$ due to beneficial transactions that do not occur'' and ``(See Note 1 for derivation)''.
+\[
+ \frac{DWL}{p^*y^*}\simeq\frac12\frac{\sigma\delta}{\sigma+\delta}(\mu-1)^2,
+\]
+\[
+ DWL\simeq5\times30\times\frac12
+      \frac{0.5\times3}{0.5+3}(1.5-1)^2\simeq8.
+\]
+The unrounded arithmetic is $225/28\approx\pounds8.0357$.
+
+\textbf{Independent interpretation and conflict.} The first three subparts assume constant $MC=5$, whereas (d) introduces upward-sloping isoelastic supply with $\sigma\simeq5/10=0.5$. These cannot both describe the same unrestricted marginal-cost curve. Treat the displayed \pounds8 as the tutorial's supplied approximation under its additional supply assumption, \emph{not} an exact constant-$MC$ welfare calculation. The referenced Note 1 is not among these two authorised sources.
+\end{itemize}
+
+\paragraph{Independent explanation of the DWL approximation (nonofficial).}
+\Needspace{17\baselineskip}
+\begin{minipage}{\linewidth}
+\resizebox{.76\linewidth}{!}{%
+\setlength{\unitlength}{1pt}%
+\begin{picture}(216,182)
+\put(0,0){\includegraphics[width=216pt,height=182pt]{/home/siheon/projects/OneDrive/Microeconomics 2/generated/runs/week-1-20261108T160556Z/tutorial/figures/variable-cost-welfare-art.pdf}}
+\put(5.00,174.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont Price $p$}}
+\put(73.00,122.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont $P_D(y)$}}
+\put(131.00,48.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont $MR(y)$}}
+\put(151.00,137.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont $c'(y)$}}
+\put(104.00,15.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont $y^*$}}
+\put(6.00,79.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont $p^*$}}
+\put(85.00,14.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont $y_M^*$}}
+\put(3.00,93.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont $p_M^*$}}
+\put(154.00,83.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont DWL}}
+\put(167.00,12.00){\makebox(0,0)[l]{\fontsize{5.8}{6.6}\selectfont Quantity $y$}}
+\end{picture}}
+
+\par\smallskip\textbf{Upward-sloping marginal cost.} Original welfare diagram for the alternative supply-cost model, with native labels. The efficient and monopoly prices on the graph must not be read as the constant-\pounds5 technology used in (a)--(c).
+
+\end{minipage}
+\begin{itemize}
+\item Linearise inverse demand and inverse supply near their intersection. Let $h=(y^*-y_M)/y^*$ and $t=\mu-1$. Locally,
+\[
+ \frac{p_D(y_M)}{p^*}\simeq1+\frac h\delta,
+ \qquad \frac{MC(y_M)}{p^*}\simeq1-\frac h\sigma.
+\]
+Ignoring products of small changes in $p_D=(1+t)MC$ gives
+$h\simeq t/(1/\delta+1/\sigma)=t\sigma\delta/(\sigma+\delta)$.
+The welfare triangle is approximately $\tfrac12(y^*-y_M)(p_D-MC)$, and the wedge is approximately $p^*t$. Substitution gives the supplied formula. Here $t=0.5$ is not especially small, so approximation accuracy is not assured.
+\item \textbf{Coherent constant-cost model.} If $MC=5$ throughout and we additionally calibrate demand by $D(5)=30$, then
+\[
+ D(p)=30(p/5)^{-3},\quad P_D(y)=5(y/30)^{-1/3},\quad
+ y^*=30,\quad y_M=30(7.5/5)^{-3}=80/9.
+\]
+Writing $u=y/30$, the exact loss is
+\[
+ DWL=\int_{80/9}^{30}[5(y/30)^{-1/3}-5]dy
+ =150\left[\frac32u^{2/3}-u\right]_{8/27}^{1}
+ =\frac{175}{9}\approx\pounds19.4444.
+\]
+\item \textbf{Coherent upward-cost model.} If (d)'s supply is interpreted instead as competitive marginal cost and both curves pass through $(y^*,p^*)=(30,5)$,
+\[
+ D(p)=30(p/5)^{-3},\quad S(p)=30(p/5)^{1/2},\quad MC(y)=5(y/30)^2.
+\]
+The monopoly condition is $\tfrac23\,5u^{-1/3}=5u^2$, so
+\[
+ u_M=(2/3)^{3/7},\quad y_M\approx25.2147,\quad
+ p_M=5(3/2)^{1/7}\approx\pounds5.2982,\quad MC(y_M)\approx\pounds3.5321.
+\]
+The markup is still $1.5$, but it multiplies $MC(y_M)$, not the competitive price of \pounds5. Exact welfare loss becomes
+\[
+ DWL=150\left[\frac32u^{2/3}-\frac{u^3}{3}\right]_{(2/3)^{3/7}}^1
+ \approx\pounds4.2995.
+\]
+\end{itemize}
+\textbf{Recap.} The tutorial estimates \pounds8 using a local approximation. Constant marginal cost and increasing marginal cost are different models and yield different exact welfare losses. Preserve the supplied estimate, state its assumptions, and never combine its upward supply curve with the earlier \pounds7.50 price as if both solved the same exact model.
+
+\subsubsection{Tutorial extra question: the relevant market}
+\label{q:T1-EX1}
+Extra Question: Why do you think the restaurant is a monopoly, and why it is not?
+
+
+\paragraph{Independent worked answer --- nonofficial.}\label{ans:T1-EX1}
+\begin{itemize}
+\item \textbf{Monopoly in a narrowly defined product market:} it is the only Polish restaurant in South Kensington, so it is the sole supplier if that cuisine and location define the market.
+\item \textbf{Not a monopoly in the broader meals market:} other cuisines are close, though imperfect, substitutes. Product differentiation can give the restaurant downward-sloping residual demand and some market power without making it the sole seller of restaurant meals. The relevant-market definition determines which description is useful.
+\end{itemize}
+
+
+\subsubsection{PS1, Question 2: the theme park and a two-part tariff}
+\label{q:PS1-Q2}
+\textbf{Complete original question (continued across the two source pages).}
+2. You run a theme park. Once inside the theme park, consumers enjoy taking rides, and you can assume their demand for rides is constant elasticity with a demand elasticity equal to 5. Providing each ride costs you £10. You can assume all consumers are identical. You have no fixed costs. 
+
+\textbf{(a)}  Suppose you have no way of stopping consumers entering the theme park. What is the optimal price for you to charge for rides? Suppose you charge the optimal price and sell 200 rides a day. 
+
+\textbf{(b)}  What are your profits? Now suppose you find a security guard who is able to stop customers entering the park, enabling you to charge customers for entry. 
+
+\textbf{(c)}  First suppose you do not change the price you charge per ride. What is the most you can earn by charging an entry fee? 
+
+\textbf{(d)}  Now suppose you consider charging an entry fee and changing the price you charge. Given that you can charge an entry fee, what is the optimal price per ride for you to charge? Explain your answer carefully.
+
+
+\paragraph{Independent worked answer --- nonofficial.}\label{ans:PS1-Q2}
+\begin{itemize}
+\item \textbf{Assumptions.} The elasticity $5$ is the positive magnitude, $MC=10$ per ride, and 200 rides is aggregate daily demand at the optimal ride price. Identical customers have quasilinear, separable ride benefits, a zero outside option, and no income/participation effects beyond an entry fee not exceeding their surplus. Entry-fee revenue below is aggregate per day; an individual fee needs the number of customers $N$, which is not given. Assume any security-guard cost is zero, or subtract it separately.
+\item \textbf{(a) Ride-only price.} Uniform-price monopoly gives
+\[
+ p_M=\frac5{5-1}\times10=\pounds12.50.
+\]
+With demand calibrated at 200 rides, $Q(p)=200(p/12.5)^{-5}$ for $p>0$. Its inverse is $P(Q)=12.5(Q/200)^{-1/5}$ for $Q>0$.
+\item \textbf{(b) Profit.} Revenue is $12.5\times200=2500$ and variable cost is $10\times200=2000$. With no fixed costs, $\pi=(12.5-10)200=\pounds500$ per day.
+\item \textbf{(c) Entry fee with the ride price unchanged.} Each identical customer can be charged their consumer surplus. Aggregate entry-fee revenue is
+\[
+ F_{\mathrm{total}}=CS(12.5)=\int_{12.5}^\infty Q(p)dp
+   =\frac{12.5\times200}{5-1}=\pounds625\ \text{per day}.
+\]
+If there are $N$ identical participating customers, the fee per customer is $625/N$. This adds \pounds625 to ride profit, giving total daily profit \pounds1125. A fee exactly equal to surplus assumes customers enter when indifferent; a fee arbitrarily below it attains profits arbitrarily close otherwise.
+\item \textbf{(d) Re-optimising both components.} For any ride price $p$, full surplus extraction by the entry fee gives
+\[
+ \Pi(p)=(p-10)Q(p)+CS(p),\quad CS'(p)=-Q(p),\quad
+ \Pi'(p)=(p-10)Q'(p).
+\]
+Since $Q'<0$, profit rises with $p$ below 10 and falls above 10: choose $p=MC=\pounds10$. This maximises the total surplus available to collect through entry.
+\[
+ Q(10)=200(12.5/10)^5=610.3515625,\qquad
+ F_{\mathrm{total}}=\frac{10Q(10)}4=\pounds1525.87890625.
+\]
+Ride profit is zero; aggregate entry revenue is the profit. Per-customer entry is this sum divided by $N$. The fractional ride quantity is the continuous-demand model's prediction, not a literal claim about a fraction of a ride. Positive guard costs reduce profit but, if fixed with respect to rides, do not change $p=10$ conditional on operating.
+\end{itemize}
+\textbf{Recap.} Without entry control, a ride markup earns \pounds500. With identical customers and a fee, the firm can collect surplus directly. Pricing rides at cost creates the largest surplus, then the entry fee extracts it. Heterogeneous customers or binding participation constraints can change this result.
+
+\subsubsection{PS1, Question 3: West End discounts}
+\label{q:PS1-Q3}
+\textbf{Complete original question.}
+3. Tickets for West End shows are relatively expensive, but often you can get them at a substantial discount if you are willing to buy them at the last minute or participate in a lottery. Thinking about a model of price discrimination, can you explain this phenomenon?
+
+
+\paragraph{Independent worked answer --- nonofficial.}\label{ans:PS1-Q3}
+\begin{itemize}
+\item \textbf{Self-selection rather than an observable identity rule.} High willingness-to-pay customers may value securing a particular date and seat, planning ahead and avoiding uncertainty. Flexible, more price-sensitive customers are more willing to wait or accept a lottery. The low price comes with a restriction/uncertainty that makes it less attractive to the high-value group.
+\item \textbf{Second-degree price discrimination.} The seller offers a menu: expensive assured advance tickets versus cheaper uncertain or last-minute access. For separation, customers must choose the intended option (incentive compatibility), accept buying rather than their outside option (participation), and resale/arbitrage must be limited. Not all last-minute buyers have low willingness to pay; this is a plausible mechanism, not an identification of every buyer's type.
+\item \textbf{Capacity and timing.} An empty seat perishes when the show starts, so its last-minute opportunity cost can be low. Discounting unsold capacity can raise revenue while preserving earlier full-price sales if waiting is sufficiently unattractive. Customers anticipating guaranteed cheap access could otherwise switch to the discount and undermine discrimination.
+\end{itemize}
+\textbf{Recap.} The discount is attached to inconvenience and uncertainty. These screen willingness to pay, allowing the seller to reach price-sensitive customers without offering the same cheap assured ticket to everyone.
+
+\subsubsection{PS1, Question 4: insurance prices and bundling}
+\label{q:PS1-Q4}
+\textbf{Complete original question (all three subparts).}
+4. Consider the problem of a firm that sells insurance. In particular it sells two types of insurance, car insurance and home insurance. Assume that the firm’s marginal cost is zero, but that the firm faces only two potential customers. One is cautious, and is willing to pay £100 for car insurance and £80 for home insurance. The other is a risk taker, and is willing to pay only £60 for car insurance and £60 for home insurance. 
+
+\textbf{(a)}  Suppose the firm considers selling car and home insurance separately. What is the optimal price for it to charge for each service, and what are the firm’s total profits? 
+
+\textbf{(b)}  An executive at the firm suggests that by bundling car and home insurance as a single service, the firm can increase its profits. Do you agree with the executive’s claim? Explain carefully. 
+
+\textbf{(c)}  Would your answer be different if the risk taker were willing to pay £90 for home insurance? Explain why.
+
+
+\paragraph{Independent worked answer --- nonofficial.}\label{ans:PS1-Q4}
+\begin{itemize}
+\item \textbf{Assumptions and valuation table.} Each of the two customers buys at most one of each insurance product, valuations add across products, $MC=0$, and a customer buys when price equals willingness to pay. If indifferent customers do not buy, quote prices infinitesimally below the relevant values; the calculated profits are then suprema.
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Customer&Car&Home&Bundle\\\midrule
+Cautious&\pounds100&\pounds80&\pounds180\\
+Risk taker, original&\pounds60&\pounds60&\pounds120\\
+Risk taker, part (c)&\pounds60&\pounds90&\pounds150\\\bottomrule
+\end{tabular}
+\end{center}
+The last row replaces, rather than adds to, the risk taker's original row in (c).
+\item \textbf{(a) Sell separately.} For each product, revenue is linear in price between reservation values, so it suffices to check the reservation-price thresholds and no sale.
+  \begin{itemize}
+  \item Car at \pounds60 sells to both and earns \pounds120; at \pounds100 it sells only to the cautious customer and earns \pounds100. Set $p_C=\pounds60$.
+  \item Home at \pounds60 sells to both and earns \pounds120; at \pounds80 it sells only to the cautious customer and earns \pounds80. Set $p_H=\pounds60$.
+  \end{itemize}
+Total profit equals revenue: \pounds240.
+\item \textbf{(b) Original valuations, pure bundling.} Bundle willingness to pay is \pounds180 and \pounds120. At bundle price \pounds120 both buy and profit is \pounds240; at \pounds180 only the cautious customer buys and profit is \pounds180. The best pure bundle earns \pounds240, no more than separate selling, so the executive's strict-increase claim is false.
+  \begin{itemize}
+  \item The cautious customer values both products more; bundling does not make the combined valuations close enough to improve revenue here.
+  \item Even allowing a menu of individual products and a bundle cannot raise profit above \pounds240 for these two types with additive valuations. If the risk taker buys both, their total payment is at most \pounds120; incentive compatibility limits the cautious customer's payment for the identical bundle to the same offered price, giving at most \pounds240 in total. If the risk taker buys just one product for at most \pounds60, the cautious customer can combine that option with value at most \pounds100 (if home is the cheap option), so total revenue is at most \pounds220; the alternative order bounds it by \pounds200. Excluding the risk taker earns at most \pounds180.
+  \end{itemize}
+\item \textbf{(c) Risk taker's home value becomes \pounds90.} Recompute \emph{both} benchmarks:
+  \begin{itemize}
+  \item Separate car pricing remains \pounds60, earning \pounds120. Home at \pounds80 sells to both for \pounds160; at \pounds90 it sells only to the risk taker for \pounds90. Thus optimal separate profit is \pounds280.
+  \item Bundle values are now \pounds180 and \pounds150. A \pounds150 bundle sells to both for \pounds300, versus \pounds180 from selling only to the cautious customer. Pure bundling now increases profit by \pounds20 relative to optimal separate selling.
+  \item The valuations are negatively ranked: the cautious customer values car more, while the risk taker values home more. Aggregation narrows the dispersion in total willingness to pay and supports the higher common bundle price. An explanation based only on higher total valuations would miss this pricing mechanism.
+  \end{itemize}
+\end{itemize}
+\textbf{Recap.} With the original positively ranked values, bundling ties separate selling at \pounds240. When valuations are oppositely ranked across products, the \pounds150 bundle earns \pounds300 rather than \pounds280 from separate prices.
+
+\subsubsection{Tutorial recap}
+\begin{itemize}
+\item The shared interior profit condition is $MR=c'$, but competitive firms have $MR=p$ whereas uniform-price monopolists with falling demand have $MR<p$.
+\item A monopoly reduces output relative to the unconstrained efficient benchmark; elasticity determines its markup. More elastic demand means a smaller markup.
+\item Monopoly pricing can raise producer profit while lowering total surplus. Distinguish the transfer on retained sales from the welfare destroyed by excluded trades, and distinguish fixed-cost profit from producer surplus.
+\item Two-part tariffs and bundling change the pricing instruments available: apply their participation and self-selection assumptions rather than blindly reusing the uniform-price monopoly rule.
+\end{itemize}
+\end{document}

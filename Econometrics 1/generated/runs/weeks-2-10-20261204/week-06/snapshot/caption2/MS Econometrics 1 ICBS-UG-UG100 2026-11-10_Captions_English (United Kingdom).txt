@@ -1,0 +1,1723 @@
+[Auto-generated transcript. Edits may have been applied for clarity.]
+Right? Yeah.
+
+So. Okay. So. Yeah. I'd like.
+
+To ask. You some stuff about.
+
+What is it? Yeah, yeah. Yeah.
+
+I'll figure Someone I feel like. I'll tell you.
+
+I don't know. How?
+
+You can get. Out of.
+
+The way. Yeah. That's. Right.
+
+Oh, man, I just. Wish I had done.
+
+A good job. That's not right. You have to help us out.
+
+You know that right now.
+
+That's the goal. I don't have. A problem.
+
+All right. All right. How are we doing? It's our first time together in this room, I think.
+
+I've told you a bunch, but I haven't told you guys here. Um.
+
+Yeah. So, uh. So Rocky and I almost had a one on one tutorial on panel data until somebody told us that the lecture had been moved up here.
+
+I'm glad all of you guys got the memo. Uh, if there's anyone else on the lot, I presume there's a group.
+
+WhatsApp group? No, no, wait a minute. I think there is that you weren't invited.
+
+No. I'm joking. I'm saying if people have friends and they're like, where is our lecture?
+
+Bring them here. Bring you here. How are these guys?
+
+Oh. Very well. Machine learning assignments done?
+
+Yes. Everybody back at econometrics. Yeah.
+
+Last week is a great lecture, a fun lecture, if you missed it. It's all about it on zoom, which is more than we can say for today's lecture.
+
+By the way, if you need to rewatch this one, you can watch this morning's version, which was fine.
+
+It went well. Well, well, um, let's actually move the nametags up to here.
+
+So when people walk in, they get their name tag. Sorry, guys.
+
+Huge pile of nametags. Just shuffle it around. Here we go.
+
+Right. Right. Let's actually make the start. Any questions before we begin?
+
+Questions? Comments? Concerns? Nope.
+
+Fine. It is a little weird to teach you this thing.
+
+It feels like these guys are competitors on a game show.
+
+Some of you have won the right to sit at the prize table and compete for a free dishwasher or something.
+
+But anyway, they've got one of these lecture theatres where it goes like this and they've got another one where it goes the other way.
+
+Um, and they're probably similar. Hey, how are you?
+
+You also going to close down? That's where I went. It's just up here.
+
+Unless I left your name tag down the bottom. I don't.
+
+I may have done that. You will find it in the interval. That's right. How am I supposed to learn about my name?
+
+Exactly. Exactly. All right, all right.
+
+Let's dive in. All right.
+
+We're talking about panel data. And remember how I start every single lecture.
+
+Two weeks at least, just by telling you.
+
+You know what, guys? We're just doing regression. We're just doing regression.
+
+This is week six of just doing regression. And we're going to do today is we're going to talk about five separate models.
+
+But they're all just different ways of organising regressions. So remember what we discussed.
+
+We had three weeks talking about regression prediction. And then we went on and talked about experiments actual experiments.
+
+And then last week natural Experiments, and the key transition from week 3 to 4 is that we started talking about causation and what we're going to
+
+do today and next week is we're going to think about settings where we can use data called panel data.
+
+Much more on that very soon in order to draw causal conclusions under a set of assumptions.
+
+So here's what I want to do today. I want to talk about the concept of panel data. I want to talk about four methods for dealing with fixed effects.
+
+And then we'll think about some panel like data structures. And if time permits, it's finally reached that point where we get to watch a Ted talk.
+
+But we'll get to the Ted talk towards the end. So let me tell you about panel data.
+
+The motivating example today is one that's actually relevant to a whole lot of different settings.
+
+There are loads of different times in which government will tax things,
+
+because it believes that there is a benefit to the public good, potentially, particularly benefits of public health.
+
+So this is a British government statement. I think it was a year ago talking about how this October they were going to introduce a vaping duty,
+
+and the argument was going to be a vaping genie in order to improve public health.
+
+So I don't even know if you guys discussed the theory, but there's loads of justifications for taxing people in order to stop,
+
+for example, negative harmful effects on individuals or on others. So I was trying to think about how do we think about a slightly tough topic today.
+
+And I thought, well, let's start with Shakespeare. So I asked GPT two to come up with Shakespeare doing econometrics.
+
+It refused because Shakespeare is an actual historical character.
+
+Maybe it thought that you would be misled into thinking that the actual William Shakespeare did econometrics,
+
+but is a Shakespearean character with a crown. And Shakespeare, of course, wrote what's in a name?
+
+That which we call a rose by any other name would smell as sweet? No.
+
+That which we call a regression. Why am I saying that? Because the wrong way to think about today's content is.
+
+Oh, goodness, Simon tried to teach us five different piano dots and models.
+
+No, what we're doing is regression, regression, regression.
+
+And what I want you to remember is how we transform our data before we stick it into the regression.
+
+So I want us to not be overwhelmed by the method. Just think about the transformations to the data.
+
+There's a bit of a tricky one. Serious and slightly scary topic.
+
+Not econometrics, not drinking and econometrics, but drinking and driving.
+
+I feel like the most important thing I'll tell you today, it's not about panel data.
+
+If you drink alcohol, do not get behind the wheel of a motorcar.
+
+I have reached the middle aged man fatherly figure stage in my career, and I can tell you you've all got excited lives ahead of you.
+
+Don't go and do something stupid like this Shakespearean character is doing. But this is actually an important policy issue, road safety.
+
+And we're going to talk about road safety in the context, particularly of alcohol taxes,
+
+using a sort of famous data set for teaching panel data to state traffic fatality dataset.
+
+So this is panel data for what the Americans call the lower 48 US states.
+
+Now Katie is American. Are you the only American? No.
+
+I mean, there are 300 million of you, but are you there? No.
+
+Okay. The only one I know of. So you want to answer all America specific questions today?
+
+Not only. Do I also have to pay tax there for fill out tax returns for the rest of your life?
+
+Then. You don't have to apologise to us.
+
+Okay. So I learned in preparing this lecture that the lower 48 mean the 50th states minus Alaska and Hawaii,
+
+and it's state level data from 1982 to 1988, which includes a particular the traffic fatality rate and beer taxation rates.
+
+Okay, now for much of what we're going to do, we're going to use 1982 and 1988 and not the years in between.
+
+Okay. Albert Einstein, everything should be as simple as possible and no simpler.
+
+The simplest way that I can teach today's methods is using the start and the end of this period.
+
+We will talk about what happens when we add all of the years.
+
+So what is panel data? Panel data is data collected from multiple entities, where each entity is observed in two or more time periods.
+
+We'll talk about that in much more detail in a moment.
+
+But just to say that this kind of data is really interesting and in many respects much more common perhaps,
+
+than it used to be, even just a few years ago. Governments are making access to researchers available to a lot of administrative data,
+
+which will track the same tax payers over time, and even companies.
+
+For example, when I go and try to buy a coffee, Pret likes me to scan my QR code so it can track the purchase.
+
+To me, it's a lot more data sets where you observe individuals not just once, but multiple times.
+
+We want to think today about how we can use that in order to tease out causation.
+
+At the very end, when we get to the Ted talk, you'll see another use of panel data, which in many respects is much more exciting and more profound.
+
+But we wait till we get there. That's very long panels. So here's our data set over to our two Americans or anyone else who wants to have a guess.
+
+You see what we've got here? We've got state codes. That's all we have to guess at.
+
+And then for each state I've got two years I've been taxed at a fatality rate.
+
+So help me out here al. Alabama. Or set Alaska.
+
+And what is Alaska by the way. I mean it's a state in the bottle. What's the what's the two letter code?
+
+Alaska. I know it's not al because that's Alabama.
+
+Yes. Yes, it could be. I think it's a little.
+
+Just guessing, I don't know. That is true.
+
+That is true. I think. I just realised that.
+
+This is not alphabetical by the letters. It's alphabetical by the actual state names.
+
+So anyway. Yes. Arizona. Arkansas. Very good, very good.
+
+So we got 48 states. And here's the key points.
+
+Each state appears here twice. 82 to 1988.
+
+That basic fact is why we need today's lecture. Okay.
+
+This is a lecture about what happens when you observe each each unit here a state more than once and how we can use that to think about causation.
+
+So I want to do two scatter plots. The first scatter plot is the data of 1982 on the x axis.
+
+I've got tax on a case of beer on the y axis of the vehicle fatality rate per 10,000 people.
+
+I've got a scatter plot. You can see the individual states like this is Georgia, this is New Mexico, this is, I guess, Oklahoma.
+
+And then here we go in 1988, 1982, 1988.
+
+The first thing to do this may happen to you if you end up doing data analysis with panel data at some point is you think,
+
+oh, I observe these states in 1982, I observe these states in 1988.
+
+What am I going to do? Which year should I choose? And the answer is don't choose.
+
+Check it all in. So look what I've done here.
+
+1982 1988. How many data points are there there.
+
+Quick quick quick 9696 data points.
+
+And the red line is the line of best fit through those 96 points.
+
+So I got the black line and the blue line, which are the best line of best fit 82 and 88 respectively.
+
+And then here. This red line is the line of best fit through 96 data points.
+
+So do I use 8288? Oh, well, I choose use them all.
+
+Chuck them all in. And this has a name. This is pooled OLS.
+
+So we have just learned the first of our five panel estimators for the day.
+
+It's pooled OLS. And that's a very sophisticated name for Chuck all the data in.
+
+But that's all it means.
+
+So I've pulled all this estimate involves one pooled data across time periods and units and two running OLS on the pooled data set.
+
+And do not tell your friends and family. Today I learned how to chuck all the data in because they'll be like, that's too simple.
+
+Tell them I learned pooled OLS now is as simple as it sounds.
+
+In lecture one. We have this model here after it's in the course and beta hat.
+
+I'm being too kind. I'm not forcing you all to say it together, but remember, you wake up at 2 a.m. some of x, y and some of x squared, right?
+
+Some of x, y and some of x squared. Five lectures later.
+
+Here's my model to prove all of this.
+
+Strictly speaking, as you'll see later in the lecture, I might want to have a time dummy in there as well, but let's not overthink that for now.
+
+I'll keep it simple. Now, one of my clues hints guidance for young researchers and students.
+
+Always pay attention to the subscripts. When I was an undergrad student,
+
+I thought the subscripts were kind of like less important because they were small and I sort of thought I was allowed to ignore them.
+
+The subscripts almost always tell a very important story.
+
+So the difference between this model in lecture one and the model five weeks later is t t t.
+
+In other words, I've got an outcome for a state I. This might be state number seven, whatever that is.
+
+And I'm explaining why I t by excited epsilon. But I've got an outcome.
+
+State I in period t by t equals one for 1982 and two for 1982, because it's the second period.
+
+Okay. Now very, very simple idea.
+
+Very simple model. It's just that we've observed this to each state more than once.
+
+Now remember wake up at 2 a.m. sum of x y on sum of x squared.
+
+Well, this is just a complicated way of writing the sum of x y on the sum of x squared.
+
+This is of course after we de mean sum of x y.
+
+Well, in order to sum up these 96 observations, I have to sum up across the 48 states,
+
+and I have to sum them up to 1982, which is t equals one, and then sum them up in 1988, which is t equals two.
+
+And I've got to add those two sides. Okay. So the double summation, although it can look a bit intimidating is just saying, hey, look.
+
+We now observe each state and we observe it in different time periods.
+
+So I'm going to write a double summation. But this here is still the sum of x y on the sum of x squared.
+
+It's just that we have to write the sums in a slightly more complicated way. So that's how I get that line there in red pull OLS.
+
+Let me tell you just one little caveat, which we don't have to worry about.
+
+But anyhow, in this module we're really focusing on point estimates.
+
+We're not focusing on too much on where we get our standard errors from. We talked about them briefly in lecture one, but that's not my focus.
+
+If you do more econometrics, you'll worry more about how we get standard over.
+
+When you do more econometrics, you'll learn more about how I get standard errors, but I should point out,
+
+when I go from 48 states to 48 states twice, I need to do a thing called clustering.
+
+And this just means that there's a little way of telling R when it estimates,
+
+By the way, you don't have 96 states observed once you have 48 states observed twice.
+
+An Arkansas in 1982 is likely to look like Arkansas in 1988.
+
+And in particular, that means the Epsilon for Arkansas in 1982 is likely to be correlated with the epsilon for Arkansas in 1988, and so on.
+
+So that correlation, if we don't correct it, we'll get us.
+
+We'll make our standard a bit too tight. I don't want us to stress about that.
+
+I'm just flagging. But when you actually implement you will want to do clustering.
+
+But there is pulled OLS and pulled OLS is great in the way that simple linear regression is great.
+
+It's a very good way of using all the data we've got in order to try to make
+
+a good prediction about an outcome variable given an explanatory variable.
+
+But isn't it interesting a positive relationship between the tax on beer and the vehicle fatality rate.
+
+So let's now think about causation. We might say, well,
+
+does this mean that governments should lower beer taxes in order to reduce vehicle fatalities over the you talk to the people around you?
+
+I want to know a couple of things. I'll give you 2 or 3 minutes because I really want to get our head around.
+
+It's possible that the true causal relationship is actually like this.
+
+There are some stories that we can tell about why it would be the case that lowering the beer tax would lower fatalities.
+
+Think of those stories. Also, tell me about some confounding variables that might be causing this to be like correlation but not causation.
+
+Yeah. Talk to the people around you. Let me give you 2 or 3 minutes. Yeah.
+
+I think that. There is much more.
+
+Yeah. Yeah. Yeah.
+
+Yeah. Oh.
+
+Yeah. That's.
+
+So. That's. I.
+
+Think it's all right. Suggestions? Let's go. Do you think that let's let's first talk about a bit of variable bias.
+
+So confounders. So variables that might be causing x and causing y and therefore mean that this correlation is not actually a causal relationship.
+
+Couple of suggestions. Yes. So. It is a little more difficult.
+
+It's more likely that kind of attacks. And then you're also brought up in terms of education research.
+
+So you have very good. So you have a whole lot of stuff in the space of culture and maybe politics and so on.
+
+Very good I have a suggestion. Uh, yes.
+
+Try. Not to. Hire people.
+
+Very good. There's something about the beer drinking culture. Or maybe even the population of the state.
+
+So if this is a place where people drink a lot, then that's also.
+
+That might particularly incentivise governments to think that this is a useful source of tax revenue.
+
+And it's also going to potentially drive. Pardon the pun, drive more vehicle fatalities.
+
+Rocky. Okay.
+
+This is excellent. So this is an argument about reverse causation.
+
+And sadly the stuff we deal with today is not actually going to deal very well with reverse causation.
+
+But it's an excellent point we should bear in mind. So if government is reacting to the drinking culture, yes, we can deal with that.
+
+If it's actually reverse causation, We have a deeper problem, which we won't get to today, but it's a very, very good point.
+
+Other suggestions? What about our Americans?
+
+I don't know much about like, Arizona. I went to Arizona once, a beautiful place, a big wide open place with very long highways.
+
+It'll be on route 66. Katie, you have not been on route 66.
+
+I have been on route 66. Route 66, the classic old highway one of the classic old highways.
+
+So it is geography, right? It could be that.
+
+It could be the case that you've got some of these states where you've got big, long roads across wide open spaces,
+
+and people may drive too fast, or they may fall asleep at the wheel or terrible things like this.
+
+And it also might be that they are more conservative as well. Starts to touch on this.
+
+Then maybe they're more conservative and want to tax be a higher.
+
+On the other hand, New York City, you might be like, why would I even get in a car after I'd been to my local bar?
+
+I just used the subway. And by the way, we have a very, you know, progressive view of whatever that may mean on taxation.
+
+Otherwise we want lower taxes. So there could be all sorts of things. Well, we're happy with these ideas.
+
+What about actual reasons? It might be it might actually be a positive causal relationship.
+
+Yes. For sure. That's not a.
+
+Problem. Yeah. Thank you. Very good. So I don't know how much this is driven by beer versus other alcohol.
+
+But yes, I agree. If this is just tax on beer, then it could well be that as the beer tax goes up that you get substitution into,
+
+say, wine or spirits, which may then actually make people drunk faster.
+
+As a consequence, I don't know if that's true, but it's possible. So we could tell some stories about how the true relationship is positive.
+
+We can tell plenty of stories about how the relationship is negative, but we end up with a positive correlation.
+
+Fine. So yet again for the third week in a row, Simon starts his lecture by talking about confounders.
+
+Well, yeah, but that's why we're here for. So I want to call those confounders mu.
+
+I remember what I just said. Always pay attention to those subscripts.
+
+This is mu I. And I want to notice that with the exception of Rocky's pointed out reverse causation which we're ignoring completely.
+
+But all the other stuff that you told me about,
+
+these are basically factors of states that do not change very quickly over time, certainly not in the space of six years.
+
+So the political culture, the geography, these are factors that might change over decades,
+
+but massive changes in these things in a short period of time though.
+
+So you are we've got a confounder. We're going to write it as mu subscript I now we're a little bit tired Tuesday afternoon.
+
+Maybe it'd be better if we just stop the lecture and go home, huh?
+
+You didn't believe I actually meant that, did you? No. Okay. Okay.
+
+Here we are, concentrating for another 90 minutes. Oh, go home early.
+
+Concentrating. Go home. Concentrating. Go home. Okay. Here's a here's a profound point.
+
+If you say no, son, your confounder is mu I t.
+
+I think that things like political culture could change very radically between 1982 and 1988,
+
+such that they would cause the beer tax and the fatalities to change.
+
+Then, unfortunately, I have nothing more to say today because we're back to where we were in week one.
+
+In other words, hey, cool. This is nice for making predictions, but we cannot draw causal conclusions.
+
+A really important point. The first few weeks we just had this cross-sectional data.
+
+We have no exogenous variation here. I'm telling you, it's really cool that we've got panel data.
+
+We observe each state more than once. What's going to be critically important?
+
+Is that we believe that the unobservable features the contrivance of time invariant.
+
+If you think that time varying, that's fine, but the lecture is over.
+
+In other words, everything we do today is how to deal with a time invariant, so-called fixed effect.
+
+Now next week we're going to talk about event studies and difference in difference.
+
+And there as you will see, this issue doesn't go away that it's a bit more robust.
+
+What we can say about this problem.
+
+Today I want to take it on faith that the factors that are going to affect vertex and fatalities, excuse me, are timing.
+
+Does everyone see that? So for better or for worse, I'm dropping that t off and we're here for another 90 minutes.
+
+So here's my model. On the left hand side I've got the fatality rate.
+
+State I times t I'm going to regress it on the beer tax rate exit.
+
+and I'm going to put in new I. Now what is new I want to try sometimes called what are we sometimes called the fixed effect.
+
+It's a random variable which I'm not going to measure. I'm going to deal with it without measuring it, but we're not going to measure it.
+
+But we it's going to be some factor which is going to increase it and is going to potentially correlate with exit.
+
+So everything we talked about is going to potentially land in this category here.
+
+Now let me just say for completeness, I also when I'm running these models, I always put this time dummy here.
+
+And this is just something that allows in general there might be a general in general general, there might be a general shift in X and Y over time.
+
+So it might be the case that in 1988, for example, the cars have gotten safer and everybody wants higher beer taxes.
+
+Okay. So you'd have a general increase in X and Y.
+
+I don't want time itself to act like an omitted variable, so I'm always going to have this time dummy delta t.
+
+However, that is not the villain of today's story.
+
+Now today's story is about new IE, and it's really a narrative today about ways that we can get rid of new R.
+
+So in a bunch of the algebra, I'm just going to ignore delta T to keep things simple.
+
+Not because it's not there just because it's not the key focus.
+
+So what we're going to do this model here is going to be the focus of what we're talking about today.
+
+We're going to call it an entity and time fixed effect regression model blah blah blah blah blah blah.
+
+Entity is the state mu I is the state fixed effect.
+
+T is the time delta, T is the time effect. And like I said, delta T is kind of important and easy to get rid of.
+
+Now, why is the way of doing everything that you just told me about?
+
+These are all stories about how some states are both more conservative on B attacks, and more likely to have higher vehicle fatalities.
+
+So the rest of the lecture is really about ways that we get rid of new ideas.
+
+Okay. Any questions so far? Anything you should discuss or happy.
+
+So here's my pulled out. What else? You've seen this already. But what have I got?
+
+A regression of the vehicle fatality rate on attacks of case of beer.
+
+Text on a case of beer 0.266. That's the positive coefficient we saw before.
+
+I've got a time dummy in there. Not worried about that, but I want it in a regression.
+
+And I've got an interceptor where he said before, we have 96 observations, 48 states each observed twice.
+
+So that's the pooled OLS. Now question is how do we get rid of UI.
+
+We have four methods. So here goes on the four methods.
+
+Why we do four methods. Because this is imperial. And I want us to understand this on a deep level.
+
+We're going to discuss four methods. And for t equals two.
+
+All four of them are identical. And for t is greater than two three of them are identical.
+
+But I don't care. We're doing this because it's the right way to understand fixed effects in my opinion.
+
+So here are the methods. We're going to call it the first differences model.
+
+The least squares dummy variable model, the within transformation model.
+
+And my personal favourite. And yes I do have a personal favourite the moon back model.
+
+All right here we go. First difference is model. So let's have a look at our model here.
+
+Top model is the model I want to estimate. That's the entity end time fixed effect model.
+
+And I'm going to define delta as an operator. That gives me the first difference and I apologise.
+
+You can fix this in your slides. This should be an I. Sorry. My bad.
+
+So define delta x I t as being for state I.
+
+It's going to be the variable, the value of the variable this year minus what it was last year.
+
+You'll see that in a minute. The idea is really simple.
+
+If this is the model you want to estimate on top, take the difference for each state between 1988 and 1982.
+
+What do you get?
+
+Well, you get the difference in vehicle fatalities equals beta times the difference in the beer tax plus the difference in the time dummy,
+
+which is just going to be a constant plus some error term. But oh look mu I minus mu I zero.
+
+This is why I said we can go ahead and stop the lecture if you think it's more it, because then we have a problem.
+
+But if you think that the unobserved feature that is going to drive the beer tax and the fatalities does not change within the state over time,
+
+then its first difference is zero. So notice what I've done.
+
+I've taken a model here where this is a confounder.
+
+Now in lecture one where the two in the lecture two we can find is whether the baby is very low birth weight.
+
+We measured that. We put that in the regression.
+
+Today in lecture six that could be major stuff, some of which might be really hard to measure, like the political culture of a state.
+
+That's okay. Take the first difference. It goes away.
+
+So what I want to do is talk about the intuition for this, and then think about what we actually get on the estimate.
+
+I'll come back to this guy. So here's what my data set now looks like.
+
+So look at Alabama 1992 and 1998. We saw that before.
+
+But I've added two new columns. The tax in Alabama.
+
+The beer tax goes from 154 down to 150 a decline of 24 in Alabama, the fatality rate goes from 2.12 to 2.49, an increase of 0.36.
+
+The notice that I've got the differences. And notice that the difference is only defined for 1988.
+
+In 1982 there is no period in the data before that.
+
+So it becomes missing. They don't see that. So just to be clear, 96 observations in the pooled OLS.
+
+How many observations will I have in the first differences? Oh yes.
+
+Very good. Now let's tell the story because I think this is kind of fascinating to look at really.
+
+We saw that in the pool OS. We've got this upward slope between the B attacks and the fatality rate.
+
+Here's those 96 points. But I want to invite you to join me in looking at just six of them Georgia, South Carolina, New Mexico.
+
+Here we go. Here's Georgia on the way. Oh that's interesting.
+
+Georgia decreased their beer tax and the rate of fatalities went up.
+
+South Carolina decreased their beer tax and the rate of fatalities went up.
+
+New Mexico increased their beer tax and the rate of fatalities went down.
+
+So just pause for a minute. Leave aside all equations. You see what's going on.
+
+Pull the 96 points and you get a positive cloud. But look at the individual states that have made policy changes.
+
+And at least for these three you see a negative relationship.
+
+So a policymaker who looks at the cloud of points and says, oh, I should reduce the beer tax in order to reduce the fatality rate.
+
+So you can say, well, why you should ask? Because states that reduce their beer tax actually see an increase.
+
+And so it's a decrease sorry. States an increase of beer tax through a decrease.
+
+That is, I want to see that basic idea before we get to the regression that once we got 48 states observed twice,
+
+in other words, panel data, then we can look at what happens within each state.
+
+And within each state is going to be very informative about the causal relationship that we're thinking about.
+
+But I see that I couldn't do this if I had 96 states observed once, but what would I compare with what?
+
+But 48 states observed twice.
+
+I can see what happens in Georgia and South Carolina and New Mexico, and indeed every one of the other 45 different states.
+
+So here's what I've got.
+
+If I think about this, really on the x axis should be changed in the text on the case of beer and change in the vehicle fatality rate.
+
+So this is a scatter plot that corresponds to this first difference model that we just put on the board.
+
+It's saying finally say you got a positive correlation on the whole.
+
+But what happens if you look within each state at those states that make policy changes.
+
+I notice immediately that this approach is telling us something different to the overall cloud of points.
+
+So mesh that quite rightly raised the point about liquor, right?
+
+It may be that in reality the causal relationship is positive, but if that were true,
+
+then we would expect that when we look at the first differences, those states increasing the beer tax would see an increase in road fatalities.
+
+But in fact, when we look at the differences within states, we see on average it goes the other way.
+
+Does everyone see that point? $2 shows a positive relationship difference against difference.
+
+So the first difference relationship shows a negative relationship. Now how do we get this.
+
+I'm going to go back and look at this expression here.
+
+So let's suppose that we've got this data and we can ignore that guy for now and just think of these two as being dummy.
+
+So just like we did in lecture one, do you mean this and do mean this?
+
+Oh goodness. This looks like an extremely intimidating mathematical expression.
+
+No, it's the sum of x y on the sum of x squared.
+
+That's all it is. So just the expression to prove OLS except instead of the x, I put delta x and instead of a y I put delta y.
+
+So it's the differences reversed against the differences. All happy get the basic idea.
+
+So we can think about taking the first difference running a regression. And there it is in column two.
+
+That's the first difference estimation. And what I've got here is the change in the tax on the case of beer.
+
+This will be the change in the vehicle fatalities. And I get this coefficient quite different.
+
+We got a positive coefficient significantly a negative coefficient highly significant here.
+
+So if you worry about fixed effects and you should be, you conclude, actually,
+
+I'm going to tell the policymaker that an increase in the tax on the case tax on the case of beer is likely to decrease road fatalities.
+
+Google is fine for predictive purposes, but the first difference estimation is what we need in order to actually draw causal conclusions here.
+
+So I'm happy with this so far. All good. Everyone see why the lecture is done.
+
+If I write you it is, then it doesn't go away.
+
+And I've just got another confounding variable that I can't measure it to include in a regression.
+
+Okay, let's go on to the next one.
+
+Least squares dummy variable model least squares dummy variable model is quite brutal, but it's brutal in a way that computers don't mind.
+
+Very happy to deal with quite brutal approaches, so at least first on the data model says, here's the thing.
+
+You want to estimate that this is the entity and time fixed effect model to use the textbook definition.
+
+And it's a very simple idea.
+
+It says you can't measure mu I, but just put it in a dummy variable and the dummy variable will in effect measure it for you.
+
+So the second term here is a long winded way of writing out time dummies.
+
+The first term here is the one I want to care about. It's just including a bunch of state dummy variables.
+
+Let's show let's talk about this directly. So have a look at this.
+
+It's quite tedious, but that's the point. I've got my original data not taking those differences.
+
+And then I create a bunch of dummies. And the first dummy says is this state Alabama.
+
+And it says yes yes, no no no no no no.
+
+All the way to the bottom second dummy is this state.
+
+Arizona. No. No. Yes. Yes.
+
+No no no no no. The third dummy is this state.
+
+Arkansas. I'm not going to go through all 48. You get it?
+
+So the data set changes quite radically. It goes from state to beer tax fatality rate.
+
+What's that like for variables. And this one isn't really even a variable. So it's like three variables.
+
+Two is it 51 variables. They don't see that you have 48 columns.
+
+And each column is just recording of this particular state.
+
+Now think about what that is doing. If I think about this regression, what that says is are you thinking Georgia.
+
+They've got big wide roads and also they drink a lot. But I can't measure that very well.
+
+But I'm going to put a dummy in the regression, which is going to soak up whatever part of Georgia is time invariant.
+
+That's the Georgia effect.
+
+I can't measure it, but I can control for it by including the Georgia State dummy and the Arkansas State dummy and the Arizona State dummy.
+
+You get it? Okay. So there it is.
+
+Column three. Sorry. This is my fault. I really should have fixed this.
+
+Just ignore this guy here. All right.
+
+That shouldn't be that. Okay, so I've got column three.
+
+I've regressed the fatality rate on the beer tax and a time dummy.
+
+And even though I'm not reporting them, I've got 48 state dummies included in that regression.
+
+What do we notice? Why? It so happens that this is giving me an identical estimate.
+
+So the first difference is model. We'll talk after the break about why that is so.
+
+But hopefully, intuitively, you can see why it's true.
+
+The first difference is model is killing the fixed effect new and the least squares dummy variable model is
+
+including a dummy which kind of absorbs soaks up controls for that fixed effect by asking us to estimate it.
+
+And just like the end of lecture two, remember in lecture two,
+
+I didn't care that we never even looked in lecture two at what the coefficient on very low birth weight is.
+
+Didn't care what that coefficient was at all, but I care is that it was included in the model, the control for it.
+
+The same logic is true here. I don't care the numbers that attach to the 48 dummy variables, but I care a lot that they are in the model.
+
+So far, so good question. Talk to the people around you.
+
+Seems a little counterintuitive, doesn't it? I mean, here I've got 48 observations and here I've got 96.
+
+And you're telling me that with twice as many observations, I somehow get exactly the same coefficients and the same standard errors.
+
+Surely I would think that were more observations I would end up with smaller standard errors.
+
+At least talk to the people around me. Why not? Yeah.
+
+So. There you go.
+
+So once. I knew that concept there for sure.
+
+Okay, fine. But that's a bit like in lecture one I mean things.
+
+And in reality, I might run up with a concept that we know from football level. It's identical.
+
+So that's why it's like I explain it in the DM version, but I run it.
+
+All right guys. All right.
+
+Yeah. So I didn't actually mean it when I landed, I put it. Oh, yeah.
+
+Cheeky, bro. Okay, so come on, guys, what's going on? How is it?
+
+So 96 observations, not 48. And I'm getting exactly the same estimates.
+
+I'm tricking you. It's a red herring, huh? What's going on here? Yes, but it still uses the information of the matrix.
+
+Yes. True. But also, what else is different?
+
+When I got 96 observations. How many?
+
+How many? How many explanatory variables do I have here? Two.
+
+How many variables here? Close enough.
+
+I think it's 50, isn't it? It's two plus 48 dummies that I'm not even reporting.
+
+Okay, so it's 48. It looks like 48. More observations because of the way we're estimating it, but it's also 48 more variables that it has to estimate.
+
+We have more coefficients that it has to estimate. So we could say that the degrees of freedom are the same.
+
+If we remember that since. Okay. Any questions about this one so far.
+
+Let's do the women transformation before we've earned our coffee break.
+
+Okay. We then transformation first back to lecture to talk to the people around you.
+
+Suppose D is a dummy. You're going to have small firms in Pakistan again.
+
+D is a dummy for me in the transport sector, and is a dummy for not being in the transport sector.
+
+And I'm going to run this regression here like log revenue regression is no constant here.
+
+I'm not falling into the dummy variable chat.
+
+So I'm going to run a regression on two dummy variables where those dummy variables defining different groups talk to the people around you.
+
+I want someone to remind me what is beta hat D and beta hat in estimate in this setting.
+
+Chat chat chat. I never understood $2 worth of work.
+
+If you if you put the constant the intercept in, then it breaks it.
+
+Okay, but if you just put the two dummies in the data and set, you're fine. Yeah, yeah.
+
+That's the explanation. Okay, so what does it tell us?
+
+B to B and B remind us. Yeah. The average is the subgroup averages.
+
+Okay. D hat is the average Y for those people in the transport sector.
+
+Beta and hat average for those not in the transport sector.
+
+Alright. Can we remember for sure.
+
+It's on the next slide. But don't cheat. What is the double? I don't know about the visual level field.
+
+What's the threshold level idea is about 2 or 3 steps.
+
+It's also been around you do not press page down or scroll like this.
+
+If your tablet allows it. Tell me what visual novel involves.
+
+And. I'll really use it.
+
+Remind me, what is facial level? Tell us to do. I remember hearing that matrix algebra question.
+
+Like, how's it going? Can you tell us, do you remember? Yep.
+
+Yep. Yep.
+
+Very good. Hold on. Remember that. Just three steps. Work out progress Y on the Z side.
+
+The residuals x on the z side. Residuals. Residuals y on residuals x.
+
+Now go back to our friend the least squares dummy variable model.
+
+Okay. What would that look like. What would fish or lover look like.
+
+And let's ignore the time dummy. Just for simplicity here. What would fish or lover look like?
+
+Yeah. This x on all of that linear dog.
+
+Okay. Very good. Just stop. So the first thing we want to do is regress the D attacks on 48 dummy variables, which gives us what.
+
+The number 47 residuals. What does it give us if we just. If I regress x on 48 dummy variables.
+
+What are those 48 coefficients give me? It gives me the average beer tax for each of the 48 states.
+
+So now I take the residuals. Step two I'm going to regress the fatality rate on 48 dummies, which gives me average fatality rate.
+
+Take the residuals and regress each of each. Now this has a name.
+
+It is called the Levine transformation. So just think about what we just described.
+
+Step one I'm going to take the y variable and regress it on 48 dummies and work out the residual.
+
+Well that's now in this setting that's the same as saying y I t minus y I bar for each state.
+
+Work out the state's own average fatality rate and subtract that Then for each state,
+
+work out the state's own average beer tax and subtract that, and then regress the residuals Y on the residuals.
+
+X now official model tells us that's identical to least squares dummy variables.
+
+But even if we didn't do Fisher level, you could look at this and we could be like,
+
+ah, if I were to take mu I and work out mu I bar and get mu minus mu, I get zero.
+
+In other words, it's another way of getting rid of the fixed effect. It's a dummy.
+
+Yes. I'm.
+
+Correct. So it's like the Arizona average death rate between 82 and 88 that the Arkansas average death rate is.
+
+You're right. And I think you've hinted at the answer, which is the subscript I tells us everything.
+
+So this is not the average for the sample. This is the average for each state.
+
+And this might remind you of something because way back in lecture one, we do need x and y for the whole 650 Pakistani small form sample.
+
+We worked out the average log capital of the average log revenue and we subtracted them.
+
+We do need. Why did we do that? Because I wanted to get rid of the intercept.
+
+The constant beta nought makes life too complicated in lecture one.
+
+Now here I'm demeaning, but I'm not demeaning for the whole sample.
+
+I'm demeaning state by state by state. What does that achieve?
+
+Well, it gets rid of the constant. But the constant here is mu I.
+
+It's the state by state variation. So what I give you the sample as a whole.
+
+In lecture one I'm now doing state by state, which is I'm taking a random transformation to get rid of that new I.
+
+So you don't see that. Now let's look at this graphically. I'll show you this for three states.
+
+And this, I think actually comes exactly to Andre's point. So for Georgia, here are my two data points I have to remember.
+
+It's 82 and 88, but the order doesn't matter anymore. Here's my two data points.
+
+So the average beer tax in Georgia is here. The average fatality in Georgia is here.
+
+So this point here is the Georgia average.
+
+So I'm going to calculate the distance from that point.
+
+Same for South Carolina. Same for New Mexico.
+
+And what I'm going to do now is I'm going to show you my 96 data points such that all the orange and sit on top of each other.
+
+And that's what Dmitri does. It means that I'm going to put this on a couple of states around, so that I call this zero for Georgia,
+
+and this is zero for South Carolina, and this is zero for New Mexico and so on for my 48 states.
+
+And I get this for three states and this for 48 states.
+
+Aha! Once again we see this negative relationship.
+
+We see the negative relationship because we got rid of a fixed effect. We got rid of the fixed effect.
+
+In the third method we've learned. First difference least squares dummy variable but within transformation.
+
+So that's exactly the same slope. And there is in column four we've got our within transformation the coefficient -1.039.
+
+Exactly the same coefficient as I had in the third regression there.
+
+Everyone see that idea. All right.
+
+Any questions about any of this.
+
+So part of the challenge is giving lectures to like two different streams is that you've got to be kind of like dynamic to the
+
+class vibe and see how think it turns out that we have reached this point at exactly the same minute that we did this morning.
+
+It has taken us 54 minutes to get to the end of the within transformation.
+
+So we've earned our coffee break. And just like this morning, I'll give it a seven minute coffee break.
+
+So, so at five minutes past the hour, we're going to come back and see Simon's favourite method.
+
+Oh yes. He has a favourite method of getting rid of the fixed effect. Simon's favourite method, the moonlight model.
+
+I'll see you in 11 minutes. And I'm going to get a positive nametag because I put it on your seat.
+
+I was like, it's the small thoughts that count. And then I bundled all the others up.
+
+I'll be back. I'll be back. All right.
+
+Let's try. Let's talk to her. All. Right.
+
+Welcome back. Welcome back.
+
+Okay, good. All right, let us charge on.
+
+Oh. Two. Onto the final model for the day.
+
+This is a non-bank model. More like models.
+
+I favoured a couple of reasons. The main yes, true.
+
+One night model says that's all his first difference.
+
+Demeaning dummy. Ah, life is too short.
+
+Just take Z bar, guys. Listen up, listen up. Just take x.
+
+I bar the state by state average of the explanatory variable and chuck it in as a control.
+
+That's it. Done. Why don't you say it on slide one?
+
+Fine. Well, I wanted to build up to it. So here's our regression here y t beta times x I t.
+
+And I want to put x bar in as a controlling the regression.
+
+Not demeaning, not taking Z bar out. I'm just chucking it in as a control question.
+
+Does this remind you of something? Talk to the people around you. It might even remind you of me saying last week.
+
+Next week I'll ask about this and you won't give me the answer. But I know you will. I know you will talk to people about it.
+
+What does it remind you of from last week's lecture next week?
+
+Yeah, that's true, but I wanted to remind you of something else.
+
+Talk to the people that you. Don't know.
+
+Okay. All. Right.
+
+All right. Remind us of everything from last week.
+
+You know, there's no internet available here.
+
+I look like you. Are okay.
+
+Reminds half of you of the machine learning assignment that you do last week.
+
+Missing my instrumental variable lecture. That's okay. That's okay.
+
+Um, those people in here. Does it remind you of something? Oh, no.
+
+Something's disturbing. You just put the wrong answer, and he blurted it out.
+
+This is. The control function.
+
+Thank you for teaching. Exactly. So remember what we did last week?
+
+Last week we said, wow. The usual way we would do two stage least squares since I do instrumental survival is two stages least squares.
+
+We're going to predict people's probability of going to haj based on winning the lottery, and put the predicted probability in the regression.
+
+In other words, regress y on x hat. In the language of last week's lecture.
+
+But then we said, well, there's another thing we could do regress y on x.
+
+But as a control put the first stage residuals new hat.
+
+And last week I said something like it's not a control that we've measured in our data set.
+
+It's not like very low birth weight where it's there in the data. Rather it's a control function.
+
+It's something that we backed out from another estimation.
+
+So the control function approach and I think someone in this lecture said yeah, but we didn't really use that in practice.
+
+And I think that was this lecture wasn't it. And I was like, ah, probably not.
+
+But it's good to learn about it. And I probably don't teach it in many other universities. But look, here we are at Imperial.
+
+So here we are a week later doing the same kind of thing again. But I think it's a very beautiful idea.
+
+So what we're going to do is we're putting in as a control X bar.
+
+Now, I'm not sure I've actually call it a control function, but it has that flavour.
+
+We're putting an X bar not because we think that the omitted variable is x bar, but because we have good reasons to believe that you.
+
+I can be proxy by x bar. Let's have a look at why that might work.
+
+I spend one slide going down a hypothetical path. Just suppose as an illustration that x I, t is demeaned for the sample as a whole.
+
+And we're going to regress x I t on x I bar using pools.
+
+Now why would we do that. We do that just as a thought experiment.
+
+Well this is slightly tedious algebra, but this is just writing out the equation I showed earlier for pooled all this sum of x,
+
+y and sum of x squared, blah blah, blah, blah blah blah blah.
+
+Simplify. Let's overthink it. The coefficient would be one. In other words, alpha hat xi bar is x bar.
+
+Why am I saying that? Think about this regression. The non-black regression I want you to run.
+
+Now remember at the end of lecture three we said the reason that we are not we run the annihilator on
+
+the left and right is the reason that we residuals y and residuals x is because of the standard errors.
+
+But if we just residuals x we will get the same beta hat.
+
+You won't remember that. So we got we don't have to residuals y if we just carried out beta hat.
+
+So as a thought experiment here's the regression I want you to run.
+
+And let's just residuals x. So let's think of this thing here as z.
+
+And this is the variable we care about. Well what would we do. We would regress this on this.
+
+We take the predicted values and we would subtract them.
+
+So in other words, this here will give an identical point estimate.
+
+So this guy here, that guy there looks very similar to the within transformation that we've already seen.
+
+So in other words including z bar as a regressor, he's going to have the same effect as D meaning.
+
+Arguably it's simpler. And you get something else for free too, which I'll tell you in a minute, almost for free.
+
+So remember last week when we did the control function approach, we said to ourselves, well, does this whole instrumental variability matter?
+
+And we answered that question by testing. Are the new hats significant in the second stage regression.
+
+And I think they weren't significant for attitudes about other countries, but they were significant for well-being.
+
+So if I remember that, maybe it'll be there when you're robust.
+
+So this week we can ask a very similar question If I put this in the regression, I get something that's equivalent to fixed effects.
+
+If I drop it out completely, I'm back to prove less.
+
+So testing the null hypothesis that this is zero is a test of whether I need the fixed effects or not.
+
+Let's have a look at what that means in practice. So here in column five I have the min like estimation.
+
+Let's look at the coefficients. I regress the fatality rate on the beer tax and the time dummy.
+
+And I put this x bar in this I'm calling it the moonlight mean it is the state level mean of the beer tax.
+
+I put it in as a control. Just like last week, you might remember me saying, I don't care what the coefficient on new hat is.
+
+I care whether it's different from zero. Well, I don't care what 1.333 means, but I do care that it's highly, significantly different from zero.
+
+So this is telling me that the slope from the pooled OLS 0.266 is different to the slope from any of these fixed effect estimators.
+
+Now, in this case actually surprises because it's like a significant positive slope here and a significant negative slope there.
+
+So no prizes for saying that they're significantly different from each other.
+
+But there might be some settings we'll see one in a minute where they're not necessarily significant at the top.
+
+And we want to know, like does the fix the estimate and give us a meaningfully different estimate, a statistically different estimate to prove less?
+
+And we can answer that very elegantly by testing whether the mean is zero.
+
+So there it is. Fixed effects dealt with by four different models.
+
+And like I'm saying, as I said before, the wrong way, the complicated way of thinking about is,
+
+oh goodness, I have to learn four different panel estimators. The right way is it's just a bunch of different transformations.
+
+First, take the first difference. Second, throw in 48 different dummy variables.
+
+Third are within transformation. Fourth. Just stick in the mean of x bar.
+
+In this case t equals two. They give us exactly the same estimates.
+
+Now let's think about what happens when we put in seven periods of data.
+
+8283 8485, 86 8788. First in the notice that I get still the significant positive relationship.
+
+It's not just a quirk driven by two periods. It is there. Now if I take the first differences.
+
+Notice that it no longer gives me the same as these guys.
+
+Okay, so least squares double labels within a new block. Those are sometimes called fixed effect estimators.
+
+The first difference estimated is getting rid of the fixed effect. But we tend to just call it the first difference estimator.
+
+Now, what's going on? Well, the question is what happens when you take those differences and you've got seven periods?
+
+Let's think about the years. 1982 goes into a once per state because it's part of the gap.
+
+82 to 83. 83 goes in twice.
+
+We use it for calculating the difference. 8283. And the difference 8384, 84 goes in twice because we use it for calculating the difference.
+
+8384 and 8485. But a lot 88 goes in there once because we use it for the difference 87 to 88.
+
+We don't see that. That's a little weird.
+
+It means that for the first difference estimator we're actually giving different weights to the different years.
+
+Now in lecture one, if I said we're going to run this simple linear regression, but I'm going to put extra weight on observation number 103.
+
+You'd be like, why? Why would you do that? Why would you give different weights to individuals who should have the same weight?
+
+Okay, now what's happening here is when we have two periods, the first difference estimator gives an equal weight to the two years.
+
+And so the all of the fixed effect estimates when we go beyond t equals two that changes okay.
+
+These guys here give the same weight to each of the years.
+
+This one does not. These are all consistent estimators okay.
+
+In other words if as the number of states tends to infinity, both this estimator and I'll just say this estimator.
+
+But you know what I mean. But if this estimator and this estimator will tend to the same value, which will be the true value okay.
+
+But in a finite sample they're always going to be different. Once you go beyond two periods typically we would prefer this one.
+
+You can take your pick. And we would prefer this one because it gives equal weight to the observations.
+
+As first difference, it kind of arbitrarily rates up the middle observations.
+
+But I want us to understand all of them.
+
+The reason I teach those differences is because I think it's really nice to see the intuition of like, oh, we're looking at policy changes.
+
+That's going to be the whole point of next week. And indeed, your class presentations at the end is that first event study a different DIF estimation.
+
+Right. Talk to the people around you. One minute while I drink my drink.
+
+Um, my lemonade. I want you to. I want to get a round of questions.
+
+Anything people want to discuss before we go on and talk about panel, like data structures.
+
+And then a very different and emotionally inspiring kind of panel data that we're not talking about yet.
+
+Talk to the people around. What?
+
+Can I say? When doing this.
+
+Is not big enough. Also like if you don't like.
+
+If they make you take care, they take it.
+
+I like to take a question with everyone, but I will. All right.
+
+Round of questions. Go for the second one.
+
+Yeah. Yeah. So it's like, even though like you're regressing on, like, different episodes, like change it ex or like.
+
+Yeah, it's all beta watering, correct?
+
+It's all estimating beta one hat from the original model of Y equals beta plus beta x, whatever.
+
+Yeah. What's different estimators for the same underlying object which is the causal effect of x on y.
+
+Yeah 1.33 is yeah that's gamma.
+
+Yeah. What's the difference.
+
+Ah very good. Slightly larger. My interpretation is that this is kind of the price you pay for for this information.
+
+I may be wrong about that, but if intuitively it comes from the fact that you have another regressor.
+
+Okay. So you have as a result, um, slightly fewer effective observations.
+
+But as a consequence. But intuitively, I think it's what you get for having this extra information is you pay a very tiny penalty up here.
+
+Now, people may debate about this because some people would say that standard error
+
+.355 is a little too tight and you're supposed to do a thing called a bootstrap,
+
+which I'm not teaching you about. To get to get that more precisely, it's got to be very similar, right?
+
+Yeah. So it's really great that we essentially created the Matlab model.
+
+Yeah. We had to twice we did. The thing was kind of the X aspect.
+
+Yeah. That's the thing that we do some standard error.
+
+Yeah yeah. Just be careful. All I was saying in a kind of hand-waving sense, I can see how this would give me an identical beta hat.
+
+That's all I'm saying. Let's not worry about standard errors. Um, because it's not the same as are not identical here.
+
+They are identical because I can run that Fisher level argument very strictly.
+
+And we did it together right here. I'm not making any claim about the standard is and in fact they are slightly larger.
+
+But I was just trying to say intuitively, why is it that including expire in the regression is going to have the same effect as demeaning,
+
+even though it looks quite different and we can see it through a kind of pressure level, like arguably if we residuals the x.
+
+Y let us charge on now for something completely different.
+
+We're going to talk about some panel like data structures. Because the good news is having slog through these models about panel data,
+
+you now get to talk about a whole lot of different settings, which are not panel data, which might remind you of panel data.
+
+So once we understand these methods, we can apply them to a wide range of other settings.
+
+So today we had US states each observed in time periods.
+
+But you might have voters observed in different cities, firms observed with different banks, languages observed in different countries.
+
+Households observed three different children. Now remember the fundamental problem of causal inference goes back to sliding doors.
+
+Remember, the fundamental problem is that we can't see Helen in real life, both with and without the door shutting in her face.
+
+The reason that it's a fun movie is because it shows us the two paths that her life can take.
+
+So we're not going to overcome the fundamental problem of causal inference here.
+
+That problem is still there. But here's an interesting, fun example as to where we can kind of go close.
+
+So here we're going to use some data kindly provided for me by my colleague Jonathan Haskell,
+
+from a paper that he co-authored in the American Economic Review in 2003 on identical twins.
+
+Question anyone want to know what to tell us? The age of the age.
+
+It's too late. You don't know the names of these guys here. Think one and think two real cartoon people.
+
+So. I kind of go on.
+
+A round of applause and. 2025 on.
+
+Years ago, I used to do a lot of to work and in Australia for undergrads,
+
+and at the time I felt I could explain most of undergraduate microeconomics using Simpsons references.
+
+Um, when am I noticed online streaming where you get to choose your own preferences?
+
+Almost everyone would basically watch The Simpsons 6 to 6 days every night on TV.
+
+And so it was a shared kind of kind of cultural benchmark. Anyway, here I am, 25 years later, still using Simpsons examples.
+
+But how did I tell you from watching the show? Yeah, great.
+
+This morning one person got shade but not tarry. And I was like, that's shockingly good.
+
+That was the first time this morning audience.
+
+In the last three years of using this, no one's been able to tell me their names, and now I've got two in the same day.
+
+I feel I feel young again. Um. But anyway, here is Shari.
+
+And so I don't know whether any of you are identical twins.
+
+If so, you will have had lots of people asking you to provide data and fill out their questionnaires.
+
+Here's why. Let's suppose that we're not interested in this panel data thing.
+
+Instead, I want to know the relationship between years of education and low earnings.
+
+And I'm worried that there might be household level factors that might drive both.
+
+So maybe some parents are very keen to push their kids with education, and they're well connected to get their kids into good jobs.
+
+Well, even within the household, maybe the older kid gets more or less attention,
+
+I don't know, and gets more education and gets pushed into better jobs, something like that.
+
+So what the authors do is they go to a data set that already existed Of twins in the United Kingdom.
+
+And I say let's have the. The individual sorry. The wage of individual I in household h is a function of years of education of I in household h.
+
+And we're worried about the household fixed effect you h.
+
+And because this is a sample just of genetic identical genetic identical twins.
+
+This is actually works not only as a household fixed effect but like as a genome fixed effect.
+
+Now notice what's going on here. It's not panel data.
+
+But if you change that H to a T, that's exactly the model we've just been dealing with for the last hour and a half.
+
+So here's what happens. Notice that I deliberately make this look as close as possible in the formatting to what we just saw in the panel context.
+
+So in column one we go through all of this,
+
+take all of these tools and regress their logarithms or more years of education and you will find coefficient of about 8%.
+
+Then in column two you can take the first differences and you end up with a coefficient of just 4%.
+
+Notice by the way, this is one place at which the analogy of panel data breaks down slightly,
+
+because in Arizona, for example, it's really obvious that you've got 1982 before 1988.
+
+Here you do have to label the twins. You've got to say like, right, your number one and your number two or your number one and your number two, okay.
+
+It doesn't make a difference here. Doesn't change the estimate at all. But you do have to label it in a way that you don't.
+
+The panel data under. Yeah.
+
+No no no. Really. Good point. This is where the analogy gets a bit weird.
+
+It's really like I observe household. Yeah.
+
+This what I've written here, I and H is the standard way of writing it.
+
+But you're right, it's a very good point. The more direct analogy would be like I observe this household manifested through twin one and twin two.
+
+They'll be more like y h t for twin or something like that.
+
+But this is I mean, this is the, the industry standard for the way that people would write it.
+
+But you're absolutely right. It's more like I observe the household. Yeah.
+
+I don't like when I write a book. It's like households observe three different children.
+
+Yeah. But let's go back to, I think the first difference least squares, dummy variables.
+
+I can just chuck in a different dummy variable for each household within.
+
+And I'll look the more like estimator where here the mean is going to be the average years of education for the twin.
+
+I put that in. And again, I don't care what the magnitude is, but I care deeply that this is statistically significant.
+
+In other words, this is telling me, yeah, this number of about 3% is significantly lower than this number, about 8%.
+
+So you just run an 82 or less and you think, oh yeah, there's about an 8% return for each additional year of education.
+
+Once you deal with this within twin variation, suddenly the story changes.
+
+They're saying, oh, well, actually,
+
+household level fracture factors or even possibly genome level factors explained about half of the return to education.
+
+There is a return to education estimated through this model, but it's just about about half as large.
+
+It's 4%. Question. Talk to the people around you.
+
+How many identical triplets made it into this data set? Quick chat, quick chat.
+
+Steady in the face if you have to look. Yeah.
+
+Oh, yeah. Okay.
+
+Okay. Okay.
+
+I'll tell you. Tell us. No, no. You're right.
+
+This is the story of my life.
+
+Is that my wife and daughters talking to each other in Turkish often about me and me hearing words in Turkish that remind me of words in English.
+
+So today I learned the Turkish word is observation. It's kind of French, isn't it?
+
+There's a lot of French, right? You don't tell me about the observations. In the first segment.
+
+Yeah. So? Yeah.
+
+Very good. And did you are correct. Did you get an answer? No.
+
+This is definitely not the right track. How many identical triplets? Probably zero.
+
+I'm not giving up on either one. The answer is right there. Stays in place, staring us in the face.
+
+And actually saves us in the face in two spots. And I'll tell you, it's right.
+
+Suggestions? Yes, sir. Thank you.
+
+Okay. First thing. First thing is let's go outside. The original inside.
+
+This number here is half this number. Yeah.
+
+So I can't have any triplets because otherwise I'd have more differences. There's no triplets.
+
+But there's another way here that I can tell that there's no triplets. He says, stretching his hand up high.
+
+Ah, it's the same. Remember, first difference is equals fixed effect for t equals two, a two period panel.
+
+Now this is not a panel but it's panel like data.
+
+So this is the t equals two case. All right.
+
+Yes. It's like siblings all right.
+
+Brilliant point. Why can't I do this with siblings or fraternal twins or whatever?
+
+You can. The question is just how much you're controlling for.
+
+So people will do this regression and throw in household fixed effects all the time.
+
+And that sucks up household invariant factors. But you would still worry potentially.
+
+Ah well, maybe the eldest child gets more attention. Or maybe the the one who seems more, you know, better at maths, gets more attention or whatever.
+
+Same would be true of fraternal twins. The appeal of identical twins is to say we're controlling right down to the level of the genome.
+
+Now, the truth is, there's still stuff that's going to differ.
+
+My grandmother was the identical twin. She had identical twin sister, and we would always talk about the differences between them.
+
+They were not identical human beings. So is it still entirely possible that even within the siblings, the one who has a loves maths more,
+
+does more years of education and is more attractive to employers and earns more?
+
+Right? So that's still possible.
+
+It's really just I think the appeal of this paper is like, oh, look, we can take this right down to the level of genetic heterogeneity.
+
+Okay. The last thing I want to show you.
+
+I think we have time is. I want to talk about a different kind of panel data.
+
+Right. And yes, we've reached that time at a time where we're watching a Ted talk.
+
+Now, when I was preparing this lecture, I thought, it's a 12 minute Ted talk.
+
+We'd only watch the first three minutes or so. And then I started watching and I was like, no, you have to watch all of it.
+
+Almost all of it. So here goes. Warning, warning.
+
+A couple of things. Number one, you're going to see some claims here that will feel a bit endogenous.
+
+But just grant the guy that. Number two you'll probably see sometimes a little bit oversimplified.
+
+You know that there's plus epsilon and that there's lots of actual variation even after you are isolated.
+
+Trend warning. Three this is not my YouTube account where I pay to be ad free, so we'll get some annoying ads.
+
+What is the intention of?
+
+The rest. Of the time.
+
+The majority of seven. Hundred miles.
+
+From home. And another 15% from other major urban areas.
+
+Possibly down to. One.
+
+Thousand dollars to. lunch. Interesting choice.
+
+The choices that people know about how those choices work for them.
+
+Those pictures are almost impossible to get. Yeah.
+
+Most of what we know about human life. We're also asking people to remember the past.
+
+And there's no answer because of solitude.
+
+This is very similar to what happens to us and sometimes known as problems.
+
+Unsolved through time. From the time the world of teenagers.
+
+Thousands of years. Ago.
+
+I would say. The longest serving of guidelines.
+
+For 75 of the world's most triathlons of 2013.
+
+Thereafter, nearly half of the work from home and around the world without knowledge about remote settings.
+
+This is similar. To the original, dating back to the drama of the seven generations, or the messages of destruction caused by and also the result.
+
+Of work The assistance of several generations of researchers have survived, and 16 of our original 725 families.
+
+47. Thousand.
+
+977. With the help of the two of them.
+
+The first one started here for my sophomore college, the field, and then most of the world.
+
+And then I followed was a reading from Boston's past.
+
+On several occasions from some of the most common and disadvantaged children in the Boston of the Face.
+
+Most of the time. Many of. These teenagers were depicted in medical journals leading to their homes, in the words of their parents.
+
+For teenagers and adults. Fashion models and lines and wrinkles and doctors.
+
+Think about the photographs of the child from behind the scenes from the time and some of.
+
+The founders of this. Industry.
+
+The family farm was The five conference rooms are.
+
+Also in Austria, Belgium and the Netherlands.
+
+The questions about their lives. One of the largest family residence.
+
+In Florence. We don't just sell customers. We have a lot of arms.
+
+We are controlled by doctors. We travel with our brains to talk to their children.
+
+They keep talking about their biggest concerns around.
+
+We'll show on surveillance camera for some.
+
+Time. What are the lessons for the tens of thousands of pages of information?
+
+On those lines. The lessons are most often.
+
+The message from the 7574.
+
+Relationship to the Cardinal. As I said, it was about relationships.
+
+The first is that social connections are. Connected to family and friends who are having the Physical.
+
+Sales of almost $2,000 or more and sold.
+
+Five. Thousand times for models to function in the coming months.
+
+It is time for that.
+
+And we know that you can do. So this is not just normal songs and it's not.
+
+Just. In terms of the The concept is very bad for our health.
+
+I just want. To be fair amount of rules based in relationships with competitors.
+
+Once we have found out all the. Evidence and the privilege to counsel and.
+
+Gather together everything we know about age 15 and cholesterol levels around the world.
+
+In the relationships, the people who are the most satisfied in their relationships.
+
+Financial system for the healthiest. Imagine a world of single mothers from some of the songs and words of getting old are not.
+
+Enough to justify the relationships based on something from an emotionally unstable.
+
+Relationship. Just.
+
+In time for the job and changed the relationship to another person.
+
+Anyone else is contracted. With another person.
+
+Those people. In relationships are more.
+
+Relationships. In general.
+
+It's not. Just.
+
+An option for our health and well-being. Is all over the house.
+
+Why is it so long ago and so easy to avoid? This is something that.
+
+Relationships are missing out on the hard work of talent and general insurance fraud, sexual violence and sexual violence.
+
+In other words, the people are. The kind of people can be asked to perform challenges.
+
+And nominations. Behind the scenes and encouraging them Over and over again.
+
+Samsung has shown that the people who sell the most people in the world due to relationships with family and friends have gone.
+
+For about. 20 times.
+
+When you follow the. Relationships of.
+
+Something as simple as it doesn't change with time for.
+
+Something other than works and. What you have to do.
+
+And so it goes unnoticed.
+
+If you're lucky enough to have this kind of data, you don't say, oh, well, I can take a first difference to get rid of the fixed effect.
+
+Okay. That's taking those differences to get rid of the fixed effect. Very important useful things.
+
+Come back to it next week with this kind of data. You notice that things are a bit more endogenous.
+
+Like there's things we could think of that would drive relationships at 50 and happiness at 80.
+
+But nonetheless very, very interesting possibilities,
+
+especially if you have this kind of medical data that you could control for in a regression if you wanted to.
+
+The last one I want to show you is the British equivalent, which is that a study with a TV show.
+
+Has anyone seen the show? 70 up. So it looks like.
+
+I did not. That is not.
+
+In office hours or whatever. In terms of my office hours.
+
+Yes. So. So I know I give lots of advice on movies you should see.
+
+And I realise you'll take almost all of that advice and that's okay. But this advice, I mean, this is available.
+
+You can stream it on ITV. Two part documentary. Probably the best documentary I have ever seen.
+
+I will just show you the trailer. I think it illustrates again the extraordinary insight from this kind of data.
+
+There's different kind of panel data. For this time lapse photography.
+
+And it's. Because they did something in 1774 and.
+
+1776 1879.
+
+And I can no longer choose that I'm on ITV, but it's there to watch and I strongly encourage it.
+
+And this is a different kind of panel data.
+
+It's different to what we've talked about today, but also offers very exciting possibilities if you've got the time and the patience.
+
+Thank you very much for all of your questions.
+
+We're going to come back next week to talk about diff and diff and event studies, which we'll build directly on our discussion of fixed effects today.
+
+Have a great week. Thank you. You know is there a book?
+

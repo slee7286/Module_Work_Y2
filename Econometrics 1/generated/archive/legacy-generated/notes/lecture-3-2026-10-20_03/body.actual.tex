@@ -1,0 +1,302 @@
+\subsection{Simple Linear Regression and OLS}
+\begin{itemize}
+\item Lectures 1-4 cover Simple Linear Regression, Ordinary Least Squares I, II, and Randomised Controlled Trials.
+\begin{itemize}
+    \item OLS: y = X $\cdot$ $\hat{\beta}$ + $\epsilon$
+    \item $\hat{\beta}$ = (X' $\cdot$ X)\textsuperscript{-1} $\cdot$ X' $\cdot$ y
+    \item X' $\cdot$ y = X' $\cdot$ X $\cdot$ $\hat{\beta}$
+    \item X' $\cdot$ y = X' $\cdot$ X $\cdot$ $\hat{\beta}$ + X' $\cdot$ $\epsilon$
+    \item X' $\cdot$ $\epsilon$ = 0
+    \item Orthogonal projection and linear regression
+    \item Minimise the sum of squares
+    \item Sum of squares in matrix form: S($\beta$) = $\epsilon$' $\cdot$ $\epsilon$ = ||$\epsilon$||$^{2}$
+    \item $\epsilon$ is a column vector of residuals: ($\epsilon$$_{1}$, ..., $\epsilon$\_N)'
+    \item Sum of squares written as ($\epsilon$$_{1}$, ..., $\epsilon$\_N) $\cdot$ $\epsilon$ = ||$\epsilon$||$^{2}$
+    \item Question posed: Find expression for $\beta$ that minimises S($\beta$)
+    \item $\tilde{X}$ $\equiv$ (X' $\cdot$ X)\textsuperscript{-1} $\cdot$ X'
+    \item $\tilde{X}$ is defined as the pseudo-inverse of X
+    \item $\tilde{X}$ $\cdot$ X = (X' $\cdot$ X)\textsuperscript{-1} $\cdot$ X' $\cdot$ X = I
+    \item If X is invertible square matrix, (X' $\cdot$ X)\textsuperscript{-1} $\cdot$ X' = X\textsuperscript{-1} $\cdot$ (X\textsuperscript{-1})' $\cdot$ X' = X\textsuperscript{-1}
+    \item If A and B are invertible, (A $\cdot$ B)\textsuperscript{-1} = B\textsuperscript{-1} $\cdot$ A\textsuperscript{-1}
+    \item For invertible A and B, (A $\cdot$ B)\textsuperscript{-1} $\cdot$ A $\cdot$ B = I
+    \item $\tilde{X}$ is inverse when X is square (N = K)
+    \item $\tilde{X}$ behaves like inverse when X is not square (N > K)
+    \item $\tilde{X}$ is called ``pseudo-inverse'' or ``Moore-Penrose pseudo-inverse''
+    \item Order of multiplication matters unlike actual inverse
+    \item Sometimes called left inverse of X
+    \item OLS estimator $\hat{\beta}$ is computed as (X' $\cdot$ X)\textsuperscript{-1} $\cdot$ X' $\cdot$ y
+    \item OLS estimator has desirable statistical properties
+    \item $\hat{\beta}$ is unbiased
+    \item $\hat{\beta}$ is the Best Linear Unbiased Estimator (BLUE) for $\beta$
+    \item $\hat{\beta}$ is consistent: plim $\hat{\beta}$ = $\beta$
+    \item Central Limit Theorem applies: $\hat{\beta}$ has asymptotically Normal distribution
+    \item Therefore: $\hat{\beta}$ = (X' $\cdot$ X)\textsuperscript{-1} $\cdot$ X' $\cdot$ y
+    \item $\tilde{X}$ $\cdot$ X = I
+\end{itemize}
+\end{itemize}
+\subsection{Matrix Algebra and OLS Estimator}
+\begin{itemize}
+\item Outline for lecture includes three main topics.
+\begin{itemize}
+    \item Predicted values are given by $\hat{y}$ = X $\hat{\beta}$
+    \begin{itemize}
+        \item $\hat{\beta}$ is calculated as (X' $\cdot$ X)--1 $\cdot$ X' $\cdot$ y
+        \item Predicted values formula in matrix terms: $\hat{y}$ = X $\cdot$ (X' $\cdot$ X)--1 $\cdot$ X' $\cdot$ y
+        \item Predicted values can be expressed as $\hat{y}$ $\equiv$ PX $\cdot$ y
+        \item PX is the projection matrix, defined as X $\cdot$ (X' $\cdot$ X)--1 $\cdot$ X'
+        \item Predicted values: $\hat{y}$ = X $\hat{\beta}$ = X $\cdot$ (X' $\cdot$ X)\textsuperscript{-1} $\cdot$ X' $\cdot$ y $\equiv$ P\_X $\cdot$ y
+    \end{itemize}
+    \item $\hat{\beta}$ is calculated as (X' $\cdot$ X)\textsuperscript{-1} $\cdot$ X' $\cdot$ y
+    \item Predicted values: $\hat{y}$ = X $\hat{\beta}$ = X $\cdot$ (X' $\cdot$ X)\textsuperscript{-1} $\cdot$ X' $\cdot$ y $\equiv$ PX $\cdot$ y
+    \item Frisch-Waugh-Lovell (FWL) theorem discussed
+    \item Slide logic shows these approaches represent the same model but does not confirm identical estimates yet
+    \item MZ is a matrix that when multiplied by a variable demeans it
+    \item Write OLS model and estimator using matrix algebra
+    \item Di = 1 for transportation sector, 0 otherwise
+    \item Si = 1 for non-transportation sector, 0 otherwise
+    \item Outline for today's lecture includes writing OLS model and estimator using matrix algebra
+    \item Use matrix algebra to understand conditions for identification
+    \item Discuss Frisch-Waugh-Lovell theorem using matrix algebra
+\end{itemize}
+\end{itemize}
+\subsection{Conditions for Identification}
+\begin{itemize}
+\item Average value of y is 0 for Di = 1
+\begin{itemize}
+    \item Average value of y is 1 for Si = 1
+    \item Average y = 0 for individuals in transportation sector (Di = 1)
+    \item Average y = 1 for individuals not in transportation sector (Si = 1)
+    \item Question: Which parameter combination fits data best?
+    \item There exists some vector vK$\times$1 $\neq$ 0 such that...
+    \item Reduced rank implies $\exists$vK$\times$1 $\neq$ 0 such that X $\cdot$ v = 0
+    \item There exists v $\neq$ 0 such that X'X $\cdot$ v = 0
+    \item If X'X is singular, there exists v $\neq$ 0 such that X'X $\cdot$ v = 0
+    \item Di = 1 for m out of N respondents
+    \item |X'X| = determinant of Gram matrix
+    \item Matrix structure: rows of D and S are 1s and 0s
+    \item Determinant calculation: m $\times$ m block with 1s and 0s
+    \item Determinant value: m $\times$ m block with 1s and 0s
+    \item Di = 1 for m out of N respondents, Si = 1 for N -- m respondents
+    \item Matrix structure: rows of D and S with 1s and 0s
+\end{itemize}
+\end{itemize}
+\subsection{Identification Conditions and Matrix Algebra}
+\begin{itemize}
+\item Use matrix algebra to understand identification conditions.
+\begin{itemize}
+    \item $\hat{\beta}$ has known variance related to inverse of Gram matrix.
+    \item Equation: yi = $\beta$0 + $\beta$1$\cdot$Di + $\beta$2$\cdot$Si + $\epsilon$i
+    \item Matrix X has dimensions N$\times$3 with columns: 1, D, S
+    \item Vector v is 3$\times$1
+    \item Goal: Find v such that X $\cdot$ v = 0
+    \item Example row: [1, D1, S1] $\cdot$ v = 0
+    \item Example matrix multiplication: [1, 0, 1] $\cdot$ v = 0
+    \item Example matrix multiplication: [1, 1, 0] $\cdot$ v = 0
+    \item Option 3: $\beta$0=1, $\beta$1=-1, $\beta$2=0
+    \item Option 4: $\beta$0=-99, $\beta$1=99, $\beta$2=100
+\end{itemize}
+\end{itemize}
+\subsection{Invertible Matrices and Null Space}
+\begin{itemize}
+\item Invertible matrices: non-singular square matrices A with inverse A\textsuperscript{-1} such that A\textsuperscript{-1}$\cdot$A = I
+\begin{itemize}
+    \item A is square matrix
+    \item A is non-singular (invertible)
+    \item A--1 exists such that A--1 $\cdot$ A = I
+    \item Vector v $\neq$ 0 exists such that A $\cdot$ v = 0
+    \item A has non-trivial null space
+    \item A is non-singular (invertible) if there exists A\textsuperscript{-1} such that A\textsuperscript{-1}$\cdot$A = I.
+    \item If A$\cdot$v = 0 for some v $\neq$ 0, then A is not invertible.
+    \item Invertible matrices have trivial null space (no non-zero vectors v satisfy A $\cdot$ v = 0).
+    \item Proof by contradiction: Assume A $\cdot$ v = 0 and v $\neq$ 0, then A\textsuperscript{-1} $\cdot$ A $\cdot$ v = v = 0 leads to contradiction.
+    \item A is invertible if and only if the only solution to A $\cdot$ v = 0 is v = 0.
+\end{itemize}
+\end{itemize}
+\subsection{Existence of $\hat{\beta}$ and Reduced Rank}
+\begin{itemize}
+\item $\hat{\beta}$ exists if (X' $\cdot$ X) is non-singular.
+\begin{itemize}
+    \item If $\hat{\beta}$ does not exist, then X'X is singular.
+    \item X has ``reduced rank'' if columns are linearly dependent.
+    \item Existence of non-zero vector vK$\times$1 such that X $\cdot$ v = 0 implies reduced rank.
+    \item Reduced rank implies existence of non-zero vector vK$\times$1 such that X $\cdot$ v = 0.
+    \item If design matrix has reduced rank, Gram matrix (X'X) is singular.
+    \item If design matrix has reduced rank, $\hat{\beta}$ does not exist.
+    \item X $\cdot$ v = 0 implies X has reduced rank.
+    \item Multiplying X $\cdot$ v = 0 by X' gives X'X $\cdot$ v = 0.
+    \item (X'X) $\cdot$ v = 0 defines X'X as singular.
+    \item Existence of non-zero v such that X'X $\cdot$ v = 0 implies X $\cdot$ v = 0.
+    \item 0 = v'X'X $\cdot$ v implies 0 = (Xv)'(Xv) $\equiv$ ||Xv||$^{2}$.
+    \item This leads to (X $\cdot$ v)'(X $\cdot$ v) = 0 $\Rightarrow$ ||X $\cdot$ v||$^{2}$ = 0 $\Rightarrow$ X $\cdot$ v = 0.
+    \item Therefore, X has reduced rank if $\hat{\beta}$ does not exist.
+    \item Key concept: Non-existence of $\hat{\beta}$ implies design matrix X has reduced rank.
+    \item $\hat{\beta}$ = (X' $\cdot$ X)\textsuperscript{-1} $\cdot$ X' $\cdot$ y exists when X' $\cdot$ X is non-singular.
+    \item X' $\cdot$ X is non-singular if X has full rank (linearly independent regressors).
+    \item If X does not have full rank, X' $\cdot$ X is singular and $\hat{\beta}$ does not exist.
+\end{itemize}
+\end{itemize}
+\subsection{Perfect Collinearity and Dummy Variable Trap}
+\begin{itemize}
+\item Perfect collinearity occurs when dummy variables are perfectly correlated.
+\begin{itemize}
+    \item Dummy variable trap: Including both Di (transportation sector) and Si (not transportation sector) leads to perfect collinearity.
+    \item Model: yi = $\beta$0 + $\beta$1$\cdot$Di + $\beta$2$\cdot$Si + $\epsilon$i is invalid due to perfect collinearity between Di and Si.
+    \item To fix, exclude one dummy variable (e.g., omit Si if Di is included).
+    \item Model yi = $\beta$0 + $\beta$1$\cdot$Di + $\beta$2$\cdot$Si + $\epsilon$i cannot be estimated due to perfect collinearity between Di and Si.
+    \item Perfect collinearity occurs in dummy variable trap.
+    \item Dummy variable trap: Di is dummy for transportation sector, Si is dummy for not in transportation sector.
+    \item Model yi = $\beta$0 + $\beta$1$\cdot$Di + $\beta$2$\cdot$Si + $\epsilon$i is invalid due to perfect collinearity.
+    \item Model cannot be estimated due to linear dependence in design matrix columns.
+    \item OLS estimation fails because Gram matrix is not invertible due to collinearity.
+    \item Model yi = $\beta$0 + $\beta$1$\cdot$Di + $\beta$2$\cdot$Si + $\epsilon$i cannot be estimated due to perfect collinearity.
+    \item OLS estimation fails because columns of design matrix are linearly dependent.
+    \item Gram matrix becomes singular, leading to non-invertibility.
+    \item Approach 1: Find non-trivial null space for design matrix.
+    \item Design matrix X has rows: [1, D1, S1], [1, 0, 1], [1, 1, 0], ...
+    \item X is N$\times$K matrix
+    \item Approach 1: Find non-trivial null space for design matrix X.
+\end{itemize}
+\end{itemize}
+\subsection{Additional points}
+\begin{itemize}
+\item If A$\cdot$v = 0 for some v $\neq$ 0, then A has a non-trivial null space.
+\item Applying A\textsuperscript{-1} to both sides of A$\cdot$v = 0 gives v = 0, contradicting v $\neq$ 0.
+\item S\&W: 19.2
+\item MX $\equiv$ I -- X $\cdot$ (X' $\cdot$ X)\textsuperscript{-1} $\cdot$ X'
+\item Multiplication of all terms by MZ is performed
+\item Step 1 involves residualising y with MZ $\cdot$ y
+\item Alternative approach: regress original y on residualised X
+\item W defined as (X Z).
+\item $\hat{\beta}$1 = (X'$\cdot$MZ$\cdot$X)\textsuperscript{-1}$\cdot$X'$\cdot$MZ$\cdot$y.
+\item Define $\hat{\alpha}$ as OLS coefficients from regressing each column of X on Z.
+\end{itemize}
+\subsection{Gram Matrix Singularity}
+\begin{itemize}
+\item X is N$\times$K matrix with entries 1, DN, SN
+\begin{itemize}
+    \item Question: Find vector v $\neq$ 0 such that X$\cdot$v = 0
+    \item Approach 2: Show that the Gram matrix is singular
+    \item Suppose Di = 1 for m out of N respondents
+    \item Si = 1 for N -- m respondents
+    \item |X'X| = determinant of X'X matrix
+    \item X'X matrix structure includes D1, ..., DN and S1, ..., SN
+    \item Matrix entries include 1, D1, S1, DN, SN
+    \item |X'X| = determinant of matrix formed by D and S columns
+    \item Matrix structure: 1s in first column, D in second, S in third
+    \item Dimensions: m x m block, m x (N -- m) block, (N -- m) x m block, (N -- m) x (N -- m) block
+    \item Determinant calculation: N$\cdot$(m$\times$m) -- m$\cdot$(m$\times$(N--m)) + (N--m)$\cdot$((N--m)$\times$(N--m))
+    \item Final determinant expression: N$\cdot$(m$\times$m) -- m$\cdot$(m$\times$(N--m)) + (N--m)$\cdot$((N--m)$\times$(N--m))
+    \item Gram matrix is singular if determinant is zero
+    \item Determinant calculation involves block matrix multiplication
+    \item Result: |X'X| = Nm(N -- m) -- m$^{2}$(N -- m) -- (N -- m)$^{2}$m
+    \item Final expression: |X'X| = Nm(N -- m) -- m$^{2}$(N -- m) -- m(N -- m)$^{2}$
+    \item Determinant expression: N$\cdot$m$\cdot$(N--m) -- m$^{2}$$\cdot$(N--m) -- (N--m)$^{2}$$\cdot$m
+    \item Final determinant simplifies to m$\cdot$(N--m)$\cdot$[N--m -- (N--m)]
+    \item |X'X| = determinant of matrix formed by D and S vectors
+    \item Determinant calculation: N$\cdot$m$\cdot$(N--m) -- m$^{2}$$\cdot$(N--m) -- (N--m)$^{2}$$\cdot$m
+    \item Final determinant simplifies to m$\cdot$(N--m)$\cdot$[N--m -- (N--m)] = 0
+    \item Conclusion: Gram matrix is singular
+\end{itemize}
+\end{itemize}
+\subsection{Residuals and Annihilator Matrix}
+\begin{itemize}
+\item Residuals: y -- $\hat{y}$ = y -- P\_X $\cdot$ y = [I -- P\_X] $\cdot$ y $\equiv$ M\_X $\cdot$ y
+\begin{itemize}
+    \item Residuals: y -- $\hat{y}$ = y -- PX $\cdot$ y = [I -- PX] $\cdot$ y $\equiv$ MX $\cdot$ y
+    \item PX is the projection (prediction) matrix
+    \item MX is the annihilator matrix
+    \item Multiplying PX and MX by full matrices, not just vectors
+    \item Revision from previous slide
+    \item For a vector y, calculating PX $\cdot$ y yields what?
+    \item For a vector y, calculating MX $\cdot$ y yields what?
+    \item Multiplying PX and MX by full matrices instead of vectors
+    \item Revision: For a vector y, PX $\cdot$ y and MX $\cdot$ y were previously discussed
+    \item Question: What is obtained from PX $\cdot$ Y and MX $\cdot$ Y when Y is a full matrix (y1 y2)?
+    \item MX is defined as I -- X $\cdot$ (X' $\cdot$ X)--1 $\cdot$ X'
+    \item MX is referred to as the annihilator matrix
+    \item MX $\cdot$ X = 0
+    \item MX is a symmetric N $\times$ N matrix
+    \item MX is idempotent: MX $\cdot$ MX = MX
+    \item Model: y = X $\cdot$ $\beta$1 + Z $\cdot$ $\beta$2 + $\epsilon$
+    \item MZ defined as annihilator matrix with respect to Z
+    \item All terms multiplied by MZ
+    \item Equation: MZ $\cdot$ y = MZ $\cdot$ X $\cdot$ $\beta$1 + MZ $\cdot$ Z $\cdot$ $\beta$2 + MZ $\cdot$ $\epsilon$
+    \item Multiplication of all terms by MZ performed
+    \item MZ $\cdot$ Z = 0 noted for simplification
+    \item Equation: MZ $\cdot$ y = MZ $\cdot$ X $\cdot$ $\beta$1 + MZ $\cdot$ $\epsilon$
+    \item Frisch-Waugh-Lovell (FWL) theorem: MZ $\cdot$ y = MZ $\cdot$ X $\cdot$ $\beta$1 + MZ $\cdot$ $\epsilon$
+    \item MZ is annihilator matrix with respect to Z
+\end{itemize}
+\end{itemize}
+\subsection{Residualisation and Projection Matrices}
+\begin{itemize}
+\item Multiplying all terms by MZ simplifies the equation because MZ $\cdot$ Z = 0.
+\begin{itemize}
+    \item Residualised y is obtained by MZ $\cdot$ y.
+    \item Residualised X is obtained by MZ $\cdot$ X.
+    \item Estimator $\beta$1 is given by (MZ $\cdot$ X)' (MZ $\cdot$ X)\textsuperscript{-1} (MZ $\cdot$ X)' (MZ $\cdot$ y).
+    \item Alternative expression: $\hat{\beta}$1 = (X' MZ' MZ X)\textsuperscript{-1} X' MZ' MZ y.
+    \item Simplified form: (X' MZ X)\textsuperscript{-1} X' MZ y.
+    \item Alternative approach: regress y on Z, save residuals; regress X on Z, save residuals; regress residualised y on residualised X.
+    \item FWL estimator for $\beta$1 is computed by regressing residualised y on residualised X.
+    \item FWL estimator derivation shows equivalence between residualising and projection matrices.
+\end{itemize}
+\end{itemize}
+\subsection{Partitioned Regression Model}
+\begin{itemize}
+\item Original model expressed as y = X$\cdot$$\beta$1 + Z$\cdot$$\beta$2 + $\epsilon$.
+\begin{itemize}
+    \item Partitioned matrix form: y = W$\cdot$$\gamma$ + $\epsilon$ where W $\equiv$ (X Z).
+    \item $\gamma$ defined as ($\beta$1; $\beta$2).
+    \item $\gamma$ estimated as $\hat{\gamma}$ $\equiv$ (W'$\cdot$W)\textsuperscript{-1}$\cdot$W'$\cdot$y.
+    \item $\hat{\beta}$1 obtained by extracting subvector from $\hat{\gamma}$.
+\end{itemize}
+\end{itemize}
+\subsection{Estimator for $\gamma$}
+\begin{itemize}
+\item $\gamma$ $\equiv$ ($\beta$1 $\beta$2)'.
+\item Estimator $\hat{\gamma}$ = (W'$\cdot$W)\textsuperscript{-1}$\cdot$W'$\cdot$y.
+\end{itemize}
+\subsection{Orthogonal Regressors Approach}
+\begin{itemize}
+\item Define $\hat{\alpha}$ as OLS coefficients from regressing each column of X on matrix Z.
+\item PZ $\cdot$ X $\equiv$ Z $\cdot$ $\hat{\alpha}$.
+\item Proving FWL: The orthogonal regressors approach.
+\end{itemize}
+\subsection{Original Model and Rewriting}
+\begin{itemize}
+\item Original model: y = X $\cdot$ $\beta$1 + Z $\cdot$ $\beta$2 + $\epsilon$.
+\item PZ + MZ = I.
+\item Original model rewritten as: y = (MZ + PZ) $\cdot$ X $\cdot$ $\beta$1 + Z $\cdot$ $\beta$2 + $\epsilon$.
+\item Rewrite model using PZ + MZ = I: y = (MZ + PZ) $\cdot$ X $\cdot$ $\beta$1 + Z $\cdot$ $\beta$2 + $\epsilon$.
+\end{itemize}
+\subsection{Decomposition of Model}
+\begin{itemize}
+\item Decompose into: y = MZ $\cdot$ X $\cdot$ $\beta$1 + PZ $\cdot$ X $\cdot$ $\beta$1 + Z $\cdot$ $\beta$2 + $\epsilon$.
+\item Define $\hat{\alpha}$ as OLS coefficients from regressing columns of X on Z: PZ $\cdot$ X $\equiv$ Z $\cdot$ $\hat{\alpha}$.
+\item Rewrite original model: y = (MZ + PZ) $\cdot$ X $\cdot$ $\beta$1 + Z $\cdot$ $\beta$2 + $\epsilon$.
+\item Decompose into: MZ $\cdot$ X $\cdot$ $\beta$1 + PZ $\cdot$ X $\cdot$ $\beta$1 + Z $\cdot$ $\beta$2 + $\epsilon$.
+\item Further decompose: MZ $\cdot$ X $\cdot$ $\beta$1 + Z $\cdot$ ($\hat{\alpha}$ $\cdot$ $\beta$1 + $\beta$2) + $\epsilon$.
+\end{itemize}
+\subsection{Matrix Algebra and Projection}
+\begin{itemize}
+\item Z is a vector of ones; X does not include a column of ones.
+\begin{itemize}
+    \item Z'$\cdot$Z is a N$\times$N matrix of ones.
+    \item Z$\cdot$(Z'$\cdot$Z)\textsuperscript{-1}$\cdot$Z' is a projection matrix onto Z.
+    \item MZ is the residual maker matrix for Z.
+    \item Multiplying a variable by MZ demeans that variable.
+    \item Demeaning is an application of FWL.
+\end{itemize}
+\end{itemize}
+\subsection{Outline Topics}
+\begin{itemize}
+\item Outline includes using matrix algebra to understand identification conditions
+\begin{itemize}
+    \item Outline includes discussing Frisch-Waugh-Lovell theorem via matrix algebra
+\end{itemize}
+\end{itemize}
+\subsection{Previously covered}
+\begin{itemize}
+\item This content repeats material covered in Lecture 2 (2026-10-13\_02); see that earlier section. No distinct point is added here.
+\end{itemize}

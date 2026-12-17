@@ -1,0 +1,191 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{upquote}
+\usepackage[british]{babel}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Econometrics 1}
+\fancyhead[R]{\small Study notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\footnotesize\textcolor{gray}{[#1, #2]}}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{gray}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+
+\usepackage{needspace,fancyvrb,multicol}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\fvset{fontsize=\small}
+\hypersetup{hypertexnames=false}
+
+\renewcommand{\sourceinfo}[1]{}\renewcommand{\sourcecite}[2]{}\renewcommand{\reviewflag}[1]{}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\LARGE\bfseries Econometrics 1: Week 3 --- Lecture\par}
+  \vspace{0.6cm}
+  {\large Econometrics 1\par}
+  \vspace{0.3cm}
+  {\large Autumn term 2026\par}
+  \vfill
+  {\small Study edition\par}
+\end{titlepage}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\section{Lecture 3: Ordinary Least Squares II (20 October 2026)}
+% Body only; the parent supplies the dated lecture heading and contents.
+\subsection{The design matrix and the OLS solution}
+\begin{itemize}
+\item \textbf{Stack regressors, then observations.} Observation $i$ supplies a row $x_i=(x_{i1},\ldots,x_{iK})$ and outcome $y_i=x_i\beta+\varepsilon_i$. For $N$ observations and $K$ coefficients, including the intercept if there is one,
+\[
+\underbrace{y}_{N\times1}=\underbrace{X}_{N\times K}\underbrace{\beta}_{K\times1}+\underbrace{\varepsilon}_{N\times1}.
+\]
+\[
+X=\begin{pmatrix}x_{11}&\cdots&x_{1K}\\\vdots&\ddots&\vdots\\x_{N1}&\cdots&x_{NK}\end{pmatrix},\qquad
+\beta=\begin{pmatrix}\beta_1\\\vdots\\\beta_K\end{pmatrix}.
+\]
+$X$ is the \textbf{design matrix}; an intercept is a column of ones. $X'X$ is the $K\times K$ \textbf{Gram matrix}; its $(j,k)$ element is $\sum_{i=1}^N x_{ij}x_{ik}$. The prime denotes transpose. If columns are centred, $X'X/N$ is their empirical covariance matrix with denominator $N$; a $1/(N-1)$ convention rescales it. Likewise the entries of $X'y/N$ are covariances when both are centred. In the single centred-regressor case, the common scale cancels from the covariance-to-variance slope ratio.
+\end{itemize}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.91\linewidth]{lecture-figures/residuals.pdf}
+\caption{Lecture 1 recap: fitted line and residuals against the explanatory variable.}
+\end{figure}
+\begin{itemize}
+\item \textbf{Least squares in vector form.} For candidate $b\in\mathbb R^K$, put $r(b)=y-Xb$. Minimise $S(b)=\sum_{i=1}^N r_i(b)^2=r(b)'r(b)=\lVert r(b)\rVert^2$. Expanding and differentiating gives
+\[
+\begin{aligned}
+S(b)&=y'y-2b'X'y+b'X'Xb,\\
+\nabla_b S(b)&=-2X'y+2X'Xb.
+\end{aligned}
+\]
+Thus $X'(y-X\hat\beta)=0$. This is the \textbf{normal equation} $X'X\hat\beta=X'y$: the fitted residual vector $\hat\varepsilon=y-X\hat\beta$ is orthogonal to every column of $X$. If $X$ includes ones, this also makes residuals sum to zero. This is a property of the fitted residuals in this sample, not exogeneity of the unobserved errors.
+  \begin{itemize}
+  \item If $X$ has full column rank, $X'X$ is positive definite: for $v\ne0$, $v'X'Xv=\lVert Xv\rVert^2>0$. Hence the Hessian $2X'X$ is positive definite and the solution is the unique global minimiser:
+  \[\hat\beta=(X'X)^{-1}X'y.\]
+  \item \emph{In words:} any movement of the fit is a movement within the span of the regressor columns. Once nothing in the residual points along those columns, no such movement can reduce the remaining squared distance.
+  \end{itemize}
+\item \textbf{Pseudoinverse.} With full column rank, $X^+=(X'X)^{-1}X'$ is the $K\times N$ Moore--Penrose pseudoinverse and $X^+X=I_K$: it is a left inverse. $XX^+$ instead projects onto the column space of $X$, so is not $I_N$ if $N>K$. If $N=K$ and $X$ is invertible, $(X'X)^{-1}=X^{-1}(X')^{-1}$, so $X^+=X^{-1}$. The product inverse reverses order: $B^{-1}A^{-1}AB=I$ for invertible $A,B$.
+\end{itemize}
+\sourcecite{slides}{pp. 6--28}
+\sourcecite{caption1}{lines 130--640}
+\sourcecite{caption2}{lines 102--565}
+
+\subsection{Statistical properties and their assumptions}
+\begin{itemize}
+\item \textbf{Start with the estimation error.} In $y=X\beta+\varepsilon$, $\hat\beta-\beta=(X'X)^{-1}X'\varepsilon$. Full rank makes the formula unique; it neither rules out omitted variables nor makes the coefficients causal.
+  \begin{itemize}
+  \item \textbf{Unbiasedness:} $E[\varepsilon\mid X]=0$ gives $E[\hat\beta\mid X]=\beta$. Under Gauss--Markov's additional spherical error condition $\operatorname{Var}(\varepsilon\mid X)=\sigma^2 I_N$, it is \textbf{BLUE}: minimum variance among linear unbiased estimators. Homoskedasticity and no conditional correlation across observations matter for this result, not for the algebraic normal equations.
+  \item \textbf{Consistency and asymptotic Normality:} if $X'X/N\xrightarrow{p}Q$ with $Q$ nonsingular and $X'\varepsilon/N\xrightarrow{p}0$, then $\hat\beta\xrightarrow{p}\beta$. A suitable central limit theorem for $X'\varepsilon/\sqrt N$, together with the Gram-matrix limit, gives an asymptotically Normal distribution for $\sqrt N(\hat\beta-\beta)$; finite-sample Normality does not follow just from OLS.
+  \item \textbf{Variance:} writing $A=(X'X)^{-1}X'$, the conditional variance is $A\operatorname{Var}(\varepsilon\mid X)A'$. Under spherical errors this reduces to $\sigma^2(X'X)^{-1}$; the parameter $\sigma^2$ is generally estimated, not given.
+  \end{itemize}
+\end{itemize}
+\sourceinfo{Slides pp. 29--33 state properties in shorthand; the conditions in the body distinguish the statistical results from the always-valid least-squares algebra.}
+\sourcecite{slides}{pp. 29--33}
+\sourcecite{caption1}{lines 640--718}
+\sourcecite{caption2}{lines 565--650}
+
+\subsection{Identification, rank and perfect collinearity}
+\begin{itemize}
+\item \textbf{Identifying separate coefficients.} With exhaustive sector dummies $D_i,S_i$ and an intercept, $y_i=\beta_0+\beta_1D_i+\beta_2S_i+\varepsilon_i$. If the two observed means are $0$ for transport and $1$ otherwise, the four candidate triples $(0,0,1),(-1,1,2),(1,-1,0),(-99,99,100)$ all fit equally well: only $\beta_0+\beta_1=0$ and $\beta_0+\beta_2=1$ are pinned down. Moving by $t(1,-1,-1)'$ changes the parameters but not the fitted values.
+\item \textbf{Invertibility criterion.} A square $A$ is nonsingular exactly when $Av=0$ implies $v=0$. If $A$ has an inverse, premultiplying $Av=0$ gives $v=0$; conversely a square linear map with trivial null space has full rank and is invertible. A square matrix is singular exactly when its determinant is zero.
+\item \textbf{Why rank of $X$ is the relevant condition.} Even if $X$ is rectangular,
+\[
+\begin{aligned}
+Xv=0 &\ \Rightarrow\ X'Xv=0,\\
+X'Xv=0 &\ \Rightarrow\ 0=v'X'Xv=\lVert Xv\rVert^2\ \Rightarrow\ Xv=0.
+\end{aligned}
+\]
+Hence the Gram matrix and design matrix have the same null space. The inverse formula and a unique coefficient vector exist iff $\operatorname{rank}(X)=K$. Necessarily $N\ge K$, but that alone does not ensure independence. High correlation is not the same as an exact linear dependency; only the latter makes coefficients nonunique, although near-dependence can make them unstable. With rank deficiency the least-squares fitted vector still exists and is unique, even though the coefficient vectors yielding it need not be.
+\item \textbf{Two checks for the dummy trap.}
+  \begin{itemize}
+  \item In $X=[\mathbf 1,D,S]$, $\mathbf 1-D-S=0$, so $v=(1,-1,-1)'$ is a nonzero null vector for every row. Drop the intercept or one dummy, provided both groups occur.
+  \item If $m$ observations have $D_i=1$, then $\sum D_i^2=m$, $\sum S_i^2=N-m$, and $\sum D_iS_i=0$. Therefore
+  \[
+  X'X=\begin{pmatrix}N&m&N-m\\m&m&0\\N-m&0&N-m\end{pmatrix}.
+  \]
+  \[\det(X'X)=Nm(N-m)-m^2(N-m)-m(N-m)^2=0.\]
+  The null-vector argument scales better than expanding determinants by hand. \emph{In words:} there is no independent variation in a third group indicator that is an exact combination of the first two columns.
+  \end{itemize}
+\end{itemize}
+\sourceinfo{The lecture's shorthand that OLS does not exist in the singular case refers to the inverse formula and uniquely identified coefficients, not to the existence of a least-squares projection.}
+\sourcecite{slides}{pp. 36--72}
+\sourcecite{caption1}{lines 780--1196}
+\sourcecite{caption2}{lines 716--1218}
+
+\subsection{Projection and annihilator matrices}
+\begin{itemize}
+\item \textbf{Fitted values and residuals.} With full-column-rank $X$, define the $N\times N$ matrices
+\[
+ P_X=X(X'X)^{-1}X',\qquad M_X=I_N-P_X.
+\]
+Then $\hat y=P_Xy$ and $\hat\varepsilon=M_Xy$. $P_X$ projects onto the column space of $X$; the residual-maker (\textbf{annihilator}) $M_X$ projects onto the orthogonal complement. For an $N\times L$ outcome matrix $Y=[y^{(1)},\ldots,y^{(L)}]$, $P_XY$ contains each fitted vector and $M_XY$ each residual vector, column by column.
+\item \textbf{Check the identities.} $P_XX=X$ because $(X'X)^{-1}X'X=I_K$, so $M_XX=0$. Both matrices are symmetric because $(X'X)^{-1}$ is symmetric. $P_X^2=P_X$ by cancelling the middle $X'X$, so $M_X^2=I_N-2P_X+P_X^2=M_X$ and $P_XM_X=M_XP_X=0$. Also $X'M_X=0$ by symmetry. \emph{In words:} fitting or residualising twice is the same as doing it once; each operation removes exactly the component retained by the other.
+\end{itemize}
+\sourcecite{slides}{pp. 75--85}
+\sourcecite{caption1}{lines 1198--1400}
+\sourcecite{caption2}{lines 1220--1472}
+
+\subsection{Frisch--Waugh--Lovell: partialling out controls}
+\begin{itemize}
+\item \textbf{Setup and algorithm.} Consider $y=X\beta_1+Z\beta_2+\varepsilon$, with $X$ the regressors of interest, $Z$ the controls and $W=[X\ Z]$ full column rank. Use the same observations throughout. Since $M_Z Z=0$,
+\[
+ M_Zy=M_ZX\beta_1+M_Z\varepsilon,\qquad M_Z=I_N-Z(Z'Z)^{-1}Z'.
+\]
+  \begin{enumerate}
+  \item Regress $y$ on $Z$; save $M_Zy$.
+  \item Regress every column of $X$ on $Z$; save $\widetilde X=M_ZX$.
+  \item Regress $M_Zy$ on $\widetilde X$ with no additional intercept. The resulting coefficients equal the $X$-block of the full OLS fit.
+  \end{enumerate}
+The transformed model alone does not establish equality of the estimators. First compute the residualised estimator using $M_Z'=M_Z=M_Z^2$:
+\[
+\begin{aligned}
+\hat\beta_1^{\rm partial}&=(\widetilde X'\widetilde X)^{-1}\widetilde X'M_Zy\\
+&=(X'M_Z'M_ZX)^{-1}X'M_Z'M_Zy\\
+&=(X'M_ZX)^{-1}X'M_Zy.
+\end{aligned}
+\]
+Here $\widetilde X$ has full column rank: if $\widetilde Xv=0$, then $Xv$ lies in the span of $Z$, so full column rank of $W$ forces $v=0$.
+\item \textbf{Proof by orthogonal regressors.} Let $\hat\alpha=(Z'Z)^{-1}Z'X$, so $P_ZX=Z\hat\alpha$. Rewrite
+\[
+ y=(M_Z+P_Z)X\beta_1+Z\beta_2+\varepsilon
+   =\widetilde X\beta_1+Z(\hat\alpha\beta_1+\beta_2)+\varepsilon.
+\]
+This is a change of regressors that leaves the coefficient of interest unchanged. Since $Z'\widetilde X=0$, its normal equation is $\widetilde X'\widetilde X\hat\beta_1=\widetilde X'y$ whether or not $Z$ appears on the right. Also $\widetilde X'y=\widetilde X'M_Zy$. This proves the equality and shows that residualising $y$ is not required for the coefficients if $X$ has been residualised. It \emph{is} required to recover the full regression residuals by the residual regression alone: $y-\widetilde X\hat\beta_1$ retains $P_Zy$. Do not blindly use the reduced regression's default degrees-of-freedom or standard-error output for inference from the full model.
+\item \textbf{Alternative proof: partitioned normal equations.} Write $\gamma=(\beta_1',\beta_2')'$. Rather than extracting a block of $(W'W)^{-1}W'y$ directly, solve the $Z$-equation for $\hat\beta_2=(Z'Z)^{-1} Z'(y-X\hat\beta_1)$ and substitute into the $X$-equation. This gives $X'M_ZX\hat\beta_1=X'M_Zy$ and the same result.
+\item \emph{In words:} the multiple-regression slope comes from the variation in the regressors of interest left over after removing their linear relation to the controls. Because that remaining variation is orthogonal to the controls, the fitted part of $y$ attributable to those controls cannot change the slope. This algebra does not decide whether the controls are causally appropriate.
+\end{itemize}
+\sourcecite{slides}{pp. 86--108}
+\sourcecite{caption1}{lines 1402--1690}
+\sourcecite{caption2}{lines 1474--1828}
+
+\subsection{Demeaning as FWL with an intercept}
+\begin{itemize}
+\item Set $Z=\mathbf 1_N$, with no constant duplicated in $X$. Since $Z'Z=N$, $M_Z=I_N-\mathbf 1_N\mathbf 1_N'/N$: diagonal entries are $1-1/N$, off-diagonals are $-1/N$. For any vector $a$, $M_Za=a-\bar a\,\mathbf 1_N$, where $\bar a=\sum_{i=1}^Na_i/N$. It acts columnwise on $X$.
+\item Thus regressing demeaned $y$ on demeaned $X$ without a constant gives the same slopes as regressing the original $y$ on $X$ with an intercept. Recover the intercept as $\bar y-\bar x\hat\beta_1$, where $\bar x$ is the row vector of regressor means. With one regressor this gives the Lecture 1 slope
+\[\hat\beta_1=\frac{\sum_{i=1}^N(x_i-\bar x)(y_i-\bar y)}{\sum_{i=1}^N(x_i-\bar x)^2}.\]
+\item \emph{In words:} the fitted values from regressing a variable on ones are just its mean repeated $N$ times; the residuals are the deviations from that mean. Demeaning removes the constant without changing the slopes.
+\end{itemize}
+\sourcecite{slides}{pp. 109--114}
+\sourcecite{caption1}{lines 1692--1824}
+\sourcecite{caption2}{lines 1830--2018}
+
+\end{document}

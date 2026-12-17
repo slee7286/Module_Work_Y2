@@ -1,0 +1,374 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{upquote}
+\usepackage[british]{babel}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Econometrics 1}
+\fancyhead[R]{\small Study notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\footnotesize\textcolor{gray}{[#1, #2]}}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{gray}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+
+\usepackage{needspace,fancyvrb,multicol}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\fvset{fontsize=\small}
+\hypersetup{hypertexnames=false}
+
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\LARGE\bfseries Econometrics 1: Week 2\par}
+  \vspace{0.6cm}
+  {\large Econometrics 1\par}
+  \vspace{0.3cm}
+  {\large Autumn term 2026\par}
+  \vfill
+  {\small Source and review edition\par}
+\end{titlepage}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\section{Lecture 2: Ordinary Least Squares I (13 October 2026)}
+% Body only; the parent supplies the dated lecture heading and contents.
+\subsection{Flexible prediction with multiple regressors}
+\begin{itemize}
+\item \textbf{Lahore microenterprises.} Continue the baseline prediction exercise from Lecture 1 (about 650 firms; Bari et al., 2024). Let $x_i$ and $y_i$ be demeaned log fixed business assets and demeaned log monthly business revenue. We want a more flexible asset--revenue relationship and, next, to use information on the firm's sector.
+\item \textbf{Multiple regression} allows more than one regressor. The regressors need not be different underlying variables: $x_i$, $x_i^2$ and $x_i^3$ can each be a column. For polynomial degree $p$,
+\[
+\begin{aligned}
+ y_i&=\beta_0+\sum_{j=1}^{p}\beta_j x_i^j+\varepsilon_i,\\
+ (\hat\beta_0,\ldots,\hat\beta_p)&=
+ \operatorname*{arg\,min}_{(\beta_0,\ldots,\beta_p)\in\mathbb R^{p+1}}
+ \sum_{i=1}^{N}\left(y_i-\beta_0-\sum_{j=1}^{p}\beta_j x_i^j\right)^2.
+\end{aligned}
+\]
+  \begin{itemize}
+  \item The \textbf{quadratic} uses $p=2$; the \textbf{cubic} uses $p=3$. Both are linear in the coefficients, and additive in the constructed regressors, but nonlinear as functions of the original $x_i$. Demeaning $x_i$ does not in general centre $x_i^2$, so retain the intercept.
+  \end{itemize}
+\end{itemize}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.53\linewidth]{lecture-figures/polynomial.pdf}\hfill
+\includegraphics[width=.44\linewidth]{lecture-figures/kernel.pdf}
+\caption{Lahore asset--revenue fits: polynomial comparison (left) and local kernel fit (right).}
+\end{figure}
+\begin{itemize}
+\item \textbf{Comparing fits.} The Lecture 1 line has a constant slope. The quadratic allows the relationship to steepen for higher-capital firms ($H_0:\beta_2=0$, $p<0.0001$). But its turning point can suggest a negative relationship at the low end that is hard to defend. The cubic is flatter over much of the low-capital range, though tails can still be sensitive to sparse observations. Extra powers cannot raise in-sample squared error; they need not improve prediction on new observations. Statistical evidence for curvature does not justify extrapolating the curve.
+\item \textbf{Kernel regression (extension).} Estimate the mean of $y_i$ locally as a moving, usually distance-weighted, average across nearby values of $x_i$. This relaxes the global polynomial shape but needs observations near the prediction point; a polynomial can connect regions with few observations or extrapolate mechanically, whereas a local fit has little basis to do so.
+\end{itemize}
+\sourcecite{slides}{pp. 5--25}
+\sourcecite{caption1}{lines 87--474}
+\sourcecite{caption2}{lines 87--480}
+
+\subsection{Dummy variables and interactions}
+\begin{itemize}
+\item \textbf{Dummy (indicator or binary variable).} Set $D_i=1$ for a transportation business, $D_i=0$ otherwise. For $y_i=\beta_0+\beta_1D_i+\varepsilon_i$, let $\bar y_d$ be the sample mean for $D_i=d$. Fitting separate group levels minimises within-group squared errors, so $\hat\beta_0=\bar y_0$ and $\hat\beta_1=\bar y_1-\bar y_0$. The fitted line through the two group means is only evaluated at 0 and 1; its slope is a discrete difference, not a marginal response to a continuously varying regressor.
+  \begin{itemize}
+  \item In the Lahore data ($N=650$), the non-transport intercept is $-0.0360$ (SE $0.0314$); the transport shift is $0.312$ (SE $0.0924$). Hence the fitted transport mean from that regression is about $0.276$. This is a difference in log revenues, not a causal effect of switching sectors. Regression also supplies uncertainty measures for the difference.
+  \end{itemize}
+\end{itemize}
+\sourceinfo{Slide p. 34 displays group means $-0.036$ and $0.278$; slide p. 35 gives a shift of $0.312$. The former imply $0.314$, not $0.312$. One delivery describes a rounding discrepancy; the printed precisions cannot explain the full difference by rounding alone. The group-mean identity is exact when fitted to the same unweighted sample with an intercept.}
+\sourcecite{slides}{pp. 28--38}
+\sourcecite{caption1}{lines 482--698}
+\sourcecite{caption2}{lines 490--726}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.48\linewidth]{lecture-figures/interacted.pdf}\hfill
+\includegraphics[width=.48\linewidth]{lecture-figures/parallel.pdf}
+\caption{Sector-specific intercepts and slopes (left) versus sector-specific intercepts and a common slope (right).}
+\end{figure}
+\begin{itemize}
+\item \textbf{Interaction.} A product of two regressors is another regressor. The following single regression behaves like an if-statement:
+\[
+\begin{aligned}
+ y_i&=\alpha_0+\beta_0D_i+\alpha_1 x_i+\beta_1D_ix_i+\varepsilon_i\\
+ &=\begin{cases}
+ \alpha_0+\alpha_1 x_i+\varepsilon_i,&D_i=0,\\
+ (\alpha_0+\beta_0)+(\alpha_1+\beta_1)x_i+\varepsilon_i,&D_i=1.
+ \end{cases}
+\end{aligned}
+\]
+  \begin{itemize}
+  \item $\beta_0$ is the sector gap at $x_i=0$ (the centring point); $\beta_1$ is the slope difference; the gap at a given $x$ is $\beta_0+\beta_1x$. Fully interacting the intercept and slope gives the same fitted lines as two separately identified group regressions.
+  \item Drop $D_ix_i$ to impose equal slopes (parallel lines); the common slope is about $0.2$ and the intercept shift about $0.3$ log points here. Equal slopes are a modelling restriction, testable as $H_0:\beta_1=0$ in the unrestricted fit. Dropping $D_i$ instead imposes equal intercepts at $x=0$, not parallel lines. Always substitute $D_i=0$ and $D_i=1$ before interpreting.
+  \end{itemize}
+\item \textbf{Dummy-variable trap.} If $N_i=1-D_i$, the constant, $D_i$ and $N_i$ are linearly dependent. The data identify only two group means, not three coefficients. Keep the intercept and one dummy (the omitted group is the reference), or omit the intercept and retain both dummies (coefficients are group means). With $G$ exhaustive, mutually exclusive groups, use $G-1$ indicators if there is an intercept. Software may silently handle the redundancy by omitting a coefficient; check the specification yourself.
+\item \textbf{Unified OLS form.} Write $y_i=\sum_{k=1}^{K}\beta_k X_{ik}+\varepsilon_i$, taking one column to be all ones if an intercept is wanted. OLS chooses all coefficients to minimise the sum of squared residuals. The columns can contain raw variables, indicators, powers or interactions; the same least-squares machinery applies.
+\end{itemize}
+\sourcecite{slides}{pp. 39--58}
+\sourcecite{caption1}{lines 700--1024}
+\sourcecite{caption2}{lines 728--1112}
+
+\subsection{Prediction, causation and confounding}
+\begin{itemize}
+\item \textbf{A prediction is not an intervention.} Revenue predicted for firms already holding more capital need not equal revenue caused by giving a firm more capital. Management quality (marketing, inventory, records and planning) may raise both assets and revenues. The observed associations alone do not settle the directions of these links.
+\item \textbf{Directed acyclic graph (DAG).} A graph has nodes and edges; a directed graph gives each edge an arrow, and an acyclic directed graph has no directed path back to its starting node. In a causal DAG arrows represent hypothesised direct causal links. Ask which paths connect the regressor to the outcome and which of them an adjustment would open or block.
+\end{itemize}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.47\linewidth]{lecture-figures/management-assets.pdf}\hfill
+\includegraphics[width=.47\linewidth]{lecture-figures/management-revenue.pdf}
+\caption{Lahore management scores plotted against log assets and log revenue.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.5\linewidth]{lecture-figures/confounder.pdf}
+\caption{Management as a common cause of capital and revenue.}
+\end{figure}
+\begin{itemize}
+\item \textbf{Confounder.} If $Z$ (management) causes both $X$ (capital) and $Y$ (revenue), the path $X\leftarrow Z\to Y$ creates a noncausal association alongside $X\to Y$. Control for $Z$ to block that path, assuming the graph describes the relevant confounding. In this causal usage, omitting the common cause leads to \textbf{omitted variable bias}; the algebraic omitted-variable formula depends on the omitted regressor's coefficient and its association with the included regressor.
+\item \textbf{Derivation.} For centred $x_i,y_i,z_i$, take $x_i=\alpha_1 z_i+\mu_i$ and $y_i=\beta_1x_i+\beta_2z_i+\varepsilon_i$. The short-regression slope is
+\[
+\hat\beta_1^{\rm short}=\frac{\sum_{i=1}^N x_i y_i}{\sum_{i=1}^N x_i^2}
+=\beta_1+\beta_2\frac{\sum_{i=1}^N x_i z_i}{\sum_{i=1}^N x_i^2}
++\frac{\sum_{i=1}^N x_i\varepsilon_i}{\sum_{i=1}^N x_i^2}.
+\]
+With a law of large numbers for the sample moments, finite second moments, $\operatorname{Var}(X)>0$, and $\operatorname{Cov}(X,\varepsilon)=0$,
+\[
+\operatorname{plim}_{N\to\infty}\hat\beta_1^{\rm short}
+=\beta_1+\beta_2\frac{\operatorname{Cov}(X,Z)}{\operatorname{Var}(X)}.
+\]
+If also $\operatorname{Cov}(Z,\mu)=0$, then $\operatorname{Cov}(X,Z)=\alpha_1\operatorname{Var}(Z)$. The extra term vanishes if $\beta_2=0$ or $\operatorname{Cov}(X,Z)=0$. Its sign is the product of their signs. \emph{In words:} the short regression attributes part of management's contribution to capital when firms' capital and management move together.
+\end{itemize}
+\sourceinfo{Slide p. 78 reverses the direction in the phrase about the causal impact; the model and DAG concern the effect of capital on revenue. The slide's probability-limit step needs the error orthogonality and sample-moment conditions stated here. One delivery briefly says mediator when recommending the controlled regression; the classification on slides pp. 92 and 97 and the surrounding explanation distinguish the mediator from the confounder.}
+\sourcecite{slides}{pp. 61--84, 98}
+\sourcecite{caption1}{lines 1050--1346, 1470--1496}
+\sourcecite{caption2}{lines 1220--1528, 1664--1692}
+
+\subsection{Choosing controls for a total causal effect}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.38\linewidth]{lecture-figures/common-effect.pdf}\quad
+\includegraphics[width=.38\linewidth]{lecture-figures/mediator.pdf}\\[3pt]
+\includegraphics[width=.38\linewidth]{lecture-figures/collider.pdf}\quad
+\includegraphics[width=.38\linewidth]{lecture-figures/downstream.pdf}
+\caption{Alternative causal structures: common outcome and mediator (top); collider and downstream control (bottom).}
+\end{figure}
+\begin{itemize}
+\item \textbf{Revenue as common effect:} $X\to Y\leftarrow Z$. Management causes revenue without causing or being caused by capital. It is not needed for identification in this graph. A relevant, pre-treatment outcome predictor may improve precision if included.
+\item \textbf{Management as mediator:} $X\to Z\to Y$. Do not adjust away a mechanism when estimating the total effect. For example, controlling for university attendance when estimating the total effect of school effort on jobs removes the route through university. A direct-effect question is a different estimand and requires its own assumptions.
+\item \textbf{Management as collider:} $X\to Z\leftarrow Y$. Conditioning on a common effect can induce an association between its causes even when they are unrelated. A selection analogy: among elite footballers picked for exceptional attacking or defending, weaker attacking may be offset by stronger defending; that conditional association need not hold in the wider population.
+\item \textbf{Management downstream of revenue:} $X\to Y\to Z$. Controlling for a consequence of the outcome compares firms at fixed values of something the outcome itself changes. It does not block a pre-existing confounding path and can distort the total effect. Mediators, colliders and downstream outcomes are \textbf{bad controls} for the corresponding total-effect questions above.
+\item \textbf{Empirical sensitivity, not identification.} In the Lahore regression the log-assets slope is $0.217$ (SE $0.0199$) without the management score and $0.208$ (SE $0.0201$) with it; the management slope is $0.0783$ (SE $0.0276$). Both use 650 observations; $R^2$ rises from $0.16$ to $0.17$. Similar slopes do not tell us whether management is a good control or rule out other confounders.
+\end{itemize}
+\sourcecite{slides}{pp. 85--98}
+\sourcecite{caption1}{lines 1348--1496}
+\sourcecite{caption2}{lines 1529--1692}
+
+\subsection{Application: physician--newborn racial concordance}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.48\linewidth]{lecture-figures/assignment.pdf}\hfill
+\includegraphics[width=.48\linewidth]{lecture-figures/weight-mortality.pdf}
+\caption{Physician assignment and newborn mortality by birth-weight category.}
+\end{figure}
+\begin{itemize}
+\item \textbf{Original association.} Greenwood et al. (2020) use Florida hospital data (1992 to 2015 Q3). For patient $i$ and physician $j$, let $y_{ij}$ indicate newborn mortality, $R_i$ indicate a Black newborn and $R_j$ indicate a Black physician. The specification is
+\[
+ y_{ij}=\beta_1R_i+\beta_2R_j+\beta_3R_iR_j+\sum_{k=1}^K\gamma_k x_{k,ij}+\varepsilon_{ij},
+\]
+where the controls include insurance, comorbidities, hospital and physician effects. The interaction is a difference in physician-race gaps between Black and White newborns, conditional on the controls in the model. A negative estimate does not by itself establish that assignment to a Black physician causes lower mortality for Black infants.
+\item \textbf{Potential omitted variable.} Borjas and VerBruggen (2024) add an indicator for very low birth weight (below 1,500 g). It precedes post-birth treatment, strongly predicts mortality, and is related to physician assignment: very low-birth-weight Black newborns in these data were less likely to have Black physicians. Case mix can therefore account for part of the original interaction. The precise reason for differential assignment is not established here.
+  \begin{itemize}
+  \item On the lecture's mortality-times-100 scale the interaction moves from $-0.136$ to $-0.033$ with the additional control; sample size stays at $1{,}863{,}837$, and $R^2$ rises from $0.164$ to $0.209$. Mean Black newborn mortality on that scale is $0.8$. The result is highly sensitive to a single substantively important control despite a large sample and many existing controls.
+  \end{itemize}
+\end{itemize}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.56\linewidth]{lecture-figures/joyce.pdf}
+\caption{US very-low-birth-weight prevalence and infant mortality (Joyce, 2024).}
+\end{figure}
+\begin{itemize}
+\item \textbf{Underlying health inequality remains.} Joyce's US series illustrates persistent gaps: approximately $3\%$ vs $1\%$ very low birth weight for Black and White babies, respectively, and more than double the infant mortality rate for Black babies at the later comparison. Sensitivity of one proposed causal explanation does not resolve those gaps. Neither a long control list nor high precision protects against an omitted common cause; an experiment changes how exposure is assigned in the first place.
+\end{itemize}
+\sourceinfo{Slide p. 105 prints SEs $0.0052$ and $0.0039$ next to estimates $-0.136$ and $-0.033$ but no significance marker on the second estimate. Taken literally on the same scale those numbers imply large absolute ratios in both columns. The notes therefore report attenuation, not a significance conclusion from this inconsistent table. Slides pp. 106--107 and both deliveries discuss the original authors acknowledging the confounding concern.}
+\sourcecite{slides}{pp. 99--108}
+\sourcecite{caption1}{lines 1498--1748}
+\sourcecite{caption2}{lines 1700--1934}
+
+\clearpage
+\section{Class 2: Ordinary Least Squares I (15 October 2026, handout date)}
+\sourceinfo{The handout gives the date in the heading. The staged class folder is labelled 2026-10-23. Actual meeting date not independently confirmed.}
+% Class 2: Ordinary Least Squares I. Native reconstruction.
+\Needspace{9\baselineskip}
+\subsection{Algebraic Exercise 2.1: Exploring alternative specifications.}
+\textbf{Question.} Which of the following models can be estimated -- either directly, or with algebraic transformation -- using Ordinary Least Squares?
+\begin{align}
+y_i&=\beta_0+\varepsilon_i \tag{2.1}\\
+y_i&=\beta_0+\beta_1\cdot x_i+\beta_1\cdot z_i+\varepsilon_i \tag{2.2}\\
+y_i&=\beta_0+\beta_1\cdot x_i+\beta_1^2\cdot z_i+\varepsilon_i \tag{2.3}\\
+y_i&=\beta_0+\beta_1\cdot x_i+\beta_2\cdot z_i+\varepsilon_i \tag{2.4}\\
+y_i&=\beta_0+\beta_1\cdot x_i+\beta_2\cdot x_i^2+\varepsilon_i \tag{2.5}\\
+y_i&=\gamma_i\cdot x_i^\alpha\cdot z_i^\beta \tag{2.6}\\
+y_i&=\begin{cases}\beta_0+\beta_1\cdot x_i+\varepsilon_i &\text{if }z_i=0\\\gamma_0+\gamma_1\cdot x_i+\varepsilon_i &\text{if }z_i=1\end{cases} \tag{2.7}
+\end{align}
+\sourcecite{questions}{p. 5}
+
+\textbf{Supplied class solution.} OLS requires linearity in the parameters: $y_i=\sum_k\beta_k X_{ki}+\varepsilon_i$. Regressors may be nonlinear functions of the data.
+\begin{itemize}
+\item[(2.1)] Yes: regress on the constant alone; $\hat\beta_0=\bar y$.
+\item[(2.2)] Yes: set $w_i=x_i+z_i$, then regress $y_i=\beta_0+\beta_1w_i+\varepsilon_i$ on the constant and $w_i$.
+\item[(2.3)] No: $\beta_1^2$ makes the model nonlinear in $\beta_1$. Estimating two unrestricted slopes by OLS would not impose the squared-coefficient restriction.
+\item[(2.4)] Yes: regress on the constant, $x_i$ and $z_i$.
+\item[(2.5)] Yes: the quadratic term is nonlinear in $x_i$, not in $\beta_2$. Use $1,x_i,x_i^2$ as regressors.
+\item[(2.6)] Yes for $y_i,x_i,z_i>0$: $\ln y_i=\ln\gamma_i+\alpha\ln x_i+\beta\ln z_i$. Write $\gamma_i=\exp(\delta+\varepsilon_i)$, so $\ln y_i=\delta+\alpha\ln x_i+\beta\ln z_i+\varepsilon_i$.
+\item[(2.7)] Yes: use a dummy and an interaction:
+\[
+\begin{aligned}
+y_i&=[\beta_0+(\gamma_0-\beta_0)z_i]+[\beta_1+(\gamma_1-\beta_1)z_i]x_i+\varepsilon_i\\
+&=\beta_0+(\gamma_0-\beta_0)z_i+\beta_1x_i+(\gamma_1-\beta_1)z_ix_i+\varepsilon_i.
+\end{aligned}
+\]
+The $z_i=0$ intercept and slope are $\beta_0,\beta_1$; at $z_i=1$ they are $\gamma_0,\gamma_1$. The coefficients on $z_i$ and $z_ix_i$ measure the respective differences.
+\end{itemize}
+\sourcecite{solutions}{pp. 1--2}
+
+\Needspace{10\baselineskip}
+\subsection{Algebraic Exercise 2.2: Dummy variables.}
+\textbf{Question.} Suppose that a researcher has a sample from an opinion poll for an upcoming election. Suppose that everyone in the sample intends to vote either for Mickey Mouse or Donald Duck. Suppose that the researcher records this using the dummy variable $y_i$, such that $y_i=1$ if the voter intends to vote for Mickey and $y_i=0$ if the voter intends to vote for Donald.
+
+The researcher also has a dummy variable showing, for each respondent, whether the respondent has completed an undergraduate degree ($x_i=1$) or not ($x_i=0$). She defines a dummy variable $z_i\equiv 1-x_i$.
+
+Now suppose that the researcher runs the following regression:
+\begin{equation}y_i=\beta_1\cdot x_i+\beta_2\cdot z_i+\varepsilon_i\tag{2.8}\end{equation}
+Show algebraically that $\hat\beta_1$ will be the proportion of the degree-educated respondents who plan to vote for Mickey Mouse. (Hint: You may wish to use your result from Algebraic Exercise 1.1.)
+
+Now suppose instead that the researcher tries to run the following regressions:
+\begin{align}
+y_i&=\beta_0+\beta_1\cdot x_i+\beta_2\cdot z_i+\varepsilon_i;\tag{2.9}\\
+y_i&=\beta_0+\beta_1\cdot x_i+\varepsilon_i;\tag{2.10}\\
+y_i&=\beta_0+\beta_2\cdot z_i+\varepsilon_i.\tag{2.11}
+\end{align}
+Which of these regressions -- if any -- will run successfully in standard software (e.g. R)? For those that will run, explain how the coefficients should be interpreted.
+\sourcecite{questions}{pp. 5--6}
+
+\textbf{Supplied class solution.}
+\begin{itemize}
+\item In (2.8) each group has its own constant, so
+\[
+S(\hat\beta_1,\hat\beta_2)=\sum_{i:x_i=1}(y_i-\hat\beta_1)^2+\sum_{i:x_i=0}(y_i-\hat\beta_2)^2.
+\]
+With $N_1$ graduates, the first-order condition is
+\[
+\frac{\partial S}{\partial\hat\beta_1}=-2\sum_{i:x_i=1}(y_i-\hat\beta_1)=0
+\quad\Longrightarrow\quad \hat\beta_1=\frac{1}{N_1}\sum_{i:x_i=1}y_i\equiv p_1.
+\]
+The sum counts Mickey voters among graduates. Similarly $\hat\beta_2\equiv p_0$ is the share among non-graduates (assuming both groups are present).
+\item (2.9) cannot identify every coefficient: $x_i+z_i=1$ gives perfect collinearity, the dummy variable trap. R can return the fit but drops the redundant $z_i$ coefficient and reports \texttt{NA} in this ordering.
+\item (2.10) runs. Substituting $z_i=1-x_i$ in (2.8) gives $y_i=\beta_2+(\beta_1-\beta_2)x_i+\varepsilon_i$. The new intercept is $p_0$; the new slope is $p_1-p_0$.
+\item (2.11) runs. Substituting $x_i=1-z_i$ gives $y_i=\beta_1+(\beta_2-\beta_1)z_i+\varepsilon_i$. The new intercept is $p_1$; the new slope is $p_0-p_1$.
+\end{itemize}
+\sourcecite{solutions}{pp. 2--3}
+
+\Needspace{20\baselineskip}
+\subsection{Coding Exercise 2.1: 2D scatterplot with dummy variable.}
+\textbf{Question.} Working again with the dataset \texttt{PakistanMicrofinance.RData} -- and including in your analysis the dummy variable \texttt{BaselineTransportSector} -- use \texttt{ggplot2} to produce a similar figure to this figure from Lecture 2:
+\par\nopagebreak\noindent\makebox[\linewidth][c]{\includegraphics[width=.74\linewidth,height=.24\textheight,keepaspectratio]{tutorial-figures/question-transport.pdf}}\par
+\sourcecite{questions}{p. 6}
+
+\Needspace{7\baselineskip}
+\textbf{Supplied class solution.}\par\nopagebreak
+\VerbatimInput[firstline=24,lastline=25,fontsize=\footnotesize]{class02_code.R}
+The restricted model is $y_i=\alpha_0+\beta_0D_i+\alpha_1x_i+\varepsilon_i$, with transport indicator $D_i$ and no interaction. The red ($D_i=0$) and blue ($D_i=1$) lines have intercepts $\alpha_0$ and $\alpha_0+\beta_0$ and share slope $\alpha_1$.
+\VerbatimInput[firstline=36,lastline=40,fontsize=\footnotesize]{class02_code.R}
+$\hat\alpha_1=0.212$ (SE $0.020$) and $\hat\beta_0=0.212$ (SE $0.086$): at the same assets, fitted log revenue is $0.212$ higher for transportation. Use \texttt{geom\_abline} with coefficients from \texttt{coef(model\_dummy)}.
+\VerbatimInput[firstline=44,lastline=70,fontsize=\footnotesize]{class02_code.R}
+\noindent\makebox[\linewidth][c]{\includegraphics[width=.74\linewidth,height=.28\textheight,keepaspectratio]{tutorial-figures/solution-transport.pdf}}\par
+\sourcecite{solutions}{pp. 4--5}\par
+\sourcecite{code}{lines 24--25, 36--40, 44--70}
+
+\Needspace{10\baselineskip}
+\subsection{Coding Exercise 2.2: 3D scatterplot and surface.}
+{\raggedright \textbf{Question.} Working again with the same dataset, use the package \texttt{plot3D} to produce a figure where (i) the x-axis is ‘\texttt{LogBusinessAssets\_\allowbreak MeanZero}’, (ii) the y-axis is ‘\texttt{BaselineManagementQuality}’ and (iii) the z-axis is ‘\texttt{LogBusinessRevenue\_\allowbreak MeanZero}’. Regress ‘\texttt{LogBusinessRevenue\_\allowbreak MeanZero}’ on the other two variables, and show how the predicted values from the regression can be visualised as a plane in the 3D space.\par}
+\sourcecite{questions}{p. 7}
+
+\textbf{Supplied class solution.} With assets $x_i$ and management quality $m_i$, fit $y_i=\beta_0+\beta_1x_i+\beta_2m_i+\varepsilon_i$.
+\VerbatimInput[firstline=81,lastline=84,fontsize=\footnotesize]{class02_code.R}
+$\hat\beta_1=0.208$ (SE $0.020$) and $\hat\beta_2=0.078$ (SE $0.028$). In place of the Class 1 line $\hat y_i=\hat\beta x_i$, $\hat y_i=\hat\beta_0+\hat\beta_1x_i+\hat\beta_2m_i$ is a plane with these slopes in the two directions. Predict on a grid, draw the scatter and add the surface:
+\VerbatimInput[firstline=88,lastline=99,fontsize=\footnotesize]{class02_code.R}
+\VerbatimInput[firstline=103,lastline=117,fontsize=\footnotesize]{class02_code.R}
+\noindent\makebox[\linewidth][c]{\includegraphics[width=.65\linewidth,height=.29\textheight,keepaspectratio]{tutorial-figures/solution-plane.pdf}}\par
+OLS minimises the sum of squared \emph{vertical} distances from the points to the plane.
+\sourcecite{solutions}{pp. 5--7}\par
+\sourcecite{code}{lines 81--84, 88--99, 103--117}
+
+\Needspace{11\baselineskip}
+\subsection{Discussion Exercise 2.1: Endogeneity.}
+\textbf{Question.} Consider again the model discussed in Lecture 1 (equation 1.2 above). Suppose that a researcher uses this equation to regress log revenues ($y_i$) on log capital ($x_i$), as discussed in Lecture 1. Explain why the researcher should not give a causal interpretation to the estimate $\hat\beta_1$. In doing so, give some examples of omitted variable bias in this context; for each example, draw a Directed Acyclic Graphc (‘DAG’), and discuss. (In the lecture, we discussed ‘management quality’ as a possible omitted variable; can you think of others?)
+\sourcecite{questions}{p. 7}
+
+\textbf{Supplied class solution.} A causal interpretation requires credible exogeneity: the least-squares condition $E(\varepsilon_i\mid x_i)=0$ fails if an omitted cause of revenue also drives capital. In the setup $x_i=\alpha_1z_i+\mu_i$, $y_i=\beta_1x_i+\beta_2z_i+\varepsilon_i$, assuming the remaining error is orthogonal to $x_i$, the regression on $x_i$ alone gives
+\[
+\operatorname{plim}\hat\beta_1=\beta_1+\underbrace{\beta_2\frac{\operatorname{Cov}(x,z)}{\operatorname{Var}(x)}}_{\text{omitted-variable bias}}.
+\]
+The bias is zero when either factor in its numerator is zero; its sign is the product of their signs.
+\[
+\begin{array}{lll}
+\text{Management quality}&\xrightarrow{+}\text{Capital}&\xrightarrow{\beta_1}\text{Revenue}\\[-.2em]
+\text{Management quality}&\multicolumn{2}{l}{\xrightarrow{\hspace{3em}+\hspace{3em}}\text{Revenue}}\\[.4em]
+\text{Worker skill}&\xrightarrow{+}\text{Capital}&\xrightarrow{\beta_1}\text{Revenue}\\[-.2em]
+\text{Worker skill}&\multicolumn{2}{l}{\xrightarrow{\hspace{3em}+\hspace{3em}}\text{Revenue}}\\[.4em]
+\text{Local demand}&\xrightarrow{+}\text{Capital}&\xrightarrow{\beta_1}\text{Revenue}\\[-.2em]
+\text{Local demand}&\multicolumn{2}{l}{\xrightarrow{\hspace{3em}+\hspace{3em}}\text{Revenue}}
+\end{array}
+\]
+\begin{itemize}
+\item Better managers accumulate more capital and earn more revenue: upward bias.
+\item Skilled workers raise productivity and may induce purchases of more or better equipment: upward bias.
+\item A busy location raises sales and creates a reason to invest: upward bias.
+\end{itemize}
+Management quality is observed and can be included as in Coding Exercise 2.2, but worker skill and local demand are not; controlling for management alone does not identify a causal capital effect.
+\sourcecite{solutions}{pp. 8--9}
+
+\Needspace{11\baselineskip}
+\subsection{Discussion Exercise 2.2: Controls.}
+\textbf{Question.} Suppose that a researcher is interested in studying the gender pay gap. To do this, the researcher obtains a sample of employed people in the United Kingdom. The researcher regresses the log of earnings ($y_i$) on education ($x_i$), a dummy for gender ($z_i$), and an interaction ($x_i\cdot z_i$). The researcher also includes a dummy variable for occupation type -- specifically, for whether the job is ‘white collar’ ($d_i=1$) or ‘blue collar’ ($d_i=0$). Should $d_i$ be viewed as a ‘bad control’, or not? Use a DAG to explain.
+\sourcecite{questions}{p. 7}
+
+\textbf{Supplied class solution.} In $y_i=\beta_0+\beta_1x_i+\beta_2z_i+\beta_3x_iz_i+\beta_4d_i+\varepsilon_i$, the conditional gap comparing $z_i=1$ with $z_i=0$ is $\beta_2+\beta_3x_i$, so it can vary by education.
+\[
+\begin{array}{lll}
+\text{Gender }z&\longrightarrow\text{Occupation }d&\longrightarrow\text{Earnings }y\\
+\text{Education }x&\longrightarrow\text{Occupation }d&\\
+\text{Gender }z&\multicolumn{2}{l}{\xrightarrow{\hspace{2em}\text{direct}\hspace{2em}}\text{Earnings }y}
+\end{array}
+\]
+Occupation can mediate effects of gender (through hiring discrimination or social norms) and of education on pay. Conditioning on occupation blocks the path $z\to d\to y$; at fixed education the fitted gap compares workers of the same occupation type. If exclusion from white-collar jobs contributes to the gap, that component is lost. Occupation is therefore a bad control for the \emph{total} gap; omit it for that target. A causal direct-effect interpretation of the conditional contrast still requires identification assumptions, not merely including the mediator.
+\sourcecite{solutions}{pp. 9--10}
+
+\clearpage\subsection{Supplied R script}
+\noindent\verb|class02_code.R|, reproduced in full.
+\sourcecite{code}{lines 1--140}
+\VerbatimInput[fontsize=\footnotesize]{class02_code.R}
+
+\clearpage\section*{Source key and review notes}\addcontentsline{toc}{section}{Source key and review notes}\begin{description}
+\item[caption1] \path{MS Econometrics 1 ICBS-03-300 2026-10-13_Captions_English (United Kingdom).txt}
+\item[caption2] \path{MS Econometrics 1 ICBS-LG-LG101 2026-10-13_Captions_English (United Kingdom).txt}
+\item[code] \path{class02_code.R}
+\item[questions] \path{Econometrics 1 Tutorial Questions.pdf}
+\item[slides] \path{Econometrics 1 - Lecture 2.pdf}
+\item[solutions] \path{class02_solutions.pdf}
+\end{description}
+
+\end{document}

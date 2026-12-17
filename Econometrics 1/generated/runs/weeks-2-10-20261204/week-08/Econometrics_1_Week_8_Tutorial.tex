@@ -1,0 +1,154 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{upquote}
+\usepackage[british]{babel}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Econometrics 1}
+\fancyhead[R]{\small Study notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\footnotesize\textcolor{gray}{[#1, #2]}}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{gray}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+
+\usepackage{needspace,fancyvrb,multicol}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\fvset{fontsize=\small}
+\hypersetup{hypertexnames=false}
+
+\renewcommand{\sourceinfo}[1]{}\renewcommand{\sourcecite}[2]{}\renewcommand{\reviewflag}[1]{}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\LARGE\bfseries Econometrics 1: Week 8 --- Tutorial\par}
+  \vspace{0.6cm}
+  {\large Econometrics 1\par}
+  \vspace{0.3cm}
+  {\large Autumn term 2026\par}
+  \vfill
+  {\small Study edition\par}
+\end{titlepage}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\section{Class 8: Introduction to Maximum Likelihood (26 November 2026, handout date)}
+\sourceinfo{The handout gives the date in the heading. The staged class folder is labelled 2026-12-04. Actual meeting date not independently confirmed.}
+% Native transcription of the handout and worked answers from the supplied solution PDF.
+\Needspace{12\baselineskip}
+\subsection{Algebraic Exercise 8.1: Applying the Bernoulli model.}
+\noindent\textbf{Question.}
+Zali runs a stall at a street fair. She charges £1 to play a game. In the game, the player must toss Zali’s coin. If the coin is tails, the game ends and the player loses. If the coin is heads, the player is allowed to toss again. If the coin is tails, the game ends and the player loses. If the coin is heads, the player is allowed to toss a third time. If the coin is tails, the game ends and the player loses. If the player tosses a third head in a row, the game ends and the player wins; in this case, the player receives £8 (and does not receive the initial £1 back).
+
+Xavier and Yolanda watch 60 people play Zali’s game. They start to suspect that Zali’s coin is somehow weighted – with the probability of heads being less than 50\%. (We can assume throughout that the probability of heads is independent across different tosses of the coin.)
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\item Denote by $\theta$ the probability that the coin lands on heads. If $\theta=0.5$, what profit does Zali expect to make?
+\item Xavier says, “I have watched 60 people play Zali’s game. Only one of them won the game.” Using this information, what is the Maximum Likelihood estimate of $\theta$?
+\item Yolanda says, “I was paying more attention. You are correct, Xavier, that only one person won the game. But I also know what happened to the other 59 people: 40 of them lost on the first toss, 15 of them lost on the second toss, and four of them lost on the third toss.” Write the likelihood (in terms of $\theta$) of each of the four possible events (i.e. losing on the first toss, losing on the second toss, losing on the third toss, and winning the game).
+\item Write the log-likelihood for the sample, using Yolanda’s data.
+\item Differentiate the log-likelihood, and find an expression for the Maximum Likelihood estimate using Yolanda’s data. What is the Maximum Likelihood estimate of $\theta$?
+\item Should we prefer Yolanda’s estimate or Xavier’s? Why?
+\end{enumerate}
+\sourcecite{questions}{p. 25}
+\medskip\noindent\textbf{Supplied class solution.}
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\item \textbf{Expected profit.} Three independent heads have probability $\theta^3$. Zali keeps £1 for a loss and nets $1-8=-7$ pounds for a win. Her expected profit per game is
+\[\operatorname{E}(\text{profit})=(1-\theta^3)(+1)+\theta^3(1-8)=1-8\theta^3=0\quad\text{at }\theta=0.5.\]
+The game is fair with a fair coin.
+\item \textbf{Xavier’s estimate.} Write $\gamma=\theta^3$ for the game win probability. For 1 win and 59 losses,
+\[L(\gamma)=\gamma(1-\gamma)^{59},\qquad \ell(\gamma)=\ln\gamma+59\ln(1-\gamma).\]
+The first-order condition gives $1/\hat\gamma-59/(1-\hat\gamma)=0$, hence $1-\hat\gamma=59\hat\gamma$ and $\hat\gamma=1/60$. By invariance of Maximum Likelihood, $\hat\theta_X=(1/60)^{1/3}\approx0.255$. Equivalently,
+\[L(\theta)=\theta^3(1-\theta^3)^{59},\qquad \ell(\theta)=\ln(\theta^3)+59\ln(1-\theta^3).\]
+Its score at the maximum is $3/\hat\theta-59\cdot 3\hat\theta^2/(1-\hat\theta^3)=0$, giving $1-\hat\theta^3=59\hat\theta^3$ and the same estimate.
+\item \textbf{Likelihood of each event.} Multiply the independent toss probabilities:
+\begin{center}\begin{tabular}{lcl}
+\hline Event & Tosses & Likelihood\\\hline
+Lose on the first toss & T & $1-\theta$\\
+Lose on the second toss & HT & $\theta(1-\theta)$\\
+Lose on the third toss & HHT & $\theta^2(1-\theta)$\\
+Win the game & HHH & $\theta^3$\\\hline
+\end{tabular}\end{center}
+The four probabilities sum to one.
+\item \textbf{Log-likelihood.} With independent games, multiply the 60 players’ event probabilities:
+\[\begin{aligned}
+L(\theta)&=(1-\theta)^{40}[\theta(1-\theta)]^{15}
+[\theta^2(1-\theta)]^4\theta^3=\theta^{26}(1-\theta)^{59},\\
+\ell(\theta)&=26\ln\theta+59\ln(1-\theta).
+\end{aligned}\]
+\item \textbf{Maximum Likelihood estimate.} The first-order condition gives
+\[\frac{26}{\hat\theta}-\frac{59}{1-\hat\theta}=0
+\quad\Longrightarrow\quad 26(1-\hat\theta)=59\hat\theta
+\quad\Longrightarrow\quad \hat\theta_Y=\frac{26}{85}\approx0.306.\]
+The log-likelihood is strictly concave on $(0,1)$, so the interior solution maximises it. The 60 games use $40+15\cdot2+4\cdot3+1\cdot3=85$ tosses: $15+4\cdot2+1\cdot3=26$ heads and $40+15+4=59$ tails. The MLE is the observed share of heads.
+\Needspace{15\baselineskip}
+\item \textbf{Which estimate?}\par\nopagebreak
+\noindent\makebox[\linewidth][c]{\includegraphics[width=.83\linewidth,height=.24\textheight,keepaspectratio]{tutorial-figures/likelihood-comparison.pdf}}\par
+Prefer Yolanda’s estimate: both are MLEs, but Yolanda uses the full sequence of tosses rather than just win/loss. Xavier cannot distinguish a first-toss loss from a third-toss loss, although the latter contains two heads. Yolanda’s plotted log-likelihood is more curved near its maximum, indicating greater precision. Both estimates are well below 0.5, supporting the suspicion that the coin is weighted.
+\end{enumerate}
+\sourcecite{solutions}{pp. 1--3}
+
+\Needspace{12\baselineskip}
+\subsection{Algebraic Exercise 8.2: Example exam question: A Poisson model.}
+\noindent\textbf{Question.}
+Lauren is a data analyst at a call centre. The centre has 500 people answering calls from customers; Lauren indexes these staff by $i\in\{1,\ldots,N\}$ where $N=500$. If a customer is unhappy with a staff member’s performance, the customer is allowed to submit a formal complaint. Lauren observes the number of formal complaints that have been submitted against each staff member during the year 2024; for staff member $i$, she denotes this as $Y_i$. Of the 500 staff members, 250 are allowed to access Generative AI on their work computers when answering calls. Lauren writes the probability of a staff member having received $Y_i$ complaints as:
+\[\Pr(\text{staff member }i\text{ receives }Y_i\text{ complaints})=\frac{\lambda^{Y_i}\cdot\exp(-\lambda)}{Y_i!},\]
+where $Y_i!\equiv1\times2\times\ldots\times Y_i$, and $0!\equiv1$. Lauren defines $\hat\lambda$ as the estimate of $\lambda$.
+
+Lauren decides to estimate this model using Maximum Likelihood. She decides to estimate it separately for the 250 staff who are allowed to access Generative AI and for the 250 staff who are not.
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\item Write the likelihood for the distribution of complaints for a sample of 250 firms. [20\%]
+\item Write the log-likelihood, find the first-order condition and write an expression for the Maximum Likelihood estimate, $\hat\lambda$. [20\%]
+\item Interpret the parameter $\lambda$ in this model. [20\%]
+\end{enumerate}
+Lauren runs her model for the staff members who have access to Generative AI: she estimates $\hat\lambda=6.2$. She then runs the model for the staff members who do not have access; for this group, too, she also estimates $\hat\lambda=6.2$.
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\setcounter{enumi}{3}
+\item Interpret these estimates and advise Lauren: what has she learned about Generative AI and customer complaints? [20\%]
+\end{enumerate}
+% Last paragraph continues on handout p. 27.
+Lauren is discussing his results with the firm management. The CEO, Oliver, explains to Lauren that staff members who are allowed to use Generative AI often sit next to staff members who are not allowed to use Generative AI, and that it is not uncommon to see staff members using each other’s computers.
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\setcounter{enumi}{4}
+\item Does this new information have any implication for Lauren’s analysis? Explain. [20\%]
+\end{enumerate}
+\sourcecite{questions}{pp. 26--27}
+\medskip\noindent\textbf{Supplied class solution.}
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\item \textbf{Likelihood.} With independent complaint counts within a group of $N=250$ staff,
+\[L(\lambda;Y_1,\ldots,Y_N)=\prod_{i=1}^N\frac{\lambda^{Y_i}\exp(-\lambda)}{Y_i!}
+=\frac{\lambda^{\sum_{i=1}^N Y_i}\exp(-N\lambda)}{\prod_{i=1}^N Y_i!}.\]
+\item \textbf{Log-likelihood and estimate.} Taking logs gives
+\[\begin{aligned}
+\ell(\lambda;Y_1,\ldots,Y_N)&=\sum_{i=1}^N(Y_i\ln\lambda-\lambda-\ln(Y_i!))\\
+&=(\ln\lambda)\sum_{i=1}^N Y_i-N\lambda-\sum_{i=1}^N\ln(Y_i!).
+\end{aligned}\]
+The log-factorial term is constant in $\lambda$. If $\sum_iY_i>0$, the first-order condition is
+\[\left.\frac{\partial\ell}{\partial\lambda}\right|_{\lambda=\hat\lambda}
+=\sum_{i=1}^N\left(\frac{Y_i}{\hat\lambda}-1\right)=0
+\quad\Longrightarrow\quad \hat\lambda=\frac{1}{N}\sum_{i=1}^N Y_i
+=\frac{1}{250}\sum_{i=1}^{250}Y_i=\bar Y.\]
+The MLE is the sample average, as with the Bernoulli model. If all counts are zero, the likelihood is maximised at the boundary $\lambda=0$ when the degenerate Poisson is included.
+\item \textbf{Interpretation.} $\lambda=\operatorname{E}(Y_i)$ is the expected number of complaints per staff member in one year: the annual rate or intensity.
+\item \textbf{Generative AI.} Both access groups averaged 6.2 complaints per staff member in 2024. There is no difference in the fitted rates, but equal sample means alone do not establish zero causal effect. A causal comparison requires a credible assignment design, and an equivalence claim requires uncertainty and a specified margin.
+\item \textbf{Oliver’s information.} Using one another’s computers can expose staff without assigned access to Generative AI. Outcomes may therefore depend on colleagues’ access, violating the no-interference part of the Stable Unit Treatment Value Assumption (SUTVA, Class 4). The product likelihood also assumes independent counts, which workplace interactions can call into question. Equal estimated rates may reflect sharing rather than a lack of effect of AI use.
+\end{enumerate}
+\sourcecite{solutions}{pp. 4--5}
+\sourceinfo{The handout says “250 firms” and “his results”; its observational unit throughout is the staff member. The supplied answer to (iv) says access makes no meaningful difference; (v) qualifies that claim. The study interpretation limits (iv) to the observed difference before discussing causal assumptions.}
+
+\end{document}

@@ -1,0 +1,1785 @@
+[Auto-generated transcript. Edits may have been applied for clarity.]
+Morning. How's it going? Morning, morning. Morning. Morning. Have you guys come from another lecture?
+
+Is that the issue? No. Okay. Welcome, welcome, welcome.
+
+Thanks. Hi, guys. Name tags. Name tags. So.
+
+I'm with you. Hi, guys.
+
+Welcome, welcome. Okay, grab your nametags, please.
+
+Um, I'll now tell you what's on the exam. That is a joke.
+
+That is a joke. But I had a great game theory lecturer once, and he really believed in his subject.
+
+He believed in credible threats.
+
+And he was like the way to get students to turn up on time is just to start talking, right when the lecture is supposed to start.
+
+Which is a little contradictory, because you guys are all here and you will hear me start talking.
+
+But anyway, um, grab nametags if you haven't got them.
+
+Um, and. Hi, guys.
+
+Welcome, welcome. Name tags please. Oh, yeah.
+
+Yeah. Yeah. I like Yeah.
+
+Yeah. He's. Perfect.
+
+All right. Let's make a stop. Let's make a stop. Um, thanks, everyone, for coming back.
+
+And thanks again for last week. I've been thinking about this. Uh, I love the level of suggestions and engagement.
+
+If you offered a question or suggestion or idea last week, please do it again this week.
+
+And if you didn't, then definitely please jump in with something this week.
+
+As we said last week, I feel like it is definitely the best way to be learning applied econometrics.
+
+So today we are going on to the creatively named lecture Ordinary Least Squares one.
+
+Remember where this all fits in the broader scheme of things. Remember I said that we are part one of this whole module is called regression.
+
+But actually the first three parts are all just regression. So we're going to do we did simple linear regression last week.
+
+Ordinary least squares one and two. This week and next week. And then we're actually going to talk about experiments and panel data.
+
+But all of them are just going to be ways we can use regression. Okay.
+
+Now I remember what Professor Einstein told us. Everything should be as simple as possible but no simpler.
+
+So last week we did regression in the simplest possible way we can, which is one explanatory variable simple linear regression.
+
+And remember, I probably said it's unlikely that you'll run many simple linear regressions in your life.
+
+But so much of what we need to learn about regression, we can see when we look at simple linear regression.
+
+So what we're going to do today is we're going to add more variables, and we're going to think about what that might mean.
+
+And then next week we're going to talk about matrices. Next week is mathematically the most tricky lecture that we do together.
+
+And I always want to tell that to people because sometimes they I think, oh goodness,
+
+if this is as complicated as we are in week three, imagine where we'll be in week ten.
+
+No, it kind of goes up and comes down in terms of the mathematical difficulty.
+
+So next week we're talking about the actual underlying conceptual foundations for regression.
+
+This week before we get there, we're kind of warming up by thinking about what regression can do for us.
+
+And this is really a lecture in two halves. I mean, every lecture is but this is a lecture in two halves.
+
+What we're going to do is before the coffee break, we're going to keep discussing regression as prediction.
+
+And we're going to talk about ways in which we can use regression for prediction
+
+in a slightly more flexible way than we did last week by adding more variables.
+
+And then we're going to talk about dummy variables as a special way that we can add even more flexibility,
+
+which is which is going to be highly relevant. Then we're going to have a coffee break.
+
+After the coffee break,
+
+we're going to come back and we're going to talk a little bit about how we might want to think about regression to understand causation,
+
+but in fact, we're going to see that it can be quite difficult because it depends critically on the assumptions that we make.
+
+And we'll look at one very important recent debate that's focussed exactly on this issue.
+
+Any questions before we dive in? All happy blank expressions.
+
+Put your hand up. If you're kind of happy with where we've got to and where we're going. All right.
+
+All right. Fine. Most of us. So let's dive in.
+
+Back to Lahore, the Lahore micro enterprise data set. I'm not introducing it again.
+
+You know it. We worked with it last week. And let's continue to work for an organisation, a bank, a government and NGO.
+
+And we're going to imagine that we still have the same problem that we had last week, which is to predict firms revenues.
+
+So remember, the thought experiment is we've got this beautiful data set of 650 firms where.
+
+But what we want to do is learn something from this data set so that we can go out and interview more firms,
+
+but just collect a few variables about them and remember what I said last week.
+
+You go and look at a small firm. It's not that tricky to get a sense of the stuff the firm owns, so understanding their log capital is not that hard.
+
+Knowing whether they're in the transport sector is not that hard. We'll see that in a moment.
+
+Knowing that log revenues is really tricky because they're not going to keep formal accounts, most of them.
+
+So the idea is how can we build a flexible model using the data we've got from 650 small firms so that we could use that model to make predictions.
+
+Okay. So we're going to first we're going to continue to think about the firm's capital stock.
+
+But we want to allow a more flexible relationship between revenues and capital.
+
+And then after we've set that up,
+
+we're going to talk about what happens if we think also about whether the firm is in the transport sector, why transport?
+
+Well, you'll see it matters a lot in this setting. So this is where we can take advantage of Professor Einstein's insight,
+
+because we did the hard work last week in understanding simple linear regression.
+
+It's now a hop, skip and a jump just to add more variables.
+
+So the multiple regression model is an extension to simple linear regression,
+
+where we're going to have the outcome depending on more than one regressor okay.
+
+So here we go. Question. Talk to the people around you. Good way to wake up on a Tuesday morning.
+
+How is this different from the model I wrote last week. And if your answer is it's identical, you're being far too mathematical.
+
+I mean, aesthetically, how is this different? Talk to the people around you quick, quick, quick.
+
+And by the way, credit to you guys who took your nametags but didn't stand them up.
+
+That is a very literal interpretation of my request. Thank you.
+
+I'm joking, I'm joking. Put the name tags up. Once you've got them, take the name tags and put them up and talk to the people.
+
+How is this changed? How?
+
+All right. What's the difference? What's the difference?
+
+Right. Difference. Difference is it may.
+
+You're going to tell us the difference. In the aesthetics.
+
+You see? You see. That's right. Guys. Suggestions? Suggestions.
+
+How is this difference in last week's model? How is it different than last week's model?
+
+Guys. You look like you know somebody.
+
+Let me see that. Yeah. Very good.
+
+Last week we had beta, and this week we've got beta one.
+
+That's it. That's what I meant by the aesthetics. It's the same model. It's the same model.
+
+Except last week we had beta because we only had a single parameter beta.
+
+This week we're going to have multiple betas. Okay. So we're going to call it beta one and beta one hat.
+
+But I hope you reassured yourself in that discussion that this is mathematically the same model as last week.
+
+Last week we said Y which was demeaned log revenues equals beta times x d mean log capital plus epsilon.
+
+And we said what's our definition of beta hat. Well beta hat is the value of beta that minimises the sum of squares.
+
+We remember all that from last week. Okay here I go.
+
+First of my slightly awkward animations. Ready. Oh here we go.
+
+Oh dear. So it only works if the clicker Koppel cooperates. Okay, I'm going to do this a few times, and then we're going to take.
+
+Then we're going to actually discuss it. So I'm going to add a bunch of stuff.
+
+But what am I doing? Well, I hope if this silly clicking illustrates something it's that this is really simple.
+
+This is the same model we work to understand last week, so don't stress yourselves in thinking about it.
+
+Okay. What I've done this week is I've said y equals an intercept plus the term we had last week plus a quadratic.
+
+This is beta two times x I squared. What are we going to do with this model.
+
+Well we're going to define our estimators beta nought hat,
+
+beta one hat and beta two hat as being the values of beta nought, beta one and beta two that minimise the sum of squares.
+
+So we're going to do this pretty fast because this is just building on what we did last week.
+
+Last week we chose one number .217. It turned out to be to minimise the sum of squares.
+
+And we chose that number for beta. We called it beta hat. This week we're going to still minimise the sum of squares and we choose three numbers.
+
+Beta nought hat beta one hat. Beta two hat. Now remember last week we said beta hat is the sum of x y on the sum of x squared.
+
+And you might remember me saying the equivalent expression when you get two or more of these
+
+things is really ugly until you write it as a matrix next week when it becomes really beautiful.
+
+So I'm not going to write the expression for this thing.
+
+But in the same way that last week we saw we could minimise the sum of squares with one regressor.
+
+This week we're going to minimise the sum of squares with three very, very easy or happy.
+
+Why would we do that? Well let's go and have a look. This is what's sometimes called a quadratic regression model.
+
+So it's a non-linear function. We put x and x squared into the model as regressors.
+
+So this was our linear predictor from lecture one. Remember this last week and here we go.
+
+Lecture two this is the quadratic okay.
+
+And here it probably does benefit from me doing a bit of forward and back clicking. So here's our linear model.
+
+Here's our quadratic model question.
+
+Talk to the people around you. Is this a good or useful model fit.
+
+And if we do a test of whether beta nought beta two equals zero beta two, remember is the coefficient on the x squared.
+
+We strongly reject. The answer I'll tell you the answer.
+
+The answer is I don't know. It depends. So let's split our class. All of you guys tell me why this is a good fit.
+
+And you guys tell me why we're wasting our time. Or at least it's not a good fit.
+
+Because there's arguments both ways. Talk to the people around you. Talk, talk, talk.
+
+Remember what I said? Is that the very beginning of last week's lecture.
+
+What I love about econometrics is it's part statistics, but it's part about human beings.
+
+It's not just about the maths. So is this a good fit or not?
+
+Suppose you work for a bank and they're thinking of investing in Pakistanis, small firms.
+
+You guys are going to tell us why it's nice to have a quadratic fit.
+
+You guys are going to tell us why we're wasting our time with this extra variable. Talk, talk, talk.
+
+You know this. Is why.
+
+I think that's the hard part. Quick, quick.
+
+30s. Write suggestions.
+
+Those in favour? Volunteer, please. Tony, are you volunteering?
+
+Are you? Just see, I don't have this problem. I used to have this problem and now I don't have much hair and nobody thinks I'm.
+
+I'm joking, I'm joking. Do you want to tell us, though? Well, I don't have any idea at all about what to tell us anyway.
+
+Okay, well. Um.
+
+Annabel, what should Tony argue? Uh, maybe it shows a trend when your revenue doesn't like.
+
+Isn't disproportion isn't, like bigger. That's very good.
+
+I like this a lot, Jocelyn. Um, so that means there's very little money left.
+
+Get some curvature. Yeah.
+
+Great. I like both of these reasons. Okay. Any any other reasons on this side?
+
+I mean, there could be others. Let's pause with these.
+
+So, yeah, what this model is telling us, it's first like, well, statistically it's certainly doing better than a linear model.
+
+I'll leave out the human nature aspect in a minute, which we'll talk about statistically.
+
+It's doing better. That's Jocelyn's point. And to sorry, it was to Annabelle's point.
+
+What it does capture is that there's not much going on here.
+
+Okay, so for the firms below the median, an increase in log capital doesn't really correlate with an increase in revenue at all.
+
+It's only really once you get past the median for these very small firms.
+
+I'm not talking about large corporations that you actually see that slope kick in.
+
+So the quadratic model helps us to see those two things. Great. Okay.
+
+What about over here? You guys were forced to tell me that this is not an improvement.
+
+Why not? You all think it's just an improvement.
+
+Come on. Yes, I said yes.
+
+Like. It might be.
+
+Oh, yeah. This is this is great. There's a couple of couple of reasons that maybe this is not a good fit.
+
+One is, I completely agree with you. Yeah, this is doing a good job here, but you've got to be a bit careful showing this to someone,
+
+especially if they haven't done econometrics one at Imperial. They might think that you literally mean that it's going to keep going up quadratically.
+
+And I don't think anyone believes that. Okay.
+
+So we've got to be we're not using this for out-of-sample prediction, but we might mislead people into thinking that.
+
+You see what I mean. And that's really your point.
+
+It starts either it goes through outliers or it starts telling a story that's just kind of implausible.
+
+Very good. Other suggestions? It's like the flip side of this point.
+
+Well, what's happening on the far left? Remember, we're running two sides of an argument here.
+
+So over here, I said to Annabelle's point, I was like, well, yeah, it's good, it's nice.
+
+It tells us that the model doesn't really the capital doesn't really correlate with revenue on the left here.
+
+Kishan. Um. Like down, you mean.
+
+Yeah. That's right. Now, remember, there's a thing about quadratics. They have a turning point.
+
+So if it goes up, it's got to go down somewhere.
+
+And I think the key point is, I don't think anybody should believe literally that capital is actually correlating with less revenue here.
+
+Okay. So this is the flip side of Jakarta's point, which is that it could be over predicting here as we get this curve here, fine.
+
+Who's the winner? I don't know and I don't care, but I just want to stress that more flexibility can be a good thing.
+
+It's not always a good thing. It depends. And we've got to be really careful with this quadratic model that we're not
+
+literally taking it as saying that there's really a negative relationship there,
+
+and that we're not literally going to imply out of sample that it's going to get steeper at an increasing rate.
+
+Okay, good. But you get the point. We can use the same machinery as last week linear regression to fit a more flexible model.
+
+All right. Now why stop at two? Cubic regression model.
+
+Sorry, I just showed a laser in your eye. A cubic regression model we put in x cubed as a regressor.
+
+Here we go. Oh goodness. This is going to be complicated. No it's not. It's the same machinery we learned last week.
+
+We could fit that model and it's going to look. Oh here was our here was our quadratic model.
+
+This would be our cubic prediction here okay.
+
+So notice that our cubic model does a bit better. And it seems to resolve some of these problems that we talked about.
+
+So it's not going to be quite as steeply increasing here I don't think.
+
+And it's sort of saying yeah there's not much happening down here.
+
+But the predictions is that we get more of an increase up here.
+
+So I think for this, I actually think I prefer the cubic model, but that's not a statistical statement.
+
+That's like as a human being looking at this line. To me, this is probably doing a better job of predicting in the data.
+
+And you can imagine this being important because if we took the linear model,
+
+we went out and we estimate we found ourselves a small firm that had assets sort of here,
+
+we might get quite excited from the linear model in terms of their likely log revenue.
+
+Here we're sort of saying no, it's really the it's it's above the medium for these admittedly very small firms
+
+that we actually start to see a correlation between log capital and log revenue.
+
+Any questions about any of this? Question I got one for you.
+
+Talk to the people around you. Is this a linear model or a nonlinear model?
+
+Oh tough one. Talk talk talk. Is this a linear model or a nonlinear model?
+
+Yeah. That's.
+
+Right. Vote. Who says it is a nonlinear model?
+
+Who says it's a nonlinear model? Who says it's a linear model?
+
+Okay, we got two votes for linear. You're voting for linear?
+
+No. So by a margin of one vote to zero. Linear is being non-linear.
+
+Is it non-linear or is it linear? Hands up. Who says it's non-linear?
+
+Okay. Hands up. Who says it's linear? Okay.
+
+The answer is if you put your hand up, you're correct. If you didn't put your hand up, you're wrong.
+
+Let me explain. We have to be careful. It was a deliberate trick question to wake you up on a Tuesday morning.
+
+This model is clearly nonlinear in X, okay.
+
+And you can see that because it's not a straight line. Nonlinear just means not a straight line.
+
+So look right non-linear model in X.
+
+But it's a linear model in the sense that it's just a sum of a bunch of regressors with coefficients attached.
+
+Okay. So clearly this is just plus multiply plus multiply plus multiply.
+
+Okay. So it is linear in the regressors x x squared x cubed, but it's nonlinear in x itself.
+
+This in some sense is exactly the beauty of what we're doing here.
+
+We're saying, well, last week we talked about linear regression.
+
+And because we were trying to keep things as simple as possible, that meant literally that we're imposing a linear relationship.
+
+This week we're saying, well, we can still use the machinery of linear regression.
+
+If we just construct x squared and put it in the regression, we get a non-linear relationship.
+
+Or if we construct x cube, we get a non-linear relationship. Hands up how many people listen to the podcast.
+
+You don't need to remember. I wasn't even going to offer the podcast. And then last week someone wanted the podcast.
+
+Did anyone listen to the podcast? Did you enjoy it? Very good.
+
+Then it was worth uploading it. You should listen to the podcast if you want, but you don't have to.
+
+So they said something interesting on the podcast. They meaning the great brain in the cloud.
+
+Gemini. Um, they said like, as far as the regression is concerned, it doesn't know that this is non-linear, right?
+
+The machinery here is how do we minimise the sum of squares by choosing coefficients.
+
+It's a weighted sum. So in that sense it's linear. It just happens that the things we're including are x squared and x cubed as well as x.
+
+So we get this non-linear shape. Pause.
+
+We now go into unexamined mode I want to show you one interesting thing.
+
+Just because you're all bright, enthusiastic, applied researchers,
+
+one extension of this that another thing you could do, which is beyond the scope of the course, is the following.
+
+You could say. Okay.
+
+You could say, what is the average log revenue for these really small firms.
+
+Yeah, it's kind of here. Okay.
+
+And then kind of here and then kind of here, and then we just move along and as we move along, we just keep drawing averages.
+
+I'm doing this in a rather awkward way, but I hope you get the point.
+
+So in other words, what we could do if we really want it to be flexible is we could have a moving average.
+
+We could take a window of our data and we could say, well, what's the average log revenue here?
+
+What's the average log revenue here? Just keep moving the window. This is known as a kernel regression.
+
+And we're not going to do kernel regressions in this module. But you may come across it in further study or applied work.
+
+If you really want to be quite flexible in the sense of allow yourself to draw a sort of wiggly line, then this would be the approach to do it.
+
+One approach, you'll see that it's actually not very different to what our cubic model is telling us in this case.
+
+Right. Chatter of the people around you. I want to see if there's any questions.
+
+While we have done first half of the first half, we're talking about extensions of simple linear regression.
+
+And I've showed how if we include other terms like x squared or x cubed, we can use our linear regression framework to get more flexible functions.
+
+Quick chat I want to see if there's any questions about this. Let me give you a one minute while I get a sip of water.
+
+Talk talk talk. Write any questions questions questions suggestions.
+
+We're all happy or good. Fine.
+
+Okay. Let's go on and talk about dummy variables. So dummy variables are very interesting because they allow us to talk about binary characteristics.
+
+And binary characteristics are really important because a lot of what we measure these days can be can be binary.
+
+So if you think about, I don't know, the kind of data that I presume Facebook collects on us, there'll be some continuous data.
+
+How long did you spend on Facebook? But there'll be a lot of binary data, like, did you look at this friend's profile?
+
+Did you click on a website about cricket or something like this? So a lot of the information that is collected is actually of a yes no nature.
+
+Dummy variables are the way that we'll put this into a model.
+
+So a dummy variable is a variable that takes a value either 0 or 1, and a dummy variable is used to indicate a binary outcome.
+
+So we might define a variable like this D equals one is defined as one.
+
+If the ith respondents in the transportation sector and zero otherwise y Transportation.
+
+While we went to Pakistan all those years ago, we started doing this project about microfinance.
+
+And you'll learn more about that in two weeks time. And we said, guys, tell us if you would like a big lumpy asset and we can finance it for you.
+
+And a lot of people said they wanted rickshaws. So we'll talk more about that in two weeks time.
+
+If you remind me, I can even tell you about an ongoing project trying to get more rickshaws under the streets of Lahore.
+
+More about that later.
+
+Okay, but I'm going to talk about transport here because it's something interesting and you'll see it seems to make a difference.
+
+It helps a lot in our prediction of log revenue. So here are some financed assets.
+
+You'll know more about the financing angle in two weeks time.
+
+So on the left that goes in the transport sector on the right that guy is not in the transport sector.
+
+Okay. Very very simple. You can see that this is kind of light manufacturing. It's kind of sewing and tailoring.
+
+This is very obviously in the transport sector. So in the data set we're going to create a variable d I equals one.
+
+For this respondent d I equals nought for that respondent.
+
+All happy. Now what might we do with this.
+
+Well let's suppose we want to know whether respondents in the transport sector earn higher revenues than respondents not in the transport sector.
+
+All right. You guys could answer that question right now without any econometrics.
+
+You could open up Excel or Google Sheets, and you could put the data in,
+
+and you could come up with a sheet for the people in transport and a sheet for people not.
+
+And you could look at the average and you would not be wrong. That's okay.
+
+But I want to talk about how we can do that in a regression, because suddenly it opens up all sorts of other possibilities for flexibility.
+
+So let's have a look here. I've got the log monthly business revenue demand.
+
+So the same outcome variable that we had last week. Okay. And those not in the transport sector it's -0.36.
+
+Those in the transport sector it's 0.278. So talk to the people around you.
+
+How much more on average do we think that people in the transport sector earn?
+
+Talk talk talk talk. Quick quick quick. 165.
+
+So. How much?
+
+How much more do they earn? If you're in the transport sector. Come on guys.
+
+Do they not tell you this about logs in first year? how we interpret logs.
+
+Okay. Did anyone tell you that logs can be interpreted in percentage terms? Ish.
+
+Okay. What's the difference between these two numbers here? .0.31.
+
+Call 0.31. Okay. So 0.278. Minus negative .036.
+
+So it's about 0.31. Okay. Now the great thing about doing things in logs is that we can wave our hand and say, therefore it's about 31%.
+
+Now strictly speaking, what we're supposed to do is exponential of 0.31 minus one, which I just did on my phone.
+
+And that comes to about 37%, but 3,031%. So we can see on average among these small firms in Pakistan,
+
+those firms that are in transport are earning revenue of about 30%, 31% more than those not.
+
+Now, it could be because they've got more capital. We'll look at that in a minute.
+
+It could also doesn't mean they're better off. They probably got higher running costs if you've got to buy petrol and so on.
+
+But that's okay. We're just trying to predict monthly business revenue here.
+
+So there's a difference of 0.31 ish. Yep.
+
+Which we can interpret as being about 31%. So this is what you could do.
+
+You could go to Excel or Google Sheets. You could work out the average monthly business revenue demand for the for those not in transport.
+
+Work out the average for those in transport. Take the difference. Great. Tick.
+
+But what if instead we were going to specify a regression model?
+
+So here I've got the model where I've got the same outcome variable as last week.
+
+Log of monthly business revenue dimming. And I'm regressing on an intercept and a dummy for being in the transport sector.
+
+Everyone understand the basic model. Okay. So here's a regression table.
+
+We saw this regression table. Well we saw a regression table end of last week.
+
+Here's a regression table. Talk to the people around you.
+
+Tell me what the two coefficients mean in this regression table. The two coefficients are -0.036.
+
+That's the the intercept and 0.312. Talk to the people around you.
+
+Hopefully, he says, giving the whole game away. You can see a parallel between this and what we just did on the previous slide.
+
+Quick chat, chit chat chat. All right, so who wants to interpret this for us?
+
+Start with the intercept. What's the intercept telling us here? Come on guys.
+
+Yes. Assets.
+
+Your. Likes.
+
+Yeah. For who? Almost.
+
+Who wants to help out? -0.036 is indeed the mean log revenue.
+
+Do you mean the mean of the outcome variable? For who? Yes.
+
+Spot on. Those not in the transport sector. Okay. Now, how do we see that?
+
+Well, we see that in a few different ways. First, it's right there. Transport sector.
+
+No log -0.036. Now if I take my dummy variable, remember the dummy is one if you're in the transport sector and zero if you're not.
+
+If you're not in the transport sector that goes away. Okay.
+
+So the average Y is just beta nought.
+
+Because this guy averages to zero. Okay. So the average outcome is beta nought because everyone see that.
+
+Very good. Thank you. Very good. So what about the next one?
+
+I'm coming right back to Jean. This is almost the number you told us before.
+
+What is that coefficient? Uh. It's the difference between the outcome of the transport and non transport sector.
+
+Not quite rounded off, right is it. You said 0.13. What is it 318. And this is rounded off a bit differently but it's the same number.
+
+Now how do I see that. Well again two ways I could look at that difference.
+
+0.278 -9.036. But I can also see in this model, if I go from d equals zero to d equals one, the outcome increases by beta one.
+
+So here in this regression model, beta nought is the average outcome for those not in the transport sector.
+
+And beta nought plus beta one is the average for those in the transport sector, thus leaving beta one as the difference.
+
+Okay. So big deal.
+
+I think it is actually a big deal. We've used a regression to calculate two different means.
+
+What do we gain from this exercise that we don't get from an Excel spreadsheet?
+
+Come on. No, I'm not giving up on this.
+
+Talk to the people around you. What do we get from this that we do not get from an Excel spreadsheet?
+
+And why? Do you know what I mean by an Excel spreadsheet? I just mean you calculate the two averages and take the difference.
+
+It's already better than that. Suggestions?
+
+Yes. But you didn't put your hand up to tell me.
+
+You really don't know. Oh, I say, I thought you were like, yeah, I got this one.
+
+Guys, I had a slide with two numbers and now I've got a slide with five numbers.
+
+And I'm asking you, what's the difference? And you're like, we can't see a difference between those two slides.
+
+Yeah, I know, I know something about the standard error and the stars.
+
+And in particular, I can tell now that that difference is highly significant.
+
+And that is interesting today. But in two weeks time that's really important because in two weeks time,
+
+the dummy variable is going to be whether someone was invited to a new kind of microfinance product.
+
+And if you want to go to policymakers or banks or NGOs and say, guys,
+
+we've got this new idea and we think it works, it's not enough to say there's a difference.
+
+You've got to show them it's significant. Okay, so this regression is telling us that there is a significant positive difference.
+
+Those in the transport sector compared to those not great happy so far.
+
+All right. Now one way of looking at this or understanding this is using a scatter plot.
+
+We did scatter plots a lot last week and we've seen some today. What would the scatter plot look like today?
+
+Well, it's the same thing we had previously for simple linear regression on the y axis.
+
+We've got the outcome variable log of revenue. On the x axis we've got the x variable.
+
+Except today it's just in two bins zero and one.
+
+Now in reality we would never actually show a scatter plot like this.
+
+But you can see that the concept still carries through from what we said last week.
+
+Because the slope of this line, which is this coefficient 0.312, is going from the average over here to the average over here.
+
+In other words, the slope is the difference in the averages, just like it was last week okay.
+
+All happy so far.
+
+Let's go on and do one last concept before the break, which is using dummy variables to create what I like to think of as a kind of if statement.
+
+We do this using an interaction term. Now an interaction term is a regressor.
+
+So an explanatory variable that we form as the product of two other regressors.
+
+And the idea here is very simple and very powerful.
+
+By generating interaction terms involving dummy variables, we estimate alternative models simultaneously a bit like an if statement.
+
+So suppose I say the following. Suppose my model is y equals alpha nought plus alpha 1XI plus epsilon.
+
+If the respondent is not in the transport sector,
+
+and then if the respondent is in the transport sector Alpha nought plus beta nought plus alpha one plus beta one times x I.
+
+You see it there.
+
+So I won't ask you the rhetorical question, but let me answer the what the question would be what is alpha nought and what is alpha one?
+
+Well, these are the coefficients for the simple linear regression. If you're not in the transport sector what is beta nought.
+
+It's the change in the intercept. What's beta one. It's the change in the slope.
+
+The difference in the intercept. Difference in the slope for those in the transport sector.
+
+Everyone see this. Now since I've written these two models down, I could estimate them and I could estimate them using two separate regressions.
+
+First, the regression for those in the transport sector, then a regression.
+
+Sorry for those not in the transport sector, then a regression for those in the transport sector.
+
+But life is too short. So suppose I want to do one big regression and you'll see in a minute why that might be an attractive thing to do.
+
+Well, I can estimate one big regression just by building that using the dummy variable.
+
+Watch what I do. Y is alpha nought plus beta nought times D1 plus.
+
+I'm not going to keep reading it out but you get it. So let's have a look.
+
+Suppose I set D equal to zero for those not in the transport sector.
+
+That term goes away and that term goes away.
+
+And therefore I end up with the expression that I see on the first line here.
+
+On the other hand, for those in the transport sector, I set D equal to one.
+
+So my intercept is alpha nought plus beta nought.
+
+And the slope is after I factorise alpha one plus beta one here.
+
+Does everybody see what I've just done here.
+
+I've got two different models a model for those not in the transport sector, a model for those in the transport sector.
+
+I'm going to use a dummy variable interaction in order to estimate this as one model.
+
+Everyone following the idea here. Let's look at what that shows.
+
+Here we've got the scatter plot that we had last week. Same axis log capital log revenue.
+
+Except for those firms in the transport sector. I've made their data a big black dot.
+
+And for those not, I've got a little grey cross. Same data, but I'm showing which firms are transport and which are not.
+
+If I estimate my model this is what I get in the blue on top I get predicted revenues from transportation in the red.
+
+The bottom line it's predicted revenues, not transportation. So that's interesting.
+
+And you could imagine if you're working for an NGO or a firm or whatever,
+
+that this would be a really useful way of incorporating this dummy variable for transport along with the continuous variable for capital.
+
+But we might want a simpler model. So in this setting the slope was different and the intercept was different.
+
+But we might say well look at this. Look at this.
+
+Let's suppose that we've got to talk to the boss in some kind of corporate setting, and we want to explain to her what we've done.
+
+So what we want to do is we want to highlight the things that matter and the stuff that doesn't matter.
+
+Get rid of it. Less is more. Now you might look at these lines and be like, you know what?
+
+Those lines are not parallel, but they're not far off.
+
+So wouldn't it be nice to fit a simpler model where the lines are parallel?
+
+But we still have an intercept? Okay.
+
+This comes back a little bit to the discussion with this half of the room about the quadratic model.
+
+It's like yeah it's more flexible. But also we're dealing with human beings here.
+
+And if we can make a model that's simpler but tells a pretty sensible story, why not?
+
+So let's suppose you're going to the boss. You've got to present the results, and you want to be able to tell her, look,
+
+capital matters and transport matters, but let's not stress about the interaction.
+
+So let's take the very flexible model that we're showing here and think about a slightly simpler version of it.
+
+How could we modify our earlier equation? Talk to the people around you.
+
+And if you're up to this slide, do not under any circumstances press page down.
+
+I'll give you one minute. Talk to the people around you. Go back. This is very much high school maths here.
+
+How could we modify this equation in order to make sure that we're forcing those lines?
+
+The red and blue lines to be parallel. Quick chat. Alright.
+
+Suggestions, please. Suggestions?
+
+So I heard you guys and you were right. So you can tell us.
+
+Okay. If I overhear you and you're wrong, I'm not going to point to you.
+
+So if I point to you either I didn't hear what you said or you what you said was right anyway.
+
+All right. Making the beta one d0 and I can't make D1 zero.
+
+So what am I actually going to set zero? I mean you're absolutely correct. Beta one.
+
+So I mean if I just force beta one to be zero, then I'm going to be estimating a model that has a difference in the intercept but the same slope.
+
+I hope everyone got that right. How do I make beta 1B0?
+
+Well, I just drop it. I drop it out of the model, which is very, very easy.
+
+And you'll do this I guess, in the tutorials.
+
+But you're basically just hand the estimator a model that has the intercept and the regressor, in this case log capital.
+
+But don't put the interaction in. I mean put it in if you want, but then you're aware that you're allowing for different slopes.
+
+So here we go. Here's the model I showed you before.
+
+Here's the model I have. Now. Let me do that again okay.
+
+So I won't repeat the exercise we had before where we split the class and had a little very short debate.
+
+But you could have the same discussion.
+
+But for me, if I was describing this data to someone, this is the right way to do it is to say, look, we got a slope we know from last week.
+
+It's about 0.2 relationship between log capital and log revenue.
+
+But then if you're in the transport sector, you can add about another 30% on top of that.
+
+Okay. So here's our model. Now why am I saying this?
+
+Because now we think about dummy variables and heterogeneity. And some but not all parameters.
+
+So remember where we started just a few minutes ago. We said we could go to Excel.
+
+We could work out the averages, but we could do it as a regression and we get standard errors.
+
+Great. Now we've gone a bit further because you could say, well, I could run two regressions.
+
+But really what would be more interesting is to run one regression and then decide the dimensions in which I want heterogeneity.
+
+So we've used dummy variables to do that. Any questions about this.
+
+All happy with this idea. Have you seen this before or is this something you do with Jonas in machine learning?
+
+No. Okay, good, good. Now, one recommendation and a warning.
+
+Now, as you hopefully have gathered by now. I like to be very intuitive in the way we think about econometrics.
+
+Don't be intuitive with dummy variables.
+
+I want to say this very often, but our recommendation is when you're working with dummy variables, be very, very mechanical.
+
+So if you've got a dummy variable D and you've got a model, you ask yourself, what does my model say for d equals nought?
+
+Because that's my model in this case for people not in the transport sector.
+
+And what's my model say for d equals one. That's my model for people in the transport sector.
+
+So if you just be very very mechanical then I think everything becomes straightforward.
+
+So for example if you took this, it'd be quite obvious that if you just say d equals nought.
+
+Yep. That's my model. Alpha nought plus alpha 1XD equals one. Oh alpha nought plus beta nought plus alpha 1XI get it.
+
+It's a model that has different intercepts but the same slope okay.
+
+So the way to think about dummy variables in this way is just to be very, very mechanical.
+
+What does it tell us about the different mutually exclusive groups.
+
+The last thing I want to do, really, before I got one more slide.
+
+The second last thing I want to do before the coffee break is to give you a very stern warning,
+
+and by the end of next week's lecture, you'll be so damn sick of this warning that you won't need to hear it again.
+
+But there is a thing called the dummy variable trap.
+
+Let's suppose that I have a dummy variable D for whether you're in the transport sector and N for not being in the transport sector.
+
+So d plus n equals one. In other words everybody either has d equals one or n equals one.
+
+What is wrong with the following model.
+
+Well I'll tell you the problem with the following model is that there's an infinite number of combinations of beta nought,
+
+beta one, and beta two, each of which minimises the sum of squares perfectly well.
+
+I'll say that again. If you try to estimate this model, there will be an infinite number of combinations of beta nought,
+
+beta one, and beta two, that, each of which combination minimises the sum of squares perfectly well.
+
+And this is, if you think about it, because you're basically asking the data.
+
+You've got two groups here, those in the transport sector and those not. But yet you're asking the model to give you three coefficients.
+
+And it's basically saying like it's not even I can't do it, I just can't do it uniquely.
+
+Does everyone sort of see where that's coming from?
+
+If you go back to high school, you would have been told something like, if you have one unknown how many equations and you say one,
+
+one, and then they'll say, what if you have two unknowns and you say, well, we need two equations.
+
+What if you have three unknowns? Oh, we need three equations. This is a little bit like saying I've got three unknowns but only two equations.
+
+And we'll talk next week about in much more detail about that. And I'll give away four tennis balls for free.
+
+But I don't want to spoil the surprise of next week. But this is called the dummy variable trap.
+
+So how do you fix it? Well, it's a rhetorical question. You could drop n, which is what we've already done.
+
+If you want, you can drop D for all I care. If you drop D beta two hat is going to be.
+
+I'll tell you right now it's going to be printed there.
+
+It's going to be -0.312. Exactly the same coefficient but just minus.
+
+Because now instead of being transport minus non transport it's non transport minus transport.
+
+If you see what it means I just reverses. You can drop either of them if you want.
+
+You can even drop the old intercept here. If you drop the intercept then you will not be talking about the difference.
+
+You'll get zero point -0.36 and 0.278. Okay.
+
+So you get the individual averages without getting the difference. Go nuts.
+
+You can do any of those three things, but you cannot put in an intercept plus two dummy variables where those dummy variables exhaust the field okay.
+
+If you've got transport tailoring and other, then you've got three categories.
+
+By all means construct two dummy variables for that. But if you've only got two categories, do not put in two dummy variables.
+
+That is called the dummy variable trap. Now, realistically, with modern statistical software, if you hand this regression to something like R,
+
+it will just politely chuck one of the regressors out and let you go in your merry way,
+
+and it will be so polite it won't even say you fell for the dummy variable trap.
+
+You should have paid more attention to Simon's lecture. It will not say that.
+
+It will just look after it in the background, but you need to know that the problem is there.
+
+You need to know why it is refusing to estimate that extra variable.
+
+Last thing I want to say.
+
+Notice that all the models that we've considered last week and this week can be written as regressions of the following general form.
+
+For individually, we can say that their outcome is the basically a weighted sum.
+
+It's the sum of beta k times xk where we've got k equals one to capital k.
+
+Okay. So notice that was our simple linear regression. We had one explanatory variable.
+
+And then we had the quadratic where we had an intercept, a linear and a quadratic term.
+
+Then we had the cubic. Now we have a dummy variable a dummy variable.
+
+Interactive. Everything we've done can be written in this general form.
+
+Question. Talk to the people around you. Hang on a minute.
+
+What about the intercept? We had a bunch of models of the form y equals beta nought plus beta one x, etc. surely that's an exception to this rule?
+
+No it's not. But why not talk to the people around you? I'll give you one minute to have a chat about that.
+
+And then we'll, uh, go for a coffee break. Quick, quick quick quick.
+
+And then. Y. It's.
+
+Kind of. Like.
+
+You. All right. Suggestions, please.
+
+I've just blocked the very thing I was supposed to show you. Great teaching technique, Simon.
+
+No, but I want you to see the butcher's paper. Yes, Annabelle.
+
+No. Not Annabelle. Sorry. Jocelyn. Yeah.
+
+Good good good. To the other side. And then you're like, okay, good.
+
+I could take it to the other side by demeaning y and get rid of the problem. Very good.
+
+But what if I don't? You like, you could do that. But what if I actually want to leave this in and estimate it?
+
+I still claim that this here is a special case of this model here.
+
+Dangerous time to scratch ahead. You might, but did you have a suggestion? Okay, okay.
+
+Okay. Come on. I'm sure some of these. Are.
+
+Fine. I'll make it x2 just for the sake of it. Yes.
+
+No. Nothing to do with the that's stuck on the end of this model. And it's stuck on the end of this model here.
+
+Yes. This is just. One spot on.
+
+I could define another variable that is just one for everybody.
+
+So boring. You got 650 different firms in Pakistan.
+
+And we're going to give them each a characteristic. We won't even give it a name.
+
+We'll give them a characteristic for which they just have the number one.
+
+If I do that, then I can rewrite my original model. I could say y equals beta one x1 I plus beta two times one.
+
+See how that's the same model? Once I write it like that.
+
+Sorry. Once I write it like that, then I have that model back there.
+
+Okay, so I want to stress that everything we have done can be written in this form.
+
+Recognising that if I want an intercept in the model, I need to give everyone an extra variable which is just one.
+
+Often I actually call that x nought, but given the way I've written it, some from k equals one to capital k, it makes more sense here to call it x2.
+
+In other words, that's a long winded way of saying don't stress about the intercept.
+
+So finally, before coffee in our second lecture, we've got to ordinary least squares.
+
+So ordinary least squares is an estimator of that the intercept and the slope that minimises the sum of squared residuals.
+
+So let's finish on this point.
+
+Had lots of interesting ideas predicting log revenue based on log capital dummy variables interactions, cubic cortex a whole lot.
+
+We didn't do quartic quadratic cubic the whole lot. But one thing we could do is write it at all as just a weighted sum, you might think.
+
+Hold on a minute. That looks almost like something I could express using a matrix. Exactly.
+
+This is where we begin next week's lecture. But before we get there, we want to talk about simple,
+
+ordinary least squares and how we might start to think about causation and some of
+
+the problems with using this kind of regression to think about causal relationships.
+
+That's a great time for coffee. Why don't we come back about 12:07? That's a ten minute break.
+
+And I want to learn about DAGs. Come and have a chat if you've got questions.
+
+All right, all right, all right, all right. Can you hear me back? Samuel. Oh, good.
+
+Happy. Thank you very much. All right. So now we're going to go on.
+
+Does that me? I left it out there. Extra marks for you on the exam. No I'm joking.
+
+Thank you. All right. Thank you very much.
+
+Um, so now we're going to go go on.
+
+And we're going to talk about tentatively, nervously talk about one approach to using regression to think about causation.
+
+So this is starting to leave the world of prediction just briefly. Then next week we're talking about the the underlying mechanics of the matrices.
+
+And then we're going to talk about randomised controlled trials in two weeks time. So that will really be full on causation.
+
+But I want to talk about the idea of choosing variables to put in a regression,
+
+because we might want to control for some source of heterogeneity that we're worried about.
+
+We might be worried about it in trying to draw a causal relationship.
+
+And in particular I want to introduce a really nice, very simple form of graph diagram called a directed acyclic graph.
+
+These are really nice and easy to draw, and I think you'll find them useful in trying to think about what's going on in a regression setting.
+
+Previously, a bunch of groups found them useful when they came to their assignment, their group presentation.
+
+You don't have to do it, but you may find it useful. So for the past three hours we've been talking about prediction.
+
+And prediction is really important,
+
+but we sometimes want to use regression to understand whether some variable or variables might cause a particular outcome to think about causation.
+
+I want to start with a graphical approach. So in other words, put differently we sometimes hear correlation is not causation.
+
+Yeah we know that. But when is it not. Why is it not. Let's think about why these things may not 1st May not imply the other.
+
+So what I want to do is think about another variable. Suppose remember previously the job was I've got log capital and I want to predict log revenue.
+
+But let's suppose instead that I want to start making a causal statement.
+
+Suppose that I think that increasing log capital will cause an increase in log revenue.
+
+Well, think of another variable. Suppose I've also got a measure of the quality of management practices within the micro enterprise.
+
+And we actually do have this part of the interview that we conducted asks them about marketing practices inventory control,
+
+recordkeeping, strategic planning, and so on.
+
+So question what if better management practices allow firms to accumulate more capital and also help them to earn higher revenues?
+
+If that were the case,
+
+then this would be a reason that we do not want to give a causal interpretation to the relationship between revenue and capital.
+
+In other words, it could be that we've got management practices driving both capital and revenue.
+
+And indeed, if we have a look descriptively, you can see that those firms with more assets do have higher management scores.
+
+And those firms are more revenue, do have higher management scores.
+
+So let's think about this using a way of drawing it.
+
+So our definition here is going to be a graph. But this is graph in the network sense.
+
+My guess is many of you have not heard of this sense of the word graph.
+
+So a graph for me is like you've got your x axis, your y axis, and something happens like we've been showing.
+
+But some people use the word graph to mean a network. And when we say a directed acyclic graph, we actually mean network.
+
+So a graph is just a set of nodes connected by edges. A directed graph is a graph where every edge has a direction.
+
+So a directed acyclic graph is a directed graph where no paths return.
+
+Acyclic just means no cycling around please. All right DAGs.
+
+So directed acyclic graphs, which you're about to see in a minute, can be really useful for thinking rigorously about causation,
+
+including in particular for thinking about which variables to include in regressions.
+
+If we're trying to use causal to do some causal inference. So let's think about a simple example where log capital causes log revenues.
+
+In other words, where we think that increasing log capital will cause an increase in log revenues.
+
+Well, there it is, ladies and gentlemen, on the screen, your first ever dag.
+
+It's very, very simple. Log capital. Arrow. Log revenue.
+
+This is our way of showing graphically that an increase in log capital is not just correlating to an increase in log revenue,
+
+but actually causing it to happen. Now, you may or may not believe that, but if you like, this is almost like a simple economic theory.
+
+I don't want to over claim, but there's a theory here that increasing log capital is going to cause an increase in log revenue.
+
+Does everyone see that? Very, very simple. Two little balls line between them, one causing the other.
+
+Okay. So now we're going to think about the problem I just described.
+
+Remember what I said just a moment ago? I said suppose that some firms just have better management quality.
+
+Suppose that if I'm a good manager, I can get more capital, or I feel like I can supervise people a bit better using my capital.
+
+And suppose that I'm also just a better sales person. So therefore I'm driving up revenue.
+
+So in this case you can see graphically here my model says that log capital does cause log revenues.
+
+But suppose that firms with higher management get more capital, and firms with higher management get more revenues.
+
+In that case, we call management a confounder. In this particular hour, our two of lecture two lots of examples that I want to get you to think of.
+
+So talk to the people around you. What will this do to my estimate if I estimate estimate what was it 0.217.
+
+It's what we got last week. Do I think that that would be an overestimate or an underestimate of the impact of capital on revenue,
+
+if management is operating as a confounder in the way that I've described?
+
+So if firms with better management quality are able to get more log capital and earn more revenues, what's that going to do to my estimate?
+
+Is it an overestimate or an underestimate of the true causal effect? Talk to the people around you.
+
+This is where the human nature starts to kick into our reasoning. I want to give you a minute and I want some suggestions.
+
+I. Don't like.
+
+It. Would you like to buy it?
+
+Yeah, I. Do.
+
+So what's it doing, guys? What's it doing? a show of hands.
+
+Who thinks it means that my 0.217 would be an underestimate? Who thinks it means by 0.217 would be an overestimate?
+
+Most in overestimate. Who wants to tell us why? It's an overestimate. Do you want to tell us how to?
+
+Get over the top. Spot on.
+
+Everyone here is so. So in this example, it would not be exclusively capital.
+
+It would be causing revenue. Some would be attributed to management quality.
+
+You could even imagine a world in which there might be no causal impact from capital to revenues.
+
+It might just be the people who are good managers happen to like getting more capital and are better at getting revenue.
+
+So we could imagine that it might be such a big overestimate that the true effect might be zero.
+
+And nobody in economic terms believes the true effect is zero. But I mean statistically or econometric.
+
+It could. So in other words, if management is a confounder like this,
+
+then this is an immediate and massive problem for drawing a causal relationship based on just comparing these two.
+
+Okay, fine. I'll come up with some other examples of this in a moment.
+
+Any questions about this. So this is a confounder and the key idea.
+
+And this is really the key point I want to talk about in this whole hour is that if
+
+we want to draw causal conclusions we need to include confounders as regressors.
+
+These are sometimes known as control variables. So let's suppose we regress y say log revenue on x say log capital.
+
+And suppose that we omit some confounder. Then the regression will not estimate the causal impact.
+
+And this is sometimes called omitted variable bias. So my definition of omitted variable bias.
+
+Omitted variable bias is a bias in the estimator that arises because of variable that causes the outcome and causes.
+
+The regressor has been omitted from the regression. So the story I just gave you is that management quality.
+
+Remember DAGs we always draw arrows to represent causal relationships.
+
+This is a story where higher management quality is causing more capital and causing more revenue, and therefore it's an omitted variable.
+
+If you want to do something fun and a little bit wacky this afternoon, go and look up the textbook.
+
+It's not fun and wacky, but go and look it up.
+
+Stock and Watson have a different definition, and even though I deeply admire Stock and Watson, I think they're absolutely wrong.
+
+This is not the definition in the textbook. Their definition is more about there's a correlation which is a statistical statement.
+
+This is not about statistics.
+
+This is that if you've got a variable that causes the outcome and causes the regressor and its emitter, then you have an admitted variable bias.
+
+Okay. So it's not the definition in the textbook. But we're going with our definition here.
+
+Okay. So let's give an example a little bit of algebra to make a point.
+
+And then we'll talk about some other kind of variables that might get in the way.
+
+Suppose we've got the following data generating process. Let's talk about how this works.
+
+So let's suppose here I've got demeaned x, y and z just to keep things simple and not have to worry about intercepts.
+
+And suppose I've got like log revenue is caused by log capital but it's also caused by management.
+
+And suppose that log capital is at least partly caused by management.
+
+Does everyone see that. So variable z here would be known as.
+
+What's it doing to the relationship between x and y. I literally just said it.
+
+Yeah. So x is a confounder.
+
+So I've written a really simple regression such that we've got we're thinking about the relationship between x and y and z.
+
+Here is a potential confounder. Well go back to last week.
+
+Suppose we just regress y on x. Well, we already know the formula for that.
+
+Okay. Some of x y on some of x squared. Okay.
+
+We substitute in a little bit of rearranging and I'm substituting in here x equals alpha one z plus mu I.
+
+So then I can see pretty straightforwardly that the probability limit for beta one hat is the true beta one plus this term.
+
+If this second term is the killer. What this second term says is that you're actually not estimating the true causal effect.
+
+There are two cases in which that second term goes away. Talk to the people around you.
+
+How do I make that second term zero. Talk talk talk.
+
+And I'll give you a hint. Variance of x can't be 000.
+
+Third three months. What are the two cases in which this goes to zero? Yeah.
+
+Yeah. Yeah. Yeah.
+
+All right. How about how am I going to kill this thing?
+
+Or in what special cases would that second term, the troublemaker term here go away.
+
+You look like, you know. Very good.
+
+When x n good. So the first case is when x and z are orthogonal.
+
+So in other words, if this covariance here is zero. And what does that mean?
+
+Well, in this world it would be a case where management quality is not actually causing you to get more capital.
+
+Okay. So if management quality doesn't cause you to get more capital, then you're okay with your simple linear regression.
+
+Very good. Another case where this goes away. Come on.
+
+I know you can all see it. Yes. No, no, the variance is definitely non-zero.
+
+Yeah. So that could be zero. Beta two might be zero.
+
+And B the two is zero here. If management doesn't affect log revenue.
+
+So let's go back to our diagram. Okay.
+
+So if management doesn't affect capital then the covariance of x and z is zero.
+
+Then you're okay. And also if management doesn't affect log revenue.
+
+That was beta two equals zero then you're okay.
+
+So this is a simple algebraic illustration of what the graph was already already telling us, which is the thing we worry about is,
+
+is there some variable out there that is causing both the explanatory variable in this case log capital to change,
+
+but also causing the outcome variable log revenue to change? If so, then that's a confounder.
+
+And if you measure it well and you put it in the regression as an extra control, then you are saved.
+
+You're okay. Otherwise, unfortunately you're not going to recover a causal effect from this kind of approach.
+
+And this is the kind of worry that has driven people to worry about experimental and quasi experimental methods,
+
+which we will talk about in two weeks time.
+
+In a few minutes, we're going to talk about, sadly, an illustration of where this kind of reasoning hit a real problem in a real world setting.
+
+Does everyone understand that? So that's an omitted variable. It emphasises to us that regression on its own is great for prediction,
+
+but there's a lot that can go wrong if we want to give a causal interpretation to our regression coefficients.
+
+So. Okay. Pause.
+
+That's the case I really need you to know about. Now we're going to spend five minutes talking about a bunch of other ways that
+
+other variables might interact and whether they should or shouldn't go in.
+
+Short answer is they shouldn't. But let's talk about that. So let's think about it.
+
+We might say, well, we should include in the regression any variable that might correlate with capital.
+
+Well not so fast. Our choice of appropriate control variables depends on our assumptions about the causal structure.
+
+In other words, we should think about drawing a Dag. So let's think about some alternative causal structures involving.
+
+Let's stick with these three for now capital revenue and management. So this one we're happy with.
+
+This is what's called a common effect. We've already actually seen this one. This one is what happened to the mediator when we took out.
+
+It was exactly your first case wasn't it. The covariance of x and z is zero.
+
+In other words, management is not causing capital. In this case, management is just like yeah, it's another thing that drives log revenues.
+
+So in this case the answer is you can put it in the regression or not. If you put it in you're likely to reduce the standard errors.
+
+But it's up to you. It's optional. Now here are three cases where you must not put controls in regressions.
+
+One is if management is a mediator. Now you can see what's happening here.
+
+I don't believe this in the real world at all, but I'm just giving this as an example.
+
+To make the point, suppose that what log capital does is it affects log revenues, but it affects log revenues by helping you to get better management.
+
+In this case, if you put management in the regression you're actually going to suck up.
+
+You're going to absorb the very effect that you're trying to measure. Let me give you a real world example.
+
+Suppose here we've got working hard at school and over here we've got getting a good job.
+
+Okay. And suppose you're talking to a younger member of your family.
+
+Extended family perhaps. And you're trying to encourage the kid. Work hard at school.
+
+Look, I got a good job. Imagine we're a few years down the track and you say, look at me.
+
+I worked hard at school, and I got a good job. So you should work hard at school.
+
+It'll help you get a good job. And I want you to imagine that the cheeky little kid says the following.
+
+Yeah, well, you did, but you got to go to Imperial. You'd be like, what are you talking about?
+
+You got to go to Imperial. No wonder you got a good job. You'd want to say no.
+
+You don't understand. Imperial was not some other thing that happened.
+
+Imperial was on the causal pathway. In other words, part of the advantage of working hard at school is getting into a great undergrad degree.
+
+And then the undergrad degree is part of why that helps you get a job. It doesn't mean working hard doesn't help.
+
+It's just that it helps via this pathway. Does everyone see that?
+
+In effect, what the kid is doing in my example is like controlling for a mediator.
+
+Okay. They're trying to excuse part of what you've achieved by saying.
+
+Yeah, but you went to Imperial. Yeah, but that was part of the consequence of working hard at school.
+
+Got a good mark. Got into Imperial. Does everyone see that point?
+
+This is an intuitive idea as to why you do not want to control for a mediator in a regression,
+
+if, in effect, it's going to absorb some, possibly all of a causal effect.
+
+There is another thing called a collider. I'm just really mentioning it out of interest.
+
+This would be if capital and revenues both cause management to be higher.
+
+You don't want to control for management. I'll give you one example.
+
+And it's a sporting example in the population of Britain, if I found someone and said this person I don't know much about football, right.
+
+But you've got defenders and strikers in football.
+
+If I found someone and said this person is a great striker, you would think they're probably a pretty good defender too.
+
+And if I said this person is a great defender, you'd say they're probably a pretty good striker.
+
+Okay. These are very correlated skills. If I find you a Premier League football team and tell you that player is a pretty good striker,
+
+you're probably likely to be like, well, they're not a great defender and vice versa.
+
+In other words, once we select on getting to a particular outcome,
+
+then we often end up with a negative correlation that we don't see in the population as a whole.
+
+Now that's a somewhat tortuous link to econometrics, but the point is,
+
+this is the kind of problem we get if we end up conditioning on something that is an outcome of both capital and revenue.
+
+And then the last one I'm going to talk about is a downstream effect. Let me not go there to say also you don't want to control for this because this
+
+in some sense it's controlling for the very outcome you're trying to model. So a brief table.
+
+How do we think about controls.
+
+So the really the key point I'm trying to make here is if there is a variable that you can think about that you think is causing x and causing y.
+
+So in this case causing log capital and causing log revenues, you have to measure it well and put it in the regression,
+
+because if you don't, you're going to miss estimate the causal effect.
+
+You don't have to put it in any other setting. So common effect you put it in.
+
+If you want these others you do not put it in. And this is what it's sometimes known as a bad control.
+
+So this might be relevant in all sorts of practical work.
+
+If you're thinking about a causal relationship, you might say, oh, I've got all these other variables.
+
+Just chuck them all in the regression. Almost certainly among those variables, you've got bad controls, you've got things that are.
+
+Well, we talked about potentially mediators or colliders or downstream effects.
+
+And they all including it in the regression will cause you to miss estimate the causal effect.
+
+It turns out in this case, like I said, we do have a measure of management score.
+
+Do I think it's a great measure of management? No, but it's a proxy.
+
+We can put it in the regression. It is individually significant and quite large.
+
+It only knocks about 1% off. Remember we talked about the log percentage interpretation.
+
+So last week we had 0.217. If we're worried about this it goes to 0.208.
+
+So in this case it doesn't really seem to matter. But you would only prefer this regression if you thought this thing was a mediator.
+
+If you were concerned that it might be a downstream effect or a collider or whatever, it doesn't belong there.
+
+Okay. Any questions about any of this? I want to talk about a real world application of these problems.
+
+All right. Let's talk about what this actually means in the real world.
+
+I want to show you a recent debate, and I want to flag this.
+
+This is a sensitive issue. We're talking about a debate over public health in the United States, and we're talking about infant mortality.
+
+And I'm conscious in discussing that there's a chance that some of us or some of our families have had experiences of this.
+
+I talk about it partly because it's a really important public health issue,
+
+partly because I think it illustrates beautifully how worries about confounders can have really important implications for real world policy debates.
+
+So this is a paper that was published in the year 2020. Greenwood et al.
+
+And they have remarkable data. I think it's over about 20 years from the public health system in Florida.
+
+And what they have is they have a series of outcomes for babies who are born in these hospitals.
+
+And for each baby, they are particularly worried about two things. First, do the babies parents identify as black?
+
+Second, does the treating doctor identify as black?
+
+And they're dropping Hispanics important share of the population in Florida.
+
+So these are black and white families and doctors in the state of Florida.
+
+Now notice already we start to see some of the econometric issues we've talked about.
+
+They're running a regression where they've got a dummy variable for whether the baby is black, a dummy variable for whether the doctor is black.
+
+And the paper, the academic paper and the debate is about the interaction.
+
+And we talked about interactions of dummies.
+
+So are I and RJ is talking about outcomes where both the baby and the doctor identify as black or the baby's family.
+
+Okay. And then they've got a bunch of controls.
+
+They have got 65 separate control variables here relating to all manner of different underlying health conditions.
+
+So everyone gets the basic idea. We've got these babies who are born in hospital.
+
+They know about the doctor who is assigned to treat them. And here the outcome variable is about whether the child survives leaves hospital.
+
+So it's Florida hospital patients from 1992 through to the third quarter of 2015.
+
+So very impressive administrative data, very rich information on the patients and the doctors,
+
+65 separate controls for other potential health issues that the baby was born with.
+
+Okay. And they end up finding a very striking result.
+
+And let me just interpret this. This is the, uh, mortality per 100,000 births.
+
+So for 100,000 births, the mean newborn mortality here is 0.8 of one fatality.
+
+So it's just touch under 1 in 100,000 of these children sadly passes before leaving the hospital.
+
+Okay. And crucially, they get a highly significant and quite large negative effect, now quite large in the sense that fortunately, it's not massive.
+
+Overall, we're talking about about one child out of 100,000, but this is reducing by about one sixth.
+
+You see what I mean. This is about one sixth of that effect. Okay.
+
+One fifth. One sixth. So the claim is that right?
+
+Yeah. That's about maybe maybe, uh, the top of my head.
+
+Maybe it's more like a fifth. It depends. On what? Anyway, maybe it's more like a fifth.
+
+So this is quite a prominent study. Okay. And the basic claim is that if for black babies born in the state of Florida over this 23 year period,
+
+if they're treated by a black doctor, then they're about one fifth less likely to die before leaving hospital.
+
+And it's highly significant. And you will understand the basic situation.
+
+We've got dummy variables. We think about the interaction of dummy variables. We've got a lot of controls in case there's other kind of factors.
+
+And we've got this result. And this was quite a headline grabbing result.
+
+It was not exactly clear what was driving it.
+
+There were various hypotheses, but this was, for example, cited by one of the judges in the Supreme Court of the United States.
+
+This result in talking about affirmative action and public policy in the United States.
+
+So it was quite a persuasive result.
+
+However, four years later, we end up with this follow up paper, Borges and Verbruggen, and they introduce one more control variable,
+
+a dummy variable for whether the child has what is termed in medical terms, very low birth weight, now very low birth weight.
+
+Children are children under 1500g. Okay, now that probably means not much to you.
+
+It meant nothing to me until my kid was born. My kid was born and I thought she was absolutely tiny.
+
+She was like four kilograms. Okay, so these these kids are really, genuinely tiny.
+
+And something I learned I'm not at all medically trained is what happens with birth weight of babies is that you get bigger babies.
+
+You get smaller babies when you get very small babies.
+
+Sadly, the prospect of survival and other health conditions deteriorates very rapidly in a correlational sense.
+
+Very, very small babies unfortunately, do not have a great chance.
+
+Okay, so here what these authors look at is two things.
+
+They introduce it into the model.
+
+And they look here the percentage of ah, in this case percentage of black babies who are being treated by black doctors.
+
+And you notice quite striking thing, which is that.
+
+Do you notice it? Yes. Sorry, I got to run the other way. For larger kids, basically for all sorts of reasons.
+
+I guess depending on the hospital they're in. You end up with this difference. Okay, so the larger kids over here,
+
+you end up with some kind of difference that black babies are more likely to be treated by black doctors in Florida.
+
+And as I say, that could be driven by the hospital at their attending local neighbourhood and so on.
+
+But that change is when you get towards very small babies.
+
+So over here, white physicians are substantially more likely than their black colleagues to be treating children who are very low birth weight.
+
+And the authors don't know where this comes from.
+
+You know, it could it reflect traditional inequalities in doctor training that the most senior physicians tend to be white in this setting?
+
+I don't know, but it's a very interesting, important fact, which is not noted because they didn't know about it in the original study.
+
+Does everyone see this so very low birth weight as a dummy variable is correlating with the race of the treating doctor.
+
+And we already saw, I explained that it also correlates with very bad health outcomes.
+
+So in this graph here, you basically find that once you control for that weight of the child,
+
+that in fact the mortality rates bang on top of each other by the rate of the newborn or the rate of the physician.
+
+So let's see what happens in a regression, because this is really coming back to the point I was making about omitted variables here on the left.
+
+You've got this very striking result, almost 1.9 million observations, 65 control variables, which I'm not showing beta three hat.
+
+The thing that we really care about very large highly significant negative coefficient.
+
+You add in one more variable, which is a dummy variable for whether the child is sadly born, very low birth weight,
+
+and all of a sudden this effect disappears and the effect disappears because being very low Birth weight is a confounder in this setting.
+
+So this was an interesting exchange on blue sky, which is I don't know if you know, blue sky.
+
+It's sort of like Twitter but more pleasant.
+
+Um, so this is one of the co-authors of the original study and full credit to the authors of the original study.
+
+They were very transparent, shared their data, you know, updated people about how their study had been overturned.
+
+But they said adding an omitted variable to the model. In our paper proceedings for the National Academy of Sciences on Physician patient Racial
+
+Concordance changes the result grateful for the co-authors for advancing the science,
+
+blah, blah, blah. And then somebody asked, is it properly viewed as a confounding variable?
+
+That's exactly what we're talking about today. And then the author says, unfortunately, very much so.
+
+I think he means, unfortunately, from an academic paper like, yes, this is absolutely fair enough.
+
+This is a variable that we didn't think of controlling for. And when we control for it, it changes the result.
+
+Does everyone see the point?
+
+So in our Dag terms here, the claim is that the coincidence of having a black baby and a black doctor was reducing infant mortality?
+
+That's the claim here. What the authors show and the original authors actually agree is okay.
+
+Very low birth weight is a confounder. It is a variable that both seems to be causing this coincidence,
+
+in the sense that very low birth weight babies are less likely to have this coincidence.
+
+A very low birth weight babies also sadly less likely to survive.
+
+So if you don't control for this in the regression, you end up setting up what is a spurious relationship between the two?
+
+Does everyone see that there's a very, very important public policy implication as to thinking about how healthcare works on the micro level.
+
+Publish at the same time as this comment was an accompanying kind of comment by Joyce,
+
+and he actually had some I think it's a some very, very interesting and very sobering statistics.
+
+And the basic statistic is the following. On the one hand, it's hopefully great news that we don't get this effect that was originally found.
+
+It would be a very sad reflection on the operation of the health system.
+
+I think if we actually thought that this was a large negative impact, but that doesn't mean there aren't very big inequalities.
+
+This is data from the United States as a whole, and it basically shows two things.
+
+First is in general from 1980 about 89 through to 2022,
+
+you've got a persistent difference in the probability of very low birth weight in the United States.
+
+So white babies are born with about a 1% chance of being very low birth weight.
+
+That is 3% among the black American population. And then you've got these dots which we read off on the on the right side here.
+
+And this is the infant mortality rate per 1000 births.
+
+So the infant it can't be per thousand. It's it maybe I got to check this, but we got 18.6 and 8.1.
+
+Both of these numbers happily have reduced over the course of 30 years.
+
+Sorry, I think it is. This is correct. But you still see that you have more than double the infant mortality rate.
+
+So I think this is really interesting in terms of what microdata can tell us about pressing public policy challenges.
+
+It shows us that there is vast inequality here. It also shows us that one solution that researchers thought was there turns out not to be there.
+
+Once we control properly for a confounding variable. Does everyone see that kind of debate and how that matters in this setting?
+
+Now, what does that leave us to think about DAGs? Well, it means that first regression is great for making predictions.
+
+We talked about that.
+
+Second, we have to be very, very careful when we attribute causation to a regression context because we always, always worry about confounders.
+
+So in other words, omitted variables that are causing both the x and the y.
+
+We can use regressions to think about causation. But we have to be very, very careful.
+
+And in a lot of practical settings, we may actually never feel confident that we've actually dealt enough with the potential confounders.
+
+I confess, if I had looked at this, I would have thought, wow, if you've got 65 explanatory variables,
+
+surely somewhere in there is the confounder that you would worry about.
+
+Or if the confounder itself is not in there,
+
+surely you've got some variable like correlates enough with the confounder that it will help to control for it.
+
+So I actually find it quite striking that one other variable, one dummy variable no less,
+
+you could include as a control and the whole result goes away.
+
+And I think this is always something of a worry about using observational data like this.
+
+In order to think about causation, we're going to talk about randomised controlled trials in two weeks time.
+
+And I'll talk briefly about an experiment conducted in Oakland, California,
+
+which actually tries to take an experimental approach to the same issue, not with babies.
+
+There's a low income setting,
+
+and they've got random assignment of doctors in order to see whether doctors actually spend more or less time with people from a similar background.
+
+In this case, a similar racial background, but you can imagine other kind of similarities.
+
+So we'll think about an experimental approach to this question in two weeks time.
+
+But I hope this is an interesting insight into the way that regression can be important for informing public policy debates,
+
+but also the way that omitted variables can then enter that discussion in tricky ways.
+
+So here's what we've done today. We have talked about regression as prediction.
+
+And remember I tricked you all by saying is it linear or is it non-linear? It's both.
+
+We can have nonlinear functions of X by including them as regressors.
+
+Second, we can put it dummy variables in order to allow additional flexibility, and in particular in order to think about binary categories.
+
+So we had transport before the coffee break. And then we actually saw it come up here.
+
+We had two dummy variables.
+
+And then the interaction of those dummy variables to capture the setting where the baby's family and the doctor are both black.
+
+And then finally we've talked about regression and causation. We've seen some of the problems that you need to include something as a control.
+
+If you think it operates as an omitted variable or a confounder. We did that using directed acyclic graphs.
+
+So next week we're going to do loads of matrix algebra. You don't have pre reading.
+
+While you can do you can do the readings if you want but you have pre watching. I've got three links here.
+
+I want you to go and watch these three videos.
+
+This is operate as a revision of some matrix algebra and some very nice illustration of matrix principles in a very graphical way.
+
+I'll do a little bit of revision of matrices next week,
+
+but mostly I expect you to turn up understanding and remembering how to multiply matrices and remembering some of the key rules about,
+
+for example, inversions. Thanks very much guys.
+
+I will look forward to seeing you next week. Have a great week! Come and chat if you've got questions.
+

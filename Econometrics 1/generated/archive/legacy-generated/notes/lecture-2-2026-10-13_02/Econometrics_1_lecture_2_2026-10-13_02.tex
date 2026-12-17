@@ -1,0 +1,448 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[british]{babel}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Econometrics 1}
+\fancyhead[R]{\small Study notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\footnotesize\textcolor{gray}{[#1, #2]}}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\LARGE\bfseries Econometrics 1 --- Lecture 2: Lecture materials\par}
+  \vspace{0.6cm}
+  {\large Econometrics 1\par}
+  \vspace{0.3cm}
+  {\large 2026--27\par}
+  \vfill
+  {\small CITATION-FREE STUDY NOTES: content not independently fact-checked\par}
+\end{titlepage}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\section{Lecture 2: Lecture materials (13 October 2026)}
+
+\label{lecture:2}
+
+\subsection{Module Overview}
+\begin{itemize}
+\item Module structured into four parts: Regression, Experiments and Natural Experiments, Panel Data and Event Studies, Discrete Choice.
+\end{itemize}
+\subsection{Regression as Prediction}
+\begin{itemize}
+\item Continuing discussion on regression as prediction with emphasis on non-linear functions of explanatory variables.
+\item Introduce dummy variables to allow additional flexibility.
+\item Consider regression and causation using Directed Acyclic Graphs.
+\item Continuing prediction exercise.
+\item Linear prediction: $\hat{y}$i = $\hat{\beta}$0 + $\hat{\beta}$1 $\cdot$ xi
+\item Quadratic prediction: $\hat{y}$i = $\hat{\beta}$0 + $\hat{\beta}$1 $\cdot$ xi + $\hat{\beta}$2 $\cdot$ x2i
+\item Continue discussing regression as prediction with emphasis on non-linear functions of explanatory variables
+\end{itemize}
+\subsection{Data Description}
+\begin{itemize}
+\item Sample size: \textasciitilde{}650 very small enterprises.
+\item Location: Based in and around Lahore, Pakistan.
+\item Collection purpose: Asset-based microfinance for microenterprises (Bari et al, 2024).
+\item Sample size: \textasciitilde{}650 small enterprises in/around Lahore, Pakistan.
+\item Data source: Bari et al (2024) 'Asset-based Microfinance for Microenterprises'.
+\item Objective: Predict firms'' revenues.
+\item Concern 1: Allow more flexible function between revenues and fixed capital stock.
+\item Concern 2: Incorporate information on whether firm is in transportation sector.
+\end{itemize}
+\subsection{Multiple Regression Model}
+\begin{itemize}
+\item Multiple regression model extends simple linear regression.
+\item Multiple regression model allows outcome to depend on more than one regressor.
+\item S\&W: 8.2
+\item Multiple regression model extends simple linear regression to allow outcome to depend on more than one regressor.
+\item yi = $\beta$1 $\cdot$ xi + $\epsilon$i
+\item $\beta$1 $\equiv$ arg min $\Sigma$ (yi -- $\beta$1 $\cdot$ xi)\textasciicircum{}2
+\item Multiple regression model extends simple linear regression to allow outcome dependence on multiple regressors.
+\item Model: yi = $\beta$0 + $\beta$1 $\cdot$ xi + $\beta$2 $\cdot$ x2i + $\epsilon$i
+\item Estimation: $\hat{\beta}$0, $\hat{\beta}$1, $\hat{\beta}$2 $\equiv$ arg min $\Sigma$ (yi -- $\beta$0 -- $\beta$1 $\cdot$ xi -- $\beta$2 $\cdot$ x2i)$^{2}$
+\item Quadratic regression model is a non-linear regression function including X and X$^{2}$ as regressors.
+\item Transition from linear fit to quadratic fit.
+\item Linear prediction from Lecture 1: $\hat{y}$i = $\hat{\beta}$ $\cdot$ xi
+\item Demeaned Log(Monthly Revenue): Business 0
+\item Quadratic prediction in Lecture 2: $\hat{y}$i = $\hat{\beta}$0 + $\hat{\beta}$1 $\cdot$ xi + $\hat{\beta}$2 $\cdot$ x2i
+\item Business Revenue: Log(Monthly)
+\item Question: Is this a good (useful) model fit?
+\item Variables: Log(Monthly Revenue), Log(Total Business Assets)
+\end{itemize}
+\subsection{Demeaning Variables}
+\begin{itemize}
+\item Variables are demeaned
+\end{itemize}
+\subsection{Quadratic Prediction}
+\begin{itemize}
+\item Quadratic prediction from Lecture 2: $\hat{y}$i = $\hat{\beta}$0 + $\hat{\beta}$1 $\cdot$ xi + $\hat{\beta}$2 $\cdot$ x2i
+\item Test H0: $\beta$2 = 0, obtain p < 0.0001
+\item Why stop at two...?
+\end{itemize}
+\subsection{Cubic Regression Model}
+\begin{itemize}
+\item Definition: Cubic regression model
+\begin{itemize}
+    \item A non-linear regression function that includes X, X2 and X3 as regressors
+    \item Non-linear regression function including X, X$^{2}$, and X$^{3}$ as regressors
+    \item Model equation: yi = $\beta$0 + $\beta$1$\cdot$xi + $\beta$2$\cdot$x$^{2}$i + $\beta$3$\cdot$x$^{3}$i + $\epsilon$i
+    \item Estimation: $\hat{\beta}$0, $\hat{\beta}$1, $\hat{\beta}$2, $\hat{\beta}$3 $\equiv$ arg min $\Sigma$ (yi -- $\beta$0 -- $\beta$1$\cdot$xi -- $\beta$2$\cdot$x$^{2}$i -- $\beta$3$\cdot$x$^{3}$i)$^{2}$
+    \item From linear fit to quadratic fit to cubic fit
+    \item Cubic prediction: $\hat{y}$i = $\hat{\beta}$0 + $\hat{\beta}$1 $\cdot$ xi + $\hat{\beta}$2 $\cdot$ x2i + $\hat{\beta}$3 $\cdot$ x3i
+\end{itemize}
+\end{itemize}
+\subsection{Kernel Regression}
+\begin{itemize}
+\item From cubic fit to a kernel regression
+\begin{itemize}
+    \item Note: Adding additional polynomial terms like this is one way of allowing a more flexible function
+    \item Adding additional polynomial terms allows more flexible function
+    \item Alternative: calculate a ``moving average'' respect to xi
+    \item This is sometimes called a ``kernel regression''
+    \item This is called a ``kernel regression''
+    \item Kernel regression is beyond scope of this module
+    \item May be useful for future analytical work
+\end{itemize}
+\end{itemize}
+\subsection{Dummy Variables}
+\begin{itemize}
+\item Dummy variable (or 'binary variable' or 'indicator variable') is a variable that takes values either 0 or 1
+\begin{itemize}
+    \item Dummy variable is used to indicate a binary outcome
+    \item Dummy variable indicates a binary outcome
+\end{itemize}
+\end{itemize}
+\subsection{Additional points}
+\begin{itemize}
+\item yi = $\beta$0 + $\beta$1$\cdot$xi + $\beta$2$\cdot$x$^{2}$i + $\epsilon$i
+\item $\beta$0, $\beta$1, $\beta$2 $\equiv$ arg min $\Sigma$ (yi -- $\beta$0 -- $\beta$1$\cdot$xi -- $\beta$2$\cdot$x$^{2}$i)$^{2}$
+\item Cubic regression model: non-linear regression function including X, X$^{2}$, X$^{3}$ as regressors.
+\item Source: S\&W: 8.3
+\item Topic: Some financed assets
+\item Di = 1
+\item Di = 0
+\item Regressing on a dummy
+\item 2: Demeaned Revenue: Business 0
+\item -1: Log(Monthly)
+\item -4 to 2: Log(Total Business Assets): Demeaned
+\item Demeaned Log(Monthly Revenue): Business
+\item Demeaned Log(Total Business Assets):
+\item -1 Log(Total Business Assets): Demeaned
+\item Alternative: calculate a moving average respect to xi
+\item Revenue as common effect: include as control (optional)
+\item Regressing on a dummy to compare earnings between transportation and non-transportation sectors
+\item Transportation sector? No: Log(Monthly Business Revenue): -0.036
+\item Transportation sector? Yes: Log(Monthly Business Revenue): 0.278
+\item Dummy: Transportation sector
+\item Plot shows scatter plot and a line of best fit
+\item Management is a variable in the DAG.
+\item Log(capital) is a variable in the DAG.
+\item Log(revenues) is a variable in the DAG.
+\item Management quality as mediator: do not include as control
+\end{itemize}
+\subsection{Dummy Variable Regression}
+\begin{itemize}
+\item Example: Di = 1 if respondent i is in transportation sector, else 0
+\begin{itemize}
+    \item Objective: Determine if transportation sector respondents earn higher revenues than non-transportation sector respondents
+    \item Regressing on a dummy variable to compare log monthly business revenue between transportation and non-transportation sectors.
+    \item Transportation sector dummy variable: 0 for No, 1 for Yes.
+    \item Log(Monthly Business Revenue): Demeaned
+    \item Coefficient for No: -0.036
+    \item Coefficient for Yes: 0.278
+    \item Simple regression model: yi = $\beta$0 + $\beta$1 $\cdot$ Di + $\epsilon$i
+    \item Regression model estimates Log(Monthly Business Revenue) demeaned.
+    \item Dummy variable: Transportation sector coefficient is 0.312.
+    \item Standard error for dummy variable is 0.0924, significant at p < 0.001.
+    \item Constant term is -0.0360 with standard error 0.0314.
+    \item Total observations: 650.
+    \item Standard errors reported in parentheses.
+    \item Regressing on a dummy: Scatter plot
+    \item Scatter plot and a line of best fit visualise the regression
+    \item Plot helps regression understand difference between dummy Di = 0 and Di = 1
+    \item Variable is Business Revenue: Log(Monthly)
+    \item We would rarely actually show such a plot (though!)
+    \item Plot relates to Log(Monthly Revenue): Business
+    \item Dummy: Transportation sector / no
+\end{itemize}
+\end{itemize}
+\subsection{Interaction Terms}
+\begin{itemize}
+\item Interaction term: regressor formed as product of two other regressors
+\begin{itemize}
+    \item Interaction terms with dummy variables estimate alternative models simultaneously
+    \item Interaction terms mimic ``if'' statements in modeling
+    \item Example: $\alpha$0 + $\alpha$1$\cdot$Xi + $\epsilon$i if not in transportation sector
+    \item Example: $\alpha$0 + $\beta$0 + ($\alpha$1 + $\beta$1)$\cdot$Xi + $\epsilon$i if in transportation sector
+    \item Alternative models resemble ``if'' statements
+    \item Example: yi = $\alpha$0 + $\beta$0$\cdot$Di + $\alpha$1$\cdot$Xi + $\beta$1$\cdot$Di$\cdot$Xi + $\epsilon$i
+    \item Model differs based on dummy variable Di (transportation sector indicator)
+\end{itemize}
+\end{itemize}
+\subsection{Dummy Variables and Heterogeneity}
+\begin{itemize}
+\item Dummy variables and heterogeneity in all parameters
+\begin{itemize}
+    \item Transportation / Not transportation
+    \item Demeaned Log(Monthly Revenue): -1-2
+    \item Business: Log(Total Business Assets): Demeaned
+    \item Predicted revenues: Transportation
+    \item Predicted revenues: Not transportation
+    \item Dummy variables and heterogeneity in some (not all) parameters
+    \item Estimate model where slope between assets and revenue is equal for transportation and non-transportation groups
+    \item Intercept differs between transportation and non-transportation groups
+    \item Model assumes slope between assets and revenue is equal across transportation and non-transportation groups.
+    \item Model assumes intercept differs between transportation and non-transportation groups.
+    \item Modification requires introducing a dummy variable for transportation status.
+\end{itemize}
+\end{itemize}
+\subsection{Related Materials}
+\begin{itemize}
+\item Ted Joyce's commentary is referenced in Related Materials.
+\end{itemize}
+\subsection{Model Specification with Group Effects}
+\begin{itemize}
+\item Restriction: slope coefficients for assets are constrained to be equal across groups.
+\begin{itemize}
+    \item Equation: yi = $\alpha$0 + $\beta$0 $\cdot$ Di + $\alpha$1 $\cdot$ Xi + $\beta$1 $\cdot$ Di $\cdot$ Xi + $\epsilon$i
+    \item Model allows intercept to differ between groups
+    \item Intercept allowed to vary by group via dummy variable interaction
+    \item Model allows for heterogeneity in parameters (some, not all parameters vary by group)
+    \item $\alpha$0 is intercept for reference group
+    \item Dummy variable Di represents group membership (e.g., transportation vs. non-transportation)
+    \item Xi represents continuous variable (e.g., Log(Total Business Assets))
+    \item Demeaned variables used in regression
+    \item Equation: yi = $\alpha$0 + $\beta$0 $\cdot$ Di + $\alpha$1 $\cdot$ Xi + $\epsilon$i
+    \item For a model including dummy variable Di, ask: 1. What does model specify when Di = 0?
+    \item For a model including dummy variable Di, ask: 2. What does model specify when Di = 1?
+    \item Warning: The ``dummy variable trap''
+    \item Example: Di is dummy for being in transportation sector; Ni is dummy for not being in transportation sector
+    \item Model: yi = $\beta$0 + $\beta$1 $\cdot$ Di + $\beta$2 $\cdot$ Ni + $\epsilon$i
+    \item Issue: Di and Ni are perfectly collinear (Di = 1 - Ni)
+    \item Fix: Omit one dummy variable to avoid perfect multicollinearity
+    \item Models considered can be written as regressions of general form
+    \item Intercept term $\beta$0 is explicitly mentioned as a question in the text
+\end{itemize}
+\end{itemize}
+\subsection{Ordinary Least Squares (OLS) Estimation}
+\begin{itemize}
+\item Definition: Ordinary Least Squares (OLS) estimator minimizes the sum of squared residuals
+\begin{itemize}
+    \item OLS estimator is for regression intercept and slope(s)
+    \item General formula for OLS estimation will be provided next week
+\end{itemize}
+\end{itemize}
+\subsection{Transition from Prediction to Causation}
+\begin{itemize}
+\item Lecture topic: From prediction to causation
+\begin{itemize}
+    \item Source: S\&W: 6.1
+    \item Focus: Transition from prediction to causation
+    \item Duration of discussion on prediction: 3 hours
+    \item Lecture discusses transition from prediction to causation
+    \item Previous three hours focused on prediction, which is important for many econometric applications
+    \item Interest often lies in understanding whether variables cause particular outcomes
+    \item Approach to causation starts with a graphical method
+    \item Note on 'correlation is not causation' and when this holds
+    \item Introducing management quality
+    \item Have a measure of the quality of management practices within the microenterprise
+    \item Examples include marketing practices, inventory control, record-keeping, strategic planning
+    \item S\&W: 6.1 introduces measure of management quality in microenterprises
+    \item Management quality includes marketing practices, inventory control, record-keeping, strategic planning
+    \item Question: Better management practices may allow firms to accumulate more capital
+    \item Question: Better management practices may help firms earn higher revenues
+    \item S\&W: 6.1 discusses management quality and firm capital
+    \item Graph shows relationship between management score and firm capital
+    \item Management score ranges from -2 to 3
+    \item Management score ranges from -2 to 2
+    \item Firm capital is represented as log(total business assets)
+    \item Log(total business assets) is demeaned
+    \item Log(Monthly Business Revenue) is demeaned
+    \item Vertical axis labeled 'Log(Monthly Business Revenue): Demeaned'
+    \item Graph shows relationship between management score and log(Monthly Business Revenue)
+    \item S\&W: 6.1 discusses management quality and firm revenue
+    \item Definition: Graph (in the network sense)
+    \item Definition: Graph (in the network sense) - A graph is a set of nodes connected by edges.
+    \item Definition: Directed Graph
+    \item Definition: Directed Graph - A directed graph is a graph where every edge has a direction.
+    \item Definition: Directed Acyclic Graph
+    \item DAGs useful for rigorously thinking about causation
+    \item DAGs help determine which variables to include in regressions
+    \item Directed Acyclic Graphs (DAGs) are useful for rigorously thinking about causation.
+    \item DAGs help determine which variables to include in regressions.
+    \item Example: log(capital) causes log(revenues).
+\end{itemize}
+\end{itemize}
+\subsection{Directed Acyclic Graph (DAG) and Confounding}
+\begin{itemize}
+\item Directed Acyclic Graph (DAG) illustrates management as a confounder
+\begin{itemize}
+    \item Management quality is positioned between log(capital) and log(revenues)
+    \item log(capital) is a variable in the DAG
+    \item log(revenues) is a variable in the DAG
+    \item Management quality is a confounder affecting both log(capital) and log(revenues)
+    \item Confounders must be included as regressors to control for their effect
+    \item Omitting a confounder z (e.g., management quality) when regressing y (e.g., log(revenue)) on x (e.g., log(capital)) leads to omitted variable bias
+    \item Omitted variable bias results in the regression not estimating the causal impact of y on x
+    \item Confounders must be included as regressors to estimate causal impact
+    \item Omitting a confounder z (e.g., management quality) leads to omitted variable bias
+    \item Omitted variable bias is bias in estimator due to exclusion of a variable that affects both outcome (y) and regressor (x)
+    \item Omitted variable bias refers to bias in estimator due to omitting a variable that causes outcome (y) and regressor (x)
+    \item Textbook definition of omitted variable bias differs from the one provided
+\end{itemize}
+\end{itemize}
+\subsection{Data-Generating Process and Omitted Variable Bias}
+\begin{itemize}
+\item Data-generating process with de-meaned variables: xi = $\alpha$1 $\cdot$ zi + $\mu$i
+\begin{itemize}
+    \item Data-generating process with de-meaned variables: yi = $\beta$1 $\cdot$ xi + $\beta$2 $\cdot$ zi + $\epsilon$i
+    \item Regression of yi on xi omits zi
+    \item $\beta$1 estimate formula: [$\Sigma$xi$\cdot$yi] / [$\Sigma$x2i]
+    \item $\beta$1 = $\beta$1 $\cdot$ [$\Sigma$x2i / $\Sigma$x2i] + $\beta$2 $\cdot$ [$\Sigma$xi$\cdot$zi / $\Sigma$x2i] + [$\Sigma$xi$\cdot$$\epsilon$i / $\Sigma$x2i]
+    \item Data-generating process: xi = $\alpha$1 $\cdot$ zi + $\mu$i; yi = $\beta$1 $\cdot$ xi + $\beta$2 $\cdot$ zi + $\epsilon$i
+    \item Regression: yi on xi (omitting zi)
+    \item $\beta$1 estimate formula: [$\Sigma$xi$\cdot$yi / $\Sigma$x2i] = $\beta$1$\cdot$[$\Sigma$xi$\cdot$xi / $\Sigma$x2i] + $\beta$2$\cdot$[$\Sigma$xi$\cdot$zi / $\Sigma$x2i] + [$\Sigma$xi$\cdot$$\epsilon$i / $\Sigma$x2i]
+    \item plim $\beta$1 = $\beta$1 + $\beta$2$\cdot$[$\Sigma$xi$\cdot$zi / $\Sigma$x2i]
+    \item Regress yi on xi (omitting zi)
+    \item $\beta$1 = [$\Sigma$xi$\cdot$yi / $\Sigma$x2i] - [$\Sigma$xi$\cdot$zi / $\Sigma$x2i]$\cdot$$\beta$2 - [$\Sigma$xi$\cdot$$\epsilon$i / $\Sigma$x2i]
+    \item plim $\beta$1 = $\beta$1 $\cdot$ [$\Sigma$x2i / $\Sigma$x2i] + $\beta$2 $\cdot$ [$\Sigma$xi$\cdot$zi / $\Sigma$x2i]
+    \item plim $\beta$1 = $\beta$1 + $\beta$2 $\cdot$ [Cov(x,z)/Var(x)]
+    \item $\hat{\beta}$1 = [$\Sigma$xi$\cdot$yi] / [$\Sigma$x2i]
+    \item $\hat{\beta}$1 = $\beta$1 + $\beta$2 $\cdot$ [Cov(x,z)/Var(x)]
+    \item plim $\hat{\beta}$1 = $\beta$1 + $\beta$2 $\cdot$ [Cov(x,z)/Var(x)]
+\end{itemize}
+\end{itemize}
+\subsection{Control Variables and Causal Assumptions}
+\begin{itemize}
+\item Choice of controls depends on assumptions about causal structure
+\begin{itemize}
+    \item Question: Should include in regression any variable that might correlate with firm capital as a control
+    \item Including any variable that correlates with firm capital is not necessarily correct
+    \item Control variables should be selected based on causal assumptions
+    \item Alternative causal structures involving capital, revenue, and management quality are discussed
+\end{itemize}
+\end{itemize}
+\subsection{DAG and Causal Relationships}
+\begin{itemize}
+\item Directed Acyclic Graph (DAG) shows log(capital) causes log(revenues)
+\begin{itemize}
+    \item Directed Acyclic Graph (DAG) shows revenue as a 'common effect'.
+    \item Management is a potential confounder between log(capital) and log(revenues)
+    \item Including management as a control variable may help adjust for confounding
+    \item Whether to include management depends on its causal relationship with revenue
+    \item Directed Acyclic Graph (DAG) shows management as a mediator
+    \item Management is positioned between log(capital) and log(revenues)
+    \item Including management as a control variable may obscure mediation effect
+    \item Control variable inclusion depends on causal interpretation and research question
+    \item Directed Acyclic Graph (DAG) shows management as a 'collider'.
+    \item Management is positioned between log(capital) and log(revenues).
+    \item Management acts as a collider in the causal pathway between log(capital) and log(revenues).
+    \item Management is between log(capital) and log(revenues).
+    \item Including management as a control variable may introduce bias due to collider stratification.
+    \item Should not include management as a control variable in this case.
+    \item Directed Acyclic Graph (DAG) shows management as a 'downstream effect'.
+    \item log(capital) and log(revenues) are variables in the DAG.
+    \item Management is depicted as a consequence, not a cause, in the DAG.
+    \item Question: Should management be included as a control variable?
+    \item Question: Why or why not?
+    \item Should include management quality as a control? Depends on belief about its role
+\end{itemize}
+\end{itemize}
+\subsection{Management Quality in Models}
+\begin{itemize}
+\item Management quality as confounder: include as control
+\begin{itemize}
+    \item Management quality as mediator: do not include
+    \item Management quality as collider: do not include
+    \item Management quality as downstream effect: no / no
+    \item Definition: 'Bad controls' -- including management quality in these cases biases causal effect estimate
+\end{itemize}
+\item Revenue as common effect: optional
+\item Management quality as downstream effect: do not include as control
+\item Management quality as collider: do not include as control
+\end{itemize}
+\subsection{Model Results}
+\begin{itemize}
+\item Model (1): Log(Total Business Assets) coefficient is 0.217 (0.0199)$\ast$$\ast$$\ast$
+\item Model (1): Constant is 4.831 (0.138)$\ast$$\ast$$\ast$
+\item Model (1) R-squared is 0.16
+\item Standard errors in parentheses
+\item Model (2): Log(Total Business Assets) coefficient is 0.208 (0.0201)$\ast$$\ast$$\ast$
+\item Model (2): Management score coefficient is 0.0783 (0.0276)$\ast$$\ast$
+\item Model (2): Constant is 4.893 (0.139)$\ast$$\ast$$\ast$
+\item Model (2) R-squared is 0.17
+\item Both models have 650 observations
+\end{itemize}
+\subsection{Infant Mortality Debate}
+\begin{itemize}
+\item Discussion focuses on confounders in real-world debates
+\item Prominent recent debate topic: infant mortality
+\item Estimating equation: yij = $\beta$1$\cdot$Ri + $\beta$2$\cdot$Rj + $\beta$3$\cdot$Ri$\cdot$Rj + $\Sigma$$\gamma$k$\cdot$xk,ij + $\epsilon$ij
+\begin{itemize}
+    \item Ri: dummy variable for baby i being Black
+    \item Rj: dummy variable for doctor j being Black
+    \item xk,ij: controls for insurance, comorbidities, hospital effects, doctor effects
+\end{itemize}
+\item Data covers Florida hospital patients from 1992 to Q3 2015
+\item Greenwood et al (2020) study estimates $\beta$3 coefficient of -0.136
+\item Standard error for $\beta$3 is 0.0052 with $\ast$$\ast$$\ast$ significance
+\item Mean newborn mortality (Black babies) is 0.8
+\item Total observations: 1,863,837
+\item R-squared value: 0.164
+\item Standard errors are reported in parentheses
+\item ``Very low birth weight'' defined as under 1,500 g
+\item 1.13\% of White newborns have very low birth weight
+\item 2.96\% of Black newborns have very low birth weight
+\item Data from Borjas and VerBruggen (2024)
+\item Greenwood et al (2020) model (1): $\beta$3 = -0.136 (0.0052)$\ast$$\ast$$\ast$
+\item Greenwood et al (2020) model (2): $\beta$3 = -0.033 (0.0039)$\ast$$\ast$$\ast$
+\item Model (1) infant mortality ($\times$ 100): R-squared = 0.164
+\item Model (2) infant mortality ($\times$ 100): R-squared = 0.209
+\item Both models have 1,863,837 observations
+\item Mean newborn mortality (Black babies) = 0.8 in both models
+\item Adding an omitted variable to the model in the PNAS paper on physician-patient racial concordance changes the result.
+\begin{itemize}
+    \item The omitted variable is viewed as a confounding variable.
+    \item The variable's inclusion alters the original findings.
+\end{itemize}
+\item Gratitude expressed to Borjas \& VerBruggen for advancing the science.
+\end{itemize}
+\subsection{Directed Acyclic Graph (DAG)}
+\begin{itemize}
+\item Directed Acyclic Graph (DAG) shows 'Very low birthweight' as a confounder
+\item Very low birthweight is positioned between Black baby and Infant mortality
+\item Black baby is connected to Black doctor
+\end{itemize}
+\subsection{Lecture Outline}
+\begin{itemize}
+\item Outline for today's lecture includes continued discussion on regression as prediction with emphasis on non-linear functions of explanatory variables
+\item Introduced dummy variables to allow additional flexibility in regression models
+\item Considered regression and causation using Directed Acyclic Graphs (DAGs)
+\end{itemize}
+\subsection{Previously covered}
+\begin{itemize}
+\item This content repeats material covered in Lecture 1 (2026-10-06\_01); see that earlier section. No distinct point is added here.
+\end{itemize}
+\end{document}

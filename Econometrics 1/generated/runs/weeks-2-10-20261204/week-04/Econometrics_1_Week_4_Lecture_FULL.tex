@@ -1,0 +1,179 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{upquote}
+\usepackage[british]{babel}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Econometrics 1}
+\fancyhead[R]{\small Study notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\footnotesize\textcolor{gray}{[#1, #2]}}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{gray}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+
+\usepackage{needspace,fancyvrb,multicol}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\fvset{fontsize=\small}
+\hypersetup{hypertexnames=false}
+
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\LARGE\bfseries Econometrics 1: Week 4 --- Lecture\par}
+  \vspace{0.6cm}
+  {\large Econometrics 1\par}
+  \vspace{0.3cm}
+  {\large Autumn term 2026\par}
+  \vfill
+  {\small Source and review edition\par}
+\end{titlepage}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\section{Lecture 4: Randomised Controlled Trials (27 October 2026)}
+% Body only; the parent supplies the dated lecture heading and contents.
+\subsection{Why randomise?}
+\begin{itemize}
+\item \textbf{Programme evaluation} estimates the effect of an intervention (the \textbf{treatment}). In a randomised controlled trial (RCT), the treatment group is assigned the intervention and the control group is assigned the comparison condition. The control condition can be business as usual rather than no service at all. The \textbf{treatment effect} is a causal effect relative to that comparison.
+\item \textbf{Selection in observational data.} Comparing firms that borrow with those that do not can confuse the effect of finance with demand, lender selection and investment opportunities. For instance, entrepreneurial drive and expected returns can affect both access to credit and later family outcomes, including spending on girls' education. Good predictors or a long list of controls do not guarantee that all such pathways are blocked.
+\end{itemize}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.78\linewidth]{lecture-figures/randomisation-dag.pdf}
+\caption{Randomly assigned access to microfinance creates an exogenous contrast.}
+\end{figure}
+\begin{itemize}
+\item \textbf{Randomise the offer, not acceptance.} A lottery makes assignment independent of the units' underlying characteristics and potential outcomes under simple randomisation; within a stratified design this holds conditional on the randomisation strata. It removes systematic selection into the offer, not self-selection into take-up. Groups are comparable in expectation, not identical in each finite sample.
+\item \textbf{Fisher's tea experiment (1935).} Prepare four milk-first and four tea-first cups; randomise the order and withhold each cup's preparation from the taster. The number correctly classified can then be compared with what chance guessing would produce under the known design. The point is to design the source of variation before observing the outcome.
+\end{itemize}
+\sourcecite{slides}{pp. 5--15, 35--39}
+\sourcecite{caption1}{lines 110--374, 550--588}
+\sourcecite{caption2}{lines 104--320, 526--574}
+
+\subsection{Field experiment: shared-ownership microfinance in Lahore}
+\begin{itemize}
+\item \textbf{Questions.} Is there demand for shared-ownership asset finance, what does the offer do to business and household outcomes, and does repayment flexibility matter? The first wave of microcredit evaluations generally found low take-up and little evidence of large average income effects. Cash or asset grants and graduation programmes documented promising returns in some settings; work on grace periods and asset collateralisation suggested that contract design can affect investment, profits or take-up.
+\item \textbf{Eligible population.} Bari et al. study 757 urban or semi-urban microenterprise owners in and around Lahore. They had completed at least one loan cycle with Akhuwat, reached its usual US\$475 limit and expressed interest in buying a fixed business asset worth up to about US\$1,900. The new financing offered up to about US\$1,700. Respondents averaged 37 years old and 10 years in business; 92\% were men. The average business had about one employee, US\$900 in fixed assets, US\$700 in monthly revenue and US\$250 in monthly profits. This trial sample is distinct from the roughly 650 baseline observations used in the prediction regressions.
+\item \textbf{Diminishing musharakah.} The lender and client jointly buy the asset; a partnership (\emph{musharakah}) is combined with rent (\emph{ijarah}), roughly like hire purchase with a growing ownership interest. The client buys out the institution's share over time and pays rent at 12\% annually on the remaining share. The default procedure reflects shared ownership.
+  \begin{itemize}
+  \item \textbf{Fixed:} a linear ownership-repayment schedule. In the slide's US\$1,000 example, the institution initially owns 90\%; US\$50 buys five percentage points each month. Monthly rent falls from US\$9 to US\$0.50 over 18 months; the payments shown total US\$900 in ownership purchases and US\$85.50 in rent (excluding the client's initial share).
+  \item \textbf{Flexible:} half the fixed repayment obligation, with the option to pay more. \textbf{Control:} eligibility for a conventional zero-interest loan up to US\$475, not exclusion from all borrowing.
+  \end{itemize}
+\end{itemize}
+\sourcecite{slides}{pp. 16--34}
+\sourcecite{caption1}{lines 380--550}
+\sourcecite{caption2}{lines 326--528}
+\begin{figure}[H]
+\centering
+\includegraphics[height=.23\textheight]{lecture-figures/flow.pdf}\hfill
+\includegraphics[height=.23\textheight]{lecture-figures/assets-financed.pdf}
+\caption{Randomised assignment and actual take-up (left); assets financed (right).}
+\end{figure}
+\begin{itemize}
+\item \textbf{Assignment versus choices after assignment.} A stratified lottery sought balance across similar firms (roughly two of each arm within groups of six). Of 254 controls, none received the new product. Of 257 assigned fixed, 136 accepted and 121 declined. Of 246 assigned flexible, 124 took flexible, 21 chose fixed and 101 took neither. Thus $281/503\simeq 56\%$ of those offered accepted one of the new contracts in the flow diagram. The ITT keeps all participants in their assigned arms, including the flexible-to-fixed switchers. Rickshaws were the most common assets financed; other examples include sewing and manufacturing/welding machines.
+\item \textbf{Balance table.} Compare pre-treatment characteristics across assigned groups (not takers versus non-takers). For example, baseline age averaged 37.10, 37.97 and 38.65 in control, fixed and flexible; transport-sector shares were 0.21, 0.21 and 0.20. The table includes group means, standard errors and pairwise normalised differences that express imbalances relative to variable dispersion. Large systematic differences deserve investigation, but chance differences are possible and observed balance cannot prove balance in every unmeasured characteristic. Precision and baseline comparability are reasons to stratify before randomising.
+\end{itemize}
+\sourceinfo{The summary reports take-up as 57\%; the displayed assignment/take-up counts give $281/503=55.9\%$. The denominators or definitions may differ. The third research question appears on p. 20 and was mentioned live; the lecture gives no separate estimate of the value of flexibility.}
+\sourcecite{slides}{pp. 35--43, 67--69}
+\sourcecite{caption1}{lines 588--860}
+\sourcecite{caption2}{lines 574--868}
+
+\subsection{Potential outcomes, difference in means and ITT}
+\begin{itemize}
+\item \textbf{Potential outcomes (Rubin causal model).} When treatment means the offer, let $Y_i(1)$ be the outcome for unit $i$ if offered the product, and $Y_i(0)$ the outcome if not offered. The individual effect is $Y_i(1)-Y_i(0)$. The \textbf{fundamental problem of causal inference} is that only one of those potential outcomes is observed for any given unit; observing the same person before and after is not observing both potential outcomes at the same time.
+\item \textbf{Average treatment effect.} $\operatorname{ATE}=E[Y_i(1)-Y_i(0)]$, allowing effects to differ across units. With a well-defined intervention and no interference, the observed outcome is $Y_i=M_iY_i(1)+(1-M_i)Y_i(0)$, where $M_i$ indicates assignment. Under simple randomisation, $M_i\perp (Y_i(1),Y_i(0))$ and both arms have positive probability, so
+\[
+\begin{aligned}
+&E[Y_i\mid M_i=1]-E[Y_i\mid M_i=0]\\
+ &\qquad=E[Y_i(1)\mid M_i=1]-E[Y_i(0)\mid M_i=0]\\
+ &\qquad=E[Y_i(1)-Y_i(0)].
+\end{aligned}
+\]
+Within strata the same reasoning applies conditionally; average the stratum effects using the target population's stratum weights if assignment rates differ across strata. \emph{In words:} each arm reveals one potential outcome; random assignment makes the other arm a credible stand-in for the missing average counterfactual.
+\item \textbf{Simple regression.} Let $y_i$ be the respondent's average follow-up outcome at 3, 6, 12, 18 and 24 months. In $y_i=\beta_0+\beta_1M_i+\varepsilon_i$, the intercept estimates the control mean and the slope estimates the treatment-minus-control mean (Lecture 2's dummy regression). This is the \textbf{intention-to-treat (ITT)} effect of being offered the product, not the effect of accepting it. Imperfect compliance does not invalidate an assignment contrast, but regressing on take-up instead generally reintroduces selection. An effect of receipt requires a different identification argument (see Lecture 5).
+\item \textbf{Actual ANCOVA specification.} The study pools person-wave observations and estimates
+\[y_{it}=\beta_0+\beta_1M_i+\beta_2y_{i0}+\phi_{s_i}+\varepsilon_{it},\]
+where $t$ indexes the follow-up wave, $y_{i0}$ is the baseline outcome and $\phi_{s_i}$ is a randomisation-stratum effect. The two offer arms are pooled. A baseline outcome can improve precision without controlling away a treatment mechanism. Cluster standard errors by respondent so observations on the same firm can have correlated errors across waves. This adjusted person-wave regression and the collapsed simple regression need not give numerically identical estimates; missing waves can also change the effective weighting.
+\end{itemize}
+\sourceinfo{Slides pp. 51--52 and 58 use an $it$ error subscript in the collapsed regression; the consistent subscript there is $i$. The ITT derivation makes the design and outcome-observation assumptions explicit.}
+\sourcecite{slides}{pp. 46--58}
+\sourcecite{caption1}{lines 866--1240, 1424--1484}
+\sourcecite{caption2}{lines 870--1396}
+
+\subsection{Reading the trial results}
+\begin{itemize}
+\item \textbf{Business.} The pooled offer raised the probability of running a business by 9 percentage points (SE 2 pp; control mean 80\%), the number of businesses by 0.10 (SE 0.02; mean 0.82), total assets by about US\$401 (SE US\$90; mean US\$1,003, hence about 40\%), and monthly profits by US\$26.93 (SE US\$9.93; mean US\$249.31, about 11\%). The revenue estimate was US\$1.82 (SE US\$39.65) and the employment estimate 0.04 (SE 0.06); neither is clearly different from zero. Fixed assets rose by US\$438 (SE US\$67; mean US\$660), with much less clear changes in cash, accounts receivable and inventories. These business regressions use 3,608 person-wave observations, not that many distinct firms.
+\item \textbf{Households.} Income rose by US\$31.47 (SE US\$12.66; control mean US\$357.35), or about 9\%. Consumption rose by US\$12.95 (SE US\$3.37; control mean US\$220.40), or about 6\%. Savings and household asset estimates were less precise. Food and children's schooling accounted for much of the spending increase; education spending rose about 25\%, particularly for girls. The institution recovered its financing in this setting. Parentheses in the results tables contain clustered SEs, brackets contain $p$-values, and braces contain $q$-values for multiple testing. A printed zero is rounded, not exactly zero.
+\end{itemize}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.32\linewidth]{lecture-figures/fixed-assets-cdf.pdf}\hfill
+\includegraphics[width=.32\linewidth]{lecture-figures/consumption-cdf.pdf}\hfill
+\includegraphics[width=.32\linewidth]{lecture-figures/schooling-cdf.pdf}
+\caption{Empirical CDFs of fixed assets, household consumption and schooling expenditure.}
+\end{figure}
+\begin{itemize}
+\item \textbf{Distribution, not just the mean.} A CDF is $F_Y(a)=\Pr(Y\le a)$; the empirical CDF is the sample fraction at or below $a$. Compare at a fixed dollar threshold: a lower treated CDF means fewer treated observations are at or below that value. The fixed-assets plot shows a clear rightward shift across much of the distribution; the consumption and schooling plots show how the groups separate at different thresholds. Marginal distributions compare groups; they do not show how much each individual gained or establish a shift at every quantile.
+\item \textbf{Comparison with the physician study.} In Oakland, an experiment randomly assigned Black adult men to Black or non-Black physicians and found higher take-up of some preventive services after meeting a Black physician. Time spent and notes were also discussed. This illustrates credible exogenous variation in physician assignment, not a replication of the Florida newborn-mortality result: the people, setting and outcomes differ.
+\end{itemize}
+\sourceinfo{The slide summary rounds the income increase to 8\%; the displayed effect/control mean is $31.47/357.35\approx8.8\%$. Both are descriptive comparisons with the follow-up control mean, not estimated log changes.}
+\sourcecite{slides}{pp. 59--70}
+\sourcecite{caption1}{lines 1242--1422, 1486--1532}
+\sourcecite{caption2}{lines 1398--1528}
+
+\subsection{Internal and external validity}
+\begin{itemize}
+\item \textbf{Internal validity:} whether the causal conclusion is sound for the population and setting studied. \textbf{External validity:} whether it applies in another population, place, time or scale. A loan product that works for experienced Akhuwat borrowers need not work for inexperienced firms, in a different credit market, or at national scale; random assignment alone does not make the sample representative.
+\item \textbf{Missing outcomes (attrition).} Even if assignment is random, being observed at follow-up may not be: if the offer affects response and response depends on outcomes, the groups of respondents are selected. Track response by arm and use follow-up efforts and sensitivity analysis. As an illustration, if one arm has more observed outcomes, trimming from the high or low end of that arm shows sensitivity to who might have been observed; a formal bound requires further assumptions (e.g. monotone selection for Lee-type bounds). Never simply code a missing outcome as zero.
+\item \textbf{Stable Unit Treatment Value Assumption (SUTVA).} The course stresses no interference: a firm's outcome depends on its own assignment, not other firms' assignments. In full, the potential outcomes also require a well-defined treatment (no unmodelled versions); pooling the two offered contracts describes the mix of offers used in this trial. With interference, potential outcomes may instead take the form $Y_i(M_i,\mathbf M_{-i})$, where $\mathbf M_{-i}$ collects other assignments.
+  \begin{itemize}
+  \item \textbf{Positive spillover:} treated firms share funding with controls. If controls improve and other things stay equal, the group gap shrinks relative to a contrast against unaffected controls; a zero gap can coexist with social gains.
+  \item \textbf{Negative spillover:} treated firms take market share from controls. If controls worsen and other things stay equal, the group gap grows, exaggerating gains relative to an unaffected comparator. The difference in observed group means still exists; it need not recover the isolated individual effect or the effect of universal rollout. Geography matters: dispersed Lahore firms are less likely to interact than firms in a single market. Group-level assignment or varying treatment saturation can help study interference.
+  \end{itemize}
+\item \textbf{Hawthorne effect:} people change behaviour because they know they are being observed. What an intervention does under monitoring may differ from what it does in routine deployment. \textbf{John Henry effect:} control participants increase effort because they know they are being compared with treated participants. This can raise the control outcome and narrow an otherwise positive estimated gap. These are behavioural responses to the design, not failures of the random lottery itself.
+\end{itemize}
+\sourcecite{slides}{pp. 73--81}
+\sourcecite{caption1}{lines 1462--1484, 1532--1758}
+\sourcecite{caption2}{lines 1530--1770}
+
+\subsection{Adaptive experiments}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.70\linewidth]{lecture-figures/adaptive.pdf}
+\caption{Changing probabilities of assignment to four job-search arms in Jordan.}
+\end{figure}
+\begin{itemize}
+\item \textbf{Adaptive RCT.} Keep random assignment, but update the probabilities for later participants in light of earlier outcomes. This trades off learning which arm works (exploration) against assigning more participants to promising arms (exploitation). Clinical trials may stop early for safety, clear benefit or futility under an appropriate monitoring plan; an ethical case for adaptation is not permission to stop whenever a conventional $p$-value happens to cross a threshold.
+\item \textbf{Thompson sampling.} Use a statistical model to calculate the probability each arm is best on the target outcome. Assign the next participant to each arm with that probability, then update as new outcomes arrive. A higher probability is not deterministic assignment, and early apparent advantages can disappear as noise averages out. Analysis should respect changing probabilities and entry time; otherwise different arms can overrepresent different cohorts.
+\item \textbf{Caria et al. (2023).} With the International Rescue Committee in Jordan, the study tested cash, job-search information, reminders/nudges and usual services among Syrian refugees and lower-skilled Jordanians. Starting probabilities were $1/4$ each. Subsequent employment responses fed back into allocation; the nudge arm reached around 40\% early, then moved as evidence accumulated. No arm retained a decisive advantage in the aggregate presentation. The same learning-versus-current-performance trade-off motivates adaptive online experiments.
+\end{itemize}
+\sourcecite{slides}{pp. 84--90}
+\sourcecite{caption1}{lines 1760--1886}
+\sourcecite{caption2}{lines 1772--1940}
+
+\clearpage\section*{Source key and review notes}\addcontentsline{toc}{section}{Source key and review notes}\begin{description}
+\item[caption1] \path{MS Econometrics 1 ICBS-03-300 2026-10-27_Captions_English (United Kingdom).txt}
+\item[caption2] \path{MS Econometrics 1 ICBS-LG-LG101 2026-10-27_Captions_English (United Kingdom).txt}
+\item[slides] \path{Econometrics 1 - Lecture 4.pdf}
+\end{description}
+
+\end{document}

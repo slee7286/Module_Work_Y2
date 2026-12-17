@@ -1,0 +1,335 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{upquote}
+\usepackage[british]{babel}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Econometrics 1}
+\fancyhead[R]{\small Study notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\footnotesize\textcolor{gray}{[#1, #2]}}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{gray}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+
+\usepackage{needspace,fancyvrb,multicol}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\fvset{fontsize=\small}
+\hypersetup{hypertexnames=false}
+
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\LARGE\bfseries Econometrics 1: Week 5\par}
+  \vspace{0.6cm}
+  {\large Econometrics 1\par}
+  \vspace{0.3cm}
+  {\large Autumn term 2026\par}
+  \vfill
+  {\small Source and review edition\par}
+\end{titlepage}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\section{Lecture 5: Instrumental Variables (3 November 2026)}
+% Body only; the wrapper supplies the dated lecture heading and contents.
+\subsection{Instrumental variation: the Pakistani Hajj lottery}
+\begin{itemize}
+\item \textbf{Question.} Does attending the Hajj change attitudes towards people from other countries? Pilgrims from many countries perform rituals together in Mecca, across divisions of nationality, sect and ethnicity. Malcolm X's 1964 letter illustrates how that experience could change previously held views; it does not identify an average effect.
+\item \textbf{Why not compare pilgrims with non-pilgrims?} Religiosity, wealth, location or prior exposure to other countries can affect both attendance and the outcome. Attendance is a choice, so a regression on attendance need not recover its causal effect. An ideal experiment would randomly assign actual attendance; the government instead randomised access to a visa.
+\item \textbf{Natural experiment.} In the 2006 Hajj, Pakistan had 150,000 visas; 90,000 were government allocations and 89\% of those were assigned by lottery. Winning strongly increased attendance but did not guarantee it. Losers could use a private operator or special quota. Clingingsmith, Khwaja and Kremer (2009, \emph{QJE}) drew approximately equal numbers of winners and losers from applicants in nine Punjab districts. The course dataset contains 1,605 applicants surveyed five to eight months after the Hajj; the attitudes outcome is an index of stated views about people from several other countries or regions.
+\end{itemize}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.63\linewidth]{lecture-figures/hajj-attitudes.pdf}
+\caption{Distribution of the attitudes index in the Hajj dataset.}
+\end{figure}
+\begin{itemize}
+\item The displayed distribution describes the outcome's spread and concentration; it does not compare treated and untreated applicants.
+\item \textbf{Instrument.} Let $z_i$ indicate lottery success, $x_i$ attendance and $y_i$ the outcome. Relevance means $z_i$ shifts $x_i$. For validity, the instrument must be orthogonal to the structural error; here the argument is random assignment plus exclusion: winning must affect attitudes only through attendance.
+\end{itemize}
+\sourcecite{slides}{pp. 5--24}
+\sourcecite{caption1}{lines 200--446}
+\sourcecite{caption2}{lines 194--402, 464--554}
+
+\subsection{First stage, reduced form and two-stage least squares}
+\begin{itemize}
+\item \textbf{Three regressions.} With intercepts suppressed in the algebra by centring the variables on a common estimation sample,
+\begin{align*}
+x_i&=\alpha z_i+\mu_i &&\text{(first stage: effect of winning on attendance)},\\
+y_i&=\beta x_i+\varepsilon_i &&\text{(structural outcome equation)},\\
+y_i&=\gamma z_i+\eta_i &&\text{(reduced form: effect of winning on the outcome)}.
+\end{align*}
+  \begin{itemize}
+  \item In a regression with an intercept and binary $z$, each fitted slope is the difference between the winner and loser group means. The first-stage intercept is the loser attendance rate: $0.14$, versus $0.14+0.85=0.99$ among winners in the displayed regression. The reduced form is the effect of assignment, not of attendance.
+  \item Direct OLS on $x_i$ is useful for prediction but uses all variation in attendance, including endogenous variation. The IV estimator retains only variation induced by the lottery.
+  \end{itemize}
+\item \textbf{Orthogonality derivation.} Use $\sum_{i=1}^{N}z_i\hat\varepsilon_i=0$ in place of the OLS condition $\sum_{i=1}^{N}x_i\hat\varepsilon_i=0$. Substituting $\hat\varepsilon_i=y_i-\hat\beta_{IV}x_i$ gives
+\[
+\hat\beta_{IV}=\frac{\sum_{i=1}^{N}z_i y_i}{\sum_{i=1}^{N}z_i x_i}
+=\frac{\sum_i z_i y_i/\sum_i z_i^2}{\sum_i z_i x_i/\sum_i z_i^2}
+=\frac{\hat\gamma}{\hat\alpha}.
+\]
+For binary $z$ this is the \textbf{Wald ratio}: the change in the outcome from winning divided by the change in the probability of attendance from winning.
+\item \textbf{2SLS.} Regress $x_i$ on $z_i$ and obtain $\hat x_i=\hat\alpha z_i$ in centred notation. Regress $y_i$ on $\hat x_i$:
+\[
+\frac{\sum_i\hat x_i y_i}{\sum_i\hat x_i^2}
+=\frac{\hat\alpha\sum_i z_i y_i}{\hat\alpha^2\sum_i z_i^2}
+=\frac{\hat\gamma}{\hat\alpha}.
+\]
+Use IV/2SLS standard errors, not naive second-stage OLS standard errors from treating fitted attendance as observed attendance. \textbf{Recap:} first estimate how much attendance the lottery moves; then express the lottery's effect on the outcome per unit of attendance it moves.
+\end{itemize}
+\sourcecite{slides}{pp. 20--29, 32--50}
+\sourcecite{caption1}{lines 448--960, 1080--1114}
+\sourcecite{caption2}{lines 404--880, 930--958}
+
+\subsection{Control function and empirical results}
+\begin{itemize}
+\item \textbf{Alternative implementation.} Save $\hat\mu_i=x_i-\hat x_i$ from the first stage and include it alongside actual $x_i$ in the outcome regression, $y_i=\beta x_i+\delta\hat\mu_i+e_i$. Since $x_i=\hat x_i+\hat\mu_i$, the coefficient on $x_i$ equals the coefficient on $\hat x_i$ in the reparameterised regression. First-stage OLS makes $\hat x_i$ orthogonal to $\hat\mu_i$, so that coefficient is the same as 2SLS on the same sample. The residual is the part of attendance unexplained by assignment, not a direct measurement of religiosity. With a valid instrument and suitable inference, testing $\delta=0$ is a test for endogeneity in this linear setup; not rejecting is not proof of exogeneity.
+\item \textbf{Lecture estimates} (standard errors in parentheses):
+\begin{center}\small
+\begin{tabular}{lccccc}
+Outcome & OLS & Reduced form & 2SLS & Control fn. & Residual coeff.\\\hline
+Attitudes & $0.19$ ($0.05$) & $0.16$ ($0.05$) & $0.18$ ($0.06$) & $0.18$ ($0.06$) & $0.05$ ($0.12$)\\
+Wellbeing & $-0.26$ ($0.10$) & $-0.41$ ($0.10$) & $-0.47$ ($0.12$) & $-0.47$ ($0.12$) & $0.86$ ($0.22$)
+\end{tabular}
+\end{center}
+  \begin{itemize}
+  \item First stage: $0.85$ ($0.02$), $N=1{,}605$. Outcome regressions use $1{,}593$ observations for attitudes and $1{,}605$ for wellbeing. Exact ratio identities require unrounded estimates and a common sample; do not expect displayed rounded figures across columns to reproduce the IV coefficient exactly.
+  \item Attitudes become more favourable under the IV interpretation; the residual coefficient is imprecise. For short-run self-reported wellbeing the IV estimate is more negative than OLS, and the residual coefficient is positive and statistically distinguishable from zero. The estimates need not be similar. Cross-country exposure changing respondents' frame of reference is a possible explanation for lower wellbeing, not an identified mechanism or evidence that pilgrims regretted going.
+  \end{itemize}
+\end{itemize}
+\sourceinfo{The paper excerpt on p. 12 reports 11\% attendance among unsuccessful surveyed applicants; the lecture regression in pp. 27 and 56--57 shows a 0.14 intercept. They are retained as separately reported quantities; the source does not reconcile them here.}
+\sourcecite{slides}{pp. 12, 27, 50--57}
+\sourcecite{caption1}{lines 1090--1228}
+\sourcecite{caption2}{lines 930--1210}
+
+\subsection{Compliance types and the local effect}
+\begin{itemize}
+\item Let $X_i(z)$ be attendance if assigned $z$. Type is determined by both potential attendance decisions, not by the single observed assignment and decision.
+\begin{center}
+\begin{tabular}{lcc}
+Type & $X_i(0)$ & $X_i(1)$\\\hline
+Always-taker & 1 & 1\\
+Complier & 0 & 1\\
+Never-taker & 0 & 0\\
+Defier & 1 & 0
+\end{tabular}
+\end{center}
+\item \textbf{Monotonicity} requires $X_i(1)\ge X_i(0)$ for every applicant: nobody attends only because they lose. With random assignment, the first-stage intercept estimates the always-taker share (14\%); the slope estimates the complier share (85\%); the remaining share, $1-0.99=0.01$, estimates the never-taker share. These group shares do not classify every individual. Without monotonicity, the first-stage difference is compliers minus defiers.
+\item \textbf{Local average treatment effect (LATE).} Let $Y_i(1)$ and $Y_i(0)$ be outcomes under attendance and non-attendance. With random assignment, exclusion, monotonicity and a nonzero first stage, the reduced form is
+\begin{align*}
+E[Y_i\mid Z_i=1]-E[Y_i\mid Z_i=0]
+&=E[(Y_i(1)-Y_i(0))(X_i(1)-X_i(0))]\\
+&=P(\mathrm{complier})E[Y_i(1)-Y_i(0)\mid\mathrm{complier}].
+\end{align*}
+Dividing by $E[X_i\mid Z_i=1]-E[X_i\mid Z_i=0]=P(\mathrm{complier})$ identifies the average effect for compliers. \textbf{Recap:} always- and never-takers do not change attendance when assignment changes, so their treatment effects do not enter this comparison. A different instrument can therefore move a different group. For example, with a draft lottery the compliers serve if called but not otherwise; volunteers who would serve either way are always-takers. The treatment effect of service for those induced to serve need not be the effect for volunteers.
+\item \textbf{Profiling compliers.} For the constructed outcome $Y_i=X_i\,\mathrm{age}_i$, the two outcomes are $\mathrm{age}_i$ and zero. The Wald ratio therefore recovers mean age among compliers, without having to observe their individual types.
+\end{itemize}
+\sourcecite{slides}{pp. 60--69}
+\sourcecite{caption1}{lines 1240--1612}
+\sourcecite{caption2}{lines 1230--1568}
+
+\subsection{Weak and invalid instruments; controls and discontinuities}
+\begin{itemize}
+\item \textbf{Consistency with a constant structural slope.} Substituting the structural equation in the sample ratio and applying the law of large numbers to the centred sample moments gives
+\[
+\hat\beta_{IV}=\beta+\frac{N^{-1}\sum_i z_i\varepsilon_i}{N^{-1}\sum_i z_i x_i}
+\ \xrightarrow{p}\ \beta+\frac{\operatorname{Cov}(Z,\varepsilon)}{\operatorname{Cov}(Z,X)},
+\quad \operatorname{Cov}(Z,X)\ne0.
+\]
+The ratio converges to $\beta$ if the numerator covariance is zero. The heterogeneous binary-treatment result above has a different target, LATE.
+  \begin{itemize}
+  \item \textbf{Weak relevance:} a near-zero first stage makes a small or noisy reduced form hard to interpret; it can yield unstable estimates and unreliable conventional inference. A nonzero population first stage suffices for the stated fixed-strength limit, not for a claim that the instrument is strong in a given sample.
+  \item \textbf{Invalid assignment:} favouritism in an ostensibly random lottery could make winning associated with wealth, connections or other determinants of attitudes. A valid randomised design avoids this path if the lottery is implemented correctly.
+  \item \textbf{Exclusion failure despite randomisation:} winning or losing could itself change attitudes through pride, frustration or resentment before anyone travels. The reduced form would then mix attendance effects with effects of lottery news. A strong first stage does not fix invalidity.
+  \end{itemize}
+\end{itemize}
+\sourcecite{slides}{pp. 72--79}
+\sourcecite{caption1}{lines 1614--1868}
+\sourcecite{caption2}{lines 1570--1778}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.61\linewidth]{lecture-figures/roads-threshold.pdf}
+\caption{Road construction probability around the village population threshold.}
+\end{figure}
+\begin{itemize}
+\item \textbf{Fuzzy regression discontinuity: roads in India.} Asher and Novosad (2020, \emph{AER}) study road access using a programme that increased the probability of a new road above a population cutoff. Let $p_i$ denote population centred at the threshold and $z_i=\mathbf{1}\{p_i\ge0\}$. One first-stage specification is $x_i=\alpha_0+\alpha_1z_i+\alpha_2p_i+\mu_i$. Include the running variable in both stages: the structural outcome regression conditions on $p_i$ and uses the threshold jump to instrument for $x_i$. Population itself can affect economic outcomes. The key comparison is between otherwise comparable villages near the cutoff; identification requires smooth counterfactual relationships there, no sorting that defeats comparability, and no separate outcome jump from crossing the cutoff except through the road. Treatment probability jumps rather than moving mechanically from zero to one. In applications, fit local trends, allowing the sides to differ where appropriate.
+\end{itemize}
+\sourcecite{slides}{pp. 82--86}
+\sourcecite{caption1}{lines 1870--1968}
+\sourcecite{caption2}{lines 1780--2014}
+
+\clearpage
+\section{Class 5: Instrumental Variables (5 November 2026, handout date)}
+\sourceinfo{The handout gives the date in the heading. The staged class folder is labelled 2026-11-13. Actual meeting date not independently confirmed.}
+% Class 5: Instrumental Variables. Native reconstruction.
+\Needspace{10\baselineskip}
+\subsection{Discussion Exercise 5.1: The impact of Fox News.}
+\textbf{Question.} Martin and Yurukoglu (2017) estimate the impact of Fox News on Republican vote share in the United States. To do this, the authors compare Fox News viewership and Republican vote share in different zip codes. The authors construct an Instrumental Variable for Fox News viewership: the channel position of Fox News in the zip code. As the authors explain, “Consider a viewer who just finished watching a television program, and begins to search for a new program. Their search will begin from the channel they were watching, which is likely to be in a low position. They are more likely to stop nearer to the original channel than further away.”
+\begin{enumerate}[label=(\roman*)]
+\item Explain why this Instrumental Variable is likely to be relevant. The authors use viewership data from 2005 to 2008; explain why the effect of channel order on viewership may be weaker today.
+\item Explain why this Instrumental Variable is likely to be valid.
+\item Now suggest some reasons why this Instrumental Variable may be invalid. How persuasive do you find these reasons?
+\end{enumerate}
+\sourcecite{questions}{p. 15}
+
+\textbf{Supplied class solution.}
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Relevance.} Channel surfers start from their previous channel, often low in the lineup, and tend to stop near it. A lower Fox News number increases the chance of encountering and watching it. Programme guides, search and streaming reduce sequential surfing and hence the first-stage effect today.
+\item \textbf{Validity.} Cable providers may choose numbers for technical or historical reasons unrelated to local political preferences. Conditional on controls, position should affect Republican vote share only through Fox News viewership. These are distinct assumptions: independence from other determinants of voting and exclusion of other causal channels.
+\item \textbf{Threats.} System quality may correlate with local socioeconomic composition; providers may give Fox a better position where demand or conservatism is greater; local provider--broadcaster negotiations may respond to political pressure. Those patterns threaten independence if not absorbed by controls; effects on other media exposure could threaten exclusion. The force of the objections depends on how lineups were determined; they cannot be dismissed on the basis of relevance alone.
+\end{enumerate}
+\sourcecite{solutions}{p. 1}
+\sourceinfo{The supplied answer groups political sorting threats under exclusion. The distinction between independence and exclusion is explicit above.}
+
+\Needspace{10\baselineskip}
+\subsection{Discussion Exercise 5.2: Example exam question.}
+\textbf{Question.} \textit{(Note: This is not a question about instrumental variables: this is an opportunity to revise our discussion of OLS and control variables.)}
+
+Rachel is a researcher interested in measuring the impact of wealth on happiness. Rachel surveys 100 people who have each won a \pounds10,000 lottery. Rachel also finds 900 people who bought tickets for the lottery but who did not win; she surveys these people too. Rachel indexes her respondents by $i\in\{1,\ldots,N\}$, where $N=1000$. Rachel creates a dummy variable $x_i$ for whether a person won the lottery: she sets $x_i=1$ for the 100 people who won, and $x_i=0$ for the 900 people who did not.
+
+For each interview respondent, Rachel creates an index of self-reported happiness: she denotes this by $y_i$. Rachel proposes running the following regression:
+\[y_i=\beta_0+\beta_1\cdot x_i+\beta_2\cdot z_i+\varepsilon_i.\]
+Rachel is discussing with her colleagues which variable (if any) she should include in the regression as $z_i$.
+\begin{enumerate}[label=(\roman*)]
+\item Andy suggests that Rachel should include as $z_i$ a dummy variable for whether respondent $i$ has booked an overseas holiday since the outcome of the lottery. Do you agree with Andy? Explain, using a Directed Acyclic Graph (‘DAG’). \hfill[20\%]
+\item Bettina suggests that Rachel should include as $z_i$ a dummy for whether -- prior to the lottery -- respondent $i$ had personal connections to the company running the lottery. Do you agree with Bettina? Explain, using a DAG. \hfill[20\%]
+\item Chris argues that Rachel should include as $z_i$ a dummy for whether -- prior to the lottery -- respondent $i$ owned a luxury yacht. Do you agree with Chris? Explain, using a DAG. \hfill[20\%]
+\item Daniela argues that Rachel should include as $z_i$ the number of lottery tickets that respondent $i$ purchased in the year prior to winning the lottery. Do you agree with Chris? Explain, using a DAG. \hfill[20\%]
+\item Ela argues, “I agree that you can estimate the effect on happiness of winning the lottery. But this is not the same as the effect of wealth on happiness. For that, you need to make some additional assumptions.” Explain what Ela means. \hfill[20\%]
+\end{enumerate}
+\sourcecite{questions}{pp. 15--16}
+
+\textbf{Supplied class solution.} Let $W$ be a win and $H$ happiness. In each DAG the path $W\to H$ may operate in addition to the arrows shown.
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Holiday: mediator.} $W\to\text{Holiday}\to H$. Do not control for it when estimating the total effect. If prizes fund holidays which raise happiness, controlling for holidays removes part of the increase.
+\item \textbf{Connections: possible confounder.} $W\leftarrow\text{Connections}\to H$. If connected people can influence the draw and differ in baseline happiness, controlling for connections is sensible. A properly random draw conditional on entry need not have this problem.
+\item \textbf{Yacht: not a confounder under the proposed design.} The supplied answer calls it a common effect, says it may affect happiness but not winning, and treats adjustment as optional. A graph consistent with the latter reasoning is $\text{Prior wealth}\to\text{Yacht}\to H$ and $\text{Prior wealth}\to H$, with no link from prior wealth or the yacht to the win. Then no backdoor path through yacht ownership needs blocking. If yacht ownership is instead a collider on a backdoor path, conditioning on it can open that path; controls are not optional just because they are common effects.
+\item \textbf{Ticket count: potential confounder.} The supplied DAG treats purchases as a common cause of winning and happiness. They affect the chance of winning and can also proxy for traits such as wealth or risk tolerance. For the proxy story, a possible backdoor path is $W\leftarrow\text{Tickets}\leftarrow\text{Wealth/risk tolerance}\to H$. Adjusting for purchases can block that path if purchases capture the way those traits affect the chance of winning.
+\item \textbf{A prize is not wealth in general.} A win can affect happiness by changing wealth or by making the winner feel lucky, blessed or guilty. Wealth from a lottery may also affect people differently from gradually accumulated wealth. A wealth interpretation needs the prize to act only through wealth; broader generalisation needs further assumptions.
+\end{enumerate}
+\sourcecite{solutions}{pp. 2--3}
+\sourceinfo{Part (iv) says “Chris” in both documents but presents Daniela's suggestion. For (iii), the supplied DAG has Yacht pointing to Happiness only; its prose calls Yacht a common effect of unspecified pre-lottery factors. Neither implies that conditioning on common effects is generally harmless.}
+
+\Needspace{13\baselineskip}
+\subsection{Algebraic Exercise 5.1: The Local Average Treatment Effect.}
+\textbf{Question.} Consider a case where the endogenous variable ($x$) is binary, as is the Instrumental Variable ($z$). Denote by $p_c$ the proportion of compliers; denote by $p_n$ the proportion of never-takers; denote by $p_a$ the proportion of always-takers (such that $p_c+p_n+p_a=1$). In the lecture, we learned that:
+\[
+\begin{aligned}
+\beta_{IV}&=\frac{\gamma}{\alpha}=\frac{E(y_i\mid z_i=1)-E(y_i\mid z_i=0)}{E(x_i\mid z_i=1)-E(x_i\mid z_i=0)}\\
+&=E(y_i(1)-y_i(0)\mid\text{Complier})
+\end{aligned}
+\]
+\begin{enumerate}[label=(\roman*)]
+\item Explain why $E(x_i\mid z_i=1)-E(x_i\mid z_i=0)=p_c$.
+\item Explain why
+\[\begin{aligned}
+E(y_i\mid z_i=1)&=p_a\cdot E(y_i(1)\mid\text{Always-taker})+p_c\cdot E(y_i(1)\mid\text{Complier})\\
+&\quad+p_n\cdot E(y_i(0)\mid\text{Never-taker}).
+\end{aligned}\]
+\item Write a similar expression for $E(y_i\mid z_i=0)$.
+\item Cancel terms to show that $\beta_{IV}=E(y_i(1)-y_i(0)\mid\text{Complier})$.
+\end{enumerate}
+\sourcecite{questions}{p. 17}
+
+\textbf{Supplied class solution.} Use an instrument independent of potential treatment statuses and outcomes, exclusion (outcomes depend on treatment, not directly on $z$), monotonicity (no defiers) and relevance ($p_c>0$). Write $y_i(d)$ for the outcome under treatment $d$.
+\begin{enumerate}[label=(\roman*)]
+\item For either value of $z$, always-takers are treated and never-takers are untreated. Compliers are treated only at $z=1$. Independence makes the type shares the same conditional on each value of $z$, so $E(x_i\mid z_i=1)=p_a+p_c$ and $E(x_i\mid z_i=0)=p_a$. The difference is $p_c$.
+\item By the Law of Iterated Expectations across types and exclusion,
+\[\begin{aligned}
+E(y_i\mid z_i=1)&=p_aE(y_i(1)\mid\text{Always-taker})+p_cE(y_i(1)\mid\text{Complier})\\
+&\quad+p_nE(y_i(0)\mid\text{Never-taker}).
+\end{aligned}\]
+\item At $z=0$, only the compliers change treatment:
+\[\begin{aligned}
+E(y_i\mid z_i=0)&=p_aE(y_i(1)\mid\text{Always-taker})+p_cE(y_i(0)\mid\text{Complier})\\
+&\quad+p_nE(y_i(0)\mid\text{Never-taker}).
+\end{aligned}\]
+\item Subtraction cancels the always-taker and never-taker terms. The reduced form is $p_c[E(y_i(1)\mid\text{Complier})-E(y_i(0)\mid\text{Complier})]$; divide by the first stage $p_c$ to get $E(y_i(1)-y_i(0)\mid\text{Complier})$.
+\end{enumerate}
+Only compliers change treatment when the instrument changes. The reduced form averages their gains over the whole population; the first stage divides out their population share.
+\sourcecite{solutions}{pp. 4--5}
+
+\Needspace{12\baselineskip}
+\subsection{Coding Exercise 5.1: The Hajj lottery.}
+\textbf{Question.} Download the dataset \texttt{HajjLottery.RData}.
+\begin{enumerate}[label=(\roman*)]
+\item Replicate the results in the following table (which we saw in the lecture). (Do not worry if the standard errors differ slightly -- in this case, this is for a reason that we did not discuss.) For the estimates in column 4, use the \texttt{ivreg} command from the \texttt{AER} package.
+\item Show how you can obtain identical point estimates to those in column 4 by using a ‘two-stage least squares’ approach.
+\item The variable \texttt{Urban} is a dummy variable for whether the respondent lives in an urban area. Suppose that this does not change over time. What share of the sample live in urban areas? Now, create a variable ‘\texttt{Urban} $\times$ \texttt{Hajj2006}’, and use this as the outcome for an instrumental variable estimation (again, instrumenting Hajj attendance with lottery success). Think: what does this coefficient measure, and why?
+\end{enumerate}
+\par\noindent\makebox[\linewidth][c]{\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lccccc}
+ & (1)&(2)&(3)&(4)&(5)\\
+ & First&Second&Reduced&IV&Control\\
+ & stage&stage&form&estimation&function\\\hline
+Dummy: Lottery success &$0.85^{***}$&&$0.16^{**}$&&\\
+ &(0.02)&&(0.05)&&\\
+Dummy: Attended Hajj &&$0.19^{***}$&&$0.18^{**}$&$0.18^{**}$\\
+ &&(0.05)&&(0.06)&(0.06)\\
+First-stage residuals &&&&&0.05\\
+ &&&&&(0.12)\\
+Constant &$0.14^{***}$&$-0.12^{**}$&$-0.08^{*}$&$-0.11^{**}$&$-0.11^{**}$\\
+ &(0.02)&(0.04)&(0.03)&(0.04)&(0.04)\\
+Observations &1605&1593&1593&1593&1593
+\end{tabular}}\par
+\sourcecite{questions}{pp. 17--18}
+
+\textbf{Supplied class solution.} The R script supplies the implementation for (i)--(iii); the solution PDF supplies the interpretation of the five columns. Adjust the data directory before running the original code.
+
+\textbf{(i) Replication and table interpretation.}
+\VerbatimInput[firstline=1,lastline=49,fontsize=\footnotesize]{TutorialCode_Week5.R}
+\begin{itemize}
+\item \textbf{(1) First stage:} Lottery success increases attendance by about $0.85$; under the LATE assumptions this is the complier share. The intercept $0.14$ is attendance among lottery losers, the always-taker share. The never-taker share is approximately $1-0.85-0.14=0.01$.
+\item \textbf{(2) OLS (printed ``Second stage''):} Regress $y$ on actual attendance, not fitted attendance. The attendance coefficient $0.19$ is an association subject to endogeneity and omitted-variable bias; the intercept $-0.12$ is mean $y$ for non-attendees.
+\item \textbf{(3) Reduced form:} Regress $y$ on lottery success. The success coefficient is $0.16$ and the intercept $-0.08$ is the mean for lottery losers.
+\item \textbf{(4) IV:} Instrument attendance with success. The estimated effect for compliers is $0.18$ under the LATE assumptions. The intercept $-0.11$ is the fitted IV intercept at zero attendance, not necessarily mean $y$ among observed non-attendees.
+\item \textbf{(5) Control function:} Include actual attendance and the first-stage residual in the outcome equation. The attendance slope equals IV with the common sample. The residual slope ($0.05$) is not significant in the lecture table; the similar OLS, IV and control-function estimates do not prove absence of endogeneity. The residual is attendance variation orthogonal to the lottery, not necessarily all endogenous.
+\end{itemize}
+\VerbatimInput[firstline=51,lastline=84,fontsize=\footnotesize]{TutorialCode_Week5.R}
+Twelve respondents lack $y$, so column (1) has 1,605 observations and columns (2)--(5) have 1,593. The lecture used clustered standard errors, but the teaching file lacks the cluster identifier, so conventional SEs and stars can differ.
+\sourcecite{solutions}{pp. 6--7}\par
+\sourcecite{code}{lines 1--84}
+
+\textbf{(ii) Manual 2SLS.} Fit attendance on success and then regress $y$ on fitted attendance; both stages must use the same 1,593 rows as IV. The first stage used in the exact Wald ratio is refitted on those rows, not taken from the printed full-sample column (1). The slope is $0.18252159$ and intercept $-0.10839010$ (independent recomputation), identical for manual 2SLS, IV and the control function. Use IV standard errors, not the ordinary \texttt{lm} SE from the fitted-regressor regression.
+\VerbatimInput[firstline=86,lastline=116,fontsize=\footnotesize]{TutorialCode_Week5.R}
+\sourcecite{code}{lines 86--116}
+
+\textbf{(iii) Urban residence among compliers.} The sample urban share is $1082/1605=67.41\%$. Attendance (called \texttt{Hajj2006} in the question) is \texttt{AttendedHajj} in the teaching data. With $U$ the fixed urban indicator and $D$ attendance, the constructed outcome is $Y^*=UD$. Then $Y^*(1)-Y^*(0)=U$ for each respondent, so under the IV assumptions the slope equals $E[U\mid\text{Complier}]=0.677845$ ($67.78\%$, $N=1605$). It measures where compliers live, not an effect of attendance on urban residence. This part uses no $y$, so it retains respondents with missing $y$.
+\VerbatimInput[firstline=118,lastline=144,fontsize=\footnotesize]{TutorialCode_Week5.R}
+\sourcecite{code}{lines 118--144}
+
+\clearpage\subsection{Supplied R script}
+\noindent\verb|TutorialCode_Week5.R|, reproduced in full.
+\sourcecite{code}{lines 1--144}
+\VerbatimInput[fontsize=\footnotesize]{TutorialCode_Week5.R}
+
+\clearpage\section*{Source key and review notes}\addcontentsline{toc}{section}{Source key and review notes}\begin{description}
+\item[caption1] \path{MS Econometrics 1 ICBS-03-300 2026-11-03_Captions_English (United Kingdom).txt}
+\item[caption2] \path{MS Econometrics 1 ICBS-LG-LG101 2026-11-03_Captions_English (United Kingdom).txt}
+\item[code] \path{TutorialCode_Week5.R}
+\item[questions] \path{Econometrics 1 Tutorial Questions.pdf}
+\item[slides] \path{Econometrics 1 - Lecture 5 - 3 Nov.pdf}
+\item[solutions] \path{class05_solutions.pdf}
+\end{description}
+
+\end{document}

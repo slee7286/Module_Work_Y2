@@ -1,0 +1,177 @@
+% Class 3: Ordinary Least Squares II. Native reconstruction.
+\Needspace{12\baselineskip}
+\subsection{Algebraic Exercise 3.1: Simple Linear Regression as a special case of Ordinary Least Squares.}
+\textbf{Question.} In the lecture, we learned that:
+\begin{equation}\hat\beta=(X'\cdot X)^{-1}\cdot X'\cdot y.\tag{3.1}\end{equation}
+Let's return to the Simple Linear Regression model:
+\begin{equation}y_i=\beta\cdot x_i+\varepsilon_i.\tag{3.2}\end{equation}
+Write $X$ and $y$ for the Simple Linear Regression case. Show how the Simple Linear Regression estimator is a special case of equation 3.1.
+\sourcecite{questions}{p. 8}
+
+\textbf{Supplied class solution.} With one regressor and no constant, $K=1$ and
+\[
+X=\underbrace{\begin{pmatrix}x_1\\x_2\\\vdots\\x_N\end{pmatrix}}_{N\times1},\qquad
+y=\underbrace{\begin{pmatrix}y_1\\y_2\\\vdots\\y_N\end{pmatrix}}_{N\times1}.
+\]
+Then $X'X=x_1^2+\cdots+x_N^2=\sum_{i=1}^N x_i^2$ and $X'y=x_1y_1+\cdots+x_Ny_N=\sum_{i=1}^N x_iy_i$. The Gram matrix is $1\times1$, so inverting it means taking the reciprocal (if nonzero):
+\[
+\hat\beta=(X'X)^{-1}X'y=\frac{\sum_{i=1}^N x_i y_i}{\sum_{i=1}^N x_i^2}.
+\]
+\sourcecite{solutions}{pp. 1--2}
+
+\Needspace{10\baselineskip}
+\subsection{Algebraic Exercise 3.2: Ordinary Least Squares and minimising the sum of squares.}
+\textbf{Question.} In the lecture, we showed that $\hat\beta=(X'\cdot X)^{-1}\cdot X'\cdot y$ can be obtained by requiring the fitted residuals to be orthogonal to all explanatory variables. Now show that the same expression can be obtained by minimising the sum of squares.
+\sourcecite{questions}{p. 8}
+
+\textbf{Supplied class solution.} For $y=X\beta+\varepsilon$, dimensions are $y:N\times1$, $X:N\times K$, $\beta:K\times1$.
+\begin{enumerate}
+\item The objective at a candidate $\beta$ is
+\[
+S(\beta)=\sum_{i=1}^N(y_i-\beta_1x_{i1}-\cdots-\beta_Kx_{iK})^2=(y-X\beta)'(y-X\beta).
+\]
+\item Using $(X\beta)'=\beta'X'$, expand to $y'y-y'X\beta-\beta'X'y+\beta'X'X\beta$. The scalar $y'X\beta$ equals its transpose, so this is $y'y-2\beta'X'y+\beta'X'X\beta$.
+\item Use $\partial(\beta'a)/\partial\beta=a$ and $\partial(\beta'A\beta)/\partial\beta=2A\beta$ for symmetric $A$ (i.e. $a_{jk}=a_{kj}$). Since $(X'X)'=X'X$,
+\[
+\frac{\partial S(\beta)}{\partial\beta}=-2X'y+2X'X\beta.
+\]
+\item At the minimum $X'X\hat\beta=X'y$, so $\hat\beta=(X'X)^{-1}X'y$ if $X$ has full column rank. In that case $2X'X$ is positive definite and the minimum is unique.
+\end{enumerate}
+The two arguments are the same condition in different forms: the squared error stops decreasing when its residual vector has zero inner product with each regressor.
+\sourcecite{solutions}{p. 2}
+
+\Needspace{18\baselineskip}
+\subsection{Coding Exercise 3.1: Pakistani microenterprises and the Gram matrix.}
+\textbf{Question.} Consider again this regression, which we discussed in Lecture 2:
+\par\nopagebreak\noindent\makebox[\linewidth][c]{\small\begin{tabular}{lc}
+\hline\hline
+ & Log(Monthly Business Revenue)\\\hline
+Log(Total Business Assets)&0.208\\ & (0.0201)$^{***}$\\[.4em]
+Management score&0.0783\\ & (0.0276)$^{**}$\\[.4em]
+Constant&4.893\\ & (0.139)$^{***}$\\\hline
+Observations&650\\
+R-squared&0.17\\\hline\hline
+\multicolumn{2}{l}{\footnotesize Standard errors in parentheses}\\
+\multicolumn{2}{l}{\footnotesize $^{*}\,p<0.05$, $^{**}\,p<0.01$, $^{***}\,p<0.001$}
+\end{tabular}}\par\nopagebreak
+{\raggedright Working again with the dataset \texttt{PakistanMicrofinance.RData} -- and using the variables \texttt{LogBusinessRevenue\_\allowbreak MeanZero}, \texttt{LogBusinessAssets\_\allowbreak MeanZero} and \texttt{BaselineManagementQuality} -- obtain the Gram matrix for this model.\par}
+\sourcecite{questions}{pp. 8--9}
+
+\textbf{Supplied class solution.}
+\VerbatimInput[firstline=21,lastline=22,fontsize=\footnotesize]{class03_code.R}
+\VerbatimInput[firstline=33,lastline=37,fontsize=\footnotesize]{class03_code.R}
+The slopes match the table: $0.208$ for assets and $0.0783$ for management. With an intercept the residuals sum to zero, so $\bar y=\hat\beta_0+\hat\beta_1\bar x+\hat\beta_2\bar m$. Demeaning revenue and assets changes the intercept, not the slopes. Here $\bar y=\bar x=0$ and $\hat\beta_0=-\hat\beta_2\bar m\approx-0.0783(3.35/650)\approx-0.0004$, rather than $4.893$.
+\VerbatimInput[firstline=41,lastline=48,fontsize=\footnotesize]{class03_code.R}
+The columns of $X$ are $1,x,m$ (constant, assets, management):
+\[
+X'X=\begin{pmatrix}
+N & \sum_i x_i & \sum_i m_i\\
+\sum_i x_i & \sum_i x_i^2 & \sum_i x_im_i\\
+\sum_i m_i & \sum_i x_im_i & \sum_i m_i^2
+\end{pmatrix}=\begin{pmatrix}
+650&0.00&3.35\\
+0.00&1228.84&144.53\\
+3.35&144.53&650.64
+\end{pmatrix}.
+\]
+Each entry sums products of two columns; the matrix is symmetric, and the diagonal gives sums of squares. The first row contains $N$ and the regressor sums: $\sum_i x_i=\sum_i(a_i-\bar a)=0$, and the management mean is close to zero. The positive cross-product $144.53$ indicates that firms with more assets tend to have better management. This is the matrix inverted by OLS.
+\sourcecite{solutions}{pp. 3--4}\par
+\sourcecite{code}{lines 21--22, 33--37, 41--48}
+
+\Needspace{10\baselineskip}
+\subsection{Coding Exercise 3.2: Pakistani microenterprises and Frisch-Waugh-Lovell.}
+\textbf{Question.} Using the same dataset and the same variables, obtain the coefficient on ‘Log(Total Business Assets)’ -- and its standard error -- by applying the Frisch-Waugh-Lovell approach. (You may do this directly by using matrices, or by running regressions and saving residuals.)
+\sourcecite{questions}{p. 9}
+
+\textbf{Supplied class solution.} In $y=X\beta_1+Z\beta_2+\varepsilon$, $X$ is assets and $Z$ contains the constant and management quality. Regress revenue on $Z$, regress assets on $Z$, then regress the first residuals on the second.
+\VerbatimInput[firstline=59,lastline=69,fontsize=\footnotesize]{class03_code.R}
+The slope is $0.208$, identical to the full regression. The reported conventional SEs are $0.0200$ (residual regression) versus $0.0201$ (full), due to residual degrees of freedom ($N-2$ versus $N-3$ in these fits). For the full-model SE use its degrees of freedom with the common residual sum of squares. The matrix approach gives the same slope:
+\[
+\hat\beta_1=(X'M_ZX)^{-1}X'M_Zy,\qquad M_Z=I-Z(Z'Z)^{-1}Z'.
+\]
+Here $M_Z$ removes the fitted component along $Z$.
+\VerbatimInput[firstline=73,lastline=82,fontsize=\footnotesize]{class03_code.R}
+\sourcecite{solutions}{pp. 4--5}\par
+\sourcecite{code}{lines 59--69, 73--82}
+
+\Needspace{10\baselineskip}
+\subsection{Discussion Exercise 3.1: Does AI improve learning? (Revision from last week\ldots).}
+\textbf{Question.} A researcher surveys 500 students taking the same course. She records their final examination mark, measured from 0 to 100, and whether they used generative AI while studying. The final examination is taken without access to AI. She regresses the examination mark on an intercept and a dummy variable equal to 1 if the student used AI while studying, and 0 otherwise. The estimated coefficient on AI use is 5, with a standard error of 2.
+\begin{enumerate}[label=(\roman*)]
+\item Interpret the estimated coefficient and calculate an approximate 95\% confidence interval. Does this result establish that AI improves learning?
+\item Suppose that students with stronger prior academic ability are more likely to use AI, and that prior ability positively affects examination marks. Explain the likely direction of omitted-variable bias, using a Directed Acyclic Graph (DAG). How would your answer change if students with lower prior ability were more likely to use AI?
+\item One colleague suggests controlling for students’ marks from the previous academic year. Another suggests controlling for time spent studying during the current term, which AI use may itself affect. Discuss these proposals when the objective is to estimate the total effect of AI use on examination performance.
+\item Suppose the outcome were instead the mark on an assignment that students could complete using AI. Would this answer the same question about learning? Explain.
+\end{enumerate}
+\sourcecite{questions}{pp. 9--10}
+
+\textbf{Supplied class solution.} Write $y_i=\beta_0+\beta_1D_i+\varepsilon_i$ where $D_i=1$ for AI users.
+\begin{enumerate}[label=(\roman*)]
+\item $\hat\beta_0$ is the non-user mean; AI users scored 5 marks more on average. The approximate interval $5\pm1.96(2)=[1.08,8.92]$ excludes zero. This does not establish causality: students select into AI use, and ability, motivation or available time may affect both use and marks, violating $E(\varepsilon_i\mid D_i)=0$.
+\item With prior ability $A_i$, $y_i=\beta_0+\beta_1D_i+\beta_2A_i+\varepsilon_i$, $\beta_2>0$, and omitted-variable bias $\beta_2\operatorname{Cov}(D,A)/\operatorname{Var}(D)$ (assuming no other endogeneity):
+\[
+\begin{array}{ll}
+\text{High ability more likely to use AI:}& D\xleftarrow{+} A\xrightarrow{+}y,\quad D\xrightarrow{\beta_1}y\\
+\text{Low ability more likely to use AI:}& D\xleftarrow{-} A\xrightarrow{+}y,\quad D\xrightarrow{\beta_1}y
+\end{array}
+\]
+The first case suggests upward bias: the underlying effect may be smaller than the association, even zero or negative. The second suggests downward bias. These are bias directions, not exact bounds on the true effect from a sample estimate.
+\item Previous marks can proxy for the pre-treatment confounder but need not fully control for ability or motivation. Current study time is potentially a mediator and should not be controlled for when estimating the total effect:
+\[
+\begin{array}{l}
+\text{Previous marks}\longleftarrow A\longrightarrow D,\qquad A\longrightarrow y,\\
+D\longrightarrow\text{Study time}\longrightarrow y,\qquad D\xrightarrow{\text{direct}}y.
+\end{array}
+\]
+\item No: an AI-assisted assignment measures performance with AI available, including work done with the tool. The AI-free exam removes that direct help during assessment and is a better proxy for learning, though the observational design still does not identify the causal effect.
+\end{enumerate}
+\sourcecite{solutions}{pp. 6--8}
+
+\Needspace{10\baselineskip}
+\subsection{Discussion Exercise 3.2: Existence of the Simple Linear Regression estimator.}
+\textbf{Question.} Go back to the expression for the Simple Linear Regression estimator. What conditions (if any) are required in order for this estimator to exist? Explain intuitively: what are these conditions requiring of the data? (Hint: We did not previously discuss the existence of the Simple Linear Regression estimator -- but we did discuss the existence of the OLS estimator. Use the logic from that general case to consider the simpler case\ldots)
+\sourcecite{questions}{p. 10}
+
+\textbf{Supplied class solution.} The demeaned estimator $\hat\beta=\sum_{i=1}^N x_iy_i/\sum_{i=1}^N x_i^2$ exists uniquely if $\sum_{i=1}^N x_i^2\ne0$, i.e. some $x_i\ne0$. This is precisely invertibility of the scalar Gram matrix $X'X$, the one-column case of full column rank ($Xv=0$ only for $v=0$). Since $x_i=a_i-\bar a$, failure means all original assets are identical. Without asset variation the data cannot pin down the revenue slope.
+\sourcecite{solutions}{p. 8}
+
+\Needspace{10\baselineskip}
+\subsection{Discussion Exercise 3.3: Four researchers disagree.}
+\textbf{Question.} Anu, Bala, Cem and Devi are working together on a research project. They want to estimate the following model:
+\begin{equation}y_i=\alpha+\beta\cdot x_i+\gamma\cdot z_i+\varepsilon_i.\tag{3.3}\end{equation}
+The three researchers want to estimate the relationship between $y_i$ and $x_i$, controlling for $z_i$. Unfortunately, they are having a disagreement about how to proceed\ldots
+\begin{itemize}
+\item Anu: ‘Just estimate $\alpha$, $\beta$ and $\gamma$ jointly, by minimising the sum of squared errors.’
+\item Bala: ‘I want to first regress $x_i$ on $z_i$, then form the predicted values, $\hat x_i$. Then I want to regress $y_i$ on $x_i$ and $\hat x_i$.
+\item Cem: ‘I want to first regress $x_i$ on $z_i$, then take the residuals of that regression -- call these, say, $\tilde x_i$. Then I want to regress $y_i$ on $\tilde x_i$.
+\item Devi: ‘I want to form $\tilde x_i$ just like Cem does. But then I want to regress $y_i$ on $z_i$ and take the residuals of that second regression -- call these $\tilde y_i$. Then I want to regress $\tilde y_i$ on $\tilde x_i$.
+\end{itemize}
+Can you help the four? Explain how each proposal would work, and how (if at all) the resulting estimates would differ. (Suggestion: If you like, you could take the data from Coding Exercise 3.1 and implement the four researchers’ proposals\ldots not necessary, but this might help to understand intuitively!)
+\sourcecite{questions}{pp. 10--11}
+
+\textbf{Supplied class solution.} All four get the same slope under the conditions below. Write $y=x\beta+Z\beta_2+\varepsilon$, where $Z=(\mathbf 1,z)$ and $\beta_2=(\alpha,\gamma)'$. The projection and residual-maker satisfy $P_Z+M_Z=I$, so $x=\hat x+\tilde x=P_Zx+M_Zx$, where $\hat x_i=\hat\omega_0+\hat\omega_1 z_i$ and $Z'\tilde x=0$.
+\begin{itemize}
+\item \textbf{Anu:} Full OLS estimates $\alpha,\beta,\gamma$ jointly.
+\item \textbf{Bala:} If $\hat\omega_1\ne0$, substituting $z_i=(\hat x_i-\hat\omega_0)/\hat\omega_1$ gives
+\[
+y_i=(\alpha-\gamma\hat\omega_0/\hat\omega_1)+\beta x_i+(\gamma/\hat\omega_1)\hat x_i+\varepsilon_i.
+\]
+The regressor span, residuals and SE for $\hat\beta$ are unchanged. If $\hat\omega_1=0$, $\hat x$ is redundant with the intercept and cannot recover the separate $z$ coefficient; on the same sample $x$ is orthogonal to demeaned $z$, so the slope on $x$ still agrees when the remaining fit is well-defined, but not necessarily its SE.
+\item \textbf{Cem:} $y=\tilde x\beta+Z(\hat\omega\beta+\beta_2)+\varepsilon$. Since $\tilde x$ is orthogonal to $Z$, leaving $Z$ out does not change its coefficient. It leaves the fitted component along demeaned $z$ in the residuals, weakly raising RSS relative to full OLS. The reported SE here is larger; in general the change in residual degrees of freedom also matters.
+\item \textbf{Devi:} With $\tilde y=M_Zy$, symmetry and idempotence of $M_Z$ give
+\[
+\hat\beta=(\tilde x'\tilde x)^{-1}\tilde x'\tilde y=(x'M_Zx)^{-1}x'M_Zy.
+\]
+The residuals match Anu's, so correcting the residual degrees of freedom gives the same conventional SE.
+\end{itemize}
+In short, Bala re-expresses the control; Cem and Devi isolate the variation in assets orthogonal to it. None changes the variation that identifies the slope.
+\VerbatimInput[firstline=99,lastline=123,fontsize=\footnotesize]{class03_code.R}
+All four slopes are $0.208$; the SEs are $0.0201$ (Anu and Bala), $0.0204$ (Cem), and $0.0200$ (Devi).
+\sourcecite{solutions}{pp. 9--10}\par
+\sourcecite{code}{lines 99--123}
+\sourceinfo{The handout says “three researchers” despite listing four. The supplied solution's blanket SE comparison for Cem requires qualification; its numerical comparison holds for these data.}
+
+\clearpage\subsection{Supplied R script}
+\noindent\verb|class03_code.R|, reproduced in full.
+\sourcecite{code}{lines 1--151}
+\VerbatimInput[fontsize=\footnotesize]{class03_code.R}

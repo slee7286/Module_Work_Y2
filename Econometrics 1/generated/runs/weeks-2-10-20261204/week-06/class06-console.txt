@@ -1,0 +1,35 @@
+> library(plm)
+> library(dplyr)
+> load("FirmBonusPanel.RData")
+
+> regression1 <- lm(LogFirmProfit ~ LogBonus + TimeDummy,
++                   data = data)
+
+> summary(regression1)$coefficients
+            Estimate Std. Error t value Pr(>|t|)
+(Intercept)   0.0624     0.0666   0.937 3.50e-01
+LogBonus      0.4533     0.0668   6.791 1.29e-10
+TimeDummy    -0.1320     0.0943 -1.400 1.63e-01
+
+> regression2 <- plm(LogFirmProfit ~ LogBonus + TimeDummy,
++                    data = data, index = "FirmID",
++                    model = "within")
+
+> summary(regression2)$coefficients
+          Estimate Std. Error t-value Pr(>|t|)
+LogBonus   -0.0519     0.1098 -0.473     0.637
+TimeDummy -0.0775      0.0792 -0.979     0.330
+
+> data <- data %>%
++   group_by(FirmID) %>%
++   mutate(LogBonus_mean = mean(LogBonus))
+
+> regression3 <- lm(LogFirmProfit ~ LogBonus + LogBonus_mean
++                   + TimeDummy, data = data)
+
+> summary(regression3)$coefficients
+              Estimate Std. Error t value Pr(>|t|)
+(Intercept)     0.0147     0.0642   0.229 8.19e-01
+LogBonus       -0.0519     0.1254 -0.414 6.79e-01
+LogBonus_mean   0.6792     0.1454   4.671 5.55e-06
+TimeDummy      -0.0775     0.0904 -0.857 3.92e-01

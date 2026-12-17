@@ -1,0 +1,167 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{upquote}
+\usepackage[british]{babel}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Econometrics 1}
+\fancyhead[R]{\small Study notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\footnotesize\textcolor{gray}{[#1, #2]}}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{gray}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+
+\usepackage{needspace,fancyvrb,multicol}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\fvset{fontsize=\small}
+\hypersetup{hypertexnames=false}
+
+\renewcommand{\sourceinfo}[1]{}\renewcommand{\sourcecite}[2]{}\renewcommand{\reviewflag}[1]{}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\LARGE\bfseries Econometrics 1: Week 6 --- Lecture\par}
+  \vspace{0.6cm}
+  {\large Econometrics 1\par}
+  \vspace{0.3cm}
+  {\large Autumn term 2026\par}
+  \vfill
+  {\small Study edition\par}
+\end{titlepage}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\section{Lecture 6: Panel Data (10 November 2026)}
+% Body only; the wrapper supplies the dated lecture heading and contents.
+\subsection{Panel data and the beer tax example}
+\begin{itemize}
+\item \textbf{Panel data} observe the same units $i$ in multiple periods $t$, unlike a single cross-section or repeated cross-sections that do not follow the same units. A balanced panel has all $NT$ unit--period observations; an unbalanced panel has missing cells. The State Traffic Fatality Dataset tracks the 48 contiguous US states annually from 1982 to 1988; $x_{it}$ is the tax on a case of beer and $y_{it}$ is road deaths per 10,000 residents. Start with the endpoints, giving 96 observations on 48 states.
+\item \textbf{Pooled OLS} runs an ordinary regression on the stacked unit--period observations. It uses both between-state and within-state variation. Include an indicator for 1988 to allow an overall level shift; this does not control for persistent differences between states. Repeated observations on the same state can share shocks: cluster standard errors by state to allow within-state error dependence, rather than treating all rows as independent.
+\end{itemize}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.7\linewidth]{lecture-figures/beer-levels.pdf}
+\caption{Beer tax and traffic fatalities in 1982 and 1988; the pooled fitted line slopes up.}
+\end{figure}
+\begin{itemize}
+\item \textbf{Why does the slope change?} Separate cross-sections and the pooled fit show a positive relationship, but comparing changes within states gives a negative slope. A state with a stronger drinking culture may have more fatalities and also set a higher beer tax in response. Geography, road conditions, driving patterns and political culture can contribute to between-state differences. A positive pooled coefficient does not show that reducing taxes would save lives; even the sign of a causal effect is an empirical question (e.g. a tax can shift consumption towards other drinks).
+\item \textbf{Fixed-effects model:} $y_{it}=\beta x_{it}+\mu_i+\delta_t+\varepsilon_{it}$. The entity effect $\mu_i$ absorbs time-invariant state factors and may be correlated with $x_{it}$; the time effect $\delta_t$ absorbs shocks common to all states in year $t$. They are additive, not state-specific trends. To interpret $\beta$ causally, we still need suitable exogeneity for the remaining within-state variation, not merely the presence of dummies. A sufficient condition in the static panel model is $E[\varepsilon_{it}\mid x_{i1},\ldots,x_{iT},\mu_i]=0$ for all $t$, after accounting for common time effects. State-specific policy reactions to shocks and time-varying confounders are not removed. A time-invariant regressor cannot be separately estimated with entity fixed effects.
+\end{itemize}
+\sourcecite{slides}{pp. 12--29}
+\sourcecite{caption1}{lines 156--430, 448--560}
+\sourcecite{caption2}{lines 192--558}
+
+\subsection{First differences and least squares dummy variables}
+\begin{itemize}
+\item \textbf{First differences (FD).} Subtract the preceding observation for the same unit:
+\[
+\Delta y_{it}=\beta\Delta x_{it}+\Delta\delta_t+\Delta\varepsilon_{it},
+\qquad \Delta x_{it}=x_{it}-x_{i,t-1},\qquad t=2,\ldots,T.
+\]
+The entity effect cancels. With two observed periods, the common time difference is the intercept, and the FD slope is
+\[
+\hat\beta_{FD}=\frac{\sum_{i=1}^{N}(\Delta x_i-\overline{\Delta x})(\Delta y_i-\overline{\Delta y})}
+{\sum_{i=1}^{N}(\Delta x_i-\overline{\Delta x})^2}.
+\]
+With more periods, use adjacent changes and absorb $\Delta\delta_t$ with difference-period indicators; the same cross-product ratio applies to changes after residualising those indicators, with sums over $t=2,\ldots,T$ and $i=1,\ldots,N$ in a balanced panel. Each unit contributes $T-1$ differences.
+\end{itemize}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.72\linewidth]{lecture-figures/beer-changes.pdf}
+\caption{First differences in the beer tax and fatality rate, 1988 minus 1982.}
+\end{figure}
+\begin{itemize}
+\item For Alabama the changes are $\Delta x=-0.04$ and $\Delta y=0.36$; for Colorado they are $-0.04$ and $-0.66$. The fitted line slopes down across states; the slope uses the full set of changes, not any one state's ratio.
+\item \textbf{Least squares dummy variables (LSDV).} Fit
+\[
+y_{it}=\beta x_{it}+\sum_{k=1}^{N}\gamma_k D_{ik}+\sum_{s=1}^{T}\omega_s C_{ts}+\varepsilon_{it},
+\quad D_{ik}=\mathbf 1\{i=k\},\quad C_{ts}=\mathbf 1\{t=s\}.
+\]
+Normalise to avoid collinearity: for example, use an intercept and omit one state and one year indicator. The state coefficients allow different intercepts while the beer-tax slope is common. All level observations remain, but estimating the slope uses variation left over after partialling out the indicators. LSDV also illustrates why the two sets of fixed effects cannot carry two independent overall constants.
+\end{itemize}
+\sourceinfo{On p. 39 the printed lag index is $x_{1,t-1}$, and the summation starts at $t=1$. Differences require the same unit and start at the second observed period.}
+\sourcecite{slides}{pp. 32--51}
+\sourcecite{caption1}{lines 604--878}
+\sourcecite{caption2}{lines 594--864}
+
+\subsection{The within transformation and the Mundlak regression}
+\begin{itemize}
+\item \textbf{Within transformation.} By Frisch--Waugh--Lovell (FWL), to find the $x$ slope controlling for $Z$, residualise both $y$ and $x$ on $Z$, then regress residualised $y$ on residualised $x$. With unit dummies, fitted values are unit averages. Write $\bar x_i=T^{-1}\sum_{t=1}^{T}x_{it}$ and similarly for $y$ and $\varepsilon$. Subtracting the unit mean gives
+\[
+y_{it}-\bar y_i=\beta(x_{it}-\bar x_i)+(\delta_t-\bar\delta)+(\varepsilon_{it}-\bar\varepsilon_i).
+\]
+Use transformed time indicators as well. For a balanced panel with both sets of effects, one can equivalently regress doubly demeaned $\tilde y_{it}$ on $\tilde x_{it}$, where $\tilde v_{it}=v_{it}-\bar v_i-\bar v_t+\bar v$ and the last two terms use the cross-state and grand means. Simple double demeaning need not work for unbalanced panels; project on the actual dummy design instead. \textbf{Recap:} removing each state's baseline from both variables leaves comparisons within that state; removing common year movements then prevents those shifts from driving the estimate.
+\item \textbf{Why FD and within agree for $T=2$.} For each variable the two deviations from the state mean are $-\Delta v_i/2$ and $+\Delta v_i/2$. After controlling for years they are $\mp(\Delta v_i-\overline{\Delta v})/2$. Both numerator and denominator of the within slope are then one-half their FD counterparts. For $T>2$, FD uses adjacent changes while within uses deviations from the unit mean, so the slopes need not agree.
+\end{itemize}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.72\linewidth]{lecture-figures/beer-within.pdf}
+\caption{Within-state demeaning for the two-period beer-tax example.}
+\end{figure}
+\begin{itemize}
+\item \textbf{Mundlak (1978).} Regress $y_{it}$ on $x_{it}$, the unit mean $\bar x_i$ and the year indicators:
+\[
+y_{it}=a+\beta x_{it}+\gamma\bar x_i+\delta_t+u_{it}.
+\]
+With several time-varying regressors include each of their means, not only the mean of the regressor of interest. For the balanced-panel demonstration, centre $x$ overall. The auxiliary regression of $x_{it}$ on $\bar x_i$ has slope
+\[
+\hat a_x=\frac{\sum_{i=1}^{N}\bar x_i\sum_{t=1}^{T}x_{it}}{T\sum_{i=1}^{N}\bar x_i^2}=1
+\]
+when there is nonzero variation in $\bar x_i$. The residual $x_{it}-\bar x_i$ is orthogonal to every unit-constant regressor, so its cross-product with $y_{it}$ equals that with $y_{it}-\bar y_i$. Time controls preserve this equality in the balanced panel with the same design. Hence the Mundlak slope on $x_{it}$ equals within/LSDV there; standard errors can still differ with finite-sample adjustments. In an unbalanced panel, exact equivalence with time controls can require means of those controls too.
+  \begin{itemize}
+  \item Writing $\beta x_{it}+\gamma\bar x_i$ as $\beta(x_{it}-\bar x_i)+(\beta+\gamma)\bar x_i$ separates within and between slopes. Test $H_0:\gamma=0$ (jointly for several means) to test for a within--between slope difference in the specification. This is not a test that all unit effects are literally zero, nor does failing to reject establish causal exogeneity.
+  \end{itemize}
+\end{itemize}
+\sourceinfo{Pages 60 and 73 write partly transformed equations. The within error is $\varepsilon_{it}-\bar\varepsilon_i$ and FWL residualises the outcome as well as the regressor; orthogonality explains why using the original outcome for the relevant cross-product produces the same slope.}
+\sourcecite{slides}{pp. 54--76}
+\sourcecite{caption1}{lines 880--1300}
+\sourcecite{caption2}{lines 866--1314}
+
+\subsection{What the state regressions show}
+\begin{itemize}
+\item \textbf{Beer-tax slopes} (standard errors in parentheses; year effects included):
+\begin{center}\small
+\begin{tabular}{lccccc}
+Years & Pooled & FD & LSDV & Within & Mundlak\\\hline
+1982, 1988 & $0.266$ & $-1.039$ & $-1.039$ & $-1.039$ & $-1.039$\\
+ & $(0.123)$ & $(0.353)$ & $(0.353)$ & $(0.353)$ & $(0.355)$\\
+1982--1988 & $0.366$ & $0.0797$ & $-0.640$ & $-0.640$ & $-0.640$\\
+ & $(0.121)$ & $(0.304)$ & $(0.357)$ & $(0.357)$ & $(0.358)$
+\end{tabular}
+\end{center}
+\item The two-period FD fit has 48 observations versus 96 for level or within regressions. The 1988 coefficient in the latter fixed-effects regressions (and FD intercept) is $-0.0728$ ($0.0655$ in FD/LSDV/within); in pooled OLS it is $-0.00488$ ($0.0642$). In the seven-period case there are 336 levels and 288 changes. The full-panel FE estimates are negative but imprecise; the FD estimate is small and positive, also imprecise. The two-period estimate is not a general policy conclusion. Mundlak mean coefficients are $1.333$ ($0.363$) and $1.018$ ($0.381$), respectively, evidence that pooling the sources of variation changes the estimated relationship.
+\end{itemize}
+\sourcecite{slides}{pp. 28--29, 75--76}
+\sourcecite{caption1}{lines 1228--1334}
+\sourcecite{caption2}{lines 1190--1314}
+
+\subsection{Panel-like data: returns to education among identical twins}
+\begin{itemize}
+\item The repeated dimension need not be time: one can observe firms across banks, languages across countries, or households across children. In the potential outcomes framework $Y_i(1)$ and $Y_i(0)$ pertain to the same individual, and we cannot observe both. Comparing two very similar people is a design for reducing confounding, not observing the missing potential outcome.
+\item \textbf{Twin design.} For the UK identical-twin data of Bonjour, Cherkas, Haskel, Hawkes and Spector (2003, \emph{AER}), let $y_{ih}$ be log earnings and $x_{ih}$ years of schooling for twin $i$ in household $h$. Fit $y_{ih}=\beta x_{ih}+\mu_h+\varepsilon_{ih}$. Household effects remove shared upbringing and genetic factors insofar as their effects are pair-common. In the FD version use a consistent twin order for both variables; the order does not change the common slope when treating the pairs symmetrically (e.g. a through-origin regression of the paired differences). Identifying variation comes from pairs with different schooling levels.
+\item \textbf{Results.} The pooled coefficient is $0.0798$ ($0.0112$); FD, LSDV and within give $0.0394$ ($0.0179$), with Mundlak also $0.0394$ ($0.0180$). This is about 8\% versus 4\% higher earnings per additional year of schooling in the respective fits. The Mundlak mean coefficient is $0.0490$ ($0.0221$). There are 428 individuals and 214 differences. The smaller within effect is consistent with shared family or genetic factors explaining part of the pooled association. Twin-specific traits or schooling measurement error can still bias the estimate, one twin's decisions may affect the other, and returns for this sample need not generalise to everybody.
+\end{itemize}
+\sourcecite{slides}{pp. 79--85}
+\sourcecite{caption1}{lines 1340--1624}
+\sourcecite{caption2}{lines 1316--1536}
+
+\end{document}

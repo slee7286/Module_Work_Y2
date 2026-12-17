@@ -1,0 +1,35 @@
+> library(margins)
+> library(ggplot2)
+> load("Holidays.RData")
+
+> model1 <- glm(ForeignHoliday ~ LogIncome, data = data,
++               family = binomial(link = "logit"))
+
+> summary(model1)$coefficients
+            Estimate Std. Error z value Pr(>|z|)
+(Intercept)    0.693     0.0741    9.97 2.11e-23
+LogIncome      0.972     0.0863   11.26 2.01e-29
+
+> mfx <- margins(model1, variables = "LogIncome")
+
+> summary(mfx)
+    factor    AME     SE       z      p  lower  upper
+ LogIncome 0.1848 0.0123 14.9691 0.0000 0.1606 0.2090
+
+> yhat1 <- predict(model1, type = "response")
+
+> model2 <- lm(ForeignHoliday ~ LogIncome, data = data)
+
+> summary(model2)$coefficients
+            Estimate Std. Error t value  Pr(>|t|)
+(Intercept)    0.651     0.0139    47.0 6.12e-255
+LogIncome      0.187     0.0142    13.2  1.17e-36
+
+> yhat2 <- predict(model2)
+
+> ggplot(data, aes(x = LogIncome)) +
++   geom_point(aes(y = ForeignHoliday),
++             position = position_jitter(width = 0.05,
++             height = 0.01), size = .2) +
++   geom_line(aes(y = yhat1), color = "blue") +
++   geom_line(aes(y = yhat2), color = "red")

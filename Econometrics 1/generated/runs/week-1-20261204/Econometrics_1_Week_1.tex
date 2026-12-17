@@ -1,0 +1,525 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{upquote}
+\usepackage[british]{babel}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Econometrics 1}
+\fancyhead[R]{\small Study notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\footnotesize\textcolor{gray}{[#1, #2]}}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{gray}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+
+\usepackage{needspace,fancyvrb}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\DefineVerbatimEnvironment{Verbatim}{Verbatim}{fontsize=\small}
+\fvset{fontsize=\small}
+\hypersetup{hypertexnames=false}
+
+\renewcommand{\sourceinfo}[1]{}\renewcommand{\sourcecite}[2]{}\renewcommand{\reviewflag}[1]{}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\LARGE\bfseries Econometrics 1: Week 1\par}
+  \vspace{0.6cm}
+  {\large Econometrics 1\par}
+  \vspace{0.3cm}
+  {\large Autumn term 2026\par}
+  \vfill
+  {\small Study edition\par}
+\end{titlepage}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\section{Lecture 1: Simple Linear Regression (6 October 2026)}
+% Body only. The enclosing document supplies the dated lecture heading and contents.
+\subsection{Module overview}
+\begin{itemize}
+\item \textbf{Econometrics} applies probability and statistics to economic questions. Mathematical fit is not enough: judge whether the model and its assumptions make sense for how people and firms behave. The module combines theory and empirical applications, usually working from a dataset and a practical question to a general method.
+\item \textbf{Roadmap.} Lectures 1--7 build on regression; Lectures 8--10 turn to maximum likelihood and discrete choice.
+  \begin{itemize}
+  \item \textbf{Regression:} Simple Linear Regression (6 Oct.), Ordinary Least Squares I (13 Oct., more regressors), II (20 Oct., matrix formulation).
+  \item \textbf{Experiments and natural experiments:} Randomised Controlled Trials (27 Oct.); Instrumental Variables (3 Nov.).
+  \item \textbf{Panel data and event studies:} Panel Data (10 Nov.; repeated observations on the same units); Difference-in-Differences and Event Studies (17 Nov.).
+  \item \textbf{Discrete choice:} Introduction to Maximum Likelihood; Binary Outcomes; Multinomial Outcomes. Check the current timetable for dates.
+  \end{itemize}
+\item \textbf{Study routine.} Attend the full lecture and use peer discussion to test your reasoning; use devices when they help rather than distract. Slides are scheduled by 5 pm Friday before the lecture, with Stock and Watson section references and a progress bar. Use \emph{Introduction to Econometrics} (4th ed.) as support, not as a substitute for the lecture. Optional NotebookLM audio overviews may contain errors.
+  \begin{itemize}
+  \item \textbf{Tutorials:} Angelica Bozzi and Laura Lufray. Attempt all questions between the Tuesday lecture and Thursday tutorial. These ungraded exercises practise algebra, conceptual discussion and R; try them yourself before using AI for revision. Learn to implement and interpret the estimators, not complex data wrangling.
+  \item \textbf{Office hours:} most weeks from Week 2, in person in City and Guilds 492C; check Celcat. Raise content questions in class, tutorials or during the lecture break; office hours are not online.
+  \end{itemize}
+\item \textbf{Assessment.}
+  \begin{itemize}
+  \item \textbf{Exam (75\%):} individual, closed-book and in person; lecture and tutorial content is examinable. Practise algebraic variations, short conceptual explanations, and reading R code and output, not writing code or reciting proofs by rote.
+  \item \textbf{Group presentation (25\%):} Week 10, 12 minutes per group, no Q\&A. The Week 7 event-study lecture introduces the methods and assigned paper; that week's tutorial practises on the lecture dataset from Switzerland. Use journal replication materials to reproduce the assigned analysis and extend it if instructed. AI can assist replication, but verify the work and be able to explain what it does and why it matters. Check the formal brief and timetable for details.
+  \end{itemize}
+\end{itemize}
+\sourceinfo{The live deliveries correct the stale Monday preparation instruction on p. 38 to Tuesday. The lecture-and-tutorial assessment scope is from the deck; coding format and presentation Q\&A were clarified live.}
+\sourcecite{slides}{pp. 1--60}
+\sourcecite{acex}{lines 34--674, 1972--2012}
+\sourcecite{icbs}{lines 34--632, 652--684, 1972--2012}
+
+\subsection{Linear prediction: Lahore microenterprises}
+\begin{figure}[H]
+\centering
+\includegraphics[height=.13\textheight]{lecture-figures/rickshaw.jpg}\qquad
+\includegraphics[height=.13\textheight]{lecture-figures/sewing-machine.jpg}
+\caption{Examples of fixed capital in microenterprises: an auto-rickshaw and a sewing machine.}
+\end{figure}
+\begin{itemize}
+\item \textbf{Prediction task.} A bank, government or NGO may observe a firm's fixed capital stock but not its monthly revenue. Use firms with both measurements to estimate a relationship, then use observed assets to predict revenue for other firms. Assets are often easier to observe than sales. Predicting revenue from existing assets is different from estimating what would happen if a firm received more capital.
+\item \textbf{Data.} Baseline survey of about 650 microenterprises in and around Lahore, Pakistan, from Bari et al. (2024), \emph{Asset-based Microfinance for Microenterprises}. Many firms consist of the owner and perhaps one employee. Today's analysis uses the baseline, not the randomised intervention studied in Lecture 4.
+\end{itemize}
+\sourcecite{slides}{pp. 59--62}
+\sourcecite{acex}{lines 644--734}
+\sourcecite{icbs}{lines 652--766, 1896--1904}
+
+\subsection{Inspect and transform the data before fitting}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.48\linewidth]{lecture-figures/assets-revenue-levels.pdf}\hfill
+\includegraphics[width=.48\linewidth]{lecture-figures/assets-revenue-log-scale.pdf}
+\caption{The same winsorised observations on linear axes (left) and logarithmic axes labelled in USD (right). Each dot is a firm.}
+\end{figure}
+\begin{itemize}
+\item \textbf{Levels scatterplot.} Plot total business assets on the horizontal axis and monthly revenue on the vertical axis. The data are right-skewed: many small firms cluster near the lower left. A few large observations dominate the scale and obscure the pattern. High assets do not guarantee high revenue; outlying combinations may reflect reporting errors, a bad month, sector differences, or genuine differences in turnover and labour input.
+  \begin{itemize}
+  \item \textbf{Heaping vs\@. winsorisation.} Interior horizontal bands suggest rounded revenue reports; bands off the round USD amounts are a clue that reports in Pakistani rupees were converted. The asset measure aggregates priced items, which can blur that heaping. By contrast, a line along the upper or right-hand boundary is a sign of capping.
+  \item \textbf{Check before capping.} Verify implausible entries with field staff or respondents first (e.g. a misplaced decimal). Winsorising replaces extremes by a percentile cutoff rather than deleting the observations; it limits their influence on the fitted slope. For example, upper-tail winsorisation at the 97.5th percentile caps the largest 2.5\%. The log-scale plot also reveals lower-tail capping.
+  \end{itemize}
+\item \textbf{Log scale vs\@. log variables.} Equal steps on log axes represent equal ratios (e.g. 250, 500, 1,000), spreading the dense lower end and compressing the upper tail; the positive association becomes clearer. To fit in log--log space, actually transform both positive variables to logs, not merely relabel a plot. Economics convention is the natural log: $\ln 500\approx6.21$, whereas $\log_{10}500\approx2.70$. Changing both log bases rescales both axes by the same factor and leaves the slope unchanged. OLS does not require the variables themselves to be normally distributed.
+\end{itemize}
+\sourceinfo{Both deliveries recall, without verifying, a top 2.5\% cap; the slides do not specify exact cutoffs. The optional audio uses a different percentile as a generic illustration. Neither establishes the dataset's precise preprocessing.}
+\sourcecite{slides}{pp. 63--66}
+\sourcecite{acex}{lines 722--950, 978--1054}
+\sourcecite{icbs}{lines 758--1072}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.60\linewidth]{lecture-figures/demeaned-fit.pdf}
+\caption{After taking logs and demeaning both variables, the fitted line passes through $(0,0)$.}
+\end{figure}
+\begin{itemize}
+\item \textbf{Demean after logging.} Let $A_i$ be assets and $R_i$ monthly revenue for firm $i$. Set $X_i=\ln A_i$, $Y_i=\ln R_i$, then
+\[
+  x_i=X_i-\bar X,\qquad y_i=Y_i-\bar Y,\qquad
+  \bar X=\frac1N\sum_{i=1}^{N}X_i,\quad
+  \bar Y=\frac1N\sum_{i=1}^{N}Y_i.
+\]
+The resulting sample means are zero. Subtract the \emph{mean of the logs}, not the log of the mean; do not centre before taking logs. Zero on an axis corresponds to its mean log, or to the geometric mean in levels, not necessarily the median. A firm with $x_i=0.1$ has about 10\% more assets than that geometric mean (exactly $100(e^{0.1}-1)\%$ more).
+\item \textbf{Why centre both?} The usual OLS line with an intercept passes through $(\bar X,\bar Y)$, so centring changes the intercept but not the slope. In fact, the intercept first-order condition for fitted values $\hat\alpha+\hat\beta X_i$ gives $\hat\alpha=\bar Y-\hat\beta\bar X$; subtracting $\bar Y$ then gives $\hat y_i=\hat\beta x_i$. This lets us fit only one parameter without imposing a zero intercept in the original coordinates.
+\end{itemize}
+\sourcecite{slides}{pp. 66--71}
+\sourcecite{acex}{lines 1056--1126}
+\sourcecite{icbs}{lines 1090--1216}
+
+\subsection{Expectation, the model and its notation}
+\begin{itemize}
+\item \textbf{Expected value} $E(Y)$ is a probability-weighted average, interpreted as the long-run average over repeated draws when the expectation exists. A fair coin paying \pounds1 for heads and \pounds0 for tails has expected payoff \pounds0.50, even though neither outcome pays that amount.
+\item \textbf{Conditional expectation} $E(Y\mid X=x)$ averages possible values of $Y$ using their distribution conditional on $X=x$. It is the mean outcome for a given predictor value.
+\item \textbf{Simple linear regression} uses one explanatory variable. With centred variables the slope-only specification is
+\[
+  y_i=\beta\,x_i+\varepsilon_i,\quad i\in\{1,\ldots,N\};\qquad
+  E(y_i\mid x_i)=\beta\,x_i\quad\text{if }E(\varepsilon_i\mid x_i)=0.
+\]
+  \begin{itemize}
+  \item $y_i$: dependent variable (outcome); $x_i$: explanatory variable, regressor or predictor. Do not call it ``independent variable'' here: its role in prediction does not assert statistical independence.
+  \item $\beta$: population parameter, coefficient or slope. $\varepsilon_i=y_i-\beta x_i$ is the population error, which can reflect management, competition, demand shocks or measurement error; it is not necessarily mere noise.
+  \item $\hat\beta$: sample estimate of the slope; $\hat y_i\equiv\hat\beta x_i$: predicted outcome; $\hat\varepsilon_i\equiv y_i-\hat y_i=y_i-\hat\beta x_i$: fitted residual. Distinguish the unobserved population error from the residual computed after fitting.
+  \end{itemize}
+\end{itemize}
+\sourcecite{slides}{pp. 72--84 (Stock and Watson \S4.1)}
+\sourcecite{acex}{lines 1130--1222}
+\sourcecite{icbs}{lines 1218--1334}
+
+\subsection{The sum of squared residuals as an objective function}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.60\linewidth]{lecture-figures/vertical-residuals.pdf}
+\caption{Fitted residuals are signed vertical gaps between the observations and the fitted line at the same $x_i$.}
+\end{figure}
+\begin{itemize}
+\item \textbf{Loss.} A point above the line has a positive residual; one below it has a negative residual. For any candidate slope, sum the squared gaps:
+\[
+  S(\beta)\equiv\sum_{i=1}^{N}(y_i-\beta x_i)^2,\qquad
+  S(\hat\beta)\equiv\sum_{i=1}^{N}\hat\varepsilon_i^2.
+\]
+Squaring prevents cancellation and penalises large misses more heavily; that also makes least squares sensitive to extreme observations.
+\end{itemize}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.92\linewidth]{lecture-figures/sum-of-squares.pdf}
+\caption{Candidate fits and the sum-of-squares curve. The bottom of the curve picks the slope.}
+\end{figure}
+\begin{itemize}
+\item \textbf{Graphical minimisation.} A flat line gives a sum of squares just under 400. A slope near 0.2 improves fit; slopes of 0.4 and above overshoot, increasing the loss. The minimum is near 0.21 (table estimate 0.217). The workflow is general: specify the model, define the objective, then optimise it. Here we minimise least-squares loss; later we maximise likelihood.
+\item \textbf{Analytical minimisation.} The $\arg\min$ gives the slope that minimises the objective, not the minimum value of the objective:
+\begin{align*}
+  \hat\beta &\equiv \operatorname*{arg\,min}_{\beta\in\mathbb R}
+       \sum_{i=1}^{N}(y_i-\beta x_i)^2,\\
+  \frac{dS(\beta)}{d\beta}&=-2\sum_{i=1}^{N}x_i(y_i-\beta x_i),\\
+  0=\left.\frac{dS(\beta)}{d\beta}\right|_{\beta=\hat\beta}
+     &=-2\sum_{i=1}^{N}x_i y_i+2\hat\beta\sum_{i=1}^{N}x_i^2,\\
+  \hat\beta&=\frac{\sum_{i=1}^{N}x_i y_i}{\sum_{i=1}^{N}x_i^2}.
+\end{align*}
+Differentiate term by term with the chain rule, or expand the quadratic first. The slope is a unique global minimum if $S''(\beta)=2\sum_{i=1}^{N}x_i^2>0$. If all firms have the same assets, all centred $x_i$ are zero: loss is constant in $\beta$, so every slope gives the same fitted values and no unique slope can be estimated.
+\end{itemize}
+\textbf{Recap.} Setting the first derivative to zero finds a stationary slope; the upward curvature makes it the best fit. That curvature comes from variation in assets. Without it, changing the slope cannot change the fitted values.
+\sourcecite{slides}{pp. 85--104 (Stock and Watson \S4.2)}
+\sourcecite{acex}{lines 1224--1524}
+\sourcecite{icbs}{lines 1338--1566}
+
+\subsection{Covariance and residual orthogonality}
+\begin{itemize}
+\item \textbf{Covariance divided by variance.} For random variables $A,B$ with finite second moments,
+\begin{align*}
+ \operatorname{Cov}(A,B)&\equiv E\big[(A-E(A))(B-E(B))\big],\\
+ \operatorname{Var}(A)&\equiv\operatorname{Cov}(A,A)
+ =E\big[(A-E(A))(A-E(A))\big]=E\big[(A-E(A))^2\big].
+\end{align*}
+For population-centred variables $x,y$ the expressions reduce to $E(xy)$ and $E(x^2)$. In the centred sample, using $1/N$ for both moments,
+\begin{align*}
+  \widehat{\operatorname{Cov}}(x,y)&\equiv\frac1N\sum_{i=1}^{N}x_i y_i,&
+  \widehat{\operatorname{Var}}(x)&\equiv\frac1N\sum_{i=1}^{N}x_i^2,\\
+  \hat\beta&=\frac{N^{-1}\sum_{i=1}^{N}x_i y_i}{N^{-1}\sum_{i=1}^{N}x_i^2}
+       =\frac{\widehat{\operatorname{Cov}}(x,y)}{\widehat{\operatorname{Var}}(x)}.
+\end{align*}
+The slope measures co-movement scaled by the spread of the regressor. Using $1/(N-1)$ in both sample moments gives the same ratio.
+\end{itemize}
+\ifdefined\Needspace\Needspace{.23\textheight}\fi
+\begin{figure}[H]
+\centering
+\includegraphics[width=.31\linewidth]{lecture-figures/residuals-too-flat.pdf}\hfill
+\includegraphics[width=.31\linewidth]{lecture-figures/residuals-ols.pdf}\hfill
+\includegraphics[width=.31\linewidth]{lecture-figures/residuals-too-steep.pdf}
+\caption{Residuals against assets: a candidate slope of zero (left), the OLS slope (centre), and a candidate slope that is too steep (right). The green line is the fitted linear trend in the residuals.}
+\end{figure}
+\begin{itemize}
+\item \textbf{Orthogonality as a fitting rule.} With zero slope the residuals are just $y_i$ and still trend upwards with assets. Raising the slope tilts the residual cloud; too steep a slope produces a negative trend. Choose the slope that leaves no \emph{linear} trend in the sample residuals. Since $\bar x=\bar y=0$, also $\overline{\hat\varepsilon}=0$, so
+\begin{align*}
+  0=\widehat{\operatorname{Cov}}(\hat\varepsilon,x)
+   &=\frac1N\sum_{i=1}^{N}\hat\varepsilon_i x_i\\
+   &=\frac1N\sum_{i=1}^{N}x_i y_i-\frac{\hat\beta}{N}\sum_{i=1}^{N}x_i^2
+   \quad\Longrightarrow\quad
+   \hat\beta=\frac{\sum_{i=1}^{N}x_i y_i}{\sum_{i=1}^{N}x_i^2},
+\end{align*}
+provided $\sum_{i=1}^{N}x_i^2>0$.
+\end{itemize}
+\textbf{Recap.} The least-squares derivative is minus twice the sum of regressor--residual products at a candidate slope. Setting it to zero is exactly the orthogonality condition. This is a finite-sample fitting identity and motivates the matrix approach in Lecture 3. It does not imply all residuals are zero, preclude nonlinear patterns, or establish independence, population zero conditional mean, or causality.
+\sourcecite{slides}{pp. 105--118}
+\sourcecite{acex}{lines 1528--1754}
+\sourcecite{icbs}{lines 1568--1732}
+
+\subsection{Sampling properties and confidence intervals}
+\begin{itemize}
+\item \textbf{Least-squares assumptions introduced for causal inference.} In the population model $y_i=\beta x_i+\varepsilon_i$:
+  \begin{enumerate}
+  \item $E(\varepsilon_i\mid x_i)=0$ (zero conditional mean).
+  \item The observation pairs $(x_i,y_i)$ are independent and identically distributed across $i\in\{1,\ldots,N\}$, not necessarily independent \emph{within} each pair. This refers to the population sampling model before subtracting sample means.
+  \item $0<E(\varepsilon_i^4)<\infty$ and $0<E(x_i^4)<\infty$: extreme observations must be sufficiently rare for the fourth moments to exist. Raising deviations to the fourth power heavily weights extremes.
+  \end{enumerate}
+  Nonzero regressor variation is required. These are assumptions about the model and sample, not conclusions from the fitted line. The Lahore exercise is predictive; causal interpretation requires a credible argument for the setting.
+\item \textbf{Unbiasedness} concerns repeated samples of a fixed size: $E(\hat\beta)=\beta$ when the slope is defined and integrable. For example, estimates from repeated samples of 100 firms can average to $\beta$ even if individual estimates are imprecise. Conditional on the regressors, the slope error is a weighted sum of mean-zero errors, so its conditional mean is zero; averaging again (Law of Iterated Expectations) gives the result.
+\item \textbf{Consistency} concerns large samples: $\operatorname{plim}_{N\to\infty}\hat\beta=\beta$, i.e. $\Pr(|\hat\beta-\beta|>\delta)\to0$ for every fixed $\delta>0$. Larger samples need not improve every individual estimate, and more data do not repair a failure of the underlying assumptions.
+\item \textbf{Asymptotic normality.} The unscaled estimator concentrates on $\beta$, while sampling deviations have an approximately normal shape at large $N$. More precisely, for population regressor $X$ with positive variance and population error $\varepsilon$,
+\[
+  \sqrt{N}(\hat\beta-\beta)\xrightarrow{d}\mathcal N(0,V),\qquad
+  V=\frac{E[(X-E(X))^2\varepsilon^2]}{\operatorname{Var}(X)^2}.
+\]
+When $V>0$, this gives the large-sample approximation $\hat\beta\approx\mathcal N(\beta,V/N)$ in distribution, not an exact small-sample normal law.
+\item \textbf{Slope variance under homoskedasticity.} Write $\mathbf X=(X_1,\ldots,X_N)$ for the observed regressors and $x_i=X_i-\bar X$. Because $\sum_i x_i=0$, the slope error formula also holds if the sample outcome is centred:
+\[
+  \hat\beta=\beta+\frac{\sum_{i=1}^{N}x_i\varepsilon_i}{\sum_{i=1}^{N}x_i^2}.
+\]
+Conditional on $\mathbf X$, the weights are fixed. Use $\operatorname{Var}(aZ)=a^2\operatorname{Var}(Z)$ for constant $a$ and add the component variances if the errors are conditionally uncorrelated across observations. With the same conditional variance $\sigma^2$ for every observation,
+\begin{align*}
+ \operatorname{Var}(\hat\beta\mid\mathbf X)
+ &=\frac{\sum_{i=1}^{N}x_i^2\operatorname{Var}(\varepsilon_i\mid\mathbf X)}
+         {(\sum_{i=1}^{N}x_i^2)^2}
+ =\frac{\sigma^2\sum_{i=1}^{N}x_i^2}{(\sum_{i=1}^{N}x_i^2)^2}\\
+ &=\frac{\sigma^2}{\sum_{i=1}^{N}x_i^2}
+ =\frac{\sigma^2}{N\,\widehat{\operatorname{Var}}(x)}.
+\end{align*}
+More error variation means less precision; more regressor variation or more observations at comparable regressor spread improves precision. If error variance changes with $x$, the common-$\sigma^2$ simplification does not apply; use a heteroskedasticity-robust standard error for i.i.d. data.
+\item \textbf{Confidence intervals.} The confidence level is the repeated-sampling coverage probability of the interval procedure (approximately the nominal probability for large-sample intervals). The standard error estimates the slope estimator's sampling standard deviation; a normal-approximation interval at level $1-\alpha$ is $\hat\beta\pm z_{1-\alpha/2}\,\widehat{\mathrm{SE}}(\hat\beta)$, where $z_q$ is the standard normal $q$-quantile. A 95\% level does not assign 95\% probability to the fixed parameter lying in the particular realised interval.
+\end{itemize}
+\sourceinfo{Page 123 writes the unscaled asymptotic Normal result as $\hat\beta\to_d\mathcal N(\beta,\sigma_\beta^2)$. Page 124 writes $\operatorname{Var}(\varepsilon)/(N\operatorname{Var}(x))$ without distinguishing conditional variance and sample variance or stating the constant conditional variance restriction. The formal scaling and scope are given above. First-year Probability and Statistics Lecture 10 and Tutorial 10 cover OLS and the moment ratio; the final lecture covers confidence intervals and tests.}
+\sourcecite{slides}{pp. 119--127 (Stock and Watson \S4.4)}
+\sourcecite{acex}{lines 1762--1850}
+\sourcecite{icbs}{lines 1738--1816}
+
+\subsection{Reporting results: regression table and coefficient plot}
+\begin{center}
+\begin{minipage}{.92\linewidth}
+\centering
+\begin{tabular}{@{}lc@{}}
+\toprule
+ & (1) \\
+ & Log(Monthly Business Revenue) \\
+\midrule
+Log(Total Business Assets) & $0.217$ \\
+ & $(0.0199)^{***}$ \\
+Observations & $650$ \\
+R-squared & $0.16$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize Standard errors in parentheses.\\
+$^{*}p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$.}
+\end{minipage}
+\end{center}
+\begin{itemize}
+\item \textbf{Read the table by row and column.} The numbered column denotes a regression; its heading gives the outcome. Other outcomes or specifications can have their own columns. Rows give the regressors and estimates, with standard errors in parentheses. Read the notes for definitions, transformations, methods and the star legend; star cutoffs vary. Here both logged variables are demeaned and no constant is reported. $R^2=0.16$ means the line accounts for about 16\% of the sample variation in log revenue; it does not measure causal validity or out-of-sample accuracy.
+\item \textbf{Interpret the estimate.} About 1\% higher assets corresponds to about 0.217\% higher fitted revenue on the exponentiated fitted-log scale: $\Delta\widehat{\ln R}=0.217\,\Delta\ln A$. This is a predictive elasticity, not an effect of providing assets, and exponentiating a fitted log does not in general estimate mean revenue in dollars.
+\item \textbf{Read precision and significance separately from magnitude.} For $H_0:\beta=0$, $t=(0.217-0)/0.0199\approx10.9$; the reported $p<0.001$ strongly rejects a zero slope under the testing assumptions. A two-sided $p$-value is the probability under the null of a test statistic at least as extreme in absolute value as the observed one, not the probability that the null is true. Significance alone does not imply economic importance.
+\end{itemize}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.62\linewidth]{lecture-figures/coefficient-plot.pdf}
+\caption{Lahore slope estimate and nested confidence intervals. The dashed vertical line marks zero.}
+\end{figure}
+\begin{itemize}
+\item \textbf{Read the coefficient plot.} Each row names a regressor, the dot is its point estimate (here 0.217), and the horizontal lines show the 90\%, 95\% and 99\% confidence intervals from shortest to longest. All exclude zero. A nearby decision threshold such as 0.19 lies inside the intervals, so evidence against zero is not the same as evidence for exceeding that threshold.
+\end{itemize}
+\sourcecite{slides}{pp. 128--140}
+\sourcecite{acex}{lines 1850--1956}
+\sourcecite{icbs}{lines 1818--1918}
+
+\clearpage
+\section{Class 1: Simple Linear Regression (8 October 2026, handout date)}
+\sourceinfo{The question handout lists 8 October. The directory containing the supplied solutions and R code is labelled 16 October; the actual meeting date was not independently confirmed.}
+% Class 1 tutorial body. Paths are relative to the Week 1 run root.
+% Questions are transcribed from the handout; solutions from the supplied class PDF.
+
+\Needspace{15\baselineskip}
+\subsection{Coding Exercise 1.1: Simple Linear Regression in R.}
+{\raggedright
+\noindent\textbf{Question.}
+Download the dataset \texttt{PakistanMicrofinance.RData}; use the variables
+‘\texttt{LogBusinessRevenue\_MeanZero}’ and ‘\texttt{LogBusinessAssets\_MeanZero}’. Use the \texttt{lm}
+command to find the Simple Linear Regression estimate discussed in Lecture 1
+(including the standard error). Then use the formula discussed in our lecture,
+(hopefully!) obtaining the same coefficient estimate.\par}
+\sourcecite{questions}{p. 2}
+
+\medskip\noindent\textbf{Supplied class solution.}
+\par\noindent\textbf{Data.} The file contains the data frame \texttt{PakistanTeachingData} ($N=650$ firms).
+\VerbatimInput[firstline=22,lastline=31,fontsize=\small]{class01_code.R}
+
+\noindent\textbf{With \texttt{lm}.} The variables are demeaned, so the Lecture 1 model $y_i=\beta x_i+\varepsilon_i$ has no intercept: \verb|- 1| removes it from the formula.
+\VerbatimInput[firstline=42,lastline=46,fontsize=\small]{class01_code.R}
+
+\noindent\textbf{With the formula.}
+\[
+\hat\beta=\frac{\sum_i x_i y_i}{\sum_i x_i^2}.
+\]
+\VerbatimInput[firstline=51,lastline=54,fontsize=\small]{class01_code.R}
+
+\noindent\textbf{Result.} $\hat\beta=0.2172$ with both methods ($\mathrm{SE}=0.0199$), as in the Lecture 1 regression table.
+\sourcecite{solutions}{p. 1}
+\sourcecite{code}{lines 22--31, 42--46, 51--54}
+
+\Needspace{22\baselineskip}
+\subsection{Coding Exercise 1.2: Scatterplot with Simple Linear Regression.}
+\noindent\textbf{Question.}
+Working with the same dataset, use \texttt{ggplot2} to produce a similar figure to this
+figure from Lecture 1:
+\sourcecite{questions}{p. 2}
+
+\nopagebreak\smallskip\noindent\makebox[\linewidth][c]{\includegraphics[width=.66\linewidth,height=.215\textheight,keepaspectratio]{tutorial-figures/question-scatter.pdf}}\par
+
+\medskip\noindent\textbf{Supplied class solution.}\par\nopagebreak
+\noindent\verb|geom_smooth(method = "lm")| draws the fitted line. We use \verb|formula = y ~ x - 1| to match the model.
+\VerbatimInput[firstline=65,lastline=76,fontsize=\small]{class01_code.R}
+\noindent\makebox[\linewidth][c]{\includegraphics[width=.66\linewidth,height=.215\textheight,keepaspectratio]{tutorial-figures/solution-scatter.pdf}}\par
+\sourcecite{solutions}{p. 2}
+\sourcecite{code}{lines 65--76}
+
+\Needspace{16\baselineskip}
+\subsection{Algebraic Exercise 1.1: Minimising the sum of squares with two regresors.}
+\noindent\textbf{Question.}
+Now consider the following model:
+\begin{equation}\tag{1.1}\label{class01-q-two}
+y_i=\beta_1\cdot x_i+\beta_2\cdot z_i+\varepsilon_i,
+\end{equation}
+where $y_i$, $x_i$ and $z_i$ have each been demeaned. Write the sum of squared errors as a
+function of estimates $\hat\beta_1$ and $\hat\beta_2$. Use the first-order conditions to find the values of
+$\hat\beta_1$ and $\hat\beta_2$ that minimise the sum of squared errors.
+\sourcecite{questions}{p. 3}
+
+\medskip\noindent\textbf{Supplied class solution.}
+\par\noindent\textbf{1. Sum of squared errors.} The residual is $\hat\varepsilon_i=y_i-\hat\beta_1x_i-\hat\beta_2z_i$, so
+\[
+S(\hat\beta_1,\hat\beta_2)=\sum_{i=1}^{N}\hat\varepsilon_i^2
+=\sum_{i=1}^{N}\bigl(y_i-\hat\beta_1x_i-\hat\beta_2z_i\bigr)^2.
+\]
+\noindent\textbf{2. First-order conditions.}
+\[
+\begin{aligned}
+\frac{\partial S}{\partial\hat\beta_1}&=-2\sum_i x_i\bigl(y_i-\hat\beta_1x_i-\hat\beta_2z_i\bigr)=0
+ &&\Longleftrightarrow\quad \sum_i x_i\hat\varepsilon_i=0,\\
+\frac{\partial S}{\partial\hat\beta_2}&=-2\sum_i z_i\bigl(y_i-\hat\beta_1x_i-\hat\beta_2z_i\bigr)=0
+ &&\Longleftrightarrow\quad \sum_i z_i\hat\varepsilon_i=0.
+\end{aligned}
+\]
+These are the orthogonality conditions: the residuals must be orthogonal to \emph{each} regressor. Rearranging:
+\begin{align}
+\sum_i x_i y_i &= \hat\beta_1\sum_i x_i^2 + \hat\beta_2\sum_i x_i z_i, \tag{1.2}\label{class01-s-normal-x}\\
+\sum_i z_i y_i &= \hat\beta_1\sum_i x_i z_i + \hat\beta_2\sum_i z_i^2. \tag{1.3}\label{class01-s-normal-z}
+\end{align}
+\noindent\textbf{3. Solve.} Multiply \eqref{class01-s-normal-x} by $\sum_i z_i^2$ and \eqref{class01-s-normal-z} by $\sum_i x_i z_i$, then subtract. The terms in $\hat\beta_2$ cancel:
+\[
+\sum_i z_i^2\,\sum_i x_i y_i-\sum_i x_i z_i\,\sum_i z_i y_i
+=\hat\beta_1\Bigl[\sum_i x_i^2\,\sum_i z_i^2-\bigl(\sum_i x_i z_i\bigr)^2\Bigr].
+\]
+Dividing gives $\hat\beta_1$. By symmetry we get the formula for $\hat\beta_2$ too:
+\[
+\begin{gathered}
+\hat\beta_1=\frac{\sum_i z_i^2\,\sum_i x_i y_i-\sum_i x_i z_i\,\sum_i z_i y_i}
+{\sum_i x_i^2\,\sum_i z_i^2-\bigl(\sum_i x_i z_i\bigr)^2},\\[.4em]
+\hat\beta_2=\frac{\sum_i x_i^2\,\sum_i z_i y_i-\sum_i x_i z_i\,\sum_i x_i y_i}
+{\sum_i x_i^2\,\sum_i z_i^2-\bigl(\sum_i x_i z_i\bigr)^2}.
+\end{gathered}
+\]
+Equivalently, solve \eqref{class01-s-normal-x} for $\hat\beta_1$ and substitute. The intermediate form is useful in the next exercise:
+\begin{equation}\tag{1.4}\label{class01-s-intermediate}
+\hat\beta_1=\frac{\sum_i x_i y_i-\hat\beta_2\sum_i x_i z_i}{\sum_i x_i^2}.
+\end{equation}
+\sourcecite{solutions}{p. 3}
+
+\medskip\noindent\textbf{Study note (added).} The common denominator is the determinant of the two-regressor Gram matrix. The displayed fractions give the unique minimum when the sample regressor columns are linearly independent; if the determinant is zero, the normal equations do not identify a unique pair of slopes. In short: each normal equation forces the residual to be orthogonal to one regressor, and eliminating one slope lets us solve for the other.
+\sourceinfo{The original handout heading spells “regresors”; the supplied solution spells “regressors”. The two documents reuse (1.2) for different equations; the handout's (1.2) is numbered (1.5) in the supplied solutions.}
+
+\Needspace{17\baselineskip}
+\subsection{Algebraic Exercise 1.2: Orthogonal regressors.}
+\noindent\textbf{Question.}
+Now consider the following model, discussed in Lecture 1:
+\begin{equation}\tag{1.2}\label{class01-q-one}
+y_i=\beta_1\cdot x_i+\varepsilon_i,
+\end{equation}
+where $y_i$ and $x_i$ have each been demeaned. Under what conditions will $\hat\beta_1$ from
+equation \ref{class01-q-one} be identical to $\hat\beta_1$ from equation \ref{class01-q-two}? (Can you explain your answer in
+terms of the discussion in our lecture about ‘orthogonality of $\hat\varepsilon_i$ and $x_i$’?)
+\sourcecite{questions}{p. 3}
+
+\medskip\noindent\textbf{Supplied class solution.}
+\par\noindent Write $\tilde\beta_1=\sum_i x_i y_i/\sum_i x_i^2$ for the SLR estimate from the one-regressor equation (handout \eqref{class01-q-one}; solution (1.5)), and $\hat\beta_1,\hat\beta_2$ for the estimates from \eqref{class01-q-two}. Rearranging \eqref{class01-s-intermediate}:
+\[
+\tilde\beta_1=\hat\beta_1+\hat\beta_2\cdot\hat\delta,\qquad
+\hat\delta\equiv\frac{\sum_i x_i z_i}{\sum_i x_i^2}.
+\]
+So $\tilde\beta_1=\hat\beta_1$ if and only if $\hat\beta_2\hat\delta=0$:
+\begin{itemize}
+\item[(a)] $\sum_i x_i z_i=0$: $x$ and $z$ are \emph{orthogonal in the sample} (zero sample covariance, since both are demeaned);
+\item[(b)] $\hat\beta_2=0$.
+\end{itemize}
+\noindent\textbf{Intuition.} In Lecture 1, the SLR slope is the value that makes the residual $\tilde\varepsilon_i=y_i-\tilde\beta_1x_i$ orthogonal to $x$: $\widehat{\operatorname{Cov}}(\tilde\varepsilon,x)=0$. With two regressors, the first-order conditions of Algebraic Exercise 1.1 ask for the same thing for each regressor: the residual must be orthogonal to both $x$ and $z$. In case (a), keep the coefficient on $x$ at $\tilde\beta_1$ and add $z$: the residual becomes $\tilde\varepsilon_i-\hat\beta_2z_i$. This is still orthogonal to $x$, because $\sum_i x_i z_i=0$. So $\hat\beta_1=\tilde\beta_1$, even if $z$ is a strong predictor of $y$. In case (b), $\hat\beta_2=0$ means that the SLR residual is already orthogonal to $z$ ($\sum_i z_i\tilde\varepsilon_i=0$): $z$ has nothing left to explain, so adding it changes nothing.
+\sourcecite{solutions}{p. 4}
+
+\Needspace{22\baselineskip}
+\subsection{Discussion Exercise 1.1: Hypothesis testing.}
+\noindent\textbf{Question.}
+Suppose that two researchers are each studying the relationship between firm
+capital ($x_i$) and firm revenues ($y_i$); the researchers each start by demeaning both
+variables. The following table shows their regression results:
+
+\smallskip\noindent\makebox[\linewidth][c]{%
+\small\begin{tabular}{lcc}
+\hline\hline
+ & (1) & (2)\\
+ & Researcher A & Researcher B\\
+\hline
+Log(Total Business Assets): Demeaned & 0.210 & 0.290\\
+ & $(0.020)^{***}$ & $(0.090)^{***}$\\
+\hline
+Observations & 650 & 65\\
+\hline\hline
+\multicolumn{3}{l}{Standard errors in parentheses}\\
+\multicolumn{3}{l}{$^{*}\ p<0.05$, $^{**}\ p<0.01$, $^{***}\ p<0.001$}
+\end{tabular}}\par\smallskip
+% The following paragraph continues the same question on handout p. 4.
+Can you sketch a coefficient plot that shows the two researchers’ results? (Pen and
+paper is fine...!) How would you summarise the two results for a policymaker?
+(Why do you think the results differ?)
+\sourcecite{questions}{pp. 3--4}
+
+\medskip\noindent\textbf{Supplied class solution.}
+\par\noindent\textbf{95\% confidence intervals.} From Lecture 1, in large samples $\hat\beta$ is approximately $\mathcal N(\beta,\sigma_\beta^2)$; the standard error in the table is our estimate of $\sigma_\beta$. For a standard normal, 95\% of the probability lies between $-1.96$ and $1.96$, so the 95\% CI is
+\[
+\hat\beta\pm1.96\times SE.
+\]
+\[
+\begin{aligned}
+\text{A}:\quad &0.210\pm1.96\times0.020=[0.171,\ 0.249],\\
+\text{B}:\quad &0.290\pm1.96\times0.090=[0.114,\ 0.466].
+\end{aligned}
+\]
+\Needspace{15\baselineskip}
+\noindent\textbf{Coefficient plot.} One row per researcher: a dot at $\hat\beta$, whiskers for the CI, and a dashed line at zero, as in Lecture 1, to see whether each CI includes zero.
+
+\nopagebreak\smallskip\noindent\makebox[\linewidth][c]{\includegraphics[width=.70\linewidth,height=.24\textheight,keepaspectratio]{tutorial-figures/solution-coefficient.pdf}}\par
+
+\noindent\textbf{Are they significant?} Both CIs exclude zero, so we reject $H_0:\beta=0$ at the 5\% level for both researchers.
+
+\noindent\textbf{For a policymaker.} Both studies find a positive, significant association. As in Lecture 1, both variables are in logs, so 10\% more assets goes with about 2\% more revenue in A and about 3\% in B. The two results do not contradict each other: A’s estimate lies inside B’s CI. A is much more precise, and the evidence points to a coefficient of about 0.2.
+
+\noindent\textbf{Why might they differ?} Two reasons. First, \emph{sampling variation}. A and B use different random samples, so their estimates differ by chance even if the true $\beta$ is the same. The two estimates differ by only 0.08, less than one standard error of B’s estimate (0.09). Random sampling often produces gaps this large, so chance alone can explain it. B’s estimate is also more affected by sampling variation: its SE is 4.5 times A’s. From Lecture 1, $\sigma_\beta=\sqrt{\operatorname{Var}(\varepsilon)/(N\cdot\operatorname{Var}(x))}$. Having 10 times fewer observations would only make B’s SE $\sqrt{10}\approx3.2$ times A’s, not 4.5. So B’s data must also be noisier (larger $\operatorname{Var}(\varepsilon)$) or have less variation in capital (smaller $\operatorname{Var}(x)$). Second, \emph{different contexts}. The true $\beta$ may differ, for example if the two studies look at firms in different sectors, countries or years.
+\sourcecite{solutions}{pp. 5--6}
+\sourcecite{code}{lines 92--119}
+
+\medskip\noindent\textbf{Inference checks (added).}
+\begin{itemize}
+\item B’s reported ratio is $0.290/0.090\approx3.22$, giving a two-sided normal $p\approx0.00127$. This does not meet the printed $p<0.001$ threshold for three stars under that test. Both estimates are still significant at 5\%.
+\item A point estimate falling inside the other study’s interval is not a test of equal slopes. For independent estimates, the difference has estimated SE $\sqrt{0.020^2+0.090^2}\approx0.092$, so the normal test statistic is about $0.87$ ($p\approx0.39$); with dependent estimates the covariance of the estimates is also needed.
+\item The $\sqrt{10}$ comparison holds other variance inputs fixed in the homoskedastic model. The observed SE ratio alone cannot establish why precision differs; estimated variances, sampling design and SE methods can also matter. The results describe an association, not a causal effect.
+\end{itemize}
+
+\Needspace{17\baselineskip}
+\subsection{Discussion Exercise 1.2: Bias and inconsistency.}
+\noindent\textbf{Question.}
+Suppose a researcher invents a new approach to Simple Linear Regression. She says,
+\emph{“For any dataset with a single outcome and a single explanatory variable, I will randomly
+choose 10 observations, and use those observations to run a Simple Linear Regression. (I will
+ignore all of the other observations.)”} Is her new estimator unbiased? Is it consistent?
+\sourcecite{questions}{p. 4}
+
+\medskip\noindent\textbf{Supplied class solution.}
+\par\noindent Let $S\subset\{1,\ldots,N\}$ denote the indices of the 10 randomly chosen observations. Her estimator is
+\[
+\hat\beta_S=\frac{\sum_{i\in S}x_i y_i}{\sum_{i\in S}x_i^2}.
+\]
+\noindent\textbf{Unbiased: yes.} Her estimator is Simple Linear Regression on 10 observations. Because they are chosen at random, they are still i.i.d. and the Least Squares Assumptions of Lecture 1 still hold. So, as stated in Lecture 1, $\mathbb E(\hat\beta_S)=\beta$.
+
+\noindent\textbf{Consistent: no.} Consistency means that the estimator gets closer and closer to $\beta$ as $N$ grows, $\operatorname{plim}\hat\beta=\beta$. Her estimator always uses only 10 observations, so more data does not help: $\hat\beta_S$ is just as noisy with $N=100$ as with $N=1{,}000{,}000$, and its variance stays at about $\operatorname{Var}(\varepsilon)/(10\cdot\operatorname{Var}(x))$. So $\hat\beta_S$ does not converge in probability to $\beta$. With all $N$ observations, instead, $\operatorname{Var}(\hat\beta)=\operatorname{Var}(\varepsilon)/(N\cdot\operatorname{Var}(x))$ goes to zero.
+\sourcecite{solutions}{pp. 6--7}
+
+\medskip\noindent\textbf{Assumptions and variance (added).} The displayed estimator assumes a correctly specified through-origin model (or variables centred at their population means); if an intercept is unknown, fit it or demean within the selected sample. Random selection must be independent of the i.i.d. observations, with a nonzero slope denominator and conditional mean-zero errors for unbiasedness (and a well-defined mean). For the displayed through-origin estimator with conditionally uncorrelated, homoskedastic errors, the exact conditional variance is $\sigma_\varepsilon^2/\sum_{i\in S}x_i^2$, where $\sigma_\varepsilon^2$ is the common error variance. The supplied variance expressions use population-scale approximations, not exact finite-sample unconditional variances. With 10 i.i.d. observations the sampling distribution is unchanged as $N$ grows, so it cannot converge in probability to $\beta$ unless already degenerate at $\beta$.
+
+\Needspace{8\baselineskip}
+\clearpage
+\subsection{Supplied R script}
+\noindent\verb|class01_code.R| accompanies the class solutions. It includes the setup, both coding exercises, the confidence intervals and coefficient plot, and the commands used to export numbers for the solutions PDF.
+\sourcecite{solutions}{p. 1}
+\sourcecite{code}{lines 1--138}
+\VerbatimInput[fontsize=\small]{class01_code.R}
+
+\end{document}

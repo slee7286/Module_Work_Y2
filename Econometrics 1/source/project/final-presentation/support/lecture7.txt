@@ -1,0 +1,937 @@
+Lecture 7: 17 November 2026
+
+
+
+
+Difference-in-differences and
+Event studies
+Econometrics 1
+Simon Quinn
+Module outline
+Part                                           Lecture       Topic
+1     (6 Oct.)    Simple Linear Regression
+I: Regression                              2     (13 Oct.)   Ordinary Least Squares I
+3     (20 Oct.)   Ordinary Least Squares II
+4     (27 Oct.)   Randomised Controlled Trials
+II: Experiments and Natural Experiments
+5     (3 Nov.)    Instrumental Variables
+6     (10 Nov.)   Panel Data
+III: Panel Data and Event Studies
+7     (17 Nov.)   Diff-in-diff & Event Studies
+8     (24 Nov.)   Introduction to Maximum Likelihood
+IV: Discrete Choice                        9     (1 Dec.)    Binary Outcomes
+10     (8 Dec.)    Multinomial Outcomes
+Outline
+
+
+Today, we will. . .
+
+1. Discuss the group presentations;
+2. Consider difference-in-differences estimation; and
+3. Understand how this generalises to event study estimation.
+Outline
+
+
+Today, we will. . .
+
+1. Discuss the group presentations;
+2. Consider difference-in-differences estimation; and
+3. Understand how this generalises to event study estimation.
+Class presentation
+
+Today, we are talking about difference-in-difference and event study estimators.
+This (diff-in-diff and event studies) is the class of estimators that you will need to apply for
+your group presentation.
+Class presentation
+
+Today, we are talking about difference-in-difference and event study estimators.
+This (diff-in-diff and event studies) is the class of estimators that you will need to apply for
+your group presentation.
+We will today release the list of academic papers for those presentations. (Each group will be
+assigned one academic paper.)
+Class presentation
+
+Today, we are talking about difference-in-difference and event study estimators.
+This (diff-in-diff and event studies) is the class of estimators that you will need to apply for
+your group presentation.
+We will today release the list of academic papers for those presentations. (Each group will be
+assigned one academic paper.)
+You will present in your usual tutorial in week 10 (Thursday 11 December).
+Class presentation
+
+Today, we are talking about difference-in-difference and event study estimators.
+This (diff-in-diff and event studies) is the class of estimators that you will need to apply for
+your group presentation.
+We will today release the list of academic papers for those presentations. (Each group will be
+assigned one academic paper.)
+You will present in your usual tutorial in week 10 (Thursday 11 December).
+You will submit your slides and your R code by noon on Wednesday 10 December.
+Class presentations: Assessment criteria
+Your group will be assessed on three criteria:
+
+1. The academic substance of the presentation;
+▶ Does the discussion clearly outline the research question and the key findings?
+Class presentations: Assessment criteria
+Your group will be assessed on three criteria:
+
+1. The academic substance of the presentation;
+▶ Does the discussion clearly outline the research question and the key findings?
+
+2. The presentation style;
+▶ Do group members present in a clear and engaging way?
+▶ Are the slides effective in supporting the presentation?
+Class presentations: Assessment criteria
+Your group will be assessed on three criteria:
+
+1. The academic substance of the presentation;
+▶ Does the discussion clearly outline the research question and the key findings?
+
+2. The presentation style;
+▶ Do group members present in a clear and engaging way?
+▶ Are the slides effective in supporting the presentation?
+
+3. The quality/clarity of the submitted R code.
+▶ Does the code run?
+▶ Is the code clearly commented and structured?
+Additional rules for the presentations
+
+
+1. Your presentation should last (close to) 10 minutes per group.
+Additional rules for the presentations
+
+
+1. Your presentation should last (close to) 10 minutes per group.
+2. Every group member must present, sharing the time (approximately) equally.
+Additional rules for the presentations
+
+
+1. Your presentation should last (close to) 10 minutes per group.
+2. Every group member must present, sharing the time (approximately) equally.
+3. You may not contact authors of the academic papers; nor should you discuss the
+presentation with other groups (either in this cohort or last year’s cohort).
+Additional rules for the presentations
+
+
+1. Your presentation should last (close to) 10 minutes per group.
+2. Every group member must present, sharing the time (approximately) equally.
+3. You may not contact authors of the academic papers; nor should you discuss the
+presentation with other groups (either in this cohort or last year’s cohort).
+4. You may use Generative AI for (e.g.) translating code from Stata to R. (However – of
+course – you must still take responsibility for the code’s operation.)
+Other guidance. . .
+
+▶ You may wish to follow these (or similar) questions. . .
+1. What is the authors’ research question?
+2. How do the authors write their econometric model(s)?
+3. What are the authors’ conclusions?
+4. How would you explain this result to either a policymaker or a business leader? (You choose!)
+Other guidance. . .
+
+▶ You may wish to follow these (or similar) questions. . .
+1. What is the authors’ research question?
+2. How do the authors write their econometric model(s)?
+3. What are the authors’ conclusions?
+4. How would you explain this result to either a policymaker or a business leader? (You choose!)
+
+▶ Please let us know if you are struggling with any part of the code.
+Other guidance. . .
+
+▶ You may wish to follow these (or similar) questions. . .
+1. What is the authors’ research question?
+2. How do the authors write their econometric model(s)?
+3. What are the authors’ conclusions?
+4. How would you explain this result to either a policymaker or a business leader? (You choose!)
+
+▶ Please let us know if you are struggling with any part of the code.
+
+▶ Enjoy the challenge!!
+Outline
+
+
+Today, we will. . .
+
+1. Discuss the group presentations;
+2. Consider difference-in-differences estimation; and
+3. Understand how this generalises to event study estimation.
+Outline
+
+
+Today, we will. . .
+
+1. Discuss the group presentations;
+2. Consider difference-in-differences estimation; and
+3. Understand how this generalises to event study estimation.
+Today’s reading
+
+For this week, the required reading is not the textbook; instead, the required reading is:
+
+Miller, ‘An Introductory Guide to Event Study Models’ (2023), Journal of Economic
+Perspectives, 37(2), 203-230: www.aeaweb.org/articles?id=10.1257/jep.37.2.203.
+Today’s reading
+
+For this week, the required reading is not the textbook; instead, the required reading is:
+
+Miller, ‘An Introductory Guide to Event Study Models’ (2023), Journal of Economic
+Perspectives, 37(2), 203-230: www.aeaweb.org/articles?id=10.1257/jep.37.2.203.
+
+Note: Miller (2023) goes beyond our discussion in several respects – so I would like you to read
+all of this paper, but you do not need to understand aspects of this that go beyond our
+lecture discussion.
+Today’s paper
+
+Dataset: Election closeness and voter turnout
+Today, we will discuss a recent paper that uses event study methods:
+
+Bursztyn, Cantoni, Funk, Schöenberg and Yuchtman, ‘Identifying the Effect
+of Election Closeness on Voter Turnout: Evidence from Swiss Referenda’ (2024),
+Journal of the European Economic Association, 22(2):
+https://academic.oup.com/jeea/article/22/2/876/7199779
+Today’s paper
+
+Dataset: Election closeness and voter turnout
+Today, we will discuss a recent paper that uses event study methods:
+
+Bursztyn, Cantoni, Funk, Schöenberg and Yuchtman, ‘Identifying the Effect
+of Election Closeness on Voter Turnout: Evidence from Swiss Referenda’ (2024),
+Journal of the European Economic Association, 22(2):
+https://academic.oup.com/jeea/article/22/2/876/7199779
+
+(Burzstyn et al have provided online ‘teaching slides’, and I have incorporated some of those
+slides into today’s slides – with many thanks to the authors!)
+What is the effect of close polls on voter turnout?
+
+
+
+
+4 November 2024, The New York Times
+Context: Referenda in Switzerland
+
+Switzerland has a long tradition of direct democracy – deciding high-stakes issues by national
+referenda.
+Context: Referenda in Switzerland
+
+Switzerland has a long tradition of direct democracy – deciding high-stakes issues by national
+referenda.
+The authors consider voting patterns in Geneva across 52 separate referenda. Early voting is
+typical (mostly using postal voting: in this sample, 90% of those voting did so by postal vote).
+Context: Referenda in Switzerland
+
+Switzerland has a long tradition of direct democracy – deciding high-stakes issues by national
+referenda.
+The authors consider voting patterns in Geneva across 52 separate referenda. Early voting is
+typical (mostly using postal voting: in this sample, 90% of those voting did so by postal vote).
+Pre-election polls have been conducted for nearly all referenda since June 1998. The results
+of the last poll are typically released about 11 days before the voting date.
+Context: Referenda in Switzerland
+
+Switzerland has a long tradition of direct democracy – deciding high-stakes issues by national
+referenda.
+The authors consider voting patterns in Geneva across 52 separate referenda. Early voting is
+typical (mostly using postal voting: in this sample, 90% of those voting did so by postal vote).
+Pre-election polls have been conducted for nearly all referenda since June 1998. The results
+of the last poll are typically released about 11 days before the voting date.
+The authors study daily ‘net’ turnout rate: the turnout rate among the eligible voters who
+have not yet voted.
+Omitted variables in this context. . .
+First, voters may turn out more when they anticipate a close election – this is the causal effect
+of closeness, working through voter beliefs, that is of interest to us.
+
+
+
+
+Bursztyn, Cantoni, Funk, Schöenberg and Yuchtman (2024)
+Omitted variables in this context. . .
+First, voters may turn out more when they anticipate a close election – this is the causal effect
+of closeness, working through voter beliefs, that is of interest to us.
+Second, unobserved issue type may drive both closeness and turnout: For example, more
+important referenda issues (or election races) may be more contentious (and hence closer) and
+also motivate voter turnout.
+
+
+
+
+Bursztyn, Cantoni, Funk, Schöenberg and Yuchtman (2024)
+Omitted variables in this context. . .
+First, voters may turn out more when they anticipate a close election – this is the causal effect
+of closeness, working through voter beliefs, that is of interest to us.
+Second, unobserved issue type may drive both closeness and turnout: For example, more
+important referenda issues (or election races) may be more contentious (and hence closer) and
+also motivate voter turnout.
+Third, the actions of the political supply side, that is, political actors and organizations with a
+stake in the referendum (election) outcome, may be correlated with both voter turnout and
+closeness: For example, high levels of political advertising on two sides of an issue would tend
+to drive up turnout and closeness.
+Bursztyn, Cantoni, Funk, Schöenberg and Yuchtman (2024)
+Omitted variables in this context. . .
+First, voters may turn out more when they anticipate a close election – this is the causal effect
+of closeness, working through voter beliefs, that is of interest to us.
+Second, unobserved issue type may drive both closeness and turnout: For example, more
+important referenda issues (or election races) may be more contentious (and hence closer) and
+also motivate voter turnout.
+
+
+
+
+Bursztyn, Cantoni, Funk, Schöenberg and Yuchtman (2024)
+Event studies and the ‘ideal experiment’
+
+
+The ideal experiment would randomly shock voters’ beliefs about election closeness, while
+holding fixed the issue type and the political supply side. We identify a setting that
+approximates this experiment: The sharp arrival of information about election closeness in
+newly-released polls.
+Bursztyn, Cantoni, Funk, Schöenberg and Yuchtman (2024)
+Starting with a smaller dataset
+
+
+Suppose – for the first half of our lecture – that the authors have turnout data for
+(i) the day prior to each poll being released, and (ii) the day after.
+Each poll can be categorised as ‘close’ (‘treatment’) or ‘not close’ (‘control’).
+Starting with a smaller dataset
+
+
+Suppose – for the first half of our lecture – that the authors have turnout data for
+(i) the day prior to each poll being released, and (ii) the day after.
+Each poll can be categorised as ‘close’ (‘treatment’) or ‘not close’ (‘control’).
+This kind of structure – ‘treatment and control, observed pre-event and post-event’ – is
+common in many empirical settings.
+The data. . .
+
+VoteDate    NetTurnout   Pre   Post   Treatment   Control
+4-Mar-01      4.02       1     0         1         0
+4-Mar-01      5.27       0     1         1         0
+10-Jun-01      4.92       0     1         1         0
+10-Jun-01      4.29       1     0         1         0
+2-Jun-02      4.67       0     1         0         1
+2-Jun-02      5.07       1     0         0         1
+..           ..       ..    ..        ..         ..
+.            .        .     .         .          .
+Difference-in-differences
+Definition: Difference-in-differences estimator
+The average change in the outcome variable for those in the treatment group minus the
+average change in the outcome variable for those in the control group.
+Difference-in-differences
+Definition: Difference-in-differences estimator
+The average change in the outcome variable for those in the treatment group minus the
+average change in the outcome variable for those in the control group.
+
+
+
+yit = β0 + β1 · TREATi + β2 · POSTt + β3 · TREATi · POSTt +εit
+|       {z        }
+causal effect of interest
+Difference-in-differences
+Definition: Difference-in-differences estimator
+The average change in the outcome variable for those in the treatment group minus the
+average change in the outcome variable for those in the control group.
+
+
+
+yit = β0 + β1 · TREATi + β2 · POSTt + β3 · TREATi · POSTt +εit
+|       {z        }
+causal effect of interest
+
+
+PRE              POST              (POST − PRE)
+CONTROL          β0           β0 + β2                      β2
+TREATMENT       β0 + β1    β0 + β1 + β2 + β3              β2 + β3
+Difference-in-differences estimates
+yit = β0 + β1 · TREATi + β2 · POSTt + β3 · TREATi · POSTt + εit
+
+5                                                                       Net Turnout
+Post                  -1.476
+(0.317)∗∗∗
+4
+Treat                 0.0898
+
+Net turnout
+(0.431)
+
+3                                                    Treat × Post          0.955
+(0.516)∗
+Treated (close)
+Control (not close)   Constant               4.279
+Counterfactual
+2                                                                        (0.290)∗∗∗
+-1                     1
+Days since poll
+Observations            104
+Standard errors in parentheses
+Difference-in-differences estimates
+yit = β0 + β1 · TREATi + β2 · POSTt + β3 · TREATi · POSTt + εit
+
+5                                                                       Net Turnout
+Post                  -1.476
+(0.317)∗∗∗
+4
+Treat                 0.0898
+
+Net turnout
+(0.431)
+
+3                                                    Treat × Post          0.955
+(0.516)∗
+Treated (close)
+Control (not close)   Constant               4.279
+Counterfactual
+2                                                                        (0.290)∗∗∗
+-1                     1
+Days since poll
+Observations            104
+Standard errors in parentheses
+Difference-in-differences estimates
+yit = β0 + β1 · TREATi + β2 · POSTt + β3 · TREATi · POSTt + εit
+
+5                                                                       Net Turnout
+Post                  -1.476
+(0.317)∗∗∗
+4
+Treat                 0.0898
+
+Net turnout
+(0.431)
+
+3                                                    Treat × Post          0.955
+(0.516)∗
+Treated (close)
+Control (not close)   Constant               4.279
+Counterfactual
+2                                                                        (0.290)∗∗∗
+-1                     1
+Days since poll
+Observations            104
+Standard errors in parentheses
+Difference-in-differences estimates
+yit = β0 + β1 · TREATi + β2 · POSTt + β3 · TREATi · POSTt + εit
+
+5                                                                       Net Turnout
+Post                  -1.476
+(0.317)∗∗∗
+4
+Treat                 0.0898
+
+Net turnout
+(0.431)
+
+3                                                    Treat × Post          0.955
+(0.516)∗
+Treated (close)
+Control (not close)   Constant               4.279
+Counterfactual
+2                                                                        (0.290)∗∗∗
+-1                     1
+Days since poll
+Observations            104
+Standard errors in parentheses
+What if treatment and control were less similar at baseline?
+5
+
+
+
+
+4
+
+
+
+Net turnout
+
+3
+
+
+Treated (close)
+Control (not close)
+Counterfactual
+2
+-1                     1
+Days since poll
+What if treatment and control were less similar at baseline?
+5
+
+
+
+
+4
+
+
+
+Net turnout
+
+3
+
+
+Treated (close)
+Control (not close)
+Counterfactual
+2
+-1                     1
+Days since poll
+What if treatment and control were less similar at baseline?
+5
+
+
+
+
+4
+
+
+
+Net turnout
+
+3
+
+
+Treated (close)
+Control (not close)
+Counterfactual
+2
+-1                     1
+Days since poll
+Parallel trends and the virtues of faith
+Parallel trends and the virtues of X
+faith
+ X
+ X identifying assumptions
+Parallel trends and the virtues of X
+faith
+ X
+ X identifying assumptions
+PRE           POST          (POST − PRE)
+CONTROL      β0          β0 + β2             β2
+TREATMENT   β0 + β1   β0 + β1 + β2 + β3     β2 + β3
+Parallel trends and the virtues of X
+faith
+ X
+ X identifying assumptions
+PRE              POST             (POST − PRE)
+CONTROL           β0            β0 + β2                  β2
+TREATMENT        β0 + β1     β0 + β1 + β2 + β3          β2 + β3
+Definition: Parallel trends assumption
+The parallel trends assumption says here that the counterfactual for the treatment group
+in the ‘post’ period is β0 + β1 + β2 (that is, the average for the control group in the
+‘post’ period plus the baseline difference between treatment and control). We need this
+assumption in order to give a causal interpretation to our diff-in-diff estimate.
+Parallel trends and the virtues of X
+faith
+ X
+ X identifying assumptions
+PRE              POST             (POST − PRE)
+CONTROL           β0            β0 + β2                  β2
+TREATMENT        β0 + β1     β0 + β1 + β2 + β3          β2 + β3
+Definition: Parallel trends assumption
+The parallel trends assumption says here that the counterfactual for the treatment group
+in the ‘post’ period is β0 + β1 + β2 (that is, the average for the control group in the
+‘post’ period plus the baseline difference between treatment and control). We need this
+assumption in order to give a causal interpretation to our diff-in-diff estimate.
+
+
+But where does this assumption come from?
+Parallel trends and the virtues of X
+faith
+ X
+ X identifying assumptions
+PRE             POST          (POST − PRE)
+CONTROL              β0             β0 + β2             β2
+TREATMENT           β0 + β1      β0 + β1 + β2 + β3     β2 + β3
+Definition: Parallel trends assumption
+The parallel trends assumption says here that the counterfactual for the treatment group
+in the ‘post’ period is β0 + β1 + β2 (that is, the average for the control group in the
+‘post’ period plus the baseline difference between treatment and control). We need this
+assumption in order to give a causal interpretation to our diff-in-diff estimate.
+
+
+But where does this assumption come from?
+
+Usually, this is just a matter of faith. . . (!)
+The danger of pre-post comparison. . .
+
+
+
+
+Clemens and Demombynes (2011), ‘When does rigorous impact evaluation make a difference? The case of the Millennium
+Villages’, Journal of Development Effectiveness, 3(3), 305-339.
+The danger of pre-post comparison. . .
+
+
+
+
+Clemens and Demombynes (2011), ‘When does rigorous impact evaluation make a difference? The case of the Millennium
+Villages’, Journal of Development Effectiveness, 3(3), 305-339.
+The danger of pre-post comparison. . .
+
+
+
+
+Clemens and Demombynes (2011), ‘When does rigorous impact evaluation make a difference? The case of the Millennium
+Villages’, Journal of Development Effectiveness, 3(3), 305-339.
+London, and the history of difference-in-differences estimation
+In late 1854, over 616 people died as a result of a
+cholera outbreak in Soho (about 3km from here!).
+London, and the history of difference-in-differences estimation
+In late 1854, over 616 people died as a result of a
+cholera outbreak in Soho (about 3km from here!).
+
+The physician John Snow collected data and used
+the data to argue in favour of the ‘germ theory’
+rather than the prevailing ‘miasma theory’.
+London, and the history of difference-in-differences estimation
+In late 1854, over 616 people died as a result of a
+cholera outbreak in Soho (about 3km from here!).
+
+The physician John Snow collected data and used
+the data to argue in favour of the ‘germ theory’
+rather than the prevailing ‘miasma theory’.
+Part of his analysis involved an early form of
+difference-in-differences analysis.
+
+
+Deaths per 10,000 houses
+Water supply                     Before (1849)     After (1854)
+Southwark and Vauxhall Company (Control)      Presumed similar            315
+Lambeth Company (Treatment)              Presumed similar             38
+
+https://www.arcgis.com/apps/PublicInformation/index.html?appid=d7deb67f810d46dfacb80ff80ac224e9
+Outline
+
+
+Today, we will. . .
+
+1. Discuss the group presentations;
+2. Consider difference-in-differences estimation; and
+3. Understand how this generalises to event study estimation.
+Outline
+
+
+Today, we will. . .
+
+1. Discuss the group presentations;
+2. Consider difference-in-differences estimation; and
+3. Understand how this generalises to event study estimation.
+Canton of Geneva: Net turnout by time to/since poll
+Canton of Geneva: Net turnout by time to/since poll
+Canton of Geneva: Net turnout by time to/since poll
+
+
+
+
+[This shows] net turnout, that is, the daily inflow of ballots
+divided by the stock of remaining voters (who did not turn
+out before a given voting day). The sample is an unbalanced
+panel of 52 votes observed from 5 voting days before to 9
+voting days after poll release.
+
+Bursztyn, Cantoni, Funk, Schöenberg and Yuchtman (2024)
+From diff-in-diff to event study
+We discussed this standard diff-in-diff specification:
+
+yit = β0 + β1 · TREATi + β2 · POSTt + β3 · TREATi · POSTt +                εit .
+|       {z        }
+causal effect of interest
+From diff-in-diff to event study
+We discussed this standard diff-in-diff specification:
+
+yit = β0 + β1 · TREATi + β2 · POSTt + β3 · TREATi · POSTt +                  εit .
+|       {z        }
+causal effect of interest
+
+Alternatively, we can estimate this using unit and time fixed effects:
+
+yit =                                        β3 · TREATi · POSTt +µi + δt + εit .
+|       {z        }
+causal effect of interest
+From diff-in-diff to event study
+We discussed this standard diff-in-diff specification:
+
+yit = β0 + β1 · TREATi + β2 · POSTt + β3 · TREATi · POSTt +                  εit .
+|       {z        }
+causal effect of interest
+
+Alternatively, we can estimate this using unit and time fixed effects:
+
+yit =                                        β3 · TREATi · POSTt +µi + δt + εit .
+|       {z        }
+causal effect of interest
+
+Writing things like this helps us to think about a small tweak to generalise our analyise to
+more than two periods: write lots of ‘TREATi · POSTt ’ terms, each corresponding to a
+different duration of time, before and after the event.
+A standard event study estimation (modified from Miller, 2023)
+X
+yit =                           γj · Di,t+j +       α i + δt          +            β · Xit               + εit
+| {z }                         | {z }
+j∈{−m,...,−1,1,...,n}                   Panel Fixed Effects       (Optional) Control Variables
+|              {z                }
+Event Study Terms
+A standard event study estimation (modified from Miller, 2023)
+X
+yit =                           γj · Di,t+j +       α i + δt          +            β · Xit               + εit
+| {z }                         | {z }
+j∈{−m,...,−1,1,...,n}                   Panel Fixed Effects       (Optional) Control Variables
+|              {z                }
+Event Study Terms
+A standard event study estimation (modified from Miller, 2023)
+X
+yit =                           γj · Di,t+j +       α i + δt          +            β · Xit               + εit
+| {z }                         | {z }
+j∈{−m,...,−1,1,...,n}                   Panel Fixed Effects       (Optional) Control Variables
+|              {z                }
+Event Study Terms
+
+
+where (for example). . .
+Di,t−2 is a dummy for (unit i being a treated unit and the time being 2 periods before the event);
+A standard event study estimation (modified from Miller, 2023)
+X
+yit =                           γj · Di,t+j +       α i + δt          +            β · Xit               + εit
+| {z }                         | {z }
+j∈{−m,...,−1,1,...,n}                   Panel Fixed Effects       (Optional) Control Variables
+|              {z                }
+Event Study Terms
+
+
+where (for example). . .
+Di,t−2 is a dummy for (unit i being a treated unit and the time being 2 periods before the event);
+Di,t−1 is a dummy for (unit i being a treated unit and the time being 1 period before the event);
+A standard event study estimation (modified from Miller, 2023)
+X
+yit =                           γj · Di,t+j +       α i + δt          +            β · Xit               + εit
+| {z }                         | {z }
+j∈{−m,...,−1,1,...,n}                   Panel Fixed Effects       (Optional) Control Variables
+|              {z                }
+Event Study Terms
+
+
+where (for example). . .
+Di,t−2 is a dummy for (unit i being a treated unit and the time being 2 periods before the event);
+Di,t−1 is a dummy for (unit i being a treated unit and the time being 1 period before the event);
+Di,t+1 is a dummy for (unit i being a treated unit and the time being 1 period after the event);
+A standard event study estimation (modified from Miller, 2023)
+X
+yit =                           γj · Di,t+j +       α i + δt          +            β · Xit               + εit
+| {z }                         | {z }
+j∈{−m,...,−1,1,...,n}                   Panel Fixed Effects       (Optional) Control Variables
+|              {z                }
+Event Study Terms
+
+
+where (for example). . .
+Di,t−2 is a dummy for (unit i being a treated unit and the time being 2 periods before the event);
+Di,t−1 is a dummy for (unit i being a treated unit and the time being 1 period before the event);
+Di,t+1 is a dummy for (unit i being a treated unit and the time being 1 period after the event);
+Di,t+2 is a dummy for (unit i being a treated unit and the time being 2 periods after the event);
+A standard event study estimation (modified from Miller, 2023)
+X
+yit =                           γj · Di,t+j +       α i + δt          +            β · Xit               + εit
+| {z }                         | {z }
+j∈{−m,...,−1,1,...,n}                   Panel Fixed Effects       (Optional) Control Variables
+|              {z                }
+Event Study Terms
+
+
+where (for example). . .
+Di,t−2 is a dummy for (unit i being a treated unit and the time being 2 periods before the event);
+Di,t−1 is a dummy for (unit i being a treated unit and the time being 1 period before the event);
+Di,t+1 is a dummy for (unit i being a treated unit and the time being 1 period after the event);
+Di,t+2 is a dummy for (unit i being a treated unit and the time being 2 periods after the event);
+etc. . .
+Applying the standard event study model to the Genevan data
+X
+yid =                           γj · Di,d,j + αi + δd + εid
+j∈{−m,...,−1,1,...,n}
+where
+i indexes different votes;
+d indexes days to/since polls (‘event time’);
+yid is the net voter turnout for vote i on day d;
+Di,d,j is a dummy for whether poll i is close and the day d is j .
+Applying the standard event study model to the Genevan data
+X
+yid =                           γj · Di,d,j + αi + δd + εid
+j∈{−m,...,−1,1,...,n}
+where
+i indexes different votes;
+d indexes days to/since polls (‘event time’);
+yid is the net voter turnout for vote i on day d;
+Di,d,j is a dummy for whether poll i is close and the day d is j .
+This looks a bit different to the previous equation. In particular, note that we now count time
+(d) as ‘event time’. (This is why the notation is simpler.)
+Example: The (close!) 2019 ‘stop the sprawl’ referendum
+i    d    Di,d,−5   Di,d,−4   Di,d,−3   Di,d,−2   Di,d,−1   Di,d,1   Di,d,2   Di,d,3   Di,d,4   Di,d,5   Di,d,6   Di,d,7   Di,d,8   Di,d,9
+
+51   -5      1         0         0         0         0        0        0        0        0        0        0        0        0        0
+51   -4      0         1         0         0         0        0        0        0        0        0        0        0        0        0
+51   -3      0         0         1         0         0        0        0        0        0        0        0        0        0        0
+51   -2      0         0         0         1         0        0        0        0        0        0        0        0        0        0
+51   -1      0         0         0         0         1        0        0        0        0        0        0        0        0        0
+51   0       0         0         0         0         0        0        0        0        0        0        0        0        0        0
+51   1       0         0         0         0         0        1        0        0        0        0        0        0        0        0
+51   2       0         0         0         0         0        0        1        0        0        0        0        0        0        0
+51   3       0         0         0         0         0        0        0        1        0        0        0        0        0        0
+51   4       0         0         0         0         0        0        0        0        1        0        0        0        0        0
+51   5       0         0         0         0         0        0        0        0        0        1        0        0        0        0
+51   6       0         0         0         0         0        0        0        0        0        0        1        0        0        0
+51   7       0         0         0         0         0        0        0        0        0        0        0        1        0        0
+51   8       0         0         0         0         0        0        0        0        0        0        0        0        1        0
+51   9       0         0         0         0         0        0        0        0        0        0        0        0        0        1
+Example: The (not close!) 2017 ‘energy strategy’ referendum
+i    d    Di,d,−5   Di,d,−4   Di,d,−3   Di,d,−2   Di,d,−1   Di,d,1   Di,d,2   Di,d,3   Di,d,4   Di,d,5   Di,d,6   Di,d,7   Di,d,8   Di,d,9
+
+45   -5      0         0         0         0         0        0        0        0        0        0        0        0        0        0
+45   -4      0         0         0         0         0        0        0        0        0        0        0        0        0        0
+45   -3      0         0         0         0         0        0        0        0        0        0        0        0        0        0
+45   -2      0         0         0         0         0        0        0        0        0        0        0        0        0        0
+45   -1      0         0         0         0         0        0        0        0        0        0        0        0        0        0
+45   0       0         0         0         0         0        0        0        0        0        0        0        0        0        0
+45   1       0         0         0         0         0        0        0        0        0        0        0        0        0        0
+45   2       0         0         0         0         0        0        0        0        0        0        0        0        0        0
+45   3       0         0         0         0         0        0        0        0        0        0        0        0        0        0
+45   4       0         0         0         0         0        0        0        0        0        0        0        0        0        0
+45   5       0         0         0         0         0        0        0        0        0        0        0        0        0        0
+45   6       0         0         0         0         0        0        0        0        0        0        0        0        0        0
+45   7       0         0         0         0         0        0        0        0        0        0        0        0        0        0
+45   8       0         0         0         0         0        0        0        0        0        0        0        0        0        0
+45   9       0         0         0         0         0        0        0        0        0        0        0        0        0        0
+Visualising the γ̂d estimates: Event study model
+X
+yid =                                                γj · Di,d,j + αi + δd + εid
+j∈{−m,...,−1,1,...,n}
+
+Net Turnout
+
+
+2
+
+1.5
+
+1
+
+.5
+
+0
+
+-.5                                             Poll Release
+
+
+-1
+
+
+
+-5     -4    -3    -2   -1     0      1        2         3   4   5   6   7   8   9+
+Voting Day to / from Poll Release
+Event studies as a kind of ‘stop motion’ film
+X
+yid =                           γj · Di,d,j + αi + δd + εid
+j∈{−m,...,−1,1,...,n}
+Event studies as a kind of ‘stop motion’ film
+X
+yid =                           γj · Di,d,j + αi + δd + εid
+j∈{−m,...,−1,1,...,n}
+Event studies as a kind of ‘stop motion’ film
+X
+yid =                           γj · Di,d,j + αi + δd + εid
+j∈{−m,...,−1,1,...,n}
+Event studies as a kind of ‘stop motion’ film
+X
+yid =                           γj · Di,d,j + αi + δd + εid
+j∈{−m,...,−1,1,...,n}
+Event studies as a kind of ‘stop motion’ film
+X
+yid =                           γj · Di,d,j + αi + δd + εid
+j∈{−m,...,−1,1,...,n}
+Event studies as a kind of ‘stop motion’ film
+X
+yid =                           γj · Di,d,j + αi + δd + εid
+j∈{−m,...,−1,1,...,n}
+Measuring treatment with intensity
+
+
+What should researchers do when events can vary in their magnitude? For example, suppose
+the event is a cigarette tax hike or an increase in the state minimum wage. We might want to
+allow for the event to scale proportionally to the size of the shock. This issue can be handled in
+a straightforward way by pre-multiplying the event dummy by the magnitude of the event. For
+example, the event variable Di,s could be “by what percentage were cigarette taxes hiked?”
+Miller (2023)
+Burzstyn et al: An event study model with intensity (‘closeness’)
+
+The authors estimate the following model:
+X
+turnoutvd =       βd · closenessv + αv + γd + εvd ,   where
+d
+v indexes different votes;
+d indexes days to/since polls;
+turnoutvd is the voter turnout for vote v on day d; and
+closenessv is a measure of the closeness of poll v .
+Visualising the β̂d estimates: Event study model with intensity
+X
+turnoutvd =                            βd · closenessv + αv + γd + εvd
+d
+
+Net Turnout
+
+
+
+.8
+
+
+
+.4
+
+
+
+0
+
+
+
+-.4
+Poll Release
+
+
+
+
+-5     -4    -3        -2   -1     0      1        2         3   4   5   6   7   8   9+
+Voting Day to / from Poll Release
+Can we find a ‘treatment effect’ before the treatment?
+
+
+We hope not. Because, sadly, this is not a Christopher Nolan film. . .
+Can we find a ‘treatment effect’ before the treatment?
+
+
+We hope not. Because, sadly, this is not a Christopher Nolan film. . .
+
+
+‘But cause comes before effect.’
+‘No. That’s just the way we see time.’
+Can we find a ‘treatment effect’ before the treatment?
+
+
+We hope not. Because, sadly, this is not a Christopher Nolan film. . .
+
+
+‘But cause comes before effect.’
+‘No. That’s just the way we see time.’
+
+https://www.youtube.com/watch?v=9MflGVbhI-s
+Pre-trends and parallel trends
+
+
+The estimated pre-event terms can serve as a tool for diagnosing trends. This is often done
+informally by inspecting the graph of the pre-event coefficients. This tool is most appropriate
+when working with difference-in-difference or hybrid data structures, which include
+never-treated units.
+Miller (2023)
+Outline
+
+
+Today, we have. . .
+
+1. Discussed the group presentations;
+2. Considered difference-in-differences estimation; and
+3. Understoods how this generalises to event study estimation.
+Lecture 7: 17 November 2026
+
+
+
+
+Difference-in-differences and
+Event studies
+Econometrics 1
+Simon Quinn

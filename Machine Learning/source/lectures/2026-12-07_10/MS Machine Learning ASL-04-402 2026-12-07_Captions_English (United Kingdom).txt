@@ -1,0 +1,1719 @@
+[Auto-generated transcript. Edits may have been applied for clarity.]
+Oh. Whatever.
+
+So when I was teaching finance. Here, let's take a look. Can you read this?
+
+For me? The idea. I don't know.
+
+No ideas. What about science? Oh.
+
+That's boring. Okay. I thought.
+
+Okay. I jump, jump.
+
+Interesting. Interesting. So you also. You already knew PCA. They introduced me in my first year, but it wasn't exactly.
+
+The old trick. The old trick. Well, speaking of next, Annabelle, uh.
+
+Later today. So essentially, today we have three parts of a lecture.
+
+Um, part one is the last lecture on reinforcement learning.
+
+It will be a bit shorter than usual or much shorter than usual because of the other parts,
+
+and also because this stream was much faster than the second stream last week.
+
+So I had to, um, condense the material a little bit so that we'll be able to cover everything in both lectures.
+
+Um. In the second part, I'll be talking about.
+
+The exam stuff. So basically I have another study guide For the finals.
+
+And finally we'll do the mods thing. Okay.
+
+So. This is.
+
+Legit. And first. And this one.
+
+So this is a midterm exam guide. Oh no. Okay.
+
+But have you ever wonder where I'll figure it. Okay.
+
+So let's start with the first part. Reinforcement learning.
+
+Okay. So you made it the last week. Um, and this is what reinforcement learning does in the picture.
+
+Basically, there's an agent. You can think of an agent as a robot.
+
+I like so as an empirical question. Right. You have to use the or you're supposed to use these empirical templates for the slides.
+
+And it's supposed to put a small Imperial logo in the bottom left.
+
+I chose this one because it looks a little bit like a maze. Um, and a lot of machine learning or reinforcement learning is about robots,
+
+which start in some ways, and I'm trying to get out of it on the other side.
+
+Okay, so what is going on here? You should imagine a robot in a maze.
+
+Who sort of takes one step per period.
+
+Okay, it could be 10s 20s a minute. Whatever.
+
+However fast the robot is, and each period, the robot wakes up and finds itself at some point in this maze.
+
+So let's start here. The robot is somewhere in the maze, and the robot can take an action.
+
+You know, step forward, step right, step left, step backwards. Or try to step forward.
+
+Try to step right. Maybe the robot has some kind of malfunction.
+
+Every now and then it tries to move forward, but only with 95% probability does it actually move forward.
+
+And we have a. And the other cases that move some worlds.
+
+And then what happens is there's some stage transition.
+
+So the robot will be in a different state tomorrow. Right?
+
+If a robot took a step ahead, the robot is here as opposed to where it was before.
+
+There may also be a reward. So imagine a maze where in some areas there's a swamp, so it's more costly to make a step.
+
+So there's a. Negative reward when you're walking through a swamp.
+
+Okay. Measurements two paths to from start to finish. One is for swamp. One is not.
+
+And that's how we do it. Okay. And then the cycle repeats.
+
+The agent wakes up, realises where it is, takes an action which influences where the robot is, although that is not usually precise.
+
+So if a robot usually is trying to do something and then finds that there's a small error in,
+
+um between the intended state in which Robert want to end up and what it will end up tomorrow.
+
+But then after it does it its action, it essentially falls asleep.
+
+And then the environment then decides where the robot will work up and what the reward is.
+
+So, for example, how much energy it costs to to make a move. Okay.
+
+And this, um, is a general, general kind of framework for which we can do all kinds.
+
+We can have all kinds of examples. So. Um, let me first try to give you a sense of, uh, formal aspects of this.
+
+Okay. So essentially an agent is trying to maximise discounted expected rewards.
+
+So this is very similar as if a robot took corporate finance.
+
+And each period the robot wakes up and finds.
+
+Here the agent finds herself in a state of a world. S okay. S is just state of the world.
+
+And instead of a word, there are some feasible actions. I imagine, like your monopoly.
+
+It's your turn. You wake up, you look. How much money do you have? With what?
+
+Which street and what actions do you have available?
+
+Can you afford the current street? Can you afford to build a house on a street on which you, you know, whatever.
+
+Um, and you get to choose one action, right?
+
+A monopoly, that could be multiple actions. Maybe you want to buy a house, and then you want to make an offer for something else or whatever.
+
+And depending on what you were saying, what you end up and the action, what you take, there's some probability distribution over the next state.
+
+So maybe between now and the next state, your neighbour draws a card, which means that you have to pay something or whatever.
+
+It's obvious random transitions which happen is encapsulated in this transition probability.
+
+And also you receive a reward right. So. The reward is just the thing that you're trying to maximise.
+
+So imagine you as a as a student every day you take some action.
+
+You think about how much you see, how much should I study, what should I eat, how much should it exercise, how much should I?
+
+I don't know. The online and look at things alike.
+
+And then every period gives you a certain reward. And then every now and then there's maybe a particular state exam day.
+
+Right. And then state might encapsulate how much you've studied or how much you understand program.
+
+Okay, so let me try to convince you that there are many examples of reinforcement learning in real world.
+
+So one example is a robot walking through a maze.
+
+This is a classic textbook example. Even though of course in real life we don't often try to move robots through a maze.
+
+But you may have. You may have. Although maybe not anymore.
+
+Um, not yet. Maybe. But maybe your parents have these, um, vacuum robots which are trying to move through your house and vacuum everything up.
+
+And every now and then they get stuck under a chair.
+
+So essentially these types of algorithms are used for exactly the same purpose.
+
+Okay, so in here the robot wakes up, finds itself on some on some tile of a maze.
+
+So tile in your house for example. And you have a specific set of actions.
+
+Right. So once which is not blocked by something a wall are the legs of a chair.
+
+What are those. And the random transitions here would be that the robot is not perfectly controlled.
+
+So for example it tries to go forward. But every now and then maybe there's a small unevenness in the floor and therefore
+
+that one wheel doesn't touch the floor and therefore it can turn right. Well, okay.
+
+One of the most important challenges in reinforcement learning, which I discuss at length in advanced machine learning,
+
+is that oftentimes you want to make a robot do something or me.
+
+Achieve some kind of goal and we have to ourselves design the rewards.
+
+So basically, let's say we want to make sure that the robot vacuums the entire lecture room.
+
+Now, how would we possibly define the rewards to make sure that the robot vacuums the entire lecture room?
+
+Imagine it was flat when there hasn't. Yeah.
+
+Maybe we can set, for example, every position in the record and then set a total.
+
+Like a wrecking ball? Yes, exactly.
+
+So imagine we sort of tile up the lecture room into small, small tiles.
+
+Right. And then we could give a reward whenever the robot visits a tile the first time.
+
+Not the second time. And so there would be one way to do it.
+
+Okay, great. Um, actually I tried.
+
+I think I have a last example. Is there a link here somewhere? So since we have time in this group here.
+
+Okay. Thank you very much. All right. So these are the kind of things we do in reinforcement learning.
+
+Okay. So what's going on here? That's a robot. Okay. The robot has knees and elbows and maybe also neck joints.
+
+And so can decide how fast in which direction to to bend these.
+
+And the goal is so ventral states state space is where is the robot located.
+
+And what is the speed and direction of each movement and angle.
+
+Okay, so it's quite a large state space as you can imagine.
+
+And so the idea of this video is that we're trying to teach a robot how to learn.
+
+So essentially. To walk. Sorry.
+
+So if we're supposed to learn to walk. And so the first idea that you may come up with.
+
+Is to start it somewhere and give it no reward unless it reaches the target.
+
+Okay. So let's see how that goes. Okay.
+
+So here actually it turns out if you give no reward unless the rule reaches the target.
+
+Then we will do all kinds of random things and very rarely even reach the target.
+
+So you almost never find it. So what they do instead is they give a reward when you get closer to the target.
+
+Because when at least the robot has some kind of sense of, you know, changing the weights.
+
+Small and small in small ways to to get closer. Okay.
+
+As opposed to first having to experiment for a very long time until the target is found, and then try to do the same thing again.
+
+Okay. Okay.
+
+And so this is a classic problem in reinforcement learning. We call this um reward hack.
+
+So some people call it reward hacking. Okay. So you give it a reward to get close to the target.
+
+And now. But really, what you wanted to do is to teach it how to work.
+
+Now, what has it learned? It has learned to do with worm. And that's not how you work.
+
+So now you have to imagine how can you change the state space, the rewards, so that actually the robot learns how to work?
+
+And it's a very complicated engineering process. And so and here what we do is.
+
+The robot has the same set of parameters as before and still tries the worm.
+
+But now you've thought about ways in which the worm would fail by doing these kind of small increases and small decreases.
+
+And again, here you've actually changed the rewards.
+
+So you give it extra rewards. If the feet touch the ground and you take off rewards when the knees or elbow or shoulders, I guess, touch the ground.
+
+Okay, so that is not supposed to do a good one. And now we can see how it's trying to get its balance right.
+
+We should really get an educational license here. And you can see it takes a long time and the robot has learned to balance some extent.
+
+Okay. So you see, and maybe you've observed this if you have a much younger sibling or niece or nephew.
+
+It takes a lot of data before the robot will be able to learn to walk by.
+
+Just as it takes a long time for babies to figure that out.
+
+It's quite a complicated process. Okay, so I'm not going to show you the entire video.
+
+Um, it's a nice one though, but I hope this gives you a sense that very often we try to get an AI to do certain things.
+
+For example, drive a self-driving car. Then we have to think about what are the rewards that we have to do.
+
+For for every kind of action. Okay. Now there's another issue in reinforcement learning, and that is the curse of dimensionality.
+
+In fact, the word curse of dimensionality has been originally used to describe reinforcement learning.
+
+So Richard Bellman, um, coined the term for reinforcement learning when there are too many states.
+
+Okay, so imagine the robot again.
+
+You have all these tiles, but then you have all the angles of the limbs and all of the speeds in which we might be moving and so on.
+
+So that's quite a large state space. So here are some examples.
+
+Oftentimes in reinforcement learning we use mazes or board games or any kind of games because there are very clear rules.
+
+So that describe tell us exactly how these transitions would work.
+
+So one example would be backgammon in backgammon, which is uh, anyone anyone here play played, I got him.
+
+So I thought it was a well known game in the UK.
+
+Um, at a pub close by to where I live as, uh, specifically a backgammon room, I believe.
+
+And even in this relatively small game, there's 10 to 20 states.
+
+So that's a very large number of states. Okay.
+
+Chess, for example, has 10 to 44 states. And it's even harder for, um, shogi, sometimes called Japanese chess,
+
+or go with one of the board games, which is, um, the most complicated because it has the most states.
+
+But you may also play video games. Right.
+
+In video games, essentially the state space is the entire video content of what you have seen so far from when you started to play the game until now.
+
+Then each time. So each second of the video game you play would be many images.
+
+And each image is high dimensional because today we have big screens and so on and great graphics cards.
+
+So here the state space. Imagine you have one K resolution which is pretty low right?
+
+It's 1000 times 700 vaguely pixels times three colours.
+
+There would be one single picture.
+
+Then for each second you would have let's say I think in video games the sequence of pictures is a bit higher than movies,
+
+let's say 30 pictures per second. So you can imagine that there's already a lot of numbers in there for a single second,
+
+but then something that you do in the very early parts of the game may affect your chances of winning later on.
+
+So you don't just need the last second of the game, but also possibly the entire history.
+
+Okay, so it's a very large database.
+
+And what comes with this large database is sometimes for some games it's kind of hard to write down these transition probabilities.
+
+So when you simulate you have to try to make these transitions in a way that reflect real world transitions.
+
+So if you think back to a robot, a robot was trying to learn how to walk.
+
+And we try to design both the rewards but also the transition probabilities by changing the way the flow looked the same.
+
+Movement by the knees may make different sort of results depending on how you design the flow in which a robot is operating and, uh.
+
+Yeah. Okay.
+
+And there's another big problem, which is what we call the credit attribution problem.
+
+So imagine that you win a game of chess against a friend.
+
+An average game of chess between people called grandmasters takes, on average, 42 or 43 times moves by each player.
+
+If it's a lot of moves and the outcome is win, lose or draw, it's pretty coarse.
+
+So imagine you play a game 43 rounds and you win.
+
+What does that mean? Does that mean that every move was perfect?
+
+Or does it mean that the last move was a perfect move, or was it actually your move in round 12.
+
+And that decided the path for victory? Or was it possibly not even your move?
+
+You played a totally basic, boring chess game, but your opponent blundered three times in a row and kind of exposed their
+
+king in such a way that there was no way of getting out of a out of an issue.
+
+So that's a credit attribution problem. And we always have this idea that carried us a lot this term, where we do optimisation,
+
+to do marginal adjustments to weights, to get marginal adjustments in behaviour.
+
+So if we win, we want to do a little bit more of that, whichever 43 moves is it.
+
+So that is what we study in reinforcement learning. Okay.
+
+And then we have another one another challenge.
+
+You see that's why I'm spending sort of seven lectures next year talking about this paradigm of machine learning.
+
+There's a very interesting problem which we call the exploration exploitation trade off.
+
+Have you seen that somewhere? Have you heard of it?
+
+No. Okay. So I imagine there are two strategies A and B, okay.
+
+In life, in chess, in shogi, in your favourite computer game.
+
+There's two strategies that say A and B, and the strategy A gives you an expected reward of seven, which has been estimated.
+
+Are you trying that strategy 10,000 times? Now strategy B you've only tried it three times.
+
+And once you've got some of the expected rewards of four one times of six and one times of eight.
+
+What do you think is A better than B? Try to maximise the rewards.
+
+We'll give it a wave. And. Yes.
+
+If you expect a reward strategy in these times, it's slightly higher.
+
+Yeah, but you only have three data points to determine, right?
+
+Yeah, exactly. Exactly, exactly. So.
+
+Yeah. I mean, I don't think I could put it much better. So we don't have a lot of information about B.
+
+It could be that before with just bad luck. Right.
+
+There's random rewards and there's random transitions. It could be that just in that one one triangle here you've been kind of unlucky.
+
+And as a result you've observed a low reward. And actually the reward of strategy B is higher.
+
+That's very possible. Okay. So imagine for example, that strategy A is going to restaurant A and B is going to another restaurant right.
+
+Maybe you've been to one restaurant many times. We've seen a common room. And to the other one you've been three times.
+
+But once the chef was sick, right. And somebody else had to do the cooking.
+
+That was pretty bad. But the chef is almost never sick. And so actually, they do much better than when we thought based just on the free trials.
+
+Okay. So even though it looks worse today, we should still try to be sure that it's it's a bad because otherwise for everyone.
+
+We'll be going with strategy A and lose out on the fantastic food prepared by the chef.
+
+I was sick once or twice. Okay.
+
+And so there's absolutely no chance that I can make a lot of headway teaching you about reinforcement learning in today, right?
+
+When we have some other objectives to do.
+
+And so instead we will be looking at a sort of very small but still interesting version of reinforcement learning,
+
+which just focuses on the very last bit, the exploration, exploitation, trade-off.
+
+And this type of problems is called the bandit problem. Why is it called a banner problem?
+
+You'll see why in a second. So here's a bandit.
+
+So. The ballad problem is called bandit problem because of multi-armed bandits.
+
+I have a picture in a second. So let me tell you the law.
+
+So imagine you're in Las Vegas. And you go to a casino.
+
+There will be many of these machines called one armed bandits and one arm bandit.
+
+You take a coin or some token, you put it in and you switch the arm over one armed bandit.
+
+And then the bandit will have these roles with the cherries and the sevens and the.
+
+I don't know what else is on there apples. And then when there's three in a row or diagonally, you get you get tokens back.
+
+That's a one armed banner and then a movie armed bandit. The idea is that maybe So we know we you lose if as just one.
+
+But what if there's multiple ones. And there was this idea.
+
+So there's there's oftentimes laws in gambling that prohibit the casino from taking too much money in each individual instance.
+
+So for example, for each let's say pound you couldn't put in, they have to give you back on average for one on bandit at least $0.80 on average.
+
+Of course sometimes you lose everything, but every now and then we have to give you something back.
+
+And now there was a theory, very popular urban legend, that, um, this was too hard for the casino people to do.
+
+So what they did, instead of making every bandit like this was most bandits.
+
+You just lose a lot of money. But here or there, they put one bandit where you make money.
+
+And so if only you knew. Whichever you want are bandits.
+
+Makes you money. You know when you get get infinite riches. So where was the idea?
+
+It was probably an urban legend propagated by the owners of the casinos.
+
+That's the idea. Okay, so each period you can choose one arm.
+
+So this is how people call it because of a bandits. But we can also say action.
+
+So each period you can choose one action. Each action is associated to some kind of distribution of rewards.
+
+Okay. So there's a vulnerability and a one on bandit there. And maybe one gives you a higher expected reward, one reward than the other.
+
+What you're trying to do is to maximise the sum of expected rewards.
+
+So maybe you can play for, you know, you have two hours before your conference or whatever.
+
+So you try to maximise the sum of expected rewards. So here's a bunch of examples.
+
+For one armed bandits. So the reason why it has a name is a gambler choosing a one on bandit with unknown odds from many possible machines.
+
+So here's an example of how that might look. Um, here you see the one arm.
+
+So, uh, and I didn't, uh, I don't show where you put in the coin here in this AI generated, uh, slot machine.
+
+But what I put inside here are the distributions of rewards. Okay, so here, on average, you get this amount.
+
+But sometimes you get this one and sometimes that one depending on the density.
+
+And here this is a bit worse.
+
+You get it's further to the left expectations maybe here because it's a bit right tailed off the probability of making a big reward.
+
+Possibly higher here. The probability in here, that area is probably higher than whatever.
+
+But these are different distributions. Do you see that? And now imagine that you can play for ten rounds.
+
+And you have to learn which one is better. And of course we know hopefully you all know enough about casinos not to play them.
+
+Um, we are trying. We try often to make more interesting decisions.
+
+So with Simon, for example, you've studied. Probably different treatments for encouraging economic development, I would imagine.
+
+So imagine you're trying to improve the teaching in a particular country or the quality of high school education.
+
+You could imagine that one treatment to be spending £1,000 on teacher education.
+
+You could spend £1,000 on making sure that the teachers show up some kind of surveillance system, because oftentimes the teachers don't show up.
+
+You could, um, put £1,000 into paying rights for the students to school.
+
+You could give them free lunches at school.
+
+You could pay the parents for the kids to go to school if they show up, because otherwise maybe the kid may be forced to work.
+
+You could buy books. You could buy a computer. Okay, you can do a million different treatments.
+
+And in the beginning, it's very hard to know which one is the best one.
+
+We want to maximise sort of how much people learn, and we don't know how to best spend the money.
+
+It's a very classical bandit problem. Okay.
+
+Actually, how would you deal with this and econometrics? What have you learned And how would you approach this?
+
+How do you select the nominees? Yes.
+
+Start by each random and then update based on which I appear.
+
+Exactly, exactly. Exactly. So first random trials. Right.
+
+So what you learn econometrics, for example, I'm sure in some lecture was it's about RCTs and what you could do.
+
+For example, you go to let's say ten schools or maybe a thousand schools because you have ten different treatments.
+
+And then randomly you allocate each school to a single treatment That's possible.
+
+Right. And then you look at the average and find the treatment which is which has the highest reward.
+
+And what your colleague suggested there was actually a bit different. So in econometrics.
+
+So the classic econometrics style papers, each paper would usually evaluate a single treatment as a single idea.
+
+This is how we how we change something.
+
+Um, and then there would be another paper that does it for another treatment and another paper doing it for another treatment.
+
+And then somebody looks at all the papers and looks, oh, this treatment here seems to be the most effective.
+
+And this is the second most effective.
+
+And now let's implement first the most important one and then the second most important one and go down the list.
+
+So that's how it would be done. That's extremely common in development economics. And the second idea of trying each one.
+
+And then depending on how it goes Change the assignment.
+
+So in classic metrics, you randomise which of the schools gets the treatment.
+
+But in the other idea which you suggested, we first we take the 1000 schools, but we only treat maybe 50.
+
+And we look how does it go there. And then depending on which goes better we collect more data on that.
+
+So if it looks that free school meals have a highest impact,
+
+then we do that for another 50 rounds to to get a good sense of whether this is a good treatment.
+
+So that would be a bandit approach where we adaptively choose ultrasound treatment.
+
+Okay. Within the experiment itself, we're not randomising anymore.
+
+We're doing something that is trying to maximise sort of. The rewards.
+
+So essentially we're trying to maximise the outcomes for the school.
+
+So typically what you maximise in econometrics is the information that you learn and the people in the experiment.
+
+Well, they're kind of unlucky. Some of them get the treatment, some of them get the placebo.
+
+Some of them get the treatment. And that's the sacrifice that I make.
+
+Okay. For the benefit of humanity. And then afterwards, possibly they can still get the treatment.
+
+Maybe they're too old because they're out of school. And in the abandoned experiment, we we don't just maximise the information or whatever.
+
+We're trying to really maximise the rewards. Meaning in this case the student learning achievement of the high school students.
+
+Okay. In our sample, not the sample gets what it gets.
+
+And then we do the best thing for the population afterwards. But within the sample we're trying to maximise.
+
+Really. Okay.
+
+Now here's one that's popular. Possibly. Imagine you're thinking about where to work.
+
+I'm sure for many of you. That's not a difficult task to imagine.
+
+Now, it may be uncertain how much you earn in each job, so maybe you all know or many of you will know the industry.
+
+Many of you will go to finance, but maybe you don't know which firm and which job do I want to be?
+
+Front end, back end, fireside sales side, this or that or the other?
+
+And on which kind of assets would I like to trade? And how will my wage progress over time?
+
+Is it possible that one particular company offers me a high wage in the beginning when it doesn't grow anymore,
+
+whereas in another one, maybe I have a low wage in the first year, but then it grows a lot if I manage to stay in.
+
+So that's from your point of view, maybe not known.
+
+And so what a worker might do here is to try around a bunch of jobs and see how much they would actually make.
+
+So oh, I see most of my wage is actually a bonus.
+
+How likely am I to make the bonus? So that would be an uncertain bit.
+
+And you can try around and try different companies to see which one you want to work in.
+
+Here's another one that some of you may have encountered. Imagine you're trying to find a partner each weekend or whatever.
+
+You can go on a single date to meet one person, and from all the entire pool of possible people to meet, you get to make one choice for that weekend.
+
+The other day you have to study, and what you're trying to maximise is your lifetime happiness.
+
+Okay. Let's say. Or maybe shorter term happiness depends on your time preferences.
+
+That's a different thing. Let's say lifetime happiness.
+
+And in the beginning, when, you know, get to know someone, it's is unclear how good of a match it is.
+
+So some people may appear appealing to you at first, but then later it turns out, oh God no, that person is horrible for that or that.
+
+That person that doesn't. It's not a good fit. Okay.
+
+And usually somebody who's a good fit for one person does not have to be a good fit for another person.
+
+So there's a lot of these match values.
+
+So do you like the same food for example blah blah blah. Obviously these things which are in the beginning unknown.
+
+Okay. There's another example here.
+
+I've said it myself. It's about a firm which sets prices when demand is unknown.
+
+Okay. In this case, the treatment of different prices. You will charge £1 £2, £3, £4.
+
+And each, each time you observe how much sales you make and what kind of profit you make.
+
+Unfortunately though, it could be that it's random how much you sell.
+
+Okay, so maybe in one week you have a high price and a lot of people buy and you're oh, this seems great.
+
+Maybe you should charge higher prices more often.
+
+But it turns out that was just the one week in which people had a high demand for your product because of some reason that you couldn't influence.
+
+Okay. And so let's see how we do.
+
+Any questions so far about bandits and what we could possibly cover with bandits?
+
+All right. So we try to formalise this in a little bit.
+
+So a is the number of arms okay. There could be the number of treatments, the number of prices, the number of singles on your dating.
+
+Uh, target t is the number of periods or trials or attempts or dates or whatever.
+
+So how often do you get to try one of the actions? And we call r a the reward which is random and of a particular arm.
+
+And each arm has an expected average reward. An expected reward.
+
+We call that mu a. Now ideally you'd like to choose the action of the arm which maximises your expected rewards.
+
+So there could be a profit maximising price that could be the perfect match in terms of the dating world or whatever.
+
+Okay, so what are we trying to find here?
+
+We find trying to find a strategy. The strategy tells you as a function of all the previous information that you have collected.
+
+What is the next arm you should try it. Again.
+
+Here. You see the objective? The objective is the sum of discounted expected rewards, just like in corporate finance.
+
+Okay. And you get to choose pi in here.
+
+R t is the reward of the arm that you choose in period pi.
+
+Now let's see what we can say about this objective.
+
+Right. So it's a sum of expected discounted rewards. Oftentimes the machine learning this is not.
+
+A nice objective to study because it depends on what the rewards are right.
+
+If it rewards are twice as high, you get twice as high a profit or lifetime utility or whatever.
+
+And so we like to normalise this a little bit to make it look more similar across different banners.
+
+And so for that we use the idea of regret. And so instead of.
+
+Maximising the sum of expected discounted rewards, we will minimise minus the sum of expected rewards.
+
+Okay, so that doesn't get us very far yet. But we've got the sum over way because now we have a minimisation problem which is already good.
+
+And then we also add in here the expected reward of the optimal action.
+
+So essentially this is like adding a constant to your function. It doesn't shift where the minimiser is right.
+
+The function looks like this. And you add a constant. It doesn't change at which x value is maximised or minimised.
+
+Because this number here, the expected reward of the optimal action does not change as a function of your policy and therefore it's constant okay.
+
+And so this thing here has a good nice interpretation, right?
+
+It's the difference between we expected optimal action, a reward of the optimal action, and the expected reward of the action we actually take.
+
+So we call this regret. And so you may experience regret in your life.
+
+If you regret it something it would be because the action that you've taken was,
+
+on average at least not as good as the action that you think now that you should have taken back in the day.
+
+That's what we call regret. And that's the nice thing about regret is that it's non-negative.
+
+The lowest regret you can have is that if each time and each period in your life you've taken the optimal action, you would be a very happy person.
+
+Hopefully that was the case. And now it turns out we can write the regret in a nice way.
+
+Basically, the regret was the sum of a.
+
+Here he is right here. To be discounted was an entire mess.
+
+It turns out we can rightly regret after two periods. Also as the sum of all the actions.
+
+Well, here we see the difference between the optimal action in expectation and the action that you can take.
+
+And we call this difference delta a delta right.
+
+Should you make you think of a distance a difference. So this is what we call the suboptimal etiquette.
+
+How bad is action A compared to the optimal action. If action A is optimal then the difference will be zero and there is no gap.
+
+If the optimal action has an expected reward of three and action one has a expected reward of one, and you have a regret or suboptimal gap of two,
+
+and you multiply this optimality gap with the expected number of times that you visit or that you play action A and that policy Pi.
+
+So I will not basically go into.
+
+The proof of it I give you reference for later, but I hope that intuitively it's quite illustrative.
+
+Right. So we just count essentially the number of times that we do that action.
+
+And each time we have to pay this price, which is a sub optimality gap. Okay.
+
+Now let's try something that we've done last week okay.
+
+Last week we saw. Uh K means and we found it was a difficult problem.
+
+The bandit problem also is kind of a difficult problem. Right. To choose an optimal strategy Based on all the information in the past.
+
+That's a lot of information and it keeps growing. So it's a hard problem.
+
+So instead we, um, we do what we did in K-means, which is, uh,
+
+in some way a greedy algorithm which is to decompose, finding the optimal problem into multiple stages.
+
+These stages depend on each other, but it's too hard for us to understand these dependencies.
+
+And so we just loop through them and each time do the best one for a fixed dimension of solid.
+
+Okay, so how do we do this. For example we can try each arm one time.
+
+And so we try price one, two and three and see what's the profit.
+
+We compute the average reward for each arm or take an average of a single number.
+
+We don't really have to do much. And then you play the ALM which has the highest average reward.
+
+So as you essentially collect information.
+
+You will update the average reward for each arm. And so imagine there's two arms.
+
+One and two a and B let's say. You try them each once.
+
+Let's say A gets one. E gets three. So now you try three again.
+
+Try on B again and you get a reward of two instead of three.
+
+So now we take the average of two and three. And now our expected reward for for B will now be 2.5.
+
+And if in the next period, um, you get a reward, which is minus eight.
+
+Yeah. And now for for Andy then now expected reward will be minus eight plus one plus two, which is hopefully minus five divided by three.
+
+Okay. And that would be the expected reward. And at that point we would switch because we expected reward of m a was one.
+
+So the greedy algorithm still can switch. But at each period it just does what seems best at that time.
+
+That's why we call it greedy. Doesn't think about exploring too much.
+
+Any questions about the greedy algorithm?
+
+Okay, so if you have a niece, nephew or young sibling, this is, uh, very often observed with young children, right?
+
+So if you try to tell them something, um, how much do you want to eat?
+
+They're quite greedy. They take as much as they can get. But even if you tell them, if you don't eat one now, you get 2 in 5 minutes.
+
+Almost. Okay, so that's a greedy algorithm.
+
+And this is really almost all exploitation. Exploitation for the better means you do the action which seems best to you so far.
+
+Which has the highest expected reward. There's still some exploration, right?
+
+There's exploration where you try each at once. Endless exploration.
+
+When this the which one, which arm maximises the reward flips.
+
+And when you, when you also switch between arms. So but there's, there's a little bit of exploration but not so much.
+
+And so, although this algorithm is often applied in practice, sometimes without thinking about it too much.
+
+It has a very high chance of missing a good arm, because for that arm of that action, there was an unlikely low reward on the first trial.
+
+Okay. So this is a.
+
+Small trick.
+
+If you take the average of n plus one numbers and you know the average over first n numbers and the number of observations, then you can compute the.
+
+And of course the last random draw. And you can update the average like this.
+
+So this is nice because. it means that you don't have to keep track of all the rewards for each time you've tried.
+
+Instead, you can just keep track of what is your current average and what is the number of times you've tried each other.
+
+So that's a very nice feature of a greedy algorithm. Okay.
+
+In reinforcement learning, very often do we use a version of this where essentially we are trying to update something and we will
+
+update it into the direction of our newest observation using some kind of stochastic gradient descent idea.
+
+All right. So let's give it a try. Imagine there are two arms.
+
+And each arm is a very simple one where you pay either 1 or 0.
+
+And one does it with probability 0.6 and on two probability 40%.
+
+Okay. So greedy.
+
+Tries each. Um. Once. Now let's set beta to one, just for simplicity. Now, what is the probability that the greedy algorithm never plays M1 again?
+
+Give it a try. Okay, so I've seen many who have been able to solve the first question.
+
+Let's try to solve it together as some someone want to explain to us.
+
+So you would need to play harmonica and you would need Someone else would have been here and then.
+
+This one was probably the biggest one. -0.69, 0.4.
+
+Exactly. Oh, you try this at once. So T1, you try arm one as a 60% chance, right?
+
+Yes. If you get one, there's a 40% chance you get zero here.
+
+Time two. There's a 40% chance that you get one.
+
+Because now you're playing R2 and 60% chance when you get done, you get zero and so on and so forth.
+
+Okay, here's the same. Right.
+
+And now which arm is the one which makes you not want to play arm one.
+
+It's this one where arm one gives you zero and two gives you one.
+
+Why is that the case? That you afterwards will never again play?
+
+Um, one. Yeah. Is the expected your arms response to a point to point towards your ocean?
+
+But but you don't know. You only have data, right? We don't know the true probabilities. The only thing you do is always look at.
+
+We expect the average outcome, not at the expectation. You don't know the expectation.
+
+If you knew the expectation, we didn't have to do the experiment. But the average is taking the average over all.
+
+The outcomes of ARM two could be either 1 or 0. And we've already found one one.
+
+And so we average even if we could only zeros from when on we average between a bunch of zeros and ones will always be positive,
+
+which is higher than our average for M1 which is zero.
+
+Okay. Very nice. Now let's try to find a lower bound on the regret of that period.
+
+Okay. So basically you can focus on this case. And look at what is the price that you pay.
+
+Okay. Usually regret decomposition. First what is a star in our case here.
+
+What's the optimal action. Exactly.
+
+So now use regret decomposition and see if you can get a lower bound.
+
+Basically looking at just this scenario here in the first two periods.
+
+Oh my God! Make sure that doesn't happen on the exam.
+
+Any ideas on this question? Even partial ideas.
+
+Can stop the loss and we will be okay.
+
+Okay, so very good, very good. So let's see why we can focus on ARM two.
+
+So we have this regret decomposition right. In our case there's only two arms.
+
+Which arm is the optimal one. Arm one. We just discussed that. So a star is one.
+
+So we get e expectation of um, of the first one minus.
+
+And plus the second case.
+
+So still the optimal action of the optimal one is, um, one. And now there's a chance where we do arm two.
+
+Again, even so, why don't we have to care about how often we play?
+
+Um, one? Because exactly.
+
+This here is zero. We don't regret playing on one because it's already optimal on.
+
+Okay. And what is here? The difference between the expected reward in arm.
+
+Uh, one minus arm 20.2. Exactly.
+
+How'd you get that? Very good.
+
+Now we have to multiply that with the expected number of times that we play arm two.
+
+Now. We just found out that in 16% of the cases we'll always play arm two until infinity.
+
+Right. So this is larger than or equal to basically t minus one with a probability of 0.16.
+
+Right. You have to take one period off because you tried arm one. But in every other period you play M2 and that has the probability of at least 16%.
+
+There are some other cases where first maybe you try arm one, then two.
+
+Then you switch back depending on how does the average switch? But that's to complicate it.
+
+Here we look at a lower bound right. We know this is a lower bound.
+
+So that's exactly our lower bound. And we can see here this lower bound grows essentially linearly in T.
+
+And if we double t we get basically double the regret.
+
+So that's a very bad algorithm if you get a linear regret.
+
+Because even if you didn't use data at all, you just split your actions randomly.
+
+You would get a random linear regret. So of course, we would hope that by collecting more and more data,
+
+we would eventually figure out which one is the true arm and not have to use almost all of the observations to learn about that, right?
+
+Is that clear? Excellent.
+
+So let's try a slightly more sophisticated algorithm. Okay.
+
+We explore then commit algorithm. So this is something that is very popular in real life.
+
+So you find a lot of examples in real life in which people do we explore that commit algorithm.
+
+In this case you try each arm equally often. So that's for example in econometrics what people will do.
+
+They'll try each treatment a thousand times. And then we have to make a choice.
+
+You compute the average reward for each arm. And now you just consider which arm has the highest average reward.
+
+And from after that you commit, you play a tilde?
+
+That arm that seemed optimal after your experimentation phase forever. Does anyone have an example in real life of where this might be popular?
+
+No. Okay. That's fine. Okay, so here's, uh.
+
+Okay, so what I meant here was, you know, one example where explore that commit is common would be dating.
+
+Right? So in the olden days, you would go on a date when you're young and you commit and then you're stuck with your partner,
+
+you couldn't get out of your marriage. Um, even if it turned out that it just was just in the beginning, some likely high rewards.
+
+But actually it wasn't very much. Okay.
+
+And then you'll be unhappy for forever after because you couldn't get out.
+
+Now this algorithm has an interesting property, which is where that it has a tuning parameter.
+
+S right. S is the number of times that you try each Rs each arm.
+
+So how often do you try each price? How often do you try each treatment to increase educational attainment?
+
+How often do you go on dates with everyone. And the higher s is often more often you try the same actually, despite possibly bad rewards.
+
+The more you explore and the less you explore it. Okay.
+
+So here we can really see that sort of a parameter that directly influences the exploration exploitation trade-off.
+
+Um. So actually with this lower than expected.
+
+Okay. But we can do this. So imagine here we have two arms okay.
+
+And the arm of each, every one of each arm is distributed according to a normal.
+
+And arm one has a higher expectation than arm two. So which one is the optimal arm?
+
+Arm one. Exactly. Now imagine the standard deviations are known and you have some beta.
+
+Okay. You don't discount. Basically, tomorrow's money is as good for you as today's.
+
+Now, what is the probability of committing to the wrong arm? You know what?
+
+Let's just do it when Sigma one and sigma two are just sigma. And are the same.
+
+Which seems delusional, cause what's the probability of committing to the wrong arm?
+
+So can someone say in words, what is the event after which we commit to the wrong arm?
+
+Yeah. So after we try the, uh, each arm with, uh, at times.
+
+Yeah. The average reward for, um, two times exactly the probability that X1S average is less than or equal to, uh.
+
+This. Right. Now, what do we know about the distribution over of of this here.
+
+This is one over s some small s one to big SX1.
+
+Right. Uh, that we have can you distinguish the smallest from.
+
+Because maybe if I do this, that's clearer. Right. This is small s now Just because.
+
+Okay. So you take the average, right. Now what is the distribution of the average of normals.
+
+What happens to the expectation if you take the average. Exactly.
+
+Expectation does not change. Right. What about the variance.
+
+Okay. How would you get that. That's actually interesting. Let's do that. X comma s.
+
+How do you get that over s. Aha.
+
+So that's already a very important thing. But most people forget this. And then very interesting.
+
+Exactly. Because because they're independent. The variance of a sum is the sum of the variances.
+
+Otherwise you'd have to add the covariance terms. And what are these.
+
+Exactly. Sigma one squared. And so you sum s times.
+
+So this entire thing here is capital S times sigma one squared divided by sigma by s.
+
+So you get this is your classmates S sigma one over s okay.
+
+And this one here then follows the same laws. Okay.
+
+And now what is the probability that the difference that we have this sort of outcome, that this average here is less than one.
+
+How do you get that? It's basically exactly subtract subtract.
+
+So for example you can do. Now what's the distribution of a difference.
+
+What's the expectation. Yep.
+
+Almost right. But here I'm doing x2 minus x1. So it would be mu two minus x one right.
+
+Okay. And then here, what do we have?
+
+If you have a variance of a difference, that's not.
+
+Exactly. Very good. Okay.
+
+And then computing this probability here this just high school right.
+
+You rescale. And then you use the standard Gaussian CDF.
+
+Any questions about this. Level of solutions later today.
+
+Okay. There you go. Okay.
+
+Oh actually. Hold on. I think we skipped over one.
+
+I was going to ask you about the expectation of a regret. The expectation of a regret is basically delta,
+
+which is the difference between mu1 and mu2 times the number of times that you explore because you pay right,
+
+s times you pay the price of paying the worse arm, that's for sure.
+
+And then for the other times you have t minus two s periods left, and then you have to pay the price of paying.
+
+The worse playing, the worse times the probability of playing the worse arm. And so I'm going to call this loss here the exploration loss.
+
+And that's how much you pay in expectation for trying each arm s times it will be higher the more you
+
+set the higher you said capital is right and this time is the loss that you get for exploitation.
+
+If by by chance it looks to you that the wrong arm has a higher average reward.
+
+Okay, so in the next figure, I'm just plotting these two lines.
+
+Okay. And what do we see? We have our exploration regret.
+
+That's the red line. Okay. It's basically. A linear the increasing line as you would expect.
+
+Right. Because it's just the suboptimal T gap times S. So the higher we set S it's linearly increasing.
+
+What about the exploitation regret that is depends on the shape of a Gaussian.
+
+But as you can see in a upload of a code it decreases okay.
+
+The more you explore the less likely are you to make a mistake. Okay.
+
+And here we see there's real trade off right. Going like having a really small s is really bad.
+
+Having a really large s is really bad. And ideally this would be the amount of exploration I would make.
+
+Okay, let's have a brief break and reconvene at 25.
+
+While I try to download the proper version of study guides.
+
+On. And we said.
+
+Okay. That's right. So.
+
+The problem is that explore then commit. You have to choose with tuning parameter capital S.
+
+And it's quite hard to do. Okay.
+
+So what we now see is essentially an algorithm that does the exploration in a way which is provably optimal.
+
+Of course we won't be doing the proof. And really, you should think of this as life advice because I do not know.
+
+What is this? Strange.
+
+Um. So what you do with the UCB algorithm.
+
+Is that you choose a confidence level delta. You try each arm once and then you compute an upper bound.
+
+For each arm's expected reward. Okay. So for example using um hypothesis testing sort of what you've learned in econometrics.
+
+Now you can do this in a parametric assumption.
+
+So for example assuming that you have um normal rewards and you can do these types of tricks that we've done here.
+
+On tail bounds. Don't worry about that. We didn't we don't know about that. Okay.
+
+And then in each period you choose the arm which has the highest upper end of a confidence bound.
+
+Okay. So you think the expected reward is somewhere? Okay. So I'm one this interval I'm to this confidence interval.
+
+And we're partly overlapping. And we always choose a one which has the higher upper end could have the higher upper end because the average is high.
+
+If I move the average it works like this. Or because it's very uncertain.
+
+There's been two reasons for why there could be a higher upper end okay.
+
+And so here Delta plays a similar role of a tuning parameter.
+
+But it turns out there's a very simple choice of a tuning parameter that allows you to do a, um, almost optimal reward regret.
+
+And there's a slightly more sophisticated choice that gives you a provably optimal choice.
+
+Okay. It just doesn't fit on the slide. Okay.
+
+So here we are back to this example from the introduction.
+
+We have two strategies A and B okay We've tried arm a 10,000 times.
+
+Average was seven. We've tried RMB three times.
+
+Average were four, six and eight. Okay.
+
+Since then we've actually tried it once more and the reward was six.
+
+Okay, now we'll use the pound. Loosely inspired by the normal.
+
+Right. You take the average and you add Z. And here usually we take Z as something like 1.64.
+
+Here I'm just going to do z is equal to two. Just for simplicity we have standard deviation and we have a number of times of arm was trailed.
+
+So let's have the first three blocks here.
+
+Compute the upper confidence bound for one and the back.
+
+The upper bound for R2. I have chosen a number so that they're easy to compute.
+
+Okay. We can do from one.
+
+Or two people have any questions? Nobody has any question.
+
+Then everybody knows how to do it. On one.
+
+Thank you. And for arm to someone from the back.
+
+Is there any difficulty? Anyone here do.
+
+You have any questions? Yeah.
+
+Okay. I guess we'll just stick with someone. We'll never learn about farm tours.
+
+Okay. Could you briefly explain, please? So, seven?
+
+Yeah. What's the two? Five.
+
+Five here. Exactly. And you take the route of observation, then you do the same thing for the other one.
+
+Um. And in this case, I'll show you solutions, because group two is a bit too, uh, shy.
+
+And so here we have four observations. So you take a route, you get two route of 10,000 is 100.
+
+So you can compute it nicely. And even though the interesting thing here is that the expectation of the average is lower for ARM two than for ARM one,
+
+I will still try arm two a bit more because it has a higher upper bound, because we have so few observations in it.
+
+That's the idea of UCB. All right. And here's a comparison of the two which you can um see the code for in um on canvas I will go to the code.
+
+So basically you can see explore and commit. If you choose the optimal s right, the optimal number of times that you try.
+
+Hmm. You get a very good performance. But the problem is, what is the optimal number of times?
+
+It depends on something. Things you don't know. And meanwhile, UCB drove a simple choice or was not optimal choice.
+
+Is it's just optimal. Okay.
+
+And you don't have to know the suboptimal apps in advance okay.
+
+So UCB is one algorithm which has very nice properties.
+
+Yeah. Okay.
+
+So now if you want to know more here's a nice book.
+
+It's very nice to read. Um. We're now at the end of a lecture.
+
+Okay. Now you know. Um, and I'm going to unless there's any questions before we go to the study guide.
+
+And the possible threat of physical violence from your classmates.
+
+No. Okay. So let's look at the final exam study guide.
+
+It looks like I constantly will have this, um, straight line in the middle of my slides now.
+
+Okay. So what do I have to say about the final?
+
+Basically, it'll be two hours for questions.
+
+Um, you have to answer each question. Okay.
+
+So basically, the first question will be kind of a bit of a soft question where you don't have to do any calculations.
+
+Instead you'll do some kind of reasoning, kind of, uh, conceptual question then here calculation the 30 points.
+
+Okay. I'm expecting most people to get 30 points on the second question, because this is kind of a standard kind of exercise.
+
+Very similar. So for example one exercise would be.
+
+K nearest neighbours. Training error. Test error. Blah blah blah.
+
+Exactly like cross-validation. You know exactly the kind of things that we saw in the midterm year.
+
+A bunch of other examples, right? Stochastic gradient descent, backpropagation and so on.
+
+Question three is a little bit different. Uh, it's a calculation that it's not been done exactly like that in the lecture with different numbers.
+
+So this is a question which has a slight twist.
+
+It's not massive okay. I'm not asking you to do something that we haven't covered obviously, but we haven't covered exactly this type of thing.
+
+So it's not exactly been covered. Uh, just with other numbers.
+
+Okay. So there's a just a very small twist. You can you'll still be able to do it.
+
+And even if you don't get the twist, you'll still be able to do one half of this question, I'm sure.
+
+Okay then number four is the coding question, which again is not too large.
+
+You'll be reading some Python code.
+
+It will contain commands only from base Python, the NumPy or the PyTorch cheat sheet, and you'll be asked to see what it does.
+
+In fact, I again write because people in the past hated this question and so on and so forth, and people also perform so well.
+
+I am now again giving you like a midterm, explaining a little bit of what the code is trying to achieve.
+
+Okay, so I'm actually not too lost. Hopefully, um, in answering it, any questions on the structure of the exam?
+
+Yeah. Section four. Yes.
+
+PyTorch and NumPy. These two cheat sheets. All right.
+
+Again. And we'll observe this on the midterm two.
+
+And oftentimes people got stuck on one question and then didn't answer the following questions even though they could have possibly done it.
+
+Um, try to avoid that. Please, please, please try to avoid that.
+
+So basically, everything is fair game except for a few exceptions, but I list in a second.
+
+I do avoid duplicates. Okay. So I won't have four questions on neural networks.
+
+And each one asks you to do background in boring.
+
+Okay, so you should do every single in-class exercise and figure out conceptually why do we do it.
+
+Then in terms of calculation, how do we do it? And finally, how would that look if I tried it in code.
+
+Okay. So these are the three questions I would recommend you ask yourselves of each in class exercise.
+
+We have the same thing of course in class exercises. We have to be quick so it'll be slightly simpler than on the exam.
+
+Problem sets are a bit harder. Okay, fine. Again, we'll upload a couple of mock exams I think three or something.
+
+Um, by later today. Uh, okay.
+
+Coding. Sorry, this is still a problem, but it's actually from five.
+
+From three. It's actually from four. Right. So this is the same advice as we had for problem three of the midterm.
+
+It's usually a bug or some kind of bad behaviour of a code.
+
+And you're expected to identify it. Okay.
+
+I will offer the last office hour today after the second lecture.
+
+It's just after 3 p.m. because I need some time to work over and there's no construction site on campus, as I noticed this morning.
+
+Uh, this is an open end office hour. Okay. So if you have any questions, then come along.
+
+But please come from the start so that we can hopefully not ask the same question to answer the same question twice.
+
+But if you have to, because of an important interview that you have had three or whatever,
+
+ten minutes late, whatever, then worst case, I'll answer the same question twice. In addition, Um, just before the break on Monday, December 31st.
+
+At the time of this lecture, in fact, from 9 to 11 a.m. London time, there'll be a revision session, it'll be online, it'll be recorded.
+
+So if you can't be bothered to get up, you can still get the recording. You can submit questions in advance.
+
+I'll answer them.
+
+And if there's time remaining, maybe I may try to answer some random questions, but if it's online, it's a bit harder to usually answer.
+
+But I can still try. Okay. Now in the next ten slides I have each lecture and sort of kind of a checklist.
+
+Okay. But it's not a checklist in the sense that it's exclusive. I didn't list every single topic, just sort of overarching topics.
+
+And what you should be able to do is you should be taking each bullet point or be able to
+
+take each bullet point and give a 1 or 2 minutes explanation of it to your classmates.
+
+If you can do that for each bullet point, then I can guarantee you. Question one.
+
+You'll figure it out. Okay. Because this is about conceptual understanding.
+
+Okay. So here's for example week one. What do I expect you to take away.
+
+So any questions on the calendar issues that we're going to.
+
+Ask next time. Well it's interesting. In that case I give you another update I was expecting.
+
+I was assuming it was on Monday. Uh, we will figure that out.
+
+Apologies if there's confusion, but you'll be updated. Okay, I'll make an announcement.
+
+Okay, so what do I expect you to know from week one? What is machine learning?
+
+What is learning? Explicit versus implicit programming. What are the three paradigms?
+
+How does it relate to things like AI, deep learning, generative AI, and so on?
+
+Okay. And what's the term Just. Now, from problem set zero.
+
+I expect you to take away basics of Python. If for loops. What's the power?
+
+Okay, then. Um, look at problem one two, three are from problems at one.
+
+These are conceptual things of of this type of material.
+
+It should be simple enough. That's worth looking at okay.
+
+Problem four not really relevant or only conceptually relevant. That was when we wrote the chatbot.
+
+I'm not going to ask you to write a chatbot, but you should be able to read a chatbot and realise,
+
+oh, if you know a rule based chatbot and realise what it is.
+
+Okay, now week two was more important. One of the foundational lectures.
+
+It was unsupervised learning. What's the setting? How do we formalise it?
+
+What's the objective? Okay, how do we choose our regressors?
+
+These kind of things that supervised learning we discussed how do we choose our loss functions and how does the loss function imply a risk function?
+
+We discussed the steps of statistical inference, of which there are.
+
+How many? Of them have a checklist?
+
+There are three steps. Identification. Estimation. Inference. Three steps.
+
+Okay. We solved the identification problem in week two.
+
+To figure out what are the best predictors.
+
+And two of the leading cases, one for regression and one for classification under the standard loss functions.
+
+Here from the problem set one and three are very important.
+
+They are basically Duquesne and if I remember correctly. Now actually I know these are.
+
+These are just practising. What is the Bayes classifier. Problem two is just telling you a little bit about conditional probabilities.
+
+You know I'm sure you know that by now. Probably not relevant.
+
+Um, that's why I think the comparison of OLS and JM Stein estimator.
+
+So don't worry about that except for conceptually for how do you compare different estimators.
+
+Then lecture three about supervised learning. We talked about k nearest neighbours.
+
+We talked about complexity parameters versus shape parameters, training versus test error, underfitting versus overfitting.
+
+We talked about sample split and cross-validation, which were all tools to choose complexity parameters.
+
+What about the bias variance trade-off. We have two physical results and k nearest neighbours.
+
+When we got more and more observations and we talked about the curse of dimensionality and all of these things, you should know.
+
+Then here problem one and two are the most important ones. These are the k nearest neighbours.
+
+You all have hopefully mastered this because there was a midterm two, probably 3 to 5 hour coding questions.
+
+You should at least conceptually understand them and read the code in the solutions that uploaded.
+
+from six is important, but I can't remember what it was. Okay.
+
+Week four. The last one that was covered by the midterm was talking about optimisation.
+
+So we've solved the edification problem we have. Understood how to choose tuning parameters.
+
+Now we want to train proper machine learning models. We need optimisation. We need to figure out what is the canonical optimisation problem.
+
+What's local and global minimum. What are different solution methods and how can they be categorised?
+
+Specifically, grid search gradients end in Rapson right after zero first or second order.
+
+Then we try to understand them using convex stuff.
+
+Read convex sets. Convex functions. Convex problems. We looked at the primal and the dual because we had nice algorithms for the unconstrained,
+
+and that allowed it allowed us to write constraint problems as unconstrained problems.
+
+And then we learn specific aspects about machine learning, which is where the trading error, is the sum,
+
+so that we can use stochastic gradient descent, and we can use early stopping as a regularisation technique.
+
+That was covered a week later. But it's for me in my mind part of week four and then from one and two are very important here.
+
+These are gradient descent. Um, problem three is I think about the convexity of OLS.
+
+So I will not be asking you to prove that or anything like that.
+
+I will expect you to know whether we know whether it's convex and maybe some of these internal.
+
+There's a bunch of intermediate results which may be useful if you ask to show that something is convex.
+
+I won't be giving you a very long derivation to show that something is convex. Uh, from for not.
+
+So that's important except for conceptual aspects. I think this is just about, uh, I can't remember what is actually.
+
+Okay. Then we have regularisation in week five.
+
+So now we start to do machine learning, given all the tools we developed in week 2 to 4.
+
+So we looked at polynomial regression bias transfer theorem where over the degree of polynomial regression,
+
+we look at what happens to OLS when you have more regressors than parameters. We looked at what happens when we stop OLS early to regularise it,
+
+to stop it from becoming too crazy as it would when we have more regressors than parameters.
+
+Then we realised and we learned that actually, it turns out early stopping leads us naturally to ridge regression.
+
+But we looked at more general classes of regularised estimators.
+
+So Lasso Ridge, we looked at the geometry of the feasible sets.
+
+What does it mean for sparsity. We discussed why we have to standardise the the inputs.
+
+Very similar to last week when we were talking about K-means.
+
+And then we talked about how to solve lasso in ridge one will strictly coordinate descent.
+
+The other one with gradient. And we even derived the explicit formula for lasso.
+
+Now for the problem set. But one is the correct example.
+
+You've done a similar one on the midterm. Problem two is on early stopping.
+
+You should at least review it conceptually. Problem three is quite important I would say polynomial regression.
+
+Right. And then problem four is looking at CCD is actually going to descend but with a twist that won't be on the exam.
+
+So don't worry too much about problem four. Problem six lecture six.
+
+So I understand this is a lecture where a lot of people struggle. It's a conceptually more challenging lecture.
+
+So I've put a bit of this on the mock final so that you can get a sense of what I expect, because I don't expect you to know everything.
+
+So what do I do? Expect to Now, I expect you to know the central limit theorem and how the all s distributed estimator is distributed.
+
+So this is on the first few slides where I'd like you to know the difference between target and nuisance parameter okay.
+
+Basically the target parameter is what we care about the nuisance parameter. Everything else.
+
+Then I'd like you to know the risks and benefits of model selection.
+
+Basically, the risks are you may have omitted variable bias if you forget something that's important,
+
+but the benefits are that you get a tighter confidence interval if you get it right.
+
+Then we looked at this case when we have a regression with one control.
+
+Okay. So most of the lecture was about that because that's something you would understand where this idea of thresholding okay.
+
+If a parameter that we didn't care about was small, we throw that value out and we derive conditions to select the right model eventually.
+
+I do not expect you to know the derivation of this. Just now.
+
+She should grow, but not faster than root n. So if you know these conditions, that's fine.
+
+But I'm not going to ask you to do the three slides of algebra to show that under these cases I select the right model.
+
+That's also why problem one is not important. It has to do with algebra. There was a bonus question then.
+
+And it's kind of it's a bit advanced. I'm not going to do that.
+
+Instead, I want you to understand the idea of naive inference, which is basically to just ignore model selection in the inference.
+
+That's naive. And here's the example for why it fails.
+
+You should know that. And you should have the sense of what is the omitted variable bias. And how does that formula motivate double machine learning?
+
+Okay. What's the conceptual idea why inference works? Because we multiply two small numbers together with, um, double machine learning.
+
+Right. Um, and the product of two small numbers is very small.
+
+I'm not expecting to know a proof. So hopefully that alleviates some concerns about that lecture.
+
+But I still expect you to know what is the partial linear model and how do you run the lasso in that model?
+
+I have a double lasso in that model. Now here, as I said from one sort of problem, two is very important because it does a bit of this inference bit,
+
+and it's an example of how do you read code and what are the kind of questions.
+
+In addition to a mock example that you have. Then from free is implementing double machine learning,
+
+which I really encourage you to at least read the code and try to understand it conceptually from four.
+
+Not important. Forget about it. If I was understanding what about neural networks?
+
+What did we have? I want you to know what's a layer? What's the idea of a neural network?
+
+What's the name of an architecture? I want you to know what's a fully connected layer?
+
+A fully connected neural network. What are the dimensions of its parameters?
+
+The weights and biases. What's the hidden versus an output layer?
+
+What's weights based symmetry and why is it an issue?
+
+Once you know the universe approximation theorem, I want you to know how do we predict when we have a temperature like in a realm?
+
+And why am I why am I able to make a difference? Once you know what cross entropy loss is, you don't have to do with derivation of how it comes about.
+
+Although I think you see it again this week with Simon, I want you to know some of the most important activation functions, some of the properties.
+
+For example, how is it related to saturation and so on. Now problem set seven.
+
+Problem one is just problem one is about the Fibonacci stuff.
+
+That's not important. The only thing you should take away from this.
+
+Is storing intermediate value. Sometimes it's very useful. Problem two is important.
+
+And that relates to some of the in-class exercises that is doing backprop with numpy.
+
+In the class we've done backprop with pin okay okay.
+
+And then lecture eight or actually doesn't do backprop it does the forward pass.
+
+I guess I'm not sure. But you should you should take a look then.
+
+Lecture eight we're doing the predictions right.
+
+How do we feed forward. How do we train it.
+
+Whether it's non-convex, how do we initialise parameters and why do we do it randomly instead of zeros and ones.
+
+You know, a backprop and the three formulas. And I want you to know the idea of fine tuning.
+
+You take a neural network and you take a couple of gradient descent steps on a new data set that you have for some task that you care about,
+
+and it will work well. So here the PyTorch cheat sheet is important.
+
+You should read it because what is important from truth is not important in reading about fine tuning and going through the example.
+
+Now, in week nine, we looked at unsupervised learning, basically looking at two things in particular K-means clustering and PCA.
+
+Okay, I've uploaded code for both of them on canvas. You should read it and take a look.
+
+And finally today we saw reinforcement learning.
+
+What are some key challenges when we zoomed in on a one particular trade off the exploration exploitation trade off should be able to understand it.
+
+Get a sense of multi-armed bandits. Where could you apply? Where could you not apply them?
+
+What is their regret? How does the greedy algorithm compared to explore then commit compared to the UCB algorithm and
+
+in the code already I think on canvas you see code for pub and commit and you should be okay.
+
+And I think it says there's one more line, but I can't seem to get there.
+
+Yeah. So I'll upload the mock files today. Okay.
+
+As well as these slides. Any questions on the final?
+
+Let me just take a page out of that. Okay.
+
+In this case, you sure there's no questions. You can ask on SDM, right?
+
+Oh, sorry. And then there's one thing which I should have done earlier.
+
+Probably. Uh.
+
+Okay. Blah blah blah. Where's this?
+
+Oh, basically. So can you please do the modes? Okay. I don't I'm not sure.
+
+Can you go? Can you try to do that now? Uh.
+
+So far, I know this is year three. But basically, so far, basically, no one has filled it out, I think.
+
+So please do it. You can go to canvas and, um, there should be a relatively quick link.
+
+I'd appreciate it. It will. We do I do try to every year to improve a lecture like I've done sort of after the halfway mark.
+
+And so we much appreciated if you could give us your thoughts. Okay.
+
+Thanks. Please try to fill it out. Even if we didn't do it now.
+
+Yes, we. Are.
+
+And there's one more thing. Sorry, I forgot to mention, uh, some people have reached out about the Europe.
+
+Okay, so I didn't plan to do it, but I will do it.
+
+Sorry about, um. Uh, I know some of you have reached out.
+
+If you're interested, then tell me. Now. I'd like to get a sense, you know, of who it is if we haven't talked about it already.
+
+Um. And then I will have a formal announcement about this, uh, soon.
+
+We have some process, but ideally, I'd like to get everything fixed sort of very quickly.
+
+Okay. So if you're interested, let me know now. Unless you already.
+
+Can you tell me your name? Uh, yeah.
+
+Uh, why don't you, uh, type your name yourself? Uh, yeah, I got email.
+
+Okay, I typed in there. Oh, okay. Thank you.
+
+Thank you. There you go. The question. Are you interested in undergraduate research opportunity?
+
+Um. Uh. Thanks.
+
+Sorry. Uh, I'm gonna reply to email. Okay. Thank you for giving this opportunity.
+
+Thank you. Uh, how is this opportunity to work?
+
+Uh, in the summer, we spent 6 or 10 weeks, uh, helping me with a research project.
+
+Okay. But it's like you get paid for it. Some amount that you will be able to figure out on.
+
+The topics are like very if we define my research area. Thank you.
+
+You can. You're welcome. Uh, yeah. Thank you guys.
+
+I have two questions. The first one is on the exam.
+
+I mean, as you said, a lot of the proofs are not really examined.
+
+Yeah, but is it in a way that you don't get credit for them, even if you were to derive them?
+
+Yes. If I don't ask you, don't you waste your time?
+
+Just answer the question. Nothing. Just answer the question. Yes. And secondly, uh, I saw the.
+
+The advanced machine learning module. Like the content you had for it. Yeah.
+
+Uh, I spoke to. Do you have the lecture slides for now?
+
+I do have a lecture slides that will be possible for me to get them here.
+
+Uh, yeah. I mean, you know. But why do you care now?
+
+No, I just found this one really interesting, man. I'd like to go through the last one as well.
+
+Okay. Final round. Uh. All right. All right. But do focus on the exam first.
+
+Yeah. No. No worries. I'll do that. Okay.
+
+Excellent. Yeah. Yeah. Thank you so much. Thank you.
+
+Thank you. How did the submissions go?
+
+Okay, I think it's submitted. Hopefully. Yeah. I was up a bit late last night.
+
+Not too late for some other reasons. Of course.
+
+I was scared that the zip file wouldn't be allowed on the thing, but it was fine. Good.
+
+What, do you have any good? I'm good.
+
+Yeah. Very good, very good. Okay.
+
+Well, it's not there, but I'll leave it to him. No.
+

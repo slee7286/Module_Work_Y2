@@ -1,0 +1,1797 @@
+[Auto-generated transcript. Edits may have been applied for clarity.]
+That sounds. Good. To me.
+
+I'll. Be honest. It's just that I have a big result.
+
+Yeah. Thank you very. Much.
+
+Nice job. Um, yeah. Then we were going to talk about that later.
+
+Yeah. It's kind of a benefit.
+
+Yeah. Most easily makes like most of you.
+
+Know. Yeah.
+
+We're like, not just really 19.
+
+So I think we're. Like.
+
+I know. I've never seen anything.
+
+Like that. But we are.
+
+Yeah. We know. Did that go?
+
+Away? I don't know, but I.
+
+Was just like yeah yeah yeah yeah yeah.
+
+Yeah. Yeah.
+
+Just one more. One more. Yeah.
+
+Yeah. Uh. That's right.
+
+You remember that very well. They might have said about something by far the biggest change.
+
+Okay. So welcome to week four.
+
+Week three actually. Sorry. Out of the class. Started earlier.
+
+Okay. Week three. Machine learning. We're talking about the second part of supervised learning.
+
+I've updated the slides on canvas. If you want to download the new version.
+
+Um, yeah. So I want to start with, uh, a little example that I drew from Rightmove.
+
+So these are housing prices in Fulham very close to period and periods about here.
+
+Um, I've selected my houses to be two bedroom apartments.
+
+I think, uh, freeholds, blah, blah blah. Certain types of characteristics.
+
+So these are very similar houses. And what you see is where they are located, as well as what the price of each house is on the map.
+
+Okay. My question to you is which of these houses should be worth more?
+
+Or are you looking at the data? Okay. If you live in Fulham and you know something about Fulham. Forget about that.
+
+Or you look at the data warehouses are located and what the price is.
+
+Should the red star or the blue diamond do that more? Why the red star?
+
+Like properties are all the more. Yeah, exactly.
+
+Exactly the right answer. So you know here this is probably the closest one.
+
+That's almost £1 million. Okay. Here is £900,000. Here £825,000 here.
+
+£1 million here. We don't have any properties to, to to learn anything here.
+
+The properties around it are more like 700,000. And then here's the 1 million. But it's a bit further away.
+
+But a really close ones there suggests that it's a not so expensive okay.
+
+So. Okay.
+
+In other words what Collegio suggested was to draw sort of a circle around the apartment and maybe look at one of the whatever average prices in that,
+
+in that circle. And what we'll tell you today is essentially, it turns out that this is the first machine learning algorithm that we'll see today.
+
+It's called k nearest neighbours. And a crucial question that we want we will ask today is how big should the circles be.
+
+Okay. So how many flats should we take an average over to get a good guess for the value of the house?
+
+So here's our first machine learning algorithm K nearest neighbours.
+
+So you'll see instead of a joint distribution that we had last week for identification, we now have a sample of n observations.
+
+Each sample has features and labels and we have n of these.
+
+Now we have a new apartment okay.
+
+So that would be x star the blue star of a red diamond okay X test where we know the features so we know where it's located,
+
+but we don't know the label yet. That's the entire point of prediction. We're supposed to predict the why of that test variable.
+
+Okay, so how does the nearest neighbours do it? First, it asks you two questions.
+
+The first question is how many neighbours?
+
+Okay. It's called k nearest neighbours. And you have to choose k.
+
+What is k? K is the number of neighbours to consider. And then nearest.
+
+You have to give it some sense of what it means to be near. Okay.
+
+So measuring distances. Typical defaults are the Euclidean distance and so on.
+
+Now. What you do is you selected k you selected a way of measuring distances.
+
+So now if I give you a new data point X test you can find the k data points which are nearest in that same in the sample to the test.
+
+X. Okay. And we call this x test one to x test k and so on.
+
+All right. And now it depends. Do we do prediction or classification for prediction.
+
+We just take the average of a k closest data points. And when I take take the average say take the average we mean take the average of their features.
+
+So that's our prediction. It's the average label of k equals data points.
+
+Whereas for classification I'm taking the average doesn't bring us very fast.
+
+So what we'll do is we do a vote every data point we get one one vote.
+
+And we will look for which class gets the most points.
+
+Okay. Any questions on Kenya's neighbours.
+
+All right. So let's apply it. Here's an example.
+
+So this is our training data. It looks like this.
+
+Okay. The first variable is always the x. And the second variable is the y.
+
+And we start with what is the one nearest neighbour regression line in that figure.
+
+Okay. So if you have a tablet or whatever you can just draw it into that figure.
+
+Okay. So where do you think for a particular x value. What is your prediction of k nearest neighbours.
+
+Then you do it for another x value and you see if we can find a pattern.
+
+If you have any questions raise your hand. I don't think it's ever been so quiet.
+
+So let's see. I'm surprised nobody's talking to our neighbours, so let's see what we get.
+
+I want to hear sort of, again, the wisdom of the crowd, just to gauge sort of a level of confidence of everybody.
+
+Suppose we take this x value here. X is equal to 0.5.
+
+What prediction? Should we have an account to free a new yellow okay.
+
+123. Okay I've heard two three people now that I'm going to say zero and zero is correct.
+
+Can one of those tell us how they got to zero for y hat.
+
+I think here somewhere I just had a zero from there from that. How do you get zero now.
+
+Yeah. Because we got from the nearest data point which is one zero.
+
+Aha. The new set of points on the x axis. Right.
+
+So this x so exactly. And now you take the average of a y value of that closest data point.
+
+That's just one number. You take the average of one number as just itself. And the y value here is zero.
+
+So here predict zero. Okay. Now let's try the same thing with x is equal to 0.8123.
+
+Ah okay. That was a bit better. So. Now let's try x is equal to 1.2123.
+
+Hmm. Yeah. Zero. Yes. That's true. Uh, 1.401.6 11Y.
+
+One. Exactly. It's closer to two. And which point is we cut off when two is closer than one?
+
+And exactly. So here is 1.5. Okay.
+
+Before the line is essentially always zero. Because the closest data point, no matter where you are, is zero.
+
+From 1.5. To some other point it's always one. And once that point.
+
+2.5. Exactly. And then the pattern just repeats.
+
+That's what it was like. That's right.
+
+And. Any questions on this?
+
+No. In that case, let's do the two nearest neighbours line. I'll give you a minute. Again or two.
+
+And again if you have any questions, even on the one nearest neighbours, then raise your hand and I'll try to help.
+
+Can you put these guys on canvas? And sorry.
+
+On canvas. You see, lecture two and three has been put to one module because of supervised learning.
+
+So you'll see lecture two an extra two B or something like that, or lecture three or whatever it's called.
+
+And in fact I just uploaded a new version of those slides. But the slides were already uploaded I think, some time ago.
+
+All right. Let's see. I'm going to point at some X values.
+
+And you tell me again what is your prediction. What if you are here.
+
+123. Okay.
+
+I have very good. And then over here.
+
+I have. Okay. What about here? Yeah.
+
+Here. Two points.
+
+Exactly. Okay. So let's explain. So here we go.
+
+got 0.5, 0.50.5 just like this.
+
+And then we had 2.5. Can someone explain why it would jump from 0.5 to 2.5?
+
+Let's explain first. Maybe someone explain why here for x is equal to 1.9.
+
+Y is for y hat one half. Yes.
+
+The two neighbours are wrong. Exactly.
+
+And now we would take the average of the y values. Right. Y value here.
+
+Zero. Y value. Here is one. Take the average. Get a half.
+
+Okay. Now somebody else. Why is it.
+
+Oh sorry. This should be 2.512. As for what is the prediction here?
+
+Oh. What else? Yeah, the two of us is sort of like two and three.
+
+So you just take between them. Okay. And the average is the y value.
+
+Right. That's one and four. So you add one and 4 or 5 divided by two you get 2.5.
+
+Exactly. So in other words. Um there's a straight line here 0.5.
+
+Then when do you switch again as you go to the right. When you switch from two and a half to something else?
+
+That's a Cut-Off point. 3Y3, because you never see the point change from 2 to 3 point.
+
+Exactly. Okay. You also check what is the closest data point.
+
+If you add three, right, you're exactly indifferent between four and and two, but this is exactly one in each case.
+
+So in principle, we don't actually know what happens exactly at this Cut-Off point.
+
+But on the leftover Cut-Off point, the closest data points are this one and that one.
+
+If you are a bit to the right of a Cut-Off point, but that close data points are this one and that one. Okay.
+
+And what is your prediction on the next line? Everybody think about it for five seconds and then 1 to 3.
+
+Between 3 and 4. Okay.
+
+Okay. Now everybody has to be quiet. We have to take care of this group here.
+
+I haven't heard anything from this group yet. So let's see. What do we get?
+
+Which we. In four and five. To four.
+
+Five, 2.5. And how do you get that? Can you just explain again?
+
+Just make sure that everyone's on the same page. So let's say you take x equal to 4.5.
+
+Seven, two, three and two. Okay. Exactly. And now what happens if x is equal to 7.5.
+
+Have you read anything from the backyard? Let's see. In fact what do we have when x is equal to 7.5.
+
+Exactly. Because super close to 0.4 and five.
+
+All right. Good.
+
+Now the last thing we'll do is to plot the five nearest neighbour regression line.
+
+Okay, let's try again.
+
+Our good old point, 7.5. What do we get? Why two?
+
+Can someone explain? Two. Yeah. Five.
+
+Five. Six. Exactly. All five wise.
+
+Okay. Exactly. And we average. It's 01234 by 7 to 10.
+
+You divide by five, you get two. So exactly right. 7.5.
+
+You get two. What about 2.1?
+
+Exactly. It's still true. Right. Why is it still true?
+
+Exactly. It doesn't even change what X is. The five goes. Data points are always the same.
+
+Data points. It's always two. Okay.
+
+Unfortunately, my red is not so strong today, but, uh, it's always true.
+
+Okay, so there will be a golden opportunity. Now, if you have any questions, please ask.
+
+Now before we move on. All right.
+
+Neighbours, your first machine learning algorithm. Now,
+
+the thing I want to talk to you about today is what k should we should we use
+
+as we've just seen k changes and wave the complexity of a regression function.
+
+If we look here at the bottom again you have it on both sides. Actually I showed you the front part on the right side.
+
+But okay you can keep it in mind from the right. K is equal to one.
+
+We had 12345 jumps or five values okay.
+
+Five values for jumps whatever for k is equal to two.
+
+We had four values. Then for k is equal to one we had one single value So k is equal to,
+
+one could have chosen to set all the five values to the same number, but it didn't.
+
+But k is equal to five did not have a choice. It had to set the same prediction for every every x.
+
+Okay. So. In general you can think of n minus k okay.
+
+N is the number of data points case. The k from k nearest neighbours is something like the complexity of a model.
+
+How complex should regression line be? Should it have a lot of jumps or should it be relatively smooth?
+
+Now there are many machine learning algorithms out there, and you learn about some of them in this class.
+
+There's regularised regression. There are random forests. There are neural networks.
+
+Now they're all quite different, but actually, I'm not saying the more that everything is different, but more is the same.
+
+So they have a fundamental similarity,
+
+and therefore the mental similarity is what makes the machine learning interesting and makes machine learning special.
+
+And that is that they have parameters which determine the complexity of a regression function.
+
+Okay. So in econometrics you have learned how to set parameters of a regression function.
+
+What what should be the slope which should be the intercept of a regression line.
+
+That's what you learned that the regression function always had two parameters.
+
+Slope and intercept okay. In a simple linear regression case.
+
+So. You didn't really have to decide how many variables to include.
+
+You just have to determine the number. so the number of values always stayed the same.
+
+And it turns out that that's what we'll focus on today, is that these type of parameters that depend,
+
+that determine the shape of a regression function are fundamentally different to parameters that determine the complexity of a regression function.
+
+So for example. For neural networks there is any question.
+
+Yes. It's really a simple question. I don't like I don't get y n minus a.
+
+Is it isn't it more complex. Okay.
+
+Um good question. Okay. It's not it's not a stupid question okay.
+
+So let's see. Can you see this from where is it?
+
+So. K is equal to five.
+
+Can choose one number. Right. As I imagine I would change your data points.
+
+It doesn't matter how I change your case. Equal to five is always just a single number. It's a very low complexity.
+
+You can choose one number. Okay.
+
+If you imagine the X's are like risk scores walking into your office and you have to decide give to a give a loan to that person.
+
+You always have to make the same decision. It doesn't matter what the score is. It's a very low complexity thing.
+
+You just give everybody a loan or you give nobody a loan. That's your choice. So that's a low complexity.
+
+K is equal to um to two. Now it depends right.
+
+There's essentially four different levels if people are essentially low risk score.
+
+You do this if they have low middle. You do this low high middle high.
+
+You do this and very high you do this. Okay. So you adapt more to the axis, it's more dependent on what the axes are.
+
+So in that sense it's more complex. So there is a way to formalise and describe mathematically what it means to be complex.
+
+Um, for example, with the VC dimension, I think I have a link to it somewhere on a reference box on the appendix.
+
+But it's a bit of an advanced math topic, and hopefully visually it's clear what it means.
+
+So maybe so you guys are all using generative AI and then constantly new models appear.
+
+Has anyone ever encountered any kind of information about these models,
+
+or like how they advertise as one being better than the other and so on and so forth?
+
+What are some of the things that usually come up when they're when these are mentioned?
+
+Why should you use the new model of one company versus that model of another company?
+
+Yeah, they usually have like a table compared to like matrix compares and columns.
+
+Exactly, exactly. So that's very similar to the performance measures right.
+
+So these are benchmarks usually made up by people who are not affiliated with companies.
+
+And member companies say okay, that's fine. We'll use that and we'll show you that we outperform our competitor on that performance measure.
+
+Okay. So that's correct.
+
+Is there something else that you have seen, like some other random numbers that you can remember from round about particular models?
+
+The number of parameters is very common right. For.
+
+Certain models maybe 600 million parameters for other models maybe 200 billion parameters.
+
+Okay. Whatever some number of parameters we learn what that is.
+
+But the number of parameters is essentially. Influencing the shape of the complexity of a regression function.
+
+Of classification function. So you all have seen parameters, I believe.
+
+That are like this that determine the complexity of a regression function. Okay.
+
+And just to save it again today, we'll see that these parameters,
+
+if we're trying to figure out what is the best parameter should we choose k is equal to one k is equal to two, three, 4 or 5.
+
+Uh. Making that choice is fundamentally different from the choice that you've learned how to make in econometrics.
+
+So here's our objective.
+
+We were trying to find the best function in a class of functions. What does best mean here?
+
+That is our metric. Best means we minimise what we call the test error of a prediction error,
+
+meaning it is the loss at a new data point of the expected loss at a new data point.
+
+Also known as the risk okay for k nearest neighbours, this is our F with our transfer functions.
+
+And for identification, we'll assume that p of x y was known.
+
+Because we calculated that you can compute the joint distribution when, you know,
+
+when you have infinite amounts of data in an infinite amount of data, let's say you compute the, um, the joint distribution.
+
+I'm sure you've seen this. Maybe. Have you seen the Yankee theorem and probability Statistics.
+
+You know the empirical CDF converges to the CDF.
+
+No. Well, just trust me on this. Okay. Um.
+
+So when you have infinite amounts of data, you might as well know the true joint distribution.
+
+But we've only finite amounts of data. And unfortunately also we have limited computational power.
+
+Okay. So in this case when we have infinite amounts of data, we could imagine just computing the test loss for every k and picking the best k.
+
+And that's our objective. That's what we minimise. So we might as well try to minimise this thing.
+
+Now the problem is in practice we don't know this joint distribution. We have a sample.
+
+So what do we do if we only have a finite sample instead of a full Data.
+
+So here's what we do. We're trying to approximate this distribution.
+
+Now a natural candidate is the empirical distribution. The empirical distribution is this.
+
+You've all seen this in probability and stats. And you've seen it in high school too.
+
+Imagine an Urn model. Okay. So as a whole there's a bunch of urns in it.
+
+They have labels from one to N, so there's n balls in that urn.
+
+Now. Ball eye essentially means it's observation I.
+
+Okay. So what you do is you draw one observation out.
+
+You look at it. Oh. What's the x value. What's the y value. And that is now a, um.
+
+Yeah. Your observation. Okay. So this observation is called the empirical observation of the empirical distribution.
+
+And as n goes to infinity, it turns out that this is actually very well approximating the true joint distribution.
+
+That's slightly the quantity theorem. They don't look it up. Okay.
+
+If you take the expectation with respect to the empirical distribution.
+
+It's just the average okay. Because each data point has a probability of one over n.
+
+Right. So the expectation with respect to the empirical distribution, the most important thing here is the hat over the p.
+
+If you take the expectation with respect to this distribution every data point has a probability one over n.
+
+So what you get is one over n times this okay.
+
+And as you have seen also that allows in high school as n goes to infinity.
+
+This will converge to the expectation. It's a law of large numbers.
+
+However, for a finite n, these two are not the same thing.
+
+So if you throw a dice, right, um, a fair dice has equal probability between 1 and 6.
+
+Once the expectation of a dice. What's the expected value of a dice?
+
+Or die. Some people say dice. Some dice or single dice or die.
+
+What's the expected value of for the number two?
+
+Fair dice or die has one sixth on each probability of each side.
+
+The sides are numbered 1 to 6. 3.5.
+
+Okay. You just again take the average off the six side of six.
+
+The six side. So 3.5 is the average. Now imagine you throw the die a hundred times and you take the average of a 100 draws.
+
+You can do that yourself. It will be close to 3.5. If it's a fair die.
+
+But it will not be exactly 3.5. Most of the time there will be some noise and maybe 3.52, maybe 3.47.
+
+It's going to be some noise. It's going to be some difference.
+
+And that is exactly the difference between the true expectation, the true joint distribution and the empirical distribution.
+
+Okay. On problems are two you do or have practised how to draw how to do exactly this kind of thing.
+
+Throwing 100 dice on the computer. That's a critical exercise in machine learning, so I encourage everyone to do it now.
+
+Um. Okay, so for any prediction function we call the test error this.
+
+Sorry. And this is the training error over here.
+
+The training error again weights each observation with probability one over n.
+
+And you take the loss of a over all the data points okay. Now here's a practice question.
+
+Imagine. We have univariate XS and univariate Ys.
+
+P of X is a uniform distribution of zero one and y is binary.
+
+And the probability that y is one is essentially given x is x squared.
+
+Now we have a following data set. We have three observations.
+
+These are the x values. These are the y values. Okay.
+
+We'll start with question one. I'd like you to figure out first what is the three nearest neighbour classifier.
+
+That's the first question. What is the three nearest neighbour classifier. Think about it for a second.
+
+Do you have any questions? Raise your hand. I wish some of the crowd.
+
+Everybody was quite timid. Three nearest neighbour classifier. When x is equal to let's say 0.05 okay, so new x is 0.05.
+
+You look for the three close data points and let them have a vote. Okay.
+
+So 0.05. What. So what's our prediction. For the classification problem 1230.
+
+Exactly. Can somebody explain why you got to zero? Because only a couple of people.
+
+Yes. Okay. Keep your hands up and keep it. I want to see if there's anyone else also who can.
+
+Okay. So. Yeah, maybe you again. Sorry. Go in cycles. So basically we choose three numbers and there's just three numbers.
+
+Uh huh. Average. Uh, no, not the average, but the most common.
+
+Exactly, exactly. Each data point gets a vote. Okay. So first and first insert exactly right.
+
+The three close data points to 0.05 is every data point. Yeah.
+
+They each get a vote. Now for which class?
+
+Because this is a classification problem. Okay. We have two votes for zero and one vote for one.
+
+Okay. So zero wins. And because it's three nearest neighbours, essentially we do the same.
+
+The number. Which ones are the close data points does not change. So any x value will get a classification or prediction of y hat is equal to zero.
+
+Is that clear? Now, I ask you, what is the training loss of that classifier that predicts zero everywhere?
+
+So what's the training loss? That's the training loss. You take the average okay from 1 to 3 over the losses.
+
+We lose zero one loss. Okay, because why not? Um.
+
+So what's a trading loss? So I do see you, and I also went hoping with someone else.
+
+Yes, please. Exactly. Can you can you walk us through each case so x equal to zero.
+
+We predict. And the truth is zero.
+
+So there's no difference. No loss. Okay. So the first number we take an average over is zero.
+
+Second one here we predict. Zero.
+
+And the truth is zero. So no loss here. What do we predict. That was the truth.
+
+What's the loss? One, one.
+
+So we take the average of zero, zero and one. The average of zero and zero one is the third.
+
+So the training loss is one the. Now let's skip number two for a second and do number three.
+
+First I want to ask you, what is the one nearest neighbour regression line or classification line?
+
+I'm asking for the regression line of the entire function. But, um, a classic question.
+
+Okay. If I'm asking you for an entire line, that's a hard problem.
+
+Always when you get a hard problem, you have to break it down into cheaper subproblems. Okay.
+
+So if you can solve the regression line for a couple values of x, Then you will see some pattern.
+
+Okay so think for yourself some values of x and what kind of pattern as well.
+
+Yes I'm sorry, I'm sorry. You're just touching your hand. Yep 0X2 0.2.
+
+Exactly. So. Exactly. And then one afterwards.
+
+Yeah. So it's zero between 0 and 0.2 because the cross data points you know on the left hand side there all the way to zero here you vote for one.
+
+The Cut-Off point is exactly the middle between these two points. That's 0.2. That's the one nearest neighbour classification line.
+
+What is the training error of that training line of that regression line?
+
+Sorry. Regression function. Right here.
+
+So x is equal to 0.0. What is our prediction.
+
+So I'm talking to the bank sorry which is zero.
+
+Again the truth is zero. So our loss is zero.
+
+So x is equal to 0.1. Our prediction is and the truth is.
+
+So what else is. Exactly. And so x equals 0.3.
+
+We predict. The great one.
+
+So the first data point here is this one. And so it gets one out of one for one point of 0.2.
+
+So we have to predict one. The two is predicted so much for us.
+
+So we take the average of which numbers. Zero zero and zero meaning we get zero as we average.
+
+Okay. So we're training loss for one nearest neighbours is zero.
+
+The training loss for three nearest neighbours is a third.
+
+It sounds like one nearest neighbour is better because it has a training loss of zero and three.
+
+Noise neighbours at the training. Loss of a third, but much higher. Yeah.
+
+Now let's compute the test error of three nearest neighbours.
+
+The test error. For that, you have to actually think about what does the true DGP look like?
+
+Okay. The data generating process. Here is how the data generating process looks like.
+
+I'd like you to first look at question two.
+
+The test error of three nearest neighbours three nearest neighbours, as we have learned, always predict zero.
+
+So the question is how likely is it to be wrong?
+
+Okay, maybe let's do it together. So. So that's how it's done.
+
+So what is the probability of an error? Since we always predict zero.
+
+The probability that we make a mistake is the probability that the truth is one.
+
+That's the first important step. We always pick zero.
+
+So the probability of making an error is a probability that y is one.
+
+What's the probability that y is one. It's this integral here.
+
+Okay. We have a marginal distribution of x and we have a conditional distribution of y.
+
+Now the distribution f of x that's the density of x is just one.
+
+This is the thing that is given in to you in the question.
+
+So essentially if you integrate x squared from 0 to 1 you get one third right one third minus one third times zero.
+
+And so the training error is actually one over three and the test error is one over three.
+
+Any questions on this. Let's look at the test error.
+
+Let's do together for one nearest neighbours.
+
+For one nearest neighbours we have a much more interesting case because now our prediction changes with what the X's are X is less than 0.2.
+
+We predict zero x is larger than 0.2 if we take one in each case, that's one probability of making an error.
+
+Right. So this is how it's done in general okay.
+
+And every step is important. So let's start with the first one.
+
+We're looking at the expectation of the loss where this is the true value and this true label.
+
+And this is our prediction given x. So the expectation is for zero one loss for zero one loss.
+
+This loss here is just the probability of making an error.
+
+And we can now split that up into the two cases okay.
+
+In one case we picked zero. And in one case we pick one. So here we predict zero.
+
+Here we predict one okay. And now for each of these cases it's actually easy again.
+
+All right okay. The first thing is so we predict zero. So what's the case when we are wrong.
+
+It's when y is actually one. And. In the other case we predict one.
+
+So we are wrong when the true why is actually zero. And the probability of why is one given x is x squared.
+
+The probability why is zero given x is one minus x squared.
+
+So if you compute these numbers and I didn't make a mistake, you get out something like 00.4700.470.
+
+You know something remarkable about these numbers. We compute four numbers here.
+
+Training error for each of the two classifiers, and prediction error or test error for each of the two classifiers.
+
+Which of these numbers do we want to minimise? Do we want to minimise training error or test error?
+
+Test error. Which of these two minimise the test error?
+
+The first one is the one nearest neighbours as our friends neighbours minimise the test error.
+
+Okay, you get one third here. Here you get 0.47. Okay.
+
+Which one minimises training error? One nearest neighbours.
+
+Okay. For one neighbours, the training error is zero. For three nearest neighbours, the training error is the third.
+
+Okay, so in other words, in this case, the training error would lead us astray.
+
+Now of course, I decided I made these numbers up so that it would work out nicely. Nicely.
+
+But the unfortunate fact of life is that this is a general problem.
+
+The training error is not a good way of figuring out which K2 uses.
+
+Or more generally speaking, the training error is not a good way of determining the complexity of your prediction function or classification function.
+
+That's what we learn from this example. Besides how to compute it actually.
+
+Okay. And there's an example for how to compute it on problem set free.
+
+That would be both later today and will be discussed next week in the program. But if you have any questions about it now you can ask away.
+
+Excellent. Okay. So we've seen here.
+
+Actually it turns out it doesn't matter what the data generating process is,
+
+what the data looks like or whatever the training error for one nearest neighbour.
+
+And it doesn't matter. Even if it's prediction or classification, the training error is always zero.
+
+And so you take any data point in your training set.
+
+You think about, well what is your prediction on that training point. So you go back in your mind you think about which is the closest data point.
+
+Ah, it's that same data point. So you compare the y hat and the Y.
+
+Y head is the same value. So there's no loss. So one nearest neighbour always gives you a training error of zero.
+
+But k is equal to one. Is not always the one which minimises the the training the test error okay.
+
+And that is a fact in general okay.
+
+In general, it is the case that more complex regression functions or classification functions give you a lower training error.
+
+Always the case, but that does not mean that they're better.
+
+And here's a famous case for when this is not the case for when sort of fitting the data is not.
+
+Right. Prove your humanity. Oh, good. We play the Imitation Game now let's say tractors.
+
+So actually I kind of suck up these games to be honest. This one also maybe verify.
+
+No, Guys. Guys, guys, guys.
+
+Did I miss something? Okay, we've just so managed.
+
+Okay. To get past this. So what is this?
+
+This is a subreddit that is notorious in AI. It's called the subreddit microwave gang.
+
+Okay, so. Oh, here's a picture. Welcome to the microwave gang. Here we talk about topics such as mm.
+
+And. Beep beep beep beep beep. And we did something to AI too, I guess.
+
+Okay. But of course they did it just because there's microwave aficionados. So I'll show you a typical thread in the subreddit.
+
+Microwave gang. Okay, here's a microwave. It's really together.
+
+Beep beep beep beep. Okay, a microwave has finished and then the microwave started again.
+
+Okay, blah blah blah blah blah blah blah. And again. Okay.
+
+And somebody finished it. So everybody gets out of, uh.
+
+What's going on with separated? So why does this relate to machine learning?
+
+Because chatbots predict the next token. Okay, we learn what token means if you select advanced machine learning.
+
+But another, you can think it predicts a next level, for example. Okay.
+
+You give it a prompt and it predicts the next letter and then the next letter following that.
+
+And that's how it produces language. All right. And for a long time we had trouble getting that to work.
+
+Okay. So essentially yeah.
+
+So most people started using it September 22nd. Right. But This.
+
+So what data are these things trained on? On scratch of the internet?
+
+Okay, so Vidya embedded a bunch of other websites, especially a couple of old books that have been on public domain.
+
+A couple of books that were probably copyrights were infringed. Yeah, but certainly this was included because it's free.
+
+So what happened to these chatbots that were given this training data?
+
+And we're trying to predict the next letter. Whenever they hit an Em they had an enormous trove.
+
+Okay. There's a lot of subreddits and threads on the subreddit where the data suggests seems to suggest when if you currently have an Em,
+
+a really good next guess is another Em. Okay.
+
+And so the chatbot will just keep going, like the microwave gang subreddit.
+
+All right. And obviously that is not a very desirable chatbot.
+
+So what is the general phenomenon here? The general phenomenon is that data has noise.
+
+In every dataset there's a little bit of garbage. And the problem is the training error takes this as sort of the truth.
+
+Um, and so the training error is actually not a good way of determining the complexity of the regression or classification function,
+
+because you always, always, always choose the most complex model.
+
+And with the most complex model your training error is always zero.
+
+Always, always, always. It's true for one nearest neighbours. It's true for neural networks, it's true for random forests for all of these?
+
+Um, there are complicated enough functions in that class that can fit any data.
+
+In particular, it can fit the data from microwave gang. Okay.
+
+The training. All right. It's a pretty good estimate, actually, of, uh, test error when you choose a low complexity regression function.
+
+That's exactly what you're doing in econometrics. That's a low complexity parameter, right?
+
+You only choose a handful of parameters. In a simple linear regression case, you choose a slope intercept.
+
+And then maybe in a couple of other examples later you choose ten, 20, 50 or whatever, but you have 1000 data points maybe.
+
+Okay. In this case, the training error is a good estimate.
+
+But when you choose a very flexible model, suddenly the training error is a poor estimate of a test error.
+
+And we need some way of avoiding that we fit.
+
+To true to to ensuring our prediction model from things like a microwave game.
+
+Okay. From noise in the data and for k nearest neighbours it's a larger k.
+
+A larger k gives us more data to look at and more data to have a vote of what should the next letter be?
+
+Okay. And this is true general. So we call the difference between these two the generalisation error, generalisation error and test driver.
+
+Same thing. And the training error that is called the generalisation gap.
+
+And this is probably one of the most important figures in all of machine learning.
+
+What do we see here. We see capacity on the x axis capacity you should think of is complexity.
+
+Okay? So as you move to the right, the model gets more and more complicated.
+
+So more parameters in a neural network for k nearest neighbours. Does it mean that the higher values of k are to the left or to the right?
+
+High values of k are to the. Which have a higher capacity?
+
+They should be to the left right. Because high values of k have a low capacity k equal to five.
+
+Before in this example was a very low complexity prediction function.
+
+Versus k is equal to one was a very flexible prediction function. And so that would be to the right.
+
+So. There's two lines here.
+
+The blue line is a training error, and the training error is continuously decreasing as you increase the complexity of a model.
+
+So there's increasing or decreasing. It's decreasing. Sorry. So the blue line falls and falls and falls.
+
+That's what I mean. Okay. As you make the model more complex or give it more capacity, the training error falls and falls and falls.
+
+However, the same is not true for the test error. The test error falls in the beginning, but then it rises again.
+
+We get this essentially U-shape, and the optimal model is the model which minimises the test error.
+
+This here is what we call the optimal capacity. Yeah.
+
+That's the optimal capacity.
+
+The model which minimises the training error is this model, which has enormous capacity but totally over fits, so it fits the noise in the data.
+
+Instead of looking at structure, it predicts noise. And the difference between these two is the generalisation gap.
+
+And as you can see in the beginning, the generalisation gap is essentially zero.
+
+There is no difference. So in these cases that's the case of econometrics where the training error is actually quite informative about the test error.
+
+Okay. So this is where you are in econometrics. In machine learning very often we are somewhere here.
+
+Where we have to control the complexity of the model. And we cannot use the training error.
+
+Now to other words that are useful in this context that are often used is effect to the left of a red line.
+
+We call this the underfitting zone. That is, when the model is too simple to fit the data to fit the real world.
+
+So, for example, think back to the case of studying flying, right?
+
+There was somebody who was trying to predict. So Joseph LeCun and so on and so forth.
+
+Thus can we fly. And the only X was. The weight of a bird.
+
+Right. That was underfitting. The prediction function was not complicated enough to adapt to where planes fly or not.
+
+Overfitting would be if you had millions of variables.
+
+Okay, so you had a data set of millions of variables, and they had all kinds of features that actually don't matter.
+
+And then you make errors when you test dummies. Can we fly or not.
+
+Right. Maybe some.
+
+Maybe there's a plane that can fly, but because of bad weather or because the height is not good or whatever else, the plane does not fly.
+
+And so you have the noise in the desert. So that's what we call overfitting.
+
+Okay. So actually this is a good time to take a break. So let's take a break until 12 or something.
+
+1012. If you have any questions come to come forward.
+
+Now. I finished.
+
+I put it on. I get it.
+
+I get the information. I get it.
+
+Like, what is this? This is something to say.
+
+Which works. This. Is what?
+
+I. Like.
+
+Jesus. Is this just like. All right.
+
+Okay. Well.
+
+That's true. Yeah. What do you think?
+
+Not very many people.
+
+I think one of the. Best.
+
+I can use 26.1 salt. Yeah. Oh, yeah.
+
+I used to be the first soul. I. Really do.
+
+I love it. There's no time for that.
+
+It's just for a long time. It's like the old.
+
+One. Yeah.
+
+Even. Though. I have about.
+
+Three or. Four tables.
+
+Like my life right now. You should be able to, like, let's say, candles.
+
+Let's see if that works. I think I have to use this one canvas.
+
+Uh, it's a bit complicated. Okay, so let's see. I think I can do a view a student and so you should see.
+
+It. Okay. No problem.
+
+Could you upload problems at one. Yeah. Where was that? Yeah.
+
+Well there is always an overview. Yeah.
+
+So when I think about it.
+
+So I'm neutral cameras also. But I thought here was the chance where you could actually submit something.
+
+Yeah. When I.
+
+When. I.
+
+Okay, let's do that. All right. Let's continue.
+
+So we just learned about this figure telling us that actually the training alone is not a good way.
+
+Minimising the training error is not a good idea when you're trying to determine the complexity of a prediction function.
+
+If you use the training error, you will always choose the most complicated model. So the actual question is what then?
+
+What should we do instead? And the simplest answer is that what we call a sample split.
+
+The sample split. Think about the case of one nearest neighbours.
+
+Why is the training error zero?
+
+Well, whenever you make a prediction, you look for the closest point in the dataset and if you evaluate the training error,
+
+you go over the numbers in the data set. Okay, so the values of an error the x is in the dataset.
+
+So let's say you look at x1. Once we close this data point in that in the dataset true x1 is x1.
+
+But it's kind of weird that we use the same x1 both for prediction, both for training and for testing.
+
+Okay, so here because data point is always itself.
+
+So we could break this in the following way. We maybe we choose the first n estimation ones for estimation and then we use the end.
+
+Okay. Well the second half of the sample for evaluating.
+
+Okay. So how does that look like Here the test error is approximated like this.
+
+You take the average all of the points in this estimation in this testing sample okay.
+
+But the F itself you only look at observations which are in the training sample okay.
+
+So a simple example would be you split the data half half.
+
+The first half is for training. The second half is for testing. Okay.
+
+And you can do this for classification and for regression. There is no difference. Okay.
+
+So this is in sum this in some way breaks this double appearance of X1,
+
+both as the test point and as a data point, which informs what our prediction is at the test point.
+
+That's the idea of data split or sample split.
+
+So if we assume the data i.i.d. and we use sample splitting.
+
+Then the two are independent, right? So there's no dependence between test and training sample.
+
+In particular the noise is independent. And that is exactly what goes wrong for k nearest neighbours or for one nearest neighbours right.
+
+So when you choose one nearest neighbours the training sample of a test sample if you use no samples are the same.
+
+And so the noise is point in the same direction. Okay, so actually the test sample is unbiased.
+
+Or using this test test. This test error where you use some part of the data is an unbiased estimate.
+
+Okay. And the important use is as opposed to the generalisation gap which just grew
+
+and grew and grew and grew as the prediction function became more complex.
+
+There's no such problem that we have. For the sample split. So that's a great way of choosing tuning parameters.
+
+So. There's only one problem maybe.
+
+And that is once we've used the test sample.
+
+For choosing the complexity we have now also used the data.
+
+In the test sample for choosing the um the complexity parameter.
+
+Okay. So in this case we cannot use the test sample to estimate the test error anymore after the fact.
+
+Okay. So sometimes we care about an uncontaminated estimate of a test error.
+
+Quantifying uncertainty. Right. So you predict the power plant does not explode.
+
+But how likely? How sure are you that the power plant does not explode?
+
+That's what we're trying to quantify uncertainties about and try not to care about that.
+
+Okay. That's important for academic research, but it's important for industry research.
+
+Um, in the job, you may or may not care.
+
+Okay. We have some. Thoughts about this.
+
+Has anyone ever participated in a machine learning challenge, a Kaggle or something like that?
+
+Yeah. And how was the data like what happened there?
+
+What was the challenge? Can you explain what it is? Maybe it was like a pastoral image challenge where you're trying to, like, locate, um, like, uh,
+
+where you're trying to look at spectra data and you're trying to see, like, what elements are contained in the atmospheric lens.
+
+Right. So it was in like a special format. It was like. ask well, what was like you specifically for this astro spectrum?
+
+Right. Right, right. So visually, um, so you had images.
+
+Right. So these were the X's, and the Y's were for some patterns. We know what's in the, uh, what's their word, uh, like atmosphere.
+
+Atmosphere. Right. So sometimes we know these are our training sample.
+
+Now. You were given a data set, right, to participate in this challenge.
+
+And then how was it evaluated? Uh, it was like a I think it was compared to a pi tree data set that they already had.
+
+So they already had, like, a algorithm that determines it.
+
+Uh, so you had to get as close as possible to that algorithm. Okay.
+
+Okay. So the classic way it's done, it's a holdout sample.
+
+They have a bunch of planets for which they don't give you any data, but they have some measurements from them,
+
+And then they apply your prediction algorithm to, um, to those planets.
+
+Okay. So a classic example would be the Netflix challenge where people were trying to predict for a bunch of people,
+
+what is the next movie they would like to watch? Right.
+
+And when you're giving, you're given the viewing history of a million people.
+
+That's what it's given to you. And you try to make predictions.
+
+But if a performance measure was just a training error, everybody would go and say, well, the one nearest neighbour, I win.
+
+Right. So they keep a test sample to the side that they don't share with the participants of a competition.
+
+And in that they will evaluate the performance.
+
+Okay. So that's the free fall sample split.
+
+Okay. So how does the free fall sample split look like. You want to Select tuning parameters.
+
+You want to quantify the test error okay.
+
+So with a simple step you can do one or the other but you can do both.
+
+So what do we want to do. Both. Well when we split the sample twice on one part of the data we estimate the model.
+
+Given the complexity as a training sample. The second part of the model, we choose that to choose for the complexity.
+
+We choose the complexity of a regression function.
+
+That is what we call the validation sample or choosing the complexity is called validating the model.
+
+Okay. So and then the third part is the part we never touch.
+
+We only touch it at the very end once we have committed to the model. And that is the test sample that we use to quantify the uncertainty.
+
+So this is sort of applied way of doing the three steps of statistical inference okay.
+
+We need step two and three because we have already done step one. We have indication since last week.
+
+Okay now. What's a free fold?
+
+How do we do it? Okay, so how do we actually split it? What are the numbers?
+
+So here is something that you find in old textbooks or as you read for example, the element of statistical learning.
+
+Right. That was a textbook that came out, I think, in 2006, or at least I think when I was a student.
+
+That's the version we were using for some, some chapters.
+
+We were reading them for machine learning and that the the recommendation was 50% training sample, 25% validation sample and 25% test sample.
+
+These were the recommendations at the time. That was before the deep learning revolution when the models became really complicated.
+
+Today, if you ask OpenAI and all these places.
+
+Right. So what What are the typical fits.
+
+And we'll see is sort of a paper on this in second, because the models are now enormously large and need enormous amounts of data.
+
+We use most of our data for training. A little bit of it we use for validation and then a tiny fraction of it for testing.
+
+Okay. So we'll see an example later today I'll show you a bunch of snapshots from the paper that started the deep learning revolution.
+
+Okay. Now some people don't like sample splitting. Sampling is very nice.
+
+It's very easy and it's a good default way of doing it.
+
+But maybe it's not the best thing.
+
+Okay, so historically there was this criticism, maybe the validation sample back in the in the times when the recommendation was 50, 25, 25.
+
+Right. You squeeze everything out of the training sample. But that's only half the data.
+
+Okay. Fair enough. Maybe you need 25 data for testing, but do you need 25 for validation?
+
+So choosing the complexity. So people took issue with this.
+
+And so they came up with the following method. They wanted to use the validation sample also in the training process.
+
+But. You also don't want to fall into the trap of choosing just for a more complicated model.
+
+Always. Because um, you're always concentrating on misleading.
+
+So here's how this is done. You split the data into k folds.
+
+Okay, I have a different k here. So we don't confuse it with k from k nearest neighbours.
+
+So k folds blah blah blah. Uh then you loop over the folds for every value of k you leave out the cave fold okay.
+
+For example, k is equal to two. You use the first. The third, the fourth, and so on for training.
+
+But you leave out the second one and you use the second one for validation.
+
+And that idea gives you one. This is called cross-validation cross-validation loss per observation.
+
+You then average that over the observations to get what we call the cross-validation loss.
+
+So here's how this looks in an application. Here we have four fold cross-validation.
+
+The data are split into a big chunk that we use for training and validation, and a small chunk for testing that we never touch until the very end.
+
+So the training data we split into four folds okay.
+
+And in the first case we train the model unfold two, three and four.
+
+And then we compute the test error on Ford one. Right.
+
+That's a sample split. But now the idea is we do it again training the model on Ford one three.
+
+And for keeping fold two as a test error or as a as a whole or sample to get an estimate of a test error okay.
+
+And every data point is once used as a translation fold.
+
+And so we can take the average of all of these numbers. Okay. So here is the um.
+
+The algorithm which is uh sorry. You can find it like this in chapter five of Deep Learning.
+
+I should have a reference actually. Here. Sorry. So that's the algorithm from chapter five in deep learning.
+
+So. Let us do Kenya's neighbours regression.
+
+Here are a bunch of data points I want you to compute the five fold cross-validation error.
+
+Okay. We'll have five groups this time. Your group one.
+
+Everybody here is group two. That's group three. Group four and group five.
+
+Okay. Group K we'll use the cave data point as the validation fold.
+
+Okay. So I want you each to produce an estimate of the training error of a test error using cross-validation.
+
+If you have any questions, raise your hand. Okay. 12345.
+
+I'm a squared loss. Yes.
+
+I'm going to. Do.
+
+This for. Everyone.
+
+Yeah. No. Worries.
+
+So everything's good. It's a way of life. It's really not a specific task.
+
+That's why we can be. Open for hours without losing.
+
+All right. Group one.
+
+What do we have? Let's do with some of the crowd of group one.
+
+Okay. What's your cross-validation error? Estimate using the first observation as a hold of sample one, two, three.
+
+Exactly. Could you explain? That for two?
+
+Pretty well. For one. Zero is the first two.
+
+Exactly. So that's the key. Mind exercise. We imagine this is our training sample.
+
+Data point one is not even there. Now to make a prediction, we have to look for the closest data point to the left.
+
+Our data point. The closest data point to the left. Our data point is data point.
+
+This data one data point that has a y value of zero, sorry y value of one.
+
+But our data point here is a y value. Sorry. So this is a y value of zero.
+
+But this has a y value of one. Sorry. So the difference is one squared loss one squared is one.
+
+So exactly. Now let's do group two.
+
+What is your cross-validation sample estimate for the second iteration.
+
+123. Yes. Okay.
+
+Excellent. Let's do it quickly. So which one is the closest data point to the left out point.
+
+The first one. Right. Okay. Group three.
+
+What is your cross-validation error estimate? One. Two.
+
+Three. Sorry.
+
+Nine. Nine. How do you get that? Uh, five.
+
+Minus two. How do you get five? So you leave this point.
+
+Data point R right. And now you try to find the closest data point to this data point.
+
+Which one is that? So here the distance is free.
+
+Here the distance is two. It's actually we would use two.
+
+Sorry. Okay. Now the prediction would be zero.
+
+But our y value is two. So the difference is true.
+
+We square that because it's squared loss we get four. Okay. All right.
+
+Now group four what is your error estimate.
+
+1239. How do you get that. Three squared.
+
+Nine. And finally group 516. Right.
+
+You leave this one out. That's your best prediction. Difference is four.
+
+Four squared is 16. Okay. Now we take the average of a five numbers that you've all computed.
+
+That is our cross-validation our five fold cross-validation error for one nearest neighbour.
+
+You can do the same thing for free, nearest neighbour and so on and so forth. Any questions?
+
+Okay, now I know. So here's the bias variance trade off.
+
+The bias variance trade off is for nonparametric regression. What is nonparametric regression.
+
+We're trying to predict a continuous label.
+
+And we have a view that maybe we have some predictors x okay some features.
+
+And then there's an additive noise okay. Additive noise here is the you somehow my pointer doesn't work right.
+
+Okay I'm here. This is where you. Now imagine that the conditional expectation of the error given the x's is zero,
+
+and that the conditional expectation of the errors squared given x is sigma squared.
+
+Now imagine we have some estimate f hat. That's our prediction function.
+
+We're interested in the performance of f hat on an unseen data point x y star user.
+
+Okay that's the data point that we have not used.
+
+Then it turns out the mean squared error can be split into three parts, which we call bias, variance and irreducible error.
+
+Mean squared error. That's the thing we care about. It is the bias okay.
+
+That's the difference between the conditional expectation of f hat and the true f as a bias.
+
+The second part here is what we call the variance okay. Variance is usually the expectation of number minus expectation squared.
+
+That's exactly what we have here. Yeah. That's the variance.
+
+And then we have the irreducible error. Irreducible error means it doesn't matter I don't care what prediction function you use,
+
+how smart you are, what data set you draw, how big the computation power is.
+
+You will never improve the mean squared error over sigma squared.
+
+It's a fundamental fact of life. As soon as there is noise in the data.
+
+Your predictions will not always match the labels, right?
+
+And that is a good thing. It should not always match the labels, right.
+
+Just like we saw with the microwave gang, maybe we don't want to fit everything in the data.
+
+Some features of the data are just noise. What we want to fit is the real structure of the data.
+
+This is the structure. This is the systematic part f of x.
+
+And this is the noise. You as just noise. We want to learn about the structure so it can be so.
+
+For example if x is how much you study for machine learning and y is your outcome your grade.
+
+It can be that there's a person who studies less but gets a better grade.
+
+That's possible. And that would be most likely noise.
+
+So maybe that person is um has a particular ability, but whatever.
+
+Or maybe we're just lucky. And the person studied more didn't sleep well the night before the exam or whatever.
+
+Okay, so there would be noise, but on average, I can tell you the people who study more will get a better grade.
+
+All right. And you can plot the bias variance error bias variance decomposition.
+
+And it looks just like the figure we had before.
+
+Okay. Where the mean squared error is the sum of bias, which goes down as complexity increases and variance which goes up and up and up.
+
+And the optimal complexity is actually something that trades off of that minimises the sum of its true plastic irreducible error.
+
+But regardless of error is a constant. So it doesn't matter. Okay. So this is the optimal complexity.
+
+Any questions about this. In the appendix I'll compute for you what is the bias and what is the variance of OLS.
+
+If I was interested here's another example of a bias variance trade off.
+
+High bias low variance. Meaning you always you're kind of far away from the centre.
+
+But low variance means that you're like, this is kind of like a dartboard. You throw your darts and the darts there, one on top of each other.
+
+You know, all you have to do is essentially to keep flowing exactly the way you flow.
+
+Bend your knees a little bit to get lower and turn a little bit to the right.
+
+And then you keep flowing exactly the right way. That is what we would call high bias.
+
+Low variance. This is high bias. High variance. Okay.
+
+You're far away an average. And there's a little spread. That's high bias high variance low bias low variance.
+
+That would be the the top players right.
+
+They flow exactly where it should be flown. And they have a very little spread vertical spread in there.
+
+That's low bias low variance. That's the best case scenario.
+
+And then this would be sort of an amateur player who flows correctly on average but has a bit of a spread in there.
+
+Okay. So that's a bias variance trade off in a that's kind of.
+
+Example. Okay. Good.
+
+Now I want to talk about a couple of connections. The first one is to econometrics.
+
+That's what I already talked through. Okay, so in econometrics you never hear about training error versus test error.
+
+Why is that? Actually there's one exception.
+
+But I don't think you studied much. So I'm going to skip that. So why do you not.
+
+Look at the difference. Well it's because you don't have to determine the complexity of a regression line.
+
+It just doesn't happen. You take the XS as given and assume you have a large number observations, which is much larger than the number of, um, XS.
+
+Okay. Here in this book, you can read about what happens with OLS when the number of XS increases.
+
+Okay, so here you have a limited complexity and their generalisation gap is very small.
+
+We on the very left of the figure for econometrics okay.
+
+So we look at regression again in week five. But for now I'm going to talk about finance.
+
+Since most of you care about anywhere in finance, there are a bunch of applications for machine learning.
+
+One of them is stock price prediction. Okay classic problem if you know the stock will rise, you buy it.
+
+If you know the stock will fall, you sell it or you buy it option whatever.
+
+Now. It's very easy for the closing price on a given day to predict price movements during the day, right?
+
+So if I tell you at 6 p.m. okay, so the starting price is $100 or £100 and the closing price is 105,
+
+then you can probably guess that between now and 2 p.m. there will probably be a rise.
+
+Okay, that would be very useful information. But the problem is when you have to make the choice.
+
+Do I buy or not the stock? You don't have a closing price yet.
+
+You don't have a time machine that tells you what's the closing price at 6 p.m.. And now you can make a choice at 9 a.m..
+
+Based on what happens many hours later. Okay, so that would be an error that you could catch because if you're trying to.
+
+So it can be that your dataset looks like this, that you see closing price, opening price and so on.
+
+And you can use the closing price to predict something that happens in the day. But we need to deploy that model.
+
+You figure out, oh, actually I don't know what X to put in my prediction function because I don't have a closing price.
+
+And in fact, that was the entire problem. Why? What is the big problem?
+
+So maybe you'll notice that it's a stupid idea, but there's several things that come very close to it and that are a bit more subtle.
+
+One of them is very common is to use macroeconomic variables for prediction.
+
+Okay. These are classical predictors inflation um unemployment statistics.
+
+Output and so on. So these are macroeconomic variables.
+
+They're usually published by a certain federal bureau.
+
+Okay. So for example Bureau of Labour Statistics publishes unemployment statistics every month.
+
+But so they would tell you at the end of September what's our guess for the unemployment increase or decrease in September.
+
+But in the following months they get better and better data and revise their estimate.
+
+If you download the data, there's one number that will tell you this is unemployment in September.
+
+But that data actually depended on data that was collected much, much later, over month later.
+
+Okay, so that's a typical case where you use that data to predict stock prices in October.
+
+But actually you've already used data from October okay.
+
+And when you deploy that prediction algorithm, you have to use the initial guesses as a possible revise guesses.
+
+And you cannot. It will not work as well as you think.
+
+So this is called um. Data leakage or lookahead bias.
+
+So you're overconfident in your stock price prediction because in your predictors you've already used future variables.
+
+Okay. There's another example of this which we call survivorship bias.
+
+Imagine the worst army in the world.
+
+Okay, so really horrible commanders. They are engaged in. Terrible wars.
+
+Okay, I don't I'm not going to say which one is the worst. I don't even know. But now that is the worst army.
+
+They have high death rates and all. Now imagine you have a survey among the soldiers and you ask them, are you alive?
+
+Yeah. There's a 100% response rate. Yes. I'm alive.
+
+But this is not a good prediction for how many of us will be alive after the next whatever encounter, right.
+
+Because of what we call survivorship bias. You only get to ask the soldiers who are still alive.
+
+And this happens in stock price prediction. Two certain companies will fail today.
+
+You cannot buy Lehman Brothers stock or you cannot get an incumbent on Lehman Brothers because they failed.
+
+You cannot get by Wirecard because they've failed. There's a bunch of companies who are no longer there.
+
+And a very common problem is you predict prices for stocks that are still there.
+
+Right. But that is essentially survivorship bias. Your guess is that these prices will rise.
+
+And that will look good in your data because you select it on the prices that have risen.
+
+Okay. To be a member of SB 500 you need to have a certain amount of valuation.
+
+If I start a tiny corporation and I sell these stocks that I get from the library downstairs,
+
+pens that I get from LeBron stairs, I won't have a lot of revenue. And so I'm not gonna be a publicly traded company.
+
+To be a publicly traded company, you have to have frequent variance on you learn all about it in finance I'm sure.
+
+Okay. So here's an example of this from I think two years ago, when was it 2025 or last year.
+
+So. That was why Donald Trump fired the head of the Bureau of Labour Statistics because they revised
+
+the unemployment statistics for I think they revised them for May or June or something.
+
+And of course, they were revised down. And so it's just an example of how the data is revised.
+
+And you have to guard against using data that is revised. Okay.
+
+Here's an example that's famous in finance. So I'm going to ask you what is it. I removed the label for the blue line.
+
+Where the finance note. Is it exactly.
+
+Almost. So I'm sure everything in r l o l TCM Long Term Capital Management.
+
+LTCM is an abbreviation. Okay, so this is an excellent. Well done. Um, so this is if you had invested in 1994, $1,000 into a, um,
+
+investment company called Long Term Capital Management, which, um, was on the advisory board.
+
+They had, uh, um, the people from the Black-Scholes formula.
+
+Okay. So I think either Black or Scholes and then the other guy who got a Nobel Prize,
+
+so they had developed a option trading model that you have seen already or will see.
+
+Have you seen already exposed? Yes. So some people have seen it, but I don't think in classes because there's too few people who are not.
+
+Um, and it turns out if you use this model.
+
+In for trading in that data. It worked out well.
+
+So we figured all right, let's let's actually do these trades. Because if the data looks good okay.
+
+And in fact it worked out quite well. You could quadruple your money within three years.
+
+Gave us a pretty high increase. And then what happened here?
+
+What was the event in that time? Exactly.
+
+Um, that was the Asian financial crisis.
+
+Okay, so maybe it's too old. We have too many financial crises in the middle. We're told about new financial crises, um, of the late 90s.
+
+And, uh, they got margin calls, they were leaking money and so on and so forth,
+
+where the worry at the time was that there was a collapse of the entire financial system.
+
+So the United States something, something took over that fund and so on.
+
+Okay. And in finance, you have all these issues that we have discussed so far, but you have the additional issue.
+
+Yeah. That um, as you deploy your model.
+
+So it is sometimes a lot as you imagine, you have a really good prediction algorithm.
+
+It's not obvious how you should use it. And should you just imagine you can predict that the prices will rise.
+
+And that's a very high accuracy prediction, right? You can do that. But that will eventually drive prices up.
+
+So you will influence prices. And if other people know that you know how to predict prices, then they will look at what you're doing.
+
+Okay. You'll hear about the I'm sure. Have you guys heard the story of, uh, Battle of Waterloo and so on with Rothschild?
+
+So I'm sure I'm not going to spoil it. So it's a famous story, and I'm close on time.
+
+Okay. So here's, um, About ChatGPT. Okay, so there's a convention in Springfield on how to be successful.
+
+Okay. How do you get rich? Here's a successful man who played the lottery, had a select number from 1 to 49 and selected one, two, three, four, five.
+
+Okay. And everybody copies the numbers. That's an example of overfitting.
+
+Okay. Playing a lottery on average, is a horrible strategy. And playing the same number as everybody else.
+
+Also a bad strategy because in the unlikely event that you win, then you have to share your gains.
+
+But okay, whatever. So these are people who are overfitting the training data.
+
+So here's a breakthrough paper machine learning image classification.
+
+It's called the AlexNet because the leading researcher really was Alex here.
+
+Um, Geoff Hinton is the one who later won the Nobel Prize. So we're not too bad either.
+
+So here's the training data set for the data set. Okay. So that's from the paper method description.
+
+It's a data set of 50 million high resolution images belonging to 22,000 categories.
+
+Okay. They were collected from a web and labelled by human labellers using Amazon Mechanical Amazon
+
+Mechanical Turk as like a website where you can sign up and you have to answer questions and so on,
+
+and you get paid for it starting in 2010 as part of blah, blah, blah, blah, blah, blah.
+
+So there was a competition that was a very important dataset for machine learning.
+
+Historically, it was unprecedentedly large.
+
+Okay, um, 15 million pictures and 22,000 categories.
+
+That's a large dataset. And so here we use a rough subset with a thousand images in each category.
+
+So in all they were for this challenge 1.2 million training images.
+
+Five 50,000 validation images and 150,000 testing images.
+
+Okay, so that's what they used. Image I'm sorry.
+
+There's another. One.
+
+So all I want to say here is, um, here we see top one and top five error rates.
+
+Okay. So, uh, the neural network, 60 million parameters, 650,000 neurones.
+
+That's about the complexity of a model. That was a model that was much more complex than was existing previously.
+
+That's why we call this. The paper described the deep learning revolution. Okay.
+
+And there are certain layers we learned about some of them later this this term and about the others next year.
+
+If you choose advanced machine learning um non saturation neurones.
+
+Okay. We learn about that efficient GPU implementation. We learn about that. Um, and here is a regularisation method.
+
+That's a validation method essentially that we learn about also.
+
+Um, and so on and so forth. Okay. And then there's a test error and so on.
+
+So what I want to say here is that already you can read this paper, which is one of the most important papers on machine learning.
+
+And, you know, most of the words that appear in there. Okay. Sorry. Okay.
+
+And then here is another example that is trading on multiple GPUs.
+
+Okay. Some of you guys have Nvidia stickers on their computers. What's Nvidia.
+
+Can someone explain. Yeah. You have a sticker on your computer.
+
+Um, they're like a chip for what kind of chips? GPU GPUs.
+
+Okay. So when I was a teenager and I like to play video games, you needed these GPUs, graphical processing units.
+
+Okay. Video games are 3D animations, but your screen is 2D.
+
+So essentially what you have to do is to do a sort of projection to project the two dimensional,
+
+three dimensional world in a two dimensional space, so that that company was a low value stock because it was only interesting to gamers.
+
+Okay. And then at some point, it was discovered that GPUs, which were essentially optimised for matrix multiplication.
+
+Could be used efficiently for training neural networks.
+
+And we learned about this in this class or a bit better in advanced machine learning to be honest.
+
+Okay. So but now let's go back.
+
+We do full circle. We're going back to K nearest neighbours. And we learn something that's very surprising.
+
+Imagine you said k to infinity. So imagine you have a bigger and better data set.
+
+And you send k to infinity. But so slowly that k divided by m goes to zero.
+
+So you have an increasing data set And you choose k.
+
+Like root n for example. And then root n divided by zero. And then turns out that k nearest neighbours converges to the base classifier.
+
+The base classifier is the best predictor or the base best classifier.
+
+That's what we learned last week. So we can we can actually can use neighbours in some way solves the classification problem.
+
+Now that's only true asymptotically okay.
+
+As n grows and so on. And it's not clear there's a lot of choices of k.
+
+So but k divided by n goes to zero. But in real life you don't have a sequence of data sets.
+
+You have a single data set. You don't have you know, first data set with 1010 thousand then 100,000.
+
+Apologies. In real life, you have one data set. Okay, so maybe you want to do something simpler.
+
+Maybe you want to do one nearest neighbours because that's what always works.
+
+Then here's a result due to code and hard,
+
+which tells you that actually the prediction of A01 loss of one nearest neighbour is at most two times as large as the best prediction loss.
+
+So all you can ever help to do if you're into classification is to improve one nearest neighbour over a factor of 250%.
+
+There's not. Not so much right? Imagine the best car in the world.
+
+Amazing car. And now you have a car that's half as good. But it's already much better than no car.
+
+Okay, so maybe one of your neighbours came.
+
+Your neighbour is actually an amazing machine learning algorithm. What can possibly go wrong with it?
+
+Okay, so we've seen examples when it performs poorly. And again this is an asymptotic result in finite data sets.
+
+K nearest neighbour does have issues. And what is that issue. It's the curse of dimensionality.
+
+K nearest neighbours. But it works well. Depends on the proximity of neighbours.
+
+So for example you're trying to complete a prompt and.
+
+It turns out that um, the prompt that you write okay, it's very unlikely to be written exactly like that by somebody else.
+
+So there's nothing in the test set that is very close. So.
+
+The closest thing in the data that will tell you what the next word, the letter, or whatever token should be, is maybe quite far away.
+
+So that's called the curse of dimensionality. And you don't see that in a theory because it's asymptotic and it keeps p fixed.
+
+But here's an illustration. Okay.
+
+That is the number of close neighbours where close is defined by the maximum distance.
+
+Okay. You want that every x between your training and your test sample are within 0.3 from one another.
+
+And this is on the problem set. So you generate this plot yourself.
+
+And it turns out if you are in one dimension, the number of close neighbours for a fixed sample size is quite large.
+
+Okay, this is a logarithmic scale, but as you increase the dimension, the number of neighbours drops and drops and drops and drops and drops.
+
+Here's 1000. Here we have lucky again, but it's very unlikely okay, that you get a neighbour.
+
+So here's a similar example from the deep learning book.
+
+If you want the same kind of size in a univariate, um, if you only have one x, you're good enough with ten boxes, okay.
+
+Each of which has length 0.1. If you are on a grid, you need ten times ten.
+
+That's much more. And that's 100. If you if you're in a three dimensional space, suddenly there are a thousand boxes for the same kind of precision.
+
+Okay, so. This is sort of the example of y nearest neighbours does not work in higher dimensions.
+
+And the truth of matter is machine learning is most concerned with high dimensional data.
+
+So text data, image data is very high dimensional. And we want methods that use high dimensional data.
+

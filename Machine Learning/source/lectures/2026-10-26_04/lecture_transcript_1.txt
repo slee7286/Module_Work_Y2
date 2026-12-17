@@ -1,0 +1,1583 @@
+[Auto-generated transcript. Edits may have been applied for clarity.]
+How are you? Can you hear? Me?
+
+All right. Good morning to week four of machine learning.
+
+You now understand you have a big picture overview of machine learning.
+
+Three paradigms, and you have a more in-depth overview of some of the principles of supervised learning.
+
+And now we'll talk about optimisation,
+
+which is the basis for the more advanced machine learning algorithms that we'll see in the second half of the class.
+
+So so far you've seen nearest neighbours k nearest neighbours.
+
+It was nice because it allowed us to study certain properties of machine learning algorithms,
+
+such as the tendency to overfit, how to trade off bias and variance, and so on.
+
+But it was also treacherously simple in the sense that actually doing k nearest neighbours,
+
+the only thing you had to do was to compute distances and sort them.
+
+Okay, so I think problem 2 or 3 walks you through it.
+
+Maybe it was a tour around him. Um, and you can do sort of.
+
+The estimation is really just by sorting. Right? So when you try to predict a new Y, you sort the X's.
+
+Whichever K closes, you take either the vote of the majority of the vote or the average.
+
+So all more advanced machine learning algorithms require some sort of optimisation.
+
+And you've already seen an example of this in econometrics when you try to derive what is the OS or when you derived what the old OLS estimator is.
+
+You minimised this objective here. Okay. You derive a first order condition and then you solve the first order condition for beta hat.
+
+Now OLS is nice because it allows you to do this by hand.
+
+You could derive a formula by hand because you cannot take the derivative of a
+
+quadratic formula set to zero and solve a linear system of About equations.
+
+System of linear equations. Now, unfortunately, many machine learning algorithms cannot be solved by hand.
+
+We do not have an expression of something like beta hat is equal to this.
+
+For neural networks, we don't have it. For lasso, for example, it is just the estimator is some kind of solution to an optimisation algorithm.
+
+And today you will see the most important basic optimisation algorithms for machine learning.
+
+Okay. So the first thing we'll talk about is how does an optimisation problem look like.
+
+To essentially bring them into one form. And then we'll derive a solution for this form.
+
+Okay. So here's the form of the what we call the canonical optimisation problem.
+
+We are going to minimise the function okay. We minimise the a function subject to some constraints,
+
+and the constraints are written in such a way that they are satisfied whenever they are less than or equal to zero.
+
+Um, whenever. Sometimes we are asked to maximise an objective function.
+
+Um, in econometrics, for example, you'll see maximum likelihood estimation, and that will play an important role for us too.
+
+But in case we have to maximise an objective we minimise minus the objective.
+
+Okay. That's the same thing. So x is in D we call DV dimension of a problem.
+
+N is the number of constraints that we have. And s0 we call this the objective function.
+
+The other ones are called the constraint functions. Okay.
+
+Now 1X1 choice variable is called feasible whenever it satisfies all the constraints at once.
+
+And we call this set bold if that's a feasible set.
+
+That's a set of all XS such with all constraints all at the same time.
+
+And sometimes we write the optimisation problem like it. Like this. We minimise the objective and we ask what x must be in the feasible set.
+
+So here's an example of an optimisation problem. So imagine we're trying to minimise this function here as well a parabola okay.
+
+The unconstrained solution is for. But we are restricted for f to be between 1 and 2.
+
+X has to be between 1 and 2. Okay. So we're not allowed to choose all the numbers on the x axis.
+
+We only allow to choose the ones between 1 and 2.
+
+And how do we express this? How do we find the appropriate F1 and F2 functions?
+
+Well, if one minus x is less than or equal to zero, then what is less than or equal to x.
+
+So that allows us to write the left boundary with one inequality constraint.
+
+On the other hand, if we put the constraint x minus two is less than or equal to zero, then x is less than or equal to two.
+
+So that allows us to put the right constraint where we're not allowed to go further right than two.
+
+Okay. So that would be a way to um, write down the constraint functions.
+
+And today is going to be a very hands on lecture. You do a lot of problem solving yourself.
+
+So I'll ask you to consider a very common optimisation problem that you all have looked at in micro over and over again.
+
+I'm sure it is a utility maximisation problem.
+
+A consumer is choosing two goods, x1 and X2 has a certain utility function, the utility function has prices and you have a budget constraint.
+
+Okay. The budget constraint is that your expenditure, which is P1 times x1 plus p2 times x2, is not allowed to be more than your budget b.
+
+So first I'd like you to to write down the maximisation problem in the way you've written it in micro.
+
+Okay. Maximise utility subject to budget constraint. And then in the second step we'll go and bring it into the canonical optimisation form.
+
+If you have any questions please raise your hand. Okay.
+
+How's it looking? Everybody is looking a bit. Maybe just tired and so on.
+
+Or. Or is it too easy? So that's what I had in mind for the utility maximisation problem.
+
+Okay. You maximise the utility function subject to this constraint.
+
+That would be the classical way in which I would expect that you've seen it in microeconomics.
+
+Okay. Now there are a couple of problems with this. When we try to bring it into the canonical optimisation framework.
+
+What are these problems and what do we have to do.
+
+What do we have to change? Yeah I'm trying to make the constraint.
+
+Uh, exactly. We have to make the constraints to be less than or equal to zero. Okay.
+
+We have to rewrite them so that whatever it is, it is less than or equal to zero. So how would you rewrite the first constraint?
+
+You have to answer what you can. We want to make it equal to the inside.
+
+Um. So it's supposed to be less than or equal to zero.
+
+Right. And so the way we do it would be to say you take me to the other side.
+
+Okay. Then our f1 is p1 x1 x2 minus b.
+
+That will be our first constraint function.
+
+Whenever this constraint function is less than or equal to zero, then we know that the budget constraint holds.
+
+How would you rewrite the second constraint to be in canonical format?
+
+What would be F2? We want F2 to be less than or equal to zero.
+
+What should f2 of x be? Yes, exactly.
+
+Minus x1, right? If x1 is positive, then minus x1 is when minus x1 is less than or equal to zero.
+
+And so that's the way to do it now. And we do this similarly with x2 positive x2 larger value equal to zero.
+
+We say minus x2 less than or equal to zero. So we also have f3. And now finally what do we do about the maximisation here.
+
+We want to minimise. So how do we write the maximisation problem as a minimisation problem.
+
+As I said earlier we put a minus in front of the objective okay.
+
+Whenever we put a minus value objective um. You can have a maximiser function or minimise minus a function.
+
+It's the same thing right. So here you see the constraints and the objective.
+
+Okay.
+
+So that's the first skill to be able to write down a clinical objective from some kind of economic or whatever else machine learning type of context.
+
+Okay. I know.
+
+So let's look at solutions to optimisation problems.
+
+So the first thing we're interested in is the optimal value.
+
+What's the best value we can achieve. Okay. What's in the consumer utility maximisation problem.
+
+It would be what is the maximum utility you can obtain.
+
+And it is this the infimum over the objective for all whenever X is allowed to be in the feasible set.
+
+In other words, the smallest or the largest lower bound to all the objective values that can be reached.
+
+Okay. And we say that particular x is optimal if that satisfy two conditions.
+
+First it has to be in the feasible set. And secondly the objective evaluated at that x has to be equal to f star.
+
+Then we call an x optimal. Okay.
+
+Now capital X is the set of all minimises okay.
+
+When we run a small x is some element of capital X star.
+
+So we care about global minima.
+
+That's what we ideally we find a global solution, but sometimes we cannot.
+
+Sometimes it's too hard a problem to ask for. Neural networks are famous examples where we can actually not expect global minima,
+
+and we have to content ourselves with sampling what's called a local minimum. What's the local minimum?
+
+A local minimum. Is.
+
+So let me say in words first. There's a small neighbourhood of that point where that.
+
+Particular point. So the small neighbourhood around external where x tilde is the best point.
+
+Okay. So if there exists an epsilon of n zero such that x tilde is optimal for the problem okay.
+
+That would be the normal problem. We minimise the objective subject to that be accessible with feasible set,
+
+but with an additional constraint The additional constraint is that the distance between x and x tilde,
+
+for example, in Euclidean distance, has to be less than some epsilon.
+
+So we have to be close. So let me show you.
+
+So in this case this is called a local optimum at local minimum.
+
+Okay. So it turns out any global minimum is a local minimum but not the other way round.
+
+Okay. And here's sort of the figure. That's the key figure that you have to keep in mind.
+
+So this is a function which has here a local minimum.
+
+So. If I look at x's between let's say here and here.
+
+Okay. That would be an epsilon I could choose. If I only allow axis in this interval.
+
+Then indeed This value of x. Here is a local minimiser or it's a global minimiser to the problem where x is to be constrained in this interval.
+
+That's what we call a local minimum. The global minimum has a lower objective value.
+
+That's how you recognise that as a global minimum. And nowhere is there any x value which has a lower objective value than the global minimum.
+
+So we have global minimiser and global minimum.
+
+Then we have a local Minimiser and a local minimum. Any questions about this.
+
+Okay good. And now we know the basics of what optimisation is and what we're trying to achieve.
+
+We're trying to find F star and we're trying to find X star. So how do we do it.
+
+We first look at the case. We actually we have no constraints okay.
+
+We have no F1, F2, F3 and so on. Where we had before and there essentially we'll be distinguishing three different methods or classes of methods.
+
+And then in general optimisation problems are classified by the the largest derivative you ever have to take.
+
+What is the largest derivative. Okay. So. The most derivatives you ever have to take.
+
+So for example a zero order method that is a method for which no derivatives are needed.
+
+So sometimes people write that derivative is f1 with sort of brackets around the one sometimes.
+
+And f0 is. We need to write when you take the derivative of zero times.
+
+So what happens if you take the derivative zero times it just the original function okay.
+
+So zero order methods are just allowed to work with function evaluations.
+
+So what you're allowed to do is give it an x, evaluate f0 of x.
+
+But you will not compute any derivatives often because it's too hard or there cannot be derivatives cannot be computed or whatever.
+
+And the most common method here is grid search. First order methods require first derivatives.
+
+So. What you have used, for example to derive a beta in OLS, you look at look at the first derivative.
+
+So they're also allowed to use function evaluations. So you also allow to evaluate the function.
+
+But you're not allowed to use the second derivative. Okay. So here a bunch of classics are gradient descent.
+
+And then a couple of more specific machine learning algorithms which you can read about in your own time in the deep learning book.
+
+If you are so inclined.
+
+Um, and then second order methods allow you to use the zeroth derivatives of a function, the first derivative and the second derivative.
+
+Okay. So a classical example that you probably have seen in high school already is Newton-Raphson.
+
+So this allows you to sort of categorise different optimisation algorithms.
+
+And there's a general trade-off here to be made. That is higher order solutions need much fewer steps for the same accuracy.
+
+But sometimes you cannot differentiate certain functions.
+
+So we'll see an example of this next lecture. Or at least not a way that you're used to it.
+
+And then more importantly, the cost of evaluating derivatives Grows in the dimension.
+
+So how do you see that? Just a function evaluation.
+
+There's one map from r d to r f0 from r d to r.
+
+When you look at the gradient. Actually what's a gradient.
+
+I want to say what gradients already know what the gradient is. Yes exactly exactly.
+
+But if you have to write it down right. It's the vector of partial derivatives. Right.
+
+So it's delta f delta x one in the first component. Delta f delta x two in the second component delta f delta x three in the third component.
+
+And so on. Right. So the gradient and you see delta f delta x one.
+
+So the partial derivative is vector x one. Then you have a pattern of with respect to x two.
+
+So there will be as many elements in this vector as there are dimensions to x Okay.
+
+So that's what gradient the Hessian.
+
+Is the matrix of second derivatives right.
+
+So the Hessian matrix has essentially d rows and columns.
+
+And in row I column j you find the second derivative of f b to delta x one delta a delta x I delta x j.
+
+That's the Hessian right? Now the Hessian has d squared numbers right.
+
+Because it has d rows and columns. So in principle has d squared numbers in it.
+
+But there is a famous result the lemma of Schwarz.
+
+Schwarz maybe um, which tells us that this matrix is symmetric.
+
+So it doesn't matter in which order you take the Derivatives. Probably is something you've seen with okay.
+
+Now. In machine learning, we often are taking or looking at optimisation problems where D is quite large.
+
+So for example, a neural network with a million parameters is not a big neural network.
+
+But and the the the gradient is 1 million dimensional.
+
+That's a very long vector. But the matrix the Hessian has about 500,000 million parameters.
+
+And that is. Just way too many.
+
+Okay. So that's a lot of parameters to do a single update.
+
+And so the big of a problem, the less are we inclined to use second order methods.
+
+If you are interested in these methods Here you'll find that they use some kind of
+
+approximation of second order methods using only the gradient or something like this.
+
+Why try to get part of a way by using a little bit less computational power than you would need to do completely Hessian,
+
+but that's sort of the trade off here, okay. The higher the derivatives you use, the better and the faster you converge to the minimiser.
+
+But on the other hand, it's harder to do the steps. Okay.
+
+So how does grid search work. So grid search is really, you know, your niece and nephew could come up with this.
+
+You have your feasible set and now you do something.
+
+So you just try a bunch of X's. Which bunch?
+
+You can put a grid, for example, or you choose a bunch of random numbers in there,
+
+and then introduce the one which minimises the objective among the X's that we have tried.
+
+Now it's very simple to think about this. Essentially, the finer the grid is, the closer your x star will be to the optimum.
+
+Okay, so in the appendix there's a little bit of a tiny derivation of how that works for a certain class of functions which are not too wiggly.
+
+In grid search works quite well in low dimensions when you don't have too many parameters to optimise over.
+
+Looking at a grid is not too bad actually, so it's often done for problems for which we are not able to easily write down a gradient.
+
+Okay, so typically one dimension, two dimensions 3 or 4.
+
+That's about the maximum we can do. Why?
+
+Because of a curse of dimensionality. The higher the grid, the higher the dimension of a grid.
+
+At a fixed speed, the number of grid points is exponential in the dimension.
+
+We've seen a figure of this last week from the Deep learning book,
+
+where in one dimension you needed ten blocks to get a distance of at most 0.1 in 2 dimensions, in 103 dimensions in a thousand.
+
+Okay. Ten times ten times ten. Now lower dimensions, that's fine.
+
+But in machine learning, oftentimes we have too many parameters for that to work reasonably well.
+
+There are some exceptions that we don't cover here. So trees and so on.
+
+They were kind of like this. But that's a different problem.
+
+Okay. There are more sophisticated methods simulated annealing and so on.
+
+So certain things that are coming from optimisation, operations, research, literature,
+
+you learn I guess some about these um, next year when you take operations research.
+
+But really I would say by far I would say 99% of zero order methods that are used in real life are the grid search.
+
+So here's an example of how it looks like okay, here you have the objective.
+
+Because we don't have constraints we just call that f. And so it's the same function we had before okay.
+
+We have a local minimiser here. We have a global minimiser here.
+
+And now what you do is to come up with some numbers. I don't know how you come up with them.
+
+That's a different thing. There are things called adaptive grid search and so on. That's a different thing.
+
+We don't have the time to talk about it.
+
+Um, but let's say you make some some guess of, um, wherever Richard Lyon, how far the grid points should be a part.
+
+Okay. And here we choose several grid points. And then what we do is to evaluate the function at V7 grid points.
+
+Okay. This would be a value here. That would be the value there, this one this one and so on okay.
+
+And then you choose the one which has the lowest value. So here's the objective function.
+
+We'll use the grid minus two minus one zero one and two.
+
+And your job will be to evaluate F0 on these grid points.
+
+We'll split it up again. Group one here we'll do minus two.
+
+You will do minus one. So everybody in the middle over on the left you do zero.
+
+Uh you will do one and you guys will do two.
+
+Can you just plug in X into that objective and see what you get? Um.
+
+Oh yeah. All right.
+
+Group one. What do we have? Okay, so I'm asking you to plug in these values for of x into the objective.
+
+Okay. That's what I'm asking you to do. This session.
+
+Okay, so group one.
+
+Group two. How about you? Did you manage to do it? Yeah. What's the value that you got?
+
+Minus six. Okay. Excellent. Group three. What's the number?
+
+024. Minus two.
+
+And group five. Minus six. All right. Excellent.
+
+So these are the five numbers. Okay. You plug the x value into the objective function, you get some result.
+
+Now we're trying to get here the minimum objective.
+
+And here actually it happens to be that um minus two.
+
+As the lowest objective. So we stick with minus two. Okay.
+
+Okay. Now you know. So that's how grid search works. So it's very simple. It's really no function.
+
+And you know the grid values you evaluate when you choose the one which has the lowest value.
+
+Okay. Now let's make it more interesting.
+
+Let's use first derivatives. So the key insight is this which sometimes they're worth.
+
+So at any local optimum x tilde it turns out that the derivative of the gradient is equal to zero.
+
+So you've all seen this in high school already right. When the derivative is positive you should go to the right and you should go to the left.
+
+Actually if we minimise if the derivative is negative. You should go to the right to minimise the function.
+
+So the only way in which you cannot improve is if in both ways, um, you gain, which can only be possible if a derivative is zero.
+
+And so what we are thinking about here is essentially a linearisation of the function.
+
+Okay. So we have x0 and we can approximate it with its value at a particular point
+
+x0 plus its gradient at that point times the difference between x and x zero.
+
+And then we have some rest for the rest term. You know just ignore it for now.
+
+It is small in a way that can be formalised. You see, in these kind of Taylor expansions we've added.
+
+Okay, so here's how it looks like in real life. Here's a function as a logarithm.
+
+And here is the tangent of a logarithm at that point.
+
+Right at point x is equal to one. At that point, f zero is equal to zero.
+
+And here you just get the gradient. The gradient is one over x evaluated at.
+
+At one you get one. So essentially you have x minus one.
+
+That's that's the linear linear approximation of the log at x is equal to one.
+
+So classic log linear approximation. And now the idea is maybe it's difficult to figure out how to minimise the blue line.
+
+Okay. We're trying to take a small step from a particular point to minimise a function.
+
+But what we are pretty good at figuring out is what is the way of descent or the linear function.
+
+Right. If it's upward sloping we go to the left. If it's downward sloping we go to the right.
+
+And it turns out we can also do this in higher dimensions. In higher dimensions.
+
+Let's say you are at x0 and you want to move a little bit in the direction which reduces the objective.
+
+Okay. If you want to reduce the objective you just do x0 minus the gradient rescaled in a particular way.
+
+So in other words. So you may have heard the phrase that the gradient is the direction of steepest ascent of a function.
+
+So you can prove this with a Cauchy-Schwarz inequality which you've seen with Harvard.
+
+But if you don't want to prove it, just I'll just take my word for it. The gradient is the direction of steepest descent.
+
+There's no direction in which you can move faster than the y direction of a gradient.
+
+And since we want to minimise our objective, we want the steepest descent which happens to be minus the gradient.
+
+Okay, so we take our old value. That's the starting point. We want to move in the direction of the, um, minimising function.
+
+We do that by moving in the direction of minus the gradient.
+
+And this is just some number that we'll talk about a lot in the next few slides.
+
+Okay. So the idea is to walk in the direction of steepest descent.
+
+Now what should you know. What sort of a most important thing to know about this thing here in front.
+
+The thing in front is called the step size or the learning rate.
+
+Okay. Step size and optimisation. So next year it will be called step size.
+
+In machine learning it will usually be called learning rate. And then again we have a trade off from a.
+
+We don't want it to be too large so that the local approximation.
+
+Right. So a local approximation of a here that was pretty good close to that point.
+
+The red line and the blue line were very similar close to x0, but the further we moved away,
+
+the worst we approximation might be function might go up here again or down or whatever.
+
+Do some other things which would not be captured by this locally linear approximation.
+
+But the local approximation is pretty decent just around that point.
+
+So we want to make sure that the step size is not too large, so that the linear approximation doesn't lead us astray.
+
+On the other hand, we want the step size to not to be too small. If the step size is too small.
+
+We barely update our parameter. If the step size is zero, we don't change our parameter at all.
+
+Okay. So then here's gradient descent for you.
+
+You start off some x0. That's the starting point.
+
+You have to choose it. I don't have much to say about the starting point, but we'll get back to that as we discussed various different methods.
+
+Okay, so you choose a starting point and then you choose what we call a learning rate schedule Alpha I.
+
+Okay. So alpha alpha is a number. And then what we do is the next x is our old x minus the step size.
+
+So we're learning rate times the gradient at the old point. Okay.
+
+So if we know x0 we can we evaluate the gradient at x0 and we know alpha.
+
+Then we can compute x1. Once we know x1 we can compute x2 and then x3 and so on.
+
+It's a recursive definition.
+
+Here's how it looks like in a two dimensional case. Okay.
+
+So these are. Um, contour lines of a function that is two dimensional, meaning every point on a blue line will have the same objective value.
+
+Okay, and here's the minimum. And the bull's eye essentially. And you can imagine starting somewhere here.
+
+And then what gradient descent will do. It will go in the steepest direction of descent.
+
+So you can imagine this is really it looks like a bowl which opens up.
+
+And so you always go orthogonal to the contour line.
+
+So like this and then like this. And then you have to measure the contour line here.
+
+Go like this like this like this and so on until you converge closer and closer or until you get closer and closer to the bull's eye itself.
+
+Okay, so that's an example of how gradient descent looks like.
+
+Now the key bit about gradient descent is to choose x0 and to choose the learning rate on and to compute the gradient.
+
+So these are the three key problems. So I've just explained the trade off.
+
+On the one hand, a smaller alpha is more likely to get you an actual decrease than the objective value.
+
+On the other hand, too small means we're moving too slowly. Okay, that's that's the thing.
+
+Now here are common. Some common rules. Okay.
+
+This is almost the mean okay. So machine learning learning rate is 0.01.
+
+Yeah. So it's actually very commonly used just a constant step size 0.01 which is some small number but not too small.
+
+That's sort of. Now we have some theoretical guarantees for convergence when the step size has satisfies the following properties.
+
+When the sum of the step sizes is infinity, but some of the step sizes or learning rates squared is finite.
+
+This is called a diminishing step size or an exponentially diminishing or not exponentially diminishing.
+
+So does someone know what kind of alpha schedule would satisfy these properties?
+
+I'm sure you've seen it with hardwood. What's the sequence of alphas?
+
+We have to be non-negative. Such that if you sum them all up, it gets infinite.
+
+But if you sum the squares up, it's finite. Sorry.
+
+The harmonic series one over I, one over I diverges but one over I squared.
+
+That's a famous problem in mathematics. And that is actually integrable. And the sum is something like pi squared over six or something like that.
+
+So one over I is the classic step size rule. And then there's another idea here which is this one.
+
+You choose the step size which minimises the objective value. Okay.
+
+Now the interesting bit about this is that our original problem is d dimensional.
+
+D dimensions can be high quite fast. But this here is a one dimensional problem.
+
+What can we do in a one dimensional problem. How can we minimise a function of a one dimensional variable?
+
+With a grid search. So that's one way. So sometimes this is done with a grid search.
+
+But usually even that is just too complicated because for a bunch of methods machine learning, it's actually quite annoying to evaluate.
+
+Um, f and the gradient at all these points just to get one single update.
+
+So it's not done very often. These are much more common. These do or a mix of these two kind of ideas.
+
+So then there is a line search that's particularly popular as I understand it in optimisation.
+
+Um you start with a large step size when you decrease until there's a decline in the objective.
+
+So it's not acceptable. But if you want to look it up, it's the golden rule.
+
+And I'm assuming that you learn more about this next year in optimisation So that would be the intuition behind it.
+
+So very often it's a good idea to normalise the gradient.
+
+What does it mean to normalise it? To divide the gradient by its norm because the gradient points direction of steepest descent.
+
+But the gradient itself could be quite a large number. And then if you do something like this alpha is equal to 0.01.
+
+It may not be small enough because the gradient can be quite large right. So the gradient is very large and 0.01 actually not small enough possibly.
+
+And you can avoid this by dividing the gradient by its norm. That will not right.
+
+If you multiply a vector by a number, that only changes sort of the length of a vector,
+
+but not this orientation, it still points in the same direction.
+
+So it will still point in the direction of steepest descent, or minus the gradient point of direction of steepest descent.
+
+By dividing it by by its norm, will essentially make it much more likely that your step sizes will will work.
+
+Okay. So we typically use some kind of combination.
+
+We'll see some examples of this later. But here let's start with the basics.
+
+Here's our objective function. Think it's the same one we looked at before.
+
+We will start at x0 is equal to one. Okay.
+
+That's a lot of question at the same time. So I'm asking you to compute first step size S0 okay.
+
+This is the formula for it. Then evaluated function at x0.
+
+Then evaluate the derivative at x0 and then take one gradient step gradient descent step to compute x1.
+
+All right. So that's your first objective. And that's what we'll start with.
+
+And then we'll do the whole thing again just to make sure that everybody knows how it works. So do the questions in the order in which they appear.
+
+And if you have any questions raise your hand. This is really important. Yes, exactly.
+
+But for now. You just need those things.
+
+You take the boys and girls are supposed to be next.
+
+I'm just going to show you the same things. So. That's doing great.
+
+We've done this. Yeah. This week. This.
+
+Okay, let's talk it through. So the first thing you do is to compute the derivative.
+
+Um, in this case here we have three x squared minus eight x plus one.
+
+The step size is ah half and an eighth, you get to compute the step sizes you plug the I value in for I is equal to zero and is equal to one.
+
+Now I can evaluate the objective at our first starting point.
+
+That is really just for we don't actually need this. You notice we didn't need that for the gradient descent evaluation.
+
+But it is quite useful to do it because that allows you to monitor the progress of the optimisation.
+
+So at a very often, will you work all week on some kind of optimisation problem on your job?
+
+And the optimisation problem will take time. Okay. And then on Friday afternoon just before you leave, you hit start and let it compute.
+
+And then on Monday morning you come back. And sort of a classic rookie mistake is.
+
+To to not log the function values okay.
+
+And then you sit in front of a computer which is either frozen or it's computing. But you don't know.
+
+Does it converge? Is it close to minimum? Does it barely move anymore?
+
+Should I delete it now, or should I stop it now or not?
+
+Okay, so all that the evaluation of the objective function is for is to give you a sense of how it's going.
+
+If it keeps going down, that's fine. Then it just needs more time.
+
+But if it's going up. Then what's wrong?
+
+The step size is too large. You will not. By letting it run further, it will go further and further away.
+
+Possibly. Okay. So okay. But now we what we do for the actual update is we only need to evaluate the gradient.
+
+So the gradient here at x0 is minus four.
+
+So the recursive formula is evaluated like this x1 is equal to x zero minus the first learning rate times the first gradient okay.
+
+So the first x0 was one. The first step size was one half and the first gradient was minus four.
+
+So hopefully if I didn't do anything wrong here, that would give us an X1 equal to three.
+
+Okay. And here for your convenience we computed what is f0. Again that is just to log our progress.
+
+So here now we can. The first value. It didn't tell us anything right.
+
+The first value was minus two. But is it a large number or small number.
+
+Hard to say. But now we see. Oh, we moved from 1 to 3 and the objective value decreased.
+
+So at least we didn't mess up entirely, right? We did move in the right direction in the direction of descent.
+
+So that's how we will try to log our progress. Okay.
+
+And now what we actually have to do to do our next step is to compute the gradient again.
+
+Which which works like so. So here the derivative is positive. Before it was negative.
+
+Okay. We plug that into our formula and we get 2.5.
+
+Now what's the x function value at 2.5. It's -6.875.
+
+Okay. So don't worry about the exact number. But what matters here is that this number is again less than minus six.
+
+We are going in the right direction. We're going in the direction of descent. So here I chose the step.
+
+Size is small enough so it will work okay. You maybe you did notice in the beginning the derivative was negative.
+
+Right at x one the derivative was negative. That's how the function looked like. Either like this or like that.
+
+Whatever. It looked like this, it went down. And then at the second point, x1 actually the derivative was positive.
+
+So that means the function looked a bit like this at first, was going down.
+
+Then was going up. So in some way we went too far.
+
+We wanted to get to a point where the derivative is zero, that we went a bit too far, and now we have to work backwards.
+
+That's what happened from X1 to X2. We have to work backwards okay.
+
+And actually you can solve this optimisation problem by hand right.
+
+Actually it's minimised at this particular value. So here is a minimiser.
+
+It's actually 2.54. It's actually surprisingly close to 2.5 and um blah blah blah.
+
+Okay. But it turns out the local minimiser is not a global minimiser.
+
+Why not? When we set X to a real large negative number, we have x to the three.
+
+But then the objective right would be a much larger negative number.
+
+So actually f zero is unbounded from below. So what we have found is actually a local minimiser not a global minimiser.
+
+And here's how what we computed like looks like in a figure. That's our function.
+
+Here we started at x equal to one. The gradient was aligned over.
+
+Tangent was sort of a line. Okay. Um, which looks like this.
+
+But because the gradient we move to x is equal to three. And then we overshot.
+
+Right. We went to faster. We have to work backwards.
+
+Now in one dimension it's all nice because you can read off just by the sine of a gradient which direction you should move in higher dimensions.
+
+That's not so easy. You will not be able to tell so easily if you overshot, maybe you may overshoot in one direction, but not in respect to another.
+
+But the good news is you don't have to care about it.
+
+All that matters is that a subset is small enough, and then this will, under some conditions, converge to a local minimum.
+
+But as I said, this is not a global minimum. A global minimum doesn't even exist here.
+
+Because the further you go to the left, the lower the objective value, right?
+
+So what we have been able to find is a local minimum, not a global minimum.
+
+And in general, we can only ever hope to solve for local minima except for some exceptions.
+
+And we'll discuss later what that will mean for our machine learning algorithms.
+
+Okay, so now you know we'll do Newton-Raphson also and then have a take a break.
+
+Okay. So remember at the um at the optimum, if there's an interior solution the gradient is zero.
+
+So maybe will approximate not the function itself but the gradient.
+
+We can approximate the gradient with a linear function. So that is it looks like this.
+
+The gradient at a particular value x is a gradient at a at the previous value
+
+x1 times the Hessian times the difference between x and x1 plus the rest term.
+
+Now the idea of Newton-Raphson is to set the gradient to zero, the approximated gradient.
+
+So essentially our approximate gradient is this part here.
+
+We set about equal to zero and we solve for x I plus one. This is quite easy to solve.
+
+And there's this function this value here. So all new value is old value minus Hessian inverse times gradient.
+
+And it turns out that this has quadratic quadratic convergence. Meaning it converges faster actually than gradient descent.
+
+And in some way it looks almost identical to gradient descent in gradient descent.
+
+This here is the learning rate. Instead of a matrix, we have a single number.
+
+Now we have a matrix. And in some way you can think of this matrix as being sort of the optimal learning schedule.
+
+Optimal coming from some properties in which you can show theoretically. So in other words, when we do use our.
+
+Gradient descent instead of a Hessian inverse, we'll be using alpha times identity matrix.
+
+Right. In a sense, sort of a univariate approximation to an object that's actually d squared dimensional.
+
+But here's how it looks like in practice. Okay.
+
+Instead of approximating a function linearly, we approximate the gradient linearly.
+
+Meaning we look at the tangent vector classical tangent right right here.
+
+And then we Newton-Raphson will essentially look for the root of that tangent.
+
+That would be x1. We'll compute a new tangent. This is the new tangent here.
+
+We'll look at the root of that tangent. That would be x2.
+
+Compute the tangent. That's the tangent. That's the root of the third tangent.
+
+And that's super close to the root of the actual function.
+
+Okay. So each time we look for the root of the approximated gradient.
+
+So we'll implement this now ourselves using this objective function here.
+
+F0 is equal to three times x minus four squared plus two.
+
+All right. I'd like you to start with x is equal to two. Evaluate the function.
+
+Evaluate the derivative. Evaluate the second derivative. And once you've done this you take a Newton-Raphson step.
+
+Okay. In this case our Hessian matrix is a single number. So the inverse is just one divided by the second derivative.
+
+Let's walk through together. Here's a starting value.
+
+It's 14. Whatever. Doesn't matter. What matters is what is the derivative like.
+
+And here don't forget the chain rule if it applies or you don't forget about the two, bring it down.
+
+And sometimes it happens in the inside. In this case is x minus two.
+
+So you don't have to think about it okay. So you can take the derivative of a function quadratic function.
+
+And it turns out the derivative is -12. Now -12 is a large number right.
+
+If you move x by 12 you could be worried that you overshoot too much beyond the minimum.
+
+But what we do is to also compute a second derivative and that is just six.
+
+So it doesn't even matter what our x value is. It's always the second derivative. Always sticks.
+
+Okay. Now the Newton-Raphson step is the following. X1 is x0 minus the gradient divided by the second derivative.
+
+Y the second derivative divided by a second derivative. Here we have.
+
+This matrix is a single number, and the inverse of a single number is just one divided by the number.
+
+Okay. So we have to divide -12 by six giving us minus two.
+
+And we have minus minus two plus two. So two plus two is four.
+
+Okay. So that is our number x1.
+
+And actually you may notice that x1 equal to four is not just any any x value is actually the global minimum of this function.
+
+And you cannot do better than set x equal to four will not get lower. So the Newton-Raphson step.
+
+And actually this is not a coincidence either.
+
+The Newton-Raphson step always converges to the global minimiser when you apply it to a quadratic function in a single step,
+
+a single step of a Newton-Raphson applied to a quadratic function will get you immediate convergence.
+
+Why? Because. Because Newton-Raphson approximates the gradient right at a particular point.
+
+So with a linear function. But the derivative of a periodic function is a linear function.
+
+So if you function a linear function with a linear function you don't have any
+
+approximation error and you just stop immediately the first order condition.
+
+That's what Newton-Raphson is doing.
+
+So this only works for a quadratic optimisation problems, but quadratic optimisation problems are actually quite frequent.
+
+For example, OLS is a quadratic optimisation problem. We have essentially something that can be written as a quadratic.
+
+Newton-Raphson will converge in one step. Okay.
+
+And that's in contrast to gradient descent where we'll have to use a couple steps to get convergence.
+
+Okay. Now you know. And we'll take a break. We'll have to do a bit of a short break because we're going to talk about exam later today.
+
+So let's do a break until 15 parts if that's okay. If you have any questions raise your hand or come up here.
+
+I'll be happy to answer. Right.
+
+So you can see. That.
+
+You. Know.
+
+Just. Because, you know, like that gives me confidence.
+
+Okay, let's continue then. So so far we've seen methods for for unconstrained optimisation where there were no constraint functions,
+
+there was no f1, f2, f3 as we have seen for the constraint optimisation problem.
+
+Um, we'll now look at the case where you do have constraints,
+
+as will happen sometimes in machine learning, and we will be looking at sort of a particular example.
+
+We're actually looking at local minima is enough and that is convex optimisation.
+
+So once convex optimisation here's what it means to be a convex set.
+
+So imagine a set of numbers or vectors okay.
+
+It's called s. And we call that set convex. If for any two elements of that set and any number between 0 and 1.
+
+What we call the convex combination of these two of these two vectors lambda x plus one minus lambda y is also in the set okay.
+
+So here's how this looks like. In the figure you take your two vectors x and y.
+
+You look at the line between these two vectors. And this line has to be entirely within the set.
+
+Whenever that is true, the set is convex when you.
+
+Here's the doughnut if you are certain pairs of points x and y such that the line is not entirely inside of the set.
+
+Of course, you can choose two points like the like here, and then the line will be in the set, but it has to be true for all points at the same time.
+
+And for example, these two x and y, this x and y pair will have convex combinations which are not interested.
+
+Okay. The convex sets and the convex functions A function is convex okay.
+
+Which is essentially f of a convex combination, is less than the convex convex combination of the functions.
+
+So the function of a convex combination is less than the convex combination of the function values.
+
+That's what this means. What does it look like? This you can imagine as essentially it's just a function between x and y.
+
+Okay, so that's the function. The left part is the function and the the red line here is this thing as you as you move lambda from 0 to 1.
+
+Right. If you set lambda equal to zero you get f y.
+
+So this is lambda equal to zero. And here is lambda is equal to one.
+
+So this is actually the the line that you get over there.
+
+So what has to be true is that the function is always below a string when you connect any two points on the function.
+
+So here you take any two points on the graph. You connect them.
+
+And then the function has to be below that line okay.
+
+Here's an example of a function which is not convex. So here actually it looks convex because um, here the line is below.
+
+Actually this is not convex because here the line is below the function. But here this part is convex.
+
+Okay. But for a convex function it has to be true for all x and y is.
+
+So this is not a convex function because here we found some value pair of x's and y's
+
+such that the string between two points on the graph is actually below the function.
+
+Okay. The concave function is when minus f is convex.
+
+Okay. So this is not super important but okay so let's talk about it for a second.
+
+So are the following sets convex. The interval from minus three to -1 to 3.
+
+The convicts. Yes or no? Yes.
+
+Any two points between them. Right. It will be in the interval. What about the interval.
+
+The union of the interval. Minus one zero and one two.
+
+I'd like you to think about a pair of x's and y's, and the value of lambda such that the convex combination is not invented.
+
+Anyone have a suggestion for x, y and lambda? Yeah.
+
+Can you say what is x? What is y If X is zero. Yes.
+
+Yes. Lambda is anything less than a half, I'd say.
+
+Right. Exactly. Right. So if x is zero, y is one.
+
+And now you take one half as lambda. Then the convex combination is one half.
+
+It should be in the set but it's not in the set. So if it's not a convex set.
+
+Okay. So here is a disk right.
+
+The distance convex. I can imagine like a pizza right.
+
+If you put your finger in a pizza here and the finger pizza there, and the line between your two fingers will be on the pizza.
+
+Now, there's a trick about for convex functions whenever they are differentiable.
+
+You can look at the second derivative. Okay.
+
+Whenever the second derivative is positive it's always it's a convex function when it's not always positive.
+
+It's not a convex function. So yeah, just a couple examples.
+
+Right. If we take a second derivative of linear function you get zero. That's always non-negative.
+
+It's convex. If you look at a parabola that's convex because the second derivative is x squared.
+
+The sign is not convex because the second derivative is minus itself.
+
+And that wiggles around. So it's not always non-negative. What about the exponential function.
+
+Is that convex? What do we know about the second derivative of the exponential function e to the x?
+
+Sorry, can't have it again. It's non-negative, right? Because the second derivative of e to the x is just e to the x, and that's not negative.
+
+And therefore this is a convex function also.
+
+And finally, we have a root and you'll find out that we're actually the route is a concave function because minus the route is the convex function.
+
+And you can figure that out if you take the gradient yourself. But the second derivative actually okay.
+
+Blah blah blah blah blah blah blah. Um here you can see this as always.
+
+Okay. So now you know what is a convex function.
+
+What's a convex set. Now how does it help us. We look at the canonical optimisation problem.
+
+And when it is convex and we call it convex, when all our functions objective as well as all the constraints are convex.
+
+So there are two reasons why we care about convex optimisation problems.
+
+Two key properties that makes them extremely nicely suited for optimisation problems.
+
+The first one is that the feasible set itself is convex, and the second one is that any local minimiser is actually a global minimiser.
+
+You can find a proof of this in the appendix is not explainable because I was interested.
+
+So these are the reasons why we care about combination optimisation,
+
+convex optimisation with gradient descent and Newton-Raphson we can prove that under certain conditions our iteration converges to a local minimiser.
+
+And for convex problems local minimiser actually global minimiser.
+
+So for essentially for convex problems we are able to solve them.
+
+Okay. So this one here is not a convex problem is not a convex problem because the objective is not convex.
+
+And you can see this. If you take two points. Let's say these two right.
+
+You look at the line and you'll find that the function is not above not below the line.
+
+The function is above the line. So it's not a convex problem. Here is a convex function.
+
+Here is just like a bowl. And here whenever you connect two points that's a two dimensional case.
+
+This point at that point and you look at the line between these two points, then the function is below that line.
+
+Here's a non-convex function. Again we can connect the two minima. And the function is not below that line.
+
+Okay. Now. Does convexity help us in general.
+
+Maybe we want to solve a problem, but it's not convex. So we start with a problem.
+
+Our original problem we call that the primal problem that we prefer. Essentially the first problem.
+
+So that's our original problem.
+
+And now we know we've seen how to take derivatives and so on and use that to do gradient descent and so on to approximate optima.
+
+Right. Um, but can we also adapt these optimisation algorithms to a constraint problem.
+
+And maybe we start at the feasible point, take a gradient descent step.
+
+And are we sure that the new point still satisfies the the constraints.
+
+And if not, then we don't have a feasible point. There's no point in keeping the iteration going right.
+
+Okay. And actually it turns out yes. All of the methods that we've learned are amenable to constrained optimisation when we use a Lagrangian.
+
+Just like you've done in macro. So what's the Lagrangian?
+
+The Lagrangian essentially is the objective plus all the constraints, each multiplied with a Lagrange multiplier lambda j or Lagrange multiplier.
+
+All right. Now what are these?
+
+Lambdas. Okay. They are not given to you. What's given to you is f0 and VI f1 f2, but not lambda one to lambda two.
+
+It's not given to you. So where do these lambdas come from?
+
+So note we can write the primal problem like this.
+
+Okay. This is it looks a bit crazy. Maybe. But what's going on here?
+
+We are still trying to take the infimum. So we are trying to choose the x's which minimise the following.
+
+The Supremes are the largest value that you can achieve by choosing lambdas.
+
+Lambdas have to be non-negative over the Lagrangian.
+
+Okay, so let's see why that is true. There are two cases.
+
+First case is that x is not feasible if X is not feasible.
+
+What does that mean? It means there is at least one J such that FJ of x is strictly positive.
+
+Right. Because feasibility requires that all VJs have one up, two of em have to be less than or equal to zero.
+
+So if x is not feasible, then there's at least one FJ here, which is strictly positive.
+
+But then if I'm allowed to take any lambda which is non-negative here, I can just multiply that positive number with an enormous positive number.
+
+When I choose the supremum over lambda and our original problem, our objective value will be infinite, Meaning as soon as we, um,
+
+have inflexibility, our objective value is infinite, and we don't want infinity because we're trying to minimise our function.
+
+So surely we won't choose an infeasible problem and infeasible X.
+
+On the other hand, imagine that X is feasible.
+
+Then all of the futures are less than equal to zero.
+
+What is the largest? You can choose any lambda to maximise this expression.
+
+Here lambda has to be non-negative right r plus m.
+
+So the largest you can make this expression here is by setting all the lambdas to zero,
+
+because whenever you choose from positive, they are multiplied with numbers that are either zero or less than zero.
+
+So you would remove things. The best thing you can do is to set it to zero. So in other words, this way of writing the lambdas.
+
+Works. But it's a bit punishing, right? You're just feasible. But lambdas are all zero.
+
+As soon as we move just a little bit outside of a constraint set, the lambdas turn to infinity.
+
+So that's not well suited for small changes. Okay.
+
+But that's sort of the idea. Now notice that this is the Lagrangian.
+
+So essentially the primary problem is the same as minimising the x that you originally
+
+had to minimise and then maximising or for each x maximising feature lambda now.
+
+But that is not much simpler of the problem. But you know what is much simpler of a problem?
+
+Imagine we can flip the order of infimum and supremum.
+
+So first we choose a maximum average lambda over every lambda.
+
+We look at the infimum right. So that is what what's called the dual problem.
+
+It turns out this is something that we can actually do Sometimes. Okay, so this is how you've done it.
+
+In micro theory, lambda was not actually a function of x.
+
+As you took the derivative respect to x, you did not think about how does lambda change. You imagine what lambda was fixed.
+
+That's what you were doing. So you first took supremum over lambda and then the infimum of x.
+
+And this thing here we call this the dual function. Now the dual function is quite interesting because it allows certain convex approaches.
+
+But here's essentially an example. Imagine this is a primal problem.
+
+I've already written it in canonical form. I want you to to first solve a primal problem.
+
+Okay, I've written it in such a way, but hopefully it's not too hard. Then compute the dual function and then solve the dual problem.
+
+Now let's talk about the first problem. So how do we minimise this objective subject to this constraint.
+
+Can everybody envision how this function looks like it's x squared at zero at zero.
+
+And then it's sort of a parabola around it. And what is the constraint for constraint.
+
+Says one is less than or equal to x. So x cannot be less than one.
+
+So what is our minimum of this constrained optimisation problem. I'll minimise that.
+
+Sorry. Oh yeah.
+
+Think about it for a second. I think the best thing to do is to just put a graph.
+
+Which minimises the primary problem which solves the primary problem.
+
+I think I've heard it a couple of times, but one exactly 0 to 1, right?
+
+So the objective forces us to be as close to zero as possible, because x equal to zero has the lowest value.
+
+But we can only get as close as one because one is a boundary.
+
+That's what the constraint forces us. So x equal to one is the objective is the optimal solution to this problem.
+
+Now the dual function is much more interesting. Okay.
+
+So here is the dual function just as a reminder. You minimise the grandjean for a fixed value of lambda right on the Lagrangian.
+
+And then solve respect to x keeping lambda fixed. Okay, let's walk through it together.
+
+Um, so we're like, the engine is this. We add the objective, that's x squared plus lambda times the constraint.
+
+That's the Lagrangian. And now we're trying to minimise this function here.
+
+Keeping lambda fixed. Minimise with respect to x. So this is a quadratic function.
+
+How do we minimise it. We solve. We compute the derivative set it to zero and we get x is equal to lambda.
+
+Half right. So now we know what the optimal x is for each value of lambda.
+
+Now plugging that value of x into Lagrangian will give us the dual function.
+
+That's all we do. Here we plug x is equal to lambda half into the Lagrangian.
+
+We get the dual function. So now we have a dual problem.
+
+If we maximise this function here we can again look at the first order condition.
+
+We get one minus two divided by four is one half is equal to zero.
+
+So you get lambda is equal to two. And you can plug that in here. Lambda is equal to two.
+
+Two divided by two is one. So solving the dual problem is here identical to solving the original problem.
+
+Maybe you would think, well, kind of a dual problem here was much harder than just having a primary problem.
+
+Um, in this case, that's true. In general, that's not necessarily true.
+
+Okay. So sometimes it's easier to solve a dual problem, sometimes easier to solve a primal problem.
+
+Um, okay. Now why do we care about this dual problem if it looks a bit complicated?
+
+So the dual problem is nice because it's unconstrained. We don't have to worry about constraints,
+
+meaning we can use the methods that we've learned in the first half of the class gradient descent Newton-Raphson to minimise that function.
+
+And even better. The dual problem is always concave, right?
+
+Meaning that if you put a bias from the objective, you actually have a convex problem.
+
+And convex problems have two nice properties, which are. Exactly, but most important one is that the local minimises the global minimiser.
+
+So that's a really nice property. Okay. So it turns out the for any value of lambda the dual function yields a lower bound on f star.
+
+Okay. So f star was the optimal value of the optimum.
+
+And it's always bounded from below by the dual. And so in particular it's bounded from below by the largest value of a dual okay.
+
+And sometimes the difference is zero. And at other times it always is less than or equal to zero a larger than or equal to zero.
+
+So what does that mean. Oh we call this difference.
+
+We call that the duality gap. And we have a duality gap is zero.
+
+We say that this problem exhibits strong duality, right?
+
+If f star is equal to g star, that means essentially solving the dual problem is just as good as solving the primal problem.
+
+That's what it means. And now we have a couple of amazing results.
+
+Imagine my primal problem is convex and Slater's condition holds.
+
+What's the latest condition? Says condition is you have to find one value of x, a single value of x,
+
+and simultaneously satisfies all constraints with a strictly less than equal to zero.
+
+Strictly less than or equal to zero. Okay.
+
+As soon as you can find a single value of x such that all constraints are strictly satisfied at the same time,
+
+then that means you have found that Slater's condition holds.
+
+And what does that mean? It means that strong duality holds. So strong duality holds means the dual problem is really quite useful.
+
+That's what it is. Okay. And we'll find that in the next result.
+
+Okay. In this example.
+
+Can someone find an X for dual. For Slater's condition.
+
+Meaning an x such that if you evaluate this constraint here for your value of x that you've chosen that actually is strictly less than zero.
+
+You can just try out a couple of videos of X in your mind. Really, if you choose a random value of X, you're quite likely to just hit one.
+
+Even if you like. What about x equal to zero?
+
+Does that satisfy serious condition? Yes.
+
+Condition. Does x equal to zero satisfies this condition when f one is one minus x?
+
+What about plug in x equal to 0 to 1 minus x I get one.
+
+It's not less than zero. So x equal to zero does not work. Try number one.
+
+What about x is equal to one. The optimal value for one before. Surely that is good enough.
+
+Let's plug it in. Is one minus x strictly less than zero.
+
+For x equal to one. Now it's equal to zero one minus one is equal to zero.
+
+Let's try again. What about x is equal to five. Now one minus x is minus four.
+
+That is strictly less than zero. So now we have found a point that satisfies serious condition.
+
+So in fact, this problem here exhibits strong duality.
+
+We could get that from the theorem. Or because before we computed actually both a primal and a dual.
+
+And we found that the objective values were identical.
+
+So we have now seen two ways of seeing that this is a strongly this problem exhibits strong reality.
+
+Okay. Now here is the key slide on how to solve convex optimisation or constrained optimisation problems.
+
+We are looking now for pairs not just axes but also lambdas.
+
+We're looking for pairs x and lambda which satisfies the condition.
+
+Okay. You've seen this already I'm sure. First condition is the stationarity condition,
+
+meaning that if you take the derivative of a gradient of your Lagrangian with respect to x, it has to be equal to zero.
+
+And that's just a first order condition for the Lagrangian, the stationarity condition. The second one is primal feasibility.
+
+So your x's have to be in the feasible set.
+
+Next up you need dual feasibility, meaning that all the lambdas are non-negative.
+
+And finally the complementary slackness conditions.
+
+The product of lambda j times fj has to be equal to zero.
+
+If a product is zero, then at least one of the two has to be zero, right?
+
+So I have a lambda J is equal to zero, or fj is equal to zero.
+
+Okay. So here let's look at dimensions okay.
+
+X is an D lambda is an m.
+
+So we have to look for d plus m numbers.
+
+We have d equality constraints from the stationarity condition.
+
+But we're missing m numbers. All of the Lagrange multipliers are missing in some way.
+
+And that's where the better flatness conditions come in. Come in.
+
+We just look at all possible cases. I have a lambda zero or f is zero.
+
+In each case that gives us one additional constraint to pin down a missing parameter.
+
+And then we look at all the combinations of which of the of these are zero.
+
+Now here's a result. Imagine you have a convex problem and all your functions are differentiable.
+
+Then it turns out if you have strong duality and X stars are optimal in the primal problem,
+
+then we exist to Lagrange multiplier such that the combination of x style lambda does satisfy the conditions.
+
+In other words, this is a, you know, like the first order necessary condition from high school.
+
+Just right here we have a high dimensional problem with constraints.
+
+But again, we have a necessary condition. And we use the necessary condition to derive possible values of the Lagrange of x and number.
+
+And we're going one further. One further is the sufficiency statement.
+
+Imagine you have found a pair which satisfies the conditions strong duality or not.
+
+If you found a pair which satisfies the correct conditions, then you have strong duality and x star is optimal in the primal problem.
+
+So we have solved our problem in this way.
+
+Okay. And also lambdas that is optimal with dual problem. Okay.
+
+So we're happy campus. So how do you know.
+
+You know. So I think this is probably the last exercise we managed today.
+
+And we'll move over the rest of the material to next week. But it's not so much more.
+
+So this is. A optimisation problem in canonical form.
+
+All right. We have quadratic objective. You have.
+
+Linear constraints. Is the problem convex.
+
+Answer. Yes. It's not x okay. Um you look at the second derivatives.
+
+The Hessian is positive semi-definite okay. Whatever. So.
+
+It's a complex problem. Now my first question is, does Chong duality hold?
+
+Can you find a point which satisfies Slater's condition in this in for this problem?
+
+So here you have to find x1 and x2 such that minus one is strictly less than zero.
+
+And x1 x2 minus three is tricky.
+
+Less than zero. That's what you have to do. Can someone offer a point which sells for sales conditions or condition?
+
+If you set x1 and X2 equal to one. Okay, let's try that out.
+
+So the suggestion was to set x1 and x2 to one. Let's try it out in the first one.
+
+Minus one is strictly less than zero. Check. Okay so that's good.
+
+What about the second one? One plus one.
+
+Minus three. Okay, so that's minus one. Strictly less than zero.
+
+Check. So your classmate has indeed found a point which is conditioned.
+
+So we have strong duality from said theorem.
+
+Now write down the Lagrangian. Okay everybody write down Lagrangian.
+
+Once you write down the Lagrangian, you can write on the conditions meaning the stationary condition and the complimentary seconds conditions.
+
+Okay, you'll use lambda one as a Lagrange multiplier of F1 and I'm not true for F2.
+
+And now, you see, we have to solve for four numbers here. We have to solve for x1, x2.
+
+Lambda one and lambda two. The stationarity only has two equations, so we'll have to use the complementary sequence conditions for our rescue.
+
+Okay so we'll try. So here I have essentially three ideas for pairs.
+
+Okay. So either you set lambda to zero or you set them to negative to sorry.
+
+Positive should be positive here. So we'll split up a room in three paths.
+
+Um. No, not so easy to do, actually.
+
+So. Over here.
+
+You and you. These two groups you look at question five.
+
+Find the pair where lambda one is equal to zero and lambda two is strictly positive.
+
+Should be strictly positive here. Group two is the big group in the centre.
+
+Look for a pair where both lambdas are strictly positive.
+
+And then group three is this group here to the right and then the one in the back.
+
+You look for a pair where lambda one is equal to zero and lambda two is positive okay.
+
+Now for all groups right.
+
+When lambda is equal to zero that's really nice because then you immediately know one of the four values that we're looking for.
+
+We're looking for x1 x2, lambda one, lambda two and lambda one is equal zero.
+
+You know lambda number one, what do you do when Lambda two is positive?
+
+What do you know then? For example, from complementary slackness.
+
+When number two is positive. When it has to be that. F two is equal to zero.
+
+Exactly. Because the product of lambda two and f two has to be equal to zero.
+
+So if lambda two is positive it means that f two is equal to zero.
+
+So that gives you an additional constraint to solve for your parameters for your four parameters.
+
+Okay. So let's solve this question. I'll be walking around and if you have any questions raise your hand.
+
+I understand it's not the easiest question. So do feel free to raise your hand.
+
+So in each case you should have four constraints for variables to solve for.
+
+And then once you solve for it, you should verify whether you have dual n parallel feasibility.
+
+To take a look at this one. So this is. Creating the vectors.
+
+So it is very important. Okay. So yes.
+
+Okay, let's talk it through. Um, okay.
+
+The sum of convex functions is convex, blah blah blah. Um, here's the Lagrangian.
+
+Right? Everybody has the same Lagrangian objective plus lambda one times first penalty plus lambda two times second penalty.
+
+Stationarity is the same for everybody also. This is the derivative of respect to x1 with the derivative respect to x2 okay.
+
+There's two constraints.
+
+Two constraints are good, but we need we need actually four constraints because we're looking for x1 x2, Lambda one, Lambda two.
+
+So here's primal feasibility. But x1 has to be non-negative and x1 plus x two is less than three.
+
+Doesn't matter how you reframe the same equations as well, then dual feasibility means that all the lambdas have to be positive or non-negative.
+
+Okay. And finally, complementary slackness Lambda one times x1 is zero and lambda two times x1 plus x2 minus three is equal to zero.
+
+These are the conditions. Even if you cannot solve anything, you should be able to write this down right?
+
+So that's just a recipe. Now let's look at question five that was solved over here.
+
+Um oh actually that was not a mistake in my in my slides.
+
+That was actually, uh, the idea was that you immediately recognised that Lambda two here is, um, violating dual feasibility because it's negative.
+
+So the fact that you have looked at was actually, um, not a pair.
+
+I don't think I've written written down the solution where Lambda two is positive strictly.
+
+Did you find it? The pair number two is positive. Oh, sorry about that.
+
+Um, so let's look at the case of group one, which was, I think the middle when Lambda two is positive.
+
+That means that f one must be equal to zero right.
+
+From complementary slackness. But F1 was just x1 or minus x1 or something like that.
+
+So either way it means that x1 is equal to zero.
+
+So if x1 is equal to zero and lambda two is positive, then complementary seconds implies that f2 is equal to zero, meaning that x2 is equal to three.
+
+Um, and then if you plug that into a stationary condition, you find it's violated.
+
+And therefore there's no solution with this kind of, um, configuration.
+
+Okay. Now let's look at the last case where Lambda two is positive.
+
+In this case, F2 must be equal to zero meaning you have this additional constraint x one plus x two is equal to three.
+
+At the same time lambda one is equal to zero. So you only have to solve for the other three numbers.
+
+So now you can solve for example from stationarity. So you get x2 is equal to x1 plus two.
+
+You also know that x1 plus x2 is equal to three. So now you have a system of two linear equations.
+
+And you can solve that. You solve it and then you verify actually all um constraints are satisfied right.
+
+So we know this one is satisfied because we chosen x1 x2 in that way.
+
+So let's look at the first constraint y z is satisfied.
+

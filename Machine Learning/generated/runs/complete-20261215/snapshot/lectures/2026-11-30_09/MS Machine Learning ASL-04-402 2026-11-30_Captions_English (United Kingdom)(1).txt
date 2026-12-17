@@ -1,0 +1,1859 @@
+[Auto-generated transcript. Edits may have been applied for clarity.]
+Chart pressure on the S&P 500 is about half.
+
+So I think we've pretty much we've done everything most nearly everything wants to do.
+
+Um, there's this little bit on Thanos theorem. Um, which which we'll cover.
+
+We'll manage that in the next class. Okay. So you can feel free if you want to read ahead.
+
+Um, it will help. So before you come next time, make sure you can.
+
+This, um. This. Yeah, yeah.
+
+Sorry. So sorry. I'm forgetting this. I'm coming with you.
+
+Mhm. Okay. Like.
+
+Okay. Thank you.
+
+Okay. Thank you. Sir. Thank. You.
+
+I think. I need to ask questions.
+
+Thank you. Thank you.
+
+I'll see. You later.
+
+What? Are you.
+
+Are you okay? Okay.
+
+Thank you so much. Welcome to week nine. We're getting dangerously close to the end of the term.
+
+Next week, I'll be talking about the final exam. So you'll be getting a couple of mock exams.
+
+You'll be getting a study guide. Pretty much like for the midterm.
+
+Okay. I also hope that by then you'll finally have the grades for the midterm.
+
+Although I'm afraid that. Apologies for the delay there. Okay.
+
+As you see here, I've just taken intellectual leave for unsupervised learning and retired next next week for reinforcement learning.
+
+So we'll be doing the revision session online.
+
+I think we have to do it before the break because, um, yeah, it just doesn't work.
+
+Otherwise, with the dates and with your final exam date. So I am trying to schedule it right now and you'll get a message about that soon.
+
+I hope it'll be just before the break. So 21st or 22nd it'll be online.
+
+Okay. So it'll be recorded if you can attend. Watch the video if you want to.
+
+Okay, so unsupervised learning what is it.
+
+Let's try to remember we talked about it in lecture one, but let's just uh.
+
+So in supervised learning we had features in labels.
+
+We were trying to predict the labels given the features. That's what we've done pretty much since week three, right?
+
+Week three to week eight. We spent entirely on supervised learning.
+
+Arguably even week two when we discussed the identification problem in, um, supervised learning.
+
+Okay, so we predicted y from X. And we know we learned that for certain shapes of loss functions,
+
+actually what we care about really are these conditional probabilities and the conditional expectations.
+
+Uh, there we could measure success using the test set.
+
+We had a clear sense of what success means for unsupervised learning.
+
+We only have the features and no labels to predict.
+
+So we have a kind of a soft goal here, which is to.
+
+Robot, which is to understand the distribution of X, what it means to understand it.
+
+We have three couple examples. Depends on the application. And here we have no test set.
+
+There's no sense that we can use test error in any way to be useful.
+
+So that's an unfortunate fact of life.
+
+So here we'll be doing a bit more judgement calls then for supervised learning.
+
+Um, that kind of jives with the extreme dependence on the application.
+
+So what can we learn. And we don't have labels here.
+
+A couple of examples that you will find yourself doing, or many of you will find yourself doing on the job.
+
+You'll be asked to cluster data, so there'll be a lot of observations,
+
+and they'll ask you to find groups so that yeah, that satisfies some ideas that we'll talk about in a second okay.
+
+So it's quite similar to classification. We try to find kind of observations which are similar in this respect or in the other.
+
+And that's quite similar to prediction where we're trying to classify observations into groups based on the labels.
+
+But here remember we don't have labels. So we have to find other ways of describing what is a good type structure.
+
+What's a good grouping of data. Okay.
+
+So what we were doing is to look at features that are similar. So and so if you put in the study groups and we would use features.
+
+So for example, you would know your age, right? We know your gender.
+
+We would know maybe where you did your high school, in which country,
+
+and maybe within a country in which region we could try to group people together who will have similar features.
+
+Okay. Now, I don't know that that is advisable in terms of learning outcomes and this and that, but that is what unsupervised learning would do.
+
+Okay. Would group people together who have similar characteristics.
+
+So this is very often done in marketing or targeting campaigns where you think about which kind of people do you want to give the same ad.
+
+So there's a second approach, which is our second problem, which is dimension reduction.
+
+This is extremely common. If you do finance, you know it will be left right and centre all the time.
+
+Dimension reduction. You're trying to summarise many variables by a few. So what are some examples?
+
+Imagine a bunch of financial variables okay. Imagine. Imagine the um S&P 530 40 or whatever 30.
+
+I don't actually know what exactly it is. The Dax 40 okay. So the major indices of um, of big countries.
+
+Most of the time it'll be the case that they are quite correlated. Right.
+
+They both go up. They all go up together or they all go down together.
+
+Maybe one goes up a little bit more, but for the most part, it's very rare that one goes up, up, up, up, up.
+
+And the other one goes down, down, down, down. It's very rare. There's a lot of dependence between these variables.
+
+And in finance this is a common. Um, sure.
+
+Right. So the same is true if you think about, um, maybe one of the least interesting financial products.
+
+But if you think about government bonds, if a government bond Of the United Kingdom.
+
+Let's say right. Let's say five year bonds. They all vary, right?
+
+Every day there's a new, um, uh, interest rate on it, and they vary by the maturity date.
+
+But really, the one that Soldier Day and the one that will be sold tomorrow will have probably, you know,
+
+unless some crazy new prime minister comes along and has new plans for not balancing the budget or whatever.
+
+Um, it will be very correlated. Right. So this is very common in finance.
+
+Then another thing that is common in finance when you think about transactions are anomalies.
+
+Um, try to find excess which have unusually which are unusually low are kind of rare, really rare observations.
+
+Right. So these could be things that you might find interesting because let's say you're trying to be an angel investor Into, um,
+
+whatever start ups and, um, maybe if you want, if it has already ten companies doing online payments and whereas here's number 11.
+
+Maybe the scope for improvement is not so large, whereas here's a company that is trying to, um, you know,
+
+let's say before ChatGPT was launched and people didn't realise, um, that, uh, the language models were already quite powerful before November 2022.
+
+Right? That is a profile of a company that would be quite low.
+
+And of course, you still have to use your judgement afterwards, right?
+
+So some of you are unusually low and usually rare companies, the companies that are not similar to other companies,
+
+many of them will fail, but many of them will also become very large.
+
+So if somebody is trying to revolutionise the way that pens are produced,
+
+even if they succeed The financial outlook will not be as massive as that of Robert Oppenheimer.
+
+Okay. Anyway, so these are the three things that we'll be looking at.
+
+Okay. And today these are three examples of what it could mean to understand data of the distribution of data.
+
+And we'll be looking at specifically with first two problems.
+
+We'll be looking at the K-means clustering algorithm and principal component analysis for dimension reduction.
+
+These are two algorithms that if you come out of this program and you tell
+
+anyone that you've been in this program or have taken machine learning class, people expect you to know these algorithms.
+
+So where if you haven't lost over the last couple of weeks or backpropagation or whatever,
+
+you'll be pleased to learn hopefully that you can understand these entirely without saying so much about supervised learning.
+
+Except there's a link between supervised learning and unsupervised learning, and that is a very important link.
+
+So imagine here we have a vector x. X is in dimension dx.
+
+It could be quite a long dimension. Large dimension. So imagine videos right.
+
+So in a video you have a bunch of pictures 24 or 25 seconds depending on which country you're in.
+
+And each video, each each image has a lot of pixels, right?
+
+It has uh. Rows and columns of pixel values and then probably even three times that many because you have one each for red, green and blue.
+
+So a lot of data large DX. Let's start with d x is equal to two.
+
+So one thing we can do is to go from the joint distribution to the conditional distributions
+
+using the definition of a conditional distribution or conditional probability. And now this.
+
+Here. This conditional probability is something that we have studied in supervised learning.
+
+Because in supervised learning we studied estimating conditional probabilities. That's where was our target in classification for zero one loss.
+
+So what we could do here is to sort of leverage our tools from supervised learning would be to try to predict x1 given x2.
+
+And this idea carries forward when you have three.
+
+Variables right. You have two conditional probability estimate and then the marginal probability of the last variable.
+
+And you can even do this in any dimension. Now what was good for.
+
+Well, each time you do this, it is just a supervised learning problem.
+
+And we've actually learned a lot about supervised learning. So, um, this kind of trick allows us to take.
+
+Unlabelled data. So imagine you download data from Wikipedia.
+
+There's a bunch of sentences in there. And many of these are correct and some of them are incorrect.
+
+Now we don't know. Or maybe we know something, right? Maybe we know something about the machine learning pages.
+
+Maybe we can identify which sentences are correct and which ones are not.
+
+And then what we could do is to have everybody here go through each, um, article and mark each sentence as either correct or incorrect.
+
+And that would give us supervised learning data. But it's very expensive.
+
+We don't have the time but money to do this at scale.
+
+So what we do instead is we.
+
+It tried to predict. So our large language models are trained, trying to predict a given word in a sentence,
+
+given the other words in a sentence, usually the ones before that word.
+
+Because that is the way that they operate. Okay.
+
+All right. And that's the way in which we transform if we go from unlabelled data to labelled data.
+
+So this is done for large language models. It's also done for image creation models.
+
+Okay. So imagine for example, you're trying to solve a problem of you have data of images or you have an image by yourself.
+
+Right. And you want that image to be higher resolution. Now what you could do is you could take a bunch of data of images that are kind of similar,
+
+maybe which are high resolution, and then map them to small to small resolution meant that's quite easy.
+
+And now you can use the neural network or whatever else to predict the high resolution image from the low resolution image.
+
+That's a prediction problem, right?
+
+And, um, yeah, it's just one idea to use this idea of using unsupervised data.
+
+Right. The original image dataset has no labels on it. It doesn't say this is what I generated.
+
+This one is a Pulitzer Prize winning image.
+
+This one is just, uh, somebody with an image of, um, I don't know, the backpack because the phone was on or whatever.
+
+Right. Okay. Any questions about the link from supervised to unsupervised learning?
+
+Yeah. Yeah.
+
+Uh, the one with the images. Okay. Um.
+
+Okay. There's a lot of stochastic calculus like. I'm going to do an image okay.
+
+And now you'll witness my fantastic statistic. Uh, so here's a person, here's a house, okay, here's a sea.
+
+And here is a boat. Okay.
+
+Now, that would be the image that you see in the data set.
+
+In the data set. Now that would not have a label.
+
+Right. But imagine you're trying to create data. You're trying to create To write a novel network that can actually create images.
+
+And one thing that would be interesting to do would be to say, okay, actually,
+
+I'm going to take this small part of the image and pretend I don't know it.
+
+Okay. So this part here I'm going to try with colours now.
+
+This part here. That could be X.
+
+That could be the features. And this part here.
+
+It could be Y. But it could be the thing that you're trying to predict. Okay.
+
+So like you scratch off something, take it as your feature and then you predict it okay.
+
+Because you could imagine that very similar to how text is generated, you generate an image piece by piece.
+
+And when you and when you patch them together in some way and, and so, Um.
+
+Is that what you're talking about when you say to people that I wasn't interested?
+
+Uh, so now the problem is that I cannot really do that super well.
+
+So I cannot easily draw a high resolution image and a low resolution image. But maybe I can try, I guess.
+
+So imagine here's a high resolution image. Okay, so it has a person and the person has a bunch of hair.
+
+Okay. A very high resolution image right.
+
+And now in the low resolution image. Person looks like this.
+
+And the hair looks like that. It's a very low resolution image.
+
+So going from here to there, all of you can do it right. Just save it as a smaller, smaller picture.
+
+But now we could do. So this is how it looks in the data.
+
+This is your data. It's just this image right now.
+
+This could be your features. And you're trying to predict this image, which would be the label.
+
+Okay. If a label here would be quite high dimensional. That's true for text two.
+
+So this is just one idea of how do we go from a big picture to a, from this kind of problem to define what X is and what is it?
+
+Does that make sense? Awesome.
+
+Exactly. Exactly, exactly. This is the data. And your job is always to think about if you're trying to use supervised learning, how do we.
+
+How do I transform the data into something where I have axes and I have wires?
+
+And the axes would be here a low resolution image and Y would be the big nice resolution image.
+
+And then later for your application. Right. So let's say your family picture from, I don't know, 2000 or whatever you were born Young or whatever.
+
+Right. So you have a low resolution image and then you can apply that predictor and make it high resolution or like a really nice big picture.
+
+Yeah. And I think there was another question over there somewhere. Okay.
+
+Fantastic. Yes, please. You know, the first thing about the distribution is.
+
+Um, not necessarily. Right. So here, for example, I don't have to do any unsupervised learning.
+
+This is um, so this is kind of a mix of all the data is unsupervised.
+
+It has no labels. You transform it in some way but doesn't make it supervised.
+
+So we call this often. Sometimes it's called, um, semi-supervised learning.
+
+Yeah. Um, this will answer your questions.
+
+I have other questions. All right.
+
+So here's just a small example. Just really about conditional probabilities.
+
+So please compute these two conditional probabilities and then report back.
+
+Well actually modals. Could someone explain the first two?
+
+I'll tell you. Don't look at me. I think you first suggested someone else I wouldn't.
+
+All right. Oh, good. Yeah. Oh, man.
+
+You do the. Pressure's on, I guess.
+
+Is it recording? Nope. It's not recording. Because if I get it wrong, then it's permanently all right.
+
+But I cut it out. Don't worry. I know it's fine. I don't mind. All right.
+
+What are you. That x2 is equal to one? Okay, look here, x2 is equal to one here and here.
+
+So you add this together that gives you 0.05. The second one here probably the x1 is equal to one additional.
+
+The x2 is equal to one. I was thinking could you you probably just use the formula here where probability
+
+that x1 to one x2 is equal to one over that which you worked out in the,
+
+uh, in the first one. And then we can just look at that there.
+
+0.01 right. Yeah. And that is one of the five, which is 0.2.
+
+Now one of the ideas here. And then we're just checking that these matches.
+
+No, not this one. Yeah. Uh. Any questions? Uh.
+
+Yeah, I know what you like. Excellent, excellent. No, no, that to me. Thank you.
+
+All right. Now, we don't have to check this. Okay. Because that's how we just computed it.
+
+There's nothing to do here. Um, just by looking at.
+
+Looking at the data. Which combination is the most anomalous?
+
+Online and abroad. Right. Because there's 0.01 share in the data.
+
+Remember, this does not mean that we think that online abroad transactions are all fraudulent.
+
+That's not what we're saying. Just see. Okay. These are sort of the major chunk of our transactions seem to be in person in the UK.
+
+Let's. Um. Now let's try to be a large language model trainer ourselves, although we do much more of this next year.
+
+Take the sentence. Which is unlabelled, and transform it into a bunch of observations of labelled data as described there.
+
+Do not just be positive. With five what you just pick out for yourself and then we'll compare our results.
+
+Okay. Did I say that?
+
+Yeah. Oh, yeah.
+
+I don't know. Yeah. Well, I. Know.
+
+I didn't say that much. I didn't say that.
+
+Yeah, that sounds fun. Yeah.
+
+And afterwards, it was time. For the next one.
+
+The only defence number three was the study of 48.
+
+Yeah. That's. Right.
+
+That's. Exactly.
+
+What I do next year. I should like to know the subject myself.
+
+Let's go. Let's go. Let's see. Okay.
+
+We have two students. Uh, the first one will do the first couple and the other one, the other ones.
+
+So you want to do one, two, three, one, five. And you can do one, two, three here and uh, one five.
+
+Ah, sorry. You do it.
+
+Can you do, like a scholar? Yeah. X one is equal to x o as export.
+
+Yeah. So x1 is just uh. And then why why am I doing x4 and x5.
+
+Yes. That's possible. Yeah. Any questions so far on x one, two and three.
+
+The first two observations. Okay.
+
+Thank you. Thank you very much. Excellent. So that's how we transform text unlabelled text to labelled observations.
+
+Okay. And this is exactly how large language models are trained for the for the basis.
+
+Okay. Um so I'm going to do this now even though it's on my last slide.
+
+So this is how large language models are trained. And that's how they were trained and exclusively.
+
+And up until GPT 3.5, which you guys know as ChatGPT the first version from November 2022?
+
+Um, why should GPT three and then GPT 3.5 was a was an extension of this model where we started with this kind of exercise.
+
+Okay. And more that are kind of similar. And then we combine this with reinforcement learning with human feedback.
+
+When I say we say okay. And reinforcement learning is something that we discuss at length in advanced machine learning.
+
+So if you're interested in learning more about this process you can do that.
+
+Okay. Any other questions about this link. And how do we how do you manage this information.
+
+Yeah there is something. Yeah. Uh cross-validation. Um, cross-validation.
+
+We group observations together into training and test.
+
+Right. here within an observation.
+
+Right. This is one row in our data set to begin with. And when we split that observation up into multiple labelled data observations.
+
+So I would say it's not directly linked.
+
+But I think we'll see something that's closer more closely linked similar.
+
+So of course the idea right of cross-validation of choosing tuning parameters
+
+is available to us in supervised learning because where we had labelled data.
+
+And so by doing this, by doing this splitting, by doing some kind of exercise where we fill in some kind of blank,
+
+um, we put ourselves back into the position of having supervised data in which we can then use cross-validation.
+
+Okay, blah blah blah here, just the same.
+
+But okay, well done. Now let's cluster things together okay, here's raw data that I generated to be particularly instructive offline.
+
+What I want you to take away from this data set is there's a kind of a cloud here and a cloud over there.
+
+Okay. The left cloud observations look kind of similar. And the right cloud again observations look kind of similar.
+
+Right. That's all we're doing here in supervised and unsupervised learning. In supervised learning we had that.
+
+These were labelled in one way and these were labelled another. And then some were mislabelled. That's why we had unsupervised learning here.
+
+We just have this a bunch of data. And maybe there's something about this group that's different from that group.
+
+And that's what we're trying to learn here. Let me also say this.
+
+Now here we see this because I constructed the data in this way and because the data dimension is two.
+
+But in a real data set that would be a high dimensional point cloud.
+
+It would be very difficult for you to see this kind of grouping up. If you know the curse of dimensionality.
+
+If you've got like 50 features, how do you even cluster data? So. Well, I'm glad you asked.
+
+That brings us to the next slide. Okay. So first so actually in three slides I'll answer the question.
+
+Okay. So the answer is not where we do it visually.
+
+Instead we will try to use the data. Okay. So but first we have to as usual we have to find some kind of objective where we're trying to minimise.
+
+And so let's first think about intuitively what is a good cluster.
+
+So maybe we have an idea that points in the same cluster should be close to each other.
+
+Now closeness. That's something that we have plenty of training with right.
+
+When K-means and this and that our k nearest neighbour. Sorry we need some kind of metric to choose proximity.
+
+What does it mean to be close. And here today we just use the good old Akkadian distance because why not?
+
+But we could also use L1 or whatever else. Okay.
+
+But today Euclidean. And now for each cluster.
+
+So each groups of each. Each group of observations we compute a centroid okay.
+
+The centroid is the average point the average x in that cluster.
+
+And now this allows us to slightly grasp our idea.
+
+But things in the same class should be close to each other together.
+
+Maybe let's say that a clustering is good if every point of a centre of the cluster is close to the centroid.
+
+We'll see that this idea is actually is like quite a quite equivalent of not quite equivalent.
+
+There are problems. Let's see here. Mrs. K means in k means we are trying to partition.
+
+Okay. Partition means you split the indices into groups.
+
+These groups together form one to n so the entire dataset.
+
+And we're not overlapping. There's no intersection between these.
+
+So one observations one observation can be in S1 on S3 but not in both at the same time.
+
+That's a partition. And what do we what's the objective.
+
+The objective is the within cluster sum of squares. So here J is the sum over clusters.
+
+And then within a cluster we sum over the axes which are in that cluster.
+
+Cluster j is sj. And here what we do is we compute the distance between x and the centroid.
+
+Right. We compute the Euclidean norm squared of two.
+
+And then we just sum that up across clusters. Let's see. Now the inner sum that will be an important object.
+
+Essentially it measures how spread out a particular cluster is, right?
+
+If that is large for cluster one and small for cluster two, it means that cluster two is tightly together close to the centroid,
+
+whereas cluster one is kind of spread out from the centroid.
+
+Now you can possibly realise that this is essentially just the variance of cluster J, right.
+
+So you take the squares, sum them up, you divide it by the number of observations, you get the variance of the empirical variance.
+
+And so what we're trying to minimise here is kind of the sum of the cluster variances weighted by how large is each cluster.
+
+So these are identical objectives. K is a tuning parameter just like k and k nearest neighbours.
+
+Okay. We really like okay a tuning parameter we have. K nearest neighbours we have k fold cross-validation.
+
+And now we have k means clustering courtesy of a machine learning literature.
+
+Now how do you know. You know you have five observations.
+
+We do two dimension a cluster and two groups. So what I'd like you to do is imagine these are the clusters.
+
+Okay. These are the actual observations.
+
+And I'd like you to first compute the centroids and then the within cluster sum of squares within each cluster.
+
+Okay. We can do this big group in the middle as does it for cluster one.
+
+And everybody else does it for cluster two. If you have a question, raise your hand.
+
+Algebra. Forget about algebra. Just write down the expression. That's all that matters. We have two students who are ready to explain it.
+
+Oh. Oh, there's a dependence on your.
+
+To. Wait.
+
+For a second. In case you have any questions. Excellent.
+
+Never mind about this. Okay. Any questions to your classmates on how this works?
+
+It makes sense. I was going to ask how they did it. But I can see the final detail.
+
+Take each one and then try and make it. And then it's square root.
+
+Mean square. Yeah. Yeah. Okay, great. Thank you. If you don't mind, let's have a look at our machine learning later.
+
+Yes. So we've already been first graded. Um, and since then, we've disappeared in a bureaucratic hole.
+
+Okay. Out of which I hope they will be spewed out to me for second grading.
+
+Um. The deadline for that is, uh, Wednesday. But of course, I would like to have the exams for second grading.
+
+So, um, we're on the case, and we'll do that as soon as possible.
+
+So apologies for the delay, but hopefully. Thursday.
+
+So. Yeah.
+
+This one included in your previous slide.
+
+Yeah. That on this one. Um okay.
+
+So we some from cluster across clusters okay.
+
+So here we will have k is equal to two. We have two clusters.
+
+And now what this what your cluster is computed are the within cluster sum of squares for cluster one and for cluster two.
+
+And now to get the total objective we have to add one together. That's why we have to do this.
+
+Same here. J is equal from 1 to 2. Okay. The students did this.
+
+Some quick question. Is that clear?
+
+Yes. Why is Adam chose this like me?
+
+Good point. Very good. I'll ask you that later as an exercise question, but, uh.
+
+Yes. Yes. I don't understand how that the WTS is in the middle of the country.
+
+Would you pick the smaller one of the principal says no, you would add them together.
+
+So this is for the first cluster, right. Cluster one.
+
+Here we sum over all the observations in cluster one and do this to minimise that this term plus this term.
+
+Yeah. How do you choose the clusters. Excellent. That'll come up next.
+
+That'll come up right after that. I love your engagement here.
+
+It's good, it's good, it's good. Now, we don't even have to motivate anything. Okay, so, uh, what was this?
+
+Uh, how many ways are there to partition five points into two non-empty clusters?
+
+Okay. I have choose two is exactly the way of choosing two points out of five.
+
+Right. But then you have to the other one that's uh, it could.
+
+So essentially so this is the correct answer to the question is, um, how many groups of size two are there in a set of five.
+
+Yeah. But then why?
+
+Do we not careful. We could have four points in cluster one and one in cluster two.
+
+We could have three points in cluster one and two in cluster two. You know we can't have five and zero.
+
+Five. Five. Two. Three.
+
+Four. Yes. Very close, very close.
+
+So do you remember the like binomial formula. So if you look in the binomial tree and you did you do this in high school.
+
+This binomial tree 1121133114641. So right there.
+
+If you sum them together what do you get. 1121 is 1331.
+
+Is that. Is the power, two to the power N, two to, the power zero to, and so on.
+
+Yeah. Right there is faster than zero, right?
+
+Yeah. So. Okay. And then you have to subtract the groups which have just zero elements.
+
+Okay. Anyway, the key point here is a lot of clusters.
+
+Way too many. Okay.
+
+You cannot possibly do the thing by trying everything at once, because there's essentially exponentially many possible ways of clustering data.
+
+Okay. So in other words, we will never manage.
+
+We will never manage to try every single cluster out. Okay.
+
+So now, um, the question as before was, well, how do we do it.
+
+The answer is Lloyd's algorithm. So basically we can try them all.
+
+So we can do something better. Then maybe you even back on your mind.
+
+There was something about convexity at some point. But this is not a convex problem.
+
+We can use that. It's not going to work. And then you might think ah but okay at least gradient descent.
+
+Now that also not doesn't work because gradient descent is a gradual strategy right.
+
+We do marginal updates. We go in the direction in this small alpha right.
+
+We go a small step downwards. But here is observation one.
+
+In group one or group four. That's you can you can you can be in group 1.1.
+
+That's another thing. I have a young group one or young group for.
+
+Right. So it's a very discrete problem. It's not a continuous problem.
+
+So this is not like a problem we've seen before. It's a much harder problem.
+
+So um, actually it's very hard to solve. So what can we do?
+
+What we will do is some kind of heuristic. Okay. In the face of an overwhelming problem.
+
+One thing you can do is to stop and think forever about the best solution. But in this case, it's a very, very hard problem.
+
+If you find a solution to this. You'll probably get a Nobel Prize. Okay.
+
+Because there's a theorem that says, if you can solve this well and you can solve any hard problem,
+
+well, and there's a lot of money to be made in these hard problems. Ah, yes.
+
+Yes, exactly. Ah. You took a class in algorithms.
+
+We did that in first year. Yeah. But it's not like if there's a it's with encryption stuff, right?
+
+Yeah. Tell us, tell us what does p equal to n p mean and why is that useful. I don't remember exactly.
+
+Anyone? Anyone? Yes.
+
+Okay. Solutions which can be checked in polynomial time.
+
+Can you then also solve for a given candidate of a solution?
+
+If you can check that a particular given solution in polynomial time.
+
+Does that mean that you can find the solution if you didn't have a candidate also in polynomial time?
+
+And polynomial. So here for all intents and purposes polynomial. Fast polynomial means fast.
+
+Exponential means not fast. And so if you can do the polynomial time it means you can do it fast.
+
+So if you can check a solution fast can you also find the solution fast.
+
+Um here we can find we can check a solution fast, but it's very hard to find it.
+
+So here's what we will do instead. But there's also a theorem which says that in any NP hard problem, if you can solve one,
+
+you can use that algorithm and transform it into a in a known way and solve any other NP hard problem.
+
+So this is an NPR problem. So if you can solve this one perfectly you can solve any other problem perfectly right.
+
+So as I said, a lot of data, a lot of money to be made. Um, and of course lot of people have tried and failed.
+
+So the alternative to finding the best possible solution is to find a heuristic.
+
+Okay, so if you're thinking about what is the best thing you should eat every day to maximise your health, it's a very hard problem.
+
+You have to study all kinds of things, right? But what you really choose is which are the free options from a senior common room.
+
+Should I eat I that's a much easier option.
+
+Now you could of course also cook all the food yourself and so on, but maybe that's not something you would do every day.
+
+Okay, so we break it down. That's very something you do very often right?
+
+Ideally we would do our life perfectly, everything at the same time and think about okay, fine,
+
+I'd like to read more of my book now, but then I'll be tired tomorrow on a machine learning lecture, so I won't do that.
+
+Right. So you make all kinds of trade offs and everything depends on everything in some way. That's really hard.
+
+And so you do some kind of simple heuristic. And that's what we're doing here is simple heuristic.
+
+So there are two simple problems. One is given.
+
+Centroid. Suppose I tell you what VMs are right. So here are your classmates computed m2.
+
+And here I compute m1. How hard would it be to figure out whether a particular observation is closer to this one or to that one?
+
+So you would be like, well, would you be able to tell me if a particular observation is closer to this centroid or to that centroid?
+
+Yes. Yes. How would you do it? I mean, just look at it.
+
+Right. Yes. So for example x is equal to three. So yes.
+
+Okay. So this is about six okay. 18.36 is 6.3 right.
+
+So let's say if I give you one when you know this one it's closer right.
+
+If I give you three it's kind of maybe a little bit in the middle, but I think it's closer to one anyway.
+
+But okay, we can tell easily if something is closer than something else.
+
+That's something we've already done for k nearest neighbours. We can do it in any dimension, but we'll do it in one dimension for simplicity here.
+
+So this is an easy problem given centroids. Find the best update right?
+
+For each point we just choose the closest centroid. For each observation, we close the centroid.
+
+Well, once we have updated the group membership, we just assigned you to belong to the group with the closest centroid.
+
+We just recompute the centroids of each group using this formula.
+
+Here just take the average of x is which are closest to that okay.
+
+And so now we'll cycle between these two. We'll update the centroids.
+
+Then we'll update the assignment and centroids when we assignment centroid assignment sample assignment okay.
+
+Any questions because you will be asked to do that now. Do you start with like yes yes you start with some random centroid.
+
+Yeah. And I'll talk about that. Here blah blah blah.
+
+So that was some initial centroids.
+
+Now if there's one thing you'd like to avoid and that is that you choose a centroid which is way out and nothing is close to that centroid.
+
+Right. Because then in the next iteration there's no nothing to take this average over,
+
+which is weird when you take the average and you take the average of a zero observations, that's not not so good.
+
+And so what do you do? Well, we just take the initial centroids as a random data point.
+
+And we know there's at least one which is closest to the data point which is itself Okay.
+
+So and then you just repeat the same thing until the assignments don't change anymore.
+
+First given the centroid until it is to which centroid is observation I closest.
+
+And in the TIF loop loop T okay.
+
+And then in the next step you update the averages by taking the average the centroids by taking the average.
+
+Okay. Any other questions. Ask away.
+
+Okay. So yeah if as I just said oftentimes we just choose a bunch of random observations to avoid that.
+
+Here we divide by zero and then we have nothing to sum over. It's kind of annoying. Okay I think it's useful to think about why it stops.
+
+And the answer is each time the within clusters of squares does not increase.
+
+It falls or it stays constant. If it stays constant for an entire loop when we're done, then we have converged.
+
+If it falls, we keep going. But there are finitely many clusters to try.
+
+And so if we have a bound from below and we we know we're never going upwards, eventually we will converge because we are finally missing.
+
+Finally, many things to try.
+
+Okay, so this is what K-means will produce pretty much on any kind of doesn't almost doesn't matter here which initial clusters you choose.
+
+Initial centroids. So. I'll see if there is an.
+
+Example. Oh no. Yeah something like this. And we use something similar.
+
+Yeah. So did you do the pigeonhole principle proof of okay.
+
+We can do it in. Uh, okay.
+
+Let's algorithm by hand. In one dimension of observations, we choose k equal to two.
+
+You start with centroid, one is equal to zero and central two is equal to two.
+
+Okay. Now you run the algorithm I work around and help you if there's any issues.
+
+Sorry I don't know if you mentioned it, but how do we determine how many centuries one is not here?
+
+That's next. That's next. Afterwards, I promise you.
+
+Why is it? Why is it so?
+
+That's why the difference. So yes, this bond is very similar to increasing, uh.
+
+Over here, but a lot of possible ways. Right. So it's just it was even earlier than six.
+
+Um, I don't know, but there's a fear, but in one dimension I made statistics.
+
+It usually does look pretty quickly, but there could be a theorem that says. Try.
+
+This. Is what I said.
+
+Because it keeps it keeps going down the road, stays with its boundaries and keeps going down.
+
+On stage. I'm using the same principle from last year and the last one is the same.
+
+So it is it is sometimes called the sandwich property of of a sequence.
+
+Right. If you have a sequence which is monotonically increasing and bounded from above and you know it converges, we're asking why.
+
+How do we know that that bounded there?
+
+Because we're finding meaning there are many clusters, but we are finding anything And the national final number is always final.
+
+I'll tell you that. That is it.
+
+And so I just want to focus on this now when we talk about the importance of.
+
+So. How is it that we start by now?
+
+What do we got? Oh, we have it. You can see it straight.
+
+Out. Yeah.
+
+Oh, yeah. Okay.
+
+Yeah. I say. Oh, yeah.
+
+Yeah. Yeah, yeah.
+
+Yeah. Yeah.
+
+So I just want to say I can't. Say that you're not that how I got this It was raining outside.
+
+So now I'm. Going to say thank you.
+
+It's good to see you.
+
+Yeah. It's not like you. Yeah.
+
+Yeah. Yeah. Yeah. All right.
+
+So if you get it right.
+
+I think so. All right. So I want to thank you.
+
+Uh, I want to talk to everybody.
+
+So that's, uh. That's not so. That's the way you said it makes sense.
+
+Okay. The problem is, when I read this slide. Right. Hieroglyphics.
+
+Oh oh. 000000.
+
+zero. 0000.
+
+Okay. The rest? Yes. So now we find the average of each set.
+
+So that's great. Oh, yes. It's just the same.
+
+But that's not the same thing.
+
+So it's not zero. So close. It is set to 0.023 and 4.99.
+
+All right. So now we take the average of those. And then we get that one which is going to be 5% of the average and the one.
+
+And now we're sorry 0232 trees.
+
+Right. And. I think that was one of the things.
+
+So. Let's go ahead and get them.
+
+Yeah. There you go.
+
+Thank you. Oh, it's not good. You can just choose to do it again.
+
+Okay. You want to? Show us.
+
+How to explain as you go along. Yeah. Um, so obviously you've got these to start.
+
+Um, and then you've got l one, one.
+
+And the only one that's closest to that is zero. And then L12 has everything else, Two, three, nine and 12.
+
+Um, then you go to um, M1 one and that still zero.
+
+Um, and one, two changes to average.
+
+All of these. Which is 7.2. Um, and then you redo these.
+
+So our two one mat captures zero, two and three.
+
+Uh, and then second round about two and two captures nine, ten and 12.
+
+Um, and then you do the M's. So M to one is now 2.5.
+
+Um, and and to do two is uh, that which is uh 10.33.
+
+And then when you do that before, when you do the hours for time three, it's the same.
+
+So, you know, it's not changing. Any questions?
+
+No. Thank you. Let's have a break.
+
+Let's try five minutes. Let's not go all the way to 15. Minutes.
+
+Does that always give you options? If you go on, then there'll be no more operational research from, uh, classes that everyone told.
+
+Wait. Why is this? How? Can you be like this?
+
+I was wrong. You remember the first year.
+
+So that would be the average. Or at least that would be five divided by three, which is 1.6.
+
+Like if you have the sequence about a bit suspicious, like, well, no questions.
+
+I just remember it's not in my class. But afterwards it doesn't change.
+
+Right. Thanks. Because it is applicable.
+
+Okay. It makes me happy. But I don't know.
+
+At least that's good. Yeah. Why are you doing.
+
+This. Oh. Uh, so we know, let's say there are ten possible combinations that will decrease.
+
+The worst thing that could happen is that we try every single one out.
+
+Each time you go down, down, down, down, and the worst number of the situations we could have would be that bad online or whatever.
+
+Um, and so that's the problem would be if you could sometimes.
+
+Let's say this first or second we go down, but then try to improve a second and pick up the first one.
+
+Then you go on a subject that would take forever. You wouldn't get that.
+
+But the thing is, if you go down, down, down, down the line.
+
+So you know what you mean. You know what you mean.
+
+Eventually, because we never go back to.
+
+The original principle. Do you want to explain?
+
+That. I hate. It.
+
+I just want that. One horrible.
+
+Okay. And that is usually all the truth. It doesn't matter if it's something that is secret.
+
+No secret about it, then. What is it? I don't know if that's okay.
+
+I think I was wrong, but I know something else about the subsequence.
+
+Aha! I was in the rose and found itself.
+
+And it has a convergence of symptoms or And so I finally get some sequence.
+
+Exactly. Sorry I was wrong. You have a sequence like this.
+
+That's interesting. Element in the sequence. And the proof is you have to find the convergence of sequence.
+
+Skip this interval between pieces. And now we have two pigeonholes. And we have inherited many members of the sequence.
+
+And so there's another one which says imagine you have three pigeonholes and integer coefficients.
+
+And they will put them all at least fiction. All. Right.
+
+So in this interval we have seen the remaining sequences.
+
+It has been by half at least in one of the two by completely many different things.
+
+Because otherwise the entire sequence. So now, as I said it all in here.
+
+What do I do? I didn't have. Then there must be many, either here or there.
+
+Let's save this bill. I'll cut in half. It must be either here or there, you see.
+
+However, it is an expression of the spirit. And that's how you see what has happened.
+
+I'm sure you've done that too. I'm sorry.
+
+Oh, yeah. How did you do this? You always find that the monotone is something like this.
+
+Oh, by the way, you follow it. Okay. Excellent. It's also very nice. Also, using the limit for something so you can use inferior.
+
+Superior? Yeah. Yes. Very nice. Very nicely. Beautiful.
+
+I love to teach math, but unfortunately. Well, no, I also love to teach myself to.
+
+Yeah. Yeah. Yeah. Thank you.
+
+Okay. Let's move on. Uh, okay.
+
+We'll skip to compute the, uh, within cluster sum of squares.
+
+You know, that's just whatever. Bla bla bla bla bla bla bla bla bla.
+
+Okay. Now you know, now I've been asked on repeated occasions how many clusters.
+
+Well, let me tell you. It's a bit like a and n.
+
+And there's a monotonicity here too. For k and n the training error would increase or decrease as we increase the k.
+
+Decrease. Wait. Also, as we increase k, does the training error increase or decrease?
+
+Hold on. Quiet. Close your eyes.
+
+Hands up if you think. Increase. Okay.
+
+Hands down. Hands up! Everything decrease. Okay, so SK increases the training error.
+
+So there was. Most people were voting for decrease. Yeah.
+
+But remember for k is equal to one. What's the training error. Zero.
+
+So how much can it decrease from zero for case equal to n k nearest neighbours regression was the average.
+
+That's the highest training error. Okay. So k nearest neighbours is increasing.
+
+The training error is increasing in k. Okay, am I confused?
+
+Everybody's looking at me as if I were confused. It could be, but I'm wrong. Can somebody make an argument?
+
+If k is an, then is the trading error, not zero?
+
+Now when k is equal to n, we take the average of the n closest data points, which is the total average of k.
+
+Exactly. For k nearest neighbours. Now hold on, hold on I'm talking about k nearest neighbours.
+
+Nearest neighbours. Oh, so that could be explained by confusion.
+
+So I was trying to talk about k nearest neighbours because where we have training and test error here we don't have training and test error.
+
+But sorry, sorry, you were probably all right. Everybody was probably right.
+
+Except that everybody was thinking that's because I moderated this horribly. So so apologies as oh me.
+
+So for k nearest neighbours it's monotone. And for k means it's also monotone.
+
+And here, as you said, can you explain why k is equal to M?
+
+Um, because every point has its own cluster.
+
+Then there's no distance. Okay.
+
+Exactly. Exactly. You're correct. Very good. Um, but this clustering is not useful.
+
+We want to. We do want to cluster things together. Okay. Even if they're not exactly identical, they're still kind of similar.
+
+Okay. So we can choose K by minimising the within cluster sum of squares.
+
+Just like for k and n we couldn't choose k by minimising the training error because we would always choose k is equal to one except.
+
+But here we choose k is equal to n okay. Now.
+
+There's no good answer for how do we choose k. Okay.
+
+I'm very sorry to tell you this. That's because for k uh, for, for unsupervised learning, we don't have really a test error.
+
+We never know. Oh, here's a new observation. It would have been in this group because we made up the groups.
+
+If we set k equal to n, this will get a lower even. Sort of.
+
+You could imagine you get new access, new features.
+
+And the more groups you have are better because the distance to the closest group will be better.
+
+But it doesn't mean that you did anything good. Okay, so in other words, what k you should choose really depends on the application.
+
+So for example, let's say in the olden days you like this is often done in marketing or something.
+
+Right. So you're trying to figure out how many different ads should be run, right.
+
+So imagine you can run free ads. That's your advertising budget. And you want to give each person the best ad that they would most respond to.
+
+Right. So, um, let's say young people, right, would be one group, middle aged people and old people.
+
+We can produce one group with young person or introverts or whatever who is popular with young people.
+
+Then one person who is popular with middle aged people, and then one person who's popular with old people, that would be free ads.
+
+And the question is, um, we would be constrained by the advertising budget.
+
+Okay. Today with AI, of course, everybody could in principle get their own targeted ad because it's much cheaper not to produce an ad.
+
+Um, and so one thing that people have done for ages is to do this, what we call the elbow approach.
+
+Okay. So if you have the within cluster sum of squares and here you have k okay.
+
+Um k is equal to one. Everybody is in the same cluster will be pretty high within cluster of squares.
+
+Right. And adding another cluster will decrease it and say it goes here.
+
+Adding another cluster will also decrease it. Is it that linear?
+
+No, we have no clue. But oftentimes it looks like this.
+
+Okay. There's what we call an elbow. At some point, it stops being pretty dramatic and it's kind of slow decay.
+
+Once you reach a slow decay, you would say, okay, stop here. Okay.
+
+You can formalise this also.
+
+Maybe you've heard or you will hear at some point about the Bayesian information criterion or the archaic information criterion.
+
+That's just a formal way of doing exactly this thing. But visually it's clear.
+
+Right. Sorry.
+
+Uh, BIC and AIC. So BIC is Bayesian information criterion.
+
+So what you minimise there is essentially, for example, the objective plus two times the number of clusters.
+
+For example okay of a log number of clusters whatever.
+
+Some kind of penalty. Right. Much like in regularised regression. But you can already traumatise enough there.
+
+So I'm going to leave it there. Okay. Now units matter.
+
+This is much like regularised regression. Okay. And I feel I'm not sure if I explain it.
+
+Well, there. And since I'm slowing down the lecture, I figured now's my chance.
+
+So since we are doing distances, it all depends on the units of features, right?
+
+So imagine you cluster households by income and by age.
+
+Um, there's much more variation in people's income in pounds than in people's age.
+
+So if you cluster in this way, basically you cluster people with the same income together because we age by comparison,
+
+whether even if you're 40 years apart, which is quite the difference, right?
+
+Um, if you both make £200,000 a year.
+
+You know, that's such a small sort of a difference of 40 squared.
+
+It's just much smaller than the difference between 200,000 square and 150,000 squared.
+
+That's 50,000 squared. That's a lot. So the units matter.
+
+And so we do the same thing that we always do when we do anything that matters with units is to standardise.
+
+Okay. We've done this for La Cerro and all these other approaches. So subtract we mean divide by the standard deviation.
+
+And that's it. Okay. So I promised and here is the delivery.
+
+Imagine you can you take a set of points on X if you want.
+
+Now show that the vector C which minimises the within sum in cluster sum of squares is in fact the average.
+
+And honestly let's do it for k. For a t is equal to one one dimension. How would you show that?
+
+Yeah, but what if you've already seen this proof somewhere, and all you have to do is to just recognise it?
+
+Um, regularisation is a no, but OLS does the lambda.
+
+So yeah, all s is better or less is better than regularisation. What is OLS doing?
+
+If you take the sum of squares that are residual sum of squares.
+
+Now how do we bring this into uh what is the oral sex and what is the OLS?
+
+Why? Yeah. So I want to sort of emphasise here the OLS OLS analogy.
+
+Right. So this is something I want to ask you. What is in OLS?
+
+So I'm going to have OLS. I'm going to have x OLS.
+
+What is the outcome you're trying to predict. X indeed it's x this x here.
+
+That's the y and the x OLS is just the intercept.
+
+And if you run a regression what you get is yeah just be average right.
+
+You did this with seven and week two running.
+
+Yeah. If you run a regression with an intercept and a single variable.
+
+Exactly. Or just the intercept. Right. You just get the mean back. We can also derive it by hand.
+
+But maybe after the lecture. I should tell Simon.
+
+Why was, do you have to write an exam in econometrics? Yeah.
+
+All right. Okay.
+
+All right. Okay. So this was a total success. And let's go on. Um, but do remember it.
+
+Okay. It's very often you run a regression on the intercept.
+
+You get the average. You can try it out in R or whatever you do with, uh, last time.
+
+Okay. To try it out. Um, and if you want to see derivation, Poisson and post derivation, I'll let someone else post a derivation if you want.
+
+Okay. Uh.
+
+Actually let's skip this, skip this. Blah blah blah blah blah blah blah.
+
+Okay, I'll upload this with the solutions okay. Let's move on to dimension reduction.
+
+So very often we have features which are strongly correlated. Right. So I gave a bunch of examples from finance earlier I won't repeat but here it is.
+
+Um but you could also think of macro indicators right.
+
+For countries which have high GDP also have high wealth also have high life expectancy for the most part.
+
+Okay. So recently the US was a, um, outlier here that the GDP was increasing and the life expectancy decreasing.
+
+But for most countries these usually move together. Okay.
+
+Um, and so what do we want to do. We have some x which is high dimensional.
+
+And we want to summarise it with a z which is smaller smaller dimensional. We want to lose as little information as possible.
+
+Okay. We want to throw away as much as we can and lose as little as we can.
+
+Now what does that mean? Okay. Imagine compression.
+
+So this is done. For example, if you send uh, you use any chat service of your, of your liking.
+
+Right. You send a picture by default. The picture would be compressed.
+
+Right. So phone cameras are now quite, quite reasonable.
+
+If you send a picture to somebody else, by default, it will be decreased in quality.
+
+Okay. Just because it's expensive to send stuff over and you're not paying.
+
+So someone has to pay so they won't pay and do so quality. Right. So you can also do it for visualisation.
+
+This is I think one of the most important aspects right.
+
+So. When you work you know many of you were going to finance.
+
+Let's go into finance. And there are some senior people in there right in your group.
+
+And you have a dataset with a lot of axes and, and that very often they'll be like,
+
+okay, you know, this machine learning stuff is nice, but, you know, could you really.
+
+Could you, could you bring it down to a smaller dimension? Because I can't really imagine how a picture would look like in a lower dimension.
+
+Well, if you want to bring it to a lower dimension, you can do PCA. Okay.
+
+So we can do this approach. We will see now. Okay.
+
+And you can also do this to run a supervised learning algorithm where you have much fewer axes.
+
+Okay. So that's one way in which you can try to walk away from the curse of the curse of dimensionality.
+
+Okay. And for that first we'll do a little bit of geometry.
+
+Okay. You've seen this I think in high school. But now of course we do it in high dimensions.
+
+So. We call a vector a direction if it has length one okay.
+
+What is the length? Euclidean distance. The sum of squares of the elements and then the root of that.
+
+Okay. And now we take an x and we compute the score. What's the score?
+
+The score is just the inner product of x and the direction, meaning it is the sum of all the component by component products.
+
+Okay. So that the score of x I along v.
+
+Now geometrically, it turns out that the inner product is related to the cosine.
+
+Okay. So um, you have to be careful about the length of the vectors.
+
+But if you divide here by the length of vectors you just get the cosine. So I'm sure you've seen this in high school for two dimensions.
+
+That was the cosine formula. And here's a picture that you probably have seen in high school about it.
+
+So here is a vector v vector direction has length one.
+
+Here's a vector x. Now the yellow line over the dashed line actually is the.
+
+Essentially anything that could be represented as a multiplier by multiplying the vector v with a scalar.
+
+And that's a line right here.
+
+This would be two times v. This would be minus one times v.
+
+This would be minus one half times v and so on. Right. And now the projection is the score times v.
+
+It is exactly the vector. Imagine there's a light shining perpendicularly to the to this.
+
+Okay. So from here in this direction and we have a shade of the n shade n is exactly this this point.
+
+And so that's probably how we discussed it in high school. Right.
+
+So this is a projection of ex on sort of, um, the ray spanned by the.
+
+Itself. It's an orthogonal projection. All right.
+
+And so, as I said, dividing by the norms, you can define the cosine of the angle between the two vectors.
+
+Let me just show here. This is what we mean by the angle between the two vectors.
+
+Okay. So this would be two vectors which have a small angle.
+
+This would be two vectors which have a larger angle between them. That's a really large angle.
+
+Here again right. We look at this angle possibly.
+
+And there will be a smaller angle in some way. Again the biggest angle in some way is 90 degrees.
+
+Okay. So this is called the cosine similarity.
+
+And if you imagine the cosine where it starts at one goes down minus one zero and so on.
+
+Um, if a cosine similarity is one, then the two vectors shown look direct are looking in the same direction when the cosine similarity is zero,
+
+when they are exactly orthogonal. I think people are looking at me like, uh, the first time I hear about the cosine.
+
+So let's just let me just. One.
+
+Okay. Yes. Zero. What is here? What is zero on the x axis?
+
+90 degrees. Okay. Some of you have maybe seen it in other.
+
+Another measure. Yes.
+
+Pi over two. All right. And then here I have pi over 80.
+
+right? He has a free RFP or two.
+
+70. And then here you have, uh, 360 or 2 pi.
+
+Okay. Depending on which way you measured it. Okay. So.
+
+90 degrees. Right. Means zero cosine similarity.
+
+What's up? Okay.
+
+Sounds like fun memories with the cosine. All right, so the cosine similarity only depends on the directions but not on the length.
+
+Okay guys, come on 15 minutes. Okay. Then you can exchange memories. It doesn't depend on the length because you divide by the length.
+
+Um, okay. And this is. And it turns out this is used in large language models to measure the similarity of text.
+
+So if you take advanced machine learning, you see a lot of cosine similarities to essentially learn how to update the sort of the meaning of words.
+
+So the curse words are quite confusing. So for example, um, the word interest, right?
+
+It could be, um, Romeo's love interest was Giulia, right?
+
+That's an interest. That's a way of in which you can use the word interest or.
+
+Oh, I went to a science museum. I'm very. I have a strong interest in dinosaurs.
+
+That's a way in which you can use a word interest. Or you can say, oh, geez, I'm paying a lot of interest on that phone.
+
+And these are all the word interest, but there's very different meanings of a word interest.
+
+And so large language models had a lot of struggle for a long time to figure out which kind of interest you're talking about.
+
+Us, you would say. I am very interested in dinosaurs. Right?
+
+And then the idea replied, by which I should be. Oh, have you heard about Tyrannosaurus Rex, the king of dinosaurs, or whatever?
+
+And then said the reply would often be. Interest rates have recently been rising due to the decision by the federal government.
+
+Okay, so it took the word interest and, um, had a single meaning to it.
+
+And what we have to do in large language models is because language is so complicated and there's this dependence, right?
+
+Wherever context decides how a word is interpreted, we have to let the context tell us how to change,
+
+to change the meaning of a word, and we'll use a cosine similarity for it. So if you take AML you will learn how to do that.
+
+Okay. So here's the cosine similarity.
+
+Um. By looking at it, which one is larger?
+
+Cosine ab or cosine AC? Sorry, AC or larger.
+
+AB. Angle is what?
+
+Yes. Okay. Let's do this again. Okay. So I've had two people say the opposite thing.
+
+Let's have a vote and see if the wisdom of a majority. Okay. Wisdom of the crowd.
+
+Let's see. Cosine of a and b is smaller than cosine of AC and up.
+
+Cosine of a and b is. I've got what you wanted to have the other one.
+
+And uh okay. So maybe.
+
+not. Okay, so I think it was about 5050 split.
+
+So maybe let's go over the exercise. But I wanted to skip. Okay. So, uh, you were quite adamant.
+
+Right. So you want to show us the cosine similarity of A and B? So it's, um, uh, this is something that happens in large language models too.
+
+And so we have words and we present them as vectors of numbers.
+
+Okay.
+
+So here, just for good measure, um, inflation is represented as a vector with these numbers and rates is represented by a vector of these numbers.
+
+Okay. So this is exactly how we do in large language models.
+
+And now somebody please compute the cosine similarity for a and b and somebody else for a and c.
+
+Oh. Okay.
+
+Let's remind the formula. Okay. So the formula is a, uh, scalar product B divided by the norm of A times the norm of B.
+
+Right. Here. Here also.
+
+You have a scalar product C divided by the norm of a norm of C.
+
+Now yes. Could you do one.
+
+You can choose which one. Thank you.
+
+And who wants to do the other. One.
+
+What about. You do that in a.
+
+Way that. Pretends to work.
+
+Right. And then. Oh my gosh, that's a little trick.
+
+Oh. I see.
+
+Yeah. Yeah. So this is good enough, actually.
+
+Yeah. You have. Yeah. So is it a topic two?
+
+Sorry. Sorry. Okay. Exactly.
+
+So it's two divided by four. Whatever. The root of 20, 22 or 20.
+
+Okay. Thank you. All right. So here we have a summary of one.
+
+Okay. Point exactly the same direction. How can we tell? Well, this is three times.
+
+This year is three times that. Right. That means they are already pointing in the same direction.
+
+I just have different links. It was just a trick. This one is a real example where actually the don't point in the same direction here.
+
+So let's say the 26. And the bottom is really a 20.
+
+And then we have a rule of 20 times of 20. So this is approximately 0.1.
+
+But actually I think 0.09 or something like that.
+
+So as we can see here the embedding also the representation of a word with a vector is closer for a and b than for a and c, and so.
+
+Maybe it's not numbers up entirely, but hopefully you could imagine with interest and rate that sounds like it should often be come together.
+
+Whereas football and rate maybe sometimes not over time.
+
+Okay. All right.
+
+Now what we will do is to represent the data in a single big matrix.
+
+Okay. So we have in observations each has length dx. Now each row we call that x I prime okay.
+
+Then the vector of all scores is x times v.
+
+Right. Row times column row times column. So it's essentially just yeah exactly that.
+
+And if we sum them and first square them, and then some of them, we get the sum of squared scores, also known as SS.
+
+Now, you don't have to remember that. I just meant that, um, since the data has mean zero.
+
+Okay. It turns out also this here has the interpretation as the variance of a data along a direction V.
+
+Okay, that's a very interesting interpretation because variance is something that we can really we have a good grasp of it.
+
+Right. So you understand the variances really well. Now what is the first principal component of this data set.
+
+It is the direction. So these are this is a vector. So here we minimise over all vectors which have length one.
+
+And we're trying to find the vector such that the sum of squared scores is actually quite useful.
+
+Um, is as large as possible. That's the first principal component.
+
+Okay. In other words, it's trying to find the direction along which whereas the most variation in the data.
+
+I'll show you an example in a second. Okay. Now this is the first principal component.
+
+And then the second principal component is the one which minimises a maximises the scores and is orthogonal to V1 to the first principal component.
+
+Okay. So otherwise we would choose the same one of course. So that's principal component analysis.
+
+Then you go on the third. The third principal component is the direction along which where's the most variation and which is orthogonal to v1 and v2.
+
+Okay. So are there many orthogonal directions. Yes.
+
+Why? Because well I can't imagine it more than three d.
+
+But let's say there's like ten of these one right? In ten dimensions.
+
+How many orthogonal vectors are there? Ten. Right.
+
+It's e1 e2 e3. Do you remember the vector of zeros which has one one somewhere.
+
+And then there. Okay.
+
+So let's see that in an image. Here's data I created. Um you see here the first principal component is this one.
+
+So this is a Gaussian cloud. And along this direction where's the most variation.
+
+This is a little bit upward sloping. So it's mostly X1 but a little bit of x2 also.
+
+Okay. And this would be the second um principal component.
+
+You know it has to be that because in two dimensions it's just the orthogonal thing.
+
+And in two dimensions you have only two orthogonal vectors. Now let's take this data set and do it ourselves.
+
+Imagine we have these four observations. There are mean zero.
+
+You can take my word for it. Now I'm going to tell you.
+
+The first principal component is one of these three vectors.
+
+So what we do now is to compute the score of each vector and see which one maximises the score.
+
+Okay. So we'll do that as follows here group one.
+
+In the middle you'll look at VA and compute um the norm of xv for v for the two groups on the side.
+
+You look at VB okay. You look at the norm of x times VB and everybody in the back looks at x times VC.
+
+My question. Where's the snow?
+
+Yeah. Yeah.
+
+That's good. So you're looking at the BB. Right. So we have to eat.
+
+Okay, we have to do this. Okay.
+
+In this case we have. This is b at least x one.
+
+So you get. Three times one plus 1 to 1.
+
+Okay. Okay.
+
+So you'll be explaining that one. Yeah.
+
+Yes. It's going to.
+
+Be. Okay.
+
+Um. Someone for VA? Yeah.
+
+Go for it. Maybe. The NVC.
+
+From the back. Bay. Is a bit more annoying.
+
+So if you just show us the first X1, transpose the score.
+
+This is a bit more work right here. This one. This time I always take this one.
+
+Yeah, I'm just a good X1.
+
+I won't do that. That makes sense.
+
+So. Yeah. Oh. How's it going over here.
+
+Oh. All right. Yeah. Why did you do I think I wanted to know.
+
+You and you. Okay.
+
+Yeah. Go on. Go. Okay.
+
+This is. I am just writing. Okay. We just do A, B and B then.
+
+Excellent. Let's do this slightly lower so you can see better.
+
+Thank you. You want me to write XB as well or.
+
+No, no, no, this is fine. Uh, is that correct?
+
+First. Right.
+
+So here we have, you know, row times column three times one.
+
+One times zero. You get three row times column. It's always the first component right when you have to square it.
+
+Um and so on. Okay.
+
+Good. Uh.
+
+Now, I hope that VC is not the one which has. But here I have a solution anyway.
+
+So we find that these are the scores. Okay. So which direction is the first principal component?
+
+VB right. VB is the first principal component.
+
+Um. Now I give it away. Okay. The second principle component must be orthogonal, right?
+
+Since our other direction here is one one times the scaling factor.
+
+This one has to be one minus one, because if you take a scalar product between one one and one minus one, you get zero okay.
+
+So you don't have to solve anything in two dimensions. If we know the first principal component, you know the second one.
+
+It's a nice little trick. And then what.
+
+Share in the data. Does the first principal component explained. Remember these are the three numbers.
+
+So. Huh.
+
+Okay okay. Hold on one step ahead of me. Okay.
+
+So here the share of data which is explained by, um, by the first principal component is 32 divided by 32 plus eight.
+
+Okay. So conceivably that would be something like 80%.
+
+I think so because five times it is.
+
+Yeah. Okay. So you just take the sum of the squares.
+
+And yeah. That's it. I think that's all.
+
+And here's a picture. Okay. Here. The data is nice.
+
+So we see the first principal component is this one that goes in direction one one.
+
+Okay. And I think you can really see that the most variation is along that direction which goes just like that.
+
+There are variation here in this direction. And then to go in this direction is not so much from here to there.
+
+There is not so much, right? Once you project everything, you kind of know a lot already about the data point.
+
+Okay, now we know. Okay. I slowed down, but I slowed down so much.
+
+Now I'm in trouble. But maybe we can go a little bit over time.
+
+Okay. So. Now, of course, in real life, we're not given a bunch of candidate directions.
+
+You have to actually figure that out yourself. And so for that, we'll ask computer to give us a singular value decomposition.
+
+That's just a command. I've uploaded the code for all the figures in the lecture to canvas already.
+
+So X would be your matrix M, and you write it as a product of three matrices U, sigma, and V.
+
+X would have n rows and columns. So that would be the m and l.
+
+And now. The cool thing about the singular value decomposition is that the you, the sigma and the v they have very particular properties.
+
+Which is that both u and V are orthogonal orthogonal matrices.
+
+Let me see. Mess with it. Or some linear algebra class. No.
+
+So a matrix is orthogonal if.
+
+U transpose u equal to b identity. That means orthogonal.
+
+It means that you transpose is u inverse.
+
+Very nice because computing the inverse in general is really annoying.
+
+But for orthogonal matrices it's not. It's very fast.
+
+Very fast. So okay, that tells us that this is something really nice.
+
+Uh, for the matrix, um.
+
+V is also orthogonal. Okay. What's the difference here between them is the dimension.
+
+Okay. So u has to be m times m because the result has to be m times L.
+
+Right there. Right is l times L. And now the middle has to have dimension m times L.
+
+Right. And the middle matrix sigma is diagonal in the sense that only row one column one then row two, column two, row three, column three, and so on.
+
+Only these are nonzero. Everything else is zero. Everything off the diagonal is zero.
+
+And even better, the numbers are all non-negative and they are sorted so that the first sigma is the largest one.
+
+Okay. So this just comes out of nowhere for us. This is just some repetition to figure this out.
+
+We just take it and run with it. Now visually we try to understand though u and V are rotations okay.
+
+And sigma is a stretching matrix. So rotation. You can imagine if you rotate.
+
+Rotating back is not very hard. Okay. That's kind of orthogonality.
+
+And the diagonal matrix just multiplies the first component with sigma one one and the second with sigma two two.
+
+So you can imagine how it's kind of a stretching matrix right. So I've made a little image of this blah blah blah.
+
+This is just explaining the image. So what I've done is I've taken a couple points on the unit circle okay.
+
+They all have norm one. And now the question is what happens as I apply a matrix M to them?
+
+So I compute matrix M times this point matrix M times that point.
+
+Right. Each of these points have two coordinates. So it's a normal vector.
+
+So I've chosen these points to be on the unit sphere so we can see the rotation.
+
+Okay so I've highlighted two points here. There's 0.0 and 0.3.
+
+And now you see that it's kind of like taking this and rotating it kind of like that.
+
+You see that that is the application of L transposed times x.
+
+And now we multiply the result of this with sigma here.
+
+I already told you okay v transpose x times x. So you get the rotation.
+
+Now I am multiplying the same thing with sigma. Sigma multiplies the first dimension with a large number and the second one with small number.
+
+It's always like that because they are ordered And then we have another rotation.
+
+So we get the bad shape out.
+
+Okay. So this is not I think this is useful intuition. Um, okay.
+
+And it turns out the singular value decomposition directly gives you the principal components.
+
+Because imagine X is demeaned. You take off the averages.
+
+And now you have the SVD. You sigma V transpose.
+
+It turns out the columns of V are the principal components.
+
+That's it. You can just read them off. Okay.
+
+Be careful though. Here we have a V transpose. When I say the columns of V, I mean, you know, columns of V, not of V transpose.
+
+The scores. You can also read them off the other part.
+
+And if you take the norm of the scores, we can use your orthogonality in a nice way.
+
+Okay, so if I can find my razor. Someone see how this works?
+
+Why is the norm of XV this.
+
+So what's the norm of. I'm just going to do it with one XP.
+
+Okay. With a big matrix. Right. Two squared.
+
+One way I can compute the norm squared is I just take x v transpose x v.
+
+Right. Uh, sorry, sorry, sorry.
+
+I got something going wrong? XV sorry sorry sorry sorry sorry.
+
+Yeah, I can do it like this one. Um, but this is also U Sigma transpose.
+
+U Sigma. Right? And what do I do if I take a transpose of a product?
+
+Transpose of the product? Let's take it again.
+
+And reverse the order. Exactly. Uh, Sigma transpose, U transpose u sigma.
+
+Now, what do we see? D squared.
+
+Sorry. It's u squared.
+
+Yeah. No. Not really. It's a matrix, not a number. What does u transpose?
+
+U. The identity matrix.
+
+Because it's an orthogonal matrix.
+

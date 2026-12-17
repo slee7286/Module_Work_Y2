@@ -1,0 +1,266 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Machine Learning}
+\fancyhead[R]{\small Study notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{gray}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{gray}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\LARGE\bfseries Machine Learning: Reinforcement learning and bandits\par}
+  \vspace{0.6cm}
+  {\large Machine Learning\par}
+  \vspace{0.3cm}
+  {\large 2026--27\par}
+  \vfill
+  {\small CITATION-FREE STUDY NOTES: content not independently fact-checked\par}
+\end{titlepage}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\section{Lecture 10: Reinforcement learning and bandits (7 December 2026)}
+
+\label{lecture:10}
+
+\subsection{Sequential decisions: why a good action can look bad today}
+\begin{itemize}
+\item \textbf{Environment.} In state $s_t$ the agent chooses $a_t\in\mathcal A(s_t)$, receives a random reward and moves to $s_{t+1}$ according to $p(s'\mid s_t,a_t)$. A policy maps available information to actions or action probabilities. For horizon $T$ and $0\le\beta\le1$, maximise $\mathbb E_\pi[\sum_{t=1}^T\beta^{t-1}R_t]$. At $\beta=0$ only the first reward matters; at $\beta=1$ all periods count equally.
+\item \textbf{Maze example.} State is position; walls restrict possible moves. The robot succeeds in moving as intended only 80\% of the time. Carpet or a slope can carry a cost; reaching the exit earns a large reward. Discounting rewards earlier arrival. Specifying payoffs and transition rules is explicit programming; learning which route to take from trials is not.
+\item \textbf{Failure modes.} A badly chosen reward can encourage the wrong behaviour. Unknown transitions make simulation assumptions consequential. A chess position changes which moves are feasible, and the state space can be too large to list (the curse of dimensionality). A win at the end does not say which earlier move deserves credit. Finally, collecting information about a promising action may require sacrificing reward now.
+\end{itemize}
+
+
+\subsection{Bandits: the opportunity cost of learning}
+Remove changing physical states but keep uncertainty about rewards. A firm trying prices with unknown demand, a decision maker allocating treatments and a worker comparing employers all face this tension. A bandit is a simplification: it assumes a stable reward law for each action and ignores effects such as today's price changing tomorrow's demand.
+\begin{itemize}
+\item \textbf{Information.} Let $A$ be the number of arms. Arm $a$ pays a fresh reward with conditional mean $\mu_a$ when pulled. Only the chosen reward is observed. At time $t$ policy $\pi$ picks $\pi_t$ using past actions and rewards, not the current unobserved draws. An oracle always chooses $a^*\in\arg\max_a\mu_a$. Define $\Delta_a=\mu_{a^*}-\mu_a\ge0$.
+\item \textbf{Discounted expected regret.} The gap between the oracle's and the policy's objectives is
+\[
+ R_T(\pi,\beta)=\sum_{t=1}^T\beta^{t-1}\bigl(\mu_{a^*}-\mathbb E[R_{\pi_t,t}]\bigr).
+\]
+This is not the difference from the best realised draw each period. A lucky outcome from a bad arm need not imply a good decision.
+\item \textbf{Regret decomposition for $\beta=1$.} Write $T_{a,\pi}=\sum_{t=1}^T1\{\pi_t=a\}$. By the law of iterated expectations, conditioning on the history and chosen action gives $\mathbb E[R_{\pi_t,t}]=\sum_a\mu_a P(\pi_t=a)$. Hence
+\[
+ R_T=\sum_{t=1}^T\sum_{a=1}^A\Delta_aP(\pi_t=a)
+ =\sum_{a=1}^A\Delta_a\mathbb E[T_{a,\pi}].
+\]
+In words, multiply each mistake's cost by how often it is made in expectation. Optimal arms contribute zero. Discounting would require weighted counts, not ordinary pull counts.
+\end{itemize}
+
+
+\subsection{Greedy choice and the cost of early bad luck}
+Try each arm once. Recompute the empirical means and play the largest, updating only the chosen arm. Store its count $n$ and mean rather than its entire history:
+\[
+ \bar X_{n+1}=\frac{n\bar X_n+X_{n+1}}{n+1}
+ =\bar X_n+\frac{X_{n+1}-\bar X_n}{n+1}.
+\]
+Replacing $1/(n+1)$ by a constant $0<\alpha<1$ weights recent outcomes more heavily. That is an exponentially weighted update, not the ordinary sample mean.
+
+\paragraph{Practice: can greedy get stuck?} Two independent arms pay 0 or 1, with success probabilities 0.6 and 0.4. Greedy tries each once and $\beta=1$. What is the probability it never plays arm 1 again? Use the decomposition to lower-bound expected regret after $T$ periods. How does it grow?
+
+\paragraph{Lecture argument and tie qualification.} Arm 1 fails while arm 2 succeeds with probability $(1-0.6)0.4=0.16$. The first empirical mean stays zero, the second stays strictly positive at every finite date, even if all later draws fail. Thus, with probability at least 0.16, arm 2 is used $T-1$ times and
+\[
+ R_T=0.2\,\mathbb E[T_{2,\pi}]\ge 0.2(0.16)(T-1)=0.032(T-1).
+\]
+The lower bound grows linearly, as does the trivial upper bound $0.2T$. The 0.16 event is sufficient. It is the exact probability of permanent lock-in if initial ties always favour arm 1. With both initial outcomes zero, a different tie rule can also lock the policy into arm 2. The question does not specify ties, so there is no unique unconditional exact answer without that convention.
+
+
+\subsection{Explore first, then commit}
+Choose an integer $S\ge1$ with $AS\le T$. Try every arm $S$ times. Choose $\tilde a$ with the largest sample mean and use it for all $T-AS$ remaining trials regardless of later news. With no discounting,
+\[
+ R_T=S\sum_a\Delta_a+(T-AS)\sum_a\Delta_aP(\tilde a=a).
+\]
+The first cost is paid deliberately, the second only when exploration misleads us. $S$ denotes trials \emph{per arm}, not total exploration time.
+
+\paragraph{Practice: independent normal rewards.} Suppose $A=2$, $R_a\sim N(\mu_a,\sigma_a^2)$ independently across arms and draws, $\mu_1>\mu_2$, both standard deviations positive and known, and $\beta=1$. Find the probability of committing to the wrong arm and the expected regret.
+
+\paragraph{Worked derivation.} Let $\Delta=\mu_1-\mu_2$. The difference $D=\bar R_1-\bar R_2$ has mean $\Delta$ and variance $(\sigma_1^2+\sigma_2^2)/S$. Subtract the mean and divide by the standard deviation. With $\Phi$ the standard normal CDF,
+\[
+ p_{\rm wrong}=P(D<0)=\Phi\!\left(-\frac{\sqrt S\,\Delta}{\sqrt{\sigma_1^2+\sigma_2^2}}\right),\qquad
+ R_T=\Delta[S+(T-2S)p_{\rm wrong}].
+\]
+Normality makes a tie probability zero. Larger noise or a smaller gap makes the ranking harder. At $2S=T$ no trials remain for commitment; the probability still describes the ranking but cannot affect regret.
+\begin{figure}[H]\centering\includegraphics[width=.77\linewidth]{figures/c330379c97f4dc46f66a69721b36ae2bb238d267332d1b9d6183967bfe0e1cd0.pdf}\caption{Exploration cost, expected cost after committing and their sum. Lecture 10.}\end{figure}
+For the accompanying script $T=100$, $(\mu_1,\mu_2)=(1,0)$, and $\sigma_1=\sigma_2=3$. The error probability is $\Phi(-\sqrt{S/18})$. Evaluating $S=1,\ldots,50$ gives a minimum near 27.60 units of regret at $S=14$. The crossing of the two cost curves need not minimise their sum: compare changes, not levels. The optimal choice depends on unknown reward gaps.
+
+
+\subsection{Upper confidence bounds: let uncertainty guide exploration}
+\begin{itemize}
+\item \textbf{Optimism.} Try each arm once. For each arm form a plausible upper value $B_a$ for its mean; play the arm with the largest bound, update and repeat. A large mean favours exploitation. A wide interval encourages learning about an arm that has rarely been used.
+\item \textbf{Calibration.} At fixed sample size with normal rewards and known $\sigma_a$, set $B_a=\bar X_a+z\sigma_a/\sqrt{n_a}$ with $z=\Phi^{-1}(1-\delta)$. Then $P(\mu_a>B_a)=\delta$. Smaller $\delta$ increases the bonus. A one-off fixed-sample guarantee is not automatically a simultaneous guarantee at all adaptive times. The algorithms below use tail bounds rather than exact normal quantiles.
+\end{itemize}
+\paragraph{Practice.} Arm 1 averages 7 in 10,000 trials. Arm 2 has paid 4, 6, 8 and then 6. Take $\sigma_1=5$, $\sigma_2=2$ and $z=2$ ($\delta\simeq0.02$). Which arm do greedy and UCB choose? What if arm 2 still averages 6 after 9 or 16 trials? What changes at $\delta=0.5$?
+
+\paragraph{Worked answer.} Greedy selects arm 1. Hold its statistics fixed, so $B_1=7+2(5)/100=7.1$. Arm 2 gives $6+4/\sqrt{n_2}$, hence 8, $7\frac13$ and 7 at counts 4, 9 and 16. UCB selects 2, 2 and 1 respectively. These are hypothetical comparisons, not a claim that arm 2 will be pulled 16 times consecutively. At $\delta=0.5$, $z=0$ and the normal-quantile rule reduces to greedy.
+\begin{figure}[H]\centering\includegraphics[width=.93\linewidth]{figures/5e629bdc456a28f1bd562549f19be0fbdbd4d29a734ae18b838af4cfe5014447.pdf}\caption{Expected regret by gap. Fixed exploration lengths, the best gap-specific length and two adaptive policies. Lecture 10, after Lattimore and Szepesvári.}\end{figure}
+\begin{itemize}
+\item With means $0,-\Delta$, unit standard deviations and $T=1000$, small gaps make a mistake cheap but hard to avoid. Large gaps make a long fixed exploration phase expensive. The grey minimum over $m=S$ uses the true gap and is a benchmark, not a feasible rule when $\Delta$ is unknown.
+\item The fixed-horizon bonus uses $z=\sqrt{2\log(T^2)}$ (about 5.3); the time-varying version uses $\sqrt{2\log(1+t\log^2 t)}$. In the simulation each vector entry tracks one run. A boolean mask routes a single new reward to the chosen arm only. Since arm 1 is best, multiplying the mean count of arm 2 by $\Delta$ estimates regret. It is not the probability of selecting arm 2 at the last date.
+\end{itemize}
+
+
+\subsection{Reading the lecture programs}
+\paragraph{explore-then-commit.py} The normal CDF accepts a scalar, hence the loop. Index zero corresponds to one exploration trial per arm. The two costs are added before looking for the minimum.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+import numpy as np
+import matplotlib.pyplot as plt
+from statistics import NormalDist  # NormalDist().cdf(x) is R's pnorm(x)
+
+mu_1 = 1
+mu_2 = 0
+Delta_2 = mu_1 - mu_2
+sigma_1 = 3
+sigma_2 = 3
+
+T = 100
+S_vec = np.arange(1, 51, 1)  # 1, 2, ..., 50
+
+
+def probability_choosing_wrong_model(S, mu_1, mu_2, sigma_1, sigma_2):
+    return 1 - NormalDist().cdf(np.sqrt(S) * (mu_1 - mu_2) / np.sqrt(sigma_1**2 + sigma_2**2))
+
+
+# probability_choosing_wrong_model(1, 1, 0, 1, 1)
+# (np.random.randn(100000) < np.random.randn(100000) - 1).sum() / 100000
+
+# NormalDist().cdf works on one number at a time, so we loop over S
+probability_wrong = np.zeros(50)
+for i in range(50):
+    probability_wrong[i] = probability_choosing_wrong_model(S_vec[i], mu_1, mu_2, sigma_1, sigma_2)
+
+exploration_regret = Delta_2 * S_vec
+exploitation_regret = Delta_2 * (T - 2 * S_vec) * probability_wrong
+
+plt.plot(S_vec, exploration_regret + exploitation_regret, color="black", label="Total Regret")
+plt.plot(S_vec, exploitation_regret, color="blue", label="Exploit. Regret")
+plt.plot(S_vec, exploration_regret, color="red", label="Explorat. Regret")
+plt.xlabel("Number of Exploration Trials S")
+plt.ylabel("Regret")
+plt.legend(frameon=False)
+# plt.title("Exploration/Exploitation Trade-off Explore-Then-Commit")
+plt.show()
+\end{Verbatim}
+\paragraph{ucb-vs-etc.py} Follow one simulation column through time. Both counts begin at one. The strict comparison sends ties to arm 1. Each update adds exactly one pull per run; the two counts should sum to the period number. The exhaustive minimum in the last loop assumes the gap is known.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+# UCB vs ETC: Figure 7.1 in "Bandit Algorithms" (Lattimore and Szepesvari),
+# plus the asymptotically optimal UCB from Chapter 8.
+# Two arms with normally distributed rewards (standard deviation 1):
+# arm 1 has mean 0 and arm 2 has mean -Delta, so arm 1 is the better arm.
+import numpy as np
+import matplotlib.pyplot as plt
+from statistics import NormalDist  # NormalDist().cdf(x) is R's pnorm(x)
+
+T = 1000      # number of periods
+runs = 5000   # number of simulated runs per Delta (for UCB)
+Delta_vec = np.linspace(0.02, 1, 50)
+rng = np.random.default_rng(seed=42)
+
+
+# --- ETC: exact expected regret, as in explore-then-commit.py ---
+def probability_choosing_wrong_model(S, mu_1, mu_2, sigma_1, sigma_2):
+    return 1 - NormalDist().cdf(np.sqrt(S) * (mu_1 - mu_2) / np.sqrt(sigma_1**2 + sigma_2**2))
+
+
+def etc_regret(m, Delta):
+    # explore each arm m times, then play the arm with the higher average
+    p_wrong = probability_choosing_wrong_model(m, 0, -Delta, 1, 1)
+    return Delta * m + Delta * (T - 2 * m) * p_wrong
+
+
+# --- UCB: simulated expected regret ---
+def ucb_regret(Delta, chapter):
+    # Each array has one entry per run.
+    # Play each arm once.
+    pulls_1 = np.ones(runs)
+    pulls_2 = np.ones(runs)
+    sum_1 = 0 + rng.normal(0, 1, size=runs)
+    sum_2 = -Delta + rng.normal(0, 1, size=runs)
+
+    for t in range(3, T + 1):
+        if chapter == 7:
+            log_term = np.log(T**2)                    # delta = 1/T^2
+        else:
+            log_term = np.log(1 + t * np.log(t)**2)    # Chapter 8: f(t) = 1 + t log(t)^2
+
+        # upper confidence bounds
+        bound_1 = sum_1 / pulls_1 + np.sqrt(2 * log_term / pulls_1)
+        bound_2 = sum_2 / pulls_2 + np.sqrt(2 * log_term / pulls_2)
+
+        # play the arm with the higher bound and observe its reward
+        play_2 = bound_2 > bound_1
+        reward = np.where(play_2, -Delta, 0) + rng.normal(0, 1, size=runs)
+
+        pulls_1 = pulls_1 + np.where(play_2, 0, 1)
+        pulls_2 = pulls_2 + np.where(play_2, 1, 0)
+        sum_1 = sum_1 + np.where(play_2, 0, reward)
+        sum_2 = sum_2 + np.where(play_2, reward, 0)
+
+    # regret = Delta * (number of times the worse arm was played)
+    return Delta * pulls_2.mean()
+
+
+# --- compute the regret for each Delta ---
+etc_25 = np.zeros(50)
+etc_50 = np.zeros(50)
+etc_75 = np.zeros(50)
+etc_100 = np.zeros(50)
+etc_optimal = np.zeros(50)
+ucb = np.zeros(50)
+ucb_chapter_8 = np.zeros(50)
+
+for i in range(50):
+    Delta = Delta_vec[i]
+    etc_25[i] = etc_regret(25, Delta)
+    etc_50[i] = etc_regret(50, Delta)
+    etc_75[i] = etc_regret(75, Delta)
+    etc_100[i] = etc_regret(100, Delta)
+    # optimal m: try every m from 1 to T/2 and keep the lowest regret
+    etc_optimal[i] = np.min([etc_regret(m, Delta) for m in range(1, T // 2 + 1)])
+    ucb[i] = ucb_regret(Delta, chapter=7)
+    ucb_chapter_8[i] = ucb_regret(Delta, chapter=8)
+
+# --- plot ---
+plt.rcParams["lines.linewidth"] = 2.5   # thicker lines, easier to see on a slide
+plt.figure(figsize=(7, 3.9))
+plt.plot(Delta_vec, etc_25, color="tab:blue", label="ETC ($m = 25$)")
+plt.plot(Delta_vec, etc_50, color="tab:green", label="ETC ($m = 50$)")
+plt.plot(Delta_vec, etc_75, color="orange", label="ETC ($m = 75$)")
+plt.plot(Delta_vec, etc_100, color="tab:red", label="ETC ($m = 100$)")
+plt.plot(Delta_vec, etc_optimal, color="gray", label="ETC (optimal $m$)")
+plt.plot(Delta_vec, ucb, color="black", label="UCB ($\\delta = 1/T^2$)")
+plt.plot(Delta_vec, ucb_chapter_8, color="purple", label="UCB (asympt. optimal)")
+plt.xlabel("$\\Delta$")
+plt.ylabel("Expected regret")
+plt.legend(loc="center left", bbox_to_anchor=(1, 0.5))
+plt.tight_layout()
+plt.savefig("ucb_vs_etc.png", dpi=300)   # the figure on the slide
+plt.show()
+\end{Verbatim}
+\end{document}

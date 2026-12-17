@@ -1,0 +1,431 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Machine Learning}
+\fancyhead[R]{\small Study notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{gray}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{gray}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\LARGE\bfseries Machine Learning: Practice paper and worked answers\par}
+  \vspace{0.6cm}
+  {\large Machine Learning\par}
+  \vspace{0.3cm}
+  {\large 2026--27\par}
+  \vfill
+  {\small FULL VERSION: source citations and review information included\par}
+\end{titlepage}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\section{Final mock A: Practice paper and worked answers (2026--27)}
+
+\label{final mock:A}
+
+\subsection{Mock Final Examination 1: instructions}
+\sourceinfo{Mock A, \texttt{mock\_a.pdf}, p.\ 1. BSc Economics, Finance and Data Science Examinations 2026/2027; B.Sc., B.Eng. and M.Eng. Examinations. For internal Students of Imperial College London. Author: JL. ©Imperial College London 2026/27.}
+\textbf{Machine Learning (BUSI50003) --- Mock Final Examination 1; 2 hours. CLOSED BOOK.}
+
+Answer \textbf{ALL} questions and sub-questions using the answer booklets provided.
+In total, 100 points can be attained. The breakdown by question is as follows:
+\begin{center}
+\small\begin{tabular}{@{}llll@{}}
+Problem 1 -- 20 points & Problem 2 -- 30 points & Problem 3 -- 20 points & Problem 4 -- 30 points
+\end{tabular}
+\end{center}
+\textbf{Note: When computing integrals}, you get full points by getting to the point where you have computed the antiderivative. You don't need to plug in the numbers or do number-algebra. For example,
+\[
+ \int_1^2\cos(x)\,\mathrm{d}x=[\sin(x)]_{x=1}^{2}
+\]
+is enough, you don't need to write down $\sin(2)-\sin(1)$.
+
+\textbf{No calculators are allowed.}
+\sourceinfo{Mock A, p.\ 2: intentionally blank. Questions on pp.\ 3--7 are reconstructed as editable text. The Final Exam Study Guide, p.\ 18, announces a separate release of solutions on 16 December 2026 at 3 pm. Neither the guide nor the revision of Lectures 5--10 supplies that key.}
+
+\textbf{Practice answers.} Each complete problem is followed by an independent worked solution, not an official marking scheme.
+
+\Needspace{13\baselineskip}
+\subsection{Problem 1: Model complexity --- 20 points in total}
+\sourceinfo{Mock A, p.\ 3.}
+\paragraph{Complete question A1}\mbox{}\par\nobreak
+A supermarket chain wants to forecast the weekly demand $Y$ (in thousands of units) of a product from its shelf price $X$. A data scientist fits polynomial regressions
+\[
+ \hat f_d(x)=w_0+w_1x+w_2x^2+\cdots+w_dx^d
+\]
+of degree $d$ by least squares on $n=30$ training weeks, and evaluates each fitted model on 20 further validation weeks. The model is trained using stochastic gradient descent with a step size chosen by the data scientist. The mean squared errors are:
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+Degree $d$ & 1 & 2 & 4 & 8 & 15\\\midrule
+Training MSE & 9.1 & 3.2 & 3.9 & 4.5 & 5.8\\
+Validation MSE & 9.5 & 4.6 & 4.8 & 7.9 & 85.0
+\end{tabular}
+\end{center}
+\begin{enumerate}
+\item Explain the bias-variance decomposition. \textbf{5 points}
+\item Interpret the table using the decomposition. \textbf{5 points}
+\item Discuss the data scientist's analysis and give recommendations, if any. \textbf{5 points}
+\item How would your recommendations change if the analyst trained a neural network with 8 hidden layers, 2 neurons per layer, sigmoid activation and a linear output layer? \textbf{5 points}
+\end{enumerate}
+
+\Needspace{7\baselineskip}
+\paragraph{Independent worked solution A1}\mbox{}\par\nobreak
+\begin{enumerate}
+\item \textbf{What varies?} Fix a price $x$. Let $D$ include the training sample and any random choices during fitting, $m(x)=\mathbb E[Y\mid X=x]$ and $\bar f(x)=\mathbb E_D[\hat f_D(x)]$. For a fresh observation independent of $D$ and finite second moments,
+\[
+\begin{aligned}
+ \mathbb E_{D,Y\mid X=x}[(Y-\hat f_D(x))^2]
+ &=\underbrace{\operatorname{Var}(Y\mid X=x)}_{\text{irreducible noise}}
+   +\underbrace{(\bar f(x)-m(x))^2}_{\text{squared bias}}\\
+ &\quad +\underbrace{\mathbb E_D[(\hat f_D(x)-\bar f(x))^2]}_{\text{variance of the fit}}.
+\end{aligned}
+\]
+Write the prediction error as $(Y-m)+(m-\bar f)+(\bar f-\hat f_D)$. The first and last terms have mean zero and are independent at fixed $x$, so all cross terms vanish in expectation. Average over the target price distribution for overall risk. Bias is systematic error across fits; variance measures sensitivity to which weeks were observed and how the model was fitted.
+\item \textbf{Evidence, not a numerical decomposition.}
+  \begin{itemize}
+  \item The straight line does poorly even in sample. Both errors fall sharply at degree 2, consistent with curvature missed by the line. The quadratic has the lowest validation MSE, $4.6$; the difference from $4.8$ at degree 4 may be sampling noise.
+  \item Degrees 8 and 15 do worse out of sample. At 15 the gap is $85.0-5.8=79.2$. A high-degree fit can swing wildly near the edge of the observed prices. High variance is plausible, but one split cannot measure bias and variance separately. Check extreme prices, changing demand and optimisation too.
+  \end{itemize}
+\item \textbf{Check the fit before choosing the degree.} With the same weeks and unpenalised least squares, a larger polynomial class contains the smaller one: set the extra coefficients to zero. Hence its \emph{minimum} training MSE cannot rise. The increase from $3.2$ to $3.9$, $4.5$ and $5.8$ cannot be explained by overfitting alone.
+  \begin{itemize}
+  \item Check that rows and scoring match. Centre and scale prices using training data, use a well-conditioned polynomial basis and solve the small linear least-squares problem by QR or SVD. If retaining SGD, check convergence against that benchmark, tune the step size and allow enough iterations. Large powers can make a common step size unstable.
+  \item Retest all degrees. Prefer degree 2 provisionally, compare regularisation if needed, and use rolling forecast origins if predicting future weeks. Keep a final later block untouched: choosing the degree on the 20 weeks makes their minimum error optimistic as a test estimate.
+  \end{itemize}
+\item \textbf{For the network, keep the forecasting protocol but change the optimiser and complexity checks.} With full connections and trainable biases there are $2(1+1)+7\cdot2(2+1)+(2+1)=49$ parameters for 30 weeks. Compare against the quadratic and a shallower network. Keep a linear output for a real-valued forecast.
+  \begin{itemize}
+  \item The fit is non-convex in the weights. There is no direct least-squares solve for all layers, nor a general nesting argument for adding a narrow sigmoid layer. Use backpropagation, scaled inputs, suitably small random initial weights, several starts and monitored learning rates.
+  \item Each sigmoid slope is at most $1/4$ and smaller in saturation. Repeated multiplication can leave early layers hardly learning. Inspect layer gradients, try fewer layers or ReLU, and use validation-based early stopping or weight decay to limit overfitting.
+  \end{itemize}
+\end{enumerate}
+
+\Needspace{13\baselineskip}
+\subsection{Problem 2: Nearest-neighbour regression --- 30 points in total}
+\sourceinfo{Mock A, p.\ 4.}
+\paragraph{Complete question A2}\mbox{}\par\nobreak
+An online retailer wants to predict the monthly spending $Y$ of a customer (in units of \$100) from an engagement score $X\in[0,1]$. Suppose that $X$ is uniformly distributed on $[0,1]$, i.e. has density $f_X(x)=1$ on $[0,1]$, and that given $X=x$,
+\[
+ m(x):=\mathbb E[Y\mid X=x]=4x+2,\qquad
+ \operatorname{Var}(Y\mid X=x)=\sigma^2=1,\qquad x\in[0,1].
+\]
+Consider the following dataset with 6 observations.
+\[
+\begin{array}{@{}crrrrrr@{}}
+ X &0.10&0.30&0.40&0.64&0.80&0.90\\
+ Y &2.0&4.0&3.0&5.0&7.0&6.0
+\end{array}
+\]
+\textbf{Throughout this problem we work with squared loss.}
+\begin{enumerate}
+\item Best predictor
+  \begin{enumerate}[label=(\alph*)]
+  \item What is the best predictor of $Y$ for any $x\in[0,1]$? \textbf{3 points}
+  \item What is the risk of this best predictor? \textbf{2 points}
+  \end{enumerate}
+\item $k$-Nearest Neighbours regression. Use the 6 observations above and the Euclidean distance on $X$.
+  \begin{enumerate}[label=(\alph*)]
+  \item Describe the values the 1-NN regression function $\hat f^1$ takes at each $x\in[0,1]$. \textbf{4 points}
+  \item Describe the values the 3-NN regression function $\hat f^3$ takes at each $x\in[0,1]$. \textbf{5 points}
+  \item What is the training error of $\hat f^1$? \textbf{1 point}
+  \item Compute the training error of $\hat f^3$. \textbf{3 points}
+  \item Compute the test error of $\hat f^1$. \textbf{4 points}
+  \item Compute the test error of $\hat f^3$. Which of the two regression functions would you prefer? \textbf{4 points}
+  \item Estimate the test error of $\hat f^1$ manually using 6-fold cross-validation. \textbf{4 points}
+  \end{enumerate}
+\end{enumerate}
+
+\Needspace{7\baselineskip}
+\paragraph{Independent worked solution A2}\mbox{}\par\nobreak
+\textbf{1(a)--(b). Best predictor and its risk.} For any proposed value $c\in\mathbb R$, the conditional mean of $Y-m(x)$ is zero. Expanding the square gives
+\[
+ \mathbb E[(Y-c)^2\mid X=x]=1+(4x+2-c)^2.
+\]
+Thus $f^*(x)=4x+2$ minimises conditional loss at every $x$. By the Law of Iterated Expectations, $R(f^*)=\mathbb E[(Y-f^*(X))^2]=\int_0^1 1\,\mathrm{d}x=\boxed{1}$. Even a perfect estimate of the mean cannot predict the remaining noise.
+
+\medskip
+\textbf{2(a). One neighbour.} Number the observations $1,\ldots,6$ from left to right. At a tie for the last place choose the smaller $X_i$. Thus a midpoint belongs to the interval on its left. Its exact assignment has probability zero under the uniform distribution. Adjacent scores $X_i,X_{i+1}$ exchange roles at $(X_i+X_{i+1})/2$:
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+$x$ & $[0,.20]$ & $(.20,.35]$ & $(.35,.52]$ & $(.52,.72]$ & $(.72,.85]$ & $(.85,1]$\\\midrule
+$\hat f^1(x)$ & 2 & 4 & 3 & 5 & 7 & 6
+\end{tabular}
+\end{center}
+\textbf{2(b). Three neighbours.} In one dimension the nearest three form a consecutive block. To change from $i,i+1,i+2$ to $i+1,i+2,i+3$, compare the outgoing and incoming observations. Their distances agree at $(X_i+X_{i+3})/2$. The three switches are at $.37$, $.55$ and $.65$, not the 1-NN boundaries.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+$x$ & $[0,.37]$ & $(.37,.55]$ & $(.55,.65]$ & $(.65,1]$\\\midrule
+Indices & $1,2,3$ & $2,3,4$ & $3,4,5$ & $4,5,6$\\
+$\hat f^3(x)$ & $(2+4+3)/3=3$ & $(4+3+5)/3=4$ & $(3+5+7)/3=5$ & $(5+7+6)/3=6$
+\end{tabular}
+\end{center}
+\textbf{2(c)--(d). Training errors.} Include each point itself when fitting on all six. Each $X_i$ is distinct, so 1-NN returns $Y_i$ and has training MSE $\boxed{0}$. The 3-NN fitted values in sample order are $(3,3,4,5,6,6)$, so
+\[
+ \frac{1}{6}\sum_{i=1}^{6}(Y_i-\hat f^3(X_i))^2
+ =\frac{1+1+1+0+1+0}{6}=\boxed{\frac23}.
+\]
+\textbf{2(e)--(f). Test errors conditional on the six observations.} On any interval $(l,r]$ with constant prediction $c$, the contribution beyond irreducible noise is
+\[
+ I_c(l,r)=\int_l^r(4x+2-c)^2\,\mathrm{d}x
+          =\left[\frac{(4x+2-c)^3}{12}\right]_{x=l}^{r}.
+\]
+For example, the 1-NN region predicting 7 contributes $I_7(.72,.85)=[(4x-5)^3/12]_{.72}^{.85}\simeq0.4527$ on its own. Sum over the regions and add the noise variance once:
+\[
+\begin{aligned}
+ R(\hat f^1)&=1+I_2(0,.20)+I_4(.20,.35)+I_3(.35,.52)\\
+ &\quad +I_5(.52,.72)+I_7(.72,.85)+I_6(.85,1)\\
+ &=\frac{3382}{1875}\simeq \boxed{1.8037},\\[3pt]
+ R(\hat f^3)&=1+I_3(0,.37)+I_4(.37,.55)+I_5(.55,.65)+I_6(.65,1)\\
+ &=\frac{5141}{3750}\simeq \boxed{1.3709}.
+\end{aligned}
+\]
+Prefer \textbf{3-NN} for new customers. Smoothing away the unusually high spend at $.80$ reduces prediction error even though it worsens training fit.
+
+\Needspace{10\baselineskip}
+\textbf{2(g). Six-fold cross-validation.} Hold out each point in turn. For instance, without $.64$, the closest remaining score is $.80$ (distance $.16$, compared with $.24$ to $.40$).
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+Held-out $X_i$ & .10 & .30 & .40 & .64 & .80 & .90\\\midrule
+Nearest remaining score & .30 & .40 & .30 & .80 & .90 & .80\\
+Prediction & 4 & 3 & 4 & 7 & 6 & 7\\
+Squared error & 4 & 1 & 1 & 4 & 1 & 1
+\end{tabular}
+\end{center}
+The mean is $(4+1+1+4+1+1)/6=\boxed{2}$. This estimates performance using five training observations per fold. It need not equal the population risk of the particular rule fitted to all six.
+
+\Needspace{13\baselineskip}
+\subsection{Problem 3: Neural networks with sigmoid activation --- 20 points in total}
+\sourceinfo{Mock A, p.\ 5. Both numerical tables are reproduced as printed.}
+\paragraph{Complete question A3}\mbox{}\par\nobreak
+Consider a neural network with
+\begin{itemize}
+\item an input layer of 2 dimensions,
+\item two hidden layers with two neurons each and sigmoid activation $\sigma$,
+\item a linear output layer with 1-dimensional output.
+\end{itemize}
+All bias terms are zero and the weight matrices are (the superscript denotes the layer)
+\[
+ M^1=\begin{pmatrix}1&1\\-1&-1\end{pmatrix},\qquad
+ M^2=\begin{pmatrix}5&5\\2&2\end{pmatrix},\qquad
+ M^3=\begin{pmatrix}1&2\end{pmatrix}.
+\]
+You may use the following table of (rounded) values of the sigmoid function.
+\[
+\begin{array}{@{}lrrrrrrrrrrr@{}}
+ z&-5&-4&-3&-2&-1&0&1&2&3&4&5\\\hline
+ \sigma(z)&0.0&0.0&0.0&0.1&0.3&0.5&0.7&0.9&1.0&1.0&1.0
+\end{array}
+\]
+\begin{enumerate}
+\item What is the sigmoid activation function? Sketch it. \textbf{2 points}
+\item Derive the $\sigma'(z)$ derivative of the sigmoid activation function and express it in terms of the sigmoid $\sigma(z)$. \textbf{4 points}
+
+\textbf{If you could not solve part 2, use the following table which is also only an approximation.}
+\[
+\begin{array}{@{}lrrrrrrrrrrr@{}}
+ z&-5&-4&-3&-2&-1&0&1&2&3&4&5\\\hline
+ \sigma'(z)&0.0&0.0&0.0&0.0&0.1&0.2&0.1&0.0&0.0&0.0&0.0
+\end{array}
+\]
+\item Suppose that for input $x=(1,1)$, the output in the training data is $y=1.8$. Compute the output of the network and the quadratic loss at this observation. \textbf{3 points}
+\item Apply backpropagation to compute the derivative of the quadratic loss with respect to $M^3_{1,1}$, $M^2_{1,1}$ and $M^1_{1,1}$. \textbf{7 points}
+\item Does this neural network learn fast? Can you suggest ideas to improve its learning speed? \textbf{4 points}
+\end{enumerate}
+
+\Needspace{16\baselineskip}
+\paragraph{Independent worked solution A3}\mbox{}\par\nobreak
+\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.63\linewidth]{figures/7cd0c57f22a0f3d4546725d0ef830cabf005c3cdb466cb045156517e2c4e5367.pdf}\par
+\raggedright
+\textbf{1. Sigmoid.} The logistic function $\sigma:\mathbb R\to(0,1)$ is $\sigma(z)=1/(1+e^{-z})$. It increases through $(0,1/2)$, approaches 0 on the left and 1 on the right, and never reaches either asymptote at a finite input.
+\sourceinfo{Independent sketch. Squared-loss and backpropagation convention: revision of Lectures 5--10, pp.\ 22--23.}
+\end{minipage}
+
+\medskip
+\textbf{2. Slope.} Differentiate $(1+e^{-z})^{-1}$ and split the denominator:
+\[
+ \sigma'(z)=\frac{e^{-z}}{(1+e^{-z})^2}
+ =\frac{1}{1+e^{-z}}\left(1-\frac{1}{1+e^{-z}}\right)
+ =\boxed{\sigma(z)(1-\sigma(z))}.
+\]
+The slope is largest at $z=0$, where it equals $1/4$. In particular $\sigma'(2)\simeq0.105$; the fallback table's $0.0$ is a coarse approximation, not an exact zero.
+
+\medskip
+\textbf{3. Forward pass.} Use column vectors and write $z^l=M^lh^{l-1}$, $h^0=x$, $h^l=\sigma(z^l)$ componentwise for the two hidden layers. Set $s=\sigma(2)$ and $t=\sigma(5)$. Since $\sigma(-2)=1-s$,
+\[
+\begin{aligned}
+ z^1&=(2,-2)^\top, & h^1&=(s,1-s)^\top,\\
+ z^2&=(5,2)^\top,  & h^2&=(t,s)^\top.
+\end{aligned}
+\]
+The output layer is linear, so $\hat y=t+2s$ and $L=(t+2s-1.8)^2$. With the first table $s\simeq0.9$, $t\simeq1.0$, giving $\boxed{\hat y\simeq2.8,\ L\simeq1.0}$. Without intermediate rounding the values are about $2.75490$ and $0.91184$.
+
+\medskip
+\textbf{4. Backpropagation.} Differentiate the layers before substituting the numerical weights. The equality $h^1_1+h^1_2=1$ holds here but need not persist when only one weight changes. Put $D=2(\hat y-1.8)$, $p=s(1-s)$ and $q=t(1-t)$. Let $\delta^l_i=\partial L/\partial z^l_i$. At the output $\delta^3_1=D$. At each hidden unit, multiply the sum of all downstream contributions by the local sigmoid slope:
+\[
+ \delta^2_1=Dq,\qquad \delta^2_2=2Dp,\qquad
+ \delta^1_1=p(5\delta^2_1+2\delta^2_2)=Dp(5q+4p).
+\]
+Each weight derivative is the corresponding $\delta^l_i$ times the input to that edge:
+\[
+\begin{aligned}
+ \frac{\partial L}{\partial M^3_{1,1}}&=D h^2_1=Dt &&\simeq 1.89702,\\
+ \frac{\partial L}{\partial M^2_{1,1}}&=\delta^2_1 h^1_1=Dqs &&\simeq 0.01118,\\
+ \frac{\partial L}{\partial M^1_{1,1}}&=\delta^1_1 x_1=Dp(5q+4p) &&\simeq 0.09088.
+\end{aligned}
+\]
+\textbf{How rounding affects the answer.} In the same order, using the first table \emph{and} the derivative identity gives $D\simeq2$, $p\simeq0.09$, $q\simeq0$ and derivatives $(2,0,0.0648)$. Using the fallback derivative table instead gives $p\simeq q\simeq0$, hence $(2,0,0)$. The exact formulas explain why the first-layer derivative is not zero: it has a second path through the neuron with input 2.
+
+\medskip
+\textbf{5. Learning speed.} For this observation, the output weight has a substantial gradient but the hidden unit at 5 is close to saturation. Its incoming weights learn slowly at a common step size. One example cannot determine the speed of a whole training run. To keep units responsive, standardise inputs, initialise with small, non-identical weights, try ReLU or leaky ReLU, and monitor layer gradients while tuning the step size. Simply increasing the step size everywhere can destabilise the output layer.
+
+\clearpage
+\subsection{Problem 4: Coding --- 30 points in total}
+\sourceinfo{Mock A, p.\ 6. The 40 numbered lines are transcribed from the printed listing.}
+\paragraph{Complete question A4}\mbox{}\par\nobreak
+Consider the following code estimating a linear model with Ridge regression.
+\begin{Verbatim}[breaklines=true,fontsize=\small,numbers=left,numberblanklines=true,firstnumber=1,numbersep=7pt,xleftmargin=1.8em]
+import numpy as np
+
+np.random.seed(0)
+X = np.random.rand(100, 20)
+y = 3 * X[:, 0] + 2 * X[:, 1] + np.random.normal(0, 1, 100)
+
+
+def ro(X, y, b, a):
+    return np.sum((y - X @ b)**2) + a * np.sum(b**2)
+
+
+def g(X, y, b, a):
+    return np.sum(b**2), -2 * X.T @ (y - X @ b) + 2 * a * b
+
+
+def o(X, y, a0=1.0, b0=None, ss=1e-3, max_iter=10000, tol=1e-6):
+    n_features = X.shape[1]
+    b = b0 if b0 is not None else np.zeros(n_features)
+    a = a0
+
+    for i in range(max_iter):
+        g_a, g_b = g(X, y, b, a)
+
+        b -= ss * g_b
+        a -= ss * g_a
+
+        a = max(a, 0)
+
+        if i % 100 == 0:
+            print(f"iteration {i}: ro = {ro(X, y, b, a)}, a = {a}")
+
+        if abs(g_a) < tol and np.linalg.norm(g_b) < tol:
+            break
+
+    return a,b, i
+
+a_star, b_star, i_star = o(X, y)
+print("a_star is:", a_star)
+print("b_star is:", b_star)
+print("i_star is:", i_star)
+\end{Verbatim}
+\clearpage
+\sourceinfo{Mock A, p.\ 7.}
+Please answer the following questions.
+\begin{enumerate}
+\item What is the purpose of line 3? \textbf{1 points}
+\item What is the dimension of \texttt{a} in the code? (It is the same dimension throughout.) \textbf{1 point}
+\item What is the dimension of \texttt{b} in the code? (It is the same dimension throughout.) \textbf{1 point}
+\item What does the function \texttt{ro} do? Interpret parameter \texttt{a}. \textbf{3 points}
+\item What does the function \texttt{g} do? \textbf{4 points}
+\item Now let's consider function \texttt{o}.
+  \begin{enumerate}[label=(\alph*)]
+  \item Describe conceptually what happens from line 21 to 33 (the for loop). \textbf{3 points}
+  \item What is the purpose of line 27? \textbf{2 points}
+  \item What is the purpose of line 32 \& 33? \textbf{1 points}
+  \item What is the role of \texttt{ss}? \textbf{2 points}
+  \end{enumerate}
+\item Can you predict \texttt{a\_star}? \textbf{2 points}
+\item Can you predict \texttt{b\_star}? \textbf{2 points}
+\item Can you predict the last \texttt{ro} value printed to the console? \textbf{2 points}
+\item Please discuss the conceptual approach taken in this code. Do you expect that the \texttt{o} function does what it should from a machine learning (not coding) perspective? \textbf{6 points}
+\end{enumerate}
+\sourceinfo{Mock A: end of exam.}
+
+\Needspace{8\baselineskip}
+\paragraph{Independent worked solution A4}\mbox{}\par\nobreak
+\begin{enumerate}
+\item \textbf{Line 3.} The seed fixes the pseudorandom sequence for the feature matrix and the noise, so the same sequence of draws can be reproduced. It does not eliminate sampling error.
+\item \textbf{Penalty.} \texttt{a} is a scalar, initially $1.0$.
+\item \textbf{Coefficients.} $X$ has shape $(100,20)$, so \texttt{b} has shape $(20,)$, a one-dimensional vector, not a $20\times1$ array. Both $Xb$ and $y$ have shape $(100,)$. There is no separate intercept.
+\item \textbf{Objective.} For $a\ge0$ and $b\in\mathbb R^{20}$, \texttt{ro} returns
+\[
+ J(a,b)=\sum_{i=1}^{100}(y_i-x_i^\top b)^2+a\sum_{j=1}^{20}b_j^2
+       =\lVert y-Xb\rVert_2^2+a\lVert b\rVert_2^2.
+\]
+This is a \emph{sum}, not a mean. For fixed $a>0$ the penalty shrinks coefficients towards zero. For $a=0$ it is ordinary least squares (OLS). With mean squared error instead, the equivalent penalty coefficient is $a/100$.
+\item \textbf{Gradient.} The first term is constant in $a$. The residual has derivative $-X$ with respect to $b$. Thus \texttt{g} returns, in this order,
+\[
+ g_a=\frac{\partial J}{\partial a}=b^\top b,\qquad
+ g_b=\nabla_b J=-2X^\top(y-Xb)+2ab.
+\]
+The first is non-negative and scalar; the second has one entry per column of $X$.
+\item \textbf{Optimisation loop.}
+  \begin{enumerate}[label=(\alph*)]
+  \item Lines 21--33 perform \emph{full-batch projected gradient descent} on both variables. Compute both gradients at the old values. With $\eta=\texttt{ss}$ the simultaneous update is
+  \[
+    b^+=b-\eta g_b,\qquad a^+=\max(0,a-\eta g_a).
+  \]
+  Starting from $b=0$, the first update gives $b^+=2\eta X^\top y$ and leaves $a$ at 1. Lines 29--30 report the updated objective and penalty at indices divisible by 100, starting at 0.
+  \item Line 27 projects onto $[0,\infty)$. A negative penalty would reward rather than penalise large coefficients.
+  \item Lines 32--33 break if \emph{both} gradients computed before the update are small: $|g_a|<10^{-6}$ and $\lVert g_b\rVert_2<10^{-6}$. This is not the correct boundary test for $a$.
+  \item The step size $10^{-3}$ controls how far each update moves. Too small is slow; too large can overshoot or diverge. For fixed $a$ the Hessian in $b$ is $2(X^\top X+aI)$, so a sufficient contraction condition for full column rank is $0<\eta<1/(\lambda_{\max}(X^\top X)+a)$.
+  \end{enumerate}
+\item \textbf{Predicting the penalty.} Expect $\boxed{a_\star=0}$. Each step subtracts $\eta\lVert b\rVert_2^2$ until the projection binds. Once zero, $a$ cannot increase. This is not an inference from the size of the true noise: it follows from the objective itself.
+\item \textbf{Predicting the coefficients.} When $a=0$, the stationary condition is $X^\top Xb=X^\top y$. Here $X$ has full column rank, so expect $b_\star$ near $(X^\top X)^{-1}X^\top y$. Its conditional expectation given $X$ at the OLS solution is $(3,2,0,\ldots,0)^\top$, not its exact sample value. Noise generally gives the remaining 18 features nonzero fitted coefficients.
+\item \textbf{Predicting the objective.} At OLS the signal is in the fitted column space. If $H$ projects onto that space and $\varepsilon$ is the noise, the residual is $(I-H)\varepsilon$. With independent unit-variance Gaussian noise and 20 fitted coefficients, $\mathrm{RSS}\mid X\sim\chi^2_{100-20}$. Its expectation is $\boxed{80}$, not an exact prediction of this draw. This is training RSS, not per-observation test error.
+\item \textbf{Why the optimisation defeats Ridge.} For every fixed $b$, $J(a,b)\ge J(0,b)$ with strict inequality for $a>0$ and $b\ne0$. Optimising $a$ in the same training criterion therefore removes the penalty instead of discovering how much shrinkage helps on new observations. There is also a stopping problem: at $a=0$ the feasible directions for $a$ are non-negative, so $g_a>0$ is consistent with optimality. Testing the raw gradient against zero misses this. A projected step can be zero even when $g_a$ is large.
+  \begin{itemize}
+  \item For each fixed candidate $a$, fit $b$ on the training fold, e.g. by solving $(X^\top X+aI)b=X^\top y$. Compare candidates by \emph{unpenalised} prediction MSE on held-out folds. Estimate any scaling on the training fold only.
+  \item Choose $a$ by validation, refit using the selected value and assess once on untouched test data. If using a constrained iterative solver, test the projected update or the corresponding optimality conditions.
+  \end{itemize}
+\end{enumerate}
+
+\Needspace{12\baselineskip}
+\textbf{Independent numerical check for parts 7--9.} Reconstructing the legacy seeded draws and solving the least-squares system by QR gives the following approximation to \texttt{b\_star}, in Python index order. These are calculations, not supplied console output.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+Indices & \multicolumn{5}{c}{Coefficients, left to right}\\\midrule
+0--4 & $3.2886$ & $2.1056$ & $0.3260$ & $-0.0042$ & $-0.1188$\\
+5--9 & $-0.0738$ & $0.3714$ & $0.1115$ & $-0.4714$ & $-0.2430$\\
+10--14 & $-0.1141$ & $-0.3357$ & $0.1939$ & $0.7864$ & $0.1060$\\
+15--19 & $-0.1573$ & $-0.3117$ & $0.1561$ & $-0.1319$ & $-0.2597$
+\end{tabular}
+\end{center}
+For this draw $\lambda_{\max}(X^\top X)\simeq519.28$. The update first projects $a$ to zero at $i=142$. Thereafter each step multiplies the coefficient error relative to OLS by $I-0.002X^\top X$. Applying that matrix power gives a last logged objective of about $\boxed{89.9344}$ at $i=9900$. The raw penalty gradient remains positive and above tolerance, so the loop finishes at $i=9999$, not at the last logging index.
+\sourcecite{\detokenize{exams/finals/mock_a.pdf}}{pp. 1--7}
+\end{document}

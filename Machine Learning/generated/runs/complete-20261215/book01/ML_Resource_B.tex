@@ -1,0 +1,432 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Machine Learning}
+\fancyhead[R]{\small Study notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{gray}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{gray}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\LARGE\bfseries Machine Learning: Practice paper and worked answers\par}
+  \vspace{0.6cm}
+  {\large Machine Learning\par}
+  \vspace{0.3cm}
+  {\large 2026--27\par}
+  \vfill
+  {\small CITATION-FREE STUDY NOTES: content not independently fact-checked\par}
+\end{titlepage}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\clearpage
+\section{Final mock B: Practice paper and worked answers (2026--27)}
+
+\label{final mock:B}
+
+\subsection{Mock Final Examination 2: instructions}
+
+\textbf{Machine Learning (BUSI50003) --- Mock Final Examination 2; 2 hours. CLOSED BOOK.}
+
+Answer \textbf{ALL} questions and sub-questions using the answer booklets provided.
+In total, 100 points can be attained. The breakdown by question is as follows:
+\begin{center}
+\small\begin{tabular}{@{}llll@{}}
+Problem 1 -- 20 points & Problem 2 -- 30 points & Problem 3 -- 20 points & Problem 4 -- 30 points
+\end{tabular}
+\end{center}
+\textbf{Note: When computing integrals}, you get full points by getting to the point where you have computed the antiderivative. You don't need to plug in the numbers or do number-algebra. For example,
+\[
+ \int_1^2\cos(x)\,\mathrm{d}x=[\sin(x)]_{x=1}^{2}
+\]
+is enough, you don't need to write down $\sin(2)-\sin(1)$.
+
+\textbf{No calculators are allowed.}
+
+
+\textbf{Practice answers.} Each complete problem is followed by an independent worked solution, not an official marking scheme.
+
+\Needspace{12\baselineskip}
+\subsection{Problem 1: A temperature forecasting competition --- 20 points in total}
+
+\paragraph{Complete question B1}\mbox{}\par\nobreak
+\begin{enumerate}
+\item You design an ML competition for the United Nations. The goal is to predict the global average temperature 30 years in the future given all available measurements and emissions at the time of prediction.
+  \begin{itemize}
+  \item What loss function would make sense in this context economically? \textbf{5 points}
+  \item \begin{enumerate}[label=(\alph*)]
+    \item Discuss whether the training error is a good idea. \textbf{5 points}
+    \item Discuss whether the test error on a holdout set is a good idea. \textbf{5 points}
+    \item How would you evaluate a given model? Anticipate that this will have to be published along with the competition and may be gamed. \textbf{5 points}
+  \end{enumerate}
+  \end{itemize}
+\end{enumerate}
+
+\Needspace{7\baselineskip}
+\paragraph{Independent worked solution B1}\mbox{}\par\nobreak
+\textbf{Economic loss.} Let $y$ be realised global average temperature at date $t+30$ and $a$ the forecast used to plan adaptation at $t$. Suppose a degree of underprediction costs $c_u$ in avoidable damage and a degree of overprediction costs $c_o$ in unnecessary investment. With $v_+=\max(v,0)$, a defensible loss is
+\[
+ L(y,a)=c_u(y-a)_+ + c_o(a-y)_+,\qquad c_u,c_o>0.
+\]
+If inadequate protection is more costly, take $c_u>c_o$. The optimal forecast is then a conditional $c_u/(c_u+c_o)$ quantile: moving $a$ up costs $c_o$ when already too high but saves $c_u$ when too low. Agree the costs with decision-makers before submissions. If the target is specifically the conditional mean and large errors are costly in either direction, symmetric squared loss is appropriate instead. These two scores ask for different forecasts.
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{Training error rewards hindsight.} An entrant could store past input--temperature pairs and return their realised outcomes, obtaining zero loss without learning to forecast. Even without deliberate gaming, fitting and comparing many models on the same series favours models that fit past noise. Training error can diagnose poor fit but should not award the prize.
+\item \textbf{A holdout helps only if it imitates the forecast.} A random split can train on later years than the forecast origin. Even a chronological split leaks information if a training pair's 30-year outcome was not yet observed at that origin. Adjacent origins share much of their history and climate conditions change, so a short holdout offers few independent tests. Historical temperatures are public: withholding a label file does not stop an entrant looking up the answer.
+\item \textbf{Publish the rules, not a reusable answer key.}
+  \begin{itemize}
+  \item Specify the target series, averaging period, data vintage, horizon, loss, weights and benchmark in advance. At each historical origin $t$ with an observed outcome today, supply only data released by $t$. A labelled training example from $s$ is usable only if its $s+30$ outcome was available by $t$. Fit preprocessing and tune inside that window; forecast $t+30$ without realised future emissions.
+  \item Run frozen submissions at several reserved origins. Average the declared losses and show paired differences from a simple trend forecast, allowing for dependence across origins. Limit submissions and leaderboard feedback. Run offline with approved inputs and audit code, embedded constants and pretrained weights for future information or lookup tables.
+  \item Hidden historical dates alone cannot rule out memorisation: inputs may identify the year. Treat the historical ranking as provisional. For a genuinely unseen test, time-stamp forecasts now and score them when the outcomes arrive. This takes 30 years and one realised global outcome alone cannot establish expected performance.
+  \end{itemize}
+\end{enumerate}
+
+\Needspace{12\baselineskip}
+\subsection{Problem 2: Neural Networks --- 30 points in total}
+
+\paragraph{Complete question B2}\mbox{}\par\nobreak
+Consider a neural network with
+\begin{itemize}
+\item an input layer of 2 dimensions
+\item two hidden layers with two neurons each and ReLU activation
+\item a linear output layer with 1-dimensional output
+\end{itemize}
+\begin{enumerate}
+\item Create a graph of this network. \textbf{3 points}
+\item Imagine that all bias terms in this network are zero. Consider the following weight matrices where the superscript denotes the layer
+\[
+ M^1=\begin{pmatrix}1&1\\0&-2\end{pmatrix},\qquad
+ M^2=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+ M^3=\begin{pmatrix}1&2\end{pmatrix}
+\]
+  \begin{enumerate}[label=(\alph*)]
+  \item What is the output of this network as a function of the inputs $x$? \textbf{3 points}
+  \item Suppose that for input $x=(1,3)$, the output in the training data is $y=5$. What is the quadratic loss of the network with these parameters? \textbf{2 points}
+  \item Apply backpropagation to compute the derivative of the loss function with respect to $M^1_{1,1}$ and $M^2_{1,1}$. \textbf{10 points}
+  \item Now add a Ridge penalty with $\lambda=0.1$ to the loss function. Compute the derivative of the loss function plus the Ridge penalty with respect to $M^1_{1,1}$ and $M^2_{1,1}$. \textbf{5 points}
+  \item Suppose this was an observation in the training sample which you use to train the neural network using stochastic gradient descent (SGD) with a batch size of 1. Write down a formula for how SGD updates the parameters of the neural network which you can call $\theta$. \textbf{3 points}
+  \item Would you increase or decrease the parameter $M^1_{1,1}$? Please explain why. \textbf{1 point}
+  \item What considerations should be made when choosing the batch size for stochastic gradient descent? \textbf{3 points}
+  \end{enumerate}
+\end{enumerate}
+
+\Needspace{15\baselineskip}
+\paragraph{Independent worked solution B2}\mbox{}\par\nobreak
+\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.78\linewidth]{figures/6040f3aa5cf5a52c545bfc76d377dd9c0ce6c59a57129f747fdc0312e5496905.pdf}\par
+\raggedright
+\textbf{1. Graph.} Each arrow is a possible weight from the preceding layer. A zero entry in part 2 sets the corresponding weight to zero without removing it from the architecture. Biases, if used, are added before activation.
+
+\end{minipage}
+
+\medskip
+\textbf{2(a). Forward map.} Write $r(u)=\max(0,u)$, applied componentwise. Use column inputs $h^0=x$, pre-activations $z^l=M^lh^{l-1}$ and hidden outputs $h^l=r(z^l)$. Then
+\[
+ h^1=\begin{pmatrix}r(x_1+x_2)\\ r(-2x_2)\end{pmatrix},\quad
+ h^2=\begin{pmatrix}r(h^1_1)\\r(-h^1_2)\end{pmatrix}
+     =\begin{pmatrix}r(x_1+x_2)\\0\end{pmatrix}.
+\]
+The second coordinate entering the second ReLU is non-positive for every input. Hence $\hat y=M^3h^2=\boxed{\max(0,x_1+x_2)}$.
+
+\medskip
+\textbf{2(b). Loss.} At $x=(1,3)^\top$,
+\[
+ z^1=(4,-6)^\top,\quad h^1=(4,0)^\top,\quad z^2=h^2=(4,0)^\top.
+\]
+Thus $\hat y=4$ and $L=(\hat y-y)^2=(4-5)^2=\boxed{1}$.
+
+\medskip
+\textbf{2(c). Backward pass.} Let $\delta^l=\partial L/\partial z^l$, with $z^3=\hat y$. For a hidden layer multiply the incoming gradient by its ReLU slopes, coordinate by coordinate ($\odot$). Since $z_i^l=\sum_j M^l_{i,j}h^{l-1}_j$, the requested weight derivative is $\delta^l_i h^{l-1}_j$. Use the conventional backward value $r'(0)=0$ at the kink.
+\[
+\begin{aligned}
+ \delta^3 &=2(4-5)=-2,\\
+ \delta^2 &=((M^3)^\top\delta^3)\odot r'(z^2)
+           =(-2,-4)^\top\odot(1,0)^\top=(-2,0)^\top,\\
+ \delta^1 &=((M^2)^\top\delta^2)\odot r'(z^1)
+           =(-2,0)^\top\odot(1,0)^\top=(-2,0)^\top.
+\end{aligned}
+\]
+Consequently
+\[
+ \frac{\partial L}{\partial M^1_{1,1}}=(-2)x_1=\boxed{-2},\qquad
+ \frac{\partial L}{\partial M^2_{1,1}}=(-2)h^1_1=\boxed{-8}.
+\]
+The second hidden unit is at a kink in layer 2, but neither requested weight affects its pre-activation here. Both partial derivatives exist independently of the convention at zero. The second weight sees an input of 4 rather than 1, so it has four times the effect.
+
+\medskip
+\textbf{2(d). Ridge.} Take $J=L+\lambda\sum_{l=1}^3\sum_{i,j}(M^l_{i,j})^2$, without a factor $1/2$. The extra derivative is $2\lambda M^l_{i,j}$. Both entries equal 1, giving
+\[
+ \frac{\partial J}{\partial M^1_{1,1}}=-2+0.2=\boxed{-1.8},\qquad
+ \frac{\partial J}{\partial M^2_{1,1}}=-8+0.2=\boxed{-7.8}.
+\]
+\textbf{2(e)--(f). One SGD update.} Draw one training index $i_t$. With step size $\eta_t>0$ and $P(\theta)$ the sum of squared weights, update all parameters from the same old values:
+\[
+ \theta_{t+1}=\theta_t-\eta_t\left[\nabla_\theta L_{i_t}(\theta_t)+\lambda\nabla_\theta P(\theta_t)\right].
+\]
+Set $\lambda=0$ for unpenalised SGD. For this observation \textbf{increase} $M^1_{1,1}$ to $1+1.8\eta_t$ with Ridge, or $1+2\eta_t$ without it. The network underpredicts, and increasing this weight raises the active unit's output. The penalty weakens but does not reverse the step.
+
+\medskip
+\textbf{2(g). Batch size.} A small batch gives frequent, cheap updates with low memory use but a noisy direction. Averaging more examples reduces gradient variance and can use parallel hardware efficiently, at the cost of memory and fewer updates per epoch. A full batch removes sampling noise in the empirical gradient but requires the entire training set before each update. Tune batch size together with learning rate, comparing validation loss at a fixed computing budget.
+
+\Needspace{14\baselineskip}
+\subsection{Problem 3: Clustering with L1 distance --- 20 points in total}
+
+\paragraph{Complete question B3}\mbox{}\par\nobreak
+Consider the following $n=6$ data points in $\mathbb R^2$:
+\[
+ A=(0,0),\quad B=(2,0),\quad C=(0,2),\quad D=(6,6),\quad E=(8,6),\quad F=(6,8).
+\]
+We want to partition them into $k=2$ clusters $S_1,S_2$ with centroids $m^1,m^2\in\mathbb R^2$.
+\begin{enumerate}
+\item Write down the k-means objective for $k=2$ clusters. \textbf{1 point}
+\item Write down the k-means objective when the squared $\ell_2$ distance is replaced by the $\ell_1$ distance. \textbf{1 point}
+
+\textbf{In the following, we work with the $\ell_1$ distance instead of the $\ell_2$ distance.}
+\item Given centroids, how would you update cluster assignments? \textbf{1 point}
+\item In this part, you show that the optimal centroid of a given cluster is the coordinate-wise median of the observations in the cluster.
+  \begin{enumerate}[label=(\alph*)]
+  \item Let $S$ be a cluster and $m=(m_1,m_2)\in\mathbb R^2$. Show that
+  \[
+   \sum_{x\in S}\lVert x-m\rVert_1=\sum_{x\in S}|x_1-m_1|+\sum_{x\in S}|x_2-m_2|.\qquad\text{\textbf{1 point}}
+  \]
+  \item Why does this imply that we can find the best $m_1$ and the best $m_2$ separately? \textbf{1 point}
+  \item What is the optimization problem solved in each dimension? \textbf{1 point}
+  \item Fix a number $z$ and consider the function $c\mapsto |z-c|$. What is its derivative with respect to $c$ for $c<z$, and for $c>z$? \textbf{1 point}
+  \item Consider a cluster with 3 observations. Denote the first coordinates of these points by $z_1,z_2,z_3$ and assume that $z_1<z_2<z_3$. Describe the objective from part (4.c) and plot it as a function of $m_1$. \textbf{4 points}
+  \item Argue that it is minimized at $m_1=z_2$. \textbf{2 points}
+  \item Generalize the logic to any odd number of observations in a cluster. \textbf{2 points}
+  \end{enumerate}
+\item Run the variation of Lloyd's algorithm for $\ell_1$ starting from the centroids $m^1=(9,6)$ and $m^2=(5,5)$. Write down the clusters and the centroids after each step. When does the algorithm stop? \textbf{5 points}
+\end{enumerate}
+
+\Needspace{10\baselineskip}
+\paragraph{Independent worked solution B3}\mbox{}\par\nobreak
+\textbf{1--2. Objectives.} Let $\mathcal P_2$ contain all partitions of $\{A,B,C,D,E,F\}$ into two non-empty, disjoint clusters. The first objective is ordinary k-means; the second is often called k-medians:
+\[
+\begin{aligned}
+ &\min_{\substack{(S_1,S_2)\in\mathcal P_2\\m^1,m^2\in\mathbb R^2}}
+       \sum_{j=1}^2\sum_{x\in S_j}\lVert x-m^j\rVert_2^2
+ &&\text{(sum of squared Euclidean distances)},\\
+ &\min_{\substack{(S_1,S_2)\in\mathcal P_2\\m^1,m^2\in\mathbb R^2}}
+       \sum_{j=1}^2\sum_{x\in S_j}\lVert x-m^j\rVert_1
+ &&\text{(sum of absolute coordinate differences)}.
+\end{aligned}
+\]
+\textbf{3. Assignment.} Allocate $x$ to an index in $\arg\min_{j\in\{1,2\}}\{|x_1-m^j_1|+|x_2-m^j_2|\}$. Use a consistent tie rule, for example keeping the current assignment. No ties or empty clusters occur here.
+
+\medskip
+\textbf{4(a)--(c). Separate the coordinates.} By the definition of the $\ell_1$ norm and linearity of the sum,
+\[
+ \sum_{x\in S}\lVert x-m\rVert_1=\sum_{x\in S}\bigl(|x_1-m_1|+|x_2-m_2|\bigr)
+  =\sum_{x\in S}|x_1-m_1|+\sum_{x\in S}|x_2-m_2|.
+\]
+Changing one coordinate affects only its own term, and the feasible set is $\mathbb R\times\mathbb R$. For $j=1,2$ choose $m_j\in\arg\min_{c\in\mathbb R}\sum_{x\in S}|x_j-c|$. The two minima can be attained together.
+
+\medskip
+\textbf{4(d). One observation.} To the left of $z$, $|z-c|=z-c$ has derivative $-1$; to its right $|z-c|=c-z$ has derivative $+1$. The ordinary derivative does not exist at $z$.
+
+\Needspace{15\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.70\linewidth]{figures/4df479603310a21a968fa8bb260439c8b64c833004a05d4690245d797954d644.pdf}\par
+\raggedright
+\textbf{4(e)--(f). Three observations.} The plot shows $F(m_1)=\sum_{i=1}^3|z_i-m_1|$; numbers on the segments are slopes. Each time $m_1$ passes a data value, a slope changes from $-1$ to $+1$, increasing the total slope by 2.
+
+\end{minipage}
+\[
+ F(c)=\begin{cases}
+ z_1+z_2+z_3-3c,&c\le z_1,\\
+ -z_1+z_2+z_3-c,&z_1<c\le z_2,\\
+ -z_1-z_2+z_3+c,&z_2<c\le z_3,\\
+ 3c-z_1-z_2-z_3,&c>z_3.
+ \end{cases}
+\]
+The slope switches from negative to positive at $z_2$, so $\boxed{m_1=z_2}$ is the unique minimum point and $F(z_2)=z_3-z_1$.
+
+\medskip
+\textbf{4(g). Any odd cluster size.} Order $2r+1$ values as $z_{(1)}\le\cdots\le z_{(2r+1)}$. Away from the data values, if $j$ are below $c$, the slope is $j-(2r+1-j)=2j-(2r+1)$. It is negative below $z_{(r+1)}$ and positive above it, including when values repeat. In words, moving towards the median shortens more distances than it lengthens. Apply this independently in each coordinate. For an even count, every value between the two middle order statistics minimises the sum.
+
+\Needspace{14\baselineskip}
+\textbf{5. Lloyd iterations.} Each row gives the six distances from one centre \emph{before} reassignment. Compare each pair of rows column by column; the smaller distance wins.
+\begin{center}
+\begin{tabular}{@{}clrrrrrr@{}}
+Pass & Centre & $A$ & $B$ & $C$ & $D$ & $E$ & $F$\\\midrule
+1 & $m^1=(9,6)$ &15&13&13&3&1&5\\
+  & $m^2=(5,5)$ &10&8&8&2&4&4\\\midrule
+2 & $m^1=(8,6)$ &14&12&12&2&0&4\\
+  & $m^2=(2,2)$ &4&2&2&8&10&10\\\midrule
+3 & $m^1=(6,6)$ &12&10&10&0&2&2\\
+  & $m^2=(0,0)$ &0&2&2&12&14&14
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=\textbf{Pass \arabic*.},leftmargin=*]
+\item $S_1=\{E\}$, $S_2=\{A,B,C,D,F\}$. The singleton gives $m^1=(8,6)$. In $S_2$ the sorted coordinates are $(0,0,2,6,6)$ and $(0,0,2,6,8)$, so $m^2=(2,2)$.
+\item $S_1=\{D,E,F\}$, $S_2=\{A,B,C\}$. Their coordinate-wise medians are $m^1=(6,6)$ and $m^2=(0,0)$.
+\item The same clusters $\{D,E,F\}$ and $\{A,B,C\}$ give the same centres $(6,6)$ and $(0,0)$. Stop: the second update reached a fixed point, confirmed by the third assignment. The final objective is $(0+2+2)+(0+2+2)=8$.
+\end{enumerate}
+
+\clearpage
+\subsection{Problem 4: Bandits and inference --- 30 points in total}
+
+\paragraph{Complete question B4}\mbox{}\par\nobreak
+Consider the following python code which is looking at the interactions of bandits and inference. The questions are on the next page.
+\begin{Verbatim}[breaklines=true,fontsize=\small,numbers=left,numberblanklines=true,firstnumber=1,numbersep=7pt,xleftmargin=1.8em]
+import numpy as np
+from scipy.stats import norm
+
+def fun1(mu, sig=1.0, T=3000, E=5):
+    m = np.zeros(len(mu))
+    n = np.zeros(len(mu))
+    for t in range(T):
+        if t < E * len(mu):
+            a = t % len(mu)
+        else:
+            a = np.argmax(m)
+        n[a] += 1
+        m[a] = m[a] + (np.random.normal(mu[a], sig)-m[a])/n[a]
+    return m, n
+
+def fun2(m, n, sig, alpha=0.05):
+    astar = np.argmax(m)
+    se = sig / np.sqrt(n[astar])
+    z = norm.ppf(1 - alpha / 2.0)
+    lo, hi = m[astar] - z * se, m[astar] + z * se
+    return astar, lo, hi
+
+def fun3(mu_vec, sigma=1.0, T=300, E=8, S=1000, s=1):
+    np.random.seed(s)
+    cov = np.zeros(1)
+    for i in range(S):
+        m, n = fun1(mu_vec, sig=sigma, T=T, E=E)
+        astar, lo, hi = fun2(m, n, sigma, alpha=0.05)
+        if (lo <= mu_vec[astar] <= hi):
+            cov += 1/S
+    return cov
+
+K = 30
+print(”First result is ”, fun3(3 * np.arange(K)))
+print(”Second result is ”, fun3(np.zeros(K)))
+\end{Verbatim}
+\clearpage
+
+\begin{enumerate}
+\item Consider \texttt{fun1}. Suppose that \texttt{mu} is a vector.
+  \begin{enumerate}[label=(\alph*)]
+  \item What does line 5 do? \textbf{1 point}
+  \item Suppose \texttt{len(mu)=10}, \texttt{T=100} and \texttt{E=5}. How many times is the body of the for loop executed? \textbf{1 point}
+  \item In the setting of (b), for which values of \texttt{t} does the condition in line 8 evaluate to true? Which arm is chosen in line 9 when \texttt{t=23}? \textbf{1 point}
+  \item Interpret what line 13 does. \textbf{2 points}
+  \item Describe what \texttt{fun1} is doing in words and connect it to the material covered. \textbf{3 points}
+  \item What considerations should be made when choosing \texttt{E}? \textbf{2 points}
+  \end{enumerate}
+\item Consider \texttt{fun2}. \texttt{norm.ppf} is the Gaussian quantile function.
+  \begin{enumerate}[label=(\alph*)]
+  \item Why is the formula in line 18 as it is? \textbf{2 points}
+  \item Interpret \texttt{fun2}. \textbf{3 points}
+  \end{enumerate}
+\item Consider \texttt{fun3}.
+  \begin{enumerate}[label=(\alph*)]
+  \item What is the purpose of line 24? \textbf{1 point}
+  \item In words, what does the condition in line 29 check? \textbf{1 point}
+  \item Interpret \texttt{fun3}. \textbf{2 points}
+  \end{enumerate}
+\item Consider lines 33-35. The print output is as follows
+\begin{Verbatim}[breaklines=true,fontsize=\small]
+First result is [0.952]
+Second result is [0.797]
+\end{Verbatim}
+  \begin{enumerate}[label=(\alph*)]
+  \item Which value does $T$ have inside \texttt{fun1} when it is called in line 34? \textbf{1 point}
+  \item Which value does $len(mu)$ have inside \texttt{fun1} when it is called in line 34? \textbf{1 point}
+  \item Can you guess \texttt{astar} in \texttt{fun2} in the call of line 34? If so, what is it? \textbf{1 point}
+  \item Can you guess \texttt{astar} in \texttt{fun2} in the call of line 35? If so, what is it? \textbf{1 point}
+  \item In words, describe what the first result means. \textbf{2 points}
+  \item Why is there a difference between the printout of line 34 and the printout of line 35? \textbf{5 points}
+  \end{enumerate}
+\end{enumerate}
+
+
+\Needspace{8\baselineskip}
+\paragraph{Independent worked solution B4}\mbox{}\par\nobreak
+\textbf{1. Simulating the policy.} Let $K$ denote the number of arms, indexed $0,\ldots,K-1$. Interpret the printed quotation marks on lines 34--35 as string delimiters. The substantive issue is selection, not typography.
+\begin{enumerate}[label=(\alph*)]
+\item Line 5 creates a zero-filled array \texttt{m} of shape $(K,)$ to hold one sample mean per arm. Line 6 creates a matching array \texttt{n} for pull counts.
+\item With $T=100$ the loop body runs \textbf{100 times}, for $t=0,\ldots,99$.
+\item The strict inequality $t<5\cdot10$ holds for $t=0,\ldots,49$. At $t=23$, $23\bmod10=3$, so the chosen arm has \textbf{index 3}, the fourth arm.
+\item After line 12, let $k$ be the new count for the chosen arm. Line 13 draws a fresh reward $R\sim N(\mu_a,\mathrm{sig}^2)$ and updates only its mean:
+\[
+ m_a^{\mathrm{new}}=m_a^{\mathrm{old}}+\frac{R-m_a^{\mathrm{old}}}{k}
+ =\frac{(k-1)m_a^{\mathrm{old}}+R}{k}.
+\]
+For $k=1$ this stores $R$ itself; later it gives the ordinary sample mean without storing earlier rewards.
+\item For $EK\le T$, \texttt{fun1} cycles through all arms $E$ times, then repeatedly plays the current empirical leader, updating the estimates after every draw. It returns the final means and counts. This is \textbf{forced exploration followed by greedy play}, not strict explore-then-commit: line 11 recomputes the leader, which can change after a poor reward. There is no upper-confidence bonus either.
+\item More initial draws reduce noise and the risk of overlooking a good arm, particularly with small gaps or high reward variance. They also use $EK$ periods, including pulls of inferior arms. For equal numbers of initial pulls and time left to exploit, choose an integer $E\ge1$ with $EK<T$. If $EK\ge T$ the loop never enters the greedy phase.
+\end{enumerate}
+
+\Needspace{8\baselineskip}
+\textbf{2. Constructing the interval.}
+\begin{enumerate}[label=(\alph*)]
+\item For a preselected arm and fixed count $n$, independent rewards with known variance $\sigma^2$ give $\operatorname{Var}(\bar R)=n\sigma^2/n^2=\sigma^2/n$. Its square root, $\sigma/\sqrt n$, is line 18's standard error. The argument does not by itself justify conditioning on a count chosen using the rewards.
+\item \texttt{fun2} selects $\hat a=\arg\max_j m_j$ and returns this index and the endpoints of the interval
+\[
+ m_{\hat a}\ \pm\ \Phi^{-1}(1-\alpha/2)\frac{\sigma}{\sqrt{n_{\hat a}}},
+\]
+where $\Phi$ is the standard normal distribution function. The nominal level is $1-\alpha=0.95$, with multiplier about $1.96$. For a fixed arm and sample size the Gaussian interval is exact. After adaptive sampling and selecting the largest mean, it need not cover $\mu_{\hat a}$ at that rate.
+\end{enumerate}
+
+\Needspace{8\baselineskip}
+\textbf{3. Estimating coverage.}
+\begin{enumerate}[label=(\alph*)]
+\item Line 24 resets the pseudorandom sequence once per call, not once per replication. The two calls use the same default seed, so their random innovations can be compared under different means.
+\item Line 29 checks whether the true mean of the \emph{selected} arm lies between the endpoints, inclusive. It does not test whether that arm really is best.
+\item Repeat the entire experiment $S$ times. Each success adds $1/S$, so the returned one-element array contains the Monte Carlo coverage estimate
+\[
+ \widehat C=\frac1S\sum_{s=1}^S\mathbf 1\{\mathrm{lo}_s\le\mu_{\hat a_s}\le\mathrm{hi}_s\}.
+\]
+The subscript $s$ here labels repetitions; a different winner can be selected each time.
+\end{enumerate}
+
+\Needspace{9\baselineskip}
+\textbf{4. Interpreting the two results.}
+\begin{enumerate}[label=(\alph*)]
+\item $\boxed{T=300}$. Line 27 passes the default of \texttt{fun3} explicitly, overriding \texttt{fun1}'s default of 3000. It also passes $E=8$, not 5.
+\item $\boxed{K=30}$. The first $8\cdot30=240$ pulls give eight observations per arm, leaving 60 greedy pulls.
+\item Line 34 uses means $0,3,\ldots,87$. Expect $\boxed{\hat a=29}$, since index 29 has mean 87. The gap to the runner-up is 3, whereas their initial mean difference has standard deviation $\sqrt{2/8}=0.5$. A reversal would require a six-standard-deviation fluctuation. Gaussian noise still makes a reversal possible.
+\item On line 35 all means are zero. There is no privileged index. With continuous independent rewards, balanced exploration and symmetric greedy play, each index has chance $1/30$ of finishing first. A seed makes a particular run reproducible, not one arm intrinsically superior.
+\item In \textbf{952 of 1000} experiments the interval covered the true mean of the selected arm. This is close to the nominal 95\%. It is a coverage frequency, not a 95.2\% chance of choosing the best arm.
+\item \textbf{Why only 797 of 1000 in the second case?}
+  \begin{itemize}
+  \item With a large gap, the same arm nearly always leads and receives the remaining 60 pulls. The procedure then behaves almost like a fixed interval based on $8+60=68$ draws of a prespecified arm.
+  \item With no gap, the largest estimate looks good because of noise. The same rewards determine the counts, select the winner and centre its interval. An unusually high estimate can put the entire interval above zero. The ordinary Gaussian calculation ignores both selection and the adaptive sample sizes.
+  \item To isolate the selection effect, imagine stopping just after balanced exploration. The 30 standardised errors are then independent standard normals. The probability that at least one exceeds the upper 97.5th percentile is $1-0.975^{30}\simeq0.532$, not $0.025$. This illustrates the problem; it is \emph{not} the final noncoverage probability after the 60 further draws.
+  \item One remedy is to select an arm first, then use a fixed number of fresh, independent draws from that arm alone for inference. Conditional on the choice, the new data satisfy the fixed-arm calculation.
+  \end{itemize}
+\end{enumerate}
+\textbf{Independent check.} Grouping the first 240 innovations of each experiment into 30 arm sums, then updating the leading sum and count for each remaining draw, reproduces both printed coverage counts. For the separated means the final index is 29 in all 1000 seeded repetitions; this empirical result is not a guarantee for other draws.
+\end{document}

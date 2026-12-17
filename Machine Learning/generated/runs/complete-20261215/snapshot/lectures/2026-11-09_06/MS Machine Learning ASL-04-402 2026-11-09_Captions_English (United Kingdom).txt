@@ -1,0 +1,1309 @@
+[Auto-generated transcript. Edits may have been applied for clarity.]
+He's not going to tell. You all about us.
+
+I just say. I'll make some go.
+
+Thumbs up, thumbs down, thumbs middle. Out of the exam. Go!
+
+So so so so. Okay.
+
+So I've taken a look. Uh, so.
+
+At, uh, a couple. And it looks pretty good, to be honest.
+
+So. Yeah. Um, you look at our screens over.
+
+They are both. Right.
+
+Okay. Uh, to this I would hope so.
+
+Is it not? Yeah. I'm. Sorry.
+
+Let's see. I mean.
+
+I don't know what else I can do here. Says. I.
+
+It's not unfortunate here. Yeah. Sorry. Sorry. That was my fault.
+
+It was my fault. No, no, I'm not going.
+
+Okay. So today we'll talk about host or model selection bias or inference after model selection.
+
+A very simple model for the most part in a regression where we have one regressor and one thing we call confounder nuisance variable,
+
+whatever, and we develop logic that we develop to a very general case.
+
+Okay. I'd like you to think of three steps of statistical inference that we've just described.
+
+Step one being identification. That's what we discussed in week two when we were looking at, um, the Bayes classifier and the conditional expectation.
+
+Then the following two weeks we spent on estimation, specifically on overfitting.
+
+Um, well, it's very straight out of cross-validation science building and so on these kind of ideas that
+
+when estimation lecture three and four last week we've talked about optimisation which helps us.
+
+Well, only one or half weeks or whatever we spend on the tools for optimisation, which will help us training neural networks in the next two weeks.
+
+And today we talk about inference. Inference means to quantify the uncertainty in our estimates.
+
+So given the data, how sure are we and our prediction is accurate models.
+
+Okay now there's a couple because this is a it's probably the most technical lecture of the entire term.
+
+It's probably one of the hardest lectures of the term. So I'm trying here to already summarise the key takeaways.
+
+Which is that if our machine learning model includes model selection, we have to take the selection step into account when quantifying uncertainty.
+
+And that's very related to how when we use data for training, that data cannot be trusted.
+
+Or cannot be used to make statements about the quality of of the estimator.
+
+Right.
+
+Because we could easily overfit the data, and by overfitting the data, we could be overconfident about the, um, about the parameter, about the model.
+
+Now there is a general solution to this, and that solution is called double machine learning.
+
+In economics, applications of machine learning is almost always used. So for example, you may be.
+
+Um. Propensity scores.
+
+Yes or no? Have you talked about that already? Or salmon selection.
+
+Observables. Propensity scores? No.
+
+Okay. Nevermind then. Um. And essentially every machine learning model that is worth mentioning involves some kind of model selection,
+
+some kind of regularisation, which requires us to make this adjustment when we want to quantify uncertainty properly.
+
+All right.
+
+So since I realised it's a bit of a complicated lecture which I was on basics, things that you should know, but it's just rationale for distribution.
+
+Okay. The first result is the central limit theorem. Central limit theorem says essentially.
+
+That if you rescale a bunch of drawers by the Senate above the expectation and divide it by the standard deviation.
+
+You take the average one over n and then you multiply with root n and for the average.
+
+So root n divided by n is one over root n, you get a random variable which converges in distribution to a standard normal.
+
+What does it mean to converge a distribution?
+
+It means that for any number that you can fix t, the probability that this bit here being below t converges to the standard normal CDF.
+
+So in high school you are probably given tables of this um function here the Gaussian CDF and had to read off a couple numbers.
+
+You know, like 1.96 for 0.25 quantile or so.
+
+All right. Here's an example of a PDF.
+
+Okay. So the PDF is the derivative of a CDF the probability density function of the PDF.
+
+And you can see here I want to first look at the mu parameter.
+
+But it's the average parameter. That is where you see the bump.
+
+Okay. So here we have three which is equal to zero.
+
+And you can see that the apex of these bell curves is at zero.
+
+And there's one green one for which mu is minus two.
+
+And you can see the apex here is at minus two. Now the standard deviation tells you how widespread the PDF's.
+
+So when I said the pretty small deviation, when I get a larger bump at zero than when I set it to, um, some larger number.
+
+Okay. Here's the same figure for the sample of the same figure with same parameters, but instead of a PDF, we plot the CDF.
+
+So the CDF is central to integrated PDF. All right.
+
+So let's get into it. We're looking at i.i.d. random normal random variables which are distributed uniformly between 0 and 1.
+
+I want you to compute what is the expectation mu. What's the variance sigma squared.
+
+Let's start with it. Okay.
+
+Let's try the wisdom of a crowd of the expectation.
+
+Yes, expectation is good. It's kind of intuitive.
+
+It's uniform between 0 and 1 on average. That's a half. What about the variance?
+
+One one over 12. Exactly. Okay, excellent.
+
+So variance is one over 12 meaning we have standard deviation is one over root 12.
+
+Now here is evaluated.
+
+Take a minute. Use the central limit theorem. Face to face.
+
+Yeah. All right.
+
+Let's talk it together. Through. Together. Average expectation.
+
+So this is dated for when the summons are extended.
+
+All x I minus mu divided by sigma. The central over the centred sermons.
+
+So essentially what you have to do is to rescale. You divide both sides by sigma okay.
+
+Like so. And then by the central limit theorem this bit here converges to a standard normal.
+
+So the probability by the standard normal is less than. This number is the cdf of standard normal divided of this number okay.
+
+Which you can evaluate. So that's not so important. You can have a computer do that.
+
+Any questions on this. No.
+
+So the central limit theorem is a key tool for quantifying uncertainty.
+
+And essentially it characterises what happens to averages. Right.
+
+So what we do later is to write everything in the same.
+
+Like to use this trick here, to write everything into exactly the form that is needed for the central theorem to work.
+
+Okay. Now this is something that you've learned, I think, more in passing in econometrics.
+
+That's how to do inference for OLS. So imagine you have.
+
+How does Simon call the wise independent variable a dependent variable.
+
+Nobody knows. Okay well why is the labelled extra features and use of of noise?
+
+Or can you imagine that the data is generated like this. It's a linear function of x plus the noise if it's over.
+
+Why is it generated?
+
+Now we assume that the x and we use are uncorrelated, and the users have an expectation of zero and that we have homosexual activity.
+
+Then it turns out. That the beta hat or less coefficient minus beta, you know it converges to zero.
+
+But even if you multiply with root n and root n, as n grows, root n grows.
+
+Also, it makes it larger and larger. The first term. The second term has to go to zero very fast, so that the expectation of a product can be zero.
+
+And the variance converges to sigma squared. That's the variance of the error terms.
+
+Times the inverse of a gram matrix okay that's x x prime inverse.
+
+So this is how you compute standard errors in econometrics for elastic errors when you represent standard errors.
+
+Essentially this thing here times the z of uh the quantile of a of the normal okay.
+
+And in fact, when the errors are exactly normal, then this is actually exact.
+
+It's even true for finite sample that this is distributed like that.
+
+Okay, we're here instead of for one observation of expectation, you take the actual inverse of the gram matrix of the empirical gram matrix.
+
+All right. Let's apply this also. Imagine we have a variance of four.
+
+Beta two is minus two. And we have four 100 observations one over n x prime x inverse is this I've already computed for you.
+
+So I'd like you to compute the probability that beta hat two is less than or equal to t given x using the centre of a result from the slide before.
+
+If there's any questions about this or the previous one, you can raise your hand. I'll try to expand. Okay, let's talk it through.
+
+Maybe. So if we do inference for the second component of X,
+
+all that matters is the second diagonal element entry of experiments inverse, which in this case is five.
+
+So. Root n times beta hat two minus beta two.
+
+Given x is a normal standard of zero with standard deviation sigma squared times five.
+
+Sigma squared here is four. So we get a total variance of 20.
+
+And then. Beta hat itself.
+
+If you bring beta two to the other side you know beta two in real life is minus two.
+
+So okay. Um.
+
+You can also. Yeah. And you can write the inference like this.
+
+And you can also write the confidence interval using the Gaussian CDF with a normal typical values.
+
+So essentially a confidence interval is the estimate. Minus interval times um.
+
+And deviation. And so that's how you get a result. Okay.
+
+Any questions about this. Get an upload the results of the solutions later.
+
+All good. All right then. Now we're ready to talk about regression in the case.
+
+So so this is we are doing looking at the simplest possible case.
+
+It's very similar to how we look at k nearest neighbours to study overfitting and so on.
+
+I'm not saying that this is a case that interests us in general, but the logic we develop here will apply in general.
+
+And that's why we look at this case. We look at a regression where there are there's essentially one coefficient that is the coefficient of treatment.
+
+That's the thing we care about. And then such treatment as D.
+
+And then there's something else x I that we're not sure whether we should include it or not.
+
+So. Open up.
+
+Okay. Okay. So there's a number of observations.
+
+We have this equation here. Right. Y is the treatment times alpha.
+
+That's the treatment coefficient. That's the thing we're after. We want to estimate alpha. Well plus x I beta plus epsilon I.
+
+Where d and x are fixed. Now just for simplicity.
+
+So we're not random. So we don't have to think about randomness in them.
+
+And then the epsilons are i.i.d. normal with a known variance.
+
+In simplest case. X prime x is invertible.
+
+And so what we will use as notation. Is this here.
+
+So sigma squared times the empirical gram matrix inverse.
+
+That's exactly the term that appears in the inference result for the beta hat coefficient for less OLS.
+
+We write the first entry as sigma and alpha squared, and so on okay.
+
+The covariance of sigma alpha beta and the beta term is sigma beta squared.
+
+Um, we can write them all using a using the correlation coefficient.
+
+We can express everything just in terms of uh variances and the correlation.
+
+And we assume that this converges as n infinity to these numbers here.
+
+The only parameter we care for is alpha. Alpha is the coefficient of a treatment d beta is what we call a nuisance parameter.
+
+The parameter that we have to estimate, but only because we're only to get it alpha.
+
+And we're not sure whether we have to include X or not. Which is why we do some model selection.
+
+So M0 of alpha and beta is the most parsimonious model.
+
+What does that mean? When beta is zero.
+
+We don't have to include x in regression. I'd imagine we knew that beta was zero.
+
+So the coefficient on the axis.
+
+Then if we include it in the regression we have to estimate that zero and we'll estimate it with a little bit of noise.
+
+Close to zero. But there's going to be some noise. But if we know that beta zero we don't have to include it at all.
+
+We can just estimate the restricted model where we just regress y on D, not on x when beta is not zero.
+
+The most parsimonious model includes x, so we have to regress y on d and x.
+
+Okay, now imagine you estimate the model with OLS.
+
+First you get alpha hat and beta hat, both in the unrestricted model.
+
+Then it's the same. So alternatively we can regress y only on D, but nonetheless.
+
+And we get an alpha hat restricted which is the oldest estimate of a restricted model.
+
+Okay, so the true model is the most parsimonious model evaluated at alpha and beta, the true values of alpha and beta.
+
+Now the problem is there must be entire reason we do statistics or estimation econometrics.
+
+Machine learning is we don't know alpha and beta. We have to let the data tell us what alpha and beta should be.
+
+Now what we can always do is to estimate beta hat you and Alpha hat you and the unrestricted model.
+
+Using an all star regression, you're now all able to run OLS as you with your tools parameter matrix, but we've also described it in this class.
+
+Now what can we do? Imagine we choose some threshold C okay.
+
+Now what we could do is well whenever beta had you in the unrestricted model is small.
+
+We say we actually estimate the restricted model. Whenever beta hat is large we estimate the unrestricted model.
+
+Okay, so the idea is estimate the long model of an unrestricted model with both D and x as regressors.
+
+Get a beta coefficient and let that be that coefficient. Is it zero? Yes or no?
+
+Or is it close to zero? Right? If it's close to zero. We say actually our estimated model should be restricted model where X is not included.
+
+And if beta hat is large far away from zero, then actually you are like we have to include x in the regression.
+
+So this is very very close to the lasso.
+
+So this is essentially hard thresholding whenever beta hat is um or beta hat is less than three times sigma beta n divided by root n.
+
+Right. Whenever beta is less than this number, we say we have an exact zero and otherwise we have an unrestricted model.
+
+So Lasso would also be able. When lambda is chosen as c times sigma beta n divided by root n, right?
+
+In this case the lasso would say you know what Set the beta parameter to zero.
+
+However, the lasso will do another thing, which is when it's larger,
+
+it would subtract minus lambda or minus lambda if beta is positive, or would add lambda if it is negative.
+
+So we're not doing the soft thresholding. We're doing hard thresholding now, but it's still quite close.
+
+All right. Any questions I found was set up. All righty.
+
+Now you may wonder why do we why should we do this?
+
+Why should we worry about or think about even.
+
+Why is X included? So here we've described the risks and benefits of model selection.
+
+So let's first imagine that the true model is a restricted model.
+
+So the data is generated as YY is equal to alpha d plus UI.
+
+Now if we estimate the model to be an unrestricted model, then we get an OLS coefficient for alpha and the confidence interval.
+
+The thing that we just computed, which is we estimate minus the current Gaussian quantile times a standard deviation.
+
+Is longer. So in the second model it covers.
+
+The interval is longer than the confidence interval when we have a restricted model.
+
+So in other words when we have estimated two parameters there's more noise in the data in our estimates.
+
+Okay. So you can think about this in this sort of intuitive framework.
+
+You can also verify it by hand but it's a bit of a reversal when you have n observations as my two parameters,
+
+when you have somehow more or less n over two per parameter.
+
+There's not as good as if you had n to estimate the parameter you care about.
+
+Since we now only have kind of one and a half parameters for the estimate alpha okay, so the formal argument is following up now.
+
+It still will have 95% coverage. In fact it will have a higher coverage.
+
+Okay. But what if we estimate the model with a restricted model.
+
+Now we have our OLS coefficient which will give us the confidence interval CI which is shorter than one of the unrestricted model.
+
+And it has exact coverage coverage. So it has exactly 95% So in other words, when we leave out X and we are correct, we get a shorter comment.
+
+For Alpha, we get something like having twice as much data.
+
+That's quite valuable. Now what happens when the true model is the unrestricted model?
+
+Beta is actually not zero. Now if we estimate the model to be unrestricted, then we get coverage.
+
+But if a true model has X and we think it doesn't.
+
+Now we are in trouble we get omitted. Variable bias. To obtain something we use case with salmon with variable bias.
+
+Oh. Yeah okay okay.
+
+Looking at a lot of blank spaces, I can tell there's no midterm in econometrics. Okay, Now.
+
+There's a formula for variable bias. It's an empirical covariance between x and D.
+
+Multiplied with beta. Meaning there's only a variable bias when beta is not equal to zero.
+
+But we know that greater than or equal to zero because we in the true model is unrestricted.
+
+There's also no omitted variable bias when d and x are uncorrelated. Okay.
+
+Now let's look at this in a simple case. Can you tell from this expression how many observations were.
+
+I cannot write. X has n rows and columns.
+
+If you take n x transpose, you get p rows and columns.
+
+So you have an p times n matrix with an n with n times p matrix giving you a p times p matrix.
+
+So extra x is always p times p dimensional.
+
+And because the root is already baked into these numbers, you cannot tell. But you can tell how many features there are.
+
+Two because two rows. Two columns. Now.
+
+What's the approximate variance of a rescaled beta one in a regression on all features?
+
+It's kind of similar to the exercise we had before. And we have to use our formula for the inverse this time ourselves.
+
+When we used last week. One over determinant.
+
+And so on. Let's talk about that first before we talk about the next question.
+
+So the determinant is diagonal minus diagonal one minus minus root one over root two times minus one over two gives minus one half.
+
+That's a half. And I'm using the good old formula of inverse.
+
+We get this. So that's the inverse of the empirical matrix.
+
+Now we're doing inference on beta one I think. Right.
+
+So what is the variance of beta one.
+
+Take sigma squared right. Variance of a noise times 2Y2 because you have a two in front.
+
+So okay so another variance is two is four.
+
+Sorry. Now there's no variance is four.
+
+Now imagine we don't do the um regression on both parameters.
+
+Instead we only do a regression of y on the first parameter.
+
+In this case, our x prime x matrix is just the top left number.
+
+Okay. Everybody can do the inverse for that number. Inverse number is just one divided by the number.
+
+Okay. So you get one.
+
+And so the inverse of one is one. So asymptotic variance is sigma squared times one which is two.
+
+Okay. So um. Now we compare two and four.
+
+And we see in fact the asymptotic variance is halved meaning we have a much shorter confidence interval.
+
+If we run the shorter regression and we are correct. So this is only true here when the restricted model is true.
+
+So this tells us that really there is a big gain or a certain amount of game.
+
+So we will use the sigma from two to root two.
+
+So from 2 to 1.41 or whatever it was.
+
+That's a big gain in precision. Okay.
+
+Now we know. So how do we. Any questions on this.
+
+All right. So. We have not described yet how we choose a threshold.
+
+We just said C but we didn't tell. We didn't say specifically what number C should be.
+
+And to get a proper procedure we need to come up with an actual number for C.
+
+So we're now try to derive for some conditions under which C like for a good number of C.
+
+And these are the conditions It seems reasonable to expect that our estimated model,
+
+when the truth is unrestricted, our estimated model should be the unrestricted model.
+
+So we want the probability that we select the true model to converge to one.
+
+So if a true model is unrestricted, we want the probability that we estimate the model to be unrestricted to converge to one.
+
+If a true model is restricted, we want the probability of a true model converge estimate being estimated.
+
+If a true model is restricted, we want the probability that the estimated model is restricted model converge to one.
+
+So these are two desiderata. And we'll describe conditions now that will make this work.
+
+So what is the probability. That our estimated model is unrestricted.
+
+What is the probability that root n times beta hat in the atmospheric model divided by sigma.
+
+Beta n is larger than our constant. See our threshold. See?
+
+All right. Now we drew a bit of more or less high school algebra.
+
+So we have a normal here more or less a normal right. But we have an absolute value around it.
+
+Let's get rid of it. Ever see is large and positive or it's large and negative.
+
+And then in one case we have to apply the absolute value with a minus okay.
+
+Now from here to there what do we do. We just try to bring it in the form that is needed for the convergence result.
+
+Meaning we subtract beta on both sides or we subtract root n times beta divided by sigma n sigma beta n.
+
+We give it on both sides. Here we need to add beta because we want to have opposite sides here Okay.
+
+Now, because we have assumed that the noise is actually normally distributed.
+
+This is an equality sign here. And we get for this term here.
+
+That's the probability that the standard normal is larger than this number.
+
+It's one minus the Gaussian CDF evaluated at this number right.
+
+And for the second term. We have a minus here.
+
+On the other side what does it do. It flips the sign of inequality.
+
+So that's how we get minus and minus here. Any questions about this.
+
+Suspiciously quiet today. So.
+
+There's a probability that the model is unrestricted, is said to be unrestricted.
+
+So we have our expression in terms of a Gaussian CDF. So now if beta is zero the probability that the true model is restricted is the following.
+
+Just like here. Which makes our case even easier because you don't actually have to subtract beta
+
+because we just get set beta to zero and we get one minus phi of c plus phi of minus c.
+
+So the same argument as before just with beta equal to zero. Right.
+
+Now. When we set CN to infinity, it'll turn out we have a probability of estimating the unrestricted model.
+
+Given that the true of is restricted. If CN converge to infinity, phi of C converges to.
+
+The cdf one exactly.
+
+So this converges to one and this converges to. Exactly.
+
+So we get one minus one plus zero okay one minus one plus zero giving us zero,
+
+meaning that the probability that we estimate the unrestricted model when the truth is restricted converges to zero.
+
+So that's nice. So that's our first desiderata I'm satisfied.
+
+Now what happens on the other hand, when beta is not zero?
+
+So when the true model is unrestricted, then we computed just before the probability of estimating that the model is unrestricted.
+
+Is this. Now, as long as C is chosen as a function of n, so that c n divided by root n converge to zero will have this and this is on the problem set.
+
+So we'll be going through that next week in both tutorials. So let's take stock and see what we've got.
+
+So we fix alpha and beta send M to infinity.
+
+Since our estimated model will converge to the true model, alpha of our estimated model will converge to alpha of a true model.
+
+Now that's great. And in some way we could now think, well,
+
+we can just do all this inference like we've done before in this in-class exercise where we got one instead of four.
+
+To use the classical all as inference, as if we knew which model was selected.
+
+Okay. Does it have the same as a distribution as if we just estimated the model itself like this?
+
+And the answer is yes. Actually this does work. When alpha and beta are fixed.
+
+Because essentially when alpha and beta are fixed, we make an error with sort of more or less of a magnitude of one over root n.
+
+So as n converges to infinity, alpha when it's not zero will eventually be very far away from one over root n, and so there's no problem.
+
+But the problem is this breaks down exactly when alpha or when beta is, um, is on the verge of detectability.
+
+So imagine that beta actually changes with a number of samples. So beta, as we get more data, beta decreases.
+
+It's a bit of a funny idea. That's not something we've discussed so far.
+
+Not something you've discussed in econometrics. It's essentially.
+
+What we sometimes call a triangular regime. Whereas we increase the data size.
+
+Sample size. Our parameters converge to zero. Why do we do this.
+
+Because then in asymptotic sort of asymptotically, even when we have a lot of data, it's quite hard to tell whether something is zero or not.
+
+So even in metrics, we have it very often that your, um, some parameters were estimated to be not statistically statistically significant from zero.
+
+That happened all the time. And so very often we are in this case that the asymptotic theory that everything is estimated perfectly will not work.
+
+And so I like to illustrate this with the following example here.
+
+Imagine beta is some t divided by root n.
+
+So we can see here it decreases with the number of samples. All right.
+
+If t is a function of sample size then it's chosen in this way.
+
+And c n is chosen as we described before. Then the probability of selecting the unrestricted model when the truth is unrestricted converges to zero.
+
+So that means we make a mistake with probability one.
+
+So in other words, how well is our problem described by the asymptotic theory?
+
+Not very well. If our betas change, if our betas are small enough to be just on the verge of predictability.
+
+Remember, asymptotic results are always sort of utopian results that we never have infinite amounts of data.
+
+It's very often that our estimates are of the order one over root n,
+
+sort of exactly on the verge of stability when our coefficients are not statistically significant is different from zero.
+
+And in this regime, when betas are small enough not to be where we can tell whether they are zero or not,
+
+we estimate the wrong model with our procedure. With any of our thresholds that satisfies the two properties we have before.
+
+So in the inference that what we tried before is not robust to beta being small.
+
+Now you may wonder, well, how bad is it if beta is really small? Maybe there's no problem after all.
+
+It turns out that the effects for estimation are relatively limited.
+
+Why is that? Well, I made a variable bias formula, right?
+
+You have a covariance between x and D times beta. If beta converts to zero, then the variable bias essentially goes away.
+
+But. If you multiply with root n do asymptotic inference, you're in trouble.
+
+This normal can be shifted shifted by the middle or omitted variable bias, and can be more spread out than would be suggested by the naive inference.
+
+So we get m times divided by s. And so we have a different level of convergence to zero.
+
+So let me stop here first to see if there are any questions.
+
+This is not. A good question.
+
+So if the general distribution is um execution which puts all its mass on one point.
+
+So maybe you've heard of a word of direct distribution. D I r a c Dirac French mathematician.
+
+Um, so e.g. so imagine a normal and it has this bell shaped PDF.
+
+Now if you reduce the the sigma the bell shape will get thinner and thinner.
+
+And get The apex will get higher and higher, right?
+
+Essentially, we squeeze the bell and if you set sigma to zero, there's no variance.
+
+It's zero of 100% probability. So the PDF looks like this 000 infinite 00000 okay.
+
+So that's what we call a degenerate distribution. And the non-degenerate distribution is a distribution which is not just constant.
+
+Okay. Other questions. Okay.
+
+So how can we get out of this band. That's the idea of double machine learning.
+
+So remember we had this omitted variable bias bias of estimates.
+
+Essentially the covariance between our treatment and the control x multiplied with a true coefficient of x.
+
+What if we don't know that now, but we can say if beta is of a of this order one over root n,
+
+then so-and-so omitted variable bias because the variance will eventually converge to the true covariance.
+
+So as we've seen before, that's enough to invalidate the confidence interval for naive inference.
+
+But we have a new idea here. That new idea. Is to change how we estimate the model.
+
+It's the double machine learning way of selecting the model. And it goes like this.
+
+We select a restricted model if beta is small.
+
+So as before, if beta is small and a covariance matrix of a covariance between x and D.
+
+is small. That's the new idea.
+
+To combine the condition with another condition on the covariance. Okay.
+
+Only when they are both small we will select restricted model.
+
+If either of of the two is large. Right.
+
+Either this one or that one, you say okay you can throw X out.
+
+You have to incur the cost of having a larger confidence interval.
+
+So that's the idea of machine learning inference. It was pioneered in this paper from 2014.
+
+So it's quite recent. Okay.
+
+In academic terms at least that was was introduced.
+
+And so what was behind this idea. We drop X for control if and only if both regressor and covariance estimate will be small.
+
+Okay. The trick is imagine they are both really small, right?
+
+Then the bias is the product of these two product of this number.
+
+And this number more or less product of the covariance in population and of beta two or beta the real number, not the estimate.
+
+So if they are both really small, then the product is way smaller.
+
+And if we have to essentially multiply one over root n times one over root n,
+
+we get one over n and one over n is really small because for inference we always multiply with root n.
+
+So. All the variables is approximately or is essentially apart from the variance right.
+
+Its covariance times beta. So they're both small of one over n.
+
+Binomial variable bias is one over n, and the limited variable bias of order one over n does not do anything with our inference.
+
+How do we see that? Imagine that we, the D's summing to one squared.
+
+The x is the average of zero. If x is included, the inference is always, always valid right.
+
+Because we included x. So possibly the confidence interval is longer than necessary.
+
+But at least we're on the safe side. Second case.
+
+That's an interesting one.
+
+When X is excluded now omitted variable bias logic is alpha hat is alpha plus emitted variable bias plus essentially d times epsilon epsilon.
+
+Now if we do root n times alpha at minus alpha that's the thing that we want to.
+
+Usually that's exactly the thing we have in the in the slide four or whatever of inference for OLS coefficients that what we have there,
+
+we have root n times beta hat minus beta. Here we have root n times alpha hat minus alpha.
+
+We bring over to the other side. We have root n times this plus root n times this.
+
+Okay. So here for the first term we get this is exactly the covariance between x and d because x is centred.
+
+So we get root n times covariance times beta plus the second term We have what we had before root n times one over n gives us one over root n.
+
+So this here is exactly what we usually apply the central limit theorem two.
+
+And this thing here will converge to zero because this will be of one over root n and this will be one over root n.
+
+And so this will converge to zero. Okay. This was the worst case.
+
+When beta is one over root n then indeed we see women's variable bias is of order one over root n.
+
+And we can do inference that is robust to the beta being of a version of detectability.
+
+That's also why w machine learning is sometimes called w robust estimation okay.
+
+Now. Let's take a break.
+
+We'll come with it. After this, we know what the Oracle means.
+
+It goes to the Oracle like. The project, otherwise known as the Oracle, would tell us what happens if we do what we know, what data is, um.
+
+Estimate. Understand what it is. Not zero This.
+
+Is essentially. But the resulting effect is as good as it is, which is one.
+
+Okay, I'll repeat my bottle. I'll be back in 30s. I.
+
+Don't. Like this.
+
+Let How exactly do.
+
+We think like that? I.
+
+Don't. Know.
+
+That's. Not going.
+
+To happen. What do you mean?
+
+Yeah, but you want to. Know?
+
+How? Do.
+
+You know. What?
+
+Do you want to come? Oh.
+
+Yeah. Oh.
+
+Yeah. I was hoping you. Could do.
+
+I would. Like to see.
+
+Right. Okay.
+
+Let's pick it up. So we just learned that if we do use this type of machine learning idea of selecting regressors,
+
+either in the coefficient methods or if they are very correlated with the treatment.
+
+So that was the idea of machine learning.
+
+In the simple model where we had a regression with one parameter we cared about and one parameter we didn't care about.
+
+Now let's try to extend this logic as far as we can okay.
+
+Like a piece of dough. So this is the partially linear model.
+
+Why is it called partial linear. It's linear in the treatment.
+
+Why is a linear function of a treatment and some nonlinear function of all these confounders of all these nuisance parameters x.
+
+Now here x could be high dimensional. And D is also correlated with some of these x's with another function.
+
+It essentially describes a correlation between x and d. So we have two functions here to estimate function g and function m.
+
+Might be any kind of function, and we could estimate them with polynomial regressions or regularised polynomial regressions.
+
+Now. If you hadn't attended this lecture today, and I have given you these equations, you would say, well, why do I care about the second equation?
+
+I'm just going to estimate y. Regress it on D and g. I'm going to get out alpha hat and g hat.
+
+And then I'm going to throw away g hat and just report alpha hat.
+
+Seems like a reasonable idea.
+
+But if you attended this lecture maybe you think, actually I'm going to do this to get to get my parameter alpha and the g,
+
+and I'm also regressing d on a nonlinear function of the axis.
+
+Okay, to get an m hat. Now alpha in the first regression, the first alpha we're just regressing y on d and axis are polynomials of axis.
+
+There we would get an asymmetric bias. Just like before.
+
+Just like in the one dimensional regression where g is the identity.
+
+But double lasso. Selects polynomials of x which matter for evo regression where either beta is not zero.
+
+So we impact on Y directly, or it is correlated with the treatment.
+
+Correlated treatment in a nonlinear case means that we selected here in this regression, when we regress x on m or x of d on m v d on x to estimate m.
+
+So and then we take the union of a selected axis, the axis which mattered in the first regression of y on d and x,
+
+and the axis which matter in the second regression of treatment.
+
+Treatment on x we take both all these axes.
+
+And now we use those to regress y on d and the selected axis.
+
+And that's how we get the alpha hat double machine learning. Okay.
+
+So the theory for this is a bit. It's a bit harder, as you can imagine.
+
+Um, but it's the same idea. We select axis when we're either meta to predict the outcomes or when they are correlated with treatment.
+
+And we make when we make a mistake, we only make a mistake because both the impact of X on the feature of the outcomes is essentially small.
+
+And the effect of X and Y tremendous models has almost no covariance nor omitted variable bias.
+
+And so, because when the products of these two terms are really small, the product of two small numbers is really small.
+
+We get a good estimate for alpha as a double machine learning estimate for alpha. And this also works in the general case.
+
+I thought there was a figure a figure as a figure.
+
+That has to be okay. All right. Sorry about this, dum dum dum.
+
+Okay. Now, the cool thing about double machine learning is that it is not just a plywood blaster.
+
+It was first developed for the lasso because it was the first machine learning
+
+estimator for which we had reasonable statistical theory in machine learning theory.
+
+But actually this idea applies more broadly to new networks. It applies to random forest.
+
+It doesn't matter what the shooting tools you use, as long as it's as long as it can overfit,
+
+which any machine learning model can do, because we want to allow for flexible models as long as we can overfit.
+
+We'll have this issue when we do inference. And in the very general case, there are two ideas that we have to combine.
+
+The first is where the idea of orthogonality, Which is to find a way to write the objective in a way so that the derivative.
+
+With respect to the nuisance function is zero.
+
+Now, the math here is a bit too advanced for an undergraduate course, but I think we get a good intuition of it in the two dimensional case.
+
+And the second one is cross fitting.
+
+Cross fitting essentially is the idea that we to get good estimates of a nuisance function where nuisance function has to be evaluated at mi at xy.
+
+Ideally, we fit the data into k folds and we want to have a predictions on fold one.
+
+We estimate only on fold 234 up to k okay.
+
+Very often he actually people use only two folds okay.
+
+And that removes the bias. And it's useful. Theoretically You can read more on this paper here.
+
+But I warn you, it's a bit advanced and of course it's not acceptable.
+
+A good news is there's a Python package for the Python package called double ML.
+
+Here's a link to it. And here is a figure from the paper similar to the figure that you produce in the problem set.
+
+So what we see here on the left is when we estimate a model.
+
+But we don't have this organisation property of this type of machine learning idea of
+
+selecting axes and a linear model where it matters either for the outcome of the treatment.
+
+Our estimates will be as morally biased. You can see that the apex of this distribution, which is kind of still kind of a normal, right.
+
+It's just a normal at the wrong location and with a wrong noise, you see, is a bit more widespread than it should be in this case.
+
+And now with a correction, it's centred at zero, as we would expect.
+
+And has a right number of of a right standard deviation approximately.
+
+Okay. Any questions on today's lecture. Okay.
+
+Then we'll have a second thing to do actually two things.
+
+So the first one is I want to highlight problem set six.
+
+Why problem set six. So here that's a theoretical thing.
+
+The theoretical bits of today's lecture were not so important. Okay.
+
+So I want to examine on that I care for the intuition. But if you're theoretically inclined, you can do problem one.
+
+Problem two is one of those codes. That go one step further than midterm in the midterm.
+
+I told you we're doing gradient descent. Here's what we do.
+
+Okay. In the final there will be no we'll be doing this okay. You'll just be given a code.
+
+And here's an example of code that's given to you and the kind of questions that you will be asked about that code.
+
+So you can. I would absolutely recommend everyone to do that question, to get a sense of how it would be to do the final.
+
+So this could easily be a final exam question then from free.
+
+Okay. We do a double machine learning. And here you can read a bit on double machine learning where it actually has a super nice documentation.
+
+Okay. Uh. Getting started. Um, and ah okay.
+
+So it's really, really nice. Even it has a user guide, basics and so on.
+
+And here we receive a partial linear model with specific functions and so on.
+
+Okay. So this is a bit more complicated than a problem said question three.
+
+But um, it walks you through things and you can run the code right along.
+
+Okay. The next thing I'd like to do. Is, since I've taken the liberty.
+
+Since I've taken the liberty, let's see what happens. Are that good?
+
+Okay. Of, um.
+
+Evaluating you for the midterm. You also have the opportunity to educate me and Harish for the midterm.
+
+So if you go to SDM, you'll get a link to a form, uh, which is anonymous.
+
+You can put any insights you would like in there. Um, and it asks you a couple of things.
+
+You know, I think some like, a very few things are mandatory and the other things you can fill in if you have something to say about it,
+
+you don't have to fill it in. So if you don't mind, please, um, take a few minutes to fill in this form.
+
+Uh, I realise maybe it's not a strategic best time to ask for it after the hardest glass of the time, but.
+
+Let's do it. Nope.
+
+Nope. That's it. We can do a little guessing game.
+
+So we have 28 people in the audience today. How many people do you think I filled outperform now?
+
+Let's see. Five. 19.
+
+That's pretty good. It's pretty good. Much better than in other years, to be honest.
+
+So thanks for your sense of civic duty. I will. Um, usually I will read this carefully and see if there's anything I should change.
+
+Thanks for today. And if you want to take your time, I think I'll leave it up until the end of the day.
+
+Yeah. Yeah. You said. You were so busy.
+
+Yeah. So I had to. Do it.
+
+Yes, I know you put. Yes. Oh, yes.
+
+Exactly. Yes. We want to call it.
+
+Yes I did. Uh, no.
+
+You get to move on to the next one.
+
+This one. So that.
+
+One. Yeah.
+
+Oh, yeah. Yeah.
+
+Oh my God. I can Yes.
+
+Yeah. Oh, yeah. Yeah. Yeah.
+
+Yeah. Yeah.
+
+Yeah. Is it good? Oh, Yeah. I agree.
+
+I think I won. I was saying it's like I said, it was like skill.
+
+It was just like. I just feel.
+
+Like. I'm.
+
+Okay. So now it's all out for you.
+
+I was really close. Yeah.
+
+If. I smoke any of this.
+
+After all, these people seem to.
+
+Be trying to find out what Which kind of thrives on this.
+
+Lovely condition. I should say that it's difficult for me to say.
+
+I really like it. Yeah.
+
+Yeah. I'm. Sorry to hear that.
+
+I don't know what I do. I.
+
+Wish we could have. Yeah. Yeah.
+
+Where is this one? They're just ready for the whole thing.
+
+I'm still here. Yeah. It's like that. For the last week.
+
+Yeah. Oh, no. Oh!
+
+No, no. Oh! Oh. Oh.
+
+Oh. Oh. Okay. Yeah.
+
+Yeah. Yeah.
+
+Two. Thank you. Very much.
+
+Thank you. I'm. Going.
+
+To have a lot. Of opportunity for you to play with us.
+
+I'm. Not. Going to be able to.
+
+Do that. Just stand up.
+
+I just what you are on. Yeah. Come on.
+
+It's okay. Thank you. Yeah.
+
+Yeah, yeah. That's fine.
+
+Still good? Yeah. Yeah. Yeah.
+
+Wow. Thank you. You might enjoy it. Yeah.
+
+We'll see. Oh, yeah.
+
+Oh, yeah. Oh, yeah.
+
+Uh, it really is. No. Good.
+
+What you want me to look at?
+
+You. Oh, my.
+
+God! Oh my God!
+
+Oh my God! What is it?
+
+I see a picture. Yes. Wait. These are wrong.
+
+Oh my God! But then why not come back to this?
+
+I have this. This is.
+
+This is unbelievable. But not the other way.
+
+That's not. going. To lose control of my heart.
+
+For those who know, I'm not. Sure how I want to know.
+
+What is going. To be.
+
+But. I still.
+
+Might have to be on one of them. And then they might be like, oh, how did you make me like that?
+
+So. What do. I thought it was the best.
+
+Now I could make it look good.
+
+I think I was like the song when I was in the car.
+
+I think I thought I should change my life.
+
+I was like, wow, he just is so good.
+
+He's awesome. The other interesting aspects of default.
+
+I think that. What?
+
+What? This. Is all about me doing what I think I have done or.
+
+That is why. Zero. Zero.
+
+Two weeks after you. Come back.
+
+Even if you have to be there in a few moments.
+
+You know what I'm saying.
+
+Okay. Sorry. I don't see that. Oh, yeah.
+
+All right. This one is already. Well, I think it is important to encourage more people so it gets better.
+
+That's good. This is smart. This is only one.
+
+I mean, like yesterday. Yeah. And now I don't know whether it's, like, one or more.
+
+I don't know. don't love there, but at least he was off for it.
+
+No one likes me back. Even this one is like, hey, I got in those last Halloween.
+
+It's going to be bad. Oh, not like that.
+
+Maybe that's it. In March 2007.
+
+Somehow I. Was like, oh, I don't really want to have this amount.
+
+Of. Money.
+
+So that means that I'm not in the Natural History Museum.
+
+Looking for the last time. It was something to do.
+
+With. Us. Yeah yeah yeah yeah yeah.
+
+Yeah yeah yeah yeah.
+
+Yeah yeah. But I was like oh yeah.
+
+Um. But then Using multiple items like introducing a baseball player or using the neighbourhood.
+
+We understand. That they need to get to the bottom here.
+
+And lastly, is this objective you just described?
+
+No way to say. It's going to have a very small following.
+
+And this doesn't match. Everything is going on.
+
+And. So we need to keep them.
+
+And then I thought it would be. Fun.
+
+So this is all the time.
+
+What do. You.
+
+Think it was like for like. Three hours.
+
+From the. Beginning?
+
+Yes. And you have to see.
+
+How? Much?
+
+It is. What?
+
+It. Is.
+
+And. I think that that's what we're going to talk.
+
+About things that they said at the start of a couple of months.
+
+Yeah. That's not a lot. That's.
+
+Okay. Yeah, I think that's.
+
+Too far. I don't think we need to talk about 35. Yeah.
+
+That's right. You know what I mean?
+
+That's what I mean. Yeah. And. I.
+
+I just wanted to say that. I think that it is good that comes to this program and.
+
+My. Question really?
+
+Is. It's.
+
+Not a. Genuine. Yeah.
+
+Okay. Okay. Okay. And I feel like. Um.
+
+You know. That's.
+
+Yeah. Oh, yeah. Oh, yeah.
+
+I'm impressed. You know what I mean?
+
+I never meant to do that. That's what I did.
+
+Yeah. Yeah. Yeah. Yeah. That'll be able to do it.
+
+Yeah. That's right. Just go anywhere. I might have to work. And then I can just take them off.
+
+I'm not saying I'm sorry. I'm just glad you didn't show you.
+
+Because my dad has always been telling me about my mom that I got from I hate when that happens.
+
+And this is in the comment section. I know why it's so.
+
+I know it's. Hard to explain.
+
+Check out how. There's no comment on this one.
+
+Yeah. There's nothing they can do for your life, right?
+
+Yeah. I know.
+
+That's right. Oh, yeah. There's no comment on that.
+
+I will say. Yeah. Yeah.
+
+Yeah. And I was like.
+
+You. Know, but that my car is.
+
+Well, because they have, they have one for me and my mom and my dad.
+
+And they have to say, I'm looking at you guys.
+
+This is good. What do you mean?
+
+There's no way. I can help you.
+
+Yeah, I know. All that.
+
+And you They didn't actually find it when it was stolen.
+
+What does that mean?
+
+Yeah. Yeah. Yeah.
+
+So we really need it. Oh. My God.
+
+What was. are you. Doing?
+
+Oh my God! It's not Susan.
+
+I've come look at the house. And you know, I really.
+
+It's hard to believe that this is not the publishing industry.
+
+I don't know what is going.
+
+On this limited era. There you are. Thank you so.
+
+Much. This week.
+
+Oh, yeah. He did say that. So after the election? Of course.
+
+Um, yeah, I've noticed that the last one I.
+
+Looked like that ever. I think For me.
+
+I don't understand how much money.
+
+So why is it so? You know what?
+
+It. Is you tell me.
+
+You know. God.
+
+What? Did he say?
+
+Oh, yeah. What else?
+
+Oh, yeah. Her name is.
+
+I thought I couldn't say, I thought that I would think.
+
+That I would have been out. Of the box.
+

@@ -1,0 +1,57 @@
+\subsection{How to use the two papers}
+\textbf{Two hours, closed book, no calculator.} Answer all four questions. The guide allows an antiderivative for full credit on an integration calculation. Read the actual instructions on the paper. The suggested schedule spends 110 minutes answering and reserves 10 for checking.
+\begin{center}\begin{tabular}{@{}p{.46\linewidth}rr@{}}\toprule Task&Marks&Minutes\\\midrule
+1. Explain concepts without calculation&20&22\\
+2. Carry out a familiar calculation&30&33\\
+3. Adapt a method to a less familiar problem&20&22\\
+4. Trace and critique code&30&33\\\bottomrule\end{tabular}\end{center}
+\begin{itemize}
+\item Reserve one final mock for a timed attempt. Cover the answer after each question. First identify the object being optimised and what is fixed; then calculate; then ask what the same operation looks like in code. In-class exercises are generally a little easier than the final and problem sets a little harder. Neither mock exhausts the syllabus.
+\item For a short question state the reason, not just the name of a method. For a longer one show the intermediate steps. If stuck, read the next part: it may not require the missing result.
+\item The code task tests reading rather than writing from scratch. The stated goal is the standard against which to judge the implementation. A conceptual error can run without raising an exception. Know the Python, NumPy and PyTorch patterns in the tutorials.
+\end{itemize}
+\sourceinfo{Final Exam Study Guide, pp. 2--7, 18. The guide announces mock solutions for 16 December; the supplied final folder contains the papers, not separate keys.}
+\subsection{What to practise, week by week}
+Problem set numbers are not tutorial numbers. For instance, PS5 belongs with the regularisation material but is discussed in Tutorial 6. The guide gives priorities, not an exhaustive exclusion list.
+\begin{enumerate}
+\item \textbf{Introduction.} Explain Samuel's definition and Mitchell's task, performance and experience. Distinguish an explicitly coded decision from a learned one. Compare the three paradigms, neighbouring fields and the Turing test. Trace loops and conditionals in PS0. Prioritise PS1 Q1--3; Q4 is conceptual.
+\item \textbf{Supervised risk.} Move from a population objective to estimation and testing. Under squared loss, predict the conditional mean; with a saturated regression, each observed cell gets its own mean. Under 0--1 loss choose a most probable class. Know the results, not the proofs. PS2 Q1 and Q3 are central; Q2 is prerequisite material. Use Q4 to understand estimator comparison and bias versus variance rather than memorising its application.
+\item \textbf{Neighbours.} Compute neighbours and losses by hand. Separate fitted shape from the complexity choice; explain why small $k$ is flexible and why local data become scarce as dimension rises. Explain the role of the split, validation, cross-validation and the untouched test set. Review the theoretical conditions on $k$. Prioritise PS3 Q1, Q2 and Q6. Read the solution code for Q3--5 and explain what it measures.
+\item \textbf{Optimisation.} Write the domain, objective and constraints. Contrast local and global minima, grid search, gradient steps and Newton updates. Recognise convexity, primal and dual problems, Slater's condition, KKT and the meaning of a multiplier. Relate a sum of losses to stochastic gradients. PS4 Q1--2 are central; know Q3 conceptually rather than its full algebra, and the lecture concepts behind Q4.
+\item \textbf{Regularisation.} Explain polynomial degree, Weierstrass approximation, rank failure when $p>n$, early stopping for OLS (no proof), Ridge and LASSO geometry, standardisation, sparsity and solvers. Work PS5 Q1 and Q3; read Q2 for the principle. Know cyclic coordinate descent, not the special penalty variant in Q4.
+\item \textbf{Selection and inference.} Start from the CLT and OLS asymptotics. Distinguish a target from nuisance parameters. Explain the one-control example, omitted-variable bias, selection thresholds and the local sequence $\beta_n=t/\sqrt n$. Know the consistency conditions and why double ML helps, not the proofs. Explain the partially linear model and double LASSO. PS6 Q2 is especially important; understand Q3's implementation. Q1 and Q4 are lower priority.
+\item \textbf{Network architecture.} Write parameter dimensions, count biases, distinguish hidden from output layers, explain symmetry and approximation. Compare activations, saturation, temperature and cross-entropy. PS7 Q1 illustrates why to cache intermediate values; Q2 is central.
+\item \textbf{Network training.} Perform both forward and backward passes, including the formulas. Explain non-convexity, random initialisation and fine-tuning. Review the PyTorch sheet and PS8 Q1 closely. PS8 Q2 is lower priority.
+\item \textbf{Unsupervised learning.} Factor a joint distribution into prediction tasks. Trace Lloyd iterations, explain stopping and scaling, and choose $k$. Compute projections, cosine similarities, principal directions, scores, variance shares and storage counts. Know the SVD connection; the geometric construction and a general hand-computed SVD are not required. Trace clustering and PCA code.
+\item \textbf{Sequential decisions.} Explain states, rewards, actions, delayed credit and exploration. Derive regret from expected counts for undiscounted bandits. Compare greedy, explore-then-commit and upper confidence bounds. Read the simulation and explain which curves are exact and which are estimates.
+\end{enumerate}
+\sourceinfo{Final Exam Study Guide, pp. 7--17.}
+\subsection{Six distinctions to make under time pressure}
+\begin{itemize}
+\item \textbf{Approximation versus estimation.} On a compact interval, polynomials can approximate a continuous target arbitrarily well. A suitable sufficiently wide neural network has a related approximation guarantee. Neither tells you how many observations suffice, whether training will find the weights or which complexity best generalises. Polynomial features are fixed in advance; a hidden representation is learned.
+\item \textbf{Shrinkage versus selection.} With centred columns and objective $\|y-Xb\|^2/(2n)+\lambda\sum_j|b_j|$, form $r_{-j}=y-\sum_{h\ne j}X_h b_h$, $u=X_j^\top r_{-j}/n$, $v=X_j^\top X_j/n>0$. The coordinate update is
+\[
+ b_j\leftarrow\operatorname{sign}(u)(|u|-\lambda)_+/v.
+\]
+At zero the absolute-value subgradient spans $[-1,1]$, so $|u|\le\lambda$ sets the coefficient exactly to zero. Replacing the penalty by $\lambda\|b\|^2/2$ instead gives $u/(v+\lambda)$. Check factors of two and $n$ before borrowing a threshold.
+\item \textbf{Two alternating algorithms.} Cyclic coordinate descent updates one coefficient using the latest other coefficients. Lloyd alternates centres and assignments. Both reduce an objective; only the first example here has a convex objective. A stable clustering is not a certificate of global optimality.
+\item \textbf{Prediction versus valid inference.} A small omitted coefficient can be negligible for prediction yet comparable to a target's standard error. With a local alternative of order $n^{-1/2}$, multiplying by $\sqrt n$ leaves a non-vanishing shift. In double ML, train nuisance functions away from each held-out fold, residualise both variables and pool the score contributions. Orthogonality reduces first-order sensitivity to nuisance errors. Cross-fitting cannot rescue a missing identification assumption.
+\item \textbf{A derivative versus an update.} For a column input $h_{l-1}$, $z_l=W_l h_{l-1}+b_l$, $h_l=g_l(z_l)$. With $\delta_l=\partial L/\partial z_l$ and componentwise hidden activations,
+\[
+ \delta_l=(W_{l+1}^\top\delta_{l+1})\odot g'_l(z_l),\qquad
+ \nabla_{W_l}L=\delta_l h_{l-1}^\top,\qquad \nabla_{b_l}L=\delta_l.
+\]
+Compute all derivatives with the same forward-pass weights, then take a step. With ordinary softmax and one-hot cross-entropy the final logit derivative is $p-y$; dividing logits by temperature $\tau>0$ introduces $1/\tau$ when differentiating with respect to the original logits.
+\item \textbf{Complexity versus exploration.} More clusters cannot increase optimal training WCSS. More principal components cannot reduce captured variation. Neither fact alone picks a useful dimension. In a bandit, a larger $S$ spends more trials exploring, whereas a \emph{smaller} $\delta$ increases the confidence bonus. Do not confuse the directions of these two changes.
+\end{itemize}
+\sourceinfo{Revision of Lectures 5--10, pp. 6--33 and cross-topic synthesis pp. 34--39. Loss normalisation is explicit here; the direction of the confidence parameter follows Lecture 10.}
+\subsection{A code-reading routine}
+\begin{enumerate}
+\item Write the dimension of every array. If predictions have shape \texttt{(n,1)} and targets \texttt{(n,)}, subtraction may broadcast to \texttt{(n,n)}. A mean of those squared differences compares every prediction with every target. Reshape consistently before subtracting.
+\item Check which axis is reduced. For observations in rows, column means use \texttt{axis=0}. For logits in rows, normalise across classes, not observations. Check one row sum. A vector transpose alone does not make a one-dimensional NumPy array a column.
+\item Identify what is fitted and when. Learn centring and directions on training data, then apply those transformations to validation rows. Fitting PCA before the split leaks information even though it never sees the label.
+\item Check state changes: reset accumulated gradients, compute the loss, backpropagate and step. In a bandit, update only the arm actually played. End with one sentence connecting the suspected error to the economic or statistical objective.
+\end{enumerate}
+
+\sourcecite{\detokenize{exams/finals/ml_revision_lectures5-10.pdf}}{pp. 1--39}
+\sourcecite{\detokenize{exams/finals/study_guide.pdf}}{pp. 1--18}

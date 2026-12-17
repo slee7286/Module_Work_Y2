@@ -1,0 +1,76 @@
+\subsection{Sequential decisions: why a good action can look bad today}
+\begin{itemize}
+\item \textbf{Environment.} In state $s_t$ the agent chooses $a_t\in\mathcal A(s_t)$, receives a random reward and moves to $s_{t+1}$ according to $p(s'\mid s_t,a_t)$. A policy maps available information to actions or action probabilities. For horizon $T$ and $0\le\beta\le1$, maximise $\mathbb E_\pi[\sum_{t=1}^T\beta^{t-1}R_t]$. At $\beta=0$ only the first reward matters; at $\beta=1$ all periods count equally.
+\item \textbf{Maze example.} State is position; walls restrict possible moves. The robot succeeds in moving as intended only 80\% of the time. Carpet or a slope can carry a cost; reaching the exit earns a large reward. Discounting rewards earlier arrival. Specifying payoffs and transition rules is explicit programming; learning which route to take from trials is not.
+\item \textbf{Failure modes.} A badly chosen reward can encourage the wrong behaviour. Unknown transitions make simulation assumptions consequential. A chess position changes which moves are feasible, and the state space can be too large to list (the curse of dimensionality). A win at the end does not say which earlier move deserves credit. Finally, collecting information about a promising action may require sacrificing reward now.
+\end{itemize}
+\sourceinfo{Lecture 10, pp. 3--7; both 7 December lecture streams.}
+
+\subsection{Bandits: the opportunity cost of learning}
+Remove changing physical states but keep uncertainty about rewards. A firm trying prices with unknown demand, a decision maker allocating treatments and a worker comparing employers all face this tension. A bandit is a simplification: it assumes a stable reward law for each action and ignores effects such as today's price changing tomorrow's demand.
+\begin{itemize}
+\item \textbf{Information.} Let $A$ be the number of arms. Arm $a$ pays a fresh reward with conditional mean $\mu_a$ when pulled. Only the chosen reward is observed. At time $t$ policy $\pi$ picks $\pi_t$ using past actions and rewards, not the current unobserved draws. An oracle always chooses $a^*\in\arg\max_a\mu_a$. Define $\Delta_a=\mu_{a^*}-\mu_a\ge0$.
+\item \textbf{Discounted expected regret.} The gap between the oracle's and the policy's objectives is
+\[
+ R_T(\pi,\beta)=\sum_{t=1}^T\beta^{t-1}\bigl(\mu_{a^*}-\mathbb E[R_{\pi_t,t}]\bigr).
+\]
+This is not the difference from the best realised draw each period. A lucky outcome from a bad arm need not imply a good decision.
+\item \textbf{Regret decomposition for $\beta=1$.} Write $T_{a,\pi}=\sum_{t=1}^T1\{\pi_t=a\}$. By the law of iterated expectations, conditioning on the history and chosen action gives $\mathbb E[R_{\pi_t,t}]=\sum_a\mu_a P(\pi_t=a)$. Hence
+\[
+ R_T=\sum_{t=1}^T\sum_{a=1}^A\Delta_aP(\pi_t=a)
+ =\sum_{a=1}^A\Delta_a\mathbb E[T_{a,\pi}].
+\]
+In words, multiply each mistake's cost by how often it is made in expectation. Optimal arms contribute zero. Discounting would require weighted counts, not ordinary pull counts.
+\end{itemize}
+\sourceinfo{Lecture 10, pp. 8--10; Bandit Algorithms, chapter 4 as referenced in the lecture.}
+
+\subsection{Greedy choice and the cost of early bad luck}
+Try each arm once. Recompute the empirical means and play the largest, updating only the chosen arm. Store its count $n$ and mean rather than its entire history:
+\[
+ \bar X_{n+1}=\frac{n\bar X_n+X_{n+1}}{n+1}
+ =\bar X_n+\frac{X_{n+1}-\bar X_n}{n+1}.
+\]
+Replacing $1/(n+1)$ by a constant $0<\alpha<1$ weights recent outcomes more heavily. That is an exponentially weighted update, not the ordinary sample mean.
+
+\paragraph{Practice: can greedy get stuck?} Two independent arms pay 0 or 1, with success probabilities 0.6 and 0.4. Greedy tries each once and $\beta=1$. What is the probability it never plays arm 1 again? Use the decomposition to lower-bound expected regret after $T$ periods. How does it grow?
+
+\paragraph{Lecture argument and tie qualification.} Arm 1 fails while arm 2 succeeds with probability $(1-0.6)0.4=0.16$. The first empirical mean stays zero, the second stays strictly positive at every finite date, even if all later draws fail. Thus, with probability at least 0.16, arm 2 is used $T-1$ times and
+\[
+ R_T=0.2\,\mathbb E[T_{2,\pi}]\ge 0.2(0.16)(T-1)=0.032(T-1).
+\]
+The lower bound grows linearly, as does the trivial upper bound $0.2T$. The 0.16 event is sufficient. It is the exact probability of permanent lock-in if initial ties always favour arm 1. With both initial outcomes zero, a different tie rule can also lock the policy into arm 2. The question does not specify ties, so there is no unique unconditional exact answer without that convention.
+\sourceinfo{Lecture 10, pp. 11--14; 7 December captions without suffix, lines 870--932. The solution slide has a heading only.}
+
+\subsection{Explore first, then commit}
+Choose an integer $S\ge1$ with $AS\le T$. Try every arm $S$ times. Choose $\tilde a$ with the largest sample mean and use it for all $T-AS$ remaining trials regardless of later news. With no discounting,
+\[
+ R_T=S\sum_a\Delta_a+(T-AS)\sum_a\Delta_aP(\tilde a=a).
+\]
+The first cost is paid deliberately, the second only when exploration misleads us. $S$ denotes trials \emph{per arm}, not total exploration time.
+
+\paragraph{Practice: independent normal rewards.} Suppose $A=2$, $R_a\sim N(\mu_a,\sigma_a^2)$ independently across arms and draws, $\mu_1>\mu_2$, both standard deviations positive and known, and $\beta=1$. Find the probability of committing to the wrong arm and the expected regret.
+
+\paragraph{Worked derivation.} Let $\Delta=\mu_1-\mu_2$. The difference $D=\bar R_1-\bar R_2$ has mean $\Delta$ and variance $(\sigma_1^2+\sigma_2^2)/S$. Subtract the mean and divide by the standard deviation. With $\Phi$ the standard normal CDF,
+\[
+ p_{\rm wrong}=P(D<0)=\Phi\!\left(-\frac{\sqrt S\,\Delta}{\sqrt{\sigma_1^2+\sigma_2^2}}\right),\qquad
+ R_T=\Delta[S+(T-2S)p_{\rm wrong}].
+\]
+Normality makes a tie probability zero. Larger noise or a smaller gap makes the ranking harder. At $2S=T$ no trials remain for commitment; the probability still describes the ranking but cannot affect regret.
+\begin{figure}[H]\centering\includegraphics[width=.77\linewidth]{figures/trade.pdf}\caption{Exploration cost, expected cost after committing and their sum. Lecture 10.}\end{figure}
+For the accompanying script $T=100$, $(\mu_1,\mu_2)=(1,0)$, and $\sigma_1=\sigma_2=3$. The error probability is $\Phi(-\sqrt{S/18})$. Evaluating $S=1,\ldots,50$ gives a minimum near 27.60 units of regret at $S=14$. The crossing of the two cost curves need not minimise their sum: compare changes, not levels. The optimal choice depends on unknown reward gaps.
+\sourceinfo{Lecture 10, pp. 16--21; exploration script; revision notes, p. 32. Worked calculation from the stated model, not a printed answer key.}
+
+\subsection{Upper confidence bounds: let uncertainty guide exploration}
+\begin{itemize}
+\item \textbf{Optimism.} Try each arm once. For each arm form a plausible upper value $B_a$ for its mean; play the arm with the largest bound, update and repeat. A large mean favours exploitation. A wide interval encourages learning about an arm that has rarely been used.
+\item \textbf{Calibration.} At fixed sample size with normal rewards and known $\sigma_a$, set $B_a=\bar X_a+z\sigma_a/\sqrt{n_a}$ with $z=\Phi^{-1}(1-\delta)$. Then $P(\mu_a>B_a)=\delta$. Smaller $\delta$ increases the bonus. A one-off fixed-sample guarantee is not automatically a simultaneous guarantee at all adaptive times. The algorithms below use tail bounds rather than exact normal quantiles.
+\end{itemize}
+\paragraph{Practice.} Arm 1 averages 7 in 10,000 trials. Arm 2 has paid 4, 6, 8 and then 6. Take $\sigma_1=5$, $\sigma_2=2$ and $z=2$ ($\delta\simeq0.02$). Which arm do greedy and UCB choose? What if arm 2 still averages 6 after 9 or 16 trials? What changes at $\delta=0.5$?
+
+\paragraph{Worked answer.} Greedy selects arm 1. Hold its statistics fixed, so $B_1=7+2(5)/100=7.1$. Arm 2 gives $6+4/\sqrt{n_2}$, hence 8, $7\frac13$ and 7 at counts 4, 9 and 16. UCB selects 2, 2 and 1 respectively. These are hypothetical comparisons, not a claim that arm 2 will be pulled 16 times consecutively. At $\delta=0.5$, $z=0$ and the normal-quantile rule reduces to greedy.
+\begin{figure}[H]\centering\includegraphics[width=.93\linewidth]{figures/compare.pdf}\caption{Expected regret by gap. Fixed exploration lengths, the best gap-specific length and two adaptive policies. Lecture 10, after Lattimore and Szepesvári.}\end{figure}
+\begin{itemize}
+\item With means $0,-\Delta$, unit standard deviations and $T=1000$, small gaps make a mistake cheap but hard to avoid. Large gaps make a long fixed exploration phase expensive. The grey minimum over $m=S$ uses the true gap and is a benchmark, not a feasible rule when $\Delta$ is unknown.
+\item The fixed-horizon bonus uses $z=\sqrt{2\log(T^2)}$ (about 5.3); the time-varying version uses $\sqrt{2\log(1+t\log^2 t)}$. In the simulation each vector entry tracks one run. A boolean mask routes a single new reward to the chosen arm only. Since arm 1 is best, multiplying the mean count of arm 2 by $\Delta$ estimates regret. It is not the probability of selecting arm 2 at the last date.
+\end{itemize}
+\sourceinfo{Lecture 10, pp. 22--28; revision notes, pp. 30--33; comparison script. Exercise calculations are reconstructed from the specified bound.}

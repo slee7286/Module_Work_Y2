@@ -1,0 +1,680 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Machine Learning}
+\fancyhead[R]{\small Study notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{gray}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{gray}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\LARGE\bfseries Machine Learning: Neural networks: architecture and training\par}
+  \vspace{0.6cm}
+  {\large Machine Learning\par}
+  \vspace{0.3cm}
+  {\large 2026--27\par}
+  \vfill
+  {\small CITATION-FREE STUDY NOTES: content not independently fact-checked\par}
+\end{titlepage}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\clearpage
+\section{Lecture 7--8: Neural networks: architecture and training (16 and 23 November 2026)}
+
+\label{lecture:7--8}
+
+\subsection{Week 7: from a single neuron to a network}
+\begin{itemize}
+\item \textbf{Prediction problem.} Given features $x$, predict a label or numerical outcome $y$. A neural network builds the prediction by passing the output of one calculation to the next. The building blocks are \emph{layers}; the choice of layers, their order and their connections form the \emph{architecture}. The biological analogy suggests connected units, but the network here has a prescribed direction of calculation.
+\end{itemize}
+\noindent\begin{minipage}{\linewidth}
+\centering
+\begin{minipage}[c]{.35\linewidth}\centering\includegraphics[width=\linewidth]{figures/af9b89133dc5a776e805084880cbb05ac961571ad945ec3b26fe5b186e9cdec6.pdf}\end{minipage}\hfill
+\begin{minipage}[c]{.57\linewidth}\centering\includegraphics[width=\linewidth]{figures/d1a37338279b8414ba7a2d3b7cb03174b2a34d1f717afe49831799d9805458b0.pdf}\end{minipage}\par
+\small A fully connected network (left) and the calculation inside a single unit (right).
+
+\end{minipage}
+\begin{itemize}
+\item \textbf{Feedforward} means that information moves from input to output without a feedback loop. \textbf{Fully connected} (dense) means that each unit in one layer connects to every unit in the next. In the example, three inputs feed four hidden units, which in turn feed two outputs. There is no direct edge from $x_1$ to $y_1$.
+\item \textbf{One neuron.} For column vectors $x,w\in\mathbb R^d$ and $b\in\mathbb R$, first compute a score $z$, then apply the activation function $g$:
+\[
+ z=w^\top x+b=\sum_{k=1}^d w_kx_k+b,\qquad h=g(z).
+\]
+The weights measure how each input enters the score. The \emph{bias} $b$ is an intercept, not the statistical bias of an estimator. The activation lets the effect of changing an input depend on the current score.
+\item \textbf{One layer.} Each of $n$ neurons has its own $w_j\in\mathbb R^d$ and $b_j\in\mathbb R$. Stack the transposed weight vectors as rows:
+\[
+ W=(w_1,\ldots,w_n)^\top\in\mathbb R^{n\times d},\quad b\in\mathbb R^n,\quad
+ h=g(Wx+b),\quad h_j=g(w_j^\top x+b_j).
+\]
+In the hidden layers $g:\mathbb R\to\mathbb R$ acts component by component. A stack of these layers is a fully connected neural network (FCNN), also called a multilayer perceptron (MLP).
+\end{itemize}
+
+
+\subsubsection{Depth, width and dimensions}
+\begin{itemize}
+\item Let $h^0=x\in\mathbb R^d$, $n_0=d$. Superscripts index layers, not powers. For $L$ hidden layers and an output layer $o=L+1$, set $n_{L+1}=n_o$:
+\[
+\begin{aligned}
+ h^1&=g^1(W^1x+b^1),& h^2&=g^2(W^2h^1+b^2),\\
+ h^\ell&=g^\ell(W^\ell h^{\ell-1}+b^\ell),& &\ell=1,\ldots,L,\\
+ \widehat y&=g^o(W^oh^L+b^o),& \widehat y&\in\mathbb R^{n_o}.
+\end{aligned}
+\]
+\item \textbf{Shape check.} For $\ell=1,\ldots,L+1$, put $h^{L+1}=\widehat y$. Then
+\[
+ \underbrace{W^\ell}_{n_\ell\times n_{\ell-1}}\,
+ \underbrace{h^{\ell-1}}_{n_{\ell-1}\times1}
+ +\underbrace{b^\ell}_{n_\ell\times1}
+ =\underbrace{z^\ell}_{n_\ell\times1},\qquad h^\ell\in\mathbb R^{n_\ell}.
+\]
+The columns are dictated by the incoming features, the rows by the number of outgoing units. Biases have to match the result of the multiplication. A vector-valued output activation such as softmax can combine coordinates rather than act separately on each.
+\item \textbf{Depth} here means $L$, the number of hidden layers. There are $L+1$ fitted layers counting the output; the input is sometimes called a layer but has no weights of its own. \textbf{Width} $n_\ell$ is the number of neurons in a layer. A network can be deep but narrow, or shallow but wide. The application sets $d$ and the required outputs; the hidden widths and depth are choices.
+\end{itemize}
+
+
+\subsection{Counting weights and biases}
+\textbf{Question.} The MNIST dataset contains $60{,}000$ training images of handwritten digits $0,1,\ldots,9$, each with $28\times28$ grey-scale pixels. We classify the digits with a neural network with two hidden layers of widths 128 and 64 and a softmax output layer with one neuron per digit.
+\begin{enumerate}
+\item What are $d$, $n_1$, $n_2$ and $n_o$? What are the dimensions of $W^1$, $b^1$, $W^2$, $b^2$, $W^o$ and $b^o$?
+\item How many parameters (weights and biases) does the network have? Which layer has the most?
+\item Find a formula for the number of parameters of a network with input dimension $d$, hidden layers of widths $n_1,\ldots,n_L$ and output dimension $n_o$.
+\item How many parameters does the network have if we double the width of both hidden layers? Why is this not simply twice as many?
+\item Compare the number of parameters with the number of training images.
+\end{enumerate}
+\textbf{Class vote on part 4.} Less than twice as many, exactly twice as many, or more than twice as many?
+
+\textbf{Supplied written answer and lecturer's explanation.}
+\begin{enumerate}
+\item Each pixel supplies one intensity. Stack the columns of an image in a fixed order to get $d=28\cdot28=784$. The widths are $n_1=128$, $n_2=64$, $n_o=10$. Softmax itself adds no parameters.
+\item Each affine map has one weight per connection and one bias per receiving neuron:
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Layer & Weight matrix & Bias vector & Parameters \\
+\midrule
+Hidden 1 & $128\times784$ & $128\times1$ & $784\cdot128+128=100{,}480$\\
+Hidden 2 & $64\times128$ & $64\times1$ & $128\cdot64+64=8{,}256$\\
+Output & $10\times64$ & $10\times1$ & $64\cdot10+10=650$\\
+\midrule
+Total &&& $109{,}386$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first layer accounts for about $92\%$ because every one of its neurons reads all 784 pixels.
+\item Each neuron in layer $\ell$ needs $n_{\ell-1}$ weights and one bias. Therefore, with $n_0=d$, $n_{L+1}=n_o$,
+\[
+ P=\sum_{\ell=1}^{L+1}n_\ell(n_{\ell-1}+1).
+\]
+\item Only the hidden widths change, to 256 and 128. The total becomes
+\[
+\begin{aligned}
+ P'&=(784\cdot256+256)+(256\cdot128+128)+(128\cdot10+10)\\
+   &=200{,}960+32{,}896+1{,}290=235{,}146.
+\end{aligned}
+\]
+\textbf{More than twice}: about $2.15$ times the original. Both ends of a hidden-to-hidden connection double, so the middle weight count quadruples. The first and last weight counts double; the hidden biases double but the ten output biases stay fixed.
+\item Even $109{,}386>60{,}000$. In an analogous linear model with more columns than observations, $X^\top X$ is singular and least-squares coefficients are non-unique. With full row rank there are infinitely many exact fits. The comparison warns of overfitting; parameter count alone does not prove that a trained network will generalise poorly. Regularisation matters.
+\end{enumerate}
+
+
+\subsection{Weight space symmetry and identification}
+\noindent\begin{minipage}{\linewidth}
+\centering\includegraphics[width=.9\linewidth]{figures/5559022e3e60c167b5f0d80628dd0bc903b64415368226aebd56f6e1c71641e6.pdf}\par
+\small The two hidden units exchange their incoming \emph{and} outgoing connections.
+
+\end{minipage}
+\begin{itemize}
+\item \textbf{Same function, different weights.} With the same activation $g$ and no biases, the left output score is $3g(x)+4g(2x)$. On the right it is $4g(2x)+3g(x)$. They agree for every $x$, so applying the same output function cannot distinguish them. Swapping only the incoming weights would generally change the answer.
+\item \textbf{General permutation.} A layer of width $n_\ell$ permits $n_\ell!$ reorderings. Permute the rows of $W^\ell$ and entries of $b^\ell$ together and reorder the corresponding columns of $W^{\ell+1}$. For a permutation matrix $P$, a shared componentwise activation gives $g(Pz)=Pg(z)$. The next calculation is unchanged since $(W^{\ell+1}P^\top)(Ph^\ell)=W^{\ell+1}h^\ell$.
+\item \textbf{Implication.} Identification requires different parameter values to imply different observable distributions. Here even the entire prediction function can be identical under different weights. Comparing the first weight from two fits need not say anything about their predictions. This is less troubling for forecasting than for interpreting an individual treatment coefficient.
+\end{itemize}
+
+
+\subsection{Universal approximation and the role of non-linearity}
+\begin{itemize}
+\item \textbf{Universal approximation.} For a continuous $f:K\to\mathbb R$ on a compact set $K\subset\mathbb R^d$ (e.g.\ $[a,b]^d$), and any $\epsilon>0$, there is a network $F_\theta$ with a suitable non-polynomial hidden activation, such as ReLU, satisfying
+\[
+ \sup_{x\in K}|F_\theta(x)-f(x)|<\epsilon.
+\]
+  \begin{itemize}
+  \item Uniform means that \emph{one} network attains the tolerance throughout $K$, not just on average or at the training observations. Allow arbitrarily large width, or arbitrarily large depth with enough units per layer (in the deep construction, a few more than the input dimension). Fixing both dimensions in advance removes this guarantee.
+  \item As with the Weierstrass approximation theorem for polynomials, existence does not tell us the size needed for a given accuracy, whether optimisation will find the weights or how well the fitted network will predict on new data.
+  \end{itemize}
+\item \textbf{Architecture choices.} More layers or more neurons typically increase capacity and can raise estimation variance. Deep architectures have been particularly useful for images, video and language. New layers, connections and regularisation methods can make additional depth trainable; the theorem alone does not rank deep against wide networks.
+\end{itemize}
+
+
+\subsubsection{Practice: Activation Functions and Universal Approximations}
+\textbf{Question.} Consider a neural network with two hidden layers in which all activation functions are the identity, $g^1(z)=g^2(z)=g^o(z)=z$.
+\begin{enumerate}
+\item Show that $\widehat y=Ax+c$ for a matrix $A$ and a vector $c$. Express $A$ and $c$ in terms of the weights and biases.
+\item Which model from earlier lectures do you obtain if you minimise the MSE?
+\item Can such a network approximate $f(x)=x^2$ on $[0,1]$ arbitrarily well if we make it wider or deeper? Does this contradict the universal approximation theorem?
+\item Suppose $x\in\mathbb R^{100}$, $y\in\mathbb R^{100}$, and both hidden layers have width 5. Is this network more or less flexible than a linear regression of $y$ on $x$?
+\end{enumerate}
+\textbf{Supplied written answer.}
+\begin{enumerate}
+\item Substitute from the first layer to the last:
+\[
+\begin{aligned}
+ \widehat y&=W^o\bigl(W^2(W^1x+b^1)+b^2\bigr)+b^o\\
+ &=\underbrace{W^oW^2W^1}_{A}x+\underbrace{W^oW^2b^1+W^ob^2+b^o}_{c}.
+\end{aligned}
+\]
+Each bias is multiplied only by the weight matrices \emph{after} it. The composition is still affine: a linear function plus an intercept.
+\item Linear regression. At best minimising mean squared error gives the OLS fit, with non-unique factorisations of its coefficient matrix. A narrow intermediate layer can impose a further restriction.
+\item No. Every such network remains affine regardless of depth or width. The identity is a polynomial of degree one, so the non-polynomial activation condition is absent.
+\item Less flexible. The map $A$ is $100\times100$ but factors through $\mathbb R^5$, so $\operatorname{rank}(A)\le5$. Unrestricted linear regression permits any $100\times100$ coefficient matrix.
+\end{enumerate}
+\textbf{Supplementary check for part 3.} For any affine $a$, $a(1/2)=[a(0)+a(1)]/2$. If both endpoint errors are at most $\epsilon$, then $a(1/2)$ differs from $1/2$ by at most $\epsilon$. To be within $\epsilon$ of the true midpoint value $1/4$ as well requires $1/4\le2\epsilon$. Thus no choice of weights can reduce the uniform error below $1/8$.
+
+
+\subsection{Output layers: scores, probabilities and decisions}
+\begin{itemize}
+\item \textbf{Choose the output to suit $y$.} Let $z=W^oh^L+b^o$ be the output score before applying $g^o$.
+  \begin{itemize}
+  \item \emph{Regression:} for an unrestricted numerical response use $g^o(z)=z$. The output may be linear even when the hidden activations are not.
+  \item \emph{Binary classification:} a single score gives $\widehat y=s(z)=1/(1+e^{-z})\in(0,1)$, estimating $\mathbb P(Y=1\mid X=x)$. The other probability is $1-\widehat y$. At zero $s(0)=1/2$; above zero class 1 is more likely. Other CDFs, such as $\Phi$, can also map a score into a probability.
+  \item \emph{One of $K$ mutually exclusive classes:} with scores (logits) $z\in\mathbb R^K$, use
+  \[
+   \widehat y_j=\operatorname{softmax}(z)_j=\frac{\exp(z_j)}{\sum_{k=1}^K\exp(z_k)},\qquad j=1,\ldots,K.
+  \]
+  Exponentiation makes each numerator positive and the shared denominator makes the probabilities sum to one. Changing one score affects all the probabilities. Independent sigmoids would not enforce that sum.
+  \end{itemize}
+\item \textbf{Classify or sample?} Under zero--one loss, every wrong class costs one, regardless of the distance between numerical labels. The Bayes rule chooses a maximiser of $\mathbb P(Y=j\mid X=x)$; its fitted version chooses $\arg\max_{1\le j\le K}\widehat y_j=\arg\max_{1\le j\le K} z_j$, with a tie rule if needed.
+  \begin{itemize}
+  \item Alternatively, draw class $j$ with probability $p_j(T)=\exp(z_j/T)/\sum_{k=1}^K\exp(z_k/T)$, $T>0$. The ratio $p_j(T)/p_k(T)=\exp((z_j-z_k)/T)$ shows that temperature changes the strength of a preference, not the order of the scores.
+  \item In next-token prediction, the input is the text so far and each possible next token is a class. A toy alphabet of 26 lower-case letters, 26 capitals and ten punctuation marks gives 62 classes. Real vocabularies can have tens of thousands of tokens, not just single letters. Append a sampled token and predict again. Sampling can yield different continuations from the same prompt; comparing alternatives can also provide preference information for subsequent training.
+  \end{itemize}
+\end{itemize}
+
+
+\subsubsection{Practice: Temperature}
+\textbf{Question.} Suppose there are 3 classes, i.e.\ $K=3$. Suppose $z_1=1$, $z_2=-1$, $z_3=2$. Using a calculator, compute the probability of predicting class 3 when the temperature is (1) $T=1$, (2) $T=10$, (3) $T=0.1$.
+
+\textbf{Supplied written answer.} Under sampling rather than deterministic classification,
+\[
+ p_3(T)=\frac{e^{2/T}}{e^{1/T}+e^{-1/T}+e^{2/T}}
+       =\frac{1}{1+e^{-1/T}+e^{-3/T}}.
+\]
+\begin{enumerate}
+\item $T=1$: $7.39/(2.72+0.37+7.39)\approx0.71$. Ordinary softmax still chooses a class other than the highest-scoring one about $29\%$ of the time when sampled.
+\item $T=10$: $1.22/(1.11+0.90+1.22)\approx0.38$, close to $1/3$. As $T\to\infty$ every exponential tends to one, so sampling becomes uniform.
+\item $T=0.1$: $e^{20}/(e^{10}+e^{-10}+e^{20})=1/(1+e^{-10}+e^{-30})\approx0.99995$. Dividing by the largest exponential avoids unnecessarily large numbers.
+\end{enumerate}
+\textbf{Limit.} With a unique maximum, $T\downarrow0$ puts all probability on it. If several scores tie for the maximum the limit divides mass equally among them. Literal division by $T=0$ is undefined; greedy selection implements the intended deterministic choice in the unique-maximum case.
+
+
+\subsection{Training losses and the likelihood of observed labels}
+\begin{itemize}
+\item \textbf{Regression.} For predictions $\widehat y_i=F_\theta(x_i)$, where $\theta$ collects the weights and biases, minimise the mean squared error $n^{-1}\sum_{i=1}^n(y_i-\widehat y_i)^2$ over the network parameters. An average of observation losses also lets us estimate the gradient from a mini-batch.
+\item \textbf{Classification.} Deciding which label to predict with a fitted model is different from choosing the model. During training, the labels are known. We choose parameters that assign high probabilities to the labels that actually occurred.
+  \begin{itemize}
+  \item Write $c_i\in\{1,\ldots,K\}$ for observation $i$'s class and $y_{i,k}=\mathbf1\{c_i=k\}$ for its \emph{one-hot encoding}. This vector is the coordinate vector $e_{c_i}$: exactly one entry equals one. For classes ordered (cat, no cat), three images labelled cat, cat, no cat give $(1,0)$, $(1,0)$, $(0,1)$. For a vocabulary of $50{,}000$ tokens there would be one 1 and $49{,}999$ zeros per label.
+  \item Let $\widehat y_{i,k}(\theta)$ be the predicted probability of class $k$. The product $\prod_{k=1}^K\widehat y_{i,k}^{\,y_{i,k}}$ selects the probability of the observed class: every other factor has exponent zero and equals one. For conditionally independent labels given the inputs, the conditional likelihood is
+  \[
+    \mathcal L(\theta)=\prod_{i=1}^n\widehat y_{i,c_i}(\theta)
+    =\prod_{i=1}^n\prod_{k=1}^K\widehat y_{i,k}(\theta)^{y_{i,k}}.
+  \]
+  \item \emph{Four-image example.} In binary notation let $p_i=\mathbb P_\theta(Y_i=1\mid x_i)$ denote the model's cat probability. For cat, cat, cat, no cat, the likelihood is $p_1p_2p_3(1-p_4)$. The fourth factor is the probability of the observed absence of a cat. It is not $p_4$, and we do not multiply both class probabilities for any one image.
+  \end{itemize}
+\item \textbf{Deriving cross-entropy.} Logs preserve the ordering of positive likelihoods, turn products into sums and bring powers down as multipliers. For the parameter space $\Theta$ of the chosen architecture,
+\[
+\begin{aligned}
+ \underset{\theta\in\Theta}{\arg\max}\ \mathcal L(\theta)
+ &=\underset{\theta\in\Theta}{\arg\max}\ \sum_{i=1}^n\sum_{k=1}^K y_{i,k}\log\widehat y_{i,k}(\theta)\\
+ &=\underset{\theta\in\Theta}{\arg\min}\ \underbrace{\left[-\frac1n\sum_{i=1}^n\sum_{k=1}^K y_{i,k}\log\widehat y_{i,k}(\theta)\right]}_{\text{mean cross-entropy}}.
+\end{aligned}
+\]
+  \begin{itemize}
+  \item For binary $y_i\in\{0,1\}$ and sigmoid probability $\widehat y_i$, this reduces to
+  \[
+   -\frac1n\sum_{i=1}^n\bigl[y_i\log\widehat y_i+(1-y_i)\log(1-\widehat y_i)\bigr].
+  \]
+  \item \textbf{In words.} Each observation contributes minus the log probability of its actual label. Confident errors are expensive. Two models can classify the same images correctly yet assign very different probabilities. If one gives the observed data likelihood $0.1$ and another $10^{-20}$, the first has smaller unpenalised loss. Neither training criterion measures generalisation by itself.
+  \item The minus sign changes maximisation to minimisation; averaging fixes the scale. The network shares parameters across observations, so we cannot freely set every fitted probability. Regularisation limits how far a flexible model goes in fitting the training labels.
+  \end{itemize}
+\end{itemize}
+
+
+\subsubsection{Special cases and representation learning}
+\begin{itemize}
+\item With $L=0$, $\widehat y=g^o(W^ox+b^o)$. The corresponding unpenalised models are:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Output & Loss & Model \\
+\midrule
+Identity & Mean squared error & Linear regression (OLS)\\
+Sigmoid & Binary cross-entropy & Logistic regression (logit)\\
+Softmax & Multiclass cross-entropy & Multinomial logit\\
+\bottomrule
+\end{tabular}
+\end{center}
+\item With hidden layers, the final regression or classification uses $h^L$ in place of $x$. In polynomial regression we supplied the features $1,x,x^2,\ldots,x^K$. Here training learns the features as well as the final coefficients: \emph{representation learning}.
+  \begin{itemize}
+  \item For instance, inspect the images for which one hidden unit has its largest activations. If they share a moustache, that unit may respond to the pattern without anyone having specified a pixel-by-pixel rule for detecting one. This is evidence of an association in those images, not proof that the unit has a unique interpretation or the feature is a reliable classifier elsewhere.
+  \item The intermediate features need not themselves be labelled. If training uses the final labels to adjust them, the task is still supervised. Unsupervised learning has no such target labels.
+  \end{itemize}
+\end{itemize}
+
+
+\subsection{Hidden activations and the vanishing gradient problem}
+\noindent\begin{minipage}{\linewidth}
+\centering\includegraphics[width=.46\linewidth]{figures/840e11d4269d449b80265f0b84b9d7aa8b565685b0f8d60fa07f2e3485eb5181.pdf}\hfill
+\includegraphics[width=.46\linewidth]{figures/62601b4ff7aa9566ccf1be5a813bfda160016fe801f031148e1c5c94d986f450.pdf}\par
+\small Sigmoid (left) flattens in both tails. ReLU (right) has constant slope one for positive inputs.
+
+\end{minipage}
+\begin{itemize}
+\item \textbf{Sigmoid.} $s(z)=1/(1+e^{-z})$ and $s'(z)=e^{-z}/(1+e^{-z})^2=s(z)(1-s(z))$. The maximum derivative is $1/4$ at $z=0$. At $z=4$ the output is already about $0.982$; as $|z|$ increases, the derivative approaches zero.
+  \begin{itemize}
+  \item A neuron \emph{saturates} when moving its score hardly changes its output. A small gradient may therefore reflect a flat activation, not a good prediction. In a deep network, the chain rule repeatedly multiplies by activation derivatives and weights. Many small factors can leave almost no learning signal for the early layers.
+  \item Sigmoid and hyperbolic tangent ($\tanh$) were common hidden activations in the 1990s and early 2000s. Both can approximate non-linear functions yet be difficult to train at depth. This is a distinction between what can be represented and what can be learnt efficiently.
+  \end{itemize}
+\item \textbf{Rectified linear unit (ReLU).} $r(z)=\max\{z,0\}$. For backpropagation use $r'(z)=\mathbf1\{z>0\}$. The ordinary derivative does not exist at the kink; the convention is $r'(0)=0$. Large positive inputs do not saturate. Negative inputs produce exactly zero and pass no gradient through this activation. ReLU in a hidden layer does not replace the softmax needed at a multiclass output.
+\end{itemize}
+
+
+\subsubsection{Reading the AlexNet training comparison}
+\noindent\begin{minipage}{\linewidth}
+\centering\includegraphics[width=.97\linewidth]{figures/36dce8b1e7f9466796cd9722aa344dd12d18fb05efbf39ae663b9ece2da39a20.pdf}
+
+\end{minipage}
+\begin{itemize}
+\item An epoch is one pass through the training set. Read horizontally at a \emph{training} error rate of $25\%$ on CIFAR-10. The four-layer convolutional network with ReLUs (solid) reaches this threshold in about six epochs; the equivalent $\tanh$ network (dashed) takes about 36. The comparison is roughly sixfold in epochs, not a sixfold reduction in test error.
+\item Each learning rate was tuned separately for speed. This addresses the objection that one shared step size might favour one activation. Neither model was regularised. The chosen error threshold and architecture matter: the graph does not establish the same ratio at a lower target or on another task.
+\end{itemize}
+
+
+\subsection{Reading two architectures}
+\subsubsection{AlexNet: from colour pixels to class probabilities}
+\noindent\begin{minipage}{\linewidth}
+\centering\includegraphics[width=\linewidth]{figures/00bc1470b6ca5c0479dc40f10b70f48932b8f523cc4f02ba11fb1b190144be22.pdf}
+
+\end{minipage}
+\begin{itemize}
+\item \textbf{Read left to right.} Each of $224\times224$ pixels has red, green and blue intensities: $224\cdot224\cdot3=150{,}528$ inputs. In contrast, each MNIST pixel contributes one intensity.
+\item \textbf{Local features.} Rather than giving each first-layer unit a separate weight for every pixel, a convolution applies the same filter to local patches. The first window shown is $11\times11$ with stride 4, moving four pixels at a time. Max pooling retains a local maximum, reducing spatial resolution. Later layers combine earlier features.
+\item \textbf{Dense classifier.} The upper and lower paths represent work divided between two graphics processing units (GPUs), not two training observations. The two lots of 2,048 neurons make 4,096 units in each of the two dense hidden layers. The classifier has 1,000 outputs, one per image class, not one per pixel.
+\end{itemize}
+
+
+\subsubsection{Transformer: the same output logic for text}
+\noindent\begin{minipage}{\linewidth}
+\centering\includegraphics[width=.37\linewidth]{figures/1262ee15c70c2cf2189c10ac63ac065fcf8fd887f851ded07f53d0a3518cfb78.pdf}
+
+\end{minipage}
+\begin{itemize}
+\item \textbf{Read from the bottom up.} An embedding represents a token by numbers. Positional encodings add order information: the same words in a different order need not mean the same thing. The original translation model has an encoder for the input and a decoder taking the output shifted right, so earlier output tokens help predict the next one.
+\item \textbf{Recognise the components.} The $N\times$ brackets denote repeated blocks. Attention lets a token use information from other positions; masking keeps future output tokens hidden. The decoder can also attend to the encoder's output. The light blue blocks are feedforward layers, interleaved with attention, addition and normalisation. The last linear map produces scores and softmax turns them into output probabilities. Not every language model uses both halves of this particular architecture.
+\end{itemize}
+
+
+\subsection{Prediction: the forward pass}
+\begin{itemize}
+\item Given the architecture, activations, weights and biases, set $h^0=x$. Work from input to output:
+\[
+\begin{aligned}
+ z^1&=W^1x+b^1, & h^1&=g^1(z^1),\\
+ z^\ell&=W^\ell h^{\ell-1}+b^\ell, & h^\ell&=g^\ell(z^\ell)\quad(2\le\ell\le L),\\
+ z^o&=W^oh^L+b^o, & \widehat y&=g^o(z^o).
+\end{aligned}
+\]
+\item Store the \emph{pre-activations} $z^\ell$ and \emph{activations} $h^\ell$ separately when training. The derivative of a non-linearity is evaluated at its input $z^\ell$, whereas the gradient of the next weight matrix uses its output $h^\ell$. Keeping both avoids redoing the forward pass for each derivative.
+\end{itemize}
+
+
+\subsubsection{Practice: Forward Pass}
+\textbf{Question.} Consider a neural network with input $x\in\mathbb R^2$, two hidden layers with two neurons each and ReLU activations $g^1(z)=g^2(z)=\max(z,0)$ (applied componentwise), and a linear output layer $g^o(z)=z$. All biases are 0. The weights are
+\[
+ W^1=\begin{pmatrix}1&-1\\2&1\end{pmatrix},\quad W^2=\begin{pmatrix}1&0.5\\1&-1\end{pmatrix},\quad W^o=\begin{pmatrix}1&3\end{pmatrix}.
+\]
+\begin{enumerate}
+\item How many layers does the network have? How wide are its hidden layers? How many parameters does it have?
+\item Compute $z^1$, $h^1$, $z^2$, $h^2$, and the prediction $\widehat y$ for the input $x=(1,2)^\top$.
+\item Compute the squared loss $L(y,\widehat y)=(\widehat y-y)^2$ if the true label is $y=3$.
+\item Which neurons are ``switched off'' (output 0) for this input?
+\end{enumerate}
+\textbf{Supplied written answer.}
+\begin{enumerate}
+\item Two hidden layers of width 2 plus one output layer. With the biases fixed at zero there are $4+4+2=10$ free weights. If biases are trainable but happen to start at zero, there are instead $6+6+3=15$ parameters.
+\item Multiply row by column, then apply ReLU separately to each entry:
+\[
+\begin{aligned}
+ z^1&=W^1x=\binom{1-2}{2+2}=\binom{-1}{4},&h^1&=\binom{0}{4},\\
+ z^2&=W^2h^1=\binom{0+2}{0-4}=\binom{2}{-4},&h^2&=\binom{2}{0},\\
+ z^o&=W^oh^2=1\cdot2+3\cdot0=2,&\widehat y&=2.
+\end{aligned}
+\]
+\item $L(3,2)=(2-3)^2=1$.
+\item Unit 1 of layer 1 ($z^1_1=-1$) and unit 2 of layer 2 ($z^2_2=-4$) are off. ReLU replaces negatives by zero \emph{in place}. Reversing the entries of $h^2$ would incorrectly give 6 instead of 2.
+\end{enumerate}
+
+
+\subsubsection{Practice: What Does a ReLU Network Compute?}
+\textbf{Question.} Consider a network with input $x\in\mathbb R$, one hidden layer with three ReLU neurons, and a linear output layer without bias:
+\[
+ W^1=\begin{pmatrix}1\\1\\1\end{pmatrix},\quad b^1=\begin{pmatrix}0\\-1\\-2\end{pmatrix},\quad W^o=\begin{pmatrix}1&-2&2\end{pmatrix}.
+\]
+\begin{enumerate}
+\item Compute $\widehat y$ for $x\in\{-1,0.5,1,1.5,3\}$.
+\item Sketch $\widehat y$ as a function of $x\in[-1,3]$. What kind of function is it?
+\item Where does a general hidden neuron $\max(w_jx+b_j,0)$ with $w_j\ne0$ have its ``kink''?
+\item How could such a network approximate a smooth function like $\sin(x)$ on $[0,2\pi]$ arbitrarily well? Relate your answer to the universal approximation theorem.
+\end{enumerate}
+\textbf{Supplied written answer, with intermediate activations.} Write $u_+=\max(u,0)$. Then
+\[
+ \widehat y=x_+-2(x-1)_++2(x-2)_+.
+\]
+\begin{enumerate}
+\item The three columns of activations show exactly which units contribute:
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$x$ & $x_+$ & $(x-1)_+$ & $(x-2)_+$ & $\widehat y$\\
+\midrule
+$-1$ & 0 & 0 & 0 & 0\\
+0.5 & 0.5 & 0 & 0 & 0.5\\
+1 & 1 & 0 & 0 & 1\\
+1.5 & 1.5 & 0.5 & 0 & 0.5\\
+3 & 3 & 2 & 1 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, $\widehat y(1.5)=1.5-2\cdot0.5+2\cdot0=0.5$.
+\item \begin{minipage}[t]{\linewidth}
+\centering\includegraphics[width=.43\linewidth]{figures/ad04a1535deec4215ca9f4fd2f77fbb9218145b36f03295f9ac5a70c48768673.pdf}\par
+
+\raggedright The function is continuous and piecewise linear, but not globally linear:
+\[
+ \widehat y(x)=\begin{cases}
+ 0&-1\le x\le0,\\
+ x&0<x\le1,\\
+ 2-x&1<x\le2,\\
+ x-2&2<x\le3.
+ \end{cases}
+\]
+The successive slopes are $0,1,-1,1$. Each new active unit changes the slope by its output weight because all three input weights are one.
+\end{minipage}
+\item Solve $w_jx+b_j=0$: the switch occurs at $x=-b_j/w_j$. A positive $w_j$ switches on to the right, a negative one to the left. A zero outgoing weight or cancellation with another unit can hide a kink in the final prediction.
+\item Add neurons to place more kinks and use the output coefficients to change slopes there. Joining values of $\sin(x)$ on a sufficiently fine grid gives a uniformly close piecewise linear approximation. ReLU is not a polynomial. The network can learn the breakpoints as well as the slopes, rather than requiring us to choose each interval by hand.
+\end{enumerate}
+
+
+\subsection{Week 8: training and the geometry of the loss}
+\noindent\begin{minipage}{\linewidth}
+\centering\includegraphics[width=.57\linewidth]{figures/022d72fc13403972a8c53ada8410b5292e6b421c9745be9e099f9d77b9d34e5c.pdf}\par
+\small Loss $J(\theta)$ against two projected directions in parameter space.
+
+\end{minipage}
+\begin{itemize}
+\item \textbf{Training} means estimating $\theta=\{W^\ell,b^\ell\}_{\ell=1}^{L+1}$ by minimising training loss, possibly with a penalty. The surface is generally non-convex in these parameters even if the loss is convex in the prediction. A two-dimensional projection illustrates changes of slope but cannot display every direction in a large model.
+  \begin{itemize}
+  \item At a local minimum, nearby changes do not lower the loss. At a saddle point a direction of decrease can remain even though the gradient is zero. Flat regions can also make steps very small. The final fit can depend on the starting weights. A global minimum is difficult to guarantee; good prediction does not require certifying one.
+  \item \emph{Supplementary example.} Consider a scalar two-weight model with prediction $ab$ and target 1. Both $(1,1)$ and $(-1,-1)$ give zero squared error, yet their midpoint $(0,0)$ gives loss one. This violates convexity. Multiple equivalent parameter values alone would not prove non-convexity; the higher loss at their midpoint does.
+  \end{itemize}
+\item \textbf{Initialisation.} Identical hidden units with identical outgoing weights receive the same gradients and can remain copies of one another. Small random differences break that symmetry. Excessively large weights can put sigmoid units into saturation immediately. Random weights with zero biases are a common starting point. Small learning rates give slow progress; large ones can overshoot.
+\item \textbf{Choice of optimiser.} The focus is gradient descent and stochastic gradient descent (SGD). An architecture that is easy to optimise may matter more than a sophisticated optimiser. The specialised alternatives listed for context, not examination, are momentum, Nesterov momentum, AdaGrad, RMSProp and Adam.
+\end{itemize}
+
+
+\subsection{Backpropagation: the chain rule without repeated work}
+\begin{itemize}
+\item For one observation let $\mathcal J=L(y,\widehat y)$ be the scalar loss, keeping $L$ as the hidden-layer count when it is an index. Backpropagation computes derivatives of $\mathcal J$; the optimiser then uses them to change the parameters. These are separate operations.
+\item The scalar chain rule gives $\frac{d}{dx}f(g(x))=f'(g(x))g'(x)$. In a network many earlier weights influence the loss through the same later values. Rather than recomputing every path for each weight, store the forward pass, differentiate the loss once and work backwards, reusing each result.
+\item \textbf{Shape convention.} The derivative of a scalar with respect to a vector or matrix has the shape of that vector or matrix. Gradients of column vectors are columns. The symbol $*$ below means multiplication of matching entries, not matrix multiplication.
+\end{itemize}
+
+
+\subsubsection{Two local rules}
+\begin{enumerate}
+\item \textbf{Affine map.} Let $h\in\mathbb R^n$, $W\in\mathbb R^{m\times n}$, $b,z\in\mathbb R^m$, $z=Wh+b$. Then $z_i=\sum_{j=1}^n W_{ij}h_j+b_i$. Write $\delta_i=\partial\mathcal J/\partial z_i$.
+  \begin{itemize}
+  \item Input $h_j$ affects \emph{all} the $z_i$, so add all paths:
+  \[
+   \frac{\partial\mathcal J}{\partial h_j}
+   =\sum_{i=1}^m\frac{\partial\mathcal J}{\partial z_i}\frac{\partial z_i}{\partial h_j}
+   =\sum_{i=1}^m W_{ij}\delta_i
+   \quad\Longrightarrow\quad \frac{\partial\mathcal J}{\partial h}=W^\top\delta\in\mathbb R^n.
+  \]
+  \item Weight $W_{ij}$ directly affects only $z_i$, with derivative $h_j$. Bias $b_i$ enters the same score with derivative one:
+  \[
+   \frac{\partial\mathcal J}{\partial W_{ij}}=\delta_i h_j,\qquad
+   \frac{\partial\mathcal J}{\partial W}=\underbrace{\delta}_{m\times1}\underbrace{h^\top}_{1\times n},\qquad
+   \frac{\partial\mathcal J}{\partial b}=\delta.
+  \]
+  The outer product makes a matrix. Reversing its order would instead contract matching dimensions or be undefined.
+  \end{itemize}
+\item \textbf{Componentwise activation.} Now let $h_i=g(z_i)$, so $z_i$ only affects $h_i$ directly. The activation rule is
+\[
+ \frac{\partial\mathcal J}{\partial z_i}=\frac{\partial\mathcal J}{\partial h_i}g'(z_i)
+ \quad\Longrightarrow\quad
+ \frac{\partial\mathcal J}{\partial z}=\frac{\partial\mathcal J}{\partial h}*g'(z).
+\]
+This is an element-by-element product of two vectors, not an outer product. With ReLU the derivative is a mask of zeros and ones, not the activation values themselves.
+\end{enumerate}
+
+
+\subsubsection{Start at the loss and move back one layer at a time}
+\begin{itemize}
+\item \textbf{Loss and output.} With $\mathcal J=(\widehat y-y)^2$ for one scalar prediction, $\partial\mathcal J/\partial\widehat y=2(\widehat y-y)$. For a componentwise $g^o$ and the appropriate loss gradient, compute in order
+\[
+\begin{aligned}
+ \delta^o:=\frac{\partial\mathcal J}{\partial z^o}
+ &=\frac{\partial\mathcal J}{\partial\widehat y}*(g^o)'(z^o)\in\mathbb R^{n_o},\\
+ \frac{\partial\mathcal J}{\partial W^o}
+ &=\underbrace{\delta^o}_{n_o\times1}\underbrace{(h^L)^\top}_{1\times n_L}\in\mathbb R^{n_o\times n_L},&
+ \frac{\partial\mathcal J}{\partial b^o}&=\delta^o.
+\end{aligned}
+\]
+For an identity output, $\widehat y=z^o$ and the activation derivative is one.
+\item \textbf{Last hidden layer.} The output weights carry the gradient back. Apply the activation derivative, then multiply by the previous layer's stored values:
+\[
+\begin{aligned}
+ \frac{\partial\mathcal J}{\partial h^L}
+ &=\left(\frac{\partial z^o}{\partial h^L}\right)^\top\delta^o=(W^o)^\top\delta^o,\\
+ \delta^L&=\frac{\partial\mathcal J}{\partial h^L}*(g^L)'(z^L),\\
+ \frac{\partial\mathcal J}{\partial W^L}&=\delta^L(h^{L-1})^\top,\qquad
+ \frac{\partial\mathcal J}{\partial b^L}=\delta^L.
+\end{aligned}
+\]
+\item \textbf{Any hidden layer.} Set $(W^{L+1},b^{L+1},g^{L+1})=(W^o,b^o,g^o)$ and $\delta^{L+1}=\delta^o$. Repeat for $\ell=L,L-1,\ldots,1$:
+\[
+\begin{aligned}
+ \frac{\partial\mathcal J}{\partial h^\ell}
+ &=\underbrace{(W^{\ell+1})^\top}_{n_\ell\times n_{\ell+1}}\underbrace{\delta^{\ell+1}}_{n_{\ell+1}\times1},\\
+ \delta^\ell:=\frac{\partial\mathcal J}{\partial z^\ell}
+ &=\frac{\partial\mathcal J}{\partial h^\ell}*(g^\ell)'(z^\ell),\\
+ \frac{\partial\mathcal J}{\partial W^\ell}&=\delta^\ell(h^{\ell-1})^\top,\qquad
+ \frac{\partial\mathcal J}{\partial b^\ell}=\delta^\ell.
+\end{aligned}
+\]
+At the first layer $h^0=x$; if needed $\partial\mathcal J/\partial x=(W^1)^\top\delta^1$. All derivatives use the \emph{same} parameters as the forward pass.
+\item \textbf{In words.} Carry a vector backwards through the transposed weights, multiply it by the local slopes, then pair it with the inputs that entered that layer. The result supplies both the parameter gradients and the information needed by the next layer back. No product of a long chain of large derivative matrices is needed.
+\end{itemize}
+
+
+\subsubsection{Softmax with cross-entropy: a different starting derivative}
+\begin{itemize}
+\item Softmax is not componentwise. For one observation with $\sum_k y_k=1$, $\widehat y=\operatorname{softmax}(z^o)$ and ordinary cross-entropy, start directly with $\delta^o=\widehat y-y$.
+\item \textbf{Supplementary derivation.} Substitute $\log\widehat y_k=z^o_k-\log\sum_{j=1}^K e^{z^o_j}$:
+\[
+\begin{aligned}
+ \mathcal J&=-\sum_{k=1}^K y_k\log\widehat y_k
+ =-\sum_{k=1}^K y_kz^o_k+\log\sum_{j=1}^K e^{z^o_j},\\
+ \frac{\partial\mathcal J}{\partial z^o_i}&=-y_i+\frac{e^{z^o_i}}{\sum_{j=1}^K e^{z^o_j}}=\widehat y_i-y_i.
+\end{aligned}
+\]
+The shared denominator contributes the predicted probability, and the observed label subtracts one at the correct class. This already differentiates through softmax; do not apply another activation derivative. The remaining weight and hidden-layer rules are unchanged.
+\end{itemize}
+
+
+\subsection{Worked exercise: backpropagation and one SGD update}
+\textbf{Question.} Consider the network and the observation $(x,y)=((1,2)^\top,3)$ from the forward pass practice, so that
+\[
+ z^1=(-1,4)^\top,\quad h^1=(0,4)^\top,\quad z^2=(2,-4)^\top,\quad h^2=(2,0)^\top,\quad \widehat y=2.
+\]
+We train with stochastic gradient descent with batch size 1, the squared loss $L=(\widehat y-y)^2$, and learning rate $\alpha=0.01$.
+
+\textit{Network for use in the question:} the two hidden layers use ReLU, the output is linear, the biases are fixed at zero and
+\[
+ W^1=\begin{pmatrix}1&-1\\2&1\end{pmatrix},\qquad
+ W^2=\begin{pmatrix}1&0.5\\1&-1\end{pmatrix},\qquad W^o=\begin{pmatrix}1&3\end{pmatrix}.
+\]
+\begin{enumerate}
+\item Compute $\partial L/\partial\widehat y$ and $\partial L/\partial W^o$.
+\item Compute $\partial L/\partial h^2$, $\partial L/\partial z^2$ and $\partial L/\partial W^2$.
+\item Compute $\partial L/\partial h^1$, $\partial L/\partial z^1$ and $\partial L/\partial W^1$.
+\item Perform one SGD step to update $W^o$, $W^2$ and $W^1$.
+\item Compute the new prediction for $x=(1,2)^\top$ and the new loss. Did the step help?
+\end{enumerate}
+\textbf{Supplied written answer, with the activation masks made explicit.}
+\begin{enumerate}
+\item The target exceeds the prediction, so increasing the prediction locally decreases the loss. The linear output gives
+\[
+ \frac{\partial L}{\partial z^o}=\frac{\partial L}{\partial\widehat y}=2(2-3)=-2,\qquad
+ \frac{\partial L}{\partial W^o}=-2(h^2)^\top=\begin{pmatrix}-4&0\end{pmatrix}.
+\]
+\item The derivative at $z^2=(2,-4)^\top$ is $(1,0)^\top$, \emph{not} the activation $(2,0)^\top$. Thus
+\[
+\begin{aligned}
+ \frac{\partial L}{\partial h^2}&=(W^o)^\top\frac{\partial L}{\partial z^o}=\binom{1}{3}(-2)=\binom{-2}{-6},\\
+ \frac{\partial L}{\partial z^2}&=\binom{-2}{-6}*\binom{\mathbf1\{2>0\}}{\mathbf1\{-4>0\}}
+ =\binom{-2}{-6}*\binom{1}{0}=\binom{-2}{0},\\
+ \frac{\partial L}{\partial W^2}&=\frac{\partial L}{\partial z^2}(h^1)^\top
+ =\binom{-2}{0}\begin{pmatrix}0&4\end{pmatrix}=\begin{pmatrix}0&-8\\0&0\end{pmatrix}.
+\end{aligned}
+\]
+The second unit has a non-zero derivative with respect to its \emph{output} ($-6$), but zero derivative with respect to its \emph{input score}. The inactive ReLU blocks that path.
+\item Use the original $W^2$ and $h^0=x$:
+\[
+\begin{aligned}
+ \frac{\partial L}{\partial h^1}&=(W^2)^\top\frac{\partial L}{\partial z^2}
+ =\begin{pmatrix}1&1\\0.5&-1\end{pmatrix}\binom{-2}{0}=\binom{-2}{-1},\\
+ \frac{\partial L}{\partial z^1}&=\binom{-2}{-1}*\binom{\mathbf1\{-1>0\}}{\mathbf1\{4>0\}}
+ =\binom{-2}{-1}*\binom{0}{1}=\binom{0}{-1},\\
+ \frac{\partial L}{\partial W^1}&=\frac{\partial L}{\partial z^1}x^\top
+ =\binom{0}{-1}\begin{pmatrix}1&2\end{pmatrix}=\begin{pmatrix}0&0\\-1&-2\end{pmatrix}.
+\end{aligned}
+\]
+\item Now update \emph{all} weights using $W_{\rm new}=W-\alpha\,\partial L/\partial W$. The gradients are from one observation, not a full-data average:
+\[
+\begin{aligned}
+ W^o_{\rm new}&=\begin{pmatrix}1&3\end{pmatrix}-0.01\begin{pmatrix}-4&0\end{pmatrix}
+ =\begin{pmatrix}1.04&3\end{pmatrix},\\
+ W^2_{\rm new}&=\begin{pmatrix}1&0.5\\1&-1\end{pmatrix}-0.01\begin{pmatrix}0&-8\\0&0\end{pmatrix}
+ =\begin{pmatrix}1&0.58\\1&-1\end{pmatrix},\\
+ W^1_{\rm new}&=\begin{pmatrix}1&-1\\2&1\end{pmatrix}-0.01\begin{pmatrix}0&0\\-1&-2\end{pmatrix}
+ =\begin{pmatrix}1&-1\\2.01&1.02\end{pmatrix}.
+\end{aligned}
+\]
+\item Recompute the entire forward pass rather than adding the loss derivative to $\widehat y$:
+\[
+\begin{aligned}
+ z^1_{\rm new}&=(-1,4.05)^\top,& h^1_{\rm new}&=(0,4.05)^\top,\\
+ z^2_{\rm new}&=(2.349,-4.05)^\top,& h^2_{\rm new}&=(2.349,0)^\top.
+\end{aligned}
+\]
+Hence $\widehat y_{\rm new}=1.04\cdot2.349=2.44296\approx2.44$ and $L_{\rm new}=(2.44296-3)^2\approx0.31<1$. Yes: the prediction moved towards 3 for this observation. This does not show that the step size was optimal or that validation loss fell.
+\end{enumerate}
+\begin{itemize}
+\item \textbf{Why did some weights not move?} The entrywise gradient is $\delta_i^\ell h_j^{\ell-1}$. It vanishes if the receiving unit is off or the input is zero. These are different reasons: one zeros a row of the gradient, the other a column.
+\item \textbf{Dying ReLU.} A neuron inactive on every example receives no incoming data-loss gradient. With unchanged inputs to that neuron and ordinary gradient updates it stays off. A unit inactive for just this observation can still learn from others.
+\item \textbf{Exam practice.} Trace the shapes, evaluate the masks at the stored scores and delay every update until the backwards pass is complete. The learning rate staying fixed does not make this full-batch gradient descent; the distinction is which observations enter an update.
+\end{itemize}
+
+
+\subsection{From one observation to the training loop}
+\begin{itemize}
+\item \textbf{Inputs.} Separate training and validation data; choose architecture, learning rate $\alpha$, batch size $B$ and maximum number of epochs $E$. Initialise weights randomly and biases at zero. For each non-constant input use its training mean and standard deviation to standardise it, applying the same transformation to other data. This keeps scales comparable for penalisation, improves gradient steps and reduces initial saturation.
+\item \textbf{For each epoch $e=1,\ldots,E$:}
+  \begin{enumerate}
+  \item Shuffle the training observations and divide them into mini-batches. The order can be reshuffled each epoch. One epoch uses the entire training set once; a mini-batch update is usually only part of an epoch.
+  \item For each batch $\mathcal B$, evaluate the forward and backward passes for all $i\in\mathcal B$ at the current weights and biases. Average the individual gradients and make one simultaneous update for every layer $\ell=1,\ldots,L+1$:
+  \[
+  \begin{aligned}
+   W^\ell&\leftarrow W^\ell-\frac{\alpha}{|\mathcal B|}\sum_{i\in\mathcal B}\frac{\partial L_i}{\partial W^\ell},\\
+   b^\ell&\leftarrow b^\ell-\frac{\alpha}{|\mathcal B|}\sum_{i\in\mathcal B}\frac{\partial L_i}{\partial b^\ell}.
+  \end{aligned}
+  \]
+  Normally $|\mathcal B|=B$; use the actual count for a shorter final batch. Batch size one gives the exercise update. Averaging across the entire training set before updating gives full-batch gradient descent.
+  \item Evaluate validation loss after the epoch. Save the parameters whenever it improves. With early stopping, stop after a specified number of checks without improvement (\emph{patience}) and return the best saved weights and biases, not necessarily the last ones.
+  \end{enumerate}
+\item \textbf{What is tuned?} The fitted parameters are weights and biases. Hyperparameters include hidden depth and widths, activation functions, learning rate, batch size, epochs or patience, and regularisation strength. Compare validation losses. Full cross-validation involves repeated training and can be prohibitively expensive for large networks. Reserve test data for final evaluation.
+\end{itemize}
+
+
+\subsubsection{Three ways to limit overfitting}
+\begin{itemize}
+\item \textbf{Early stopping} limits how long the network can fit the training data. More patience permits more updates, potentially fitting more noise. Parameters are updated together even if some appear to settle sooner than others.
+\item \textbf{Weight decay.} Add a ridge-type penalty on weights, not biases, to the empirical loss:
+\[
+ J(\theta)=\frac1n\sum_{i=1}^n L_i(\theta)+\lambda\sum_{\ell=1}^{L+1}\sum_{i=1}^{n_\ell}\sum_{j=1}^{n_{\ell-1}}(W^\ell_{ij})^2,\qquad \lambda\ge0.
+\]
+For ordinary gradient descent with this normalisation, the added derivative is $2\lambda W^\ell$. Thus each update starts with $(1-2\alpha\lambda)W^\ell$ before subtracting the data-loss step. This explains the term \emph{decay}. An $\ell_1$ penalty is another option but is not differentiable at zero.
+\item \textbf{Dropout (extension, not examinable).} At each training step independently set hidden outputs to zero with probability $p$. The network cannot always rely on a particular unit being available. This temporary random mask is different from a ReLU being zero because its score was negative.
+\end{itemize}
+
+
+\subsection{Practical workflows: automatic differentiation and fine-tuning}
+\begin{itemize}
+\item \textbf{Implementing versus using backpropagation.} Working through a small network by hand or implementing it in NumPy tests the chain rule and dimensions. For applied work, use an optimised library. PyTorch records the differentiable operations in the forward pass; \texttt{loss.backward()} computes and accumulates gradients for the relevant parameters. It does \emph{not} itself take the optimiser step. Clear old gradients when starting a fresh update, evaluate the loss, run the backwards pass, then apply the update.
+  \begin{itemize}
+  \item Batched operations and GPU acceleration make library implementations much faster than repeatedly looping through individual examples by hand. TensorFlow, PyTorch and JAX differ in interface, but the distinction between prediction, differentiation and updating remains.
+  \end{itemize}
+\item \textbf{Transfer to a new task.} Suppose a network has already learnt image features from a large collection such as ImageNet, classifying objects such as cats, dogs and cars. A much smaller labelled set of satellite images might be available for identifying villages affected by drought, flooding or poverty to help coordinate assistance.
+  \begin{enumerate}
+  \item Start from a pre-trained model, for instance one distributed through Hugging Face. A broadly reusable pre-trained model is sometimes called a foundation model.
+  \item Replace its task-specific output layer. Initialise new weights and biases and match the number of outputs to the new labels. For a single drought/no-drought decision use a sigmoid or two-class softmax. If several conditions may coexist, do not force them to be mutually exclusive with one softmax.
+  \item Fine-tune with gradient steps using the new labelled data. Starting with useful features can reduce training time, computation and electricity use and can improve performance when the new dataset is small. Check this on held-out data: object photographs and satellite images need not require the same features.
+  \end{enumerate}
+\end{itemize}
+
+
+\subsection{Appendix: comparing activation functions}
+\noindent\begin{minipage}{\linewidth}
+\centering\includegraphics[width=.43\linewidth]{figures/f362f7e4f47f801205fcdbdd6d19b3e7a6eb19a6d7f9a5fc8e4effd261e92318.pdf}\par
+\small ReLU, two smooth alternatives and the logistic sigmoid.
+
+\end{minipage}
+\begin{itemize}
+\item \textbf{Core distinction.} Know the identity, sigmoid and ReLU and how their slopes enter backpropagation. The following alternatives provide context beyond the examinable activation functions.
+\item \textbf{Hard thresholds and rectifiers.} The early perceptron used $\mathbf1\{z>0\}$, constant on either side of zero and discontinuous there. A gradient step cannot usefully tune such a threshold by ordinary differentiation. ReLU is cheap, unbounded above and often sparse (many exact zeros), but its outputs are not centred around zero. Leaky ReLU uses a small non-zero slope for negative inputs; parametric ReLU learns that slope. This gives a path for gradients on the negative side.
+\item \textbf{Smooth alternatives.} With $\Phi$ the standard normal CDF,
+\[
+\begin{aligned}
+ f_{\rm ReLU}(x)&=\max\{0,x\},& f_{\rm sigmoid}(x)&=\frac1{1+e^{-x}},\\
+ f_{\rm GELU}(x)&=x\Phi(x),& f_{\rm SiLU}(x)&=x f_{\rm sigmoid}(x).
+\end{aligned}
+\]
+GELU and SiLU multiply the input by a smooth factor between zero and one. Unlike ReLU, both can give small negative outputs; for large positive inputs both approach the identity. The sigmoid by itself instead approaches one. GELU is associated with transformer models such as BERT and GPT; SiLU (Swish) and Mish are further examples of modern activations.
+\end{itemize}
+\end{document}

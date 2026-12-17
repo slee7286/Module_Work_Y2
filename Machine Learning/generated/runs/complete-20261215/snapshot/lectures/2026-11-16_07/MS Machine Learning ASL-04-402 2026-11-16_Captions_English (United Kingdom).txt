@@ -1,0 +1,1881 @@
+[Auto-generated transcript. Edits may have been applied for clarity.]
+Okay. All right. Yeah. I'm sorry. No, no.
+
+Not good. It is not good. Yes.
+
+Yes. All right.
+
+Step up. Yeah. For the group.
+
+For us. We are so sorry.
+
+Because the other side is absolutely right.
+
+Oh, I knew that. That's fine.
+
+So. That's just got a lot.
+
+Come on. I know.
+
+You don't ask me terribly today.
+
+I don't even know. Where I put my pills.
+
+Oh, no, sir. This is your weapon.
+
+All right. All right. But I say it's actually really bad.
+
+Yeah. Well, actually. Thank you.
+
+So today we discuss neural net neural networks.
+
+In fact, um. As I have explained on its term.
+
+Right. So we'll slow down the lecture a little bit because many people think it's too fast.
+
+So that will probably mean that the revision lecture here disappears in week ten.
+
+And instead we cover the material over the next three weeks, spread out over four weeks.
+
+And we do a revision lecture outline instead. We also have, uh.
+
+Extra money, practice questions and so on and so forth. And among other changes that you can read about on.
+
+that step? Okay, so what's a neural network?
+
+Osmosis. Okay. It's not objective.
+
+It's a prediction algorithm. And they work like Legos.
+
+So you can stack simple pieces on top of each other to create more sophisticated structures.
+
+And you can adjust the structure to your application. Okay.
+
+So on your networks, we call these building blocks layers.
+
+And the way in which you combine the layers to a big structure is called the architecture of a neural network,
+
+much like the architecture of a Lego block.
+
+They will see essentially the most foundational, the most important, the most commonly used layer, fully connected before the layers.
+
+These layers appear in every neural network architecture. Or other or other layers that are a bit more recent.
+
+We will discuss them in advanced machine learning. If you elected next year. So here's an image of Legos we haven't seen.
+
+Right. So these simple building blocks. And by combining them you can create complicated structures.
+
+Why have I called neural networks. Um, because they are modelled after the brain.
+
+This is a brain scan of a mouse's brain or a bit of a mouse's brain.
+
+You can see that in the mouse's brain. There are these, um, there's essentially a network going on there, and there's certain nodes.
+
+The nodes are where these strings from the network leave these strings.
+
+They transmit electrical signals. These are the ones you can see when you get a scan of a brain.
+
+You know, they tell you one word and scan which part of your brain is activated.
+
+Then measure how much electricity is flowing in that part of the brain.
+
+Um, but then we simplify this because, uh, this complicated biological network is a bit too involved.
+
+So we've essentially ordered it in a particular way.
+
+We always go from left to right or from one direction to the next.
+
+And in a way where we talked about today, a fully connected layer is one where on each dimension, each dimension.
+
+Each node is fully is connected to each nodes in the following layer.
+
+That's why we call it a fully connected neural network, although.
+
+It is not fully connected in the sense that input x1 is connected to output y1 directly, it's only connected to every node in the following layer.
+
+That's what fully connected means. Fully connected means layer two, layer two connection, but not across layers.
+
+So this is how a single neurone works in a fully connected layer.
+
+Imagine we have a bunch of inputs okay x1 to XD.
+
+So D is the dimension of our inputs. Each of them is each of these single numbers, so x1 could be 3.3.
+
+X2 could be -2.1 or whatever. Each of these numbers is multiplied with W with that particular w number.
+
+Okay. Like here we sum them together. We see the sum symbol. We add b.
+
+B is called a bias term. That's a bit of an unfortunate noma.
+
+It has nothing to do with bias variance, that kind of bias statistics.
+
+This is really just a set. But fortunately for the networks we call that the bias.
+
+And then we feed this linear index through a non-linear function g.
+
+This function is the what we call the activation function. It's applied.
+
+To a vector as you can see here. But really.
+
+With the exception of the output layer, this will be a univariate function.
+
+So essentially the reply component wise it will be a univariate function reply vector component by component to each element of a vector by itself.
+
+Okay. So a layer has many neurones.
+
+So each has its own weights and bias term.
+
+And so to make our notation easier or life easier, we stack these weights into a big weight matrix W and stack the bias terms into a bias vector.
+
+And as you can see here, G is a component wise function.
+
+Now neural networks in which all layers look like this are called fully connected neural nets or multi-layer perceptrons.
+
+Um. Okay.
+
+So here's a bit of how it looks in equations. Imagine equations.
+
+You have your axis. You apply a linear function, feed it through the activation of the nonlinear activation function.
+
+That's how you get your first hidden layer. That's why it's called the hidden layer.
+
+Now you do the same thing with the first hidden layer. You apply a linear function to it nonlinear activation function.
+
+And so you get your second hidden layer. You repeat the process L times.
+
+You get to the L hidden layer. After you've applied a linear function to a layer h l minus one, and then a nonlinear activation function.
+
+And finally we apply go for output layer.
+
+The output layer function here is a little bit more. So it does not have to be component by component.
+
+So it's a bit different to the activation functions from x and two layers.
+
+Capital L is the number of hidden layers, also called the depth of the network.
+
+We distinguish deep neural networks where L is large and shallow, neural networks where L is small.
+
+On the other hand, the number of neurones per layer and L.
+
+Is how we measure the width of a neural network so that we distinguish wide and narrow networks.
+
+Just so you can distinguish these terms. Sometimes we call x the input layer.
+
+And the last layer the output layer. People are a little bit in accounting.
+
+So I think very common. It is.
+
+It's very common to when someone asks you how many layers are here to say L plus one because the L hidden layers and the output layer.
+
+Some people also count the input layers as a layer by itself, which I think is a bit much.
+
+All right, let's do some counting.
+
+Okay, so we have the mNIST dataset, which is a classic dataset of 60,000 images of digits.
+
+So each image is a 28 by 28 greyscale image.
+
+What we'll be doing is to classify the digits digits with a neural network.
+
+The network will have two hidden layers. First has the first layer has either 28 neurones or a second 60.
+
+For the softmax output layer, you can forget about this. This is not important at the moment.
+
+It's just essentially it's an output layer which has no additional parameters, and we need one neurone per digit in the output layer.
+
+So we have ten digits. All right.
+
+So let's figure out what is D and one and two and n.
+
+Oh. It's that easy.
+
+What's n1? I don't know.
+
+Is it easy? Exactly. 128, right?
+
+It's the number of neurones in the first hidden layer, which we said to be F1 neurones.
+
+So now. Layer two and two has exactly.
+
+Output layer has. Exactly ten nodes.
+
+And the output layer. What's the dimension. Sorry. So n1 is 28 and two is 64 and n is ten.
+
+Now what's the what is the dimension of the input images. You can use as a vector.
+
+How long would it be. Great.
+
+So it's a matrix which has 28 rows, right?
+
+One, two. 128. And it has 28 columns.
+
+Right. So if you present it as a vector, however you cannot concatenate columns.
+
+So. You know what concatenation means.
+
+So for example I can write it as a row vector like a here.
+
+So um. It could be x first column.
+
+And here I would have x column 28.
+
+And then each of these columns has 28 numbers in it. And so the way in which I would write this as a as a an actor would be.
+
+For example, like first I take the first 28 numbers.
+
+Then I take the second 28 numbers or the second column, then blah blah blah.
+
+Finally, I'll take the last 28 numbers, right?
+
+So the total number of XZ would be. 28 squared.
+
+Which I trust is something like 700. Something for that's 54.
+
+Um. To 785.
+
+Okay. Now let me highlight that D and n output are given to us by the application.
+
+Right. So. 28 by 28.
+
+That's the data we have for the input images and this is how many digits we have to categorise everything in the middle and one in and two.
+
+These are our choices. So we get to decide what kind of numbers we want and how many hidden layers we want to have in the first place.
+
+Okay, now how about the dimensions of the W's and the, um, the.
+
+So first weight matrix, what dimensions does it have?
+
+How many rows and how many columns. Sorry.
+
+We're not training eight rows. And how many columns? 784.
+
+So the only thing that makes sense because the first hidden layer is the first
+
+activation function applied to w1 times x plus h1 right XZR2 over 784 times one.
+
+And if you want to multiply w1 with x, we have to have a number of columns here equal to the number of rows where because we go row by column.
+
+And since we want to have 128 neurones in the first layer, that's how many rows we have to have in W2.
+
+Okay. How many. What's the dimension of B1? The output of the first layer.
+
+You say output bias term output where the bias term of layer one.
+
+Exactly. Since we're adding it to a number which is in 128 times one.
+
+It better be also in the same space. Also 128 times one, right?
+
+Okay. That's a W2 on the other side.
+
+What's the dimension of W2? Right.
+
+All right. Almost, almost.
+
+Remember we want to compute H2 as the second activation function applied to w2 times h1 plus b2.
+
+Okay, so. The dimension of h1 is the dimension of of bias in the first layer, which is 128 times one.
+
+So we need to have. 128 columns.
+
+Okay. Yeah okay.
+
+All right. And what about bias term two? 64 by one.
+
+And finally, what is the dimension of the output Way matrix.
+
+Yeah, right. Exactly.
+
+1064 and the output bias term.
+
+So these are all the parameters you need to know to evaluate a neural network of this size.
+
+So to compute the number of terms in the matrix you just multiply the number of rows and the number of columns.
+
+So it's very hard. Um and of course you, you just convert five steps.
+
+What else do we have? Oh, this is a good one. Find a formula for the number of parameters in the network.
+
+Of input dimension D with L hidden layers with these number of neurones and we'll do a little trick.
+
+We define also. N zero to be the dimension of x and n l plus one as an output.
+
+Take a minute and if you have any questions either about this or the previous stuff, and raise your hand.
+
+Do we have any takers? So this would be some kind of sum because we have so many layers, we aren't going to write it down.
+
+Some kind of some. One to a plus one.
+
+Right. It has to be in the middle.
+
+Some kind of formula which computes at the same time the number of weights and biases.
+
+And so how many bias terms are there in layer l n l.
+
+And how many bias terms are? How many weight terms are there? Exactly.
+
+That's a formula. Um, you can break it out if you want to.
+
+Okay. And now here.
+
+I think that's a nice question. How many parameters does the network have?
+
+If you double the width of both hidden layers.
+
+Essentially, I want to know, is it two times as many? Is it? Nor is it less than three times as many.
+
+Look at the formula and think about it for a second and then we'll have a little vote.
+
+I think in your version of the slides, depending on where you don't know. Anyway, that's the end.
+
+Because all of this who thinks less than two times as many parameters ends up who thinks exactly two times as many parameters and ends up.
+
+Who thinks more than two times as many parameters? Hands up. Okay, so the answer is indeed more than two times as many parameters.
+
+And how did you get to that conclusion? So basically, as I said, there's two things which are fixed here and zero right.
+
+The dimension of x and an output which is ten.
+
+So the only thing we change is n one and n two. And the critical bit here.
+
+Is that we have a multiplication of the two. So we actually get a factor for if each multiplied by two, the product is multiplied by form.
+
+And these are big layers. And so if you do the algebra it will turn out that there are more than three times as many layers, as many parameters.
+
+Okay. And so this would be a relatively wide network maybe.
+
+But it would be okay for this application. And I can tell you the number of parameters if you do the algebra is I think 100,000 and a bit.
+
+Yeah. Actually I have it on next slide over there. Yeah.
+
+So 109,000 slides slides parameters okay.
+
+Using exactly the formula we just derived most of the first layer because x is so high dimensional.
+
+Um and finally here we see that we have about 100,000 parameters in the simple network and 60,000 digits.
+
+So since our neural network generalises the linear model, right.
+
+As we just as we saw and as we can see later more this is going to require a lot of regularisation to do any kind of any kind of work.
+
+All right. Any questions about this. So I want to highlight the two properties of neural networks.
+
+The first one is what we would call weights based symmetry. So here I have a simple example where x is one dimensional.
+
+You can imagine whether it's the number pi or whatever else. On.
+
+The left network. I applied with one and then some activation function is obtained as applied to give us h1.
+
+A here is first multiplied with number two.
+
+But you see, it's also in the second node and the second neurone of the second layer of the first hidden layer.
+
+We have the same number. So h1 a is the same number as h2 b and H2A is the same number as H-1b.
+
+And so everything is exactly flipped. And the result is identical.
+
+The prediction of neural networks are identical even though parameters are different.
+
+Okay. And that's a general fact that a lot of different weights can give the same predictions in the network.
+
+So if you train your network and your friend trains a neural network and you compare and you look at what is the first weight term,
+
+the first by first weight and the first layer of the first run.
+
+Very often you'll have different weights, as opposed to when you both run normals where you can actually compare these parameters.
+
+Um. But if you compare the predictions of a neural network, there can be very close.
+
+So for a network, it does not work to just compare the weights, at least not not easily.
+
+So, um, there's a lot of permutations that you can do that will preserve the structure of neural network.
+
+And in machine learning, that's all right, because we never care about the value of a particular parameter.
+
+There will be clients difficult to interpret. What is the impact.
+
+What does it mean that uh w7 superscript seven underscore group four 240 is minus seven?
+
+That's very hard to interpret. Okay.
+
+We have a lot of numbers and we cannot in our brains sort of make sense of all these numbers, but we can make sense of the predictions.
+
+And so that's what we should. That's what we care for anyway. All right.
+
+That's the first property the weight space symmetry.
+
+Second property is a universal approximation property which is similar to polynomial regression as we saw in week five of regularised regression.
+
+So it turns out that any continuous function on a compact set, for example, on a compact rectangle, on a rectangle,
+
+and uniformly well approximated by a neural network as long as the activation function is not polynomial.
+
+So it can be written as a finite dimensional polynomial polynomial of finite degree.
+
+But you have to allow for the network to either have many layers, So be it.
+
+Deep neural network or be a wide network.
+
+One of the two you have to allow. If you love both, that's fine, but you have to allow at least one.
+
+The first search result was published in 1989 by these three authors.
+
+So there's actually two other papers which were around the same time.
+
+I'm highlighting this one here because quote anyone know quote catatonic maybe.
+
+So he essentially invented the programming language. Ah, okay.
+
+So the one that you're using econometrics and Hal White is, um, a guy from, uh,
+
+standard error formula that you're using when you have classic errors, like metrics.
+
+You may have seen the, Um, it's some kind of acronym like, uh, uh, ICA white standard form or standard, um, error formula.
+
+Okay. So if you actually have a question that was a game theorist in the next office, and that was a different time.
+
+Um, and I think it's a nice example of interplay between econometrics and machine learning,
+
+of which we've seen another example last week discussing w machine learning.
+
+All right. Now. It has the same weakness unfortunately, as the wise choice theorem, which is where it doesn't tell us exactly how many,
+
+how many layers and how many neurones per layer we should use, because that depends on the function itself.
+
+And it's a very difficult object to characterise.
+
+Now essentially what we end up happening is that the number of layers and the number of neurones per layer are tuning parameters.
+
+We can choose this. Um.
+
+Much of a recent progress in neural networks is there's a little bit of computation here and there,
+
+but mostly it's about how do we adapt the layers to a particular application.
+
+So image video, natural language processing.
+
+To allow for more layers because there's a specific property of classic before neural networks that makes them a bit harder to extend to deep levels.
+
+So over nine days, for example, people only used wide neural networks for a few layers because they couldn't train deep neural networks for reasoning.
+
+We'll see later. Um, yeah. Okay, let's take a look at this.
+
+In the context of a neural network with two hidden layers in which all activation functions are their identity.
+
+So this is a univariate identity which, if applied to a vector, means just a component by component the same number.
+
+Or in other words, g of a vector as the same vector.
+
+Imagine that is our. These are our activation functions.
+
+I'd like you to show that the prediction of a neural network is actually axe plus C, where A is a matrix and C is some vector that you do right.
+
+So I write out the prediction y hat as a function of the inputs and all W's.
+
+And these are. Just.
+
+Squishing. Yeah.
+
+Yeah. Yeah.
+
+Yeah. What is the.
+
+Name of the. If.
+
+You want to show the other one. Okay. Excellent. Oh.
+
+You got this. You got this. Thank you.
+
+All right, here's the solution. Um, okay.
+
+So first you see that white hat is due more times, but, you know, h l as you know.
+
+And then since we're given that at the top, do you notice that is just said.
+
+So then you can write that as w nought h Which I'll ask you more, and then you can write that out as more times.
+
+Because there's only two layers to each one.
+
+Plus two plus two.
+
+And if you expand that each one out. That's just W1X.
+
+Plus one. And then you expand the whole thing.
+
+That's one thing. But B should be outside the bracket for those things.
+
+And then you can expand that out as W. See.
+
+So. Exactly. And then this is the matrix A right.
+
+And whatever remains is C because it doesn't depend on x.
+
+It's active as x. Thank you so much. Thank you.
+
+Excuse me. Yeah. Um, I mean, I can see how we can interpret a but what do we how do we interpret C as some function of a parameter that we choose.
+
+Okay. Some very complicated function of the parameters that ideally y should.
+
+Why should we do this. We don't do this. Okay. So this was just an example of why should we, why we will not choose linear activations.
+
+So we're not sure linear activations. Because essentially all we get out is A is a of the identity of an activation.
+
+If we choose a activation, all we get out here is essentially a linear regression,
+
+where instead of our beta, we have some kind of complicated matrix here.
+
+And instead of our intercept we have some other complicated number here. We might as well just have one number there.
+
+And we have exactly as much information. So it's an over complicated way of writing a, um, linear model.
+
+And all I want you to take away from this is remember also in the could you say what it has to do with universal approximation theorem?
+
+Exactly. The activation function will be non polynomial right here. This function is a polynomial.
+
+That's just z to the one. So that is not a good activation function.
+
+Let's choose the polynomial activation function. Okay.
+
+So essentially with just OLS and it does not approximate any non-linear function right.
+
+So. It does not approximate any non-linear function because it's just there's no way.
+
+Okay. Whatever you choose, whatever wherever you choose you can make it as why does it want as deep as you want.
+
+There's no way you'll be able to approximate x squared. Well, no.
+
+Okay. All right.
+
+Um, actually, it's a little bit less flexible even than a linear regression if you look exactly over parameters, but that's not super important.
+
+So just as we just saw, um, okay, I know I want to talk briefly about output layers because they are kind of specific.
+
+So for the hidden layers, I told you that the activation function is just a univariate function,
+
+which we apply component by component to every element of the vector. The output layer is different.
+
+That's why we don't call it n plus one. Always we say it is the output layer because the output layer has a bit of a different personality.
+
+There we allow the output layer sort of to be not just a component by component function.
+
+So actually for the output layer.
+
+We often do use a linear layer but just for the output layer,
+
+not for the hidden layer as before in regression model is very common to use a
+
+linear function as the output layer or identity function as the output layer. Okay.
+
+Um, the simplest way or the simplest one is if you think about classification.
+
+Classification zero one loss. All we want. Is to predict conditional probabilities.
+
+Right. So conditional probabilities should sum to one general probabilities and to one also conditional probabilities um to one.
+
+Right. So we want our probabilities to sum to one.
+
+And the easiest way to do this is to do something like this here.
+
+Um. You'll see the same thing in econometrics.
+
+It's an idea where we take any number z and we map it to one over one plus x plus minus z.
+
+There's a sigmoid function. It looks like this s here.
+
+I have to think of it again later in class. That's roughly how it looks.
+
+There is a zero here, one half. And yes, asymptotes.
+
+One is quite fast here. Zero. So this is a sigmoid function.
+
+And you can see it takes any number on the x axis. And it squeezes it to anything between 0 and 1.
+
+So if we do binary classification we might as well just predict the probability that y is one,
+
+because there is a probability that the other one is zero is one minus the probability.
+
+And how do we ensure that our computes between 0 and 1. Well this is one way.
+
+If there are a million other ways to do the same thing. So you could do for example the Gaussian CDF.
+
+Also very common. Or any other continuous CDF which is itself not a polynomial.
+
+That'll do Even if it's a polynomial, it's not too bad.
+
+Okay. No, this is important. Okay.
+
+So this is for predicting probability. A single probability.
+
+Okay. We want the single probability to be between between 0 and 1.
+
+What though if we want to have multiple.
+
+So we want to predict a bunch of probabilities. So for example imagine large language models right.
+
+All they do is to predict the next token given the stream of tokens you have to follow.
+
+So what does that mean? The next token is let's say there are 26 letters in English.
+
+I think multiply them by two because you have capitalised and one capitalised letter.
+
+So you have 52. And you add a bunch of punctuation marks, maybe ten.
+
+And you have 62 next characters. Okay.
+
+We can think of these as tokens. Then what it does is it has to predict even our business, our current string of text.
+
+What should be the next character and then what should be the next one after that?
+
+And then what should we do next one after that? That's how a large language model works. And to decide which should be the next character.
+
+It's not enough to just predict one probability. We don't just want to know how likely is it that an A is next capital A,
+
+want to know the entire probability of all the next letters, and we want all of them to sum to one.
+
+And that's why we use a softmax for it has a very similar idea.
+
+First we want these to be probabilities. Okay. So probabilities means these are all non-negative.
+
+So how do we get them to be non-negative. For example. We apply the exponential. This must be exponential.
+
+All of these are non-negative. Then we want them to sum to one so we could divide.
+
+By the total sum of the exponentials. And then if we sum this up over j we get exactly one.
+
+Okay. Now to specify typical approach we should make a class with the largest conditional probability.
+
+Right. That's exactly a Bayes classifier. For LMS.
+
+So it is very common to use the second approach which is to to randomly predict the next world or next character.
+
+By choosing a temperature. Okay. So what we do next is to explore what this temperature is doing.
+
+Essentially what we do is we take this score higher.
+
+Score means this is more likely to be the right answer or this has no network has identified with it.
+
+It's more likely to be of right class. Right. And so we divide this by some positive number t, which we call the temperature.
+
+And what I like you to do is to, um. To use this formula and to get an intuitive understanding of, of a temperature before we discuss it together.
+
+So we'll have group one is a big one in the middle.
+
+So you will study what happens with the probability of being in class three where the temperature is one.
+
+We group to the side here and there. You study the temperature ten.
+
+So what happens. What's the probability of predicting three when temperature is ten.
+
+And at the back you will study temperature 0.1. And then we compare the results.
+
+If you have any questions raise your hand. You should be able to do it with information of this letter.
+
+You didn't use that so much. Oh, yeah.
+
+You know what? I love it.
+
+I like. It.
+
+Because. Of course. Yeah.
+
+All right. Oh.
+
+Thank you. That's it. That's how it turns out that I didn't DC Metro two.
+
+Just three. How do you do that?
+
+I. Used to think it cost me the first time.
+
+Crazy guy. Let's see what we had to say.
+
+Go go go go! Go!
+
+Yes. I.
+
+Know that. That's. Fine.
+
+Okay. Yes it is.
+
+Yeah. This is just 2.1.
+
+Is it not too much to put on?
+
+The super screen? I guess. I got it.
+
+I guess it's got to be the golden ratio. Okay.
+
+So what do we have as a probability of selecting class three?
+
+Yeah I guess. I did.
+
+I didn't hear the last. I can look it up to it 705.
+
+Yeah I got that. So seven one. That's it. Okay.
+
+What about group two, the two sides. What do we have for the probability of landing class three when the temperature is ten?
+
+Yeah. Sorry. Okay.
+
+So 138. Right. Yeah I'm around a little bit and do three.
+
+What do we have when t is 0.1. Yes.
+
+0.999997.501. Okay.
+
+So what. What does this mean? You can see here the scores the raw scores right.
+
+One has one two has minus one and three has two. So three has the highest score but most likely class right.
+
+If we are going with a base classifier we just predict the most likely class.
+
+Which was Guthrie. And.
+
+You can see here when we have a temperature of one, only in 71% of the cases, we predict the most likely class.
+
+So there's a 29% chance I will bring something else. So this is what makes answers to random is there's a little bit of a temperature there.
+
+If you increase the temperature there will be more randomness. So although this is the most likely answer.
+
+And if we if we essentially forget about X and we just predict random each time we get one fired each, so now we get 0.38.
+
+That's just a little bit more than random.
+
+So essentially, although we have a quite a different score, we don't predict luxury much more often than it would be if we had no knowledge at all.
+
+So high temperature means a lot of noise, a lot of random stuff happening,
+
+and the contrast is what happens when you set very low temperature very quickly.
+
+Will you just essentially with probability one, select the most likely class with the highest score.
+
+In this case the values are clear.
+
+Very common. Um temperature values are actually one.
+
+And so for all these classes imagine God was running with temperature zero.
+
+So that means essentially you kind of always predict to predict um amongst the highest score.
+
+And then and I give like some kind of group assignment,
+
+there's a couple groups Just copy paste the problem set in and copy paste the output, but it will be exactly identical.
+
+It looks as if these two groups cheated.
+
+Now that's not desirable from a business perspective because your students will get caught cheating and then they don't use your product.
+
+So you have to make it a little bit random. So well, at least I looked a bit random, so it's not obvious that you cheated.
+
+Okay, not as obvious, although it's quite obvious. Anyway, blah blah blah.
+
+We saw this. Okay, now we know how temperatures work and why them sometimes give.
+
+Them a temperature like where you can use your responses.
+
+And also just like the company out there. Interesting. Yes.
+
+So for example. You can keep training a little better.
+
+So every now and then you can ask us, what do we have to keep doing?
+
+And then imagine the people who gave us 71% chance, say 101, and the people who, um, said the right answer, which was the most likely one, was good.
+
+There's information there. And so what will happen is that the parameters will be trained and updated to the next version,
+
+right from 5.2 to 5.5 or whatever the next one based on user accumulates.
+
+And so we study this in detail in the last lecture when we talk about reinforcement learning a little bit.
+
+And what a detail. If we have one lecture on it, um, we'll discuss it in detail really in uh advanced machine learning,
+
+where it turns out that reinforcement learning is the key set that allowed the set from free because kind of garbage for what you have today.
+
+Um, a GPT three to GPT 3.5 ChatGPT. It was a mixture of supervised learning and reinforcement learning.
+
+That essentially is the power behind a lot of recent successes. And so there is a specific kind of set you can keep in mind.
+
+It keeps exploring. It doesn't narrow it to fast.
+
+And that allows you to keep learning. And because essentially we use data, we take essentially some kind of gradient or stochastic gradient step.
+
+What's the answer that people like more. And so that's how we keep improving the network as we go.
+
+And so today as you are using LMS, you're also helping to train them, at least for the company for which you're using them.
+
+Okay. So another important aspect of the neural networks is which loss function do we choose?
+
+So a very common loss function is the one that you're used to from regression problems.
+
+The squared loss. Another one that's maybe not as.
+
+Obvious as this one which I want to motivate briefly. On the whiteboard.
+
+Called for cross entropy loss. And it works with an idea called one hot encoding.
+
+Okay. So one hot encoding essentially represents each outcome, not just as a class Y is either one, 2 or 3 or whatever, but as a vector.
+
+When I was you remember this e I e1, e2 e3 the classic basis vectors in r m.
+
+So for example r3 there would be this one. This 0010001.
+
+Right. So this one here we say this is kind of the same thing.
+
+Right. And then here to. Everyone see how we can go from these basis vectors to the single numbers.
+
+Right. We just look at which index is one. There's only one index where it's one.
+
+And then that's how you go between class label and one hot encoding okay.
+
+So for example. In elements the number of classes is the number of tokens I use.
+
+That's a typical numbers. There are something like 50,000.
+
+And so better be a vector with 40 49,999 zeros and one one.
+
+That would be the why. Okay.
+
+And now how do we get to this weird formula? We will log in with that.
+
+So I'm going to zoom in on a single observation. The summing over n is kind of standard which is sum over the training samples.
+
+But how do we get to this weird formula. I'm going to look at a single observation.
+
+And essentially what do I want to do. I want to maximise.
+
+I want to figure out. Right from lecture two what is argmax?
+
+I have a couple of classes I can choose from. Which class has the largest probability?
+
+Right. It was a base classifier we saw in two, I believe.
+
+So this was not A01 loss. So that's the base classifier for zero one loss.
+
+So for white cakes, instead of just like white being binary white can be a whole bunch of things.
+
+Yeah. Yeah. So I think in the class last time I wrote it like this where.
+
+So I don't have too many wires here, but you can say y tilde in squiggly y, right?
+
+I've been here. What's the probability that the random variable y is equal to y tilde given x.
+
+I think that's how I wrote it in class last time. The loss function is zero.
+
+Okay, I thought everybody can be easily on board. Any more questions, please ask.
+
+Is this a Bayes classifier? I guess or not? Well, I mean, is it a base class of 1501 loss?
+
+All right, zero one loss when you have a bunch of classes. No.
+
+Well, no, because the argument that maximises or is equal to the optimal weight zero one loss.
+
+You mean the loss function? Is that so? Why does not have two.
+
+Okay. That makes sense. So instead of just having like 0101 like million.
+
+But then as long as it's but is it a million or is it not a million. Is it ten.
+
+Is it not ten. That's how it kind of works. Yes. Okay.
+
+Because if you predict for right class, it's zero. If you predict the wrong class, it's one.
+
+Oh, okay. It doesn't matter how far you are away because the classes often don't have a meaning.
+
+You can't measure distances between class labels. Okay.
+
+So hopefully now everybody agrees this is a base classifier zero one loss.
+
+But in some way. And so this is the thing we're trying to estimate. So I'm going to call this y hat.
+
+Okay. Of um. Okay.
+
+So this is probability. We're trying to estimate the probability that our label is label k.
+
+Now. I'm going to do a little bit of a trick here.
+
+And right this. Right.
+
+Eye is the observation K is the label. Label. Okay I'm going to do a little bit of a trick.
+
+So which one do we want to maximise. We want to maximise the probability of a class.
+
+Well, in some way it makes sense to choose the class which we actually see in the data.
+
+I suppose the difference between y tilde or y hat is our estimate.
+
+Of this probability. So y tilde are the possible classes.
+
+So what is the probability that a cat contains a dot.
+
+The probability that an image contains a cat right. And then y y equal to zero means no cat and y equal to one means cat.
+
+Y hat. Exactly. Why does the estimated probability of each class so. That's the probability that there is a cat.
+
+And that's the probability that no cat in the image. The type of classes.
+
+Yes. The number of classes. So sorry.
+
+Not a good point. So you say you had like a photo. It does like further analysis, right?
+
+It does like a. It'd be like a big cake and like, is it a cat? Is it wrong?
+
+Is it a dog? Is it not a dog? It is like the biggest yes probability of like.
+
+Exactly. We see an example later. AlexNet has 1000 classes at the end.
+
+And there's all kinds of Israel ship. Is it a cruise ship? Is it a aircraft carrier?
+
+Is it a golden retriever? You know, there's all kinds of classes, 1000 classes in this example, as I said,
+
+in large language models, usually 50,000 tokens are a classical vocabulary.
+
+More are not uncommon. Okay. So 100,000, 200,000 or something like that.
+
+Okay. So I want to choose the class which maximises the probability that's what the base classifier tells me to do.
+
+But now how do I choose my model? and now I am choosing the model.
+
+And so the question is how do I what do I do with these estimated probabilities.
+
+And how do I change the estimated probabilities to make the data that I seem more likely?
+
+Okay, so the probability of seeing a particular data set looks like this.
+
+If you have independent of observations and then here you have a product over all classes.
+
+Okay. So here I've used a little Trig.
+
+Capital Sigma. Is it not not similar. Sorry. So whatever this is a multiplication.
+
+So this is a multiplication. It's capital Pie. You multiply.
+
+Its profit. Yeah. So you would have left them all together. Okay.
+
+So imagine you have come up with a certain type of a certain vector of probability for each class and each observation.
+
+So what is the probability that in picture one has a dog in picture two wears a cat and a picture of three wears an aircraft carrier.
+
+Right. The power of that number that you get all of the true data.
+
+This is the true data. Okay.
+
+Don't worry. So this is one hot encoding. What does one hot encoding do?
+
+It's either 0 or 1. Right.
+
+Imagine the two data is labelled as this is a submarine.
+
+Yeah. Then what happens to the probability of a cat.
+
+It's taken to the power zero, which means one.
+
+It just doesn't enter the objective. The true probability of.
+
+Imagine we have all these probabilities estimated. The likelihood of a model is.
+
+Essentially, if a first picture is labelled to have a submarine,
+
+gives the probability a submarine multiplied with a second picture is labelled as a retriever probability.
+
+But if you have a second image and we multiply all these probabilities together to give a probability of a whole data set,
+
+that's called the maximum likelihood approach, because we are trying to maximise the probability that we see the data that we actually do see.
+
+Okay. So the maximum likelihood idea is to maximise this objective.
+
+So we choose a y hat this way okay.
+
+Because this is the probability of seeing the real data notice in this product,
+
+all but a single one are taken to the power zero because of one hot encoding.
+
+The one that does matter gets a power of one, so it's just a clever way of selecting the right model.
+
+I could also write it like so. Just for product one to n.
+
+Um. So.
+
+Um, what I have why I okay.
+
+I take the label. Sorry. I don't know if it's helpful or not, but this is where if the label of the ith observation.
+
+Right. It's the same thing to do this as to do that. When I is only.
+
+I guess there is maybe two. Confusing. I thought this was maybe more. About that.
+
+Why? Why? Do you have a question? Yeah.
+
+So am I trying to choose? Yeah.
+
+Why can you do that? Yeah. Which is the estimate of the probability of the data set.
+
+Yes. Of that the training data.
+
+Yes. I would want to maximise the probability.
+
+Exactly, exactly. If we if we have new data. Yes.
+
+So if it's not if it's not the training data set. Yeah.
+
+Then we don't want that and we don't want. so we only have to drink it for now.
+
+Imagine we only have to drink it. We talk about the loss function. We are trying to think about what are we trying to minimise over the training data?
+
+Yeah, right. So later why hat. How do we choose them? By choosing the parameters of a neural network.
+
+And then we can choose these parameters to minimise this loss function. Okay.
+
+But this is the probability of the data given the model or given the neural network.
+
+Parameters. And our idea is to maximise the likelihood of seeing this particular data set.
+
+Okay. So imagine okay let's let's do a little example okay.
+
+Because I think this is confused people a little bit. So I'm going to give you a little example.
+
+We've got an example for sure. Imagine there's two classes.
+
+Okay? Cat and no cat. Okay. Equal to zero means no cat.
+
+Y is equal to zero. Okay. And y is equal to one.
+
+Means there is a cat in the image. Right.
+
+Now imagine we have a dataset with four pictures and labels attached to them.
+
+Okay we have picture one. And it says cat.
+
+Where. Picture two. And it says cat.
+
+Picture three as x cat. And Victor four says no cat for that.
+
+It was scared of internet. So. Now, what we will get from our model is just given the x values of the pixel values.
+
+What is Y10 hat and what is y hat one one.
+
+So what's the probability that this first pixel. So this image is a cat.
+
+So it is 111. And what is it. There is no cat. That's Y1 zero.
+
+Okay. We can do the same thing for the second 1Y20 hat Y21 hat.
+
+But yeah Y30 hat y and three one.
+
+And then finally y for hat zero and y hat four one.
+
+Right. Now what is the probability that we see exactly the data set as well.
+
+But imagine our estimates are true. Imagine our Y hats are correct. What's the probability of seeing this data set?
+
+So if we repeat that imagine these are the true probabilities right.
+
+What is the probability that if we if we have four pictures and they have these exact four pictures.
+
+What's the probability that the first one is labelled cat and the second one is labelled cat.
+
+And the third one's labelled cat and the third one is labelled no cat. We will have just one by one.
+
+Exactly. Just multiply. By what? Which ones? We have one y hat, 1RY hat, one one sorry, y hat two one.
+
+Exactly n y hat.
+
+Aha. Then you multiply that to minus one over n n okay, forget about it one moment.
+
+But basically you're right. And this year is just a way of writing the same thing.
+
+In a neat way. Okay, now products are annoying to work with.
+
+Why? Change the units.
+
+Save it again if rotation is annoying.
+
+Exactly. Here we can do stochastic gradient descent because the objective is not a sum.
+
+And we really want to do stochastic gradient descent because we will see.
+
+It's a bit of work for this. But I'm sorry, I should have taken a quote.
+
+So we do a break immediately afterwards. Okay. Um, so we want to do stochastic gradient descent.
+
+And so we want to have a son. So what do we do to get from here to a some product with some.
+
+We take a log. Exactly. If you do a log. You get the log likelihood.
+
+Which is? The sum over I is the sum over KS.
+
+And now you have a log. Rules. You get the wiik down and you have log of y I k hat.
+
+Now we want to maximise this okay.
+
+But since in this class we always minimise, we take minus of it and then we minimise it.
+
+All right. Now let's take a break until 25. You deserve it.
+
+Unless somebody paid with a clock. And then talk more about what happens.
+
+Is this going to be viable or is it going to be right?
+
+Yeah, exactly. Okay. Well I'll try.
+
+Also, if we do this for this.
+
+Right. This assumes that we know the actual wire. Right? Right. So we know that P1 is a cat.
+
+I think it's like this. Yeah.
+
+Okay. So that's why it's like it's a function.
+
+Well, it seems like it's just like. It's not like nobody knows.
+
+Like, I guess that's true. It's usually not. Everything depends on the index, I guess.
+
+But just what the index is changes. Yes, exactly. So why is this happening?
+
+So what is it? How do we get this number? And I'll tell you, I like when people ask the question.
+
+What function? I suppose we have a number, but how good is it? Okay. Don't worry, we'll tell you.
+
+I'll tell you how to get. There.
+
+You know what? It's basically a loss function.
+
+So you know the actual type. So it's like.
+
+It's like here. Yeah. Why? Why is it like.
+
+Why is it pretty easy? Like it could be here then.
+
+Hold this. Do we know? This.
+
+You don't know? Yeah, I think you know. Yeah. That's why.
+
+You didn't do anything. Yeah, right. That's right. Yeah.
+
+Yeah. The derivative is like the mathematician, right?
+
+00010. With your hands up and say either 1 or 0 doesn't matter.
+
+We're not going to be as formal as we were for a zero.
+
+I think it's because I just see him. It's like, what? I'm going to say after the midterm.
+
+Primaries. Oh, God.
+
+It has to be like, yeah, I know at least it was classification because that one, I had some luck in the midterms that I can link it to that.
+
+And I definitely I've seen the rest of the. Derivative work, which is excellent.
+
+I wonder if you'd like minus x minus one again in the most primitive because it wasn't that one like that.
+
+Minus one minus cancels. We get um. Like when you write it like this one over one minus the revision space.
+
+And here we have x minus x divided by 10DX.
+
+Yeah. This is what it was like.
+
+I don't like it. Yeah.
+
+Okay. Right. And this is what I just said.
+
+When you do that, you think of all other words.
+
+One way or the other. So you can.
+
+You can. You can follow what was the origin? Well, how did we get.
+
+Like, what's this coming from? Uh, he's, uh, he looked at the latest slides because yesterday.
+
+Okay. All right. Do you have another question? No.
+
+Okay. Okay.
+
+This is basically trying to find the white Tilda, which has the highest probability of happening.
+
+And then the equation of that is basically this multiplication equation is done on three.
+
+And then from there. So this is given um the estimated probabilities.
+
+How do I make my predictions. I've given them given the white right.
+
+And here I'm trying to figure out, given the white hats, how likely is a particular data set.
+
+Right. And I'm thinking if imagine you have two parameters okay.
+
+So you come up with a bunch of weights and biases. And you can have a bunch of weights and biases.
+
+And now you compute this probability of seeing the data set that you actually see. And you find a probability of let's say something like 10%.
+
+And you of ten to the -20. Essentially zero right?
+
+When you parameters that you've chosen not to be a very good approximation.
+
+Right. So we choose the one which makes the data more likely because we think the labels are probably correct.
+
+We want to match the labels right.
+
+And so this is maximised if you set the estimated probability to one for the class.
+
+That's actually a true data. But we don't get to choose exactly y hat.
+
+We get to choose parameters which control y hat. And that's what we talk about.
+
+One example is that whatever equation you get from solution for running or else regression.
+
+Exactly, exactly. All we get out from neural network. So earlier today we've done this like all these exercises here.
+
+Just waiting for that into the explanation. Yeah I think a lot.
+
+Yeah. Yeah. Okay.
+
+So there will be a couple more lecture later where because these are neural networks.
+
+So that would be your y hat. But it's Classification line.
+
+This is a regression line. Um, we talk about the, um.
+
+Actually, here we saw something like temperature. Right? Yeah.
+
+That's right. And if a prediction would be.
+
+What are the prediction for class two? But we could also write down predictions for the other classes.
+
+Um, yeah. And how we get these probabilities is the subject of rest of today and next week.
+
+And then focus on this. Very well.
+
+I mean, right now I'm in the valley on the project.
+
+It's probability of y I yeah. And I'm maximising.
+
+I'm not only maximising. We maximise the probability of seeing the data.
+
+Right. Perfect. So if we have two sets of parameters and one predicts, one says the data is very likely.
+
+It's kind of consistent with your parameters. Then you choose that one.
+
+On the other hand, if you why are the parameters exactly?
+
+Why have you had to do so? Once we have parameters in the neural network, we will be able to compute the white hat.
+
+So imagine the white hat as some kind of function. I can tell you what function is a white hat.
+
+In a case where there is one hidden layer, you only have H.
+
+One is probably one times x plus e one. So I'm trying to remember right now we feed this through the softmax.
+
+B0 softmax I can do what it is. It's right here.
+
+I think it's fine. So is this function.
+
+Okay. Then I will get a bunch of estimator probabilities out.
+
+And if one of the estimate models let's go over here I'm sorry, but it was Kat.
+
+Kat? Kat? It had no Kat. Right. If you could have one set of parameters, a new one set of right.
+
+And you predicted. No. Kat. Kat! No. Kat! Kat. You have one of the four hits today.
+
+It's not very good if you play Kat. Kat? No, Kat. No!
+
+Kat. It's three out of four, right? Yeah.
+
+Right. So you have a higher probability that the data looks the way you predict it to be.
+
+So we think that your parameters are probably more likely. And we and we want to maximise this.
+
+We kind of like the reverse loss function. So this is how we came up with a loss function.
+
+But you want to maximise this instead of minimising this maximal.
+
+That's why when I show you the output. Over here we have a minus in front.
+
+Because we always are. Okay. Yes. Yeah. Because you want to maximise these blend loss function minimise.
+
+Yeah I've done the numerous from here that you just convert that the negative sign that that becomes because you're trying to maximise this.
+
+The inverse would be to minimise the weight training such that the training data becomes like the most likely sort of outcome.
+
+Isn't that like kind of overfitting? Exactly. That's why we have to do regularisation first.
+
+For the loss function, we can do something where we can measure between our direction.
+
+So we want to some way we want to fit and we want to avoid overfitting.
+
+But we can avoid overfitting, not by choosing a loss function that says, okay, you should always be one step to the right.
+
+We actually want to do well, but by using regularisation.
+
+So we add a few penalties on the weight of spikes during the in this.
+
+So like in. And is that why they say like a lot of data for neural networks.
+
+So this is one of the reasons why you need a lot of data for neural networks. Because there's no parameters.
+
+There's no parameters. I don't have to.
+
+It's going to be okay. So we're a bit late because there were a lot of questions.
+
+Let me just show you one example of a cross entropy loss, which you see in econometrics.
+
+I think next week maybe digital. Maybe this week already. So if there are only two classes then you just prefer your last one here.
+
+Yeah. So some simplifies in this nice way.
+
+Now. The training now is a training error.
+
+Neural networks are very expressive. So we'll be able easily to fit the training data by overfitting training data.
+
+Now we have to find ways. To avoid overfitting the training data.
+
+And one way is to add an LP penalty for regularisation.
+
+Specifically for the weights, not for the biases. Okay.
+
+So essentially we add a which type of penalty the weights. Or we add a.
+
+Lasso type penalty for the weights. More commonly we reach because we want to do differentiation okay.
+
+But there are other regularisation methods, most of which unfortunately have to defer to class machine learning.
+
+Okay. Okay.
+
+This is the reason why we developed one lecture on understanding the L2 penalties okay.
+
+Now let's try to connect neural networks to what you already know. Imagine a simple case where you have actually no hidden layer.
+
+It's still a neural network right. So you just have your output layer if you have your goal or your output function output output Just your identity.
+
+You get out that your prediction is a linear function of the axis.
+
+That's exactly overlaps. If you train this with squared loss, you get OLS.
+
+Now if you do sigmoid output and cross-entropy loss function we just used, you get the logit.
+
+And then we do softmax output. And then we will get a multinomial.
+
+So you spend one econometrics lecture discussing this and then another one discussing the multinomial logit.
+
+So these are all special cases of neural network where there is no hidden layer.
+
+Now imagine there are l hidden layers. Then y hat is in some way.
+
+Imagine G is again identity. Then y hat is regressed on each other.
+
+That's what it's doing. If we have any identity or anything, we just regress.
+
+Y hat on HR. And so I'd like to contrast this with lecture five.
+
+What do we do. Lecture five. We handcrafted the features on which we regress our function.
+
+We use polynomial regression because of a wise choice theorem telling us that we can approximate
+
+any function as long as it's continuous on a compact set uniformly well with polynomials.
+
+What is doing is give it a function and it works by hand or by hand.
+
+So let us speak as to what these problems should be. Should be 1XF of x squared and z of X23, and so on x cubed.
+
+And so the h l takes the role of these regressors.
+
+And the w output takes the role of the beta. Is that clear.
+
+So in other words, other words. So neural networks figures out itself what the final regressors should be.
+
+Okay. So that's why deep learning is sometimes called representation.
+
+Learning where we learn to represent the axis in a way that we can often interpret in the last layer.
+
+So for example you read any type of paper or neural networks.
+
+And then let's say we are trying to predict is it. Here's an image of men and women or men or women and classify whether it's a man or woman.
+
+Right. And then you check in the data. Which kind of image.
+
+Right. Here are ten images which have a very large value for each one.
+
+So the first element of the last layer, we look at these images.
+
+And what is the only thing that is similar. Everybody has a moustache for example.
+
+And then you can tell, okay, the developer figured out a way of representing whether there's a moustache in the image.
+
+And it figured out, oh, the moustache is quite informative on whether or not in my dataset this picture is of the manner of.
+
+Okay. But in contrast, it's quite hard for us to tell the network look for moustache,
+
+because we would have to describe a moustache in a pixel value language, but we don't speak pixel value language.
+
+Yeah. So this like unsupervised learning, the image is like it just looks at patterns in it.
+
+Exactly. Exactly, exactly. So unsupervised learning has no Y's.
+
+So we'll talk about that in week nine probably in this case.
+
+Okay. Now the number of parameters in the neural network you can change them either by the number of layers that you use,
+
+or by the number of neurones you use per layer. In each way.
+
+As we know from well, more or less from the universal approximation theorem,
+
+the more parameters, the more expressive, the higher the capacity of neural network.
+
+But there's always a risk. And that risk is higher variance.
+
+As we know from the bias trade-off, we are more likely to overfit the more parameters we have.
+
+Okay. What about the activation functions? I'm only presenting you once from the 90s and early 2000.
+
+I'm not talking about the ones from much earlier in the 50s and 60s where people use non differentiable things which were horrible.
+
+So here is sort of A very common common activation function is the logistic function of a sigmoid like this,
+
+and it has exactly the shape that I drew on the whiteboard earlier.
+
+It is S-shaped. And it does tell us that if we look at these scores, a score above zero in a binary classification will tell us,
+
+okay, this is the more likely class A score below zero.
+
+It's a not so likely class because if we have a score of four here, we basically have a probability that this is the class of almost one.
+
+So you can plug in four here you get one. Um, now there's one problem which we call saturation or vanishing gradient okay.
+
+So saturation is let's say a market is saturated when there's enough products on it already.
+
+Okay. So you don't want to be the 100th pizza store on a street or pizza stores because the market is already saturated,
+
+unless there's a lot of complain about queues, thanks to all these other stores.
+
+Okay? Or if you've already eaten five bags of pizza or five bags of chips, right?
+
+When you're saturated, you're like, okay, even though I like chips, I cannot eat another bag of chips or another chip because I'm saturated.
+
+I don't want anymore. So that's the word saturation and vanishing gradient, right?
+
+So think about how the gradients look like. How does the gradient look like here of the derivative.
+
+What's the derivative of this function. At this point loss is zero.
+
+And here it rises rises rises at this maximum whereas exactly one.
+
+Then here decreases again. Okay.
+
+Is it exactly one? That's a quarter.
+
+Sorry. The maximum is a quarter. Uh, okay.
+
+Whatever. But you can see how it rises and falls, right?
+
+And the thing is, imagine you're somewhere over here.
+
+You've chosen weights, and your score is somewhere over here.
+
+It'll be essentially zero. Now, what we are doing is we will update our parameters based on the impact, the first order impact while the derivative.
+
+How does changing the parameter change the loss? But if we're over here and changing the parameter will, you know,
+
+marginally will not really change our prediction, meaning that the derivative will look as if it is zero.
+
+Right. So that will happen if we're far out here or if you follow the.
+
+And this is what we call the vanishing gradient problem, that sometimes when we train our neural network.
+
+So when we update we are in regions where for certain parameters the derivative of a loss function is zero,
+
+but not because we found the optimal point just because we are in this flat area here.
+
+But we actually want to go, let's say we are pretty far here and we have a bad prediction.
+
+We predict cat, but it's a dog and here we want to move to the left.
+
+But if we evaluate what happens if we move to the left, the result is nothing, right?
+
+So that's not that's why the sigmoid although was popular and its friend, the ten H.
+
+Uh, really not used so much anymore.
+
+So they were used a lot in the 20s and early 90s, but we often don't use the sigmoid or the ten h as a, Um as an activation function,
+
+although they are perfectly fine in terms of the universal optimisation theorem, but neither of them are polynomials.
+
+Instead. Something we've, um.
+
+I think we'll see very often. You'll see very often is the ReLU, the rectified linear unit, which is just the maximum of the number and zero okay.
+
+So for negative numbers, the maximum for example minus four and zero is just zero.
+
+So for negative numbers it has the derivative of zero. But for any positive number it has a positive derivative of one.
+
+Okay. So at least for one half you get no saturation.
+
+There are all kinds of variations of this so called leaky ReLU where you change
+
+the slope a little bit because quantity value or you you'll be done with this.
+
+Um, so as you can see, the gradient here, but it's not commonly super commonly used.
+
+There are various types of extensions that are used. Uh, slightly different versions that are used today in Transformers.
+
+And some of the things you use typically have a Gaussian linear unit and sigmoid linear unit.
+
+You can find them in the appendix. Slides are also non explainable. What I want you to know is what's a sigmoid and what's a ReLU.
+
+Okay that's all. That's it. And so the identity.
+
+All right. Here's figure one of the AlexNet paper.
+
+Okay. So I think I've done this 2 or 3 weeks ago is one of the breakthrough papers on deep learning.
+
+And it was really okay. And they have managed to train a network with the whole four layers or convolutional layers.
+
+And a couple other layers would see the architecture in a second, which was an unbelievably large network at the time and people believed in general,
+
+it's not possible to train a new level of depth because of vanishing gradient problem.
+
+And so what we have done here, and you can read this yourself.
+
+So far, ten is a data set, which is an image classification challenge dataset where there's a thousand classes to predict.
+
+And here on the x axis we have epochs. What's the epoch. How long it takes for it to go through the thing like 100 seconds.
+
+Exactly, exactly. So that's a great extent. Right after you've cycled through the entire dataset, you've managed what epoch.
+
+And so very often we measure convergence of neural networks and machine learning estimator in epochs.
+
+And what we see here on the y axis is the training error rate Okay.
+
+So I like this because it shows you that even after a couple of lectures, you can read really good breakthrough paper and pretty much understand it.
+
+Okay. So here, for example, they set the learning rate for each network was chosen independently to make learning as fast as possible.
+
+So meaning they wanted not to be subject to a critique.
+
+Oh, but we have a learning rate. We chose for sigmoid activation function worse than for the ReLU.
+
+Could it be that the results that you show that the ReLU is working better than the sigmoid?
+
+Just be because you've chosen particular alphas, learning rates, step sizes which are better for the ReLU.
+
+And the answer here is no.
+
+We actually tried all kinds of alpha sequences that people have suggested to us for both things, and always select the best one.
+
+And we found that the ReLU converges way faster okay.
+
+Essentially because it avoids saturating neurones, which means neurones where the derivative of the parameter is essentially zero.
+
+Just because of a sigmoid shape.
+
+Okay. Yes. Uh, I don't know.
+
+I could I could probably keep going until 0.1 and then you would have a longer arsenal of epochs.
+
+So this was a artistic choice, I would say.
+
+So it could be that today, if you are the editor or somebody, you might say, actually do it again until 0.05 before I believe you.
+
+So that's a fair criticism. This is just a choice I made. And you can be sure that if there were any reviewers, I would ask.
+
+Because you have to be careful when people are trying to sell you something. Does it really work?
+
+And so that's a classic thing where, you know, everybody would ask, do you have a report?
+
+This maybe because this was easier to read. I mean, people are kind of able to tell the difference here between 5 and 25.
+
+This kind of factor seven actually.
+
+Okay. So here is how we know that actually looks like that's AlexNet.
+
+You can focus on let's say the bit in the bottom. Okay.
+
+So here first on the left. So we always go from left to right.
+
+You see the input image. These are images with 224 pixels in both directions.
+
+Okay. So much bigger than for mNIST. These are quite large pictures.
+
+So 224 squared pixel values.
+
+And why are there three pixel values For each width and height.
+
+Huh? Yes.
+
+Can you explain that? Yes.
+
+So can you explain what an artefact is? Exactly.
+
+So we see in colour, right? Computers don't see in colour.
+
+Computers know numbers. Now, how do we present colours as numbers?
+
+There's various ways you can use the electromagnetic spectrum.
+
+A very common way of doing it is to, um, uh, use red, green and blue and then mix them in some way.
+
+And by mixing them, you can get all kinds of colours. There was something I was horrible at when I was, uh, painting classes, but.
+
+Okay. It is possible, I'm informed. Um, and so that's why they need three colours for each pixel.
+
+So three numbers per pixel, because you have to get the red, green and blue colour.
+
+Okay. And here you get a glimpse of what we cover in a glance. Machine learning, which is how does a convolutional neural network work?
+
+It kind of looks at small sub images. So 224 times 224 is too large.
+
+So instead what convolutional networks are doing is they look at small sub images of 11 by 11 and kind of slide it through of the image.
+
+Okay. Well we'll learn more about this in machine learning if it's elected. Then they have another layer max pooling.
+
+Don't worry about this too much with small machine learning blah blah blah. But do a couple of things until at the end they get here to these layers.
+
+Dense, dense and dense. So what is this?
+
+This is a fully connected layer. Okay. So another way of saying fully connected is dense.
+
+It's called dense because there's so many errors from one to the next. It looks kind of dense okay.
+
+Fully connected dense. And you see here there's 2048 neurones here, 2400.
+
+And there's a thousand neurones in the output layer because there's a thousand classes in the data set.
+
+Okay. So even though we don't know exactly what these convolutional layers are, where there's a max pooling and so on and the convolutional bit.
+
+But we know that these are really just kind of Legos put on top of each other. The next one builds on the output of a previous one.
+
+And we understand now very well how the fully connected ones work.
+
+Right. Hopefully. Any questions on this?
+
+Yes. So what this thing is doing is it takes like a picture, right.
+
+So all the pixels and the colours in it and then like by the end it just compresses it all down into what they that your white hat at the end,
+
+that is y hat. Y hat is a vector with 1000 dimensions and it has a probability, but it's a cat probability.
+
+But it's a dog of a particular type probability that it's a submarine probability.
+
+It's a probability that it's a 1920s racing car or whatever.
+
+It has all kinds of crazy, um, things.
+
+But if you if you can look it up, it's CFR ten or something like that.
+
+Yeah. See for ten. Okay, so this is AlexNet and here is the transformer architecture from the paper which produced the famous paper.
+
+It called Attention all You Need arguably. One of the papers which started sort of the whole language model, um, performance.
+
+Leap of which we're all benefiting today. Okay.
+
+Here, the model is so complicated because we have now, in the meantime, advanced things that we discuss next week or in class machine learning.
+
+So we put up more layers here. So essentially first of all, people are doing is to represent the words as matrices or as vectors.
+
+They're called embeddings. I'm afraid we have to talk about this next year.
+
+But essentially just a bunch of X's are coming in the add a positional encoding.
+
+That's just because actually it matters in which order that the letters or words appear.
+
+So you say which letter appears or which word appears in which which position.
+
+But essentially you have some kind of x value that represents as a numerical vector a particular string.
+
+So it could be a sentence, could be a sequence of, of sentences. And then you feed it through what is called an attention head.
+
+These are. Um, architectures which are not hard but not hard at all.
+
+Essentially there's just a bit of modification and a another softmax in a particular way.
+
+So it's essentially a feedforward layer whereas some kind of simplification.
+
+Then there's another building block here which is about adding in the norm.
+
+So these are also things we discussed in advanced machine learning. But here a little block.
+
+That's the one. Well feed forward fully connected. That's our block.
+
+And then again we add something that's a regularisation technique. And we bring that together with the output.
+
+So this was a network that was translated from English German and English I don't remember exactly which one.
+
+So you have to represent the English text. You've written the German text.
+
+You had to do the same thing to both and then need to connect them.
+
+But in the end, again, there were a bunch of feedforward layers linear layer, softmax layer, and probabilities.
+
+So what I want you to take away from this is Again, it's all just a bunch of Legos put on top of each other.
+
+And we understand the fundamental Lego blocks, all the other ones, this convolutional block as well as the attention word.
+
+It's not hard to study. So you can study this in an hour or so. Just.
+
+But. It's possible.
+
+It's quite it's quite it's quite easy. So let's repeat another question.
+
+Yes. You have to do this. So I think I probably take two hours, but I think to study it by yourself I usually it takes it faster to read a book.
+
+You know what you read. But do you understand it?
+
+Do you want to hear it? So let's have a bet. Okay, so for example, that's a very good explanation.
+
+And we go here. Okay. So class is over anywhere okay.
+
+You thought you could. That's what I mean. I can. Oh, I can live with this one.
+
+Oh. Let's see how long it takes.
+
+You've never watched TV. Oh. Oh, you got 1 in 3 minutes.
+
+40 minutes. 40 minutes. I think there's a sequence of, uh, videos on the transformer, for example.
+
+Uh, see? So here is first chapter. Second chapter. Okay, so we're scraping by on 52 minutes.
+
+Um, anyway, so you can do it. Uh, we'll do a prediction with next week.
+
+And that's it for today. Oh.
+
+You know. Just.
+
+There you have it. You know that.
+
+That's right. When we were talking. So we were trying to. Kind of maximise the data that the training data.
+
+Yeah. I think I'll probably get it for you. Yeah.
+
+All right. I mean, what about that? What about. That's a different thing.
+
+Right. So absolutely this will lead to overfitting, which is really nice.
+
+That's why we do a little regularisation in fact. So we have two penalty on the way.
+
+We do dropout. We do all kinds of things to drag it out at the loss function by the first measure how close we get.
+
+And then we do other techniques to avoid that. I think you should reconsider.
+
+Everything. Have you thought about advanced accounting that existed My soul.
+
+Forgive me. I feel like saying something like, yeah, I did advance machine learning.
+
+I just saw it just sounds good.
+
+And also, I think it was useful to know, since we work with AI, so much understanding essentially what's happening behind the scenes.
+
+So it's inevitably you have some beneficial and just some of it.
+
+us. Yeah, I think so.
+
+It's also conditional. So basically why are you going to defer to one.
+
+It's a probability that I take advantage of.
+
+It's conditional on x given my grade in machine learning beta.
+
+So if my grade if I pass the beta it's the way it was for function.
+
+It's not. It's under 40, at least. Um, yeah, that's not really any more aspect is.
+
+Going to be announced. Uh, sorry for the idea about how the weight is computed.
+
+Yeah, it could just be. Yeah, exactly.
+
+So even if you actually they actually have more. Yeah.
+
+But then obviously I'm not aspiring to be inspiring. And seems to work between 0 and 1.
+
+Uh, there's an interesting assumption that all the probabilities are.
+
+Oh, no. Oh, because you're not. That's not individual probability.
+
+That's the joint probability of each class. So if I have to sum to one. I imagine you know that I have a cat or no cat in the image.
+
+Yeah, right. All we're saying is the probability sum to one.
+
+So, um, y has always between y is either 0 or 1.
+
+And y is also. It's between 0 and 1. Right. And here if we apply this. Sigmoid function it will be between 0 and 1.
+
+Yeah. And if we apply the softmax then each probability will be considered one.
+
+And the sum of the movie one and zero.
+
+Okay. So sorry.
+
+Sorry. Do you have a lactose? Did you say what you want when you get it?
+
+Oh, is that okay? So there's another bar in terms of the grade, I think.
+
+Is that. Is that what you mean? Yeah.
+
+But like, in terms of past lives or something like that, if it's just you got to, uh, I mean, they may say, oh, where is the quite heavy load?
+
+I don't know if you can say, but I'm a good student and I can take more classes. Possibly.
+
+Worst case, I would talk to the head of 30 years, or I will call you or somebody like that, or Pedro.
+
+Worst case, I mean, nobody is. I want everyone.
+
+To be here as well. I feel. Like this.
+
+Is. A small school.
+
+So. That's what I'm saying.
+
+No, the thing is, he's okay. I'm not going to.
+
+I feel like I work my day, and then they're doing this, and I can't do.
+
+Anything about. It.
+
+So. That's not the case.
+
+It's coming from that little girl. And I love it.
+
+I love. It. Yeah, I love it.
+
+Where is my daughter? From?
+
+I'm so happy for you. Yeah. We're going to be different.
+
+And so I feel good. Yeah.
+
+Oh, yeah. So it's only, um.
+
+Is it in the application of this?
+
+This is a. Blessing on this side.
+
+What is this? These are all the same.
+
+This is harder for you. I'm still not sure.
+
+We're earning. This is the best one in the video.
+
+Yeah. You. Ever since I was, like, buying like crazy. Right now you have us in the car.
+
+Three of us. That's. That's because of his.
+
+It's like a little rain. We're fine. Oh, okay.
+
+Oh, and then if it goes back up again. Yeah, yeah yeah, yeah.
+
+I mean, there's a little bit of violence before. Yeah. If I buy it for the second time.
+
+Okay. I love you said there's a fourth one.
+
+There's a there's a greeting for this. You guys read it.
+
+He is so bad. People said that, so I don't really believe it, but.
+
+But they say they're bringing him back. Yeah. So after he reported that, he said, oh, I should probably have called up for almost like regular visits.
+
+He had like 50 criminal convictions, which is crazy because I think they only made it more like the press.
+
+Like the media. Oh, yeah. Just so people can say that or like you said.
+
+When it dies down, then yeah, no one's going to tell you because there's a movie.
+
+They're just they're just waiting to like, yeah. That's big. Exactly.
+
+And then everyone would be like, whoa, I just got it there. That's crazy.
+
+It's fun not to, like, doing, like, sort of retail therapy.
+

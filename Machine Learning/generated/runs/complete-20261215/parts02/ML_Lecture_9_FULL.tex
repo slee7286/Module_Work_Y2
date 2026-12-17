@@ -1,0 +1,346 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{upquote}
+\usepackage{fvextra}
+\usepackage{xurl,needspace}
+\usepackage[british]{babel}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Machine Learning}
+\fancyhead[R]{\small Study notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sourcecite}[2]{{\par\noindent\footnotesize\textcolor{gray}{[\expandafter\nolinkurl\expandafter{#1}, #2]}\par}}
+\newcommand{\sourceinfo}[1]{{\par\noindent\footnotesize\textcolor{gray}{#1}\par}}
+\newcommand{\reviewflag}[1]{\textcolor{red!70!black}{\textbf{[REVIEW: #1]}}}
+\begin{document}
+\pagenumbering{Roman}
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\LARGE\bfseries Machine Learning: Unsupervised learning\par}
+  \vspace{0.6cm}
+  {\large Machine Learning\par}
+  \vspace{0.3cm}
+  {\large 2026--27\par}
+  \vfill
+  {\small FULL VERSION: source citations and review information included\par}
+\end{titlepage}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\section{Lecture 9: Unsupervised learning (30 November 2026)}
+
+\label{lecture:9}
+
+\subsection{What can be learnt without a label?}
+\begin{itemize}
+\item \textbf{The target changes.} With labelled pairs $(x_i,y_i)$ the conditional mean minimises squared risk; the most likely class minimises 0--1 risk. With $x_i\in\mathbb R^{d_x}$ alone we study the distribution of $X$. There is no observed class against which to score a proposed segmentation. A held-out reconstruction error is possible, but it does not certify that a segment is economically useful.
+\item \textbf{Three different questions.} Group customers by purchasing patterns (clustering), summarise a yield curve by a few factors (dimension reduction), or flag unusual transactions (anomaly detection). These are unsupervised tasks when no target labels are used. Learning fraud from confirmed cases would instead be supervised. For continuous observations, use density or neighbourhood probabilities, not the probability of one exact point.
+\item \textbf{Create a prediction task.} Write $x_{j+1:d}$ for the coordinates after $j$, $d=d_x$. Repeated conditioning gives, wherever the conditionals are defined,
+\[
+ p(x)=p(x_d)\prod_{j=1}^{d-1}p(x_j\mid x_{j+1:d}).
+\]
+For three coordinates the factors are $p(x_1\mid x_2,x_3)$, $p(x_2\mid x_3)$ and $p(x_3)$. No independence is assumed. Reverse the ordering for next-word prediction: a prefix supplies features and the next word supplies its own label. This is \emph{self-supervision}. Explicitly constructing the pairs is not explicitly programming the rule for choosing the next word.
+\end{itemize}
+\sourceinfo{Lecture 9, pp. 6--14; 30 November captions, both streams.}
+\paragraph{Practice: transactions and words.} A bank observes $X_1=1\{\text{online}\}$ and $X_2=1\{\text{abroad}\}$ but no labels. The joint shares are
+\begin{center}\begin{tabular}{lrr}\toprule & $X_2=0$ & $X_2=1$\\\midrule $X_1=0$&0.50&0.04\\ $X_1=1$&0.45&0.01\\\bottomrule\end{tabular}\end{center}
+Find $P(X_2=1)$ and $P(X_1=1\mid X_2=1)$ and verify the product rule. Which combination is most anomalous and what fraction would you flag? Turn ``the cat sat on the mat'' into prefix/next-word pairs. How many observations result?
+
+\paragraph{Supplied solution.} The abroad column sums to $0.05$. The online share within that column is $0.01/0.05=0.2$, and $0.2(0.05)=0.01$. Flagging the rarest cell, online abroad, flags 1\%; it does not establish fraud. There are five pairs:
+\begin{center}\begin{tabular}{ll}\toprule Prefix&Target\\\midrule the&cat\\ the cat&sat\\ the cat sat&on\\ the cat sat on&the\\ the cat sat on the&mat\\\bottomrule\end{tabular}\end{center}
+
+\subsection{Clustering: specify what counts as close}
+\begin{figure}[H]\centering\includegraphics[width=.46\linewidth]{figures/e5d8e615d66222feb7ce043c661bda52ecc4dfd93a7978a228b1946171e8a519.pdf}\hfill\includegraphics[width=.46\linewidth]{figures/f2be12917c6f73750adaa32da6fc1914d6836be2c727f01dd830c5203354b206.pdf}\caption{Observations before and after grouping. The colours on the right represent fitted assignments, not supplied labels. Lecture 9.}\end{figure}
+\begin{itemize}
+\item \textbf{Criterion.} Partition the observation indices into $k$ non-empty disjoint sets $S_j$ covering $1,\ldots,n$. Write $m_j=|S_j|^{-1}\sum_{i\in S_j}x_i$. The $k$-means problem is
+\[
+ \min_{(S_1,\ldots,S_k)} W,\qquad W=\sum_{j=1}^k\sum_{i\in S_j}\|x_i-m_j\|_2^2
+ =\sum_{j=1}^k |S_j|\operatorname{Var}(S_j).
+\]
+Here the cluster variance is the mean squared Euclidean distance to its centroid, summing across coordinates. A large cluster counts more than a small one at the same dispersion. This is not $k$-nearest neighbours: $k$ counts clusters, not neighbours voting on a label.
+\item \textbf{Why the mean?} For any non-empty $S$ and its mean $m$, expanding around $m$ gives
+\[
+ \sum_{i\in S}\|x_i-c\|^2=\sum_{i\in S}\|x_i-m\|^2+|S|\|m-c\|^2.
+\]
+The cross term vanishes because $\sum_{i\in S}(x_i-m)=0$. Moving the centre away from the mean adds a non-negative cost and cannot help.
+\end{itemize}
+\paragraph{Practice: evaluate two partitions.} For $1,2,4,5,10$ and $k=2$, find the centroids and within-cluster sum of squares (WCSS) for (i) $\{1,2\},\{4,5,10\}$ and (ii) $\{1,2,4,5\},\{10\}$. Which is preferable and why? How many two-set partitions are possible for five observations and for 100?
+
+\paragraph{Supplied solution.} In (i) the centres are $1.5$ and $19/3$, giving $1/2+(49+16+121)/9=127/6$. In (ii) they are 3 and 10, giving $4+1+1+4=10$. Isolating 10 is cheaper than dragging the second centre away from 4 and 5: squared distances emphasise outliers. From $2^n$ assignments remove two with an empty group and divide by two for interchangeable names. This gives 15 or $2^{99}-1$ (about $6.34\times10^{29}$), respectively.
+\sourceinfo{Lecture 9, pp. 18--23 and 29.}
+
+\subsection{Lloyd's algorithm: two easy steps, one hard problem}
+\begin{enumerate}
+\item Start with $k$ initial centres, often randomly chosen observations. For fixed centres assign $L_i^{(t)}\in\arg\min_{1\le j\le k}\|x_i-m_j^{(t)}\|^2$.
+\item For fixed assignments set $S_j^{(t)}=\{i:L_i^{(t)}=j\}$ and $m_j^{(t+1)}=\sum_{i\in S_j^{(t)}}x_i/|S_j^{(t)}|$. Repeat until assignments are unchanged.
+\end{enumerate}
+Each block minimises WCSS holding the other fixed. With no empty groups and ties kept at the previous assignment, a changed assignment strictly improves the objective. Only finitely many partitions exist, so the process stops. Non-increase alone would not rule out cycling through ties. Empty clusters need an explicit rule: their mean is undefined. The joint problem is non-convex; use several starts and compare final WCSS at the \emph{same} $k$.
+
+\paragraph{Practice: trace the iterations.} Cluster $0,2,3,9,10,12$ from centres 0 and 2. List each partition, updated centres, stopping point and final WCSS. Then try $(0,0),(0,1),(4,0),(4,1)$ starting at $(2,0),(2,1)$. Find a better partition and compare costs.
+
+\paragraph{Supplied solution.} The first boundary is 1, giving $\{0\}$ and $\{2,3,9,10,12\}$, with centres $0,36/5$. The next boundary is $3.6$, giving $\{0,2,3\}$ and $\{9,10,12\}$, with centres $5/3,31/3$. The boundary is now 6, so assignments do not change at $t=2$. The cost is $(25+1+16+16+1+25)/9=28/3$. In two dimensions the rows reproduce the initial centres immediately: $W=4(2^2)=16$. The columns have centres $(0,0.5),(4,0.5)$ and cost $4(0.5^2)=1$. A fixed point need not be globally best.
+
+\paragraph{Practice: changing the metric.} Prove that the mean minimises squared distances. For the five observations above, give the best WCSS for $k=1,5$. What happens if you choose $k$ from 1 to 10 by lowest training WCSS on a sufficiently large sample? For (income in pounds, age in years) $A=(30000,25)$, $B=(30500,70)$ and $C=(32000,27)$, which is closest to $A$? Is that the most useful comparison?
+
+\paragraph{Supplied solution.} The derivative in $c$ is $2\sum_{i\in S}(c-x_i)$, zero at $m$; the Hessian is $2|S|I$. With one centre $4.4$, $W=49.2$; five singletons cost zero. Splitting a group cannot raise the optimal WCSS, so 10 wins or ties. Use an elbow in the cost curve or the number of useful campaigns, not the minimum alone. Raw distances are approximately 502 to $B$ and 2,000 to $C$. Divide each difference by its feature standard deviation (say 20,000 and 15): the distances become about 3 and 0.17. Now $C$ is closer. Standardising is a choice about relative importance; remove or separately handle constant features.
+\sourceinfo{Lecture 9, pp. 26--39.}
+\paragraph{Independent NumPy trace.} For an $n\times d$ matrix and $k\times d$ centres, broadcasting gives $n\times k\times d$ coordinate differences. Summing along the last axis leaves one distance per observation and centre. This single update assumes no empty group.
+\begin{Verbatim}[fontsize=\small,breaklines=true]
+d2 = ((X[:, None, :] - centres[None, :, :])**2).sum(axis=2)
+labels = d2.argmin(axis=1)
+centres = np.stack([X[labels == j].mean(axis=0) for j in range(k)])
+wcss = ((X - centres[labels])**2).sum()
+\end{Verbatim}
+Here ties go to the first minimum. Compute the last line with the updated means, not the old distances.
+
+\subsection{Projection, cosine similarity and scores}
+\begin{figure}[H]\centering\includegraphics[width=.45\linewidth]{figures/3ca789c2add93955400546c8376ca1073fb7459a75450ca76f90c12e82f7357d.pdf}\caption{Projecting $(3,1)$ onto the diagonal. Lecture 9.}\end{figure}
+\begin{itemize}
+\item \textbf{Direction versus point.} For a unit vector $v$, $x_i^\top v=\|x_i\|\cos\theta$ is a signed scalar score. Its projection is $(x_i^\top v)v$, the closest point on the line because the remainder is orthogonal to $v$. With $v=(1,1)^\top/\sqrt2$ the score is $4/\sqrt2$ but the reconstructed point is $(2,2)^\top$.
+\item \textbf{Angle versus length.} For nonzero $a,b$, $a^\top b/(\|a\|\|b\|)$ lies in $[-1,1]$: opposite, orthogonal and aligned vectors give $-1,0,1$. Positive rescaling leaves the angle unchanged. Applied to two nonconstant variables after subtracting their respective means, this is Pearson correlation. In embedding search the direction may matter more than the length of the text.
+\end{itemize}
+\paragraph{Practice.} Word counts for (inflation, rates, football) are $A=(4,2,0)$, $B=(12,6,0)$ and $C=(0,1,5)$. Find the cosine similarities of $A$ with $B$ and $C$.
+\paragraph{Supplied solution.} $B=3A$, so $60/\sqrt{20\cdot180}=1$. The other score is $2/\sqrt{20\cdot26}\simeq0.09$: only the middle coordinate contributes.
+
+\subsection{Principal components: retain variation in fewer numbers}
+\begin{figure}[H]\centering\includegraphics[width=.53\linewidth]{figures/cd31d1389c9aed77f055babf02602b533680bb838d22fda0da9e4c1592433ed1.pdf}\caption{Directions through the sample mean. Arrow lengths illustrate spread, not the norms of the unit directions. Lecture 9.}\end{figure}
+\begin{itemize}
+\item \textbf{Motivation.} Yields across maturities often move together. Level, slope and curvature may explain much of the movement. Correlated macro indicators or neighbouring pixels can likewise contain redundancy. The aim may be visualisation, compression or fewer predictors. A high-variance direction need not predict a particular label.
+\item \textbf{Definition.} Centre each column. Write $X\in\mathbb R^{n\times d_x}$ with rows $x_i^\top$ now centred. All scores along $v$ are $Xv$ with mean zero, so their variance with divisor $n$ is $\|Xv\|^2/n$. For $j=1,\ldots,d_z$ choose
+\[
+ v_j\in\arg\max_{v\in\mathbb R^{d_x}}\{\|Xv\|^2:\|v\|=1,\ v^\top v_h=0\ \text{for all }h<j\}.
+\]
+The norm constraint rules out arbitrary amplification. Orthogonality prevents choosing the same direction twice. The compressed row has $d_z$ scores $x_i^\top v_j$. Signs are arbitrary; tied singular values can also make the axes within a subspace non-unique.
+\end{itemize}
+\paragraph{Practice: PCA by hand.} Check centring and sketch $(3,1),(1,3),(-3,-1),(-1,-3)$. For $v_a=(1,0)$, $v_b=(1,1)/\sqrt2$, $v_c=(1,-1)/\sqrt2$, compute each score vector and its squared length. Given that the first component is on this list, identify it. Is the second also listed? Find the share of total squared length captured by the first.
+\begin{figure}[H]\centering\includegraphics[width=.37\linewidth]{figures/67fa75ed4e7e5c01c44b714ea3916ae5652a013a0074d8c58165a67d2dc8d657.pdf}\caption{Supplied sketch: orange segments lead to the diagonal projections. Lecture 9.}\end{figure}
+\paragraph{Supplied solution.} Opposite points cancel. The three score vectors are $(3,1,-3,-1)$, $(4,4,-4,-4)/\sqrt2$ and $(2,-2,-2,2)/\sqrt2$. Squared lengths are 20, 32 and 8. Choose $v_b$ first and $v_c$ second: $v_a$ is not perpendicular to $v_b$. The four points each contribute 10, so the first share is $32/40=80\%$.
+\sourceinfo{Lecture 9, pp. 44--56.}
+
+\subsection{From the SVD to a reconstruction}
+\begin{figure}[H]\centering\includegraphics[width=.97\linewidth]{figures/ce1c43c69e833f94a47929e1cb7d56bfa9c1e10c8712948584427a885271427d.pdf}\caption{Orthogonal transformation, stretch and orthogonal transformation. Follow points 0 and 3. Lecture 9.}\end{figure}
+For $M\in\mathbb R^{m\times\ell}$ the full singular value decomposition is $M=U\Sigma V^\top$. The square orthogonal factors have sizes $m$ and $\ell$, and the rectangular diagonal has $q=\min(m,\ell)$ entries $s_1\ge\cdots\ge s_q\ge0$. Orthogonal maps preserve length and may reflect. In the diagram $M=\left(\begin{smallmatrix}2&0.5\\0.7&3\end{smallmatrix}\right)$ stretches by about 3.28 and 1.72. Geometry is intuition; what matters for the calculation is which factor gives directions.
+\begin{itemize}
+\item \textbf{Why the right singular vectors?} With $X=U\Sigma V^\top$ and $w=V^\top v$, a unit $v$ gives $\|Xv\|^2=\sum_{j=1}^q s_j^2 w_j^2\le s_1^2$. Choose $w=e_1$ to attain it. Orthogonality removes that coordinate on the next pass. Thus $v_j=V_{\cdot j}$ and $Xv_j=s_j U_{\cdot j}$. In words, the largest stretch gives the largest spread of scores.
+\item \textbf{Keep $r\le q$ directions.} For nonzero centred variation,
+\[
+ \widehat X_r=\sum_{j=1}^r s_j u_jv_j^\top,\qquad
+ \text{share}=\frac{\sum_{j=1}^r s_j^2}{\sum_{j=1}^q s_j^2},\qquad
+ \|X-\widehat X_r\|_F^2=\sum_{j>r}s_j^2.
+\]
+The Frobenius norm squares and sums every entry. Each nonzero term has rank one; orthogonality makes lost squares add. By Eckart--Young this is the smallest squared error among matrices of rank at most $r$. Restore the means afterwards. Choose a target share such as 90\% or inspect marginal gains; decide whether units justify standardisation first.
+\end{itemize}
+\begin{figure}[H]\centering\includegraphics[width=.94\linewidth]{figures/2b44a3e51fb09d8e51620047122f4e33d570c7f866df929484a1929edc642fc3.pdf}\caption{Vertical errors in regression; perpendicular errors in PCA. Lecture 9.}\end{figure}
+OLS privileges $x_2$ as the response; its slope in this diagram is $16.5/24.5$. PCA treats both coordinates symmetrically and gives slope one. The two methods answer different questions.
+\begin{figure}[H]\centering\includegraphics[width=.88\linewidth]{figures/4bd6115eaafb205cdd33a19955d67f835ce80e5349d462bc58878fca81acc156.pdf}\caption{Queen's Tower, reconstructed with increasing numbers of components. Lecture 9.}\end{figure}
+\paragraph{Practice: compression.} With singular values $8,4,2,1$ what shares do one and two components explain? Reconstruct the earlier four points at rank one and compute the error. For a $600\times400$ image count the column means and rank-20 SVD factors relative to the original.
+\paragraph{Supplied solution.} Divide 64 and 80 by $64+16+4+1=85$. The earlier rows project to $(2,2),(2,2),(-2,-2),(-2,-2)$: one unit lost on each axis per row, hence error $8=s_2^2$. The image takes $400+20(600+1+400)=20{,}420$ numbers rather than $240{,}000$, about $8.5\%$. This compares scalar counts, not file bytes. Storing scores instead of separate left vectors and singular values saves another 20 scalars.
+\sourceinfo{Lecture 9, pp. 59--71; PCA recap, 7 December captions, stream with suffix (1), lines 118--364.}
+
+\subsection{Reading the lecture programs}
+\paragraph{pca.py} The reduced SVD returns rows of the transposed right factor. Multiplying by the one-dimensional singular-value array scales the columns of the left factor by broadcasting. Slicing the first columns of scores and first rows of directions keeps the inner dimensions equal.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+import numpy as np
+
+
+def pca_svd(X):
+    """PCA via the SVD, in the notation of lecture 9.
+
+    X is an n x d_x data matrix (rows are observations, columns are features).
+    The columns are demeaned first, and the SVD of the demeaned matrix is
+    X - mean = U Sigma V'.
+
+    Returns
+        meanX        : column means (length d_x)
+        comps        : principal components v_1, v_2, ... as ROWS (this is V')
+        Svals        : singular values Sigma_{1,1} >= Sigma_{2,2} >= ...
+        scores       : scores x_i'v_j, i.e. (X - mean) V = U Sigma
+        X_recon_full : mean + U Sigma V', which equals X (up to rounding)
+    """
+    X = np.asarray(X, dtype=float)
+    meanX = X.mean(axis=0)
+    U, Svals, Vt = np.linalg.svd(X - meanX, full_matrices=False)
+    scores = U * Svals
+    X_recon_full = meanX + scores @ Vt
+    return meanX, Vt, Svals, scores, X_recon_full
+
+
+def pca_reconstruct(meanX, comps, scores, d_z):
+    """Rebuild the data from the first d_z principal components: the column
+    means plus the best rank-d_z approximation of the demeaned data."""
+    return meanX + scores[:, :d_z] @ comps[:d_z, :]
+\end{Verbatim}
+\paragraph{Gaussian.py} Rows are observations. The sample mean sets the arrow origin. Each direction is scaled by three sample standard deviations for display; the eigenvectors themselves have unit length.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+import numpy as np
+import matplotlib.pyplot as plt
+from pca import pca_svd
+
+n = 500
+mean_true = np.array([1.0, -0.5])
+cov = np.array([[8.0, 0.4],
+                [0.4, 1.0]])
+np.random.seed(0)
+X = np.random.multivariate_normal(mean_true, cov, size=n)
+
+# run svd
+meanX, comps, Svals, scores, X_recon_full = pca_svd(X)
+
+# principal components
+pc1 = comps[0]
+pc2 = comps[1]
+
+plt.figure(figsize=(6,6))
+
+# plot the Gaussian cloud using transparency so that it is visible where the data bunches.
+plt.scatter(X[:,0], X[:,1], s=10, alpha=0.6, label="Data")
+
+# add the mean
+plt.scatter(meanX[0], meanX[1], color="red", marker="x", s=80, label="Mean")
+
+# scale principal components for visibility (the 3 is arbitrary and just makes the plot look nicer).
+scale1 = 3*np.sqrt(Svals[0]**2 / (n-1))   # std along PC1
+scale2 = 3*np.sqrt(Svals[1]**2 / (n-1))   # std along PC2
+
+# PC1
+plt.arrow(meanX[0], meanX[1],
+           pc1[0]*scale1, pc1[1]*scale1,
+           width=0.02, color="green", label="$v_1$ (PC1)")
+
+# PC2
+plt.arrow(meanX[0], meanX[1],
+           pc2[0]*scale2, pc2[1]*scale2,
+           width=0.02, color="purple", label="$v_2$ (PC2)")
+
+plt.xlabel("$x_1$")
+plt.ylabel("$x_2$")
+plt.title("PCA on Correlated Gaussian Cloud")
+plt.grid(True)
+plt.axis("equal")
+plt.legend()
+plt.savefig("Gaussian.png", dpi=100, bbox_inches="tight")
+plt.show()
+\end{Verbatim}
+\paragraph{image.py} The first three colour channels are combined into greyscale when needed. Rows are observations. Clip only for display; clipping is not the least-squares reconstruction itself.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.image import imread
+from pca import pca_svd, pca_reconstruct
+
+img_path = "queen_bw.png"
+img = imread(img_path)
+
+# If it’s RGB(A), convert to grayscale.
+if img.ndim == 3:
+    # This is a standard luminance conversion for grayscale. I'm not expecting you to remember these numbers. You can always just search for them online.
+    img_gray = 0.299*img[:,:,0] + 0.587*img[:,:,1] + 0.114*img[:,:,2]
+else:
+    img_gray = img  # already 2D
+
+# show the grayscale image
+plt.figure(figsize=(6,8))
+plt.imshow(img_gray, cmap='gray')
+plt.title("Queen's Tower")
+plt.axis('off')
+plt.show()
+
+# PCA: rows of the image are observations, columns are features (d_x = number of columns).
+# pca_svd demeans the columns and computes the SVD of the demeaned image.
+meanX, comps, Svals, scores, _ = pca_svd(img_gray)
+print("image size (n x d_x):", img_gray.shape)
+
+# plot the reconstruction from the first d_z principal components for a couple of values of d_z.
+d_z_values = [1, 5, 20, 50, 100, 200]
+plt.figure(figsize=(12, 8))
+
+plt.subplot(2, 4, 1)
+plt.imshow(img_gray, cmap='gray', vmin=0, vmax=1)
+plt.title("Original")
+plt.axis("off")
+
+for i, d_z in enumerate(d_z_values, start=2):
+    plt.subplot(2, 4, i)
+    recon = pca_reconstruct(meanX, comps, scores, d_z)
+    plt.imshow(np.clip(recon, 0, 1), cmap='gray', vmin=0, vmax=1)
+    plt.title(f"$d_z$ = {d_z}")
+    plt.axis("off")
+
+plt.tight_layout()
+plt.savefig("queen_pca.png", dpi=150, bbox_inches="tight")
+plt.show()
+\end{Verbatim}
+\paragraph{svd.py} The illustration uses a different matrix from the slide. The supplied final plotting calls refer to undefined names. Read them as \texttt{step0, step1, step2, step3 = x, r, s, t}, respectively. This correction is not part of the original listing.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+import numpy as np
+import matplotlib.pyplot as plt
+
+# an example matrix
+M = np.array([[2, 1],
+              [1, 3]])
+
+# compute SVD: A = U Σ V^T
+U, S, Vt = np.linalg.svd(M)
+Sigma = np.diag(S)
+
+# create indexed points on the unit circle
+num_points = 12
+theta = np.linspace(0, 2*np.pi, num_points, endpoint=False)
+x = np.vstack((np.cos(theta), np.sin(theta)))
+
+# apply SVD step by step
+r = Vt @ x         # rotation (input space)
+s = Sigma @ r      # stretching
+t = U @ s          # rotation (output space)
+
+# function to plot points
+def plot_indexed_points(data, title):
+    plt.figure()
+    plt.scatter(data[0], data[1])
+
+    for i in range(data.shape[1]):
+        plt.text(data[0, i] + 0.05,
+                 data[1, i] + 0.05,
+                 str(i),
+                 fontsize=10)
+
+    plt.axhline(0)
+    plt.axvline(0)
+    plt.gca().set_aspect("equal", adjustable="box")
+    plt.title(title)
+    plt.show()
+
+# create plots
+plot_indexed_points(step0, "Original unit circle (indexed)")
+plot_indexed_points(step1, "After applying V^T (rotation)")
+plot_indexed_points(step2, "After applying Σ (stretching)")
+plot_indexed_points(step3, "After applying U (final rotation)")
+\end{Verbatim}
+\sourcecite{\detokenize{lectures/2026-11-23_08/MS Machine Learning ASL-04-402 2026-11-30_Captions_English (United Kingdom).txt}}{lines 1--1489}
+\sourcecite{\detokenize{lectures/2026-12-07_10/MS Machine Learning ASL-04-402 2026-12-07_Captions_English (United Kingdom)(1).txt}}{lines 118--364, PCA recap}
+\sourcecite{\detokenize{lectures/2026-11-30_09/Gaussian.py}}{lines 1--48}
+\sourcecite{\detokenize{lectures/2026-11-30_09/MS Machine Learning ASL-04-402 2026-11-30_Captions_English (United Kingdom)(1).txt}}{lines 1--1859}
+\sourcecite{\detokenize{lectures/2026-11-30_09/image.py}}{lines 1--46}
+\sourcecite{\detokenize{lectures/2026-11-30_09/lecture9.pdf}}{pp. 1--73}
+\sourcecite{\detokenize{lectures/2026-11-30_09/pca.py}}{lines 1--29}
+\sourcecite{\detokenize{lectures/2026-11-30_09/queen_bw.png}}{image for the reconstruction example}
+\sourcecite{\detokenize{lectures/2026-11-30_09/svd.py}}{lines 1--43}
+\end{document}

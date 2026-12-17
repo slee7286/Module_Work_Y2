@@ -1,0 +1,8 @@
+{% extends 'lab/index.html.j2' %}
+{# Keep JupyterLab's native rendering; this notebook uses no JS libraries. #}
+{% block html_head_js_requirejs %}{% endblock %}
+{% block html_head_js_mathjax %}{% endblock %}
+{% block html_head_js_mermaidjs %}{% endblock %}
+{% block data_png scoped %}
+<div class="jp-RenderedImage jp-OutputArea-output {{ extra_class }}"><img src="data:image/png;base64,{{ output.data['image/png'] | escape_html }}" alt="{{ output.metadata['image/png']['alt'] | escape_html }}"></div>
+{% endblock data_png %}

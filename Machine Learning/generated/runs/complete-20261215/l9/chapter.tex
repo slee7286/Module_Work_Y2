@@ -1,0 +1,189 @@
+\input{body.tex}
+\subsection{Reading the lecture programs}
+\paragraph{pca.py} The reduced SVD returns rows of the transposed right factor. Multiplying by the one-dimensional singular-value array scales the columns of the left factor by broadcasting. Slicing the first columns of scores and first rows of directions keeps the inner dimensions equal.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+import numpy as np
+
+
+def pca_svd(X):
+    """PCA via the SVD, in the notation of lecture 9.
+
+    X is an n x d_x data matrix (rows are observations, columns are features).
+    The columns are demeaned first, and the SVD of the demeaned matrix is
+    X - mean = U Sigma V'.
+
+    Returns
+        meanX        : column means (length d_x)
+        comps        : principal components v_1, v_2, ... as ROWS (this is V')
+        Svals        : singular values Sigma_{1,1} >= Sigma_{2,2} >= ...
+        scores       : scores x_i'v_j, i.e. (X - mean) V = U Sigma
+        X_recon_full : mean + U Sigma V', which equals X (up to rounding)
+    """
+    X = np.asarray(X, dtype=float)
+    meanX = X.mean(axis=0)
+    U, Svals, Vt = np.linalg.svd(X - meanX, full_matrices=False)
+    scores = U * Svals
+    X_recon_full = meanX + scores @ Vt
+    return meanX, Vt, Svals, scores, X_recon_full
+
+
+def pca_reconstruct(meanX, comps, scores, d_z):
+    """Rebuild the data from the first d_z principal components: the column
+    means plus the best rank-d_z approximation of the demeaned data."""
+    return meanX + scores[:, :d_z] @ comps[:d_z, :]
+\end{Verbatim}
+\paragraph{Gaussian.py} Rows are observations. The sample mean sets the arrow origin. Each direction is scaled by three sample standard deviations for display; the eigenvectors themselves have unit length.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+import numpy as np
+import matplotlib.pyplot as plt
+from pca import pca_svd
+
+n = 500
+mean_true = np.array([1.0, -0.5])
+cov = np.array([[8.0, 0.4],
+                [0.4, 1.0]])
+np.random.seed(0)
+X = np.random.multivariate_normal(mean_true, cov, size=n)
+
+# run svd
+meanX, comps, Svals, scores, X_recon_full = pca_svd(X)
+
+# principal components
+pc1 = comps[0]
+pc2 = comps[1]
+
+plt.figure(figsize=(6,6))
+
+# plot the Gaussian cloud using transparency so that it is visible where the data bunches.
+plt.scatter(X[:,0], X[:,1], s=10, alpha=0.6, label="Data")
+
+# add the mean
+plt.scatter(meanX[0], meanX[1], color="red", marker="x", s=80, label="Mean")
+
+# scale principal components for visibility (the 3 is arbitrary and just makes the plot look nicer).
+scale1 = 3*np.sqrt(Svals[0]**2 / (n-1))   # std along PC1
+scale2 = 3*np.sqrt(Svals[1]**2 / (n-1))   # std along PC2
+
+# PC1
+plt.arrow(meanX[0], meanX[1],
+           pc1[0]*scale1, pc1[1]*scale1,
+           width=0.02, color="green", label="$v_1$ (PC1)")
+
+# PC2
+plt.arrow(meanX[0], meanX[1],
+           pc2[0]*scale2, pc2[1]*scale2,
+           width=0.02, color="purple", label="$v_2$ (PC2)")
+
+plt.xlabel("$x_1$")
+plt.ylabel("$x_2$")
+plt.title("PCA on Correlated Gaussian Cloud")
+plt.grid(True)
+plt.axis("equal")
+plt.legend()
+plt.savefig("Gaussian.png", dpi=100, bbox_inches="tight")
+plt.show()
+\end{Verbatim}
+\paragraph{image.py} The first three colour channels are combined into greyscale when needed. Rows are observations. Clip only for display; clipping is not the least-squares reconstruction itself.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.image import imread
+from pca import pca_svd, pca_reconstruct
+
+img_path = "queen_bw.png"
+img = imread(img_path)
+
+# If it’s RGB(A), convert to grayscale.
+if img.ndim == 3:
+    # This is a standard luminance conversion for grayscale. I'm not expecting you to remember these numbers. You can always just search for them online.
+    img_gray = 0.299*img[:,:,0] + 0.587*img[:,:,1] + 0.114*img[:,:,2]
+else:
+    img_gray = img  # already 2D
+
+# show the grayscale image
+plt.figure(figsize=(6,8))
+plt.imshow(img_gray, cmap='gray')
+plt.title("Queen's Tower")
+plt.axis('off')
+plt.show()
+
+# PCA: rows of the image are observations, columns are features (d_x = number of columns).
+# pca_svd demeans the columns and computes the SVD of the demeaned image.
+meanX, comps, Svals, scores, _ = pca_svd(img_gray)
+print("image size (n x d_x):", img_gray.shape)
+
+# plot the reconstruction from the first d_z principal components for a couple of values of d_z.
+d_z_values = [1, 5, 20, 50, 100, 200]
+plt.figure(figsize=(12, 8))
+
+plt.subplot(2, 4, 1)
+plt.imshow(img_gray, cmap='gray', vmin=0, vmax=1)
+plt.title("Original")
+plt.axis("off")
+
+for i, d_z in enumerate(d_z_values, start=2):
+    plt.subplot(2, 4, i)
+    recon = pca_reconstruct(meanX, comps, scores, d_z)
+    plt.imshow(np.clip(recon, 0, 1), cmap='gray', vmin=0, vmax=1)
+    plt.title(f"$d_z$ = {d_z}")
+    plt.axis("off")
+
+plt.tight_layout()
+plt.savefig("queen_pca.png", dpi=150, bbox_inches="tight")
+plt.show()
+\end{Verbatim}
+\paragraph{svd.py} The illustration uses a different matrix from the slide. The supplied final plotting calls refer to undefined names. Read them as \texttt{step0, step1, step2, step3 = x, r, s, t}, respectively. This correction is not part of the original listing.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=true]
+import numpy as np
+import matplotlib.pyplot as plt
+
+# an example matrix
+M = np.array([[2, 1],
+              [1, 3]])
+
+# compute SVD: A = U Σ V^T
+U, S, Vt = np.linalg.svd(M)
+Sigma = np.diag(S)
+
+# create indexed points on the unit circle
+num_points = 12
+theta = np.linspace(0, 2*np.pi, num_points, endpoint=False)
+x = np.vstack((np.cos(theta), np.sin(theta)))
+
+# apply SVD step by step
+r = Vt @ x         # rotation (input space)
+s = Sigma @ r      # stretching
+t = U @ s          # rotation (output space)
+
+# function to plot points
+def plot_indexed_points(data, title):
+    plt.figure()
+    plt.scatter(data[0], data[1])
+
+    for i in range(data.shape[1]):
+        plt.text(data[0, i] + 0.05,
+                 data[1, i] + 0.05,
+                 str(i),
+                 fontsize=10)
+
+    plt.axhline(0)
+    plt.axvline(0)
+    plt.gca().set_aspect("equal", adjustable="box")
+    plt.title(title)
+    plt.show()
+
+# create plots
+plot_indexed_points(step0, "Original unit circle (indexed)")
+plot_indexed_points(step1, "After applying V^T (rotation)")
+plot_indexed_points(step2, "After applying Σ (stretching)")
+plot_indexed_points(step3, "After applying U (final rotation)")
+\end{Verbatim}
+\sourcecite{lectures/2026-11-23_08/MS Machine Learning ASL-04-402 2026-11-30_Captions_English (United Kingdom).txt}{lines 1--1489}
+\sourcecite{lectures/2026-12-07_10/MS Machine Learning ASL-04-402 2026-12-07_Captions_English (United Kingdom)(1).txt}{lines 118--364, PCA recap}
+\sourcecite{lectures/2026-11-30_09/Gaussian.py}{lines 1--48}
+\sourcecite{lectures/2026-11-30_09/MS Machine Learning ASL-04-402 2026-11-30_Captions_English (United Kingdom)(1).txt}{lines 1--1859}
+\sourcecite{lectures/2026-11-30_09/image.py}{lines 1--46}
+\sourcecite{lectures/2026-11-30_09/lecture9.pdf}{pp. 1--73}
+\sourcecite{lectures/2026-11-30_09/pca.py}{lines 1--29}
+\sourcecite{lectures/2026-11-30_09/queen_bw.png}{image for the reconstruction example}
+\sourcecite{lectures/2026-11-30_09/svd.py}{lines 1--43}
